@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1bc2bc5_53293793",
+        "filename": "cv/internal/run/impl/longops/poststartmessage_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T23:39:38Z",
+      "side": 1,
+      "message": "You can change Convey to `SkipConvey` to skip tests or `FocusConvey` to selectively run test.",
+      "parentUuid": "f0844ac0_7faece42",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "58a264af1e247dcc3097d50b1d26bfcc4a8780fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

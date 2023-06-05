@@ -280,6 +280,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4763b2ac_fb112a47",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T23:39:38Z",
+      "side": 1,
+      "message": "The suggestion sounds reasonable to me.\n\nHowever, I\u0027d still argue that I consider passing structured error result is better than long-op processor generating the text summary in some scenario. This allows more flexibility on the consumer end. However, if the consumer is only transparently proxying the result_summary, I think it\u0027s okay to let longop generate the summary.",
+      "parentUuid": "f59ff620_f25d08b9",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb486a8f_dbaa2d16",

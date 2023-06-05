@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff34aa6e_571fe99f",
+        "filename": "cv/internal/tryjob/execute/launch_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T23:39:38Z",
+      "side": 0,
+      "message": "hmm... will the test continue to work if you remove this. the test might just hung while waiting for retry.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "029a9ad08b085e4d7cf2b4e21f37a5540404afd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

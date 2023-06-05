@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8857582_10308550",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T23:39:38Z",
+      "side": 1,
+      "message": "Thinking about this more. Maybe it\u0027s just easier to change [this](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d42-44;drc\u003ddd782b9749a95abe74f75b92f3a48908e2587ed7) to 8 minutes WDYT?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 2
+      },
+      "revId": "0b9b7213747fee402cbe6d148cbee2ed4206ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660f810a_4455a50c",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T23:39:38Z",
+      "side": 1,
+      "message": "nit: I\u0027d change to Warningf because errors are expected during Gerrit hiccup",
+      "range": {
+        "startLine": 131,
+        "startChar": 11,
+        "endLine": 131,
+        "endChar": 17
+      },
+      "revId": "0b9b7213747fee402cbe6d148cbee2ed4206ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48da215a_d5a150bc",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T23:39:38Z",
+      "side": 1,
+      "message": "nit-nit: I don\u0027t see much on the named return value. Also, https://screenshot.googleplex.com/hX7YFMnLJPmbxdt discourages naked return which you anyway is not using here. I\u0027d say just use `err` (shouldn\u0027t have any impact on the `err` in the outer scope) and return directly from `switch..case..`",
+      "range": {
+        "startLine": 183,
+        "startChar": 94,
+        "endLine": 183,
+        "endChar": 98
+      },
+      "revId": "0b9b7213747fee402cbe6d148cbee2ed4206ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db0f53d_89e935cc",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T23:39:38Z",
+      "side": 1,
+      "message": "nit: can we set the field at the beginning of `doCL` to at least include CL ID?",
+      "revId": "0b9b7213747fee402cbe6d148cbee2ed4206ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee49512_8af5fec4",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T23:39:38Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 38
+      },
+      "revId": "0b9b7213747fee402cbe6d148cbee2ed4206ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6710f9_6b439153",
+        "filename": "cv/internal/run/impl/longops/poststartmessage_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T23:39:38Z",
+      "side": 1,
+      "message": "nit: This reads a bit confusing. I would just create 2 variable like \n`excpectedNumMessagesForChange1` and `excpectedNumMessagesForChange2`",
+      "revId": "0b9b7213747fee402cbe6d148cbee2ed4206ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
