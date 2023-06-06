@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bb711b_6bdcb032",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-06T16:59:32Z",
+      "side": 1,
+      "message": "if line 325 changed then this one also need to be changed to use Name?",
+      "range": {
+        "startLine": 337,
+        "startChar": 14,
+        "endLine": 337,
+        "endChar": 22
+      },
+      "revId": "ad294c79407f377e97b56f069638b28a8c3d5192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4bf45ba_9cd75392",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-06T16:59:32Z",
+      "side": 1,
+      "message": "nit:maybe rename to name to avoid mistakes",
+      "range": {
+        "startLine": 347,
+        "startChar": 5,
+        "endLine": 347,
+        "endChar": 13
+      },
+      "revId": "ad294c79407f377e97b56f069638b28a8c3d5192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e8c703_82963d41",
+        "filename": "gce/appengine/backend/instances_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-06T16:59:32Z",
+      "side": 1,
+      "message": "seems tests do not work if no one pick the lost of line 337? do we want to update them to catch it?",
+      "revId": "ad294c79407f377e97b56f069638b28a8c3d5192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
