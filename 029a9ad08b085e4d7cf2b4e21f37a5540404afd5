@@ -22,6 +22,30 @@
       },
       "revId": "029a9ad08b085e4d7cf2b4e21f37a5540404afd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f30c50b_7c4241ec",
+        "filename": "cv/internal/tryjob/execute/launch_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-06T00:25:32Z",
+      "side": 0,
+      "message": "This is already done in the following setup?\n\nI think it should work as intended at [1] and [2], with tagging retry with the special tag.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/execute/launch.go;l\u003d71\n[2]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/cvtesting/util.go;l\u003d515\n\n\nThis test continued work in my local workstation. Let me trigger CQ+1.",
+      "parentUuid": "ff34aa6e_571fe99f",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "029a9ad08b085e4d7cf2b4e21f37a5540404afd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
