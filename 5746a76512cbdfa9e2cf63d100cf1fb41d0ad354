@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7609355c_cf545ff0",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T01:13:20Z",
+      "side": 1,
+      "message": "nit: maxSizeErrors",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "5746a76512cbdfa9e2cf63d100cf1fb41d0ad354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2c8a6a_534085c6",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T01:13:20Z",
+      "side": 1,
+      "message": "update to: \"errors: exceeds the maximum total size of %d bytes\"",
+      "range": {
+        "startLine": 314,
+        "startChar": 23,
+        "endLine": 314,
+        "endChar": 66
+      },
+      "revId": "5746a76512cbdfa9e2cf63d100cf1fb41d0ad354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2df444_599a8148",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T01:13:20Z",
+      "side": 1,
+      "message": "Replace with \"The total combined size of all errors (as measured by proto.Size()) must not exceed 3,172 bytes.\"",
+      "revId": "5746a76512cbdfa9e2cf63d100cf1fb41d0ad354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b323eff9_4f34e5fa",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T01:13:20Z",
+      "side": 1,
+      "message": "update to: size limits.",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "5746a76512cbdfa9e2cf63d100cf1fb41d0ad354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
