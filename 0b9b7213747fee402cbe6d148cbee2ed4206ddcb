@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0ad02b1_2d35c509",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-06T20:51:47Z",
+      "side": 1,
+      "message": "\u003e sure. I guess it\u0027s a safe assumption that every long-op task is set with a deadline?\n\nI think it\u0027s safe to assume that since we have [code](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/state/state.go;l\u003d218-219;drc\u003dab0159cdae4a6c192190538b1fbf796d74cb4c9d) to ensure long op always have a deadline. Therefore, I\u0027d just remove L91-97 or panic on missing deadline if you want double assurance.",
+      "parentUuid": "6b40a1d4_258d4700",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 2
+      },
+      "revId": "0b9b7213747fee402cbe6d148cbee2ed4206ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "660f810a_4455a50c",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 14

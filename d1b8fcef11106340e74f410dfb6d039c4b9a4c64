@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23f86ce_4d727941",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-06T20:51:47Z",
+      "side": 1,
+      "message": "nit: I believe this will start to mutate the err in the outer scope (which should be fine). But I\u0027d declare `var err error` right before this line to ensure only the local err variable is mutated.",
+      "range": {
+        "startLine": 188,
+        "startChar": 19,
+        "endLine": 188,
+        "endChar": 24
+      },
+      "revId": "d1b8fcef11106340e74f410dfb6d039c4b9a4c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
