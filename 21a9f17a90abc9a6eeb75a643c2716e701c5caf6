@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4232b73d_4ffed93a",
+        "filename": "analysis/internal/changepoints/analyze_changepoints_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T06:04:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b0d8c1e_efc0ffc7",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb265353_8d2a2b0c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-06T01:18:10Z",
       "side": 1,
       "message": "Perhaps putting a short comment for EvictedSegment would help.",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389cdfb4_3dda5fd3",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T06:04:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb265353_8d2a2b0c",
       "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2f54be_423ba16f",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T06:04:21Z",
+      "side": 1,
+      "message": "Good spot, updated.",
+      "parentUuid": "ad94615e_a1a177f8",
+      "range": {
+        "startLine": 180,
+        "startChar": 15,
+        "endLine": 180,
+        "endChar": 56
+      },
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c4bd072_ab44722a",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-06-06T01:18:10Z",
       "side": 1,
       "message": "Should we move this to line 392? If a run is duplicate, should we ignore it completely or should it still affect verdictHasExpectedResults/verdictHasUnexpectedResults?",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9c1baa_a7d822e3",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T06:04:21Z",
+      "side": 1,
+      "message": "The counting strategy for verdicts that makes sense depends on the purpose for which those counts are used.\n\nAs \u0027flaky\u0027 verdicts are an important signal in demonstrating flakiness, I would err towards counting them (in case of partially duplicate flaky verdicts), rather than force them to either unexpected or expected status (as might occur if one of the runs was dropped).\n\nMore generally, unlike runs and results, I think there little value in doing statistical tests about differences in verdict rates (run-level results give better statistical power and is not as affected by the number of retries). Given the limited statistical application, I think it is best to stick as close to the counts in MILO test history view, to limit confusion.",
+      "parentUuid": "7c4bd072_ab44722a",
       "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc25ff0_0fc1c3ed",
+        "filename": "analysis/internal/changepoints/testvariantbranch/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T06:04:21Z",
+      "side": 1,
+      "message": "Updated the wording. Still didn\u0027t mention last verdict hour bit as I think this too could be misleading (we don\u0027t consider the last verdict hour generally, but last verdict hour of the verdicts evicted to the output buffer).",
+      "parentUuid": "e91d9bef_b433deb9",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79daeb92_7759ee54",
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6077ae_9a375ff9",
+        "filename": "analysis/internal/changepoints/testvariantbranch/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T06:04:21Z",
+      "side": 1,
+      "message": "tvb has a fair bit more state than just the statistics, I think the current signature does a better job of communicating the fact that the effects of the method are constrained to updating statistics.",
+      "parentUuid": "79daeb92_7759ee54",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbc9b7f9_2c0ab6ee",
@@ -122,6 +236,24 @@
       "writtenOn": "2023-06-06T01:18:10Z",
       "side": 1,
       "message": "Related to the previous comment, do we need to treat duplicate runs differently here?",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e26e67a_d21363cf",
+        "filename": "analysis/internal/changepoints/testvariantbranch/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-06T06:04:21Z",
+      "side": 1,
+      "message": "See other thread.",
+      "parentUuid": "dbc9b7f9_2c0ab6ee",
       "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
