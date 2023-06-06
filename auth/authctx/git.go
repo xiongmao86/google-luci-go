@@ -39,6 +39,9 @@ var gitConfigTempl = template.Must(template.New(".gitconfig").Parse(`# Autogener
   autocrlf = false
   filemode = false{{end}}
 
+[fetch]
+  uriprotocols = https
+
 [pack]
   packSizeLimit = 2g
 
