@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11b6dfc_bb11f294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-06T18:44:03Z",
+      "side": 1,
+      "message": "I assume you\u0027ll add the pubsub subscription validation in a follow-up CL?",
+      "revId": "0acf444c1bb5a30cd73ef52571c2965157eabd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57eadd1c_76b30bb8",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-06T18:44:03Z",
+      "side": 1,
+      "message": "nit: trailing space",
+      "range": {
+        "startLine": 754,
+        "startChar": 70,
+        "endLine": 754,
+        "endChar": 71
+      },
+      "revId": "0acf444c1bb5a30cd73ef52571c2965157eabd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646faf70_27347b27",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-06T18:44:03Z",
+      "side": 1,
+      "message": "I think we should also delete this.\n\nI see you\u0027re using it in the cloud task. Could you create a new message in https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/defs/tasks.proto instead?",
+      "range": {
+        "startLine": 758,
+        "startChar": 8,
+        "endLine": 758,
+        "endChar": 30
+      },
+      "revId": "0acf444c1bb5a30cd73ef52571c2965157eabd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
