@@ -236,6 +236,17 @@ func SortGerritChanges(changes []*pb.GerritChange) {
 	})
 }
 
+func RefFromSources(srcs *pb.Sources) *pb.SourceRef {
+	return &pb.SourceRef{
+		System: &pb.SourceRef_Gitiles{
+			Gitiles: &pb.GitilesRef{
+				Host:    srcs.GitilesCommit.Host,
+				Project: srcs.GitilesCommit.Project,
+				Ref:     srcs.GitilesCommit.Ref,
+			},
+		}}
+}
+
 // RefHash returns a short hash of the sourceRef.
 func RefHash(sr *pb.SourceRef) []byte {
 	var result [32]byte
@@ -243,6 +254,8 @@ func RefHash(sr *pb.SourceRef) []byte {
 	case *pb.SourceRef_Gitiles:
 		gitiles := sr.GetGitiles()
 		result = sha256.Sum256([]byte("gitiles" + "\n" + gitiles.Host + "\n" + gitiles.Project + "\n" + gitiles.Ref))
+	default:
+		panic("invalid source ref")
 	}
 	return result[:8]
 }

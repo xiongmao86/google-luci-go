@@ -228,3 +228,21 @@ func SourceRefToResultDB(v *pb.SourceRef) *rdbpb.SourceRef {
 		},
 	}
 }
+
+// RefFromSources extracts a SourceRef from given sources.
+func RefFromSources(sources *pb.Sources) *pb.SourceRef {
+	return &pb.SourceRef{
+		System: &pb.SourceRef_Gitiles{
+			Gitiles: &pb.GitilesRef{
+				Host:    sources.GitilesCommit.Host,
+				Project: sources.GitilesCommit.Project,
+				Ref:     sources.GitilesCommit.Ref,
+			},
+		},
+	}
+}
+
+// RefHash returns a short hash of the source ref.
+func RefHash(sourceRef *pb.SourceRef) []byte {
+	return pbutil.RefHash(SourceRefToResultDB(sourceRef))
+}
