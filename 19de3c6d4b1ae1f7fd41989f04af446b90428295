@@ -16,6 +16,23 @@
       "message": "PTAL. The plan for CLs is:\n1. remove tokens (this one)\n2. move to tasks as pubsub handler\n3. add pubsub subscription validation against backend (via globalsettings)",
       "revId": "19de3c6d4b1ae1f7fd41989f04af446b90428295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f15b82_583869a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-06T18:33:28Z",
+      "side": 1,
+      "message": "I feel this CL can be folded into https://crrev.com/c/4595676... But that\u0027s fine.",
+      "revId": "19de3c6d4b1ae1f7fd41989f04af446b90428295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
