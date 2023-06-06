@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98278d3_9bbfd36c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-06T17:17:18Z",
+      "side": 1,
+      "message": "The confusion is because of this structure https://pkg.go.dev/google.golang.org/api/compute/v1#Instance. The information we want (swarming hostname) is the name of the VM. And it is not a hostname in gce sense as this is not facing the internet (If it was this would have a hostname like linux-gce-burn-vm-3dfg.appspot.com).",
+      "revId": "ad294c79407f377e97b56f069638b28a8c3d5192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1bb711b_6bdcb032",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e52b2e_df3d5b90",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-06T17:17:18Z",
+      "side": 1,
+      "message": "No, We call it hostname. Because it\u0027s swarming hostname. For gcloud its not hostname as it is not hosting anything in gcloud sense. This is our datastore entity. Changing it here would mean that we need to migrate the database.",
+      "parentUuid": "f1bb711b_6bdcb032",
+      "range": {
+        "startLine": 337,
+        "startChar": 14,
+        "endLine": 337,
+        "endChar": 22
+      },
+      "revId": "ad294c79407f377e97b56f069638b28a8c3d5192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4bf45ba_9cd75392",
@@ -37,6 +78,30 @@
       "writtenOn": "2023-06-06T16:59:32Z",
       "side": 1,
       "message": "nit:maybe rename to name to avoid mistakes",
+      "range": {
+        "startLine": 347,
+        "startChar": 5,
+        "endLine": 347,
+        "endChar": 13
+      },
+      "revId": "ad294c79407f377e97b56f069638b28a8c3d5192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ccff31_2e370f15",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-06T17:17:18Z",
+      "side": 1,
+      "message": "I think this is good to call it hostname as we do so everywhere in gce-provider. I only had to fix where we get this from",
+      "parentUuid": "f4bf45ba_9cd75392",
       "range": {
         "startLine": 347,
         "startChar": 5,
