@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package rpc
+// UpdateBuildTask allows the Backend to preemptively update the
+// status of the task (e.g. if it knows that the task has crashed, etc.).
+
+package tasks
 
 import (
 	"context"
@@ -28,6 +31,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
@@ -99,7 +103,7 @@ func validateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskRequest, buil
 
 func updateTaskEntity(ctx context.Context, req *pb.UpdateBuildTaskRequest, build *pb.Build) error {
 	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		b, err := getBuild(ctx, build.Id)
+		b, err := common.GetBuild(ctx, build.Id)
 		if err != nil {
 			if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
 				return err
@@ -119,7 +123,7 @@ func updateTaskEntity(ctx context.Context, req *pb.UpdateBuildTaskRequest, build
 	// TODO [randymaldonado@] send pubsub notifications and update metrics.
 }
 
-func (*Builds) UpdateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskRequest) (*pb.Task, error) {
+func UpdateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskRequest) (*pb.Task, error) {
 	buildID, err := strconv.ParseInt(req.GetBuildId(), 10, 64)
 	if err != nil {
 		return nil, appstatus.BadRequest(errors.Annotate(err, "bad build id").Err())
@@ -130,7 +134,7 @@ func (*Builds) UpdateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskReque
 	}
 	logging.Infof(ctx, "Received an UpdateBuildTask request for build %q", req.BuildId)
 
-	bld, err := getBuild(ctx, buildID)
+	bld, err := common.GetBuild(ctx, buildID)
 	if err != nil {
 		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid build").Err())
 	}
