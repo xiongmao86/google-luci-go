@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4268b8_8266757e",
+        "filename": "analysis/internal/analysis/clustering_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T07:07:44Z",
+      "side": 1,
+      "message": "nits: indentation is a bit off?",
+      "revId": "4c7d8c4b57abf8f19ade220c656fdd1a3407f8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a017ee5d_e9b18967",
+        "filename": "analysis/internal/clustering/ingestion/resultdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T07:07:44Z",
+      "side": 1,
+      "message": "Should we still populate BuildGardenerRotations and BuildGardenerRotations when Source is nil? If we don\u0027t, perhaps we should put a comment explaining why.",
+      "revId": "4c7d8c4b57abf8f19ade220c656fdd1a3407f8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85f6295_990ff325",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T07:07:44Z",
+      "side": 1,
+      "message": "Should we check for the key existence here? Like\n```\nif rdbSources, ok :\u003d rsp.Sources[tv.SourcesId]; ok {\n  // Do sth\n}\n```\n\nOr do we expect some nil value with a existing key?",
+      "revId": "4c7d8c4b57abf8f19ade220c656fdd1a3407f8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc436b64_724c7fc5",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T07:07:44Z",
+      "side": 1,
+      "message": "I think it may be easier to understand if we explicitly say it\u0027s the hash function of the field \"source_ref\". We have 3 fields for sources, which makes it a bit hard to tell which sources we are refering to.",
+      "range": {
+        "startLine": 312,
+        "startChar": 17,
+        "endLine": 312,
+        "endChar": 30
+      },
+      "revId": "4c7d8c4b57abf8f19ade220c656fdd1a3407f8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d62954_38905677",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T07:07:44Z",
+      "side": 1,
+      "message": "Perhaps it\u0027s just me, but I needed to Google \"codeline\" :P. Can we just use the term \"branch\" here for simplicity and familiarity?",
+      "range": {
+        "startLine": 313,
+        "startChar": 40,
+        "endLine": 313,
+        "endChar": 48
+      },
+      "revId": "4c7d8c4b57abf8f19ade220c656fdd1a3407f8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3bbf6e_07932b1f",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T07:07:44Z",
+      "side": 1,
+      "message": "Perhaps `TestVariantBranchCount` or `TestVariantBranchStatistics`?",
+      "range": {
+        "startLine": 333,
+        "startChar": 10,
+        "endLine": 333,
+        "endChar": 27
+      },
+      "revId": "4c7d8c4b57abf8f19ade220c656fdd1a3407f8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f62d021_9b21bfbf",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T07:07:44Z",
+      "side": 1,
+      "message": "I am not sure I understand this part. Is this comment applying to all the fields below, and which \"this verdict\" are we refering to here?",
+      "range": {
+        "startLine": 334,
+        "startChar": 7,
+        "endLine": 336,
+        "endChar": 14
+      },
+      "revId": "4c7d8c4b57abf8f19ade220c656fdd1a3407f8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07162da7_50aef81f",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T07:07:44Z",
+      "side": 1,
+      "message": "Nits: test-variant-branch?",
+      "range": {
+        "startLine": 357,
+        "startChar": 27,
+        "endLine": 357,
+        "endChar": 46
+      },
+      "revId": "4c7d8c4b57abf8f19ade220c656fdd1a3407f8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e638729c_f8f0b8e8",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T07:07:44Z",
+      "side": 1,
+      "message": "Nits: Put a comment \n```\n// RefFromSources extracts a SourceRef from given sources.\n```\nJust for consitency.",
+      "revId": "4c7d8c4b57abf8f19ade220c656fdd1a3407f8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
