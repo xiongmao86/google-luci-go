@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40f4d14e_837667ed",
+        "filename": "milo/ui/src/pages/test_history_page/test_history_page.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-06T23:53:07Z",
+      "side": 1,
+      "message": "Why you think it should be under the blue divider? To the user\u0027s point of view, things in the \u003cTestIdLabel/\u003e and \u003cTestPropertiesEntry /\u003e are both information about the test. So make sense to have them in the same visual block.",
+      "parentUuid": "950a5d31_24758c10",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 79
+      },
+      "revId": "dc031c8bcab14491f44a58bfa3533791dfed5777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5b7b046_051bba0d",
         "filename": "milo/ui/src/pages/test_history_page/test_id_label.test.tsx",
         "patchSetId": 17
