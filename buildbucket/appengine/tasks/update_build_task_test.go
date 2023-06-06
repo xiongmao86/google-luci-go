@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package rpc
+package tasks
 
 import (
 	"context"
@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -41,7 +42,7 @@ func TestValidateBuildTask(t *testing.T) {
 
 	Convey("ValidateBuildTask", t, func() {
 		ctx := memory.Use(context.Background())
-		ctx = installTestSecret(ctx)
+		ctx = common.InstallTestSecret(ctx)
 
 		t0 := testclock.TestRecentTimeUTC
 		build := &model.Build{
@@ -55,7 +56,7 @@ func TestValidateBuildTask(t *testing.T) {
 				},
 				Status: pb.Status_STARTED,
 			},
-			CreateTime:  t0,
+			CreateTime: t0,
 		}
 		bk := datastore.KeyForObj(ctx, build)
 		infra := &model.BuildInfra{
@@ -347,10 +348,9 @@ func TestUpdateBuildTask(t *testing.T) {
 	t.Parallel()
 
 	Convey("UpdateBuildTask", t, func() {
-		srv := &Builds{}
 		ctx := memory.Use(context.Background())
 		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
-		ctx = installTestSecret(ctx)
+		ctx = common.InstallTestSecret(ctx)
 
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
@@ -361,7 +361,7 @@ func TestUpdateBuildTask(t *testing.T) {
 
 		// Helper function to call UpdateBuild.
 		updateBuildTask := func(ctx context.Context, req *pb.UpdateBuildTaskRequest) error {
-			_, err := srv.UpdateBuildTask(ctx, req)
+			_, err := UpdateBuildTask(ctx, req)
 			return err
 		}
 
@@ -377,7 +377,7 @@ func TestUpdateBuildTask(t *testing.T) {
 				},
 				Status: pb.Status_STARTED,
 			},
-			CreateTime:  t0,
+			CreateTime: t0,
 		}
 		bk := datastore.KeyForObj(ctx, build)
 		infra := &model.BuildInfra{
@@ -417,7 +417,7 @@ func TestUpdateTaskEntity(t *testing.T) {
 	t.Parallel()
 	Convey("UpdateTaskEntity", t, func() {
 		ctx := memory.Use(context.Background())
-		ctx = installTestSecret(ctx)
+		ctx = common.InstallTestSecret(ctx)
 
 		t0 := testclock.TestRecentTimeUTC
 
@@ -447,9 +447,9 @@ func TestUpdateTaskEntity(t *testing.T) {
 			Infra: infraProto,
 		}
 		buildModel := &model.Build{
-			ID:          1,
-			Proto:       buildProto,
-			CreateTime:  t0,
+			ID:         1,
+			Proto:      buildProto,
+			CreateTime: t0,
 		}
 
 		Convey("normal task save", func() {
