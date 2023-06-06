@@ -20,9 +20,16 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/auth_service/impl/info"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/tq"
 )
 
 func testAuthDBGroupChange(ctx context.Context, target string, changeType ChangeType, authDBRev int64) *AuthDBChange {
@@ -213,6 +220,38 @@ func TestGetAllAuthDBChange(t *testing.T) {
 		Convey("Return error when target is invalid", func() {
 			_, _, err := GetAllAuthDBChange(ctx, "groupname", 0, 10, "")
 			So(err, ShouldErrLike, "Invalid target groupname")
+		})
+	})
+}
+
+func TestGenerateChanges(t *testing.T) {
+	t.Parallel()
+
+	Convey("GenerateChanges", t, func() {
+		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+			Identity:       "user:someone@example.com",
+			IdentityGroups: []string{AdminGroup},
+		})
+		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+		ctx = info.SetImageVersion(ctx, "test-version")
+		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+		datastore.Put(ctx, testAuthGroup(ctx, AdminGroup))
+
+		Convey("AuthGroup changes", func() {
+
+			Convey("", func() {
+				// make some changes and commit
+				// generate changes
+				// make some more changes compare
+				ag1 := makeAuthGroup(ctx, "group-1")
+				_, err := CreateAuthGroup(ctx, ag1, false)
+				So(err, ShouldBeNil)
+				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+				ag1.AuthDBRev = 1
+				he, err := GetHistoricalEntity(ctx, ag1)
+				So(he, ShouldNotBeNil)
+				generateChanges(ctx, 1)
+			})
 		})
 	})
 }
