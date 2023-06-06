@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0d8c1e_efc0ffc7",
+        "filename": "analysis/internal/changepoints/analyze_changepoints_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T01:18:10Z",
+      "side": 1,
+      "message": "Is this comment not relevant? We are not calling Verdicts() here",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb265353_8d2a2b0c",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T01:18:10Z",
+      "side": 1,
+      "message": "Perhaps putting a short comment for EvictedSegment would help.",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad94615e_a1a177f8",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T01:18:10Z",
+      "side": 1,
+      "message": "A segment is consider finalized if the end position is past half way. From this sentence, it seems talking about the start position past the half way point instead?",
+      "range": {
+        "startLine": 180,
+        "startChar": 15,
+        "endLine": 180,
+        "endChar": 56
+      },
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4bd072_ab44722a",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T01:18:10Z",
+      "side": 1,
+      "message": "Should we move this to line 392? If a run is duplicate, should we ignore it completely or should it still affect verdictHasExpectedResults/verdictHasUnexpectedResults?",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91d9bef_b433deb9",
+        "filename": "analysis/internal/changepoints/testvariantbranch/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T01:18:10Z",
+      "side": 1,
+      "message": "Perhaps it worths mentioning here is that the 11 days is from the time of the last verdict hour (not from Now())",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79daeb92_7759ee54",
+        "filename": "analysis/internal/changepoints/testvariantbranch/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T01:18:10Z",
+      "side": 1,
+      "message": "How about making it a function on tvb?\n\nLike\n\n```\nfunc (tvb *TestVariantBranch) addStatistics(verdicts []inputbuffer.PositionVerdict)\n```",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc9b7f9_2c0ab6ee",
+        "filename": "analysis/internal/changepoints/testvariantbranch/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-06T01:18:10Z",
+      "side": 1,
+      "message": "Related to the previous comment, do we need to treat duplicate runs differently here?",
+      "revId": "21a9f17a90abc9a6eeb75a643c2716e701c5caf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
