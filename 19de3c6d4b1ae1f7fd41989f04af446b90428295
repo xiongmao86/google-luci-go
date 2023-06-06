@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad5359b_1667ee3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-06T14:18:32Z",
+      "side": 1,
+      "message": "PTAL. The plan for CLs is:\n1. remove tokens (this one)\n2. move to tasks as pubsub handler\n3. add pubsub subscription validation against backend (via globalsettings)",
+      "revId": "19de3c6d4b1ae1f7fd41989f04af446b90428295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
