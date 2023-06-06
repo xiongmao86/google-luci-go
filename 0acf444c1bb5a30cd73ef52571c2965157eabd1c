@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0314c9ae_02466545",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-06T19:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57eadd1c_76b30bb8",
+      "range": {
+        "startLine": 754,
+        "startChar": 70,
+        "endLine": 754,
+        "endChar": 71
+      },
+      "revId": "0acf444c1bb5a30cd73ef52571c2965157eabd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "646faf70_27347b27",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-06T18:44:03Z",
       "side": 1,
       "message": "I think we should also delete this.\n\nI see you\u0027re using it in the cloud task. Could you create a new message in https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/defs/tasks.proto instead?",
+      "range": {
+        "startLine": 758,
+        "startChar": 8,
+        "endLine": 758,
+        "endChar": 30
+      },
+      "revId": "0acf444c1bb5a30cd73ef52571c2965157eabd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd09a04f_addabeca",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-06T19:13:24Z",
+      "side": 1,
+      "message": "sgtm! I moved it to there.",
+      "parentUuid": "646faf70_27347b27",
       "range": {
         "startLine": 758,
         "startChar": 8,
