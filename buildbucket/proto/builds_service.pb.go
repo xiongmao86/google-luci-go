@@ -1802,6 +1802,10 @@ func (x *RegisterBuildTaskResponse) GetUpdateBuildTaskToken() string {
 	return ""
 }
 
+// A request message sent by task backends as part of the payload to a
+// pubsub topic corresponding with that backend. Buildbucket handles these
+// pubsub messages with the UpdateBuildTask task.
+// Backends must use this proto when sending pubsub updates to buildbucket.
 type UpdateBuildTaskRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -2580,7 +2584,7 @@ var file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_rawDesc = [
 	0x03, 0xe0, 0x41, 0x02, 0x52, 0x07, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x49, 0x64, 0x12, 0x2d, 0x0a,
 	0x04, 0x74, 0x61, 0x73, 0x6b, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x14, 0x2e, 0x62, 0x75,
 	0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x2e, 0x76, 0x32, 0x2e, 0x54, 0x61, 0x73,
-	0x6b, 0x42, 0x03, 0xe0, 0x41, 0x02, 0x52, 0x04, 0x74, 0x61, 0x73, 0x6b, 0x32, 0xe3, 0x07, 0x0a,
+	0x6b, 0x42, 0x03, 0xe0, 0x41, 0x02, 0x52, 0x04, 0x74, 0x61, 0x73, 0x6b, 0x32, 0x90, 0x07, 0x0a,
 	0x06, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x73, 0x12, 0x44, 0x0a, 0x08, 0x47, 0x65, 0x74, 0x42, 0x75,
 	0x69, 0x6c, 0x64, 0x12, 0x1f, 0x2e, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65,
 	0x74, 0x2e, 0x76, 0x32, 0x2e, 0x47, 0x65, 0x74, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x52, 0x65, 0x71,
@@ -2637,17 +2641,11 @@ var file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_rawDesc = [
 	0x65, 0x72, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x54, 0x61, 0x73, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65,
 	0x73, 0x74, 0x1a, 0x29, 0x2e, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74,
 	0x2e, 0x76, 0x32, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x73, 0x74, 0x65, 0x72, 0x42, 0x75, 0x69, 0x6c,
-	0x64, 0x54, 0x61, 0x73, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12,
-	0x51, 0x0a, 0x0f, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x54, 0x61,
-	0x73, 0x6b, 0x12, 0x26, 0x2e, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74,
-	0x2e, 0x76, 0x32, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x54,
-	0x61, 0x73, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x14, 0x2e, 0x62, 0x75, 0x69,
-	0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x2e, 0x76, 0x32, 0x2e, 0x54, 0x61, 0x73, 0x6b,
-	0x22, 0x00, 0x42, 0x36, 0x5a, 0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75,
-	0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x62, 0x75, 0x69, 0x6c, 0x64,
-	0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x3b, 0x62, 0x75, 0x69,
-	0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74,
-	0x6f, 0x33,
+	0x64, 0x54, 0x61, 0x73, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x42,
+	0x36, 0x5a, 0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f,
+	0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63,
+	0x6b, 0x65, 0x74, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x3b, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62,
+	0x75, 0x63, 0x6b, 0x65, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -2785,21 +2783,19 @@ var file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_depIdxs = [
 	12, // 75: buildbucket.v2.Builds.GetBuildStatus:input_type -> buildbucket.v2.GetBuildStatusRequest
 	10, // 76: buildbucket.v2.Builds.StartBuild:input_type -> buildbucket.v2.StartBuildRequest
 	16, // 77: buildbucket.v2.Builds.RegisterBuildTask:input_type -> buildbucket.v2.RegisterBuildTaskRequest
-	18, // 78: buildbucket.v2.Builds.UpdateBuildTask:input_type -> buildbucket.v2.UpdateBuildTaskRequest
-	26, // 79: buildbucket.v2.Builds.GetBuild:output_type -> buildbucket.v2.Build
-	2,  // 80: buildbucket.v2.Builds.SearchBuilds:output_type -> buildbucket.v2.SearchBuildsResponse
-	26, // 81: buildbucket.v2.Builds.UpdateBuild:output_type -> buildbucket.v2.Build
-	26, // 82: buildbucket.v2.Builds.ScheduleBuild:output_type -> buildbucket.v2.Build
-	26, // 83: buildbucket.v2.Builds.CancelBuild:output_type -> buildbucket.v2.Build
-	4,  // 84: buildbucket.v2.Builds.Batch:output_type -> buildbucket.v2.BatchResponse
-	26, // 85: buildbucket.v2.Builds.CreateBuild:output_type -> buildbucket.v2.Build
-	26, // 86: buildbucket.v2.Builds.SynthesizeBuild:output_type -> buildbucket.v2.Build
-	26, // 87: buildbucket.v2.Builds.GetBuildStatus:output_type -> buildbucket.v2.Build
-	11, // 88: buildbucket.v2.Builds.StartBuild:output_type -> buildbucket.v2.StartBuildResponse
-	17, // 89: buildbucket.v2.Builds.RegisterBuildTask:output_type -> buildbucket.v2.RegisterBuildTaskResponse
-	39, // 90: buildbucket.v2.Builds.UpdateBuildTask:output_type -> buildbucket.v2.Task
-	79, // [79:91] is the sub-list for method output_type
-	67, // [67:79] is the sub-list for method input_type
+	26, // 78: buildbucket.v2.Builds.GetBuild:output_type -> buildbucket.v2.Build
+	2,  // 79: buildbucket.v2.Builds.SearchBuilds:output_type -> buildbucket.v2.SearchBuildsResponse
+	26, // 80: buildbucket.v2.Builds.UpdateBuild:output_type -> buildbucket.v2.Build
+	26, // 81: buildbucket.v2.Builds.ScheduleBuild:output_type -> buildbucket.v2.Build
+	26, // 82: buildbucket.v2.Builds.CancelBuild:output_type -> buildbucket.v2.Build
+	4,  // 83: buildbucket.v2.Builds.Batch:output_type -> buildbucket.v2.BatchResponse
+	26, // 84: buildbucket.v2.Builds.CreateBuild:output_type -> buildbucket.v2.Build
+	26, // 85: buildbucket.v2.Builds.SynthesizeBuild:output_type -> buildbucket.v2.Build
+	26, // 86: buildbucket.v2.Builds.GetBuildStatus:output_type -> buildbucket.v2.Build
+	11, // 87: buildbucket.v2.Builds.StartBuild:output_type -> buildbucket.v2.StartBuildResponse
+	17, // 88: buildbucket.v2.Builds.RegisterBuildTask:output_type -> buildbucket.v2.RegisterBuildTaskResponse
+	78, // [78:89] is the sub-list for method output_type
+	67, // [67:78] is the sub-list for method input_type
 	67, // [67:67] is the sub-list for extension type_name
 	67, // [67:67] is the sub-list for extension extendee
 	0,  // [0:67] is the sub-list for field type_name
@@ -3217,16 +3213,6 @@ type BuildsClient interface {
 	// REGISTER_TASK token generated by the server when it called RunTask
 	// on the backend.
 	RegisterBuildTask(ctx context.Context, in *RegisterBuildTaskRequest, opts ...grpc.CallOption) (*RegisterBuildTaskResponse, error)
-	// UpdateBuildTask allows the Backend to preemptively update the
-	// status of the task (e.g. if it knows that the task has crashed, etc.).
-	//
-	// RPC metadata must include "x-buildbucket-token" key with a TASK token
-	// returned by RegisterBuildTask.
-	//
-	// Buildbucket will validate this against the build ID supplied in
-	// the UpdateBuildTaskRequest and verify task ID in the request matches the
-	// task ID associated with the build.
-	UpdateBuildTask(ctx context.Context, in *UpdateBuildTaskRequest, opts ...grpc.CallOption) (*Task, error)
 }
 type buildsPRPCClient struct {
 	client *prpc.Client
@@ -3329,15 +3315,6 @@ func (c *buildsPRPCClient) StartBuild(ctx context.Context, in *StartBuildRequest
 func (c *buildsPRPCClient) RegisterBuildTask(ctx context.Context, in *RegisterBuildTaskRequest, opts ...grpc.CallOption) (*RegisterBuildTaskResponse, error) {
 	out := new(RegisterBuildTaskResponse)
 	err := c.client.Call(ctx, "buildbucket.v2.Builds", "RegisterBuildTask", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *buildsPRPCClient) UpdateBuildTask(ctx context.Context, in *UpdateBuildTaskRequest, opts ...grpc.CallOption) (*Task, error) {
-	out := new(Task)
-	err := c.client.Call(ctx, "buildbucket.v2.Builds", "UpdateBuildTask", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3451,15 +3428,6 @@ func (c *buildsClient) RegisterBuildTask(ctx context.Context, in *RegisterBuildT
 	return out, nil
 }
 
-func (c *buildsClient) UpdateBuildTask(ctx context.Context, in *UpdateBuildTaskRequest, opts ...grpc.CallOption) (*Task, error) {
-	out := new(Task)
-	err := c.cc.Invoke(ctx, "/buildbucket.v2.Builds/UpdateBuildTask", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // BuildsServer is the server API for Builds service.
 type BuildsServer interface {
 	// Gets a build.
@@ -3551,16 +3519,6 @@ type BuildsServer interface {
 	// REGISTER_TASK token generated by the server when it called RunTask
 	// on the backend.
 	RegisterBuildTask(context.Context, *RegisterBuildTaskRequest) (*RegisterBuildTaskResponse, error)
-	// UpdateBuildTask allows the Backend to preemptively update the
-	// status of the task (e.g. if it knows that the task has crashed, etc.).
-	//
-	// RPC metadata must include "x-buildbucket-token" key with a TASK token
-	// returned by RegisterBuildTask.
-	//
-	// Buildbucket will validate this against the build ID supplied in
-	// the UpdateBuildTaskRequest and verify task ID in the request matches the
-	// task ID associated with the build.
-	UpdateBuildTask(context.Context, *UpdateBuildTaskRequest) (*Task, error)
 }
 
 // UnimplementedBuildsServer can be embedded to have forward compatible implementations.
@@ -3599,9 +3557,6 @@ func (*UnimplementedBuildsServer) StartBuild(context.Context, *StartBuildRequest
 }
 func (*UnimplementedBuildsServer) RegisterBuildTask(context.Context, *RegisterBuildTaskRequest) (*RegisterBuildTaskResponse, error) {
 	return nil, status1.Errorf(codes.Unimplemented, "method RegisterBuildTask not implemented")
-}
-func (*UnimplementedBuildsServer) UpdateBuildTask(context.Context, *UpdateBuildTaskRequest) (*Task, error) {
-	return nil, status1.Errorf(codes.Unimplemented, "method UpdateBuildTask not implemented")
 }
 
 func RegisterBuildsServer(s prpc.Registrar, srv BuildsServer) {
@@ -3806,24 +3761,6 @@ func _Builds_RegisterBuildTask_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Builds_UpdateBuildTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateBuildTaskRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BuildsServer).UpdateBuildTask(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: "/buildbucket.v2.Builds/UpdateBuildTask",
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BuildsServer).UpdateBuildTask(ctx, req.(*UpdateBuildTaskRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 var _Builds_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "buildbucket.v2.Builds",
 	HandlerType: (*BuildsServer)(nil),
@@ -3871,10 +3808,6 @@ var _Builds_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RegisterBuildTask",
 			Handler:    _Builds_RegisterBuildTask_Handler,
-		},
-		{
-			MethodName: "UpdateBuildTask",
-			Handler:    _Builds_UpdateBuildTask_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
