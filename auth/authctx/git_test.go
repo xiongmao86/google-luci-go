@@ -55,6 +55,9 @@ func TestGitConfig(t *testing.T) {
 [core]
   deltaBaseCacheLimit = 2g
 
+[fetch]
+  uriprotocols = https
+
 [pack]
   packSizeLimit = 2g
 
@@ -97,6 +100,9 @@ func TestGitConfig(t *testing.T) {
   symlinks = false
   autocrlf = false
   filemode = false
+
+[fetch]
+  uriprotocols = https
 
 [pack]
   packSizeLimit = 2g
