@@ -247,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c4dec4_f787d186",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-07T06:19:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "000376d9_7200b490",
+      "range": {
+        "startLine": 333,
+        "startChar": 10,
+        "endLine": 333,
+        "endChar": 27
+      },
+      "revId": "4c7d8c4b57abf8f19ade220c656fdd1a3407f8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f62d021_9b21bfbf",

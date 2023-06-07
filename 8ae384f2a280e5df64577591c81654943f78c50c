@@ -22,6 +22,30 @@
       },
       "revId": "8ae384f2a280e5df64577591c81654943f78c50c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0fc806_f1e80895",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-07T06:19:48Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "9fe81696_15a00a13",
+      "range": {
+        "startLine": 317,
+        "startChar": 17,
+        "endLine": 317,
+        "endChar": 21
+      },
+      "revId": "8ae384f2a280e5df64577591c81654943f78c50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
