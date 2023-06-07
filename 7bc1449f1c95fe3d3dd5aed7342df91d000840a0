@@ -70,6 +70,30 @@
       },
       "revId": "7bc1449f1c95fe3d3dd5aed7342df91d000840a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abfda6b_3d19b12b",
+        "filename": "cv/internal/run/impl/handler/triggers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-07T17:37:56Z",
+      "side": 1,
+      "message": "\u003e\u003e the lifecycle of the Run should include getting the result (like submission) back to the developer\n\nSure, that\u0027s a good point. Finalizing also sounds good to me. Let\u0027s roll out a new release with this patchset, and think about this topic later.",
+      "parentUuid": "9f6fb1c0_555362c9",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "7bc1449f1c95fe3d3dd5aed7342df91d000840a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
