@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5188cc06_2ab71706",
+        "filename": "cv/internal/run/impl/handler/triggers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-07T17:07:20Z",
+      "side": 1,
+      "message": "actually, wouldn\u0027t it be better for the submit handler to set the status as failed?\nhttps://screenshot.googleplex.com/A5Pr5fwKdvKzGev",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "7bc1449f1c95fe3d3dd5aed7342df91d000840a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
