@@ -595,6 +595,7 @@ func verifyTestVariantAnalysis(ctx context.Context, partitionTime time.Time, cli
 			},
 		},
 	}
+
 	// Truncated to nearest hour.
 	hour := time.Unix(partitionTime.Unix()/3600*3600, 0)
 	// Use diff here to compare both protobuf and non-protobuf.
