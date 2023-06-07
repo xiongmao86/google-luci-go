@@ -62,6 +62,30 @@
       },
       "revId": "2a080ec3204b27fb3d58c69c3f8018c2296dc14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527ff4e1_a95745ee",
+        "filename": "cv/internal/run/impl/longops/reset_triggers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-07T22:59:42Z",
+      "side": 1,
+      "message": "Missing NOT 😂\n\n```\nIt\u0027d *NOT* have to be super detailed, but informative enough\nto distinguish between CV\u0027s own errors and Gerrit errors.\n```",
+      "parentUuid": "c2c95d0b_ac8d0537",
+      "range": {
+        "startLine": 280,
+        "startChar": 131,
+        "endLine": 280,
+        "endChar": 148
+      },
+      "revId": "2a080ec3204b27fb3d58c69c3f8018c2296dc14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
