@@ -39,6 +39,30 @@
       },
       "revId": "0427718ef64d777dc41e94a1a4975f75a5f436ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50109df_e282432a",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-07T16:24:26Z",
+      "side": 1,
+      "message": "Alternatively, we can add a metric field similar to [1] in gerrit/count metric. Then, we can track git operations for each of the task classes (aka requester) WDYT?\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/metrics/internal.go;l\u003d66",
+      "parentUuid": "61286672_0adba22f",
+      "range": {
+        "startLine": 168,
+        "startChar": 86,
+        "endLine": 168,
+        "endChar": 98
+      },
+      "revId": "0427718ef64d777dc41e94a1a4975f75a5f436ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
