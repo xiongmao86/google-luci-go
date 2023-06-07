@@ -46,6 +46,30 @@
       },
       "revId": "7bc1449f1c95fe3d3dd5aed7342df91d000840a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6fb1c0_555362c9",
+        "filename": "cv/internal/run/impl/handler/triggers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-07T17:33:21Z",
+      "side": 1,
+      "message": "I think conceptually, the lifecycle of the Run should include getting the result (like submission) back to the developer. From that angle, end the run as soon as submission failed doesn\u0027t sound right to me. Also, I don\u0027t think SUBMITTING is the optimal status here. Maybe, there should be a third status like FINALIZING?",
+      "parentUuid": "2cd87684_bfbfeb01",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "7bc1449f1c95fe3d3dd5aed7342df91d000840a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
