@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe836f4_691ca6e2",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-07T23:59:35Z",
+      "side": 1,
+      "message": "This feels like you are re-implementing the global tsmon metrics by setting `hostname \u003d \"global\"`, Letting multiple Appengine instances report metrics with the same identity was always troublesome in the past, and often confused Monarch with timestamps that don\u0027t make sense together.\n\nIf Appengine\u0027s overrun protection will ensure that there will always be at most a single Appengine instance serving cron requests at any given time, it should be fine to set hostname as [1]. Even if more than one Appengine instances process the cron requests back and forth, Mash can use GroupBy() to join the strings. Almost nobody would want to see the hostname in the graph output, anyways.\n\nI\u0027d rather avoid the risk of invalid_timestamps error with keeping the hostname value as it is. To cover the period where metrics are reported by canary and prod back and forth, Mash can use a group-by with proper reducer. (or go/mash-reference#union)\n\n---------------\nbtw, do you have a link to a doc about the overrun protection? I can only find the following.\n\nhttps://cloud.google.com/appengine/docs/standard/scheduling-jobs-with-cron-yaml#defining_the_cron_job_schedule\n\n```\nOnly a single instance of a job should run at any time. The Cron service is\ndesigned to provide \"at least once\" delivery; that is, if a job is scheduled,\nApp Engine sends the job request at least one time. In some rare circumstances,\nit is possible for multiple instances of the same job to be requested, therefore,\nyour request handler should be idempotent, and your code should ensure that there\nare no harmful side-effects if this occurs.\n```\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/server.go;l\u003d607",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 20
+      },
+      "revId": "7cb55ee215148007dbc1f9fb55654b9f23a0f509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ce2aef_7ce75fb7",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-07T23:59:35Z",
+      "side": 1,
+      "message": "You may know about this, but just in case, I\u0027m sharing this info.\n\nDS (or Firestore) recently added support for server-side counting, aka RunAggregationQuery().\nhttps://pkg.go.dev/cloud.google.com/go/datastore#Client.Count\n```\nfunc (*Client) Count\n...\nDeprecated. Use Client.RunAggregationQuery() instead.\n```\n\nEach time BB\u0027s monitor cron runs, the Appengine instance spends around 1m50s to execute the DS queries for the global metrics. I\u0027m sure cros:test_runner is responsible for 80% of the DS execution time.\n\nI recently played with the Run aggregation to measure how the cron could be more performative with the server-side counting, using the aggregation GQL, documented in https://cloud.google.com/datastore/docs/aggregation-queries. The GQL used in https://screenshot.googleplex.com/8je5gy4BMqyi7Wv is equivalent to [query] but for chromeos:test_runner only. Surprisingly, it takes only 2 or 3 secs to finish the query. \n\nYou may consider replacing this dsmapperlist with it later. A caveat is that you\u0027d have to know the field values in advance, because you\u0027d have to specify all the possible field combinations. Depending on the size of the input data, `select distinct pool, state from BotInfo` first, and then construct aggregation queries for each combination may result in much shorter execution time. https://crbug.com/1451651 was filed for BB.\n\n[query]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/metrics/builder.go;l\u003d171-174",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "7cb55ee215148007dbc1f9fb55654b9f23a0f509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81330db_bb0159e9",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-07T23:59:35Z",
+      "side": 1,
+      "message": "nit; Personally, I found it useful to track the elapsed time taken to compute the metric values. Consider adding it here, too.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/monitor/main.go;l\u003d74",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 58
+      },
+      "revId": "7cb55ee215148007dbc1f9fb55654b9f23a0f509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d81be4_a7bf8242",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-07T23:59:35Z",
+      "side": 1,
+      "message": "same here. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/monitor/main.go;l\u003d79",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 44
+      },
+      "revId": "7cb55ee215148007dbc1f9fb55654b9f23a0f509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ebbc119_513b6122",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-07T23:59:35Z",
+      "side": 1,
+      "message": "logging would be helpful for debugging?\n\n```\nlogging.Errorf(ctx, \"reportRBEBot: shardState :collect: json.Umarshal: %s\", err)\n```\n\nIt seems that https://pkg.go.dev/encoding/json#Unmarshal returns error only for nil, not-pointer, or invalid json input string. I\u0027d be curious in any of the error occurrences.",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 2
+      },
+      "revId": "7cb55ee215148007dbc1f9fb55654b9f23a0f509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
