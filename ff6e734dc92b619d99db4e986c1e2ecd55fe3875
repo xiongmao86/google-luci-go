@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca51bc1_eaf4a8bd",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-07T16:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d97062_b504e11c",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 30
+      },
+      "revId": "ff6e734dc92b619d99db4e986c1e2ecd55fe3875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff0db2f9_0782f0b1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-06T22:38:29Z",
       "side": 1,
       "message": "since this is now an internal info, I think we don\u0027t need to check the field behavior any more",
+      "range": {
+        "startLine": 135,
+        "startChar": 22,
+        "endLine": 135,
+        "endChar": 62
+      },
+      "revId": "ff6e734dc92b619d99db4e986c1e2ecd55fe3875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d147d7_df2017d4",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-07T16:30:48Z",
+      "side": 1,
+      "message": "removed the field behavior, but added a build_id check in the validation function to ensure that build_id was passed through.",
+      "parentUuid": "ff0db2f9_0782f0b1",
       "range": {
         "startLine": 135,
         "startChar": 22,
