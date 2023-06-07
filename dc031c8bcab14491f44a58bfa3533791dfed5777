@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59ee274_2caa3740",
+        "filename": "milo/ui/src/pages/test_history_page/test_history_page.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-07T02:13:49Z",
+      "side": 1,
+      "message": "that make sense. Thanks!",
+      "parentUuid": "4169d76f_e36eca4e",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 79
+      },
+      "revId": "dc031c8bcab14491f44a58bfa3533791dfed5777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5b7b046_051bba0d",
@@ -85,6 +109,30 @@
       "writtenOn": "2023-06-06T07:54:22Z",
       "side": 1,
       "message": "nit: extra space.\nyou can also install eslint extension on your code editor.\nthat should help you fix this automatically.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 4
+      },
+      "revId": "dc031c8bcab14491f44a58bfa3533791dfed5777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020a1251_f4517b52",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.test.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-07T02:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5b7b046_051bba0d",
       "range": {
         "startLine": 119,
         "startChar": 0,
