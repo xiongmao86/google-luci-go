@@ -324,6 +324,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(len(tvbs), ShouldEqual, 2)
 
+		So(tvbs[0].LastUpdated, ShouldNotEqual, 0)
 		// Use diff here to compare both protobuf and non-protobuf.
 		diff := cmp.Diff(tvbs[0], &tvbr.TestVariantBranch{
 			Project:     "chromium",
@@ -360,9 +361,11 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
 				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
 			},
+			LastUpdated: tvbs[0].LastUpdated,
 		}, cmp.Comparer(proto.Equal))
 		So(diff, ShouldEqual, "")
 
+		So(tvbs[1].LastUpdated, ShouldNotEqual, 0)
 		diff = cmp.Diff(tvbs[1], &tvbr.TestVariantBranch{
 			Project:     "chromium",
 			TestID:      "test_2",
@@ -406,6 +409,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
 				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
 			},
+			LastUpdated: tvbs[1].LastUpdated,
 		}, cmp.Comparer(proto.Equal))
 		So(diff, ShouldEqual, "")
 
@@ -514,6 +518,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			}
 		}
 
+		So(tvb.LastUpdated, ShouldNotEqual, 0)
 		// Use diff here to compare both protobuf and non-protobuf.
 		diff := cmp.Diff(tvb, &tvbr.TestVariantBranch{
 			Project:     "chromium",
@@ -573,6 +578,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			Statistics: &cpb.Statistics{
 				HourlyBuckets: expectedBuckets,
 			},
+			LastUpdated: tvb.LastUpdated,
 		}, cmp.Comparer(proto.Equal))
 		So(diff, ShouldEqual, "")
 		So(len(client.Insertions), ShouldEqual, 1)

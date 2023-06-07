@@ -26,7 +26,7 @@ func FetchTestVariantBranches(ctx context.Context) ([]*tvbr.TestVariantBranch, e
 	st := spanner.NewStatement(`
 			SELECT
 				Project, TestId, VariantHash, RefHash, Variant, SourceRef,
-				HotInputBuffer, ColdInputBuffer, FinalizingSegment, FinalizedSegments, Statistics
+				HotInputBuffer, ColdInputBuffer, FinalizingSegment, FinalizedSegments, Statistics, LastUpdated
 			FROM TestVariantBranch
 			ORDER BY TestId
 		`)

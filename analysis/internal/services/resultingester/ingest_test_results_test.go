@@ -595,6 +595,9 @@ func verifyTestVariantAnalysis(ctx context.Context, partitionTime time.Time, cli
 			},
 		},
 	}
+	// Verify that the last updated time is set.
+	So(tvbs[0].LastUpdated.Unix(), ShouldNotEqual, 0)
+
 	// Truncated to nearest hour.
 	hour := time.Unix(partitionTime.Unix()/3600*3600, 0)
 	// Use diff here to compare both protobuf and non-protobuf.
@@ -627,6 +630,8 @@ func verifyTestVariantAnalysis(ctx context.Context, partitionTime time.Time, cli
 				Verdicts: []inputbuffer.PositionVerdict{},
 			},
 		},
+		// We don't verify the value of it, just verify that it is set.
+		LastUpdated: tvbs[0].LastUpdated,
 	}, cmp.Comparer(proto.Equal))
 	So(diff, ShouldEqual, "")
 

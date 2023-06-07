@@ -16,20 +16,35 @@
 package testvariantbranch
 
 import (
+	"context"
 	"sort"
+	"time"
 
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 	cpb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
-// StatisticsRetentionDays is the number of days to keep statistics about
-// evicted verdicts. See Statistics proto for more.
-//
-// This is a minimum period driven by functional and operational requirements,
-// our deletion logic will tend to keep retain data for longer (but this is
-// OK as it is not user data).
-const StatisticsRetentionDays = 11
+const (
+	// Each test variant branch retains at most 100 finalized segments.
+	maxFinalizedSegmentsToRetain = 100
+
+	// We only retain finalized segments for the last 5 years.
+	// For simplicity, we consider a year has 365 days.
+	// The retaining period is calculated from the last updated time of the
+	// test variant branch (the Spanner commit timestamp). It means we may
+	// over-retain some finalized segments, but it will help with predictability
+	// and testability of the system.
+	maxHoursToRetain = 5 * 365 * 24
+
+	// StatisticsRetentionDays is the number of days to keep statistics about
+	// evicted verdicts. See Statistics proto for more.
+	//
+	// This is a minimum period driven by functional and operational requirements,
+	// our deletion logic will tend to keep retain data for longer (but this is
+	// OK as it is not user data).
+	StatisticsRetentionDays = 11
+)
 
 // TestVariantBranch represents one row in the TestVariantBranch spanner table.
 // See go/luci-test-variant-analysis-design for details.
@@ -62,6 +77,10 @@ type TestVariantBranch struct {
 	IsStatisticsDirty bool
 	// Statistics about verdicts which have been evicted from the input buffer.
 	Statistics *cpb.Statistics
+	// The Spanner commit timestamp this row was last updated.
+	// The value of this field is read from Spanner, it value is never
+	// written into Spanner
+	LastUpdated time.Time
 }
 
 // InsertToInputBuffer inserts data of a new test variant into the input
@@ -165,6 +184,39 @@ func (tvb *TestVariantBranch) verifyOutputBuffer() {
 	if finalizedSegments[l-1].EndPosition >= tvb.FinalizingSegment.StartPosition {
 		panic("finalizing segment should be older than finalized segments")
 	}
+}
+
+// The following retention policy applies to finalized segments:
+//   - At most 100 finalized segments can be stored.
+//   - Finalized segments are retained for 5 years from when they closed.
+//
+// The retention policy to delete test variant branches without
+// test results in 90 days will be enforced with a cron job.
+func (tvb *TestVariantBranch) ApplyRetentionPolicyForFinalizedSegments(ctx context.Context) {
+	finalizedSegments := tvb.FinalizedSegments.GetSegments()
+	if len(finalizedSegments) == 0 {
+		return
+	}
+
+	// Finalized segments are ordered by commit position (lowest first),
+	// not hour.
+	// Therefore, in theory (although it's rare), a later segment may have
+	// smaller end_hour than an earlier segment.
+	retainedFinalizedSegments := []*cpb.Segment{}
+	for _, segment := range finalizedSegments {
+		if segment.EndHour.AsTime().Add(-time.Hour*maxHoursToRetain).Unix() > tvb.LastUpdated.Unix() {
+			retainedFinalizedSegments = append(retainedFinalizedSegments, segment)
+		}
+	}
+
+	if len(retainedFinalizedSegments) > maxFinalizedSegmentsToRetain {
+		retainedFinalizedSegments = retainedFinalizedSegments[len(retainedFinalizedSegments)-maxFinalizedSegmentsToRetain:]
+	}
+
+	if len(retainedFinalizedSegments) < len(finalizedSegments) {
+		tvb.IsFinalizedSegmentsDirty = true
+	}
+	tvb.FinalizedSegments.Segments = retainedFinalizedSegments
 }
 
 // combineSegment combines the finalizing segment from the output buffer with

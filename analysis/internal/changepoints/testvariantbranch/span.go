@@ -56,7 +56,7 @@ func ReadTestVariantBranches(ctx context.Context, tvbks []TestVariantBranchKey) 
 	keyset := spanner.KeySetFromKeys(keys...)
 	cols := []string{
 		"Project", "TestId", "VariantHash", "RefHash", "Variant", "SourceRef",
-		"HotInputBuffer", "ColdInputBuffer", "FinalizingSegment", "FinalizedSegments", "Statistics",
+		"HotInputBuffer", "ColdInputBuffer", "FinalizingSegment", "FinalizedSegments", "Statistics", "LastUpdated",
 	}
 	err := span.Read(ctx, "TestVariantBranch", keyset, cols).Do(
 		func(row *spanner.Row) error {
@@ -101,7 +101,7 @@ func SpannerRowToTestVariantBranch(row *spanner.Row) (*TestVariantBranch, error)
 	var statistics []byte
 
 	err := b.FromSpanner(row, &tvb.Project, &tvb.TestID, &tvb.VariantHash, &tvb.RefHash, &tvb.Variant,
-		&sourceRef, &hotBuffer, &coldBuffer, &finalizingSegment, &finalizedSegments, &statistics)
+		&sourceRef, &hotBuffer, &coldBuffer, &finalizingSegment, &finalizedSegments, &statistics, &tvb.LastUpdated)
 	if err != nil {
 		return nil, errors.Annotate(err, "read values from spanner").Err()
 	}

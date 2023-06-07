@@ -132,24 +132,30 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 		tvb1.IsNew = false
 		// After decoding, cold buffer should be empty.
 		tvb1.InputBuffer.ColdBuffer = inputbuffer.History{Verdicts: []inputbuffer.PositionVerdict{}}
+		// We don't verify the value of LastUpdated, just make sure it is set.
+		tvb1.LastUpdated = tvbs[0].LastUpdated
 		// Compare the protobuf separately, as ShouldResemble does not work.
 		sourceRef1 := tvbs[0].SourceRef
 		sourceRef2 := tvb1.SourceRef
 		tvbs[0].SourceRef = nil
 		tvb1.SourceRef = nil
 
+		So(tvbs[0].LastUpdated.Unix(), ShouldNotEqual, 0)
 		So(tvbs[0], ShouldResemble, tvb1)
 		So(tvbs[1], ShouldBeNil)
 		So(sourceRef1, ShouldResembleProto, sourceRef2)
 
 		tvb3.IsNew = false
 		tvb3.InputBuffer.ColdBuffer = inputbuffer.History{Verdicts: []inputbuffer.PositionVerdict{}}
+		// We don't verify the value of LastUpdated, just make sure it is set.
+		tvb3.LastUpdated = tvbs[2].LastUpdated
 		// Compare the protobuf separately, as ShouldResemble does not work.
 		sourceRef1 = tvbs[2].SourceRef
 		sourceRef2 = tvb3.SourceRef
 		tvbs[2].SourceRef = nil
 		tvb3.SourceRef = nil
 
+		So(tvbs[2].LastUpdated.Unix(), ShouldNotEqual, 0)
 		So(tvbs[2], ShouldResemble, tvb3)
 		So(sourceRef1, ShouldResembleProto, sourceRef2)
 	})
@@ -306,6 +312,9 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 		tvb.IsFinalizingSegmentDirty = false
 		tvb.IsStatisticsDirty = false
 
+		// We don't verify the value of LastUpdated, just make sure it is set.
+		tvb.LastUpdated = tvbs[0].LastUpdated
+
 		// Captures finalizing segment in separate variables.
 		finalizingSegment1 := tvb.FinalizingSegment
 		finalizingSegment2 := tvbs[0].FinalizingSegment
@@ -330,6 +339,7 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 		tvb.SourceRef = nil
 		tvbs[0].SourceRef = nil
 
+		So(tvbs[0].LastUpdated, ShouldNotEqual, 0)
 		So(tvbs[0], ShouldResemble, tvb)
 		So(finalizingSegment1, ShouldResembleProto, finalizingSegment2)
 		So(finalizedSegments1, ShouldResembleProto, finalizedSegments2)
