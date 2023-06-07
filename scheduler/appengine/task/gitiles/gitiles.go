@@ -310,20 +310,25 @@ func (m TaskManager) emitTriggersRefAtATime(c context.Context, ctl task.Controll
 		return 0, err
 	}
 	for i, ref := range sortedRefs {
-		commits, _, err := refs.newCommits(c, ctl, g, ref, maxCommitsPerRefUpdate, pathFilter)
+		commits, old, new, _, err := refs.newCommits(c, ctl, g, ref, maxCommitsPerRefUpdate, pathFilter)
 		if err != nil {
 			// This ref counts as not yet examined.
 			return len(sortedRefs) - i, err
 		}
+		commitChangesMap := refs.getSubmoduleRevChanges(old, new) // Diff current repo
+		commits = extend(commits, submoduleCommits)
 		for i := range commits {
 			// commit[0] is latest, so emit triggers in reverse order of commits.
 			commit := commits[len(commits)-i-1]
-
 			if pathFilter.active() && !pathFilter.isInteresting(commit.TreeDiff) {
-				ctl.DebugLog("skipping commit %q on %q because didn't match path filters", commit.Id, ref)
-				continue
+				submoduleCommits := getSubmoduleCommits(c, ctl, path, commitChangesMap)
+				for i, _ := range submoduleCommits {
+					submoduleCommit := submoduleCommits[len(submoduleCommits)-i-1]
+					if !pathFilter.isInteresting(subCOmmit.TreeDiff) {
+						ctl.DebugLog("skipping commit %q on %q because didn't match path filters", commit.Id, ref)
+					}
+				}
 			}
-
 			ctl.EmitTrigger(c, &internal.Trigger{
 				Id:           fmt.Sprintf("%s/+/%s@%s", cfg.Repo, ref, commit.Id),
 				Created:      commit.Committer.Time,
@@ -345,6 +350,46 @@ func (m TaskManager) emitTriggersRefAtATime(c context.Context, ctl task.Controll
 		}
 	}
 	return 0, nil
+}
+
+func getSubmoduleCommits(c context.Context, ctl task.ControllerReadOnly, path string) (commits []Commit) {
+	commitChangesMap := refs.getCommitChanges(old, new) // Diff current repo
+	submoduleCommits = []Commit
+	for i, commit := range commits {
+		diff := commit.TreeDiff
+		if diff.getOldMode() == "gitlink" || diff.getNewMode() == "gitlink" {
+			submodulePath = diff.GetNewPath() || diff.GetOldPath()
+			oldRev, newRev := commitChangesMap[submodulePath]
+			client = newClient()
+			if diff.GetType() == git.Commit_TreeDiff_MODIFY {
+				commits, err := gitiles.PagingLog(c, client, &gitilespb.LogRequest{
+					Project:            client.project,
+					Committish:         hashDiffs[path].new,
+					ExcludeAncestorsOf: hasDiffs[path].old, // empty if ref is new, but then maxCommits is 1.
+					PageSize:           int32(subPathSet.maxCommits),
+					TreeDiff:           true,
+				}, maxCommits)
+				if err != nil {
+					ctl.DebugLog()
+					continue
+				}
+			} else {
+				// add/remove/rename
+				// Get tree at new or old Rev
+				//
+			}
+			for i, c := range commits {
+				if c.TreeDiff.GetOldPath() {
+					c.TreeDiff.OldPath = submodulePath + c.TreeDiff.OldPath
+				}
+				if c.TreeDiff.GetNewPath() {
+					c.TreeDiff.NewPath = submodulePath + c.TreeDiff.NewPath
+				}
+			}
+			submoduleCommits = extend(submoduleCommits, commits)
+		}
+	}
+
 }
 
 func (m TaskManager) getGitilesClient(c context.Context, ctl task.ControllerReadOnly, cfg *messages.GitilesTask) (*gitilesClient, error) {
@@ -400,6 +445,8 @@ func (s *refsState) pruneKnown(ctl task.Controller) {
 	}
 }
 
+//func (s *refsState)
+
 func (s *refsState) sortedCurrentRefNames() []string {
 	sortedRefs := make([]string, 0, len(s.current))
 	for ref := range s.current {
@@ -414,7 +461,7 @@ func (s *refsState) sortedCurrentRefNames() []string {
 // If ref is new, returns only ref's HEAD,
 // For updated refs, at most maxCommits of gitiles.Log(new..old)
 func (s *refsState) newCommits(c context.Context, ctl task.Controller, g *gitilesClient, ref string, maxCommits int, pathFilter pathFilter) (
-	commits []*git.Commit, newRef bool, err error) {
+	commits []*git.Commit, oldHead string, newHead string, newRef bool, err error) {
 	newHead := s.current[ref]
 	oldHead, existed := s.known[ref]
 	switch {
@@ -541,6 +588,18 @@ func (p *pathFilter) active() bool {
 // isInteresting decides whether commit is interesting according to pathFilter
 // based on which files were touched in commits.
 func (p *pathFilter) isInteresting(diff []*git.Commit_TreeDiff) (skip bool) {
+	for _, d := range diff {
+		// If this diff concerns a gitlink
+		if d.GetNewMode() == 57344 || d.GetOldMode() == 57344 {
+			// what if it's a rename AND modify?
+			oldSubHash, newSubHash := getCommitChanges(oldC, newC)
+			// if added, subpath will not trigger build
+			// if removed, subpath will not trigger build
+			// if rename ?? (could expand, but do gitlink renames show up as renames?)
+			// if modify path (e.g. modify commit), expand tree
+			// get newcommits and extend diff array
+		}
+	}
 	isInterestingPath := func(path string) bool {
 		switch {
 		case path == "":
