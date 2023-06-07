@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16e3346_4a215586",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-07T21:30:33Z",
+      "side": 1,
+      "message": "Maybe in a follow-up CL, but I think very likely you\u0027ll need to change the function signature to be something like https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/swarming.go;l\u003d149;drc\u003dc93345dbb9250c0945ec957ec4edb5f88b97a045 since you\u0027ll need to unpack the pubsub message.\n\nI mean you may need to do something like:\nfunc UpdateBuildTask(ctx context.Context, body io.Reader) error {\n  // unpack the pubsub message\n  updateBuildTaskImpl(ctx, buildID, task)\n}\n\nfunc updateBuildTaskImpl(ctx context.Context, buildID int64, task *pb.Task) error {\n ...\n}",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 20
+      },
+      "revId": "1a06fd33b76737712a8bbb355365808d7d4bf671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

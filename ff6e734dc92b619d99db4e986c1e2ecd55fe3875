@@ -50,6 +50,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7595cbfe_beb530ef",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-07T21:30:33Z",
+      "side": 1,
+      "message": "Sorry for the back and force comments... \n\nNow I think more about this, I think we should move this message to buildbucket/proto/, since it should be the pubsub message data schema that all backends use.",
+      "revId": "ff6e734dc92b619d99db4e986c1e2ecd55fe3875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff0db2f9_0782f0b1",
         "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
         "patchSetId": 6
