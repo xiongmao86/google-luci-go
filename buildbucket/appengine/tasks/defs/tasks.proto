@@ -8,7 +8,8 @@ package taskdefs;
 
 option go_package = "go.chromium.org/luci/buildbucket/appengine/tasks/defs;taskdefs";
 
-import  "go.chromium.org/luci/buildbucket/proto/project_config.proto";
+import "go.chromium.org/luci/buildbucket/proto/project_config.proto";
+import "go.chromium.org/luci/buildbucket/proto/task.proto";
 
 // A task to cancel a Swarming task in Python.
 message CancelSwarmingTask {
@@ -122,4 +123,16 @@ message NotifyPubSubGoProxy {
 
   // The project that the build belongs to.
   string project = 2;
+}
+
+// A message sent by task backends as part of the payload to a
+// pubsub topic corresponding with that backend. Buildbucket handles these
+// pubsub messages with the UpdateBuildTask task.
+// Backends must use this proto when sending pubsub updates to buildbucket.
+message UpdateBuildTask {
+  // A build ID.
+  string build_id = 1;
+
+  // Task
+  buildbucket.v2.Task task = 2;
 }
