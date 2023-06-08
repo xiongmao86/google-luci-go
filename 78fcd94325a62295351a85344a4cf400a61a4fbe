@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7662f86f_bf5f8e68",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T07:00:33Z",
+      "side": 1,
+      "message": "I think I prefer keeping it as-is because:\n- The output buffer only updates when we removed a finalized segment, which can only happen after a finalized segment reaches 5 year old, or we got more than 100 segments (in this case, the UpdateOutputBuffer write needs to happen anyway). Both events should be quite rare, so I don\u0027t think we are saving much with the output buffer update.\n- The code is cleaner, since we don\u0027t need to pass the ingestion time around.\n- The testing code is easier/shorter too, and there is less test code, because we don\u0027t need to set up for an eviction to occur to test the retention.",
+      "parentUuid": "7ea14a0e_e08ce1bd",
+      "revId": "78fcd94325a62295351a85344a4cf400a61a4fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e29abe5_1f3016b1",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-08T06:34:47Z",
       "side": 1,
       "message": "tiny nit: https://pkg.go.dev/time#Time.After for comparing timestamps is a little cleaner than comparing their Unix timestamps.",
+      "range": {
+        "startLine": 209,
+        "startChar": 61,
+        "endLine": 209,
+        "endChar": 86
+      },
+      "revId": "78fcd94325a62295351a85344a4cf400a61a4fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712e575e_6d4f9ea2",
+        "filename": "analysis/internal/changepoints/testvariantbranch/test_variant_branch.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T07:00:33Z",
+      "side": 1,
+      "message": "Changed to After()",
+      "parentUuid": "5e29abe5_1f3016b1",
       "range": {
         "startLine": 209,
         "startChar": 61,
