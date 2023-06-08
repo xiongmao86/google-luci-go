@@ -70,4 +70,8 @@ message BuildTaskUpdate {
 
   // Task
   Task task = 2;
+
+  // Message id of the pubsub message that sent this request.
+  // This should not be set by the sender and will be set by buildbucket.
+  string msg_id = 3;
 }

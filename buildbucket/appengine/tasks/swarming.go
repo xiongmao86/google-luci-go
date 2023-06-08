@@ -84,6 +84,16 @@ type notification struct {
 	*userdata
 }
 
+// pubsubMsg captures all the fields from a pubsub push message.
+// See https://cloud.google.com/pubsub/docs/push#receive_push.
+type pubsubMsg struct {
+	Message struct {
+		Attributes map[string]string `json:"attributes,omitempty"`
+		Data       string            `json:"data,omitempty"`
+		MessageID  string            `json:"messageId,omitempty"`
+	} `json:"message"`
+}
+
 // SyncBuild synchronizes the build with Swarming.
 // If the swarming task does not exist yet, creates it.
 // Otherwise, updates the build state to match swarming task state.
@@ -255,15 +265,7 @@ func unpackMsg(ctx context.Context, body io.Reader) (*notification, error) {
 		return nil, errors.Annotate(err, "failed to read the request body").Tag(transient.Tag).Err()
 	}
 
-	// process pubsub message
-	// See https://cloud.google.com/pubsub/docs/push#receive_push
-	var msg struct {
-		Message struct {
-			Attributes map[string]string `json:"attributes,omitempty"`
-			Data       string            `json:"data,omitempty"`
-			MessageID  string            `json:"messageId,omitempty"`
-		} `json:"message"`
-	}
+	var msg pubsubMsg
 	if err := json.Unmarshal(blob, &msg); err != nil {
 		return nil, errors.Annotate(err, "failed to unmarshal swarming PubSub message").Err()
 	}
