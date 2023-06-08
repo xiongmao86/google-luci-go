@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e1847b7_476f33df",
+        "filename": "analysis/internal/changepoints/testvariantbranch/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-08T01:49:01Z",
+      "side": 1,
+      "message": "Did we consider modifying the Spanner schema to add a TTL?\n\nhttps://cloud.google.com/spanner/docs/ttl/working-with-ttl\n\ni.e.\nROW DELETION POLICY (OLDER_THAN(LastUpdated, INTERVAL 90 DAY));\n?",
+      "revId": "dd5979457d0e2e7311e15526c0c8d66160bf8b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
