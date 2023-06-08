@@ -36,7 +36,7 @@ func VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAft
 	}
 	result := make([]PositionVerdict, 0, len(total))
 	for i := range total {
-		// From top to bottom, these are increasingly restrictive.
+		// From top to bottom, these are increasingly restricti ve.
 		totalCount := total[i]                          // Total number of test runs in this verdict.
 		hasUnexpectedCount := hasUnexpected[i]          // How many of those test runs had at least one unexpected result.
 		retriedCount := retried[i]                      // As above, plus at least two results in total.
