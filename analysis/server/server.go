@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/bugs/buganizer"
 	"go.chromium.org/luci/analysis/internal/bugs/updater"
 	cpbq "go.chromium.org/luci/analysis/internal/changepoints/bqexporter"
+	tvbr "go.chromium.org/luci/analysis/internal/changepoints/testvariantbranch"
 	"go.chromium.org/luci/analysis/internal/clustering/reclustering/orchestrator"
 	"go.chromium.org/luci/analysis/internal/clustering/rules"
 	"go.chromium.org/luci/analysis/internal/config"
@@ -122,6 +123,9 @@ func Main(init func(srv *luciserver.Server) error) {
 		})
 		cron.RegisterHandler("merge-test-variant-branches", func(ctx context.Context) error {
 			return cpbq.MergeTables(ctx, srv.Options.CloudProject)
+		})
+		cron.RegisterHandler("purge-test-variant-branches", func(ctx context.Context) error {
+			return tvbr.Purge(ctx)
 		})
 
 		// Pub/Sub subscription endpoints.

@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/span"
 )
 
@@ -218,4 +219,19 @@ func (tvb *TestVariantBranch) ToMutation() (*spanner.Mutation, error) {
 		return spanner.Insert("TestVariantBranch", cols, values), nil
 	}
 	return spanner.Update("TestVariantBranch", cols, values), nil
+}
+
+// Purge deletes test variant branches which do not have results
+// in the last 90 days.
+func Purge(ctx context.Context) error {
+	st := spanner.NewStatement(`
+		DELETE FROM TestVariantBranch
+		WHERE LastUpdated < TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 90 DAY)
+	`)
+	count, err := span.PartitionedUpdate(ctx, st)
+	if err != nil {
+		return errors.Annotate(err, "purge").Err()
+	}
+	logging.Infof(ctx, "Delete %d old test variant branches", count)
+	return nil
 }

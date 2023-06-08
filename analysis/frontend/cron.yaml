@@ -54,3 +54,6 @@ cron:
 - description: "Merge Bigquery data from test_variant_segment_updates table to test_variant_segments table."
   url: /internal/cron/merge-test-variant-branches
   schedule: every 10 minutes synchronized
+- description: "Purge test variant branches which do not have test results in the last 90 days from Spanner."
+  url: /internal/cron/purge-test-variant-branches
+  schedule: every 1 hours synchronized
