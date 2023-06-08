@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba4bc29_098f2f05",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-08T18:15:55Z",
+      "side": 1,
+      "message": "ok I moved it to `buildbucket/proto/task.proto`",
+      "parentUuid": "7595cbfe_beb530ef",
+      "revId": "ff6e734dc92b619d99db4e986c1e2ecd55fe3875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff0db2f9_0782f0b1",

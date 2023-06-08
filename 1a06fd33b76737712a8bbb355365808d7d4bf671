@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ece1b1_6fef0b22",
+        "filename": "buildbucket/appengine/common/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-08T18:15:55Z",
+      "side": 1,
+      "message": "This is not possible because that would introduce a cyclical import between \n\n`go.chromium.org/luci/buildbucket/appengine/internal/perm`\nand\n`go.chromium.org/luci/buildbucket/appengine/model`",
+      "parentUuid": "c3376d36_0c37876a",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "1a06fd33b76737712a8bbb355365808d7d4bf671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aed1756f_c12291dd",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-08T00:04:27Z",
       "side": 1,
       "message": "And I think this can be moved to https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/buildtoken/buildtoken_test.go instead.\n\nAnd https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/buildtoken/buildtoken_test.go;l\u003d45-49 can be merged.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "1a06fd33b76737712a8bbb355365808d7d4bf671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72069d40_2cc4b4e7",
+        "filename": "buildbucket/appengine/common/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-08T18:15:55Z",
+      "side": 1,
+      "message": "I am leaving this function alone (leaving it in rpc/common_test.go) since we actually dont need it to test UpdateBuildTask in tasks.",
+      "parentUuid": "aed1756f_c12291dd",
       "range": {
         "startLine": 44,
         "startChar": 5,
