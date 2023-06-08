@@ -70,4 +70,7 @@ message BuildTaskUpdate {
 
   // Task
   Task task = 2;
+
+  // Message id of the pubsub message that sent this request.
+  string msg_id = 3;
 }

@@ -15,10 +15,15 @@
 package tasks
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
+	"encoding/json"
+	"io"
 	"strconv"
 	"testing"
 
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/common/clock/testclock"
@@ -26,6 +31,9 @@ import (
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/caching"
+	"go.chromium.org/luci/server/caching/cachingtest"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -356,12 +364,6 @@ func TestUpdateBuildTask(t *testing.T) {
 
 		t0 := testclock.TestRecentTimeUTC
 
-		// Helper function to call UpdateBuild.
-		updateBuildTask := func(ctx context.Context, req *pb.BuildTaskUpdate) error {
-			_, err := UpdateBuildTask(ctx, req)
-			return err
-		}
-
 		// Create and save a sample build in the datastore.
 		build := &model.Build{
 			ID: 1,
@@ -476,4 +478,112 @@ func TestUpdateTaskEntity(t *testing.T) {
 			So(err, ShouldBeError)
 		})
 	})
+}
+
+func TestUpdateBuildTaskPubSub(t *testing.T) {
+	t.Parallel()
+
+	Convey("pubsub handler", t, func() {
+		ctx := memory.Use(context.Background())
+		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
+
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+		ctx, _ = tsmon.WithDummyInMemory(ctx)
+		ctx = txndefer.FilterRDS(ctx)
+		ctx, _ = tq.TestingContext(ctx, nil)
+		ctx = cachingtest.WithGlobalCache(ctx, map[string]caching.BlobCache{
+			"update-build-task-pubsub-msg-id": cachingtest.NewBlobCache(),
+		})
+
+		t0 := testclock.TestRecentTimeUTC
+
+		// Create and save a sample build in the datastore.
+		build := &model.Build{
+			ID: 1,
+			Proto: &pb.Build{
+				Id: 1,
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Status: pb.Status_SCHEDULED,
+			},
+			CreateTime: t0,
+		}
+		bk := datastore.KeyForObj(ctx, build)
+		infra := &model.BuildInfra{
+			Build: bk,
+			Proto: &pb.BuildInfra{
+				Buildbucket: &pb.BuildInfra_Buildbucket{
+					Hostname: "bbhost",
+					Agent: &pb.BuildInfra_Buildbucket_Agent{
+						Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+							Data: map[string]*pb.InputDataRef{},
+						},
+					},
+				},
+				Backend: &pb.BuildInfra_Backend{
+					Task: &pb.Task{
+						Id: &pb.TaskID{
+							Id:     "one",
+							Target: "swarming",
+						},
+						Status: pb.Status_SCHEDULED,
+					},
+				},
+			},
+		}
+		So(datastore.Put(ctx, build, infra), ShouldBeNil)
+
+		Convey("pubsub message", func() {
+			req := &pb.BuildTaskUpdate{
+				BuildId: "1",
+				Task: &pb.Task{
+					Status: pb.Status_STARTED,
+					Id: &pb.TaskID{
+						Id:     "one",
+						Target: "swarming",
+					},
+				},
+			}
+			Convey("ok", func() {
+				body := makeUpdateBuildTaskPubsubMsg(req, "msg_id_1")
+				So(UpdateBuildTask(ctx, body), ShouldBeRPCOK)
+
+				expectedBuild := &model.BuildInfra{Build: datastore.KeyForObj(ctx, &model.Build{ID: 1})}
+				So(datastore.Get(ctx, expectedBuild), ShouldBeNil)
+				So(expectedBuild.Proto.Backend.Task.Status, ShouldEqual, pb.Status_STARTED)
+			})
+
+			// Convey("ok", func() {
+			// 	body := makeUpdateBuildTaskPubsubMsg(req, "msg_id_1")
+			// 	So(UpdateBuildTask(ctx, body), ShouldBeRPCOK)
+
+			// 	expectedBuild := &model.BuildInfra{Build: datastore.KeyForObj(ctx, &model.Build{ID: 1})}
+			// 	So(datastore.Get(ctx, expectedBuild), ShouldBeNil)
+			// 	So(expectedBuild.Proto.Backend.Task.Status, ShouldEqual, pb.Status_STARTED)
+			// })
+		})
+	})
+}
+
+func makeUpdateBuildTaskPubsubMsg(req *pb.BuildTaskUpdate, msgID string) io.Reader {
+	req.MsgId = msgID
+	data, err := proto.Marshal(req)
+	if err != nil {
+		return nil
+	}
+	msg := struct {
+		Message struct {
+			Data      string
+			MessageID string
+		}
+	}{struct {
+		Data      string
+		MessageID string
+	}{Data: base64.StdEncoding.EncodeToString(data), MessageID: msgID}}
+	jmsg, _ := json.Marshal(msg)
+	return bytes.NewReader(jmsg)
 }
