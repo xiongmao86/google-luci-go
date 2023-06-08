@@ -18,6 +18,7 @@ import (
 	"context"
 	"fmt"
 	"net/url"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strings"
@@ -59,6 +60,13 @@ const defaultMaxTriggersPerInvocation = 100
 // Must be smaller than defaultMaxTriggersPerInvocation, else these many
 // triggers could be emitted.
 const defaultMaxCommitsPerRefUpdate = 50
+
+// submoduleReTemplate is a template for matching a submodule entry in a .gitmodules file.
+// Must first be formatted twice with the path of the submodule.
+const submoduleReTemplatet = `\[submodule "%s"\](?:(?:\n\tpath = %s)|(?:\n\tbranch = \S+)){0,2}\n\turl = (?P<url>[a-z0-9:/\._]+)`
+
+// GitLinkFileMode is the file mode code for gitlink files.
+const GitLinkFileMode = "57344"
 
 // TaskManager implements task.Manager interface for tasks defined with
 // GitilesTask proto message.
@@ -145,7 +153,7 @@ func (m TaskManager) LaunchTask(c context.Context, ctl task.Controller) error {
 	cfg := ctl.Task().(*messages.GitilesTask)
 	ctl.DebugLog("Repo: %s, Refs: %s", cfg.Repo, cfg.Refs)
 
-	g, err := m.getGitilesClient(c, ctl, cfg)
+	g, err := m.getGitilesClient(c, ctl, cfg.Repo)
 	if err != nil {
 		return err
 	}
@@ -220,7 +228,7 @@ func (m TaskManager) HandleTimer(c context.Context, ctl task.Controller, name st
 // GetDebugState is part of Manager interface.
 func (m TaskManager) GetDebugState(c context.Context, ctl task.ControllerReadOnly) (*internal.DebugManagerState, error) {
 	cfg := ctl.Task().(*messages.GitilesTask)
-	g, err := m.getGitilesClient(c, ctl, cfg)
+	g, err := m.getGitilesClient(c, ctl, cfg.Repo)
 	if err != nil {
 		return nil, err
 	}
@@ -315,13 +323,23 @@ func (m TaskManager) emitTriggersRefAtATime(c context.Context, ctl task.Controll
 			// This ref counts as not yet examined.
 			return len(sortedRefs) - i, err
 		}
-		for i := range commits {
+		for ci := range commits {
 			// commit[0] is latest, so emit triggers in reverse order of commits.
-			commit := commits[len(commits)-i-1]
 
-			if pathFilter.active() && !pathFilter.isInteresting(commit.TreeDiff) {
-				ctl.DebugLog("skipping commit %q on %q because didn't match path filters", commit.Id, ref)
-				continue
+			commit := commits[len(commits)-ci-1]
+			if pathFilter.active() {
+				gitmodules, err := getGitmodulesFile(refs.current[ref], g)
+				if err != nil {
+					return len(sorttedRefs) - i, err
+				}
+				interesting, err := pathFilter.isInteresting(c, ctl, m, commit.TreeDiff, maxCommitsPerRefUpdate, gitmodules)
+				if err != nil {
+					return len(sortedRefs) - i, err
+				}
+				if !interesting {
+					ctl.DebugLog("skipping commit %q on %q because didn't match path filters", commit.Id, ref)
+					continue
+				}
 			}
 
 			ctl.EmitTrigger(c, &internal.Trigger{
@@ -347,10 +365,10 @@ func (m TaskManager) emitTriggersRefAtATime(c context.Context, ctl task.Controll
 	return 0, nil
 }
 
-func (m TaskManager) getGitilesClient(c context.Context, ctl task.ControllerReadOnly, cfg *messages.GitilesTask) (*gitilesClient, error) {
-	host, project, err := gitiles.ParseRepoURL(cfg.Repo)
+func (m TaskManager) getGitilesClient(c context.Context, ctl task.ControllerReadOnly, repo string) (*gitilesClient, error) {
+	host, project, err := gitiles.ParseRepoURL(repo)
 	if err != nil {
-		return nil, errors.Annotate(err, "invalid repo URL %q", cfg.Repo).Err()
+		return nil, errors.Annotate(err, "invalid repo URL %q", repo).Err()
 	}
 	r := &gitilesClient{host: host, project: project}
 
@@ -540,24 +558,87 @@ func (p *pathFilter) active() bool {
 
 // isInteresting decides whether commit is interesting according to pathFilter
 // based on which files were touched in commits.
-func (p *pathFilter) isInteresting(diff []*git.Commit_TreeDiff) (skip bool) {
-	isInterestingPath := func(path string) bool {
+func (p *pathFilter) isInteresting(c context.Context, ctl taskControllerReadOnly, m TaskManager, diff []*git.Commit_TreeDiff, maxCommits int, gitmodules string) (skip bool, err error) {
+	isInterestingPath := func(path string) (bool, error) {
 		switch {
 		case path == "":
-			return false
+			return false, nil
 		case p.pathExclude != nil && p.pathExclude.MatchString(path):
-			return false
+			return false, nil
+		// A .gitmodules change implies a submodule's was added/removed/updated or the associated url was changed.
+		// In these edge cases it is difficult to know if there has been a change to a submodule's path that we care
+		// about, and because these cases are not expected to happen often, the  builder is triggered just to be safe.
+		// Unless .gitmodules is included in p.pathExclude.
+		case path == ".gitmodules":
+			return true, nil
 		default:
-			return p.pathInclude.MatchString(path)
+			return p.pathInclude.MatchString(path), nil
 		}
 	}
-
 	for _, d := range diff {
 		if isInterestingPath(d.GetOldPath()) || isInterestingPath(d.GetNewPath()) {
-			return true
+			return true, nil
+		}
+		// Look for submodule paths.
+		// This handles the case where only the index was modified. All other cases of changes to submodules are caught by
+		// the ".gitmodules" check above.
+		if (d.GetOldMode() == GitLinkFileMode && d.GetNewMode() == GitLinkFileMode) && d.GetType() == git.Commit_TreeDiff_MODIFY {
+			submodulePath := d.GetNewPath()
+			if gitmodules == "" {
+				ctl.DebugState("Found gitlink update for %s but no gitmodules file", submodulePath)
+				return false, nil
+			}
+			re := regexp.MustCompile(fmt.Sprintf(submoduleRe, path, path))
+			m := re.FindStringSubmatch(re, gitmodules)
+			if len(m) == 0 {
+				ctl.DebugState("Found gitlink update for %s but no matching entry in gitmodules file", submodulePath)
+				return false, nil
+			}
+			submoduleRepo := m[1]
+			g := m.getGitilesClient(c, ctl, submoduleRepo)
+			submoduleCommits, err := gitiles.PagingLog(c, g, &gitilespb.LogRequest{
+				Project:           submoduleRepo,
+				Committish:        d.GetNewId(),
+				ExcludeAncestorOf: d.GetOldId(),
+				PageSize:          maxCommits,
+				TreeDiff:          true,
+			}, maxCommits)
+			switch status.Code(err) {
+			case codes.OK:
+				for i, _ := range submoduleCommits {
+					subCommit := submoduleCommits[len(submoduleCommits)-i-1]
+					for _, subD := range subCommit.TreeDiff {
+						if isInterestingPath(filepath.Join(submodulePath, subD.GetOldPath())) || isInterestingPath(filepath.Join(submodulePath, subD.GetNewPath())) {
+							return true, nil
+						}
+					}
+				}
+			case codes.NotFound:
+				continue
+			default:
+				ctl.DebugLog("failed to fetch logs for %s: %s between old %s and new %s", submodulePath, submoduleRepo, d.GetNewId(), d.GetOldId())
+				return false, err
+			}
 		}
 	}
-	return false
+	return false, err
+}
+
+func getGitmodulesFile(rev string, g gitilesClient) (gitmodules string, err error) {
+	req := gitiles.DownloadFileRequest{
+		project:   g.project,
+		comittish: rev,
+		path:      ".gitmodules",
+	}
+	resp, err := g.DownloadFile(c, req)
+	switch stattus.Code(err) {
+	case code.OK:
+		return resp.Contents, nil
+	case code.NotFound:
+		return "", nil
+	default:
+		return "", err
+	}
 }
 
 func disjunctiveOfRegexps(rs []string) string {
