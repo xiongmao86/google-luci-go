@@ -1,0 +1,177 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21010e8_b26081b4",
+        "filename": "analysis/internal/changepoints/query_for_clustering.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T10:42:13Z",
+      "side": 1,
+      "message": "Perhaps delete this, I think we have package comment in another file.",
+      "revId": "0c100dfdf61e2a20db1c5d083ba14343e6278d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6da53e9_a7eaf03b",
+        "filename": "analysis/internal/changepoints/query_for_clustering.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T10:42:13Z",
+      "side": 1,
+      "message": "\u003e ST1019: package \"go.chromium.org/luci/analysis/internal/changepoints/testvariantbranch\" is being imported more than once\n\nPlease fix.",
+      "parentUuid": "bbebfa1d_801e5d43",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "0c100dfdf61e2a20db1c5d083ba14343e6278d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c39c1c_0a6886ee",
+        "filename": "analysis/internal/changepoints/query_for_clustering.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T10:42:13Z",
+      "side": 1,
+      "message": "Maybe clustered_failures?",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "0c100dfdf61e2a20db1c5d083ba14343e6278d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27875e6_8a0b0aac",
+        "filename": "analysis/internal/changepoints/query_for_clustering.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T10:42:13Z",
+      "side": 1,
+      "message": "Nits: correspondent?",
+      "range": {
+        "startLine": 37,
+        "startChar": 53,
+        "endLine": 37,
+        "endChar": 67
+      },
+      "revId": "0c100dfdf61e2a20db1c5d083ba14343e6278d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e32f3bb_241acdcf",
+        "filename": "analysis/internal/changepoints/query_for_clustering.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T10:42:13Z",
+      "side": 1,
+      "message": "Is this guaranteed not nil?",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "0c100dfdf61e2a20db1c5d083ba14343e6278d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967603ed_54963945",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T10:42:13Z",
+      "side": 1,
+      "message": "Should we check for nil here?",
+      "range": {
+        "startLine": 534,
+        "startChar": 40,
+        "endLine": 534,
+        "endChar": 65
+      },
+      "revId": "0c100dfdf61e2a20db1c5d083ba14343e6278d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2314e5_3061d0c8",
+        "filename": "analysis/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T10:42:13Z",
+      "side": 1,
+      "message": "Maybe change to\n\"If set, the test_variant_branch column will be populated for clustered_failures rows in BigQuery, if the failures have source position data.\"",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 68
+      },
+      "revId": "0c100dfdf61e2a20db1c5d083ba14343e6278d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d87ba4d_cb6eafdc",
+        "filename": "analysis/proto/config/project_config.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T10:42:13Z",
+      "side": 1,
+      "message": "Do you need to commit the proto file?",
+      "revId": "0c100dfdf61e2a20db1c5d083ba14343e6278d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
