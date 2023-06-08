@@ -16,6 +16,24 @@
       "message": "nit: continue sentence?",
       "revId": "8660d472dcfb7d36586a2557e93df129fc154406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4abd334_14d6eacd",
+        "filename": "milo/ui/src/common/service_workers/version_management.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-08T01:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e3cdf8e_26fceaa8",
+      "revId": "8660d472dcfb7d36586a2557e93df129fc154406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
