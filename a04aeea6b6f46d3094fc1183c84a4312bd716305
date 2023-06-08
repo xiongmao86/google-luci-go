@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03821a7b_e6bd40f7",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-08T23:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f819773b_c7249ba5",
+      "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28508738_f3ff2278",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a643c6a3_947a28ea",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-08T23:51:05Z",
+      "side": 1,
+      "message": "SGTM. I think this makes the most sense so there are minimal proto changes.",
+      "parentUuid": "28508738_f3ff2278",
+      "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfa3687b_a6cdd620",
@@ -65,6 +101,30 @@
       "writtenOn": "2023-06-08T21:39:31Z",
       "side": 1,
       "message": "This is not a RPC anymore, so I think we should stop returning appstatus status.\n\nSame for other errors",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 29
+      },
+      "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a95f35_e51c6a82",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-08T23:51:05Z",
+      "side": 1,
+      "message": "SGTM! done.",
+      "parentUuid": "bfa3687b_a6cdd620",
       "range": {
         "startLine": 189,
         "startChar": 9,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2229b4e8_c9127cf8",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-08T23:51:05Z",
+      "side": 1,
+      "message": "Done! renamed to validateBuildTaskUpdate to match the proto name.",
+      "parentUuid": "b687c226_ae7d7b1a",
+      "range": {
+        "startLine": 194,
+        "startChar": 34,
+        "endLine": 194,
+        "endChar": 41
+      },
+      "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9445a6ef_37b06eff",
@@ -111,6 +195,30 @@
       "writtenOn": "2023-06-08T21:39:31Z",
       "side": 1,
       "message": "If these 2 are set by buildbucket, I don\u0027t think we should include them in the message schema.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a383d22_1f5308fa",
+        "filename": "buildbucket/proto/task.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-08T23:51:05Z",
+      "side": 1,
+      "message": "yup, moved them to the struct in the task code.",
+      "parentUuid": "9445a6ef_37b06eff",
       "range": {
         "startLine": 73,
         "startChar": 0,
