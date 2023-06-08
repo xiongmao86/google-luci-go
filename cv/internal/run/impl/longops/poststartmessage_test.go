@@ -234,7 +234,7 @@ func TestPostStartMessage(t *testing.T) {
 		})
 
 		// TODO(ddoman): re-enable after a fix for flaky failures.
-		SkipConvey("Failures", func() {
+		Convey("Failures", func() {
 			op := makeOp(makeRunWithCLs(
 				&run.Run{Mode: run.DryRun},
 				gf.CI(gChange1, gf.CQ(+1)),
@@ -283,7 +283,7 @@ func TestPostStartMessage(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(res.GetStatus(), ShouldEqual, eventpb.LongOpCompleted_FAILED)
 			So(res.GetPostStartMessage().GetTime(), ShouldBeNil)
-			// Verify the posted messages.
+			// Verif the posted messages.
 			ci1 := ct.GFake.GetChange(gHost, gChange1).Info
 			So(ci1.GetMessages(), ShouldHaveLength, expectedNumMsgsForChange1)
 			ci2 := ct.GFake.GetChange(gHost, gChange2).Info
