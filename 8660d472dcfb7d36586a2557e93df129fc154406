@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3cdf8e_26fceaa8",
+        "filename": "milo/ui/src/common/service_workers/version_management.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-08T01:41:36Z",
+      "side": 1,
+      "message": "nit: continue sentence?",
+      "revId": "8660d472dcfb7d36586a2557e93df129fc154406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
