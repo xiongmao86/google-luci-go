@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4d92db_cfeafb38",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-08T01:35:34Z",
+      "side": 1,
+      "message": "I was wondering if it could be used to track # of runs failing the rest on the first try. i.e., `count(success \u003d\u003d false \u0026\u0026 is_retry \u003d\u003d false)`. That said, such info may not be so useful. let me close this comment.",
+      "parentUuid": "c47ebc56_3f5e8a18",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 25
+      },
+      "revId": "2a080ec3204b27fb3d58c69c3f8018c2296dc14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2c95d0b_ac8d0537",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "Good suggestion. I was able to surface the Gerrit error and include it in the metric. However, I didn\u0027t do it in trigger.Reset because I find it very complicated to get the metrics right when there are multiple triggers to cancel. publishing the metric at caller side is much easier because there is only one trigger to cancel at any given point. Let me know if this approach lgty.",
       "parentUuid": "527ff4e1_a95745ee",
+      "range": {
+        "startLine": 280,
+        "startChar": 131,
+        "endLine": 280,
+        "endChar": 148
+      },
+      "revId": "2a080ec3204b27fb3d58c69c3f8018c2296dc14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344d2263_99b8004c",
+        "filename": "cv/internal/run/impl/longops/reset_triggers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-08T01:35:34Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "d8a59b5e_624ff15b",
       "range": {
         "startLine": 280,
         "startChar": 131,
