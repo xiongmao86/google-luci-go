@@ -16,6 +16,109 @@
       "message": "PTAL. This should be it for the pubsub handler",
       "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f819773b_c7249ba5",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-08T21:39:31Z",
+      "side": 1,
+      "message": "nit: also say UpdateBuildTask here?",
+      "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28508738_f3ff2278",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-08T21:39:31Z",
+      "side": 1,
+      "message": "I\u0027d suggest to define an internal struct like below\n\ntype buildTaskUpdate struct {\n *pb.BuildTaskUpdate\n subscription string\n msgID string\n}\n\nSo that you don\u0027t need to add Subscription and MsgId in pubsub message schema",
+      "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa3687b_a6cdd620",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-08T21:39:31Z",
+      "side": 1,
+      "message": "This is not a RPC anymore, so I think we should stop returning appstatus status.\n\nSame for other errors",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 29
+      },
+      "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b687c226_ae7d7b1a",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-08T21:39:31Z",
+      "side": 1,
+      "message": "nit: also drop the Request here?",
+      "range": {
+        "startLine": 194,
+        "startChar": 34,
+        "endLine": 194,
+        "endChar": 41
+      },
+      "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9445a6ef_37b06eff",
+        "filename": "buildbucket/proto/task.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-08T21:39:31Z",
+      "side": 1,
+      "message": "If these 2 are set by buildbucket, I don\u0027t think we should include them in the message schema.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "a04aeea6b6f46d3094fc1183c84a4312bd716305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
