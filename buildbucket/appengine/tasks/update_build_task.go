@@ -19,21 +19,61 @@ package tasks
 
 import (
 	"context"
+	"encoding/base64"
+	"encoding/json"
+	"io"
 	"strconv"
+	"time"
 
+	"google.golang.org/api/pubsub/v1"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/protobuf/proto"
 	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/server/caching"
 
 	"go.chromium.org/luci/buildbucket/appengine/common"
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
+
+type pushRequest struct {
+	Message      pubsub.PubsubMessage `json:"message"`
+	Subscription string               `json:"subscription"`
+}
+
+func unpackUpdateBuildTaskMsg(ctx context.Context, body io.Reader) (req *pb.BuildTaskUpdate, err error) {
+	blob, err := io.ReadAll(body)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to read the request body").Tag(transient.Tag).Err()
+	}
+
+	// process pubsub message
+	var msg pushRequest
+	if err := json.Unmarshal(blob, &msg); err != nil {
+		return nil, errors.Annotate(err, "failed to unmarshal UpdateBuildTask PubSub message").Err()
+	}
+	// process swarming message data
+	data, err := base64.StdEncoding.DecodeString(msg.Message.Data)
+	if err != nil {
+		return nil, errors.Annotate(err, "cannot decode message data as base64").Err()
+	}
+
+	req = &pb.BuildTaskUpdate{}
+	if err := proto.Unmarshal(data, req); err != nil {
+		return nil, errors.Annotate(err, "failed to unmarshal the BuildTaskUpdate pubsub data").Err()
+	}
+	req.Subscription = msg.Subscription
+	req.MsgId = msg.Message.MessageId
+	return req, nil
+}
 
 func validateTaskStatus(taskStatus pb.Status) error {
 	switch taskStatus {
@@ -45,6 +85,30 @@ func validateTaskStatus(taskStatus pb.Status) error {
 
 	if _, ok := pb.Status_value[taskStatus.String()]; !ok {
 		return errors.Reason("task.status: invalid status %s for UpdateBuildTask", taskStatus).Err()
+	}
+	return nil
+}
+
+func validatePubsubSubscription(ctx context.Context, req *pb.BuildTaskUpdate) error {
+	globalCfg, err := config.GetSettingsCfg(ctx)
+	if err != nil {
+		return errors.Annotate(err, "error fetching service config").Err()
+	}
+
+	target := req.GetTask().GetId().GetTarget()
+	if target == "" {
+		return errors.Reason("could not validate message. task.id.target not provided.").Err()
+	}
+
+	isValid := false
+	for _, backend := range globalCfg.Backends {
+		if backend.Target == target && backend.Subscription == req.Subscription {
+			isValid = true
+		}
+	}
+
+	if !isValid {
+		return errors.Reason("pubsub subscription %s did not match the one configured for target %s", req.Subscription, target).Err()
 	}
 	return nil
 }
@@ -119,20 +183,22 @@ func updateTaskEntity(ctx context.Context, req *pb.BuildTaskUpdate, build *pb.Bu
 	// TODO [randymaldonado@] send pubsub notifications and update metrics.
 }
 
-func UpdateBuildTask(ctx context.Context, req *pb.BuildTaskUpdate) (*pb.Task, error) {
+func updateBuildTask(ctx context.Context, req *pb.BuildTaskUpdate) error {
 	buildID, err := strconv.ParseInt(req.GetBuildId(), 10, 64)
 	if err != nil {
-		return nil, appstatus.BadRequest(errors.Annotate(err, "bad build id").Err())
+		return appstatus.BadRequest(errors.Annotate(err, "bad build id").Err())
 	}
-
+	if err := validatePubsubSubscription(ctx, req); err != nil {
+		return appstatus.Errorf(codes.PermissionDenied, "%s", err)
+	}
 	if err := validateUpdateBuildTaskRequest(ctx, req); err != nil {
-		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err)
+		return appstatus.Errorf(codes.InvalidArgument, "%s", err)
 	}
-	logging.Infof(ctx, "Received an UpdateBuildTask request for build %q", req.BuildId)
+	logging.Infof(ctx, "Received an BuildTaskUpdate message for build %q", req.BuildId)
 
 	bld, err := common.GetBuild(ctx, buildID)
 	if err != nil {
-		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid build").Err())
+		return appstatus.BadRequest(errors.Annotate(err, "invalid build").Err())
 	}
 
 	// Pre-check if the task can be updated before updating it with a transaction.
@@ -141,17 +207,48 @@ func UpdateBuildTask(ctx context.Context, req *pb.BuildTaskUpdate) (*pb.Task, er
 	// the task is associated here in buildInfra.Infra.Backend.Task.
 	build, err := validateBuildTask(ctx, req, bld)
 	if err != nil {
-		return nil, errors.Annotate(err, "invalid task").Err()
+		return errors.Annotate(err, "invalid task").Err()
 	}
 
 	err = updateTaskEntity(ctx, req, build)
 	if err != nil {
 		if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
-			return nil, err
+			return err
 		} else {
-			return nil, appstatus.Errorf(codes.Internal, "failed to update the build entity: %s", err)
+			return appstatus.Errorf(codes.Internal, "failed to update the build entity: %s", err)
 		}
 	}
 
-	return build.Infra.Backend.Task, nil
+	return nil
+}
+
+// UpdateBuildTask handles task backend PubSub push messages produced by various
+// task backends.
+// For a retryable error, it will be tagged with transient.Tag.
+func UpdateBuildTask(ctx context.Context, body io.Reader) error {
+	req, err := unpackUpdateBuildTaskMsg(ctx, body)
+	if err != nil {
+		return err
+	}
+
+	// Try not to process same message more than once.
+	cache := caching.GlobalCache(ctx, "update-build-task-pubsub-msg-id")
+	if cache == nil {
+		return errors.Reason("global cache is not found").Tag(transient.Tag).Err()
+	}
+	msgCached, err := cache.Get(ctx, req.MsgId)
+	switch {
+	case err == caching.ErrCacheMiss: // no-op, continue
+	case err != nil:
+		return errors.Annotate(err, "failed to read %s from the global cache", req.MsgId).Tag(transient.Tag).Err()
+	case msgCached != nil:
+		logging.Infof(ctx, "seen this message %s before, ignoring", req.MsgId)
+		return nil
+	}
+	err = updateBuildTask(ctx, req)
+	if err != nil {
+		return err
+	}
+
+	return cache.Set(ctx, req.MsgId, []byte{1}, 10*time.Minute)
 }

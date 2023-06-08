@@ -70,4 +70,14 @@ message BuildTaskUpdate {
 
   // Task
   Task task = 2;
+
+  // Message id of the pubsub message that sent this request.
+  // This should not be set by the sender and will be set by buildbucket.
+  // If set by the sender, the message will be rejected.
+  string msg_id = 3;
+
+  // Subscription of the pubsub message that sent this request.
+  // This should not be set by the sender and will be set by buildbucket.
+  // If set by the sender, the message will be rejected.
+  string subscription = 4;
 }
