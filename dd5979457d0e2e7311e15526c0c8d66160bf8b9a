@@ -16,6 +16,24 @@
       "message": "Did we consider modifying the Spanner schema to add a TTL?\n\nhttps://cloud.google.com/spanner/docs/ttl/working-with-ttl\n\ni.e.\nROW DELETION POLICY (OLDER_THAN(LastUpdated, INTERVAL 90 DAY));\n?",
       "revId": "dd5979457d0e2e7311e15526c0c8d66160bf8b9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565af159_d2ac8cb2",
+        "filename": "analysis/internal/changepoints/testvariantbranch/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T01:54:04Z",
+      "side": 1,
+      "message": "Oh, thank you. I didn\u0027t realize we have already had that\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/span/init_db.sql;l\u003d812\n\nAbandoning this CL as it is not necessary anymore.",
+      "parentUuid": "7e1847b7_476f33df",
+      "revId": "dd5979457d0e2e7311e15526c0c8d66160bf8b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
