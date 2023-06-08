@@ -16,6 +16,24 @@
       "message": "I don\u0027t think we should be removing segments from the middle of the history, even if it violates the \"5 year\" rule, as it makes the history confusing. Suggest instead only iteratively deleting the oldest one if its end time is more than 5 years ago.",
       "revId": "0d5f21433d43f18aff2c9a18bbdebcfd39d3f715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ec32c6_a9b7dc94",
+        "filename": "analysis/internal/changepoints/testvariantbranch/test_variant_branch.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-08T05:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96257679_62c90c7b",
+      "revId": "0d5f21433d43f18aff2c9a18bbdebcfd39d3f715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
