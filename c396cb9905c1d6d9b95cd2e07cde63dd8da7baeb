@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ebab51_0e395a0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-08T08:10:41Z",
+      "side": 1,
+      "message": "(Haven\u0027t finished yet)",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd86e7c_98056324",
+        "filename": "common/exec/execmock/context.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-08T08:10:41Z",
+      "side": 1,
+      "message": "Maybe use atomic.Uint64 directly?",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2abf903_4f8f9bdb",
+        "filename": "common/exec/execmock/context.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-08T08:10:41Z",
+      "side": 1,
+      "message": "Using string as context value\u0027s key is discouraged (https://pkg.go.dev/context#WithValue):\n\n// The provided key must be comparable and should not be of type\n// string or any other built-in type to avoid collisions between\n// packages using context. Users of WithValue should define their own\n// types for keys.\n\n(I know this is annoying :/)",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2972a577_cd9570ea",
+        "filename": "common/exec/execmock/filter.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-08T08:10:41Z",
+      "side": 1,
+      "message": "Is there a particular reason we want the filter with less limit comes earlier? Is it also serve a function as priority?",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ee0aa9_3c564825",
+        "filename": "common/exec/execmock/mock_example_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-08T08:10:41Z",
+      "side": 1,
+      "message": "Sorry for the obvious question. I can\u0027t find where `ExampleInit` is being invoked. Did I miss anything?",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f48c32_9b6e55a4",
+        "filename": "common/exec/execmock/mock_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-08T08:10:41Z",
+      "side": 1,
+      "message": "Is this meant to be removed?",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69fa268_202ff343",
+        "filename": "common/exec/execmock/uses.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-08T08:10:41Z",
+      "side": 1,
+      "message": "Clone()?",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
