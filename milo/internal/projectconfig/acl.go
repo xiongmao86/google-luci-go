@@ -16,13 +16,19 @@ package projectconfig
 
 import (
 	"context"
+	"time"
 
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/caching"
 )
+
+func projectACLCacheKey(project string) string {
+	return "milo:projectACLCacheKey:" + project
+}
 
 // Helper functions for ACL checking.
 
@@ -32,18 +38,23 @@ import (
 // Returns false for unknown projects. Returns an internal error if the check
 // itself fails.
 func IsAllowed(c context.Context, project string) (bool, error) {
-	proj := Project{ID: project}
-	switch err := datastore.Get(c, &proj); {
-	case err == datastore.ErrNoSuchEntity:
-		return false, nil
-	case err != nil:
-		// Do not leak internal error details to unauthorized users.
-		return false, errors.Reason("internal server error").
-			Tag(grpcutil.InternalTag).
-			InternalReason("datastore error when fetching project %q: %s", project, err).Err()
-	default:
-		return CheckACL(c, proj.ACL)
-	}
+	isAllowed, err := caching.RequestCache(c).GetOrCreate(c, projectACLCacheKey(project), func() (any, time.Duration, error) {
+		proj := Project{ID: project}
+		switch err := datastore.Get(c, &proj); {
+		case err == datastore.ErrNoSuchEntity:
+			return false, 0, nil
+		case err != nil:
+			// Do not leak internal error details to unauthorized users.
+			return false, 0, errors.Reason("internal server error").
+				Tag(grpcutil.InternalTag).
+				InternalReason("datastore error when fetching project %q: %s", project, err).Err()
+		default:
+			allowed, err := CheckACL(c, proj.ACL)
+			return allowed, 0, err
+		}
+	})
+
+	return isAllowed.(bool), err
 }
 
 // CheckACL returns true if the caller is in the ACL.
