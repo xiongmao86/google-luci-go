@@ -13,6 +13,7 @@
 // limitations under the License.
 
 self.CONFIGS = Object.freeze({
+  VERSION: "{{.Version}}",
   RESULT_DB: {
     HOST: "{{.ResultDB.Host}}",
   },
