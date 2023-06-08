@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea14a0e_e08ce1bd",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-08T06:34:47Z",
+      "side": 1,
+      "message": "nit/optional: I believe in the design it was proposed to only apply retention whenever we do an eviction to limit output buffer updates. This would move the call to UpdateOutputBuffer, where statistics retention policies are also applied.",
+      "revId": "78fcd94325a62295351a85344a4cf400a61a4fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e29abe5_1f3016b1",
+        "filename": "analysis/internal/changepoints/testvariantbranch/test_variant_branch.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-08T06:34:47Z",
+      "side": 1,
+      "message": "tiny nit: https://pkg.go.dev/time#Time.After for comparing timestamps is a little cleaner than comparing their Unix timestamps.",
+      "range": {
+        "startLine": 209,
+        "startChar": 61,
+        "endLine": 209,
+        "endChar": 86
+      },
+      "revId": "78fcd94325a62295351a85344a4cf400a61a4fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
