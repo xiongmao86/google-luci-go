@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d9eafaed_1b786e64",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-08T08:36:04Z",
+      "side": 1,
+      "message": "IIUC, if each instance reports to its own target, I\u0027ll have to use Align + PickAny reducer. I\u0027m afraid there\u0027ll be discontinuities around the time instance changes. I also don\u0027t want to think too much about how to retain all these streams (instead of O(\u003cnumber of pools\u003e) streams we\u0027ll have O(\u003cnumber of pools\u003e * \u003cnumber of GAE backend instances\u003e) streams).\n\nI\u0027m pretty confident the approach I took should work fine:\n1. GAE cron doesn\u0027t allow parallel invocations of the cron job. This works pretty well in practice. The link you found is the correctly. GAE doesn\u0027t *guarantee* locking, but it does it 99.9999% of the time. In our case, it may potentially result in out of order stream points. This is not the end of the world.\n2. Each invocation of a cron job just dumps a bunch of streams and *immediately forgets about them*. In particular, it doesn\u0027t send zeroes or previously set values or anything like that. It makes \"jumping\" across GAE instances safe, since every instance sends the same data to prodx (derived exclusively from the current datastore state).\n3. The only potential issue is if reset timestamps go backwards due to clock desync across GAE instances. But it must be a severe desync, since we run the job once a minute. This is not really possible on GAE.\n\nI\u0027ll change it if it causes issues.",
+      "parentUuid": "bbe836f4_691ca6e2",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 20
+      },
+      "revId": "7cb55ee215148007dbc1f9fb55654b9f23a0f509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "34ce2aef_7ce75fb7",
         "filename": "swarming/server/monitor/main.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-07T23:59:35Z",
       "side": 1,
       "message": "You may know about this, but just in case, I\u0027m sharing this info.\n\nDS (or Firestore) recently added support for server-side counting, aka RunAggregationQuery().\nhttps://pkg.go.dev/cloud.google.com/go/datastore#Client.Count\n```\nfunc (*Client) Count\n...\nDeprecated. Use Client.RunAggregationQuery() instead.\n```\n\nEach time BB\u0027s monitor cron runs, the Appengine instance spends around 1m50s to execute the DS queries for the global metrics. I\u0027m sure cros:test_runner is responsible for 80% of the DS execution time.\n\nI recently played with the Run aggregation to measure how the cron could be more performative with the server-side counting, using the aggregation GQL, documented in https://cloud.google.com/datastore/docs/aggregation-queries. The GQL used in https://screenshot.googleplex.com/8je5gy4BMqyi7Wv is equivalent to [query] but for chromeos:test_runner only. Surprisingly, it takes only 2 or 3 secs to finish the query. \n\nYou may consider replacing this dsmapperlist with it later. A caveat is that you\u0027d have to know the field values in advance, because you\u0027d have to specify all the possible field combinations. Depending on the size of the input data, `select distinct pool, state from BotInfo` first, and then construct aggregation queries for each combination may result in much shorter execution time. https://crbug.com/1451651 was filed for BB.\n\n[query]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/metrics/builder.go;l\u003d171-174",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "7cb55ee215148007dbc1f9fb55654b9f23a0f509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c59d9f_81132cd9",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-08T08:36:04Z",
+      "side": 1,
+      "message": "This code as written runs in under 10s even for largest instances now, so I think it should be OK for the migration. As you said, doing aggregated query will require first figuring out the list of pools and then making sure there are indexes for all possible `state` (note that `state` is calculated based on multiple entity fields, it is not a field itself).\n\nAggregatedQuery can be useful for counting number of tasks though.",
+      "parentUuid": "34ce2aef_7ce75fb7",
       "range": {
         "startLine": 99,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "375c1e8e_571bfe3a",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-08T08:36:04Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e81330db_bb0159e9",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 58
+      },
+      "revId": "7cb55ee215148007dbc1f9fb55654b9f23a0f509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8d81be4_a7bf8242",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f468f0_fa9d0fa5",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-08T08:36:04Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a8d81be4_a7bf8242",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 44
+      },
+      "revId": "7cb55ee215148007dbc1f9fb55654b9f23a0f509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ebbc119_513b6122",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-06-07T23:59:35Z",
       "side": 1,
       "message": "logging would be helpful for debugging?\n\n```\nlogging.Errorf(ctx, \"reportRBEBot: shardState :collect: json.Umarshal: %s\", err)\n```\n\nIt seems that https://pkg.go.dev/encoding/json#Unmarshal returns error only for nil, not-pointer, or invalid json input string. I\u0027d be curious in any of the error occurrences.",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 2
+      },
+      "revId": "7cb55ee215148007dbc1f9fb55654b9f23a0f509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c99b03_3262bfc8",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-08T08:36:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ebbc119_513b6122",
       "range": {
         "startLine": 170,
         "startChar": 1,
