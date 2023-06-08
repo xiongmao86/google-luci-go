@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c47ebc56_3f5e8a18",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-08T00:23:43Z",
+      "side": 1,
+      "message": "I have no objection to add it, but I\u0027m wondering when that will be useful. iiuc, if we want to monitor the # of retry, I think we can achieve the same by monitoring # of succeeded \u003d\u003d false.",
+      "parentUuid": "5c78f3b1_fbf4e677",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 25
+      },
+      "revId": "2a080ec3204b27fb3d58c69c3f8018c2296dc14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2c95d0b_ac8d0537",
         "filename": "cv/internal/run/impl/longops/reset_triggers.go",
         "patchSetId": 1
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Missing NOT 😂\n\n```\nIt\u0027d *NOT* have to be super detailed, but informative enough\nto distinguish between CV\u0027s own errors and Gerrit errors.\n```",
       "parentUuid": "c2c95d0b_ac8d0537",
+      "range": {
+        "startLine": 280,
+        "startChar": 131,
+        "endLine": 280,
+        "endChar": 148
+      },
+      "revId": "2a080ec3204b27fb3d58c69c3f8018c2296dc14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a59b5e_624ff15b",
+        "filename": "cv/internal/run/impl/longops/reset_triggers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-08T00:23:43Z",
+      "side": 1,
+      "message": "Good suggestion. I was able to surface the Gerrit error and include it in the metric. However, I didn\u0027t do it in trigger.Reset because I find it very complicated to get the metrics right when there are multiple triggers to cancel. publishing the metric at caller side is much easier because there is only one trigger to cancel at any given point. Let me know if this approach lgty.",
+      "parentUuid": "527ff4e1_a95745ee",
       "range": {
         "startLine": 280,
         "startChar": 131,
