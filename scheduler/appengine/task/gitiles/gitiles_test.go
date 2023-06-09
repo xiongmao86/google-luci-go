@@ -152,6 +152,17 @@ func TestTriggerBuild(t *testing.T) {
 			return gitilesMock.EXPECT().Log(gomock.Any(), commonpb.MatcherEqual(req)).Return(res, nil)
 		}
 
+		expectDownloadFile := func(rev, content string) *gomock.Call {
+			req := &gitilespb.DownloadFileRequest{
+				Project:    "b",
+				Committish: rev,
+				Path:       ".gitmodules",
+			}
+			res := &gitilespb.DownloadFileResponse{
+				Contents: content,
+			}
+			return gitilesMock.EXPECT().DownloadFile(gomock.Any(), commonpb.MatcherEqual(req)).Return(res, nil)
+		}
 		Convey("each configured ref must match resolved ref", func() {
 			cfg.Refs = []string{"refs/heads/master", `regexp:refs/branch-heads/\d+`}
 			expectRefs("refs/heads", strmap{"refs/heads/not-master": "deadbeef00"})
@@ -164,6 +175,7 @@ func TestTriggerBuild(t *testing.T) {
 
 		Convey("new refs are discovered", func() {
 			cfg.Refs = []string{"refs/heads/master"}
+			expectDownloadFile("deadbeef00", "")
 			expectRefs("refs/heads", strmap{"refs/heads/master": "deadbeef00", "refs/weird": "123456"})
 			expectLog("deadbeef00", "", 1, log("deadbeef00"))
 			So(m.LaunchTask(c, ctl), ShouldBeNil)
@@ -192,6 +204,8 @@ func TestTriggerBuild(t *testing.T) {
 			})
 			expectLog("beefcafe00", "beefcafe02", 50, log("beefcafe00", "beefcafe01"))
 			expectLog("deadbeef00", "", 1, log("deadbeef00"))
+			expectDownloadFile("beefcafe00", "")
+			expectDownloadFile("deadbeef00", "")
 			So(m.LaunchTask(c, ctl), ShouldBeNil)
 
 			So(loadNoError(), ShouldResemble, strmap{
@@ -215,6 +229,7 @@ func TestTriggerBuild(t *testing.T) {
 				"refs/branch-heads/beta": "deadbeef00",
 			}), ShouldBeNil)
 			expectRefs("refs/branch-heads", strmap{"refs/branch-heads/beta": "deadbeef00"})
+			expectDownloadFile("deadbeef00", "")
 			So(m.LaunchTask(c, ctl), ShouldBeNil)
 			So(ctl.Triggers, ShouldBeNil)
 			So(loadNoError(), ShouldResemble, strmap{
@@ -237,6 +252,9 @@ func TestTriggerBuild(t *testing.T) {
 			})
 			expectLog("deadbeef00", "deadbeef03", 50, log("deadbeef00", "deadbeef01", "deadbeef02"))
 			expectLog("baadcafe00", "", 1, log("baadcafe00"))
+
+			expectDownloadFile("baadcafe00", "")
+			expectDownloadFile("deadbeef00", "")
 
 			So(m.LaunchTask(c, ctl), ShouldBeNil)
 			So(loadNoError(), ShouldResemble, strmap{
@@ -264,6 +282,7 @@ func TestTriggerBuild(t *testing.T) {
 			cfg.PathRegexpsExclude = []string{`skip/.+`}
 			So(saveState(c, jobID, cfg.Repo, strmap{"refs/heads/master": "deadbeef04"}), ShouldBeNil)
 			expectRefs("refs/heads", strmap{"refs/heads/master": "deadbeef00"})
+			expectDownloadFile("deadbeef00", "")
 			expectLogWithDiff("deadbeef00", "deadbeef04", 50,
 				"deadbeef00:skip/commit",
 				"deadbeef01:yup.emit",
@@ -284,6 +303,7 @@ func TestTriggerBuild(t *testing.T) {
 			cfg.PathRegexps = []string{`must-match`}
 			So(saveState(c, jobID, cfg.Repo, strmap{"refs/heads/master": "deadbeef04"}), ShouldBeNil)
 			expectRefs("refs/heads", strmap{"refs/heads/master": "deadbeef00"})
+			expectDownloadFile("deadbeef00", "")
 
 			expectLogWithDiff("deadbeef00", "deadbeef04", 50,
 				"deadbeef00:nope0",
@@ -305,6 +325,7 @@ func TestTriggerBuild(t *testing.T) {
 			expectRefs("refs/heads", strmap{
 				"refs/heads/master": "deadbeef",
 			})
+			expectDownloadFile("deadbeef", "")
 			So(m.LaunchTask(c, ctl), ShouldBeNil)
 			So(ctl.Triggers, ShouldBeNil)
 			So(ctl.Log, ShouldNotContain, "Saved 1 known refs")
@@ -334,6 +355,20 @@ func TestTriggerBuild(t *testing.T) {
 			expectLog("cafee5", "", 1, log("cafee5"))
 			m.maxTriggersPerInvocation = 2
 			m.maxCommitsPerRefUpdate = 1
+
+			expectDownloadFile("cafee1", "")
+			expectDownloadFile("cafee2", "")
+			expectDownloadFile("cafee1", "")
+			expectDownloadFile("cafee2", "")
+			expectDownloadFile("cafee3", "")
+			expectDownloadFile("cafee4", "")
+			expectDownloadFile("cafee1", "")
+			expectDownloadFile("cafee2", "")
+			expectDownloadFile("cafee3", "")
+			expectDownloadFile("cafee4", "")
+			expectDownloadFile("cafee5", "")
+			expectDownloadFile("deadbeef", "")
+
 			// First run, refs/branch-heads/{1,2} updated, refs/heads/master preserved.
 			So(m.LaunchTask(c, ctl), ShouldBeNil)
 			So(ctl.Triggers, ShouldHaveLength, 2)
@@ -379,6 +414,8 @@ func TestTriggerBuild(t *testing.T) {
 			m.maxTriggersPerInvocation = 2
 			m.maxCommitsPerRefUpdate = 1
 
+			expectDownloadFile("cafee1", "")
+
 			Convey("no progress is an error", func() {
 				expectLog("cafee1", "", 1, log(), errors.New("flake"))
 				So(m.LaunchTask(c, ctl), ShouldErrLike, "flake")
@@ -386,6 +423,8 @@ func TestTriggerBuild(t *testing.T) {
 
 			expectLog("cafee1", "", 1, log("cafee1"))
 			expectLog("cafee2", "", 1, log(), errors.New("flake"))
+			expectDownloadFile("cafee1", "")
+			expectDownloadFile("cafee2", "")
 			So(m.LaunchTask(c, ctl), ShouldBeNil)
 			So(ctl.Triggers, ShouldHaveLength, 1)
 			So(loadNoError(), ShouldResemble, strmap{
@@ -399,6 +438,7 @@ func TestTriggerBuild(t *testing.T) {
 			// Second run.
 			expectLog("cafee2", "", 1, log("cafee2"))
 			expectLog("cafee3", "", 1, log("cafee3"))
+			expectDownloadFile("cafee3", "")
 			So(m.LaunchTask(c, ctl), ShouldBeNil)
 			So(ctl.Triggers, ShouldHaveLength, 2)
 			So(loadNoError(), ShouldResemble, strmap{
@@ -417,6 +457,7 @@ func TestTriggerBuild(t *testing.T) {
 
 			Convey("force push going backwards", func() {
 				expectLog("1111", "001d", 50, log())
+				expectDownloadFile("1111", "")
 				So(m.LaunchTask(c, ctl), ShouldBeNil)
 				// Changes state
 				So(loadNoError(), ShouldResemble, strmap{
@@ -430,6 +471,7 @@ func TestTriggerBuild(t *testing.T) {
 				expectLog("1111", "001d", 50, nil, status.Errorf(codes.NotFound, "not found"))
 				expectLog("1111", "", 1, log("1111"))
 				expectLog("001d", "", 1, nil, status.Errorf(codes.NotFound, "not found"))
+				expectDownloadFile("1111", "")
 				So(m.LaunchTask(c, ctl), ShouldBeNil)
 				So(loadNoError(), ShouldResemble, strmap{
 					"refs/heads/master": "1111",
