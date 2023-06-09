@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6919c2_529ebb30",
+        "filename": "milo/ui/src/common/store/build_page/build_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-09T04:17:03Z",
+      "side": 1,
+      "message": "nit: do we need tests for this?",
+      "revId": "d2d171b8d6442ab89cc15dce89355be5ddecc57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
