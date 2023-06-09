@@ -20,10 +20,14 @@
 package version
 
 import (
+	"context"
 	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
+
+	"go.chromium.org/luci/cipd/client/cipd"
+	"go.chromium.org/luci/cipd/client/cipd/common"
 )
 
 var (
@@ -47,8 +51,10 @@ func evalSymlinksAndAbs(path string, err error) (string, error) {
 // Info describes JSON file with package version information that's
 // deployed to a path specified in 'version_file' attribute of the manifest.
 type Info struct {
-	PackageName string `json:"package_name"`
-	InstanceID  string `json:"instance_id"`
+	PackageName   string `json:"package_name"`
+	InstanceID    string `json:"instance_id"`
+	GitRepository string `json:"git_repository"`
+	GitRevision   string `json:"git_revision"`
 }
 
 // GetCurrentVersion reads version file from disk.
@@ -83,6 +89,33 @@ func GetCurrentVersion() (Info, error) {
 // has just started.
 func GetStartupVersion() (Info, error) {
 	return startupVersionFile, startupVersionFileErr
+}
+
+// GetGitRevision returns Git repository and the oldest revision from CIPD tags.
+func GetGitRevision(ctx context.Context) (string, string, error) {
+	client, err := cipd.NewClientFromEnv(ctx, cipd.ClientOptions{})
+	if err != nil {
+		return "", "", err
+	}
+	ver, err := GetStartupVersion()
+	if err != nil {
+		return "", "", err
+	}
+	desc, err := client.DescribeInstance(ctx, common.Pin{PackageName: ver.PackageName, InstanceID: ver.InstanceID}, nil)
+	if err != nil {
+		return "", "", err
+	}
+	var repo, rev string
+	// Find the last matching tags.
+	for _, t := range desc.Tags {
+		if strings.HasPrefix(t.Tag, "git_repository:") {
+			repo = strings.TrimPrefix(t.Tag, "git_repository:")
+		}
+		if strings.HasPrefix(t.Tag, "git_revision:") {
+			rev = strings.TrimPrefix(t.Tag, "git_revision:")
+		}
+	}
+	return repo, rev, nil
 }
 
 // recoverSymlinkPath guesses the path to a symlink in CIPD package site root

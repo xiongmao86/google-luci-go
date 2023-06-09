@@ -16,6 +16,7 @@
 package versioncli
 
 import (
+	"context"
 	"fmt"
 	"os"
 
@@ -68,6 +69,15 @@ func (c *versionRun) Run(a subcommands.Application, args []string, _ subcommands
 		fmt.Printf("CIPD package name: %s\n", ver.PackageName)
 		fmt.Printf("CIPD instance ID:  %s\n", ver.InstanceID)
 		fmt.Printf("CIPD URL: %s/p/%s/+/%s\n", chromeinfra.CIPDServiceURL, ver.PackageName, ver.InstanceID)
+		ctx := context.Background()
+		repo, rev, err := version.GetGitRevision(ctx)
+		if err != nil {
+			// Just suppress error.
+			return 0
+		}
+		if repo != "" && rev != "" {
+			fmt.Printf("Gitiles URL: %s/+/%s\n", repo, rev)
+		}
 	}
 
 	return 0
