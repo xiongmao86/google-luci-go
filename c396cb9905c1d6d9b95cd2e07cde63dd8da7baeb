@@ -118,6 +118,57 @@
       "message": "Clone()?",
       "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1298a8b_b387b9a0",
+        "filename": "common/exec/internal/execmockctx/global.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T06:39:10Z",
+      "side": 1,
+      "message": "Is this only for execServeEnvvar? It seems like a generic interface but only supports one env.",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a370098a_8519758a",
+        "filename": "common/exec/internal/execmockserver/client.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T06:39:10Z",
+      "side": 1,
+      "message": "Do we use panic for error handling because reflect would panic anyway? Wouldn\u0027t differentiate panic with known error be better?",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de359ff_bbaf523e",
+        "filename": "common/exec/osexec.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T06:39:10Z",
+      "side": 1,
+      "message": "It\u0027s possible to override the LookPath if we define it this way. Is this intended?",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
