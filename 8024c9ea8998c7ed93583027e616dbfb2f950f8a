@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b97cff_f5254c7c",
+        "filename": "milo/ui/src/pages/builder_page/views_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-09T05:02:09Z",
+      "side": 1,
+      "message": "nit: should we move this hook to a separate file for reuse?",
+      "revId": "8024c9ea8998c7ed93583027e616dbfb2f950f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
