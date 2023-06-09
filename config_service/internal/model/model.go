@@ -16,7 +16,10 @@
 package model
 
 import (
+	"bytes"
+	"compress/zlib"
 	"context"
+	"io"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -78,6 +81,32 @@ type File struct {
 	Location *cfgcommonpb.Location `gae:"location"`
 }
 
+var _ datastore.PropertyLoadSaver = (*File)(nil)
+
+// Save implements datastore.PropertyLoadSaver
+func (f *File) Save(withMeta bool) (datastore.PropertyMap, error) {
+	return datastore.GetPLS(f).Save(withMeta)
+}
+
+// Load implements datastore.PropertyLoadSaver in order to try to uncompress
+// the file content.
+func (f *File) Load(p datastore.PropertyMap) error {
+	if err := datastore.GetPLS(f).Load(p); err != nil {
+		return err
+	}
+
+	// If unable to uncompress the content, just return it as it is.
+	r, err := zlib.NewReader(bytes.NewReader(f.Content))
+	if err != nil {
+		return nil
+	}
+	defer r.Close()
+	if uncompressed, err := io.ReadAll(r); err == nil {
+		f.Content = uncompressed
+	}
+	return nil
+}
+
 // ImportAttempt describes what happened last time we tried to import a config
 // set.
 type ImportAttempt struct {
@@ -96,7 +125,7 @@ type ImportAttempt struct {
 	Message string `gae:"message,noindex"`
 	// ValidationMessage is the error return by the corresponding downstream
 	// application when calling its validation API.
-	ValidationMessage *cfgcommonpb.ValidationResponseMessage `gae:"validationMessage,noindex"`
+	ValidationMessage *cfgcommonpb.ValidationResponseMessage `gae:"validationMessage"`
 }
 
 // RevisionInfo contains a revision metadata.
