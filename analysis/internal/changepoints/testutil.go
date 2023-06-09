@@ -22,7 +22,7 @@ import (
 	"go.chromium.org/luci/server/span"
 )
 
-func FetchTestVariantBranches(ctx context.Context) ([]*tvbr.TestVariantBranch, error) {
+func FetchTestVariantBranches(ctx context.Context) ([]*tvbr.Entry, error) {
 	st := spanner.NewStatement(`
 			SELECT
 				Project, TestId, VariantHash, RefHash, Variant, SourceRef,
@@ -31,7 +31,7 @@ func FetchTestVariantBranches(ctx context.Context) ([]*tvbr.TestVariantBranch, e
 			ORDER BY TestId
 		`)
 	it := span.Query(span.Single(ctx), st)
-	results := []*tvbr.TestVariantBranch{}
+	results := []*tvbr.Entry{}
 	err := it.Do(func(r *spanner.Row) error {
 		tvb, err := tvbr.SpannerRowToTestVariantBranch(r)
 		if err != nil {

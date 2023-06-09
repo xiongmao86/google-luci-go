@@ -123,7 +123,7 @@ func TestTestVariantAnalysesServer(t *testing.T) {
 		Convey("ok", func() {
 			ctx = adminContext(ctx)
 			// Insert test variant branch to Spanner.
-			tvb := &tvbr.TestVariantBranch{
+			tvb := &tvbr.Entry{
 				IsNew:       true,
 				Project:     "project",
 				TestID:      "this//is/a/test",

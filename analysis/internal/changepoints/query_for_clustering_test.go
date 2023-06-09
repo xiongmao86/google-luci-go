@@ -38,7 +38,7 @@ func TestQueryForClustering(t *testing.T) {
 		sourcesMap := tu.SampleSourcesMap(10)
 
 		ref := pbutil.SourceRefFromSources(pbutil.SourcesFromResultDB(sourcesMap["sources_id"]))
-		tvb := &tvbr.TestVariantBranch{
+		tvb := &tvbr.Entry{
 			IsNew:       true,
 			Project:     "chromium",
 			TestID:      "test_1",

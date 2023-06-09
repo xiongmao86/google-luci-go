@@ -55,7 +55,7 @@ func (*testVariantBranchesServer) Get(ctx context.Context, req *pb.GetTestVarian
 
 	txn, cancel := span.ReadOnlyTransaction(ctx)
 	defer cancel()
-	tvbs, err := tvbr.ReadTestVariantBranches(txn, []tvbr.TestVariantBranchKey{tvbk})
+	tvbs, err := tvbr.Read(txn, []tvbr.Key{tvbk})
 	if err != nil {
 		return nil, errors.Annotate(err, "read test variant branch").Err()
 	}
@@ -75,18 +75,18 @@ func (*testVariantBranchesServer) Get(ctx context.Context, req *pb.GetTestVarian
 	return analysis, nil
 }
 
-func validateGetTestVariantBranchRequest(req *pb.GetTestVariantBranchRequest) (tvbr.TestVariantBranchKey, error) {
+func validateGetTestVariantBranchRequest(req *pb.GetTestVariantBranchRequest) (tvbr.Key, error) {
 	project, testID, variantHash, refHash, err := parseTestVariantBranchName(req.Name)
 	if err != nil {
-		return tvbr.TestVariantBranchKey{}, errors.Annotate(err, "name").Err()
+		return tvbr.Key{}, errors.Annotate(err, "name").Err()
 	}
 
 	// Check ref hash.
 	refHashBytes, err := hex.DecodeString(refHash)
 	if err != nil {
-		return tvbr.TestVariantBranchKey{}, errors.Reason("ref component must be an encoded hexadecimal string").Err()
+		return tvbr.Key{}, errors.Reason("ref component must be an encoded hexadecimal string").Err()
 	}
-	return tvbr.TestVariantBranchKey{
+	return tvbr.Key{
 		Project:     project,
 		TestID:      testID,
 		VariantHash: variantHash,
@@ -94,7 +94,7 @@ func validateGetTestVariantBranchRequest(req *pb.GetTestVariantBranchRequest) (t
 	}, nil
 }
 
-func testVariantBranchToProto(tvb *tvbr.TestVariantBranch) (*pb.TestVariantBranch, error) {
+func testVariantBranchToProto(tvb *tvbr.Entry) (*pb.TestVariantBranch, error) {
 	var finalizedSegments *anypb.Any
 	var finalizingSegment *anypb.Any
 	var statistics *anypb.Any

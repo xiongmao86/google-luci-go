@@ -57,7 +57,7 @@ func NewExporter(client InsertClient) *Exporter {
 // input buffer to get the segments, but it may be expensive, so we
 // made a decision to reuse the input segments from the existing analysis.
 type RowInput struct {
-	TestVariantBranch *tvbr.TestVariantBranch
+	TestVariantBranch *tvbr.Entry
 	// InputBufferSegments is the remaining segments in the input buffer of
 	// TestVariantBranch, after changepoint analysis and eviction process.
 	// Segments are sorted by commit position (lowest/oldest first).

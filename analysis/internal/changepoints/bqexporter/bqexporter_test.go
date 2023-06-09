@@ -54,7 +54,7 @@ func TestBQExporter(t *testing.T) {
 		}
 
 		row1 := &RowInput{
-			TestVariantBranch: &tvbr.TestVariantBranch{
+			TestVariantBranch: &tvbr.Entry{
 				Project:     "chromium",
 				TestID:      "test_id_1",
 				VariantHash: "variant_hash_1",
@@ -80,7 +80,7 @@ func TestBQExporter(t *testing.T) {
 		}
 
 		row2 := &RowInput{
-			TestVariantBranch: &tvbr.TestVariantBranch{
+			TestVariantBranch: &tvbr.Entry{
 				Project:     "chromium",
 				TestID:      "test_id_2",
 				VariantHash: "variant_hash_2",
@@ -187,7 +187,7 @@ func TestBQExporter(t *testing.T) {
 		}
 
 		row3 := &RowInput{
-			TestVariantBranch: &tvbr.TestVariantBranch{
+			TestVariantBranch: &tvbr.Entry{
 				Project:     "chromium",
 				TestID:      "test_id_3",
 				VariantHash: "variant_hash_3",
