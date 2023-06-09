@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ea4b9f_43cebe26",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-09T20:52:08Z",
+      "side": 1,
+      "message": "yup! good catch!",
+      "parentUuid": "901b9335_2821a19e",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 73
+      },
+      "revId": "25bff48507281572dce66612b20267c02c799e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6d18356_131867e1",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0c9dd9_bac1f3fa",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-09T20:52:08Z",
+      "side": 1,
+      "message": "yup! thanks",
+      "parentUuid": "a6d18356_131867e1",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "25bff48507281572dce66612b20267c02c799e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74b7f0f8_508374e0",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-06-09T19:07:51Z",
       "side": 1,
       "message": "nit: should use `(proto.UnmarshalOptions{DiscardUnknown: true}).Unmarshal(xxx)`\n in pb.BuildTaskUpdate gets added more fields in future.",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "25bff48507281572dce66612b20267c02c799e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f07da8e_07684f92",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-09T20:52:08Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "74b7f0f8_508374e0",
       "range": {
         "startLine": 82,
         "startChar": 11,
