@@ -1,4 +1,4 @@
-# luci-go: LUCI services and tools in Go
+# luci-go: LUCI services and tools in Golang
 
 [![Go
 Reference](https://pkg.go.dev/badge/go.chromium.org/luci.svg)](https://pkg.go.dev/go.chromium.org/luci)
