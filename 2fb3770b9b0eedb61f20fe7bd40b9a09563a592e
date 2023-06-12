@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9984d04d_e53fdc7d",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right assumption. The reimport rpc is very likely calling this function unless the reimport rpc just schedule a cloud task. But I think that will complicates the rpc because the rpc will become an async operation.\n\nTherefore, we probably don\u0027t want to tag the error with tq tag. We could either make a custom tag to indicate unrecoverable error or we can tag recoverable error with transient and then at the task handler function, tag tq.Fatal for all non-transient error.",
+      "range": {
+        "startLine": 197,
+        "startChar": 3,
+        "endLine": 197,
+        "endChar": 34
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ebfc9f_1b619c06",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "I assume you are talking about actual config owner (the person who commits the config change) here. I believe we only want to send the validation error to them. For any internal error from LUCI Config itself, the config owner may not be the best one to engage.",
+      "range": {
+        "startLine": 198,
+        "startChar": 32,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3902e126_36d3a641",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "Let be a bit more defensive here incase the globalCfgLoc.Path is empty? it should be `sID if globalCfgLoc.Path \u003d\u003d \"\" else \u0027%s/%s\u0027 % (globalCfgLoc.Path, sID)`",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2906208_c9ee3300",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "nit: maybe this is not needed as you can directly derive it from `cfgSet`?",
+      "range": {
+        "startLine": 240,
+        "startChar": 95,
+        "endLine": 240,
+        "endChar": 113
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f3492b_b4ebf785",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "maybe this is not needed as you can derive it directly from cfgSet?",
+      "range": {
+        "startLine": 240,
+        "startChar": 95,
+        "endLine": 240,
+        "endChar": 113
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38dec3c_6c164c20",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "since the error will be in the attempt entity and eventually be presented in the UI. I would make it more human readable (i.e create a dedicated *cfgcommonpb.GitilesLocation to String function to construct the full url) instead of relying on the default \"%v\" formatter.",
+      "range": {
+        "startLine": 282,
+        "startChar": 53,
+        "endLine": 282,
+        "endChar": 61
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7748ba_0658c32d",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "This may error out if cfgset is missing in database. I\u0027d consider refactor as following:\n\n```\nswitch err :\u003d datastore.Get(ctx, cfgSetInDB); {\ncase err \u003d\u003d datastore.ErrNoSuchEntity:\n // proceed with importing\ncase err !\u003d nil:\n  return errors.Annotate(\"failed to load configset %q\", cfgSet).Err()\ncase  cfgSetInDB.LatestRevision.ID \u003d\u003d latestCommit.Id \u0026\u0026 proto.Equal(cfgSetInDB.Location.GetGitilesLocation(), loc):\n  logging.Debugf(ctx, \"%s is already up-to-date\", cfgSet)\n  return saveAttempt(true, \"Up-to-date\", nil)\n}\n```",
+      "range": {
+        "startLine": 296,
+        "startChar": 15,
+        "endLine": 296,
+        "endChar": 32
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c5eafc_d8403a34",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "consider [set the configSet field](https://pkg.go.dev/go.chromium.org/luci/common/logging#SetField) to the logging to provide more context to this log.",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b22ec1_bbec1c8b",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "Please handle the case where cfgSet is missing",
+      "range": {
+        "startLine": 301,
+        "startChar": 40,
+        "endLine": 301,
+        "endChar": 68
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a589c89_6bceb889",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "i",
+      "range": {
+        "startLine": 308,
+        "startChar": 34,
+        "endLine": 308,
+        "endChar": 35
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e6d35d_691c3286",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "Technically, this is not a `ref` and also does not match the documentation of `ref`. I\u0027d consider creating a new field (e.g. `hash` or `commit`) and document it as mutually exclusive with `ref`",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd006ddd_a424f814",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "I\u0027m curious if you have plans to handle deleted project (not deleting all the config files but remove the project from project.cfg)? I think we should do better in handling deleted config in the new service. At the very minimum, It\u0027d be great if  we can fix this [bug](https://crbug.com/1033975).",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1215fd3d_6682f61a",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "ditto here: loc.Path could be empty.",
+      "range": {
+        "startLine": 391,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 52
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1938482_c289b1a2",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "What about simplifying the flow by always using gzip compression since you anyway will need to gzip the data before uploading to GCS? therefore, you don\u0027t need 2 limits. The flow basically goes:\n\n1. gzip the filedata\n2. check if the compressed data is less than 800KiB\n3. save to datastore if true and save to gcs if false",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db765e13_1d8e455b",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s generally considered as best practice to keep the transaction minimal. I think you can achieve this by writing the file entities first outside of the transaction (since they are anyway immutable) and then transactionally save the attempt and change the pin in configSet entity. Also, true transactionality can never be achieved because you will need to write the file data to GCS outside of the transaction.",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53074338_92c6c5b0",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "It seems a bit awkward to me that auto uncompress happen at load but auto compress doesn\u0027t happen at Save. I think either they both have auto (un)compress or neither of them have this capability. Otherwise, I\u0027m worried we might easily misuse the File entity.\n\nSince compressing has to happen at the caller side, I\u0027d recommend to create a `model.LoadFile()` function or just reuse the existing `GetLatestConfigFile` function that returns file entity with uncompressed data. Moreover, you can even make it resolve the gcs uri and populate the content with data from GCS.",
+      "range": {
+        "startLine": 91,
+        "startChar": 47,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0afdc9a_9fdc1f0d",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T17:55:41Z",
+      "side": 1,
+      "message": "\u003e Error return value of `r.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "e8ec3ba6_63939c1e",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
