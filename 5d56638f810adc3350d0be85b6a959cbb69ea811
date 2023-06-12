@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f8acdd_e63bcbe4",
+        "filename": "scheduler/appengine/messages/config.proto",
+        "patchSetId": 31
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T22:55:35Z",
+      "side": 1,
+      "message": "maybe \"can be applied to immediate submodule paths (i.e. only submodules directly set in the polled repo)\"?",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 37
+      },
+      "revId": "5d56638f810adc3350d0be85b6a959cbb69ea811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e31ac4_cb16eb14",
+        "filename": "scheduler/appengine/messages/config.proto",
+        "patchSetId": 31
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T22:55:35Z",
+      "side": 1,
+      "message": "document that if you don\u0027t want this to happen, add .gitmodules to the exclusions paths",
+      "revId": "5d56638f810adc3350d0be85b6a959cbb69ea811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d092a3ad_89c7f949",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T22:55:35Z",
+      "side": 1,
+      "message": "whaaa\n\nIs there really no submodule parser we can use for this? https://github.com/go-git/go-git/blob/master/config/config.go#L145 ?",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 64,
+        "endChar": 64
+      },
+      "revId": "5d56638f810adc3350d0be85b6a959cbb69ea811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "defade9c_fd6a4306",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T22:55:35Z",
+      "side": 1,
+      "message": "What will happen with this error? Will it turn into a trigger?",
+      "range": {
+        "startLine": 605,
+        "startChar": 17,
+        "endLine": 605,
+        "endChar": 51
+      },
+      "revId": "5d56638f810adc3350d0be85b6a959cbb69ea811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6910a14f_405bbc52",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T22:55:35Z",
+      "side": 1,
+      "message": "How will this work on a revert of a gitlink? e.g. where it goes from new to old? I think it should trigger, but we may need to detect that this log is empty and reverse the inputs?",
+      "revId": "5d56638f810adc3350d0be85b6a959cbb69ea811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
