@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37de5458_5f522a19",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-12T22:34:56Z",
+      "side": 1,
+      "message": "Add a custom `GsClient` interface which will implements all original GCS client methods (in later `prodClient`). It makes us possible to write unit tests by implementing a fackGsClient later.\n\nLuci-go has a very simple [gs client wrapper](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/gcloud/gs/doc.go;l\u003d21). But it cannot satisfy our needs. It doesn\u0027t expose methods we want (e.g `client.Bucket(c.bucket).Object(name).If(doesNotExist)`, get/modify metadata, copy method, sign url method, etc). \n\nBesides, GCS now provides a way to mock the client by using [stiface](https://pkg.go.dev/github.com/googleapis/google-cloud-go-testing/storage/stiface).\nSo we\u0027ll use stiface. But it doesn\u0027t add the latest [SignedUrl] method (https://pkg.go.dev/cloud.google.com/go/storage#BucketHandle.SignedURL) to its interface. So I add a wrapper on top of that.",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
