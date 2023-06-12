@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "548af472_ef05ae6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-12T15:55:24Z",
+      "side": 1,
+      "message": "Honestly, I still sees value in testing multiple CLs because for example, we may want to make sure in partial failure cases, the long op status is returned as FAILED instead of other status. But it\u0027s probably not worth the complication in testing for simple logic like that.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "11da9ed86c9be9de2b3dd0cbf7d233194f375515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2b4510a5_2f498812",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
