@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a73106a_b2e99215",
+        "filename": "milo/rpc/query_consoles.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-13T05:26:11Z",
+      "side": 1,
+      "message": "tiny nit: this is kind of a big function, can we split it?",
+      "revId": "87ad86926f2f5d23272bbbfe3edeacd3b532c1f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
