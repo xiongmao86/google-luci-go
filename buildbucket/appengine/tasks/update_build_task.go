@@ -145,7 +145,7 @@ func validateBuildTaskUpdate(ctx context.Context, req *pb.BuildTaskUpdate) error
 // validateBuildTask ensures that the taskID provided in the request matches
 // the taskID that is stored in the build model. If there is no task associated
 // with the build, the task is associated here.
-func validateBuildTask(ctx context.Context, req *pb.BuildTaskUpdate, build *model.Build) (*pb.Build, error) {
+func validateBuildTask(ctx context.Context, req *pb.BuildTaskUpdate, build *model.Build) error {
 
 	// create a new build mask to read infra
 	mask, _ := model.NewBuildMask("", nil, &pb.BuildMask{
@@ -155,7 +155,7 @@ func validateBuildTask(ctx context.Context, req *pb.BuildTaskUpdate, build *mode
 	})
 	bld, err := build.ToProto(ctx, mask, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "could not load build details").Err()
+		return errors.Annotate(err, "could not load build details").Err()
 	}
 	if bld.Infra.GetBackend() == nil {
 		bld.Infra.Backend = &pb.BuildInfra_Backend{}
@@ -164,29 +164,27 @@ func validateBuildTask(ctx context.Context, req *pb.BuildTaskUpdate, build *mode
 		bld.Infra.Backend.Task = &pb.Task{}
 	} else if bld.Infra.Backend.Task.Id.GetId() != req.Task.Id.GetId() ||
 		bld.Infra.Backend.Task.Id.GetTarget() != req.Task.Id.GetTarget() {
-		return nil, errors.Reason("task ID in request does not match task ID associated with build").Err()
+		return errors.Reason("task ID in request does not match task ID associated with build").Err()
 	}
 	if protoutil.IsEnded(bld.Infra.Backend.Task.Status) {
-		return nil, appstatus.Errorf(codes.FailedPrecondition, "cannot update an ended task")
+		return appstatus.Errorf(codes.FailedPrecondition, "cannot update an ended task")
 	}
-	bld.Infra.Backend.Task = req.Task
-	return bld, nil
+	return nil
 }
 
-func updateTaskEntity(ctx context.Context, req *pb.BuildTaskUpdate, build *pb.Build) error {
+func updateTaskEntity(ctx context.Context, req *pb.BuildTaskUpdate, bldId int64) error {
 	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		b, err := common.GetBuild(ctx, build.Id)
+		b := &model.Build{ID: bldId}
+		bk := datastore.KeyForObj(ctx, b)
+		infra := &model.BuildInfra{Build: bk}
+		err := datastore.Get(ctx, infra)
 		if err != nil {
 			if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
 				return err
 			}
-			return appstatus.Errorf(codes.Internal, "failed to get build %d: %s", build.Id, err)
+			return appstatus.Errorf(codes.Internal, "failed to get buildInfra %d: %s", bldId, err)
 		}
-		bk := datastore.KeyForObj(ctx, b)
-		infra := &model.BuildInfra{
-			Build: bk,
-			Proto: build.Infra,
-		}
+		infra.Proto.Backend.Task = req.Task
 		toSave := []any{infra}
 		return datastore.Put(ctx, toSave)
 	}, nil)
@@ -219,12 +217,12 @@ func updateBuildTask(ctx context.Context, req buildTaskUpdate) error {
 	// Ensures that the taskID provided in the request matches the taskID that is
 	// stored in the build model. If there is no task associated with the build model,
 	// the task is associated here in buildInfra.Infra.Backend.Task.
-	build, err := validateBuildTask(ctx, req.BuildTaskUpdate, bld)
+	err = validateBuildTask(ctx, req.BuildTaskUpdate, bld)
 	if err != nil {
 		return errors.Annotate(err, "invalid task").Err()
 	}
 
-	err = updateTaskEntity(ctx, req.BuildTaskUpdate, build)
+	err = updateTaskEntity(ctx, req.BuildTaskUpdate, buildID)
 	if err != nil {
 		if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
 			return err
