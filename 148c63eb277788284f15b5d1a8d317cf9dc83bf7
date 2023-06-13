@@ -22,6 +22,30 @@
       },
       "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a42efaa_2f4ddc7c",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T21:45:02Z",
+      "side": 1,
+      "message": "First of all, good findings on the stiface! I actually have some more concerns around using this interface after doing more research. \n\n1. Before, I thought the package already provides a nice in-memory fake so we can use it right away. However, it looks like this package only provides an interface and we need to implement everything from scratch. Do you think this will be lesser work than adding new capabilities to existing gs client wrapper? Note that, even though gsclient wrapper today doesn\u0027t support fancy fluent api like `client.Bucket(c.bucket).Object(name).If(doesNotExist)`, we can still replace it with some raw-ish api like\n```\nif gs.Exist(object_path) {\n  gs.Read(object_path)\n}\n```\n2. The [status](https://github.com/googleapis/google-cloud-go-testing/tree/1c9a4c676720af1d2d964c1b2c866ee500300a15#status) of this package really concerns me. Since this package is no longer maintained by google or the community, if there\u0027s an upstream cloud storage API change, it would break our testing and it\u0027s probably not even possible to fix the upstream.",
+      "parentUuid": "37de5458_5f522a19",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
