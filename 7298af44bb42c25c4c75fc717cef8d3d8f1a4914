@@ -22,6 +22,30 @@
       },
       "revId": "7298af44bb42c25c4c75fc717cef8d3d8f1a4914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a26626_392695e0",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-13T14:06:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f11d6a7_e1a35af4",
+      "range": {
+        "startLine": 567,
+        "startChar": 71,
+        "endLine": 567,
+        "endChar": 74
+      },
+      "revId": "7298af44bb42c25c4c75fc717cef8d3d8f1a4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
