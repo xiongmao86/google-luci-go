@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55dc006_e1d8886c",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-13T20:57:53Z",
+      "side": 0,
+      "message": "I actually plan to update build\u0027s top level status and update time here. So I don\u0027t think this CL is necessary.",
+      "revId": "1bf08770c32b262426b09fdd617f4d06731fd233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
