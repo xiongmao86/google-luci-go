@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0858cc09_152d3840",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T01:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cbd09df_05663002",
+      "range": {
+        "startLine": 605,
+        "startChar": 17,
+        "endLine": 605,
+        "endChar": 51
+      },
+      "revId": "5d56638f810adc3350d0be85b6a959cbb69ea811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6910a14f_405bbc52",
@@ -208,6 +232,24 @@
       "side": 1,
       "message": "In the case of no commits returned (but no error), I added another gitiles log call with Ids switched.\nIf it returns empty again, then we just don\u0027t trigger.",
       "parentUuid": "6910a14f_405bbc52",
+      "revId": "5d56638f810adc3350d0be85b6a959cbb69ea811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bed3aff_b6aee4f8",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T01:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee341b28_3e75d290",
       "revId": "5d56638f810adc3350d0be85b6a959cbb69ea811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

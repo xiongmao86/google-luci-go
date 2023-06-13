@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b897d1f8_3214022f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T01:28:24Z",
+      "side": 1,
+      "message": "very cool 😊",
+      "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f95e91d_5f920545",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T01:28:24Z",
+      "side": 1,
+      "message": "I would consider moving this parse up a level, where the contents of gitmodules is current read, to avoid parsing it multiple times if the commit has multiple submodule changes.",
+      "range": {
+        "startLine": 604,
+        "startChar": 21,
+        "endLine": 604,
+        "endChar": 31
+      },
+      "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e907e8e8_94eb2d6f",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T01:28:24Z",
+      "side": 1,
+      "message": "consider moving this into getSubmoduleCommits",
+      "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fd7bad_875d44b7",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T01:28:24Z",
+      "side": 1,
+      "message": "consider moving this condition into getSubmoduleCommits to reduce the complexity of this function (i.e. getSubmoduleCommits makes a client and then up to two gitiles calls with that client)",
+      "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9793e7_14d3c6c5",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T01:28:24Z",
+      "side": 1,
+      "message": "e.g. this could return the parsed submodule map instead of a string.",
+      "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
