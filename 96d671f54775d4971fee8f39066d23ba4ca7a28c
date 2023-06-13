@@ -70,6 +70,30 @@
       },
       "revId": "96d671f54775d4971fee8f39066d23ba4ca7a28c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "172d74e2_1ffeb455",
+        "filename": "milo/proto/config/settings.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-13T03:53:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "62d7491a_71d42004",
+      "range": {
+        "startLine": 86,
+        "startChar": 72,
+        "endLine": 86,
+        "endChar": 76
+      },
+      "revId": "96d671f54775d4971fee8f39066d23ba4ca7a28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
