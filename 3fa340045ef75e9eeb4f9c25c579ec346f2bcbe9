@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9d8f97_e07b21d4",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-13T02:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f95e91d_5f920545",
+      "range": {
+        "startLine": 604,
+        "startChar": 21,
+        "endLine": 604,
+        "endChar": 31
+      },
+      "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e907e8e8_94eb2d6f",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-06-13T01:28:24Z",
       "side": 1,
       "message": "consider moving this into getSubmoduleCommits",
+      "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c134d421_c406c2f8",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-13T02:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e907e8e8_94eb2d6f",
       "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee02034_328aa993",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-13T02:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05fd7bad_875d44b7",
+      "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f9793e7_14d3c6c5",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-06-13T01:28:24Z",
       "side": 1,
       "message": "e.g. this could return the parsed submodule map instead of a string.",
+      "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ebd6fa_4eeab69f",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-13T02:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f9793e7_14d3c6c5",
       "revId": "3fa340045ef75e9eeb4f9c25c579ec346f2bcbe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
