@@ -95,4 +95,10 @@ message Settings {
     string host = 1;
   }
   LuciAnalysis luci_analysis = 7;
+
+  message LuciBisection {
+    // host is the hostname of the LUCI Bisection instance we're pointing to (sans scheme).
+    string host = 1;
+  }
+  LuciBisection luci_bisection = 8;
 }
