@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae9bd3fd_e298c787",
+        "filename": "milo/ui/src/common/constants.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-13T06:57:03Z",
+      "side": 1,
+      "message": "Nits: MAY_REQUIRE_SIGNIN_ERROR_CODES (with plural form), and perhaps you can put a comment explaining it?",
+      "range": {
+        "startLine": 232,
+        "startChar": 13,
+        "endLine": 232,
+        "endChar": 42
+      },
+      "revId": "25c57865139cc71b8d4a4fbaa2dcfa08449ed3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
