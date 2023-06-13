@@ -14,7 +14,7 @@
 
 import '@material/mwc-icon';
 import { MobxLitElement } from '@adobe/lit-mobx';
-import { GrpcError, RpcCode } from '@chopsui/prpc-client';
+import { GrpcError } from '@chopsui/prpc-client';
 import { css, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
@@ -30,7 +30,10 @@ import './image_diff_artifact';
 import './link_artifact';
 import './text_artifact';
 import './text_diff_artifact';
-import { TEST_STATUS_DISPLAY_MAP } from '@/common/constants';
+import {
+  MAY_REQUIRE_SIGNIN_ERROR_CODE,
+  TEST_STATUS_DISPLAY_MAP,
+} from '@/common/constants';
 import { consumer } from '@/common/libs/context';
 import { reportRenderError } from '@/common/libs/error_handler';
 import { unwrapObservable } from '@/common/libs/mobx_utils';
@@ -112,7 +115,12 @@ export class ResultEntryElement extends MobxLitElement {
       () => unwrapObservable(this.resultArtifacts$, {}).artifacts || [],
       // Optional resource, users may not have access to the artifacts.
       (e) => {
-        if (!(e instanceof GrpcError && e.code === RpcCode.PERMISSION_DENIED)) {
+        if (
+          !(
+            e instanceof GrpcError &&
+            MAY_REQUIRE_SIGNIN_ERROR_CODE.includes(e.code)
+          )
+        ) {
           console.error(e);
         }
         return [];
@@ -137,7 +145,12 @@ export class ResultEntryElement extends MobxLitElement {
       () => unwrapObservable(this.invArtifacts$, {}).artifacts || [],
       // Optional resource, users may not have access to the artifacts.
       (e) => {
-        if (!(e instanceof GrpcError && e.code === RpcCode.PERMISSION_DENIED)) {
+        if (
+          !(
+            e instanceof GrpcError &&
+            MAY_REQUIRE_SIGNIN_ERROR_CODE.includes(e.code)
+          )
+        ) {
           console.error(e);
         }
         return [];

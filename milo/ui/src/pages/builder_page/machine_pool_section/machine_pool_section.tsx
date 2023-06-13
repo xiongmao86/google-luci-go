@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { RpcCode } from '@chopsui/prpc-client';
 import styled from '@emotion/styled';
 import { Alert, AlertTitle, CircularProgress, Link } from '@mui/material';
 import { useState } from 'react';
@@ -22,6 +21,7 @@ import {
   ExpandableEntryBody,
   ExpandableEntryHeader,
 } from '@/common/components/expandable_entry';
+import { MAY_REQUIRE_SIGNIN_ERROR_CODE } from '@/common/constants';
 import { usePrpcQuery } from '@/common/libs/use_prpc_query';
 import { StringPair } from '@/common/services/common';
 import {
@@ -90,12 +90,7 @@ export function MachinePoolSection({
   });
 
   const isPermissionError =
-    isError &&
-    [
-      RpcCode.NOT_FOUND,
-      RpcCode.PERMISSION_DENIED,
-      RpcCode.UNAUTHENTICATED,
-    ].includes(error.code);
+    isError && MAY_REQUIRE_SIGNIN_ERROR_CODE.includes(error.code);
   if (isError && !isPermissionError) {
     throw error;
   }

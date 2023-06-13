@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { RpcCode } from '@chopsui/prpc-client';
 import { fromPromise } from 'mobx-utils';
 
 import { BuildStatus } from '@/common/services/buildbucket';
@@ -227,3 +228,9 @@ export const NEVER_PROMISE = new Promise<never>(() => {
   /* Never resolves. */
 });
 export const NEVER_OBSERVABLE = fromPromise(NEVER_PROMISE);
+
+export const MAY_REQUIRE_SIGNIN_ERROR_CODE = Object.freeze([
+  RpcCode.NOT_FOUND,
+  RpcCode.PERMISSION_DENIED,
+  RpcCode.UNAUTHENTICATED,
+]);
