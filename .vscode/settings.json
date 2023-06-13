@@ -1,0 +1,35 @@
+{
+    "go.goroot": "/usr/local/google/home/meiring/chrome_infra/golang/go",
+    "go.toolsEnvVars": {
+        "GO111MODULE": "on",
+        "GOBIN": "/usr/local/google/home/meiring/chrome_infra/infra/go/bin",
+        "GOCACHE": "/usr/local/google/home/meiring/chrome_infra/.gocache",
+        "GOROOT":  "/usr/local/google/home/meiring/chrome_infra/golang/go",
+        "GOMODCACHE": "/usr/local/google/home/meiring/chrome_infra/.modcache",
+        "GOPACKAGESDRIVER": "off",
+        "GOPRIVATE": "*.googlesource.com,*.google.com",
+    },
+    "go.testEnvVars": {
+        "GO111MODULE": "on",
+        "GOBIN": "/usr/local/google/home/meiring/chrome_infra/infra/go/bin",
+        "GOCACHE": "/usr/local/google/home/meiring/chrome_infra/.gocache",
+        "GOROOT":  "/usr/local/google/home/meiring/chrome_infra/golang/go",
+        "GOMODCACHE": "/usr/local/google/home/meiring/chrome_infra/.modcache",
+        "GOPACKAGESDRIVER": "off",
+        "GOPRIVATE": "*.googlesource.com,*.google.com",
+        "INTEGRATION_TESTS": "1",
+        "SPANNER_EMULATOR": "1",
+    },
+    "terminal.integrated.profiles.linux": {
+        "bash with go env": {
+            "path": "bash",
+            "icon": "beaker",
+            "args": [
+                "--init-file", "~/init_go.sh",
+            ],
+        },
+    },
+    "eslint.workingDirectories": [
+        { "mode": "auto" }
+    ],
+}
