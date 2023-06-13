@@ -16,6 +16,24 @@
       "message": "I actually plan to update build\u0027s top level status and update time here. So I don\u0027t think this CL is necessary.",
       "revId": "1bf08770c32b262426b09fdd617f4d06731fd233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1fbffdd_02f3043b",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-13T21:39:21Z",
+      "side": 0,
+      "message": "So the idea behind this CL is that currently, UpdateBuildTask gets its current infra state from `model.Build.Proto.Infra`, however, in practice, buildbucket doesnt store data there. It stores infra data in `model.BuildInfra`, so we need to pull the latest `model.BuildInfra` instead of `model.Build`. Also there is a race condition here. In updateTaskEntity, we are not pulling the freshest build.infra proto, we are using the old one that was retrieved some steps ago in `updateBuildTask` so it needs to be updated in the transaction and only the task (plus your changes in your future CL) need to be updated. \n\nBy leaving it this way, if build.infra were updated, by say UpdateBuild, durrin the time between fetching the old build and storing this new one, then this would override the BuildInfra that is saved.\n\nAlso in its current state since we are pulling infra from `model.Build.Proto.Infra` (which is empty) it will overrite `model.BuildInfra.Proto` with a mostly empty proto (except for the task which was added).",
+      "parentUuid": "a55dc006_e1d8886c",
+      "revId": "1bf08770c32b262426b09fdd617f4d06731fd233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
