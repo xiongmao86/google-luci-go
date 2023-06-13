@@ -46,6 +46,30 @@
       },
       "revId": "96d671f54775d4971fee8f39066d23ba4ca7a28c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d7491a_71d42004",
+        "filename": "milo/proto/config/settings.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-13T03:38:31Z",
+      "side": 1,
+      "message": "The actual config doesn\u0027t have the prefix. https://chrome-internal.googlesource.com/infradata/config/+/2606b38b2366edd877e1e1c4e4aafd0abe6d1e2e/configs/luci-milo/settings.cfg",
+      "parentUuid": "e4a0490f_a7edd8e7",
+      "range": {
+        "startLine": 86,
+        "startChar": 72,
+        "endLine": 86,
+        "endChar": 76
+      },
+      "revId": "96d671f54775d4971fee8f39066d23ba4ca7a28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
