@@ -16,6 +16,270 @@
       "message": "resolved comments. PTAL, thanks",
       "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "085fcbe7_a3659e72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "Mostly just nits % moving storing file entities outside of transaction and the discussion about new hash field in GitilesLocation.",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d815a745_3af71365",
+        "filename": "config_service/internal/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "nit: Although it doesn\u0027t validate the format, I think it would be great if you can panic on some known bad use cases instead of constructing an unusable url. Specifically for the case where Ref is empty. I\u0027d also consider panic if repo is empty as well.",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f2962b_7d2b7e0f",
+        "filename": "config_service/internal/common/common_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "nit-nit: dot import should be in the last block",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0962ce_72ac7d8d",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "nit-nit: I\u0027d rename it to ErrFatalTag to indicate this is an error tag. `importer.Fatal` isn\u0027t super intuitive at the caller site.",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 6
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a869fd45_0e36b29d",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "nit: I think we should at least log the error if any instead of leaving it unchecked.",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "182a7033_d45c23b5",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "nit: Please remove if there\u0027s no particular reason to use the named return?",
+      "range": {
+        "startLine": 322,
+        "startChar": 168,
+        "endLine": 322,
+        "endChar": 172
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a83e94_f7f78fec",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "\u003e Error return value of `gzReader.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "e1a53372_8494816d",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 0
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033efd75_419af130",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "nit: `refs/heads/main`?",
+      "range": {
+        "startLine": 194,
+        "startChar": 19,
+        "endLine": 194,
+        "endChar": 23
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a3fc9b_e1e911ab",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "can we change file2 to something like sub_dir/file2 to cover the case where config file is not directly under root and the filepath in the file entity is correctly populated",
+      "range": {
+        "startLine": 201,
+        "startChar": 81,
+        "endLine": 201,
+        "endChar": 86
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b3f6c7_8dfa9f5f",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "Del empty line",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ef5959_8194a380",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "Might be easier to use [datastore.GetAll](https://pkg.go.dev/go.chromium.org/luci/gae/service/datastore#GetAll)",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482d7d1c_89be6d5b",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "nit: datastore.RoundTime(clock.Now(ctx).UTC()).\n\nI hope the test doesn\u0027t have strong coupling with testclock.TestRecentTimeUTC and be flexible with whatever time used for test time. I was thinking of creating a test_util package to hold all the common setup (datastore, time, app info ..) so it\u0027d be great the test doesn\u0027t assume the test clock.",
+      "range": {
+        "startLine": 274,
+        "startChar": 18,
+        "endLine": 274,
+        "endChar": 69
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e19d75c5_d128a3a5",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "Is flush necessary? I think Close will anyway flush all remaining data. E.g. for tarWriter: https://cs.opensource.google/go/go/+/refs/tags/go1.20.5:src/archive/tar/writer.go;l\u003d478",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 2
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

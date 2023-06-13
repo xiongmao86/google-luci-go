@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d486b714_c1f5d075",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "I see. To me, this sounds like the responsibility of alerting because we need some one to look into the error. I\u0027m afraid email notification will end up nowhere.",
+      "parentUuid": "8e161ca6_987ec458",
+      "range": {
+        "startLine": 198,
+        "startChar": 32,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3902e126_36d3a641",
         "filename": "config_service/internal/importer/importer.go",
         "patchSetId": 1
@@ -214,6 +238,30 @@
       "side": 1,
       "message": "^",
       "parentUuid": "d8f3492b_b4ebf785",
+      "range": {
+        "startLine": 240,
+        "startChar": 95,
+        "endLine": 240,
+        "endChar": 113
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea14670_7447f021",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "Right, but the only place you need luciProject is at L274 where you initialize the gitiles client. I think you can achieve the same thing with `gtClient, err :\u003d clients.NewGitilesClient(ctx, host, cfgSet.Project())` since `cfgSet.Project()` will anyway return empty for all service config sets.",
+      "parentUuid": "d8732589_d89082e7",
       "range": {
         "startLine": 240,
         "startChar": 95,
@@ -400,6 +448,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbf5732_baa46cb2",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "oh you are right, I thought latestRevision is a proto.",
+      "parentUuid": "8682a338_cb69d426",
+      "range": {
+        "startLine": 301,
+        "startChar": 40,
+        "endLine": 301,
+        "endChar": 68
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a589c89_6bceb889",
@@ -478,6 +550,24 @@
       "side": 1,
       "message": "The revision can also be a git ref, right?. Having an extra mutually exclusive field will complicate things (more code to decide which fields to use, more checking, etc). \nThe gitiles url format accept both \n`https://chromium.googlesource.com/infra/infra/+/ea1e141672616290d08b42c3a2b1e1f2621efaca/DEPS`\n`https://chromium.googlesource.com/infra/infra/+/refs/heads/main/DEPS`\n\nThe part of `refs/heads/main` should be treated the same as `ea1e141672616290d08b42c3a2b1e1f2621efaca`\n\nMaybe we can move the comment of `ref` to [Project.location](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/config/service_config.proto;l\u003d105) level or says no revision ref allowed. And in the original `GitilesLocation` proto message, we say a ref could be a revision?",
       "parentUuid": "65e6d35d_691c3286",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88c2c13_9392cee5",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "\u003e The revision can also be a git ref, right?.\n\nBy [definition](https://screenshot.googleplex.com/74McwkH4cUTr8Zk), that\u0027s not true. There is no such thing called revision ref. Lots of the places use `committish` to blur the boundary.\n\nI don\u0027t think adding a new field will complicate things too much as LUCI Config is the only consumer of `GitilesLocation` message and the new LUCI Config service is the only consumer of the new field. The only time where you\u0027ll need extra decision is when you constructs the the url, but still I\u0027d consider it very trivial to implement as we can always honor refs first and if empty, fallbacks to the new field. Also, in the config validation, just an additional check that `ref` field is used though technically, it may also be fine if our client just want to pin the config using hash. To me, it\u0027s a very trivial cost to pay to make the naming right. But there could be some other cost I\u0027m not aware of so please let me know if any",
+      "parentUuid": "4cd7cb39_7b7461b3",
       "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -636,6 +726,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c661d70_a35b6895",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "By true transactionality, I was meaning the that the operation to write file data into GCS and the operation to update datastore entities as a single atomic operation. If LUCI Config write the data successfully to GCS but fails to update the datastore entity. There is always a window that the data in GCS is not referenced by anything in LUCI Config. Also, transaction has a [size limit](https://cloud.google.com/datastore/docs/concepts/limits) of 10MiB. LUCI Config can easily breach the size limit if the config set has more than 12 800KiB config. Therefore, I think moving storing file entities outside of transaction would be a better choice here.",
+      "parentUuid": "df3e93fd_d9f88a74",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53074338_92c6c5b0",
         "filename": "config_service/internal/model/model.go",
         "patchSetId": 1
@@ -671,6 +779,30 @@
       "side": 1,
       "message": "SG. Considering we\u0027ll also support fetch file by hash, I\u0027ll create another func and make `GetLatestConfigFile` call that func. Will add in another CL, since this CL is already too large.",
       "parentUuid": "53074338_92c6c5b0",
+      "range": {
+        "startLine": 91,
+        "startChar": 47,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93d22d0_0b0e8361",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-13T20:43:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e6088b6a_9fb63e87",
       "range": {
         "startLine": 91,
         "startChar": 47,
