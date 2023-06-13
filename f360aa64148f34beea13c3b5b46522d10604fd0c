@@ -22,6 +22,30 @@
       },
       "revId": "f360aa64148f34beea13c3b5b46522d10604fd0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b51db1_82ca9840",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-13T20:00:27Z",
+      "side": 1,
+      "message": "Oh actually the request id is calculated in the cloud task... Maybe we could make it a part of the task definition instead, so that retrying the cloud task is safe?",
+      "parentUuid": "a0cf93fc_c073b793",
+      "range": {
+        "startLine": 424,
+        "startChar": 9,
+        "endLine": 424,
+        "endChar": 24
+      },
+      "revId": "f360aa64148f34beea13c3b5b46522d10604fd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
