@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe7bdb0_2a9fd665",
+        "filename": "cv/internal/gerrit/trigger/reset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-13T18:05:25Z",
+      "side": 1,
+      "message": "I thought the highlight feature in Gerrit was advanced enough such that it would highlight this only. 😞 Maybe, that\u0027s critique.",
+      "range": {
+        "startLine": 596,
+        "startChar": 108,
+        "endLine": 596,
+        "endChar": 111
+      },
+      "revId": "81cc660150e6600da05275ecbe78496ce9aa2b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
