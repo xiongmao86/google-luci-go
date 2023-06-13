@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa8b384_baf42e1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-13T06:32:50Z",
+      "side": 1,
+      "message": "Not for this CL, but perhaps it\u0027s good to create a bug to track the migration of LUCI Bisection to Single UI, so we can have a record of all CLs for the bug.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "893fb6016fd95d45cc9dad9fd3231944d2f9f2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
