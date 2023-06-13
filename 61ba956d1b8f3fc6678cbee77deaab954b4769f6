@@ -16,6 +16,24 @@
       "message": "why the dual limit? For primary it could be restricted to 1024, but can\u0027t this extend to what\u0027s supported for the errors? (3172 b)?",
       "revId": "61ba956d1b8f3fc6678cbee77deaab954b4769f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f02a797_a0b7e845",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-13T04:00:16Z",
+      "side": 1,
+      "message": "That\u0027s what we have discussed before. Each error message is restricted to 1024 and the total is (3072 + 100) to make sure it can store up to 3 large error messages. If all of the error messages are very small, then 3172 should be enough to store all of them.",
+      "parentUuid": "658bb0e9_237c7b4e",
+      "revId": "61ba956d1b8f3fc6678cbee77deaab954b4769f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
