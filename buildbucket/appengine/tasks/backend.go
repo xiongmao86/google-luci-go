@@ -226,7 +226,6 @@ func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *mo
 	startDeadline := &timestamppb.Timestamp{
 		Seconds: build.Proto.GetCreateTime().GetSeconds() + int64(buildStartGiveUpTimeout.Seconds()),
 	}
-
 	taskReq := &pb.RunTaskRequest{
 		BuildbucketHost:          infra.Proto.Buildbucket.Hostname,
 		RegisterBackendTaskToken: registerTaskToken,
@@ -378,7 +377,6 @@ func CreateBackendTask(ctx context.Context, buildID int64) error {
 	case err != nil:
 		return transient.Tag.Apply(errors.Annotate(err, "failed to fetch build %d or buildInfra", buildID).Err())
 	}
-
 	// Create a backend task client
 	backend, err := NewBackendClient(ctx, bld.Proto, infra.Proto)
 	if err != nil {
@@ -391,7 +389,7 @@ func CreateBackendTask(ctx context.Context, buildID int64) error {
 	}
 
 	// Create a backend task via RunTask
-	_, err = backend.RunTask(ctx, taskReq)
+	task, err := backend.RunTask(ctx, taskReq)
 	if err != nil {
 		// Give up if HTTP 500s are happening continuously. Otherwise re-throw the
 		// error so Cloud Tasks retries the task.
@@ -407,6 +405,15 @@ func CreateBackendTask(ctx context.Context, buildID int64) error {
 			return dsPutErr
 		}
 		return tq.Fatal.Apply(errors.Annotate(err, "failed to create a backend task").Err())
+	}
+	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		datastore.Get(ctx, infra)
+		infra.Proto.Backend.Task = task.Task
+		return datastore.Put(ctx, infra)
+	}, nil)
+	if txErr != nil {
+		logging.Errorf(ctx, "Task failed to save in BuildInfra: %s", task.String())
+		return tq.Fatal.Apply(errors.Annotate(err, "failed to save the backend task in BuildInfra").Err())
 	}
 	return nil
 }
