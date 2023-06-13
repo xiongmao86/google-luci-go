@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e93689_6f5abb5c",
+        "filename": "common/exec/execmock/context.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T02:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bd86e7c_98056324",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2abf903_4f8f9bdb",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-08T08:10:41Z",
       "side": 1,
       "message": "Using string as context value\u0027s key is discouraged (https://pkg.go.dev/context#WithValue):\n\n// The provided key must be comparable and should not be of type\n// string or any other built-in type to avoid collisions between\n// packages using context. Users of WithValue should define their own\n// types for keys.\n\n(I know this is annoying :/)",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57645940_5a3f9b5d",
+        "filename": "common/exec/execmock/context.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T02:03:12Z",
+      "side": 1,
+      "message": "Yep; which is why we use the address of this string instead.",
+      "parentUuid": "e2abf903_4f8f9bdb",
       "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4550170b_45f8a8b3",
+        "filename": "common/exec/execmock/filter.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T02:03:12Z",
+      "side": 1,
+      "message": "yeah; I figured that, all else being equal, mocks with lower limits should go first.\n\nI\u0027m on the fence about the mock sorting stuff, though - ideally we would have a concrete way to order from most specific to least specific, but the best we get here is heuristics.",
+      "parentUuid": "2972a577_cd9570ea",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40ee0aa9_3c564825",
         "filename": "common/exec/execmock/mock_example_test.go",
         "patchSetId": 12
@@ -82,6 +136,24 @@
       "writtenOn": "2023-06-08T08:10:41Z",
       "side": 1,
       "message": "Sorry for the obvious question. I can\u0027t find where `ExampleInit` is being invoked. Did I miss anything?",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a382725c_633dcd89",
+        "filename": "common/exec/execmock/mock_example_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T02:03:12Z",
+      "side": 1,
+      "message": "https://go.dev/blog/examples",
+      "parentUuid": "40ee0aa9_3c564825",
       "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4170dd6f_34f299f0",
+        "filename": "common/exec/execmock/mock_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T02:03:12Z",
+      "side": 1,
+      "message": "ah oops! no it is not... I had commented it out during refactoring but forgot to fix.",
+      "parentUuid": "13f48c32_9b6e55a4",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f69fa268_202ff343",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-06-08T08:10:41Z",
       "side": 1,
       "message": "Clone()?",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fbef79_2d83e49b",
+        "filename": "common/exec/execmock/uses.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T02:03:12Z",
+      "side": 1,
+      "message": "changed to Snapshot (clone implied to me that it would return a `*Uses[Out]` which isn\u0027t quite right)",
+      "parentUuid": "f69fa268_202ff343",
       "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +247,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2d64956_bd4392b9",
+        "filename": "common/exec/internal/execmockctx/global.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T02:03:12Z",
+      "side": 1,
+      "message": "The package structure here (note that this is `internal` so it can\u0027t be used anywhere else) was intended to prevent any of the mock guts from being linked into any production programs. This execmockctx package doesn\u0027t know anything about exec OR execmock. I could hard code the environment variable here that execmock sends to exec, but I don\u0027t think I need to?",
+      "parentUuid": "e1298a8b_b387b9a0",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a370098a_8519758a",
         "filename": "common/exec/internal/execmockserver/client.go",
         "patchSetId": 12
@@ -156,6 +282,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27085d82_8a44f51b",
+        "filename": "common/exec/internal/execmockserver/client.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T02:03:12Z",
+      "side": 1,
+      "message": "This is not about reflect, this is about the actual mocked function body. If the user gives us a runner function which panics, we want to communicate this back to the testing process (rather than having it just be a generic non-zero exit)",
+      "parentUuid": "a370098a_8519758a",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9de359ff_bbaf523e",
         "filename": "common/exec/osexec.go",
         "patchSetId": 12
@@ -167,6 +311,24 @@
       "writtenOn": "2023-06-09T06:39:10Z",
       "side": 1,
       "message": "It\u0027s possible to override the LookPath if we define it this way. Is this intended?",
+      "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f67826_989b43a5",
+        "filename": "common/exec/osexec.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T02:03:12Z",
+      "side": 1,
+      "message": "Ah, good catch; this was unintentional. Fixed in `cmd.go`.",
+      "parentUuid": "9de359ff_bbaf523e",
       "revId": "c396cb9905c1d6d9b95cd2e07cde63dd8da7baeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
