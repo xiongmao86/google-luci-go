@@ -16,6 +16,24 @@
       "message": "tiny nit: this is kind of a big function, can we split it?",
       "revId": "87ad86926f2f5d23272bbbfe3edeacd3b532c1f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10ebf04_a052fa50",
+        "filename": "milo/rpc/query_consoles.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-13T05:43:02Z",
+      "side": 1,
+      "message": "we might be able to move the query to another function.\nBut I don\u0027t see it being very reusable.\nAnd the query will be coupled with the rpc implementation anyway.\nLet\u0027s keep it as is for now.",
+      "parentUuid": "8a73106a_b2e99215",
+      "revId": "87ad86926f2f5d23272bbbfe3edeacd3b532c1f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
