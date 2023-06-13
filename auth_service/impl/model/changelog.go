@@ -25,9 +25,11 @@ import (
 
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/api/taskspb"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/tq"
 )
 
@@ -361,13 +363,37 @@ func generateChanges(ctx context.Context, authDBRev int64, dryRun bool) ([]*Auth
 	changes := []*AuthDBChange{}
 
 	err := datastore.Run(ctx, query, func(pm datastore.PropertyMap) error {
+		c := &AuthDBChange{
+			Kind:   "AuthDBChange",
+			Parent: ChangeLogRevisionKey(ctx, authDBRev),
+		}
+
 		k, ok := pm.GetMeta("key")
 		if !ok {
 			return errors.New("key meta doesn't exist")
 		}
 		switch key := k.(*datastore.Key); {
 		case strings.Contains(key.String(), "AuthGroupHistory"):
-			// TODO(cjacomet): Implement!
+			target := fmt.Sprintf("%s$%s", "AuthGroup", key.StringID())
+			c.ID = target
+			if err := datastore.Get(ctx, c); err == nil {
+				return nil
+			}
+			var oldpm datastore.PropertyMap
+			if pk := PreviousHistoricalRevisionKey(ctx, pm); pk != nil {
+				oldpm = make(datastore.PropertyMap)
+				oldpm.SetMeta("key", datastore.NewKey(ctx, "AuthGroupHistory", key.StringID(), 0, pk))
+				err := datastore.Get(ctx, oldpm)
+				if err != nil {
+					return err
+				}
+			}
+
+			groupChanges, err := diffGroups(ctx, target, oldpm, pm)
+			if err != nil {
+				return err
+			}
+			changes = append(changes, groupChanges...)
 		case strings.Contains(key.String(), "AuthIPWhitelistHistory"):
 			// TODO(cjacomet): Implement!
 		case strings.Contains(key.String(), "AuthIPWhitelistAssignmentsHistory"):
@@ -397,3 +423,150 @@ func generateChanges(ctx context.Context, authDBRev int64, dryRun bool) ([]*Auth
 	}
 	return changes, nil
 }
+
+func diffLists(old, new []string) ([]string, []string) {
+	oldss := stringset.NewFromSlice(old...)
+	newss := stringset.NewFromSlice(new...)
+	return newss.Difference(oldss).ToSortedSlice(), oldss.Difference(newss).ToSortedSlice()
+}
+
+func diffGroups(ctx context.Context, target string, old, new datastore.PropertyMap) ([]*AuthDBChange, error) {
+	change := func(ctx context.Context, ct ChangeType, target string, authDBRev int64) *AuthDBChange {
+		var ancestor *datastore.Key
+		if authDBRev != 0 {
+			ancestor = ChangeLogRevisionKey(ctx, authDBRev)
+		} else {
+			ancestor = ChangeLogRootKey(ctx)
+		}
+		return &AuthDBChange{
+			Kind:       "AuthDBChange",
+			ID:         fmt.Sprintf("%s!%d", target, ct),
+			Parent:     ancestor,
+			Class:      []string{"AuthDBChange", "AuthDBGroupChange"},
+			ChangeType: ct,
+			Target:     target,
+			AuthDBRev:  authDBRev,
+			Who:        string(auth.CurrentIdentity(ctx)),
+			When:       time.Now().UTC(),
+		}
+	}
+	changes := []*AuthDBChange{}
+	authDBRev := getInt64Prop(new, "auth_db_rev")
+
+	if getBoolProp(new, "auth_db_deleted") {
+		if getStringSliceProp(new, "members") != nil {
+			changes = append(changes, change(ctx, ChangeGroupMembersRemoved, "group-name", authDBRev))
+		}
+		if getStringSliceProp(new, "globs") != nil {
+			changes = append(changes, change(ctx, ChangeGroupGlobsRemoved, "group-name", authDBRev))
+		}
+		if getStringSliceProp(new, "nested") != nil {
+			changes = append(changes, change(ctx, ChangeGroupNestedRemoved, "group-name", authDBRev))
+		}
+		changes = append(changes, change(ctx, ChangeGroupDeleted, "group-name", authDBRev))
+		return changes, nil
+	}
+
+	if old == nil {
+		changes = append(changes, change(ctx, ChangeGroupCreated, target, authDBRev))
+		if getStringSliceProp(new, "members") != nil {
+			changes = append(changes, change(ctx, ChangeGroupMembersAdded, target, authDBRev))
+		}
+		if getStringSliceProp(new, "globs") != nil {
+			changes = append(changes, change(ctx, ChangeGroupGlobsAdded, target, authDBRev))
+		}
+		if getStringSliceProp(new, "nested") != nil {
+			changes = append(changes, change(ctx, ChangeGroupNestedAdded, target, authDBRev))
+		}
+		return changes, nil
+	}
+
+	if getProp(old, "description") != getProp(new, "description") {
+		changes = append(changes, change(ctx, ChangeGroupDescriptionChanged, target, authDBRev))
+	}
+
+	oldOwners := AdminGroup
+	if getProp(old, "owners") != nil {
+		oldOwners = getStringProp(old, "owners")
+	}
+
+	if oldOwners != getStringProp(new, "owners") {
+		changes = append(changes, change(ctx, ChangeGroupOwnersChanged, target, authDBRev))
+	}
+
+	added, removed := diffLists(getStringSliceProp(old, "members"), getStringSliceProp(new, "members"))
+	if len(added) > 0 {
+		changes = append(changes, change(ctx, ChangeGroupMembersAdded, target, authDBRev))
+	}
+	if len(removed) > 0 {
+		changes = append(changes, change(ctx, ChangeGroupMembersRemoved, target, authDBRev))
+	}
+
+	added, removed = diffLists(getStringSliceProp(old, "globs"), getStringSliceProp(new, "globs"))
+	if len(added) > 0 {
+		changes = append(changes, change(ctx, ChangeGroupGlobsAdded, target, authDBRev))
+	}
+	if len(removed) > 0 {
+		changes = append(changes, change(ctx, ChangeGroupGlobsRemoved, target, authDBRev))
+	}
+
+	added, removed = diffLists(getStringSliceProp(old, "nested"), getStringSliceProp(new, "nested"))
+	if len(added) > 0 {
+		changes = append(changes, change(ctx, ChangeGroupNestedAdded, target, authDBRev))
+	}
+	if len(removed) > 0 {
+		changes = append(changes, change(ctx, ChangeGroupNestedRemoved, target, authDBRev))
+	}
+
+	return changes, nil
+}
+
+// /////////////////////////////////////////////////////////////////////
+// ///////////////// PropertyMap helper functions //////////////////////
+// /////////////////////////////////////////////////////////////////////
+func getProp(pm datastore.PropertyMap, key string) any {
+	pd := pm[key]
+	if pd == nil {
+		return nil
+	}
+	switch v := pd.(type) {
+	case datastore.Property:
+		return v.Value()
+	default:
+		panic("getProp only supports single property values. Try getStringSliceProp() instead")
+	}
+}
+
+func getBoolProp(pm datastore.PropertyMap, key string) bool {
+	return getProp(pm, key).(bool)
+}
+
+func getStringSliceProp(pm datastore.PropertyMap, key string) []string {
+	vals := []string{}
+	ps := pm.Slice(key)
+	if ps == nil {
+		return nil
+	}
+	for _, p := range ps {
+		vals = append(vals, p.Value().(string))
+	}
+	return vals
+}
+
+func getStringProp(pm datastore.PropertyMap, key string) string {
+	return getProp(pm, key).(string)
+}
+
+func getInt64Prop(pm datastore.PropertyMap, key string) int64 {
+	return getProp(pm, key).(int64)
+}
+
+func getTimeProp(pm datastore.PropertyMap, key string) time.Time {
+	return getProp(pm, key).(time.Time)
+}
+
+func getByteSliceProp(pm datastore.PropertyMap, key string) []byte {
+	return getProp(pm, key).([]byte)
+}
+
+///////////////////////////////////////////////////////////////////////
