@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0cf93fc_c073b793",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-13T19:58:16Z",
+      "side": 1,
+      "message": "I think we should retry the cloud task in this case. And since RunTask is idempotent, I think it\u0027s safe to do so?",
+      "range": {
+        "startLine": 424,
+        "startChar": 9,
+        "endLine": 424,
+        "endChar": 24
+      },
+      "revId": "f360aa64148f34beea13c3b5b46522d10604fd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
