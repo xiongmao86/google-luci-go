@@ -16,6 +16,24 @@
       "message": "nit: do we need tests for this?",
       "revId": "d2d171b8d6442ab89cc15dce89355be5ddecc57c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ea9d5b_01d5eb6f",
+        "filename": "milo/ui/src/common/store/build_page/build_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-13T05:50:08Z",
+      "side": 1,
+      "message": "ACK.\nwill expand the unit tests for the build_page in a later CL once I make it slimmer,",
+      "parentUuid": "7a6919c2_529ebb30",
+      "revId": "d2d171b8d6442ab89cc15dce89355be5ddecc57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
