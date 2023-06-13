@@ -33,6 +33,24 @@
       "message": "7197edad6fc7208de66bcd80c5d1552aee3774a3c6c4c6e80b9c7ab569778f38",
       "revId": "c0420732c4cb8d3576ea1b408ab895f3c6fe05df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b5fd88_ad100ee6",
+        "filename": "bisection/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1575279
+      },
+      "writtenOn": "2023-06-13T23:08:15Z",
+      "side": 1,
+      "message": "```suggestion\n\t\"go.chromium.org/luci/grpc/prpc\"\n``````suggestion\n\t\"go.chromium.org/luci/grpc/prpc\"\n```",
+      "parentUuid": "87a0c3d2_dc313808",
+      "revId": "c0420732c4cb8d3576ea1b408ab895f3c6fe05df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
