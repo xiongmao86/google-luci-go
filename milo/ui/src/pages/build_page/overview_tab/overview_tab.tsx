@@ -102,7 +102,7 @@ export const OverviewTab = observer(() => {
           <StepsSection />
         </FirstColumn>
         <SecondColumn>
-          <BuilderInfoSection />
+          <BuilderInfoSection builderId={store.buildPage.build?.data.builder} />
           <InputSection />
           <OutputSection />
           <InfraSection />
