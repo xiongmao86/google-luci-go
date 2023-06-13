@@ -37,3 +37,17 @@ func GetBuild(ctx context.Context, id int64) (*model.Build, error) {
 		return bld, nil
 	}
 }
+
+// GetBuildInfra returns the buildInfra with the given ID or NotFound appstatus if it is
+// not found.
+func GetBuildInfra(ctx context.Context, id int64) (*model.BuildInfra, error) {
+	infra := &model.BuildInfra{Build: datastore.KeyForObj(ctx, &model.Build{ID: id})}
+	switch err := datastore.Get(ctx, infra); {
+	case err == datastore.ErrNoSuchEntity:
+		return nil, perm.NotFoundErr(ctx)
+	case err != nil:
+		return nil, errors.Annotate(err, "error fetching buildInfra for build with ID %d", id).Err()
+	default:
+		return infra, nil
+	}
+}
