@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62422fde_e3412f9b",
+        "filename": "config_service/internal/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "It\u0027s just an util function to return a url string. Should leave the caller to have the discretion to error out, panic or print it out. Callers can call validate fun before it. There could be a case that callers don\u0027t care if it\u0027s valid. They just want to blindly print or return the string instead of get panic which makes the entire flow exit.",
+      "parentUuid": "d815a745_3af71365",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46f2962b_7d2b7e0f",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-06-13T20:43:01Z",
       "side": 1,
       "message": "nit-nit: dot import should be in the last block",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9769f4b3_6b0e3264",
+        "filename": "config_service/internal/common/common_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46f2962b_7d2b7e0f",
       "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3ef102_ef31d5c7",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e0962ce_72ac7d8d",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 6
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a869fd45_0e36b29d",
@@ -109,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b321252_50332ba0",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Since the err is returned. Logging will log the error (in Cloud Task or in reimport flow response). We don\u0027t need to add logs on each returned errors.",
+      "parentUuid": "a869fd45_0e36b29d",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182a7033_d45c23b5",
@@ -122,6 +200,30 @@
       "writtenOn": "2023-06-13T20:43:01Z",
       "side": 1,
       "message": "nit: Please remove if there\u0027s no particular reason to use the named return?",
+      "range": {
+        "startLine": 322,
+        "startChar": 168,
+        "endLine": 322,
+        "endChar": 172
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e601f1_b99149c7",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "182a7033_d45c23b5",
       "range": {
         "startLine": 322,
         "startChar": 168,
@@ -156,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0444bf80_cdd36ab5",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a83e94_f7f78fec",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 0
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "033efd75_419af130",
@@ -169,6 +295,30 @@
       "writtenOn": "2023-06-13T20:43:01Z",
       "side": 1,
       "message": "nit: `refs/heads/main`?",
+      "range": {
+        "startLine": 194,
+        "startChar": 19,
+        "endLine": 194,
+        "endChar": 23
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef9e330_620f5054",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Committish could be main. Their doc says so. Besides, https://chromium.googlesource.com/infra/infra/+/main works",
+      "parentUuid": "033efd75_419af130",
       "range": {
         "startLine": 194,
         "startChar": 19,
@@ -202,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbbc31c_d5ce350b",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a3fc9b_e1e911ab",
+      "range": {
+        "startLine": 201,
+        "startChar": 81,
+        "endLine": 201,
+        "endChar": 86
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1b3f6c7_8dfa9f5f",
@@ -215,6 +389,24 @@
       "writtenOn": "2023-06-13T20:43:01Z",
       "side": 1,
       "message": "Del empty line",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f875bb6_9e0bc3ee",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b3f6c7_8dfa9f5f",
       "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -261,6 +453,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad091f5b_fe287937",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Re: test_util:\nIt uses `TestRecentTimeUTC` is because the ctx was set to that time during the outside layer Convey. It\u0027s not strong coupled with testclock . We can also set to another random time, and check if CreateTime equals to that random time. But it\u0027s pointless. If there is a easy remember time constant, why not use it. \n\n\nIn general speaking,  I\u0027d prefer not spending much time on this kinds of nits stuff, given the priorities. We\u0027ve already far behind the original timeline which was set Q2 as a deadline. Although, we can postpone it into Q3, I\u0027d not expect spending significant more time. \n\nBesides, I feel like sometime, we\u0027re obsessed to the details too much but may forget the bigger picture. If we score a software quality on the scale of 0 to 100. I\u0027d first achieve 80-90, but really get the project **implemented a bit earlier** and be **integrated** with a couple of real users to see how it works and the performance. Then focus on improvement according to useful feedbacks or fine tuning code to 90 - 100.",
+      "parentUuid": "482d7d1c_89be6d5b",
+      "range": {
+        "startLine": 274,
+        "startChar": 18,
+        "endLine": 274,
+        "endChar": 69
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e19d75c5_d128a3a5",
         "filename": "config_service/internal/importer/importer_test.go",
         "patchSetId": 4
@@ -272,6 +488,30 @@
       "writtenOn": "2023-06-13T20:43:01Z",
       "side": 1,
       "message": "Is flush necessary? I think Close will anyway flush all remaining data. E.g. for tarWriter: https://cs.opensource.google/go/go/+/refs/tags/go1.20.5:src/archive/tar/writer.go;l\u003d478",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 2
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a761be_c86bcf95",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "I tested without Flush first, it didn\u0027t work. No harm to flush first. It\u0027s in the testing code anyway.",
+      "parentUuid": "e19d75c5_d128a3a5",
       "range": {
         "startLine": 587,
         "startChar": 0,

@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "886daafb_d01df3c9",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Changed the comment. It\u0027s just optional in case we forget. Not a mandatory to-do. I observe in current Py service, it sometimes has non-validation related errors in gitiles-import flow. But these errors are just silently laying there. No owners are aware of it. And they are not high frequent enougth to trigger an IRM alert.",
+      "parentUuid": "d486b714_c1f5d075",
+      "range": {
+        "startLine": 198,
+        "startChar": 32,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3902e126_36d3a641",
@@ -262,6 +286,30 @@
       "side": 1,
       "message": "Right, but the only place you need luciProject is at L274 where you initialize the gitiles client. I think you can achieve the same thing with `gtClient, err :\u003d clients.NewGitilesClient(ctx, host, cfgSet.Project())` since `cfgSet.Project()` will anyway return empty for all service config sets.",
       "parentUuid": "d8732589_d89082e7",
+      "range": {
+        "startLine": 240,
+        "startChar": 95,
+        "endLine": 240,
+        "endChar": 113
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c868014_3af21f97",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bea14670_7447f021",
       "range": {
         "startLine": 240,
         "startChar": 95,
@@ -574,6 +622,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "716cd98c_24daafb7",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "It adds many unnecessary checks every time when using `GitilesLocation` and lengthier code. \n\nIf you want it to be super precise, how about renaming the `ref` to `committish`? Luci-go [gitiles.proto](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/gitiles/gitiles.proto;l\u003d49-56;drc\u003d07077e10261dcc059c7fa802a9ee950e59ef00cb) does so. Also, according it to the [offical doc](https://screenshot.googleplex.com/7vNVrGsXWqSvvjM), commitish can be a tag object and a tag object can be a ref object.",
+      "parentUuid": "d88c2c13_9392cee5",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd006ddd_a424f814",
         "filename": "config_service/internal/importer/importer.go",
         "patchSetId": 1
@@ -738,6 +804,24 @@
       "side": 1,
       "message": "By true transactionality, I was meaning the that the operation to write file data into GCS and the operation to update datastore entities as a single atomic operation. If LUCI Config write the data successfully to GCS but fails to update the datastore entity. There is always a window that the data in GCS is not referenced by anything in LUCI Config. Also, transaction has a [size limit](https://cloud.google.com/datastore/docs/concepts/limits) of 10MiB. LUCI Config can easily breach the size limit if the config set has more than 12 800KiB config. Therefore, I think moving storing file entities outside of transaction would be a better choice here.",
       "parentUuid": "df3e93fd_d9f88a74",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5cbea7_517ffb59",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T23:23:08Z",
+      "side": 1,
+      "message": "good point. Considering these, it\u0027s better to store files first and then update the configset and attempt transactionally.",
+      "parentUuid": "5c661d70_a35b6895",
       "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
