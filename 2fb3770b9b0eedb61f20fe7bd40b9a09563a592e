@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa4cd3a_50f5cc33",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "Made a custom tag.",
+      "parentUuid": "9984d04d_e53fdc7d",
+      "range": {
+        "startLine": 197,
+        "startChar": 3,
+        "endLine": 197,
+        "endChar": 34
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ebfc9f_1b619c06",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e161ca6_987ec458",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "No, I mean Config service owners (i.e. ourself currently).  For validation errors, the notification will be sent right after call `validation` fun. They will not bubble up to the most outside layer. \n\nI\u0027m thinking for errors like a certain gititles url fails constantly or some issues on GlobalConfig or other fatal stuff, it\u0027s nice to have an email notification to owners.",
+      "parentUuid": "b8ebfc9f_1b619c06",
+      "range": {
+        "startLine": 198,
+        "startChar": 32,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3902e126_36d3a641",
         "filename": "config_service/internal/importer/importer.go",
         "patchSetId": 1
@@ -60,6 +108,24 @@
       "writtenOn": "2023-06-12T17:55:41Z",
       "side": 1,
       "message": "Let be a bit more defensive here incase the globalCfgLoc.Path is empty? it should be `sID if globalCfgLoc.Path \u003d\u003d \"\" else \u0027%s/%s\u0027 % (globalCfgLoc.Path, sID)`",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df1588c_d74befea",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3902e126_36d3a641",
       "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +176,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8732589_d89082e7",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "If it\u0027s a service config set, their configs are stored into `infradata/configs`. So we\u0027ll use our self identity. Only for a project config set, we need luciproject.",
+      "parentUuid": "a2906208_c9ee3300",
+      "range": {
+        "startLine": 240,
+        "startChar": 95,
+        "endLine": 240,
+        "endChar": 113
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe2f35f_3710d146",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "^",
+      "parentUuid": "d8f3492b_b4ebf785",
+      "range": {
+        "startLine": 240,
+        "startChar": 95,
+        "endLine": 240,
+        "endChar": 113
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b38dec3c_6c164c20",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a37a9bc_09662871",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "added `GitilesURL` in common.go. The code logic in RPCs method will also use it.\n\nAlso move it into logging.setField",
+      "parentUuid": "b38dec3c_6c164c20",
+      "range": {
+        "startLine": 282,
+        "startChar": 53,
+        "endLine": 282,
+        "endChar": 61
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d7748ba_0658c32d",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-06-12T17:55:41Z",
       "side": 1,
       "message": "This may error out if cfgset is missing in database. I\u0027d consider refactor as following:\n\n```\nswitch err :\u003d datastore.Get(ctx, cfgSetInDB); {\ncase err \u003d\u003d datastore.ErrNoSuchEntity:\n // proceed with importing\ncase err !\u003d nil:\n  return errors.Annotate(\"failed to load configset %q\", cfgSet).Err()\ncase  cfgSetInDB.LatestRevision.ID \u003d\u003d latestCommit.Id \u0026\u0026 proto.Equal(cfgSetInDB.Location.GetGitilesLocation(), loc):\n  logging.Debugf(ctx, \"%s is already up-to-date\", cfgSet)\n  return saveAttempt(true, \"Up-to-date\", nil)\n}\n```",
+      "range": {
+        "startLine": 296,
+        "startChar": 15,
+        "endLine": 296,
+        "endChar": 32
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b597dc6_c1763ac3",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7748ba_0658c32d",
       "range": {
         "startLine": 296,
         "startChar": 15,
@@ -196,6 +358,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1938bc1_99fefaee",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "Thanks. a very handy method.",
+      "parentUuid": "12c5eafc_d8403a34",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8682a338_cb69d426",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "cfgSetInDB was initialized. So `cfgSetInDB.LatestRevision.ID` will be 0 if it\u0027s missing. Should be fine.",
+      "parentUuid": "86b22ec1_bbec1c8b",
+      "range": {
+        "startLine": 301,
+        "startChar": 40,
+        "endLine": 301,
+        "endChar": 68
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a589c89_6bceb889",
@@ -209,6 +413,30 @@
       "writtenOn": "2023-06-12T17:55:41Z",
       "side": 1,
       "message": "i",
+      "range": {
+        "startLine": 308,
+        "startChar": 34,
+        "endLine": 308,
+        "endChar": 35
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070a7e48_45aaf5ea",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a589c89_6bceb889",
       "range": {
         "startLine": 308,
         "startChar": 34,
@@ -238,6 +466,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cd7cb39_7b7461b3",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "The revision can also be a git ref, right?. Having an extra mutually exclusive field will complicate things (more code to decide which fields to use, more checking, etc). \nThe gitiles url format accept both \n`https://chromium.googlesource.com/infra/infra/+/ea1e141672616290d08b42c3a2b1e1f2621efaca/DEPS`\n`https://chromium.googlesource.com/infra/infra/+/refs/heads/main/DEPS`\n\nThe part of `refs/heads/main` should be treated the same as `ea1e141672616290d08b42c3a2b1e1f2621efaca`\n\nMaybe we can move the comment of `ref` to [Project.location](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/config/service_config.proto;l\u003d105) level or says no revision ref allowed. And in the original `GitilesLocation` proto message, we say a ref could be a revision?",
+      "parentUuid": "65e6d35d_691c3286",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd006ddd_a424f814",
         "filename": "config_service/internal/importer/importer.go",
         "patchSetId": 1
@@ -249,6 +495,24 @@
       "writtenOn": "2023-06-12T17:55:41Z",
       "side": 1,
       "message": "I\u0027m curious if you have plans to handle deleted project (not deleting all the config files but remove the project from project.cfg)? I think we should do better in handling deleted config in the new service. At the very minimum, It\u0027d be great if  we can fix this [bug](https://crbug.com/1033975).",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4577cc38_85f29209",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "That has already been fixed by Vadim in https://crrev.com/c/3057845. \n\nI\u0027ve ported the same functionality in my last CL.",
+      "parentUuid": "dd006ddd_a424f814",
       "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +540,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26b245b_3206f2dc",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1215fd3d_6682f61a",
+      "range": {
+        "startLine": 391,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 52
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1938482_c289b1a2",
@@ -293,6 +581,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "317d8aa0_11a2b541",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1938482_c289b1a2",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db765e13_1d8e455b",
@@ -306,6 +612,24 @@
       "writtenOn": "2023-06-12T17:55:41Z",
       "side": 1,
       "message": "nit: I think it\u0027s generally considered as best practice to keep the transaction minimal. I think you can achieve this by writing the file entities first outside of the transaction (since they are anyway immutable) and then transactionally save the attempt and change the pin in configSet entity. Also, true transactionality can never be achieved because you will need to write the file data to GCS outside of the transaction.",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3e93fd_d9f88a74",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "Extracted.\n\n\u003e Also, true transactionality can never be achieved because you will need to write the file data to GCS outside of the transaction.\n\nIt should be achievable. We\u0027ll call `datastore.RunInTransaction` only when all files are successfully uploaded to GCS.",
+      "parentUuid": "db765e13_1d8e455b",
       "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -335,6 +659,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6088b6a_9fb63e87",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "SG. Considering we\u0027ll also support fetch file by hash, I\u0027ll create another func and make `GetLatestConfigFile` call that func. Will add in another CL, since this CL is already too large.",
+      "parentUuid": "53074338_92c6c5b0",
+      "range": {
+        "startLine": 91,
+        "startChar": 47,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0afdc9a_9fdc1f0d",
         "filename": "config_service/internal/model/model.go",
         "patchSetId": 1
@@ -347,6 +695,30 @@
       "side": 1,
       "message": "\u003e Error return value of `r.Close` is not checked\n\nPlease fix.",
       "parentUuid": "e8ec3ba6_63939c1e",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fce2de_b5a382db",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-13T02:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0afdc9a_9fdc1f0d",
       "range": {
         "startLine": 103,
         "startChar": 0,
