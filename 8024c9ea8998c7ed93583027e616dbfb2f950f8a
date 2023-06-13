@@ -16,6 +16,24 @@
       "message": "nit: should we move this hook to a separate file for reuse?",
       "revId": "8024c9ea8998c7ed93583027e616dbfb2f950f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2530f484_7064775b",
+        "filename": "milo/ui/src/pages/builder_page/views_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-13T00:13:19Z",
+      "side": 1,
+      "message": "Let\u0027s leave it as is. There\u0027s follow up CL to simplify all pRPC calls.",
+      "parentUuid": "92b97cff_f5254c7c",
+      "revId": "8024c9ea8998c7ed93583027e616dbfb2f950f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
