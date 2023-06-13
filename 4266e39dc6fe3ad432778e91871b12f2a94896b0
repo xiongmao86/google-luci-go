@@ -34,6 +34,24 @@
       "parentUuid": "1fbc360d_26e657cd",
       "revId": "4266e39dc6fe3ad432778e91871b12f2a94896b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35369955_8ac8dde6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1575279
+      },
+      "writtenOn": "2023-06-13T23:27:52Z",
+      "side": 1,
+      "message": "\u003e I extracted some applications to separated CLs, but most of application in this CL are owned by Robbie or Vadim. So can I get your approval again?",
+      "parentUuid": "196bc572_a25efda2",
+      "revId": "4266e39dc6fe3ad432778e91871b12f2a94896b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
