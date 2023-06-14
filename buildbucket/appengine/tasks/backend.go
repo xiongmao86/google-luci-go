@@ -420,7 +420,7 @@ func CreateBackendTask(ctx context.Context, buildID int64, requestID string) err
 	}, nil)
 	if txErr != nil {
 		logging.Errorf(ctx, "Task failed to save in BuildInfra: %s", task.String())
-		return transient.Tag.Apply(errors.Annotate(err, "failed to save the backend task in BuildInfra").Err())
+		return errors.Annotate(err, "failed to save the backend task in BuildInfra").Err()
 	}
 	return nil
 }
