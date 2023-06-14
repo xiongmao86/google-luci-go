@@ -34,6 +34,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/caching"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
@@ -167,6 +168,9 @@ func updateTaskEntity(ctx context.Context, req *pb.BuildTaskUpdate, buildID int6
 		build, infra, err := common.GetBuildAndInfra(ctx, buildID)
 		if err != nil {
 			return errors.Annotate(err, "invalid Build or BuildInfra").Err()
+		}
+		if req.Task.UpdateId < infra.Proto.Backend.Task.UpdateId {
+			return tq.Fatal.Apply(errors.Reason("update_id for task too old").Err())
 		}
 		build.Proto.UpdateTime = timestamppb.New(clock.Now(ctx))
 		infra.Proto.Backend.Task = req.Task
