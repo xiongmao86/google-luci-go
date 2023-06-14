@@ -34,6 +34,24 @@
       "parentUuid": "1a5ff777_758994e9",
       "revId": "c9e5d18c296af4906615524436ad6049c492a3a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e9d640_d4ce9e1d",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-14T07:12:14Z",
+      "side": 1,
+      "message": "\u003e perhaps we should have moved them to external files\n\nwe would ends up with at least one hook for each method we call though. All of them are just boilerplates.\n\nAnd those hooks aren\u0027t exactly shareable because they are often not generic enough. If we want to pass some additional options (e.g. `select`), we either need to make yet another hook or support customizing the hook. In the later case the hook might just get as complicated as `usePrpcQuery`",
+      "parentUuid": "8b1c1920_2679c750",
+      "revId": "c9e5d18c296af4906615524436ad6049c492a3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
