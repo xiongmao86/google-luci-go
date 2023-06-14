@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d36ced6_a425c60b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-14T20:24:07Z",
+      "side": 1,
+      "message": "Hey Weiwei, now that builders have metadata and health, I wanted to start playing with Milo.\n\nHere\u0027s an experimental CL. Can you let me know how it looks + point me how to get a dev workflow going for this? I saw the docs about releasing, but I\u0027m wondering if I can test locally.",
+      "revId": "b4bed8a6c65ba804224caee8011f10f2957b71db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
