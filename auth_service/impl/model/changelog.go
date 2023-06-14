@@ -188,7 +188,7 @@ type AuthDBChange struct {
 	Nested    []string `gae:"nested" json:"nested"`         // Valid for ChangeGroupNestedAdded and ChangeGroupNestedRemoved.
 
 	// Fields specific to AuthDBIPAllowlistChange.
-	Subnets []string `gae:"subnets"` // Valid for ChangeIPWLSubnetsAdded and ChangeIPWLSubnetsRemoved.
+	Subnets []string `gae:"subnets" json:"subnets"` // Valid for ChangeIPWLSubnetsAdded and ChangeIPWLSubnetsRemoved.
 
 	// Fields specific to AuthDBIPAllowlistAssignmentChange.
 	Identity    string `gae:"identity"` // Valid for ChangeIPWLAssignSet and ChangeIPWLAssignUnset.
@@ -363,6 +363,23 @@ func generateChanges(ctx context.Context, authDBRev int64, dryRun bool) ([]*Auth
 	query := datastore.NewQuery("").Ancestor(HistoricalRevisionKey(ctx, authDBRev))
 	changes := []*AuthDBChange{}
 
+	getPms := func(key *datastore.Key, class string, ch *AuthDBChange, pm datastore.PropertyMap) (string, datastore.PropertyMap, datastore.Propertymap, error) {
+		target := fmt.Sprintf("%s$%s", class, key.StringID())
+		ch.ID = target
+		if err := datastore.Get(ctx, ch); err == nil {
+			return "", nil, nil, err
+		}
+		var oldpm datastore.PropertyMap
+		if pk := PreviousHistoricalRevisionKey(ctx, pm); pk != nil {
+			oldpm = make(datastore.PropertyMap)
+			oldpm.SetMeta("key", datastore.NewKey(ctx, class+"History", key.StringID(), 0, pk))
+			if err := datastore.Get(ctx, oldpm); err != nil {
+				return "", nil, nil, err
+			}
+		}
+		return target, oldpm, pm, nil
+	}
+
 	err := datastore.Run(ctx, query, func(pm datastore.PropertyMap) error {
 		c := &AuthDBChange{
 			Kind:   "AuthDBChange",
@@ -375,19 +392,9 @@ func generateChanges(ctx context.Context, authDBRev int64, dryRun bool) ([]*Auth
 		}
 		switch key := k.(*datastore.Key); {
 		case strings.Contains(key.String(), "AuthGroupHistory"):
-			target := fmt.Sprintf("%s$%s", "AuthGroup", key.StringID())
-			c.ID = target
-			if err := datastore.Get(ctx, c); err == nil {
-				return nil
-			}
-			var oldpm datastore.PropertyMap
-			if pk := PreviousHistoricalRevisionKey(ctx, pm); pk != nil {
-				oldpm = make(datastore.PropertyMap)
-				oldpm.SetMeta("key", datastore.NewKey(ctx, "AuthGroupHistory", key.StringID(), 0, pk))
-				err := datastore.Get(ctx, oldpm)
-				if err != nil {
-					return err
-				}
+			target, oldpm, pm, err := getPms(key, "AuthGroup", c, pm)
+			if err != nil {
+				return err
 			}
 
 			groupChanges, err := diffGroups(ctx, target, oldpm, pm)
@@ -396,7 +403,16 @@ func generateChanges(ctx context.Context, authDBRev int64, dryRun bool) ([]*Auth
 			}
 			changes = append(changes, groupChanges...)
 		case strings.Contains(key.String(), "AuthIPWhitelistHistory"):
-			// TODO(cjacomet): Implement!
+			target, oldpm, pm, err := getPms(key, "AuthIPWhitelist", c, pm)
+			if err != nil {
+				return err
+			}
+
+			ipaChanges, err := diffIPAllowlists(ctx, target, oldpm, pm)
+			if err != nil {
+				return err
+			}
+			changes = append(changes, ipaChanges...)
 		case strings.Contains(key.String(), "AuthIPWhitelistAssignmentsHistory"):
 			// TODO(cjacomet): Implement!
 		case strings.Contains(key.String(), "AuthGlobalConfigHistory"):
@@ -569,6 +585,39 @@ func diffGroups(ctx context.Context, target string, old, new datastore.PropertyM
 	}
 
 	return changes, nil
+}
+
+// # An IP whitelist was removed. Don't trust 'old' since it may be nil for old
+//   # apps that did not keep history. Use "last known state" snapshot in 'new'.
+//   if new.auth_db_deleted:
+//     if new.subnets:
+//       yield change('SUBNETS_REMOVED', subnets=new.subnets)
+//     yield change('DELETED', old_description=new.description)
+//     return
+
+//   # An IP whitelist was just added (or it's first its appearance in the log).
+//   if old is None:
+//     yield change('CREATED', description=new.description)
+//     if new.subnets:
+//       yield change('SUBNETS_ADDED', subnets=new.subnets)
+//     return
+
+//   if old.description != new.description:
+//     yield change(
+//         'DESCRIPTION_CHANGED',
+//         description=new.description,
+//         old_description=old.description)
+
+//   added, removed = diff_lists(old.subnets, new.subnets)
+//   if added:
+//     yield change('SUBNETS_ADDED', subnets=added)
+//   if removed:
+//     yield change('SUBNETS_REMOVED', subnets=removed)
+
+func diffIPAllowlists(ctx context.Context, target string, old, new datastore.PropertyMap) ([]*AuthDBChange, error) {
+	if getBoolProp(new, "auth_db_deleted") {
+		changes = append(changes, makeChange(ctx, ChangeIPALDeleted, ""))
+	}
 }
 
 // /////////////////////////////////////////////////////////////////////
