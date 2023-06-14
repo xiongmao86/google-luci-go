@@ -100,7 +100,7 @@ func (*Builds) GetBuild(ctx context.Context, req *pb.GetBuildRequest) (*pb.Build
 	if err != nil {
 		return nil, err
 	}
-	bp.SummaryMarkdown = protoutil.CombineCancelSummary(bp)
+	bp.SummaryMarkdown = protoutil.MergeSummary(bp)
 
 	return bp, nil
 

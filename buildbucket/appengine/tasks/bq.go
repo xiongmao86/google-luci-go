@@ -70,7 +70,7 @@ func ExportBuild(ctx context.Context, buildID int64) error {
 		}
 	}
 
-	p.SummaryMarkdown = protoutil.CombineCancelSummary(p)
+	p.SummaryMarkdown = protoutil.MergeSummary(p)
 
 	// Check if the cleaned Build too large.
 	pj, err := protojson.Marshal(p)
