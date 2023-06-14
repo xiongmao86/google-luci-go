@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2df7ebd_74752860",
+        "filename": "milo/ui/src/common/libs/build_utils/build_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-14T03:25:50Z",
+      "side": 1,
+      "message": "Do you only want the bucket in builder_page.tsx line 81? Why don\u0027t we just return just match[2] here instead of a map?",
+      "revId": "0ca9c3815b0146b17de704252baa29ba1d28b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
