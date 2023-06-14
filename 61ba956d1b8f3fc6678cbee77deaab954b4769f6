@@ -34,6 +34,24 @@
       "parentUuid": "658bb0e9_237c7b4e",
       "revId": "61ba956d1b8f3fc6678cbee77deaab954b4769f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c24b3fe_800b8301",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-14T05:44:46Z",
+      "side": 1,
+      "message": "Having everything truncated to a consistent 1024 characters keeps things simpler, LUCI Analysis generates clusters based on the entire reason, if there are different truncations of the same error, they would be different clusters.\n\nThe 1024 limit is rarely hit anyway, and then only when content in the error is not what should be in an error (massive JSON blobs or stack traces). It\u0027s nearly 13 lines of text at an 80 character width.\n\nTo my knowledge, nobody has complained to us that 1024 bytes is too little.",
+      "parentUuid": "9f02a797_a0b7e845",
+      "revId": "61ba956d1b8f3fc6678cbee77deaab954b4769f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
