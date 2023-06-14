@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "463e34a1_85cb0d54",
+        "filename": "analysis/rpc/names.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-14T02:58:18Z",
+      "side": 1,
+      "message": "Looks like a merge error, thanks - fix in next CL.",
+      "parentUuid": "48cbd3a6_e3cd09a7",
+      "range": {
+        "startLine": 176,
+        "startChar": 26,
+        "endLine": 176,
+        "endChar": 36
+      },
+      "revId": "7825fe8af06d05c0b3bf72b5e0fe8037bc57fbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "212f6c59_535cd07c",
         "filename": "analysis/rpc/names.go",
         "patchSetId": 7
@@ -54,6 +78,24 @@
       "writtenOn": "2023-06-01T03:21:50Z",
       "side": 1,
       "message": "It\u0027s probably fine to use fmt.Errorf here and errors.Reason above? (Asking because I\u0027m not familiar with the motivation/effect of using errors.Reason instead of fmt.Errorf.)\n\nSimilarly in resultdb/pbutil/test_result.go.",
+      "revId": "7825fe8af06d05c0b3bf72b5e0fe8037bc57fbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0e7dae_c489252c",
+        "filename": "analysis/rpc/names.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-14T02:58:18Z",
+      "side": 1,
+      "message": "Deleted this code, errors.Reason just creates an Annotator which wasn\u0027t needed here (although it probably would have been better to be consistent with the surrounding code)",
+      "parentUuid": "212f6c59_535cd07c",
       "revId": "7825fe8af06d05c0b3bf72b5e0fe8037bc57fbd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
