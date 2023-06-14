@@ -22,6 +22,30 @@
       },
       "revId": "35b6457f84affdca74b77c35e2149643e43f6031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e655818e_854a50f8",
+        "filename": "milo/ui/src/common/service_workers/ui_sw.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-14T04:41:00Z",
+      "side": 1,
+      "message": "This is actually \"newer\" than the last released buggy version.\nThis is fine.\nIt has the added benefit of force purging releases in -dev in case anyone cached them.\n\"13513-784b8f4\" would\u0027ve been fine too.\n\nUpdated the variable name.",
+      "parentUuid": "74fe2361_58ae74a0",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "35b6457f84affdca74b77c35e2149643e43f6031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
