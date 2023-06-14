@@ -16,6 +16,24 @@
       "message": "Do you only want the bucket in builder_page.tsx line 81? Why don\u0027t we just return just match[2] here instead of a map?",
       "revId": "0ca9c3815b0146b17de704252baa29ba1d28b1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40f2645_d355938d",
+        "filename": "milo/ui/src/common/libs/build_utils/build_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-14T03:29:21Z",
+      "side": 1,
+      "message": "I\u0027d love to make the function more generic.\nThe project might be useful in the future.\nWe will eventually replace all legacy bucket IDs but I reckon that will take quite some time.\nAdding `?.bucket` isn\u0027t hard for the caller.",
+      "parentUuid": "b2df7ebd_74752860",
+      "revId": "0ca9c3815b0146b17de704252baa29ba1d28b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
