@@ -12,25 +12,28 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package rpc
+package tasks
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
+	"encoding/json"
+	"io"
 	"strconv"
 	"testing"
 
-	"google.golang.org/grpc/metadata"
+	"google.golang.org/api/pubsub/v1"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/common/clock/testclock"
-	"go.chromium.org/luci/common/tsmon"
-	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/caching"
+	"go.chromium.org/luci/server/caching/cachingtest"
 
-	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
-	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
 
@@ -44,10 +47,7 @@ func TestValidateBuildTask(t *testing.T) {
 
 	Convey("ValidateBuildTask", t, func() {
 		ctx := memory.Use(context.Background())
-		ctx = installTestSecret(ctx)
 
-		tk, err := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_TASK)
-		So(err, ShouldBeNil)
 		t0 := testclock.TestRecentTimeUTC
 		build := &model.Build{
 			ID: 1,
@@ -60,8 +60,7 @@ func TestValidateBuildTask(t *testing.T) {
 				},
 				Status: pb.Status_STARTED,
 			},
-			CreateTime:  t0,
-			UpdateToken: tk,
+			CreateTime: t0,
 		}
 		bk := datastore.KeyForObj(ctx, build)
 		infra := &model.BuildInfra{
@@ -70,7 +69,7 @@ func TestValidateBuildTask(t *testing.T) {
 		}
 		So(datastore.Put(ctx, build, infra), ShouldBeNil)
 		Convey("backend not in build infra", func() {
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Id: &pb.TaskID{
@@ -111,7 +110,7 @@ func TestValidateBuildTask(t *testing.T) {
 					},
 				},
 			}
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Id: &pb.TaskID{
@@ -139,7 +138,7 @@ func TestValidateBuildTask(t *testing.T) {
 				},
 			}
 			So(datastore.Put(ctx, infra), ShouldBeNil)
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Id: &pb.TaskID{
@@ -167,7 +166,7 @@ func TestValidateBuildTask(t *testing.T) {
 				},
 			}
 			So(datastore.Put(ctx, infra), ShouldBeNil)
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Id: &pb.TaskID{
@@ -195,7 +194,7 @@ func TestValidateBuildTask(t *testing.T) {
 				},
 			}
 			So(datastore.Put(ctx, infra), ShouldBeNil)
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Id: &pb.TaskID{
@@ -223,7 +222,7 @@ func TestValidateBuildTask(t *testing.T) {
 				},
 			}
 			So(datastore.Put(ctx, infra), ShouldBeNil)
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Id: &pb.TaskID{
@@ -246,7 +245,7 @@ func TestValidateTaskUpdate(t *testing.T) {
 		ctx := memory.Use(context.Background())
 
 		Convey("is valid task", func() {
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Status: pb.Status_STARTED,
@@ -256,16 +255,16 @@ func TestValidateTaskUpdate(t *testing.T) {
 					},
 				},
 			}
-			So(validateUpdateBuildTaskRequest(ctx, req), ShouldBeNil)
+			So(validateBuildTaskUpdate(ctx, req), ShouldBeNil)
 		})
 		Convey("is missing task", func() {
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 			}
-			So(validateUpdateBuildTaskRequest(ctx, req), ShouldBeError)
+			So(validateBuildTaskUpdate(ctx, req), ShouldBeError)
 		})
 		Convey("is missing build ID", func() {
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				Task: &pb.Task{
 					Status: pb.Status_STARTED,
 					Id: &pb.TaskID{
@@ -274,19 +273,19 @@ func TestValidateTaskUpdate(t *testing.T) {
 					},
 				},
 			}
-			So(validateUpdateBuildTaskRequest(ctx, req), ShouldBeError)
+			So(validateBuildTaskUpdate(ctx, req), ShouldBeError)
 		})
 		Convey("is missing task ID", func() {
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Status: pb.Status_STARTED,
 				},
 			}
-			So(validateUpdateBuildTaskRequest(ctx, req), ShouldBeError)
+			So(validateBuildTaskUpdate(ctx, req), ShouldBeError)
 		})
 		Convey("is invalid task status: SCHEDULED", func() {
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Status: pb.Status_SCHEDULED,
@@ -296,10 +295,10 @@ func TestValidateTaskUpdate(t *testing.T) {
 					},
 				},
 			}
-			So(validateUpdateBuildTaskRequest(ctx, req), ShouldBeError)
+			So(validateBuildTaskUpdate(ctx, req), ShouldBeError)
 		})
 		Convey("is invalid task status: ENDED_MASK", func() {
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Status: pb.Status_ENDED_MASK,
@@ -309,10 +308,10 @@ func TestValidateTaskUpdate(t *testing.T) {
 					},
 				},
 			}
-			So(validateUpdateBuildTaskRequest(ctx, req), ShouldBeError)
+			So(validateBuildTaskUpdate(ctx, req), ShouldBeError)
 		})
 		Convey("is invalid task status: STATUS_UNSPECIFIED", func() {
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Status: pb.Status_STATUS_UNSPECIFIED,
@@ -322,7 +321,7 @@ func TestValidateTaskUpdate(t *testing.T) {
 					},
 				},
 			}
-			So(validateUpdateBuildTaskRequest(ctx, req), ShouldBeError)
+			So(validateBuildTaskUpdate(ctx, req), ShouldBeError)
 		})
 		Convey("is invalid task detail", func() {
 
@@ -331,7 +330,7 @@ func TestValidateTaskUpdate(t *testing.T) {
 				v, _ := structpb.NewValue("my really long detail, but it's not that long.")
 				details[strconv.Itoa(i)] = v
 			}
-			req := &pb.UpdateBuildTaskRequest{
+			req := &pb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &pb.Task{
 					Status: pb.Status_STARTED,
@@ -344,98 +343,7 @@ func TestValidateTaskUpdate(t *testing.T) {
 					},
 				},
 			}
-			So(validateUpdateBuildTaskRequest(ctx, req), ShouldBeError)
-		})
-	})
-}
-
-func TestUpdateBuildTask(t *testing.T) {
-	t.Parallel()
-
-	updateContextForNewBuildToken := func(ctx context.Context, buildID int64) (string, context.Context) {
-		newToken, _ := buildtoken.GenerateToken(ctx, buildID, pb.TokenBody_TASK)
-		ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, newToken))
-		return newToken, ctx
-	}
-
-	Convey("UpdateBuildTask", t, func() {
-		srv := &Builds{}
-		ctx := memory.Use(context.Background())
-		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
-		ctx = installTestSecret(ctx)
-
-		tk, ctx := updateContextForNewBuildToken(ctx, 1)
-		datastore.GetTestable(ctx).AutoIndex(true)
-		datastore.GetTestable(ctx).Consistent(true)
-		ctx, _ = tsmon.WithDummyInMemory(ctx)
-		ctx = txndefer.FilterRDS(ctx)
-
-		t0 := testclock.TestRecentTimeUTC
-
-		// Helper function to call UpdateBuild.
-		updateBuildTask := func(ctx context.Context, req *pb.UpdateBuildTaskRequest) error {
-			_, err := srv.UpdateBuildTask(ctx, req)
-			return err
-		}
-
-		// Create and save a sample build in the datastore.
-		build := &model.Build{
-			ID: 1,
-			Proto: &pb.Build{
-				Id: 1,
-				Builder: &pb.BuilderID{
-					Project: "project",
-					Bucket:  "bucket",
-					Builder: "builder",
-				},
-				Status: pb.Status_STARTED,
-			},
-			CreateTime:  t0,
-			UpdateToken: tk,
-		}
-		bk := datastore.KeyForObj(ctx, build)
-		infra := &model.BuildInfra{
-			Build: bk,
-			Proto: &pb.BuildInfra{
-				Buildbucket: &pb.BuildInfra_Buildbucket{
-					Hostname: "bbhost",
-					Agent: &pb.BuildInfra_Buildbucket_Agent{
-						Input: &pb.BuildInfra_Buildbucket_Agent_Input{
-							Data: map[string]*pb.InputDataRef{},
-						},
-					},
-				},
-			},
-		}
-		So(datastore.Put(ctx, build, infra), ShouldBeNil)
-
-		Convey("tokenValidation", func() {
-			Convey("buildID matches token", func() {
-				req := &pb.UpdateBuildTaskRequest{
-					BuildId: "1",
-					Task: &pb.Task{
-						Status: pb.Status_STARTED,
-						Id: &pb.TaskID{
-							Id:     "one",
-							Target: "swarming",
-						},
-					},
-				}
-				So(updateBuildTask(ctx, req), ShouldBeRPCOK)
-			})
-			Convey("buildID does not match token", func() {
-				req := &pb.UpdateBuildTaskRequest{
-					BuildId: "2",
-					Task: &pb.Task{
-						Status: pb.Status_STARTED,
-						Id: &pb.TaskID{
-							Id:     "two",
-							Target: "swarming",
-						},
-					},
-				}
-				So(updateBuildTask(ctx, req), ShouldBeRPCUnauthenticated)
-			})
+			So(validateBuildTaskUpdate(ctx, req), ShouldBeError)
 		})
 	})
 }
@@ -444,9 +352,7 @@ func TestUpdateTaskEntity(t *testing.T) {
 	t.Parallel()
 	Convey("UpdateTaskEntity", t, func() {
 		ctx := memory.Use(context.Background())
-		ctx = installTestSecret(ctx)
 
-		tk, _ := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_TASK)
 		t0 := testclock.TestRecentTimeUTC
 
 		taskProto := &pb.Task{
@@ -456,7 +362,7 @@ func TestUpdateTaskEntity(t *testing.T) {
 				Target: "swarming",
 			},
 		}
-		req := &pb.UpdateBuildTaskRequest{
+		req := &pb.BuildTaskUpdate{
 			BuildId: "1",
 			Task:    taskProto,
 		}
@@ -475,10 +381,9 @@ func TestUpdateTaskEntity(t *testing.T) {
 			Infra: infraProto,
 		}
 		buildModel := &model.Build{
-			ID:          1,
-			Proto:       buildProto,
-			CreateTime:  t0,
-			UpdateToken: tk,
+			ID:         1,
+			Proto:      buildProto,
+			CreateTime: t0,
 		}
 
 		Convey("normal task save", func() {
@@ -509,4 +414,100 @@ func TestUpdateTaskEntity(t *testing.T) {
 			So(err, ShouldBeError)
 		})
 	})
+}
+
+func TestUpdateBuildTask(t *testing.T) {
+	t.Parallel()
+
+	Convey("pubsub handler", t, func() {
+		ctx := memory.Use(context.Background())
+		ctx = cachingtest.WithGlobalCache(ctx, map[string]caching.BlobCache{
+			"update-build-task-pubsub-msg-id": cachingtest.NewBlobCache(),
+		})
+		So(config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{
+			Backends: []*pb.BackendSetting{
+				{
+					Target:       "swarming://chromium-swarm",
+					Hostname:     "chromium-swarm.appspot.com",
+					Subscription: "projects/myproject/subscriptions/mysubscription",
+				},
+			},
+		}), ShouldBeNil)
+
+		t0 := testclock.TestRecentTimeUTC
+
+		// Create and save a sample build in the datastore.
+		build := &model.Build{
+			ID: 1,
+			Proto: &pb.Build{
+				Id: 1,
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Status: pb.Status_SCHEDULED,
+			},
+			CreateTime: t0,
+		}
+		bk := datastore.KeyForObj(ctx, build)
+		infra := &model.BuildInfra{
+			Build: bk,
+			Proto: &pb.BuildInfra{
+				Buildbucket: &pb.BuildInfra_Buildbucket{
+					Hostname: "bbhost",
+					Agent: &pb.BuildInfra_Buildbucket_Agent{
+						Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+							Data: map[string]*pb.InputDataRef{},
+						},
+					},
+				},
+				Backend: &pb.BuildInfra_Backend{
+					Task: &pb.Task{
+						Id: &pb.TaskID{
+							Id:     "one",
+							Target: "swarming://chromium-swarm",
+						},
+						Status: pb.Status_SCHEDULED,
+					},
+				},
+			},
+		}
+		So(datastore.Put(ctx, build, infra), ShouldBeNil)
+
+		Convey("ok", func() {
+			req := &pb.BuildTaskUpdate{
+				BuildId: "1",
+				Task: &pb.Task{
+					Status: pb.Status_STARTED,
+					Id: &pb.TaskID{
+						Id:     "one",
+						Target: "swarming://chromium-swarm",
+					},
+				},
+			}
+			body := makeUpdateBuildTaskPubsubMsg(req, "msg_id_1")
+			So(UpdateBuildTask(ctx, body), ShouldBeRPCOK)
+
+			expectedBuild := &model.BuildInfra{Build: datastore.KeyForObj(ctx, &model.Build{ID: 1})}
+			So(datastore.Get(ctx, expectedBuild), ShouldBeNil)
+			So(expectedBuild.Proto.Backend.Task.Status, ShouldEqual, pb.Status_STARTED)
+		})
+	})
+}
+
+func makeUpdateBuildTaskPubsubMsg(req *pb.BuildTaskUpdate, msgID string) io.Reader {
+	data, err := proto.Marshal(req)
+	if err != nil {
+		return nil
+	}
+	msg := &pushRequest{
+		Message: pubsub.PubsubMessage{
+			Data:      base64.StdEncoding.EncodeToString(data),
+			MessageId: msgID,
+		},
+		Subscription: "projects/myproject/subscriptions/mysubscription",
+	}
+	jmsg, _ := json.Marshal(msg)
+	return bytes.NewReader(jmsg)
 }
