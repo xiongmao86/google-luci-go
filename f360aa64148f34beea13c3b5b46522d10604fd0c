@@ -70,6 +70,30 @@
       },
       "revId": "f360aa64148f34beea13c3b5b46522d10604fd0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8f1f81_baa4502f",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-14T17:26:54Z",
+      "side": 1,
+      "message": "Oh but I still need to retry the cloud task in this case. let me make those changes.",
+      "parentUuid": "8a2f38db_29a5e0a3",
+      "range": {
+        "startLine": 424,
+        "startChar": 9,
+        "endLine": 424,
+        "endChar": 24
+      },
+      "revId": "f360aa64148f34beea13c3b5b46522d10604fd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
