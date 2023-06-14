@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f312e347_272b6de3",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-14T07:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2cab3d3_718f7505",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "de6452b8dda437dc31360575f72a7244a54a9b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2368bc6b_8ef5f409",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-14T03:05:03Z",
       "side": 1,
       "message": "maybe add \";treepb\", but it is up to you",
+      "range": {
+        "startLine": 19,
+        "startChar": 62,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "revId": "de6452b8dda437dc31360575f72a7244a54a9b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf8173f_97c2bd29",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-14T07:18:03Z",
+      "side": 1,
+      "message": "I think I prefer package name to match the dir name.  This can be changed later if someone feels strongly about it.",
+      "parentUuid": "2368bc6b_8ef5f409",
       "range": {
         "startLine": 19,
         "startChar": 62,
