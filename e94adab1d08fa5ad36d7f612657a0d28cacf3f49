@@ -205,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "535e9a2a_d3de61e3",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-14T22:40:12Z",
+      "side": 1,
+      "message": "Utilized errors.Append(...) to address this concern.",
+      "parentUuid": "b84ed1ca_7e4c89bc",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182a7033_d45c23b5",

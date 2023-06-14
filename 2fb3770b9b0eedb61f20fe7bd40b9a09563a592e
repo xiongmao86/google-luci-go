@@ -682,6 +682,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c45b3396_6b64b7d0",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-14T22:40:12Z",
+      "side": 1,
+      "message": "Added a TODO. \n\nI don\u0027t like checking if `ref` is set then fallback to `commitId` everywhere in code, or if both fields exist, write code to decide which one takes precedence. From constructing gitiles url point of view, the two fields are equivalent.\n\nI thinking to add a new field `string committish \u003d 4` instead of directly renaming it. In luci-config v2, we\u0027ll only respect the new field and deprecated ref field. And we\u0027ll have something like `projects_v2.cfg`. The `projects.cfg` is only for v1. \n\nOne reason for doing in this is we\u0027ll change the Project proto anyway due to the introduced [location message](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/config/service_config.proto;l\u003d79-81;drc\u003d708543f9615d143cadf8bf9bff0af1cc3d663d1e) since we don\u0027t use pure string in DB and consider the compatibility of different types of source .  Then it requires us more efforts for changing all its dependencies everywhere with extra caution e.g. in tokenserver[1], in a tool pkg[2], or somewhere I might be missing, although I think it seems unnecessary extra work.\n\n\n[1]https://screenshot.googleplex.com/3Vz9ayseXbAKUYm\n[2] https://screenshot.googleplex.com/8wiPa7eVhXHXXDy",
+      "parentUuid": "3e2c21e5_7ea6f210",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd006ddd_a424f814",
         "filename": "config_service/internal/importer/importer.go",
         "patchSetId": 1
