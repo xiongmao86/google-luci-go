@@ -33,6 +33,24 @@
       "message": "Sorry. I thought I reviewed this yesterday. Perhaps I forgot to +1.",
       "revId": "dbca6184a99ab9c253b96664ab1098903b631480",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bddd273_cbeaf4f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-14T04:02:24Z",
+      "side": 1,
+      "message": "You did, but the votes got reset when I fixed a few tricium warnings...",
+      "parentUuid": "5d77a251_8b3cb778",
+      "revId": "dbca6184a99ab9c253b96664ab1098903b631480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
