@@ -46,6 +46,30 @@
       },
       "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca62867_9af1cba9",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-14T00:54:05Z",
+      "side": 1,
+      "message": "\u003e a nice in-memory fake \nNone the stiface or luci-go gs.go can provide a nice in-memory fake. It should remain to users decide what methods to mock. Users don\u0027t need to mock all methods. They just need to mock the methods they use in code. \n\n\u003e Do you think this will be lesser work than adding new capabilities to existing gs client wrapper? \nNo, the luci-go gs.go cannot achieve the flexibility we want. `client.Bucket(c.bucket).Object(name).If(doesNotExist)` is actual `client.Bucket(c.bucket).Object(name).If(storage.Conditions{DoesNotExist: true,})`. But what if we want other kinds of `storage.Conditions` later. If we implement `gs.If(object_path)` in the common gs wrapper, what if we want to do `IF` operations on bucket level. \n\nAs I mentioned above, there are not `modify metadata`, `copy`, `sign url` as well. Also there may be other needed GCS operations I may forget to list. \n\nBesides, that wrapper was implemented long time ago where the `stiface` didn\u0027t exist. [stiface](https://pkg.go.dev/github.com/googleapis/google-cloud-go-testing/storage/stiface?tab\u003dversions) was first published in 2021. There are other Google3 repos which also wrapper stiface for GCS (i.e. this one https://screenshot.googleplex.com/BCKcNnFNqTbGBrK)\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nAnother alternative I can think out is to has a Client interface and manually define a list of methods we want to use, like what cros lib does - https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cros/internal/gs/gs.go;l\u003d30-44.\n\nComparing adding methods in common gs.go, we only need to consider what Luci-config needs.  Don\u0027t need to worry about to make it general enough to every users. It makes easier to change in future, if we need to change some method params, returns or the impl logic without worry about impacting other users who use the same lib.",
+      "parentUuid": "7a42efaa_2f4ddc7c",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
