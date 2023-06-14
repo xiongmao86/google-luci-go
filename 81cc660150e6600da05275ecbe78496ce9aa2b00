@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd953a5_6486c91f",
+        "filename": "cv/internal/gerrit/trigger/reset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-14T15:56:13Z",
+      "side": 1,
+      "message": "The following code can actually handle nil error. So maybe we don\u0027t need to be that restrictive. This is just like `errors.Annotate(nil, \"blah blah blah)` is accepted and will return nil error.",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 2
+      },
+      "revId": "81cc660150e6600da05275ecbe78496ce9aa2b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2fe7bdb0_2a9fd665",
@@ -14,6 +37,30 @@
       "writtenOn": "2023-06-13T18:05:25Z",
       "side": 1,
       "message": "I thought the highlight feature in Gerrit was advanced enough such that it would highlight this only. 😞 Maybe, that\u0027s critique.",
+      "range": {
+        "startLine": 596,
+        "startChar": 108,
+        "endLine": 596,
+        "endChar": 111
+      },
+      "revId": "81cc660150e6600da05275ecbe78496ce9aa2b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f0af710_6559bb37",
+        "filename": "cv/internal/gerrit/trigger/reset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-14T15:56:13Z",
+      "side": 1,
+      "message": "oops, this is a silly mistake :P",
+      "parentUuid": "2fe7bdb0_2a9fd665",
       "range": {
         "startLine": 596,
         "startChar": 108,
