@@ -34,7 +34,7 @@ declare const self: ServiceWorkerGlobalScope & { CONFIGS: typeof CONFIGS };
 
 // Update the minimum version (exclusive) to force purging the old caches when
 // releasing a critical bug fix.
-const MIN_VERSION = '13381-5572ca8';
+const MIN_VERSION = '13513-784b8f4';
 
 versionManagement.init({
   version: self.CONFIGS.VERSION,
