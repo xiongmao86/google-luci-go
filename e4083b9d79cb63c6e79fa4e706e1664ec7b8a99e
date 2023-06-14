@@ -16,6 +16,30 @@
       "message": "PTAL",
       "revId": "e4083b9d79cb63c6e79fa4e706e1664ec7b8a99e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f850db_36a43ed7",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-14T17:14:51Z",
+      "side": 1,
+      "message": "\u003e Error return value of `datastore.GetAll` is not checked\n\nPlease fix.",
+      "parentUuid": "aff2e4c6_20f0a8bd",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 0
+      },
+      "revId": "e4083b9d79cb63c6e79fa4e706e1664ec7b8a99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

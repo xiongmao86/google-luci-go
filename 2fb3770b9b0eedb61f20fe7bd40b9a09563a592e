@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62f5ae1_3624bc5e",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-14T17:14:51Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "886daafb_d01df3c9",
+      "range": {
+        "startLine": 198,
+        "startChar": 32,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3902e126_36d3a641",
@@ -634,6 +658,24 @@
       "side": 1,
       "message": "It adds many unnecessary checks every time when using `GitilesLocation` and lengthier code. \n\nIf you want it to be super precise, how about renaming the `ref` to `committish`? Luci-go [gitiles.proto](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/gitiles/gitiles.proto;l\u003d49-56;drc\u003d07077e10261dcc059c7fa802a9ee950e59ef00cb) does so. Also, according it to the [offical doc](https://screenshot.googleplex.com/7vNVrGsXWqSvvjM), commitish can be a tag object and a tag object can be a ref object.",
       "parentUuid": "d88c2c13_9392cee5",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2c21e5_7ea6f210",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-14T17:14:51Z",
+      "side": 1,
+      "message": "I thought of that but I didn\u0027t propose because I feel like renaming will incur more work than adding a new field as the same proto is used by python service. If you think renaming is a good idea, let\u0027s add a TODO to `ref` to rename it to committish after the migration is done and use ref as if it is committish for now.",
+      "parentUuid": "716cd98c_24daafb7",
       "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -187,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84ed1ca_7e4c89bc",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-14T17:14:51Z",
+      "side": 1,
+      "message": "oh. The import error for sure will be logged as the return argument. I was actually meaning any error occurs during saving attempt. This is now silently dropped and not captured any where. Anyway, not super important, feel free to omit.",
+      "parentUuid": "6b321252_50332ba0",
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182a7033_d45c23b5",
@@ -319,6 +337,30 @@
       "side": 1,
       "message": "Committish could be main. Their doc says so. Besides, https://chromium.googlesource.com/infra/infra/+/main works",
       "parentUuid": "033efd75_419af130",
+      "range": {
+        "startLine": 194,
+        "startChar": 19,
+        "endLine": 194,
+        "endChar": 23
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be9b9ef_b3b47e03",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-14T17:14:51Z",
+      "side": 1,
+      "message": "Ack. I was meaning the value passed will always be refs/heads/main because that\u0027s what in the projects.cfg. But this is also fine.",
+      "parentUuid": "bef9e330_620f5054",
       "range": {
         "startLine": 194,
         "startChar": 19,
@@ -475,6 +517,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16011344_537995da",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-14T17:14:51Z",
+      "side": 1,
+      "message": "This is a nit so I don\u0027t insist and let\u0027s bring the other concern offline.",
+      "parentUuid": "ad091f5b_fe287937",
+      "range": {
+        "startLine": 274,
+        "startChar": 18,
+        "endLine": 274,
+        "endChar": 69
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e19d75c5_d128a3a5",
@@ -512,6 +578,30 @@
       "side": 1,
       "message": "I tested without Flush first, it didn\u0027t work. No harm to flush first. It\u0027s in the testing code anyway.",
       "parentUuid": "e19d75c5_d128a3a5",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 2
+      },
+      "revId": "e94adab1d08fa5ad36d7f612657a0d28cacf3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb9fda4_400c7b33",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-14T17:14:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7a761be_c86bcf95",
       "range": {
         "startLine": 587,
         "startChar": 0,
