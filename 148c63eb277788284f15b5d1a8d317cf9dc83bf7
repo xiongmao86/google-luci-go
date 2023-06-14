@@ -94,6 +94,30 @@
       },
       "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5723c4d6_0999b5ef",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-14T19:36:23Z",
+      "side": 1,
+      "message": "\u003eBTW, I\u0027m curious if you see any non third party usage of the stiface package in Google3? I don\u0027t see much in this query. Maybe I just search the wrong keyword.\n\nI see. I always choose to remove scope and directly search by `stiface.client`. There are 48 usage in total - https://screenshot.googleplex.com/6XyeJkWRfnMbnwZ. \nNot that many.\n\nAfter thinking twice, I\u0027d also lean to the approach in cros lib. Will change the code.",
+      "parentUuid": "337e5382_8d6a1e4d",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
