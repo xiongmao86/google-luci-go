@@ -70,6 +70,30 @@
       },
       "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337e5382_8d6a1e4d",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-14T18:26:45Z",
+      "side": 1,
+      "message": "ah, my code search skill is terrible. I falsely believe [this](https://crsrc.org/i/go/src/go.chromium.org/luci/logdog/common/storage/archive/storage_test.go;l\u003d152-163?q\u003dfakeGSClient) is the fake for common gs lib that we can use to facilitate our testing but that\u0027s not and that\u0027s not even the full implementation of the interface. Therefore, from that perspective, we need to do that basically the same thing from scratch for whatever option we choose. \n\nOne thing I don\u0027t like about the usability `stiface` for testing is that it\u0027s true in test, we can mock only the operation we need. However, we may have to be forced to write a lot of boilerpalte that errors or panics for the operation we don\u0027t need in order for the struct to fully implement the interface. I like what cros lib did and I also think this is the best choice here. We can tailor the APIs to match what LUCI Config needs and mocking it should be much easier than mocking the full `stiface`.\n\nBTW, I\u0027m curious if you see any non third party usage of the stiface package in Google3? I don\u0027t see much in [this query](http://shortn/_SDqBeJXSMe). Maybe I just search the wrong keyword.",
+      "parentUuid": "5ca62867_9af1cba9",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
