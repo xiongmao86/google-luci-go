@@ -16,3 +16,8 @@ export interface StringPair {
   readonly key: string;
   readonly value?: string;
 }
+
+export interface StringFloatPair {
+  readonly key: string;
+  readonly value?: number;
+}
