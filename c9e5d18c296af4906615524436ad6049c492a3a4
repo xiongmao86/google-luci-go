@@ -16,6 +16,24 @@
       "message": "The custom hooks you are using were simple enough to use (perhaps we should have moved them to external files), but it appears that we haven\u0027t saved a lot by the introduction of `usePrpcClient` and we have actually introduce a new thing to learn (the usePrpcQuery). although it looks quite sophisticatedly implemented.",
       "revId": "c9e5d18c296af4906615524436ad6049c492a3a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b1c1920_2679c750",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-14T06:41:50Z",
+      "side": 1,
+      "message": "I think the main value is to guarantee that the query key is generated correctly.\nI was bitten by incorrect key generation multiple times, due to\n1. not including the identity, host, etc, in the `queryKey` array.\n2. doing custom transformation of the result in `queryFn` (this actually happened in this exact query).",
+      "parentUuid": "1a5ff777_758994e9",
+      "revId": "c9e5d18c296af4906615524436ad6049c492a3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
