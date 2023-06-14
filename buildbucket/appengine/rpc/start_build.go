@@ -58,13 +58,12 @@ func startBuildOnSwarming(ctx context.Context, req *pb.StartBuildRequest) (*mode
 	var b *model.Build
 	buildStatusChanged := false
 	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		entities, err := common.GetBuildEntities(ctx, req.BuildId, model.BuildKind, model.BuildInfraKind, model.BuildStatusKind)
+		entities, err := common.GetBuildEntities(ctx, req.BuildId, model.BuildKind, model.BuildInfraKind)
 		if err != nil {
 			return errors.Annotate(err, "failed to get build %d", req.BuildId).Err()
 		}
 		b = entities[0].(*model.Build)
 		infra := entities[1].(*model.BuildInfra)
-		bs := entities[2].(*model.BuildStatus)
 
 		if infra.Proto.GetSwarming() == nil {
 			return appstatus.Errorf(codes.Internal, "the build %d does not run on swarming", req.BuildId)
@@ -82,26 +81,32 @@ func startBuildOnSwarming(ctx context.Context, req *pb.StartBuildRequest) (*mode
 
 				// Start the build.
 				toPut := []any{b}
+				now := clock.Now(ctx)
+				// Always set UpdateTime.
+				b.Proto.UpdateTime = timestamppb.New(now)
 				b.StartBuildRequestID = req.RequestId
-				if b.Status == pb.Status_SCHEDULED {
-					// Should only set the build to STARTED if it's still pending.
-					// Because of the swarming sync flow, it's possible that build is
-					// already in STARTED status.
-					protoutil.SetStatus(clock.Now(ctx), b.Proto, pb.Status_STARTED)
-					buildStatusChanged = true
-					if bs != nil {
-						bs.Status = pb.Status_STARTED
-						toPut = append(toPut, bs)
-					}
+				if b.Proto.Output == nil {
+					b.Proto.Output = &pb.Build_Output{}
 				}
-				if err = datastore.Put(ctx, toPut...); err != nil {
-					return appstatus.Errorf(codes.Internal, "failed to start build %d: %s", b.ID, err)
+				b.Proto.Output.Status = pb.Status_STARTED
+				statusUpdater := buildstatus.Updater{
+					Build:        b,
+					OutputStatus: pb.Status_STARTED,
+					UpdateTime:   clock.Now(ctx),
+					PostProcess:  tasks.SendOnBuildStatusChange,
+				}
+				var bs *model.BuildStatus
+				bs, err = statusUpdater.Do(ctx)
+				if err != nil {
+					return appstatus.Errorf(codes.Internal, "failed to update status for build %d: %s", b.ID, err)
+				}
+				if bs != nil {
+					buildStatusChanged = true
+					toPut = append(toPut, bs)
 				}
 
-				if buildStatusChanged {
-					// Notify Pubsub.
-					// NotifyPubSub is a Transactional task, so do it inside the transaction.
-					_ = tasks.NotifyPubSub(ctx, b)
+				if err = datastore.Put(ctx, toPut...); err != nil {
+					return appstatus.Errorf(codes.Internal, "failed to start build %d: %s", b.ID, err)
 				}
 				return nil
 			}
@@ -117,7 +122,7 @@ func startBuildOnSwarming(ctx context.Context, req *pb.StartBuildRequest) (*mode
 	return b, buildStatusChanged, nil
 }
 
-func startBuildOnBackendOnFirstReq(ctx context.Context, req *pb.StartBuildRequest, b *model.Build, infra *model.BuildInfra, bs *model.BuildStatus) (bool, error) {
+func startBuildOnBackendOnFirstReq(ctx context.Context, req *pb.StartBuildRequest, b *model.Build, infra *model.BuildInfra) (bool, error) {
 	taskID := infra.Proto.Backend.Task.GetId()
 	if taskID.GetId() != "" && taskID.GetId() != req.TaskId {
 		// The build has been associated with another task, possible from a previous
@@ -153,6 +158,8 @@ func startBuildOnBackendOnFirstReq(ctx context.Context, req *pb.StartBuildReques
 		b.Proto.Output = &pb.Build_Output{}
 	}
 	b.Proto.Output.Status = pb.Status_STARTED
+
+	var bs *model.BuildStatus
 	statusUpdater := buildstatus.Updater{
 		Build:        b,
 		OutputStatus: pb.Status_STARTED,
@@ -184,13 +191,12 @@ func startBuildOnBackend(ctx context.Context, req *pb.StartBuildRequest) (*model
 	var b *model.Build
 	buildStatusChanged := false
 	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		entities, err := common.GetBuildEntities(ctx, req.BuildId, model.BuildKind, model.BuildInfraKind, model.BuildStatusKind)
+		entities, err := common.GetBuildEntities(ctx, req.BuildId, model.BuildKind, model.BuildInfraKind)
 		if err != nil {
 			return errors.Annotate(err, "failed to get build %d", req.BuildId).Err()
 		}
 		b = entities[0].(*model.Build)
 		infra := entities[1].(*model.BuildInfra)
-		bs := entities[2].(*model.BuildStatus)
 
 		if infra.Proto.GetBackend().GetTask() == nil {
 			return errors.Reason("the build %d does not run on task backend", req.BuildId).Err()
@@ -198,7 +204,7 @@ func startBuildOnBackend(ctx context.Context, req *pb.StartBuildRequest) (*model
 
 		if b.StartBuildRequestID == "" {
 			// First StartBuild for the build.
-			buildStatusChanged, err = startBuildOnBackendOnFirstReq(ctx, req, b, infra, bs)
+			buildStatusChanged, err = startBuildOnBackendOnFirstReq(ctx, req, b, infra)
 			return err
 		}
 
