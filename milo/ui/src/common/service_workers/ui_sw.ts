@@ -34,7 +34,10 @@ declare const self: ServiceWorkerGlobalScope & { CONFIGS: typeof CONFIGS };
 
 // Update the minimum version (exclusive) to force purging the old caches when
 // releasing a critical bug fix.
-const MIN_VERSION = '13381-5572ca8';
+// The identifier for the fixed version is not yet known when authoring a CL for
+// a critical bug fix. Make the minimum version exclusive so we can update it to
+// the last known released buggy version in the same CL.
+const MIN_VERSION = '13514-32491be';
 
 versionManagement.init({
   version: self.CONFIGS.VERSION,
