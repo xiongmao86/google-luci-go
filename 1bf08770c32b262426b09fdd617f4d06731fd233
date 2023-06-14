@@ -52,6 +52,24 @@
       "parentUuid": "f1fbffdd_02f3043b",
       "revId": "1bf08770c32b262426b09fdd617f4d06731fd233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f5a8de_a98fb0d4",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-14T17:46:50Z",
+      "side": 0,
+      "message": "SGTM. I updated the code to add the update time. I also moved GetBuildAndInfra to the common package.",
+      "parentUuid": "c4695c41_5624a312",
+      "revId": "1bf08770c32b262426b09fdd617f4d06731fd233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
