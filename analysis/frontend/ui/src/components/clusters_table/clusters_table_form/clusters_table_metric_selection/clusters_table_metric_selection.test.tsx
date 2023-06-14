@@ -54,6 +54,6 @@ describe('Test ClusterTableMetricSelection component', () => {
     );
 
     await (screen.findAllByText('Metrics'));
-    expect(screen.getByTestId('clusters-table-metrics-selection')).toHaveValue(selectedMetrics.join(','));
+    expect(screen.getByTestId('metrics-selector')).toHaveValue(selectedMetrics.join(','));
   });
 });
