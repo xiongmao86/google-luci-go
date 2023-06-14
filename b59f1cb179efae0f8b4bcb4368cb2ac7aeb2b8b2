@@ -22,6 +22,30 @@
       },
       "revId": "b59f1cb179efae0f8b4bcb4368cb2ac7aeb2b8b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e27d0c_6229e24d",
+        "filename": "buildbucket/appengine/common/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-14T20:01:27Z",
+      "side": 1,
+      "message": "Changed my code to reflect this.",
+      "parentUuid": "1a5c62cb_3588e47f",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "b59f1cb179efae0f8b4bcb4368cb2ac7aeb2b8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
