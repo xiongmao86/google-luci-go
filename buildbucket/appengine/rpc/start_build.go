@@ -20,6 +20,7 @@ import (
 	"strings"
 
 	"google.golang.org/grpc/codes"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -29,6 +30,7 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 
 	"go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildstatus"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
@@ -159,16 +161,31 @@ func startBuildOnBackendOnFirstReq(ctx context.Context, req *pb.StartBuildReques
 	}
 
 	// Start the build.
+	toSave := []any{b}
+	now := clock.Now(ctx)
+	// Always set UpdateTime.
+	b.Proto.UpdateTime = timestamppb.New(now)
 	b.StartBuildRequestID = req.RequestId
 	updateBuildToken, err := buildtoken.GenerateToken(ctx, b.ID, pb.TokenBody_BUILD)
 	if err != nil {
 		return false, errors.Annotate(err, "failed to generate BUILD token for build %d", b.ID).Err()
 	}
 	b.UpdateToken = updateBuildToken
-	protoutil.SetStatus(clock.Now(ctx), b.Proto, pb.Status_STARTED)
-	toSave := []any{b}
+	if b.Proto.Output == nil {
+		b.Proto.Output = &pb.Build_Output{}
+	}
+	b.Proto.Output.Status = pb.Status_STARTED
+	statusUpdater := buildstatus.Updater{
+		Build:        b,
+		OutputStatus: pb.Status_STARTED,
+		UpdateTime:   now,
+		PostProcess:  tasks.SendOnBuildStatusChange,
+	}
+	bs, err = statusUpdater.Do(ctx)
+	if err != nil {
+		return false, appstatus.Errorf(codes.Internal, "failed to update status for build %d: %s", b.ID, err)
+	}
 	if bs != nil {
-		bs.Status = pb.Status_STARTED
 		toSave = append(toSave, bs)
 	}
 
@@ -181,10 +198,6 @@ func startBuildOnBackendOnFirstReq(ctx context.Context, req *pb.StartBuildReques
 	if err != nil {
 		return false, errors.Annotate(err, "failed to start build %d: %s", b.ID, err).Err()
 	}
-
-	// Notify Pubsub.
-	// NotifyPubSub is a Transactional task, so do it inside the transaction.
-	_ = tasks.NotifyPubSub(ctx, b)
 
 	return true, nil
 }
