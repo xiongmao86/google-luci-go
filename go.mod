@@ -53,6 +53,7 @@ require (
 	github.com/sergi/go-diff v1.3.1
 	github.com/smartystreets/assertions v1.13.0
 	github.com/smartystreets/goconvey v1.7.2
+	github.com/torenware/vite-go v0.5.6
 	github.com/vmihailenco/msgpack/v5 v5.3.5
 	github.com/yosuke-furukawa/json5 v0.1.1
 	github.com/yuin/gopher-lua v0.0.0-20220504180219-658193537a64

@@ -20,5 +20,12 @@ import (
 
 // RegisterRoutes registers routes explicitly handled by the handler.
 func (h *Handlers) RegisterRoutes(r *router.Router, mw router.MiddlewareChain) {
+	fsHandler, err := vueGlue.FileServer()
+	if err != nil {
+		return
+	}
+	r.Handle("GET", "/src/", mw, func(ctx *router.Context) {
+		fsHandler.ServeHTTP(ctx.Writer, ctx.Request)
+	})
 	r.GET("/", mw, h.IndexPage)
 }

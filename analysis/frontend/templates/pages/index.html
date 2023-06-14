@@ -3,7 +3,15 @@
 <head>
   <title>LUCI Analysis</title>
   <meta http-equiv="Content-Security-Policy" content="require-trusted-types-for 'script'">
-  <link href="/static/main.css" rel="stylesheet">
+  <script type="module">
+    import RefreshRuntime from 'http://localhost:5173/@react-refresh'
+    RefreshRuntime.injectIntoGlobalHook(window)
+    window.$RefreshReg$ = () => {}
+    window.$RefreshSig$ = () => (type) => type
+    window.__vite_plugin_react_preamble_installed__ = true
+  </script>
+  <script type="module" src="http://localhost:5173/@vite/client"></script>
+  <script type="module" src="http://localhost:5173/main.js"></script>
   <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css?family=Material+Icons&display=block" rel="stylesheet">
   <script>
@@ -28,5 +36,4 @@
 <body>
   <div id="app-root"></div>
   <div id="modal-root"></div>
-  <script src="/static/main.js"></script>
 </body>

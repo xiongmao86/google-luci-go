@@ -15,11 +15,34 @@
 package handlers
 
 import (
+	"os"
+
+	vueglue "github.com/torenware/vite-go"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 )
 
+var vueGlue *vueglue.VueGlue
+
+func init() {
+	// Development configuration
+	var config = &vueglue.ViteConfig{
+		Environment: "development",
+		AssetsPath:  "frontend",
+		EntryPoint:  "/dist/main.js",
+		Platform:    "react",
+		FS:          os.DirFS("ui"),
+	}
+	glue, err := vueglue.NewVueGlue(config)
+	if err != nil {
+		//bail!
+	}
+	vueGlue = glue
+}
+
 // IndexPage serves a GET request for the index page.
 func (h *Handlers) IndexPage(ctx *router.Context) {
-	templates.MustRender(ctx.Request.Context(), ctx.Writer, "pages/index.html", templates.Args{})
+	templates.MustRender(ctx.Request.Context(), ctx.Writer, "pages/index.html", templates.Args{
+		"Vue": vueGlue,
+	})
 }

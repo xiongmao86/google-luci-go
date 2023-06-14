@@ -34,16 +34,16 @@ import useFetchProjects from '@/hooks/use_fetch_projects';
 import { loginLink } from '@/tools/urlHandling/links';
 
 const ProjectCard = styled(RouterLink)<LinkProps>(() => ({
-  'padding-top': '2rem',
-  'padding-bottom': '2rem',
+  'paddingTop': '2rem',
+  'paddingBottom': '2rem',
   'display': 'flex',
-  'justify-content': 'center',
-  'align-items': 'center',
-  'box-shadow': '0px 2px 1px -1px rgb(0 0 0 / 20%), 0px 1px 1px 0px rgb(0 0 0 / 14%), 0px 1px 3px 0px rgb(0 0 0 / 12%)',
-  'font-size': '1.5rem',
-  'text-decoration': 'none',
+  'justifyContent': 'center',
+  'alignItems': 'center',
+  'boxShadow': '0px 2px 1px -1px rgb(0 0 0 / 20%), 0px 1px 1px 0px rgb(0 0 0 / 14%), 0px 1px 3px 0px rgb(0 0 0 / 12%)',
+  'fontSize': '1.5rem',
+  'textDecoration': 'none',
   'color': 'black',
-  'border-radius': '4px',
+  'borderRadius': '4px',
   'transition': 'transform .2s',
   '&:hover': {
     'transform': 'scale(1.1)',
