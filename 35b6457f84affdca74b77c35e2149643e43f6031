@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74fe2361_58ae74a0",
+        "filename": "milo/ui/src/common/service_workers/ui_sw.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-14T04:37:35Z",
+      "side": 1,
+      "message": "Is this the buggy version?\n\nPerhaps we can consider renaming MIN_VERSION to MIN_VERSION_EXCLUSIVE (not in this CL), as it may be a bit misleading unless I read the comment, renaming make it self-explanatory.",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "35b6457f84affdca74b77c35e2149643e43f6031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
