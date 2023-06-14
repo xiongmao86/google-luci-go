@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96a8d9b_b8363f5b",
+        "filename": "analysis/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-14T06:12:25Z",
+      "side": 1,
+      "message": "optional: probably should add this to the scripts section of package.json",
+      "revId": "95febe5c6f3cae6e74b5d418cc245d1c2369b879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
