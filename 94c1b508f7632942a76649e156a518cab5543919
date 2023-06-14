@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f43c24_d22278cf",
+        "filename": "milo/ui/src/common/service_workers/ui_sw.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-14T02:58:57Z",
+      "side": 1,
+      "message": "is there a TSC option or ESLint rule that can prevent comparing objects with inequality operators?",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "94c1b508f7632942a76649e156a518cab5543919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
