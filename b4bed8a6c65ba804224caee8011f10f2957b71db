@@ -34,6 +34,29 @@
       "parentUuid": "4d36ced6_a425c60b",
       "revId": "b4bed8a6c65ba804224caee8011f10f2957b71db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d936ca_e3a69c41",
+        "filename": "milo/frontend/templates/pages/builder.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-15T07:00:44Z",
+      "side": 1,
+      "message": "there\u0027s a new builder page released recently.\nYou probably want to make changes in milo/ui/src/pages/builder_page instead.",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 22
+      },
+      "revId": "b4bed8a6c65ba804224caee8011f10f2957b71db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
