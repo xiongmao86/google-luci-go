@@ -18,6 +18,70 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35718b69_922a8a6d",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-15T23:31:58Z",
+      "side": 1,
+      "message": "Yep. Agreed",
+      "parentUuid": "93daf71d_aa245a63",
+      "revId": "4d362ba064319cbb234b3f6193a6186f09d502af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c624c196_77410b58",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-15T23:31:58Z",
+      "side": 1,
+      "message": "This should also take care of auth when initializing the client. Follow up CL is fine.",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "4d362ba064319cbb234b3f6193a6186f09d502af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32cf175_2245295f",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-15T23:31:58Z",
+      "side": 1,
+      "message": "nit: using [ReadAll](https://pkg.go.dev/io#ReadAll) will come handy here\n\n```\ndefer func() { _ \u003d r.Close()}\nreturn io.ReadAll(r)\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 24
+      },
+      "revId": "4d362ba064319cbb234b3f6193a6186f09d502af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c36db57_e7490d24",
@@ -31,6 +95,30 @@
       "writtenOn": "2023-06-15T22:29:16Z",
       "side": 1,
       "message": "I feel like using gomock could be much easier than writing an in-memory fake, especially when we want to return an specified errors. It\u0027s also more flexible",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "4d362ba064319cbb234b3f6193a6186f09d502af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cace6727_a8e50660",
+        "filename": "config_service/internal/clients/gs.mock.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-15T23:31:58Z",
+      "side": 1,
+      "message": "I think both have their own pros and cons depending where and how to use them (e.g. cons for using mock: http://go/tott/289). However, I don\u0027t see why we can\u0027t use both techniques in LUCI Config code base when we see fit.",
+      "parentUuid": "8c36db57_e7490d24",
       "range": {
         "startLine": 15,
         "startChar": 5,
