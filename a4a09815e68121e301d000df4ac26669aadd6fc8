@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2d1d25_295c30a7",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-15T19:30:47Z",
+      "side": 1,
+      "message": "Doesn\u0027t the `statusUpdater.Do(ctx)` help to set the updatetime already?",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 42
+      },
+      "revId": "a4a09815e68121e301d000df4ac26669aadd6fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
