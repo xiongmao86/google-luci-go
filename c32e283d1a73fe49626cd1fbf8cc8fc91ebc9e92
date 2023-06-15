@@ -16,6 +16,75 @@
       "message": "PTAL.",
       "revId": "c32e283d1a73fe49626cd1fbf8cc8fc91ebc9e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f484d962_55b10787",
+        "filename": "buildbucket/appengine/internal/buildstatus/buildstatus.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-15T15:03:36Z",
+      "side": 1,
+      "message": "per the comment, this case is temporary (to not break bb currently) right?",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "c32e283d1a73fe49626cd1fbf8cc8fc91ebc9e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7f1c0f_e121fe65",
+        "filename": "buildbucket/appengine/internal/buildstatus/buildstatus.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-15T15:03:36Z",
+      "side": 1,
+      "message": "nit: could use the new `common.GetBuildEntities` util.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 2
+      },
+      "revId": "c32e283d1a73fe49626cd1fbf8cc8fc91ebc9e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9a116a_99b65084",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-15T15:03:36Z",
+      "side": 1,
+      "message": "nit: this could be added to common if used again in the future (it was used twice so far in this CL).\n\nmm actually it doesn\u0027t save any lines of code. But technically is a \"best practice\"\n\n```\nif err :\u003d common.IsInDatastoreTransaction(ctx); err !\u003d nil {\n    return err\n}\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "c32e283d1a73fe49626cd1fbf8cc8fc91ebc9e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
