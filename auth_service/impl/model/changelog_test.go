@@ -16,6 +16,7 @@ package model
 
 import (
 	"context"
+	"sort"
 	"testing"
 	"time"
 
@@ -260,6 +261,9 @@ func TestGenerateChanges(t *testing.T) {
 			for i, ct := range actualChanges {
 				SoMsg(msg, ct.ChangeType, ShouldEqual, cts[i])
 			}
+			sort.Slice(actualChanges, func(i, j int) bool {
+				return actualChanges[i].ChangeType < actualChanges[j].ChangeType
+			})
 			SoMsg(msg, actualChanges, ShouldResemble, getChanges(ctx, authDBRev))
 		}
 		//////////////////////////////////////////////////////////
@@ -423,6 +427,42 @@ func TestGenerateChanges(t *testing.T) {
 				So(err, ShouldBeNil)
 				validateChanges(ctx, "delete group -nested", actualChanges, 4, ChangeGroupNestedRemoved, ChangeGroupDeleted)
 			})
+		})
+
+		Convey("AuthIPAllowlist changes", func() {
+			Convey("AuthIPAllowlist Created/Deleted", func() {
+				// Creation with no subnet
+				baseSubnetMap := make(map[string][]string)
+				baseSubnetMap["test-allowlist-1"] = []string{}
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+				actualChanges, err := generateChanges(ctx, 1, false)
+				So(err, ShouldBeNil)
+				validateChanges(ctx, "create allowlist", actualChanges, 1, ChangeIPALCreated)
+
+				baseSubnetMap = map[string][]string{}
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
+				actualChanges, err = generateChanges(ctx, 2, false)
+				So(err, ShouldBeNil)
+				validateChanges(ctx, "delete allowlist", actualChanges, 2, ChangeIPALDeleted)
+
+				// Creation with subnets
+				baseSubnetMap["test-allowlist-1"] = []string{"123.4.5.6"}
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(taskScheduler.Tasks(), ShouldHaveLength, 6)
+				actualChanges, err = generateChanges(ctx, 3, false)
+				So(err, ShouldBeNil)
+				validateChanges(ctx, "create allowlist w/ subnet", actualChanges, 3, ChangeIPALCreated, ChangeIPALSubnetsAdded)
+
+				baseSubnetMap = map[string][]string{}
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(taskScheduler.Tasks(), ShouldHaveLength, 8)
+				actualChanges, err = generateChanges(ctx, 4, false)
+				So(err, ShouldBeNil)
+				validateChanges(ctx, "delete allowlist w/ subnet", actualChanges, 4, ChangeIPALDeleted, ChangeIPALSubnetsRemoved)
+			})
+
 		})
 	})
 }
