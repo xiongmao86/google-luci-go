@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33237268_57b98307",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/history_charts/history_charts_form/history_charts_form.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-15T04:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e37d27e0_4a03a846",
+      "revId": "5f4a1c3ad45251e2aa07eafad6c2c3b7fdf8283b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b938e10_0ba1eaa1",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-14T06:38:43Z",
       "side": 1,
       "message": "for consistency, please extract a component of this one too.",
+      "revId": "5f4a1c3ad45251e2aa07eafad6c2c3b7fdf8283b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbbdb329_eb10d8db",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/history_charts/history_charts_form/history_charts_form.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-15T04:25:35Z",
+      "side": 1,
+      "message": "Deferring for a future CL, fixing this here would reset the CR+1.",
+      "parentUuid": "1b938e10_0ba1eaa1",
       "revId": "5f4a1c3ad45251e2aa07eafad6c2c3b7fdf8283b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
