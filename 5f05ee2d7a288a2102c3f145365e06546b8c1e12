@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c88ee7b_9343379f",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-15T19:30:32Z",
+      "side": 1,
+      "message": "Does it imply we don\u0027t guarantee the notification to be sent when status-\u003e STARTED? Only the notification for status -\u003e ENDED is guarented. If so, we should call it out at the function comment and the Notification related proto.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "5f05ee2d7a288a2102c3f145365e06546b8c1e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
