@@ -154,7 +154,7 @@ func TestImportAllConfigs(t *testing.T) {
 				}
 				So(datastore.Put(ctx, cs, f), ShouldBeNil)
 				err := ImportAllConfigs(ctx)
-				So(err, ShouldErrLike, `failed to load project config sets: failed to unmarshal projects.cfg file content`)
+				So(err, ShouldErrLike, `failed to load project config sets: failed to unmarshal file "projects.cfg": proto`)
 			})
 		})
 	})

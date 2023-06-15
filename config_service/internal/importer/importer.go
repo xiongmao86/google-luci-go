@@ -26,7 +26,6 @@ import (
 	"io"
 	"strings"
 
-	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/api/gitiles"
@@ -40,7 +39,6 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/config_service/internal/clients"
@@ -132,12 +130,17 @@ func ImportAllConfigs(ctx context.Context) error {
 
 // getAllProjCfgSets fetches all "projects/*" config sets
 func getAllProjCfgSets(ctx context.Context) ([]string, error) {
-	projCfg, err := getSelfProjectsCfg(ctx)
-	if err != nil {
+	projectsCfg := &cfgcommonpb.ProjectsCfg{}
+	switch err := common.LoadSelfConfig[*cfgcommonpb.ProjectsCfg](ctx, projRegistryFilePath, projectsCfg); {
+	case err == model.ErrNoSuchConfig:
+		// May happen on the cron job first run. Just log the warning.
+		logging.Warningf(ctx, "failed to compose all project configsets as the config file %s is missing", projRegistryFilePath)
+		return nil, nil
+	case err != nil:
 		return nil, err
 	}
-	cfgsets := make([]string, len(projCfg.Projects))
-	for i, proj := range projCfg.Projects {
+	cfgsets := make([]string, len(projectsCfg.Projects))
+	for i, proj := range projectsCfg.Projects {
 		cs, err := config.ProjectSet(proj.Id)
 		if err != nil {
 			return nil, err
@@ -219,11 +222,10 @@ func ImportConfigSet(ctx context.Context, cfgSet config.Set) error {
 
 // importProject imports a project config set.
 func importProject(ctx context.Context, projectID string) error {
-	projectsCfg, err := getSelfProjectsCfg(ctx)
-	if err != nil {
+	projectsCfg := &cfgcommonpb.ProjectsCfg{}
+	if err := common.LoadSelfConfig[*cfgcommonpb.ProjectsCfg](ctx, projRegistryFilePath, projectsCfg); err != nil {
 		return err
 	}
-
 	var projLoc *cfgcommonpb.GitilesLocation
 	for _, p := range projectsCfg.GetProjects() {
 		if p.Id == projectID {
@@ -437,25 +439,4 @@ func importRevision(ctx context.Context, cfgSet config.Set, loc *cfgcommonpb.Git
 	return datastore.RunInTransaction(ctx, func(c context.Context) error {
 		return datastore.Put(ctx, configSet, attempt)
 	}, nil)
-}
-
-// getSelfProjectsCfg gets Luci-Config self projects.cfg proto message.
-func getSelfProjectsCfg(ctx context.Context) (*cfgcommonpb.ProjectsCfg, error) {
-	file, err := model.GetLatestConfigFile(ctx, config.MustServiceSet(info.AppID(ctx)), projRegistryFilePath)
-	switch {
-	case errors.Contains(err, datastore.ErrNoSuchEntity):
-		// May happen on the cron job first run. Just log the warning.
-		logging.Warningf(ctx, "failed to compose all project configsets: %s", err)
-		return &cfgcommonpb.ProjectsCfg{}, nil
-	case err != nil:
-		return nil, err
-	}
-
-	content := file.Content
-	// TODO(crbug.com/1446839): if file.Content is nil, download from GCS url;
-	projCfg := &cfgcommonpb.ProjectsCfg{}
-	if err := prototext.Unmarshal(content, projCfg); err != nil {
-		return nil, errors.Annotate(err, "failed to unmarshal %s file content", projRegistryFilePath).Err()
-	}
-	return projCfg, nil
 }
