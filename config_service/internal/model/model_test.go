@@ -60,12 +60,12 @@ func TestModel(t *testing.T) {
 		Convey("error", func() {
 			Convey("configset not exist", func() {
 				_, err := GetLatestConfigFile(ctx, config.MustServiceSet("nonexist"), "file")
-				So(err, ShouldErrLike, `failed to fetch ConfigSet "services/nonexist"`)
+				So(err, ShouldErrLike, ErrNoSuchConfig)
 			})
 
 			Convey("file not exist", func() {
 				_, err := GetLatestConfigFile(ctx, config.MustServiceSet("service"), "file")
-				So(err, ShouldErrLike, `failed to fetch file "services/service" for config set "file"`)
+				So(err, ShouldErrLike, ErrNoSuchConfig)
 			})
 		})
 	})
