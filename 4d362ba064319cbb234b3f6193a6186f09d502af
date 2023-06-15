@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93daf71d_aa245a63",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-15T22:29:16Z",
+      "side": 1,
+      "message": "not using common gs client since it seems we don\u0027t benefit from any of its public methods. The common gs client doesn\u0027t do much. One thing it does is to handle retry blindly. But the storage client also handle retries for transient errors which should suffice.",
+      "revId": "4d362ba064319cbb234b3f6193a6186f09d502af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c36db57_e7490d24",
+        "filename": "config_service/internal/clients/gs.mock.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-15T22:29:16Z",
+      "side": 1,
+      "message": "I feel like using gomock could be much easier than writing an in-memory fake, especially when we want to return an specified errors. It\u0027s also more flexible",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "4d362ba064319cbb234b3f6193a6186f09d502af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
