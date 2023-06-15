@@ -52,6 +52,24 @@
       "parentUuid": "8b1c1920_2679c750",
       "revId": "c9e5d18c296af4906615524436ad6049c492a3a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504b2bf1_6e012d40",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-15T04:42:10Z",
+      "side": 1,
+      "message": "I might be missing the complexity here, what is the main problem that this is trying to solve?",
+      "parentUuid": "04e9d640_d4ce9e1d",
+      "revId": "c9e5d18c296af4906615524436ad6049c492a3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
