@@ -16,6 +16,24 @@
       "message": "Hey Weiwei, now that builders have metadata and health, I wanted to start playing with Milo.\n\nHere\u0027s an experimental CL. Can you let me know how it looks + point me how to get a dev workflow going for this? I saw the docs about releasing, but I\u0027m wondering if I can test locally.",
       "revId": "b4bed8a6c65ba804224caee8011f10f2957b71db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51821eb8_4911fbf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-15T06:59:35Z",
+      "side": 1,
+      "message": "Thank you for contributing to milo!\n\nYou can run cd into `milo/ui`\nrun `npm ci` to install all the dependencies.\nrun `npm run dev` to start a local-dev instance.\n\nI\u0027m looking to update the `milo/ui/README.md` file.\nBut it\u0027s probably will take a while.\nLet me know if you had any issues during development.",
+      "parentUuid": "4d36ced6_a425c60b",
+      "revId": "b4bed8a6c65ba804224caee8011f10f2957b71db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
