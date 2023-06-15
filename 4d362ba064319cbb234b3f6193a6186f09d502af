@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bfd1424_187e7591",
+        "filename": "config_service/cmd/config_server/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-15T23:34:56Z",
+      "side": 1,
+      "message": "can you also rename this function to NewGsProdClient to indicate it\u0027s a GsClient? clients package already vends out more than 1 type of clients so it\u0027s great that we can differentiate from the function name.",
+      "range": {
+        "startLine": 40,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "4d362ba064319cbb234b3f6193a6186f09d502af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93daf71d_aa245a63",
         "filename": "config_service/internal/clients/gs.go",
         "patchSetId": 3
