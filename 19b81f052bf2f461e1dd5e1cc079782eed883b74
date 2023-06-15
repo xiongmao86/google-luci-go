@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c26b3f_a955c7a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-15T22:31:40Z",
+      "side": 1,
+      "message": "PTAL. This is the testing_util package I\u0027ve mentioned earlier that I created for testing my service metadata update change. Hopefully, it will make future testing easier.",
+      "revId": "19b81f052bf2f461e1dd5e1cc079782eed883b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
