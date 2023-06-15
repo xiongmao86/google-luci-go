@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b415337_8c556cdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-15T22:54:11Z",
+      "side": 1,
+      "message": "I needed it for loading service config and I feel like we probably don\u0027t want to write one function for each config (like schema.cfg). Therefore, I made a generalized function and made importer adopt it.",
+      "revId": "5f4d800d8267ed84de126b480a4a64a25bcb68a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
