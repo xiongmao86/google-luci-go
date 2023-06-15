@@ -1,7 +1,5 @@
 module go.chromium.org/luci
-
 go 1.20
-
 require (
 	cloud.google.com/go/bigquery v1.45.0
 	cloud.google.com/go/bigtable v1.18.1
@@ -77,7 +75,6 @@ require (
 	google.golang.org/protobuf v1.28.1
 	gopkg.in/yaml.v2 v2.4.0
 )
-
 require (
 	cloud.google.com/go v0.107.0 // indirect
 	cloud.google.com/go/compute v1.15.1 // indirect
