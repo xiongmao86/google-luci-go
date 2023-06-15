@@ -698,6 +698,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0adaed_39dfc404",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-15T17:14:14Z",
+      "side": 1,
+      "message": "\u003e I thinking to add a new field string committish \u003d 4 instead of directly renaming it. In luci-config v2, we\u0027ll only respect the new field and deprecated ref field. And we\u0027ll have something like projects_v2.cfg. The projects.cfg is only for v1.\n\nYes, I realize `rename` is probably not the best term here. it should be replacing with the `committish` field with 3 phase migration.\n1. Define the new field\n2. Config specify both the old field and new field (I don\u0027t know if we really need to duplicate the config in that case assuming the old service is gone at that time)\n3. LUCI Config use the new field and clean up all the old fields.\n\nand yes, we can just do it along with the migration to new location message.\n\nAlso, I was thinking adding the TODO message to the proto directly since that\u0027s more obvious. But here is also fine. I will very soon have a change that touches the proto message so I can incorporate this TODO there. Feel free to land this change as is.",
+      "parentUuid": "c45b3396_6b64b7d0",
+      "revId": "2fb3770b9b0eedb61f20fe7bd40b9a09563a592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd006ddd_a424f814",
