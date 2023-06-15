@@ -113,7 +113,24 @@ type RevisionInfo struct {
 	CommitterEmail string `gae:"committer_email"`
 }
 
-// ErrNoSuchConfig is returned when config set or the config file can
+// ServiceMetadata contains the metadata of a service.
+type ServiceMetadata struct {
+	// ConfigSet MUST be service config set.
+	ConfigSet config.Set `gae:"$id"`
+	// Metadata describes the metadata of a service.
+	Metadata *cfgcommonpb.ServiceMetadata `gae:"metadata"`
+	// LegacyMetadata is returned by the service that is still talking in
+	// legacy LUCI Config protocol (i.e. REST based).
+	//
+	// TODO: crbug/1232565 - Remove this support once all backend services are
+	// able to talk in the new LUCI Config protocol (i.e. expose
+	// `cfgcommonpb.Consumer` interface)
+	LegacyMetadata *cfgcommonpb.ServiceDynamicMetadata `gae:"legacy_metadata"`
+	// UpdateTime is the time this entity is updated
+	UpdateTime time.Time `gae:"update_time"`
+}
+
+// ErrNoSuchConfigFile is returned when config set or the config file can
 // not be found
 var ErrNoSuchConfig = fmt.Errorf("can not find the specified config")
 
