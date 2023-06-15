@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1689ecf_5cbdb356",
+        "filename": "analysis/frontend/ui/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-15T07:20:05Z",
+      "side": 1,
+      "message": "maybe this should be \"fix\" instead?  or two commands?",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "1cf4526359a4c84b75162eb56c82e94be9f0cba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15068600_58e3fabf",
+        "filename": "analysis/frontend/ui/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-15T07:20:05Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think you need the npx here (although it doesn\u0027t hurt)",
+      "range": {
+        "startLine": 13,
+        "startChar": 13,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "1cf4526359a4c84b75162eb56c82e94be9f0cba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
