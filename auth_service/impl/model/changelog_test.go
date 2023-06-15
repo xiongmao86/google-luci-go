@@ -423,5 +423,24 @@ func TestGenerateChanges(t *testing.T) {
 				validateChanges(ctx, "delete group -nested", actualChanges, 4, ChangeGroupNestedRemoved, ChangeGroupDeleted)
 			})
 		})
+
+		Convey("AuthIPAllowlist changes", func() {
+			Convey("AuthIPAllowlist Created/Deleted", func() {
+				baseSubnetMap := make(map[string][]string)
+				baseSubnetMap["test-allowlist-1"] = []string{}
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+				actualChanges, err := generateChanges(ctx, 1, false)
+				So(err, ShouldBeNil)
+				validateChanges(ctx, "create allowlist", actualChanges, 1, ChangeIPALCreated)
+
+				baseSubnetMap = map[string][]string{}
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
+				actualChanges, err = generateChanges(ctx, 2, false)
+				So(err, ShouldBeNil)
+				validateChanges(ctx, "delete allowlist", actualChanges, 2, ChangeIPALDeleted)
+			})
+		})
 	})
 }
