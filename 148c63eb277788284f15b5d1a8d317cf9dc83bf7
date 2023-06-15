@@ -118,6 +118,30 @@
       },
       "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1e5d24_28943f3b",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-15T17:18:01Z",
+      "side": 1,
+      "message": "\u003e I see. I always choose to remove scope and directly search by stiface.client. There are 48 usage in total - https://screenshot.googleplex.com/6XyeJkWRfnMbnwZ.\n\nGot it, thanks. I do agree that it is a good pick if we utilize lots of the functionalities from GCS.\n\n\u003e After thinking twice, I\u0027d also lean to the approach in cros lib. Will change the code.\n\nsgtm",
+      "parentUuid": "5723c4d6_0999b5ef",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "148c63eb277788284f15b5d1a8d317cf9dc83bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
