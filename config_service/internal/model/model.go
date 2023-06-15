@@ -17,6 +17,7 @@ package model
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -107,22 +108,34 @@ type RevisionInfo struct {
 	// Location is a pinned location with revision info in the source repo.
 	Location *cfgcommonpb.Location `gae:"location"`
 	// CommitTime is the commit time of this revision.
-	CommitTime time.Time `gae:"time"`
+	CommitTime time.Time `gae:"commit_time"`
 	// CommitterEmail is the committer's email.
 	CommitterEmail string `gae:"committer_email"`
 }
 
+// ErrNoSuchConfigFile is returned when config set or the config file can
+// not be found
+var ErrNoSuchConfig = fmt.Errorf("can not find the specified config")
+
 // GetLatestConfigFile returns the latest File for the given config set.
+//
+// Returns ErrNoSuchConfigFile when the config set or file can not be found.
 func GetLatestConfigFile(ctx context.Context, configSet config.Set, filePath string) (*File, error) {
 	cfgSet := &ConfigSet{ID: configSet}
-	if err := datastore.Get(ctx, cfgSet); err != nil {
+	switch err := datastore.Get(ctx, cfgSet); {
+	case err == datastore.ErrNoSuchEntity:
+		return nil, ErrNoSuchConfig
+	case err != nil:
 		return nil, errors.Annotate(err, "failed to fetch ConfigSet %q", configSet).Err()
 	}
 	file := &File{
 		Path:     filePath,
 		Revision: datastore.MakeKey(ctx, ConfigSetKind, string(configSet), RevisionKind, cfgSet.LatestRevision.ID),
 	}
-	if err := datastore.Get(ctx, file); err != nil {
+	switch err := datastore.Get(ctx, file); {
+	case err == datastore.ErrNoSuchEntity:
+		return nil, ErrNoSuchConfig
+	case err != nil:
 		return nil, errors.Annotate(err, "failed to fetch file %q for config set %q", configSet, filePath).Err()
 	}
 	return file, nil
