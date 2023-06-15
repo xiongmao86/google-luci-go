@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76240553_9d6474bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-06-15T21:17:42Z",
+      "side": 1,
+      "message": "To clarify, this change is bc we are not interested in the state of \"unhealthy\" bots?",
+      "revId": "62f21503b3127f93d0c4d51f679da27b374cfb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
