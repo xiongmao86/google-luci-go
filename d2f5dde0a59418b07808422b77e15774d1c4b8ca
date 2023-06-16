@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94428591_ed8891e9",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T22:36:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "883199ad_c19c7b70",
+      "revId": "d2f5dde0a59418b07808422b77e15774d1c4b8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "258316f1_6d5fde10",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-16T01:01:08Z",
       "side": 1,
       "message": "should be `resolveGcsURI` instead",
+      "range": {
+        "startLine": 129,
+        "startChar": 26,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "d2f5dde0a59418b07808422b77e15774d1c4b8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "107fff40_987d9caa",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T22:36:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "258316f1_6d5fde10",
       "range": {
         "startLine": 129,
         "startChar": 26,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "741be434_c8f08755",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T22:36:33Z",
+      "side": 1,
+      "message": "uh, I thought datastore.Run would return NoSuchEntity but it didn\u0027t...",
+      "parentUuid": "d90427c9_7bdc6236",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 2
+      },
+      "revId": "d2f5dde0a59418b07808422b77e15774d1c4b8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ff615bf_52cf7b95",
@@ -83,6 +149,53 @@
         "startChar": 0,
         "endLine": 57,
         "endChar": 0
+      },
+      "revId": "d2f5dde0a59418b07808422b77e15774d1c4b8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c52d00d_2af57d44",
+        "filename": "config_service/internal/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T22:36:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ff615bf_52cf7b95",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "d2f5dde0a59418b07808422b77e15774d1c4b8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8930b797_1b3f5920",
+        "filename": "config_service/internal/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T22:36:33Z",
+      "side": 1,
+      "message": "will not move into testutil, otherwise it will lead to cycle import (testutil-\u003emodel pkg and model -\u003e testutil pkg)",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 32
       },
       "revId": "d2f5dde0a59418b07808422b77e15774d1c4b8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
