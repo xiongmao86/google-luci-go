@@ -46,6 +46,30 @@
       },
       "revId": "b4a56c4302f4a5ca856eb358054a9036446e4623",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b81758c_ad19998e",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-16T13:45:53Z",
+      "side": 1,
+      "message": "Oh I see now, my view on this skipped some code lines and it made it seem that you were only modifying `startBuildOnSwarming`, but when I expanded the code a few lines I see you were modifying `startBuildOnBackendOnFirstReq`",
+      "parentUuid": "cca4b4c0_47c0bc21",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 103
+      },
+      "revId": "b4a56c4302f4a5ca856eb358054a9036446e4623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
