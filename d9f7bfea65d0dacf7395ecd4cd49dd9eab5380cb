@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3b76d7_97612b5f",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T19:38:02Z",
+      "side": 1,
+      "message": "could also be `IsUnknownConfigFile` if `projects.cfg` file is missing.",
+      "range": {
+        "startLine": 136,
+        "startChar": 36,
+        "endLine": 136,
+        "endChar": 54
+      },
+      "revId": "d9f7bfea65d0dacf7395ecd4cd49dd9eab5380cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

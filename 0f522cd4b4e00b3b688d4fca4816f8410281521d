@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c49e32_621c7d79",
+        "filename": "config_service/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T19:38:02Z",
+      "side": 1,
+      "message": "I see. It seems there are still few things in LUCI errors where stdlib errs haven\u0027t achieved the same equivalent, e.g tags.Since there is no new guidance like PSA to broadcast to use stdlib errs, I may continue to use luci errors. But the fmt.Errorf also looks good and good to know it has evolved to support multi errors.",
+      "parentUuid": "6d4aeaa3_5fc5fa7b",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751ea607_3aaa6260",
@@ -118,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22279b21_5c2afc1d",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T19:38:02Z",
+      "side": 1,
+      "message": "ah, right. I forgot it. thanks for adding it.",
+      "parentUuid": "acb10740_447d100b",
+      "range": {
+        "startLine": 227,
+        "startChar": 9,
+        "endLine": 227,
+        "endChar": 12
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f54d36c9_5f0286cb",
@@ -155,6 +203,30 @@
       "side": 1,
       "message": "The original motivation was more for readability concern, I feel like LoadSelfConfig may return NoSuchConfig reads better than LoadSelfConfig may return datastore.ErrNoSuchEntity. Now that you point out, I feel like I might over-engineered a bit and the concern on losing visibility is valid.\n\nHowever, while I was reverting my change to datastore.ErrNoSuchEntity, I come to realize that this function may need something more than that. I think it will be helpful when implementing GetConfig rpc if the error returned by this fucntion can distinguish between whether it\u0027s a missing config set or unknown file path or hash. The GetConfig rpc can then return the error message properly. Please take a look at the new patchset and let me know what you think.",
       "parentUuid": "f54d36c9_5f0286cb",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 29
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c784dc0_46449b4d",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T19:38:02Z",
+      "side": 1,
+      "message": "Appreciate this new err type. But GetConfig RPC by hash will not call this `GetLatestConfigFile` func. It will directly call `file.Load()`, because users provide the hash.  If introducing this new `NoSuchConfigError` err, it makes every layer has to check err type, in model layer and in logic layer. `Load()` will have to check and convert as well. And the GetConfig RPC layer has to check again. \n\nIf directly using datastore.ErrNoSuchEntity, only logic layer needs to do a check. \nBesides, datastore errors should be reasonable to be returned by data model layer functions.  If the functions on other logic layers, it will make more sense to convert to a custom type.",
+      "parentUuid": "88cd018b_04a15c3d",
       "range": {
         "startLine": 127,
         "startChar": 14,
