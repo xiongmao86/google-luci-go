@@ -45,7 +45,6 @@ require (
 	github.com/maruel/subcommands v1.1.1
 	github.com/mattn/go-tty v0.0.4
 	github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d
-	github.com/mitchellh/go-homedir v1.1.0
 	github.com/op/go-logging v0.0.0-20160315200505-970db520ece7
 	github.com/pmezard/go-difflib v1.0.0
 	github.com/protocolbuffers/txtpbfmt v0.0.0-20230118155911-fcc1fa29197c

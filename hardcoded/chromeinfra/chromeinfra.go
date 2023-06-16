@@ -25,7 +25,6 @@ import (
 	"path/filepath"
 	"sync"
 
-	homedir "github.com/mitchellh/go-homedir"
 	"go.chromium.org/luci/auth"
 )
 
@@ -129,12 +128,12 @@ var secrets struct {
 // cache).
 func SecretsDir() string {
 	secrets.once.Do(func() {
-		home, err := homedir.Dir()
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "Can't resolve $HOME: %s", err)
-		} else {
-			secrets.val = filepath.Join(home, ".config", "chrome_infra", "auth")
+		config, err := os.UserConfigDir()
+		switch {
+		case err != nil:
+			fmt.Fprintf(os.Stderr, "Can't resolve user config dir: %s", err)
 		}
+		secrets.val = filepath.Join(config, "chrome_infra", "auth")
 	})
 	return secrets.val
 }

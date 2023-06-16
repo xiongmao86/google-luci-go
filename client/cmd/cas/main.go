@@ -38,7 +38,7 @@ import (
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
-const version = "0.1"
+const version = "0.2"
 
 type authFlags struct {
 	flags       authcli.Flags
