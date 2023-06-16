@@ -16,6 +16,23 @@
       "message": "Screenshot: https://screenshot.googleplex.com/ojjn247WSmfdgqM.png (tooltips are displayed when hovering over dotted underlined text)\nDemo: https://meiring-dot-luci-analysis-dev.appspot.com",
       "revId": "1551dd0ebf3d4266fa51c177654dba92bd3c73b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ce943e_a6b8e6c1",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section/priority_explanation_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-16T04:42:57Z",
+      "side": 1,
+      "message": "this looks just like a component, just make it a component. and make c a param.",
+      "revId": "1551dd0ebf3d4266fa51c177654dba92bd3c73b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
