@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e9f30b_5c0f02d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-16T06:58:10Z",
+      "side": 1,
+      "message": "Looks like Milo builds are non-deterministic now, e.g. [this commit] has nothing to do with Milo, but the builder built a new Milo tarball out of it: https://chrome-internal.googlesource.com/infradata/gae/+/3a350bad96e427f9c7b3cd4271040501892d8fff\n\nDiffs are in ui/out/immutable/...\n\n[this commit]: https://chromium.googlesource.com/infra/luci/luci-go/+/3162d3fbc6606af92c52b8cf9faec177ff3b7be9",
+      "revId": "2b3fb7299ebb73fd7976f021a9d077dfcbad935f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
