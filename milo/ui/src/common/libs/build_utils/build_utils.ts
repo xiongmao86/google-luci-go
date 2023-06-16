@@ -133,7 +133,7 @@ const RE_BUG_URL =
 export function renderBugUrlTemplate(
   urlTemplate: string,
   build: Pick<Build, 'id' | 'builder'>,
-  miloOrigin = window.location.origin
+  miloOrigin = location.origin
 ) {
   let bugUrl = '';
   try {

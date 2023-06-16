@@ -12,9 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// CAVEAT: this file is also used in service worker, so it should not depend on
-// webpage-only objects like `window`, `document`.
-
 /**
  * Extend URL with some helper methods.
  */
