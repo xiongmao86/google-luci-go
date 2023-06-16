@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d4aeaa3_5fc5fa7b",
+        "filename": "config_service/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-16T05:40:18Z",
+      "side": 1,
+      "message": "This is more for future proofing. I\u0027m pretty sure there is a bug for that but I couldn\u0027t find it. So the top pain point LUCI errors library solves is to wrapping the error so different layers can add contextual information and upper layer can unwrap the error. This was not supported by standard library before. However, the stdlib has evolved to become more and more like the errors lib (e.g. in 1.13, it adds wrap and unwrap functionality, in 1.20, it enhanced the support for multi errors). Therefore, I expect eventually (or at least for the majority of the use case) we will just move to use stdlib. So in the cases where I know I\u0027m not gonna use any luci errors library functionality, I just go with using fmt.Errorf.",
+      "parentUuid": "7c7860e9_789370a5",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "751ea607_3aaa6260",
         "filename": "config_service/internal/importer/importer.go",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2023-06-16T02:16:27Z",
       "side": 1,
       "message": "tag `ErrFatalTag`?",
+      "range": {
+        "startLine": 227,
+        "startChar": 9,
+        "endLine": 227,
+        "endChar": 12
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb10740_447d100b",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-16T05:40:18Z",
+      "side": 1,
+      "message": "It was not tagged before. But yeah, makes sense.",
+      "parentUuid": "751ea607_3aaa6260",
       "range": {
         "startLine": 227,
         "startChar": 9,
@@ -83,6 +131,30 @@
       "writtenOn": "2023-06-16T02:16:27Z",
       "side": 1,
       "message": "It will lose the track of info about ConfigSet is missing. Previously error msg is like `failed to fetch ConfigSet: datastore.ErrNoSuchEntity` which is clear and good for tracking and debugging.\n\nActually, I don\u0027t quite get why using `ErrNoSuchConfig` to substitute `datastore.ErrNoSuchEntity`. If we convert multiple types of errors into `ErrNoSuchConfig`, it\u0027ll make sense. But here, it\u0027s just 1-to-1 mapping.",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 29
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88cd018b_04a15c3d",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-16T05:40:18Z",
+      "side": 1,
+      "message": "The original motivation was more for readability concern, I feel like LoadSelfConfig may return NoSuchConfig reads better than LoadSelfConfig may return datastore.ErrNoSuchEntity. Now that you point out, I feel like I might over-engineered a bit and the concern on losing visibility is valid.\n\nHowever, while I was reverting my change to datastore.ErrNoSuchEntity, I come to realize that this function may need something more than that. I think it will be helpful when implementing GetConfig rpc if the error returned by this fucntion can distinguish between whether it\u0027s a missing config set or unknown file path or hash. The GetConfig rpc can then return the error message properly. Please take a look at the new patchset and let me know what you think.",
+      "parentUuid": "f54d36c9_5f0286cb",
       "range": {
         "startLine": 127,
         "startChar": 14,
