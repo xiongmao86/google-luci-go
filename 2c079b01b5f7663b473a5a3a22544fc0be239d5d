@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4da813f_9fd46ed2",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T19:40:58Z",
+      "side": 1,
+      "message": "I see, the lib will inference the kind",
+      "parentUuid": "c626a6f4_bd477c04",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "2c079b01b5f7663b473a5a3a22544fc0be239d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66332638_3cfa6ab2",
