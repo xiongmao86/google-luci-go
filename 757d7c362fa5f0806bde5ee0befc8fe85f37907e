@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1a74c1_f19ba702",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-16T23:51:35Z",
+      "side": 1,
+      "message": "I think the GetConfig api will be implemented like\n\n```\nvar file *model.File\nvar loadErr error\nswitch {\ncase req.GetConfigSet() !\u003d \"\" \u0026\u0026 req.GetFile() !\u003d \"\":\n  file, loadErr \u003d model.GetLatestConfig(ctx, req.ConfigSet, req.File, ...)\ncase req.Hash !\u003d \"\":\n  loadErr \u003d \u0026model.File{ContentHash: req.Hash}\ndefault:\n  panic()\n}\n\nvar nerr *model.NoSuchConfigError\nif errors.As(err, \u0026nerr) {\n  switch {\n    case nerr.IsUnknownConfigSet():\n      return status.Errorf(codes.NotFound, \"config set abc not found\")\n    case nerr.IsUnknownFile():\n      return status.Errorf(codes.NotFound, \"file bcd not found\")\n    case nerr.IsUnknownFileHash():\n      return status.Errorf(codes.NotFound, \"file hash deadbeef not found\")\n    default:\n      panic()\n    }\n} else {\n  return status.Errorf(codes.Internal, \"unexpected internal error\")\n}\n```\n\nif we return everything as datastore.ErrNoSuchEntity, getByHash should be fine. But we would not be able to figure out whether it is config set not found or file not found if user get by configset + filename.\n\n\nIf you agree with this, I\u0027ll make the remaining change.",
+      "revId": "757d7c362fa5f0806bde5ee0befc8fe85f37907e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
