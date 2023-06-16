@@ -16,6 +16,8 @@
 package testutil
 
 import (
+	"bytes"
+	"compress/gzip"
 	"context"
 	"strconv"
 	"testing"
@@ -93,4 +95,17 @@ func InjectConfigSet(ctx context.Context, cfgSet config.Set, configs map[string]
 // InjectSelfConfigs is a shorthand for updating LUCI Config self config.
 func InjectSelfConfigs(ctx context.Context, configs map[string]proto.Message) {
 	InjectConfigSet(ctx, config.MustServiceSet(AppID), configs)
+}
+
+// GzipCompress is to gzip the bytes in tests.
+func GzipCompress(b []byte) ([]byte, error) {
+	buf := &bytes.Buffer{}
+	gw := gzip.NewWriter(buf)
+	if _, err := gw.Write(b); err != nil {
+		return nil, err
+	}
+	if err := gw.Close(); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
 }
