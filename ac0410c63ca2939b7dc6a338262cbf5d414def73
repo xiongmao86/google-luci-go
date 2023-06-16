@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aedf47d_316e5efa",
+        "filename": "analysis/internal/changepoints/query_for_clustering.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-16T04:10:53Z",
+      "side": 1,
+      "message": "Is it the limit of each big batch for ingestion?",
+      "range": {
+        "startLine": 72,
+        "startChar": 24,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "ac0410c63ca2939b7dc6a338262cbf5d414def73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbc84eb_8b06fce6",
+        "filename": "analysis/internal/changepoints/testvariantbranch/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-16T04:10:53Z",
+      "side": 1,
+      "message": "This may imply that we guarantee to call the function once for each key, while in the implementation, we may call for a few rows and stop if we encounter an error. While this does not matter much in our use case, but it\u0027s a subtle thing that may be worth mentioning?",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 65
+      },
+      "revId": "ac0410c63ca2939b7dc6a338262cbf5d414def73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
