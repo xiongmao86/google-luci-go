@@ -17,6 +17,7 @@ package model
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -107,22 +108,59 @@ type RevisionInfo struct {
 	// Location is a pinned location with revision info in the source repo.
 	Location *cfgcommonpb.Location `gae:"location"`
 	// CommitTime is the commit time of this revision.
-	CommitTime time.Time `gae:"time"`
+	CommitTime time.Time `gae:"commit_time"`
 	// CommitterEmail is the committer's email.
 	CommitterEmail string `gae:"committer_email"`
 }
 
+// NoSuchConfigError captures the error caused by unknown config set or file.
+type NoSuchConfigError struct {
+	unknownConfigSet  string
+	unknownConfigFile struct {
+		configSet string
+		file      string
+	}
+}
+
+// Error implements error interface.
+func (e *NoSuchConfigError) Error() string {
+	switch {
+	case e.unknownConfigSet != "":
+		return fmt.Sprintf("can not find config set entity %q from datastore", e.unknownConfigSet)
+	case e.unknownConfigFile.file != "":
+		return fmt.Sprintf("can not find file entity %q from datastore for config set %q", e.unknownConfigFile.file, e.unknownConfigFile.configSet)
+	default:
+		return ""
+	}
+}
+
+// IsUnknownConfigSet returns true the error is caused by unknown config set.
+func (e *NoSuchConfigError) IsUnknownConfigSet() bool {
+	return e.unknownConfigSet != ""
+}
+
 // GetLatestConfigFile returns the latest File for the given config set.
+//
+// Returns NoSuchConfigError when the config set or file can not be found.
 func GetLatestConfigFile(ctx context.Context, configSet config.Set, filePath string) (*File, error) {
 	cfgSet := &ConfigSet{ID: configSet}
-	if err := datastore.Get(ctx, cfgSet); err != nil {
+	switch err := datastore.Get(ctx, cfgSet); {
+	case err == datastore.ErrNoSuchEntity:
+		return nil, &NoSuchConfigError{unknownConfigSet: string(configSet)}
+	case err != nil:
 		return nil, errors.Annotate(err, "failed to fetch ConfigSet %q", configSet).Err()
 	}
 	file := &File{
 		Path:     filePath,
 		Revision: datastore.MakeKey(ctx, ConfigSetKind, string(configSet), RevisionKind, cfgSet.LatestRevision.ID),
 	}
-	if err := datastore.Get(ctx, file); err != nil {
+	switch err := datastore.Get(ctx, file); {
+	case err == datastore.ErrNoSuchEntity:
+		return nil, &NoSuchConfigError{unknownConfigFile: struct {
+			configSet string
+			file      string
+		}{configSet: string(configSet), file: filePath}}
+	case err != nil:
 		return nil, errors.Annotate(err, "failed to fetch file %q for config set %q", configSet, filePath).Err()
 	}
 	return file, nil
