@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4eb1c2_e28b8ac6",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T02:29:58Z",
+      "side": 1,
+      "message": "miss `_kind`?",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "2c079b01b5f7663b473a5a3a22544fc0be239d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66332638_3cfa6ab2",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T02:29:58Z",
+      "side": 1,
+      "message": "Isn\u0027t it a bit redundant to use config.Set instead of serviceID string? It\u0027s in ServiceMetadata which implies it can only be service configset.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 22
+      },
+      "revId": "2c079b01b5f7663b473a5a3a22544fc0be239d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7829b40f_cb8074a1",
+        "filename": "config_service/internal/service/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T02:29:58Z",
+      "side": 1,
+      "message": "Do you think if it\u0027s better to move into common.go? I\u0027m thinking I should also move `projRegistryFilePath` into commont.go",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "2c079b01b5f7663b473a5a3a22544fc0be239d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683f142b_ed7e3b1c",
+        "filename": "config_service/internal/service/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T02:29:58Z",
+      "side": 1,
+      "message": "log a warning?",
+      "range": {
+        "startLine": 113,
+        "startChar": 20,
+        "endLine": 113,
+        "endChar": 27
+      },
+      "revId": "2c079b01b5f7663b473a5a3a22544fc0be239d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
