@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "844c4a75_26a4e9a2",
+        "filename": "config_service/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T02:16:27Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7860e9_789370a5",
+        "filename": "config_service/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T02:16:27Z",
+      "side": 1,
+      "message": "just wondering any reasons you prefer `fmt.Errorf` to `errors.Annotate(..)`?",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751ea607_3aaa6260",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T02:16:27Z",
+      "side": 1,
+      "message": "tag `ErrFatalTag`?",
+      "range": {
+        "startLine": 227,
+        "startChar": 9,
+        "endLine": 227,
+        "endChar": 12
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54d36c9_5f0286cb",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T02:16:27Z",
+      "side": 1,
+      "message": "It will lose the track of info about ConfigSet is missing. Previously error msg is like `failed to fetch ConfigSet: datastore.ErrNoSuchEntity` which is clear and good for tracking and debugging.\n\nActually, I don\u0027t quite get why using `ErrNoSuchConfig` to substitute `datastore.ErrNoSuchEntity`. If we convert multiple types of errors into `ErrNoSuchConfig`, it\u0027ll make sense. But here, it\u0027s just 1-to-1 mapping.",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 29
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
