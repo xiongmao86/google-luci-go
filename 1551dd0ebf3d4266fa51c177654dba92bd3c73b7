@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144b3593_a6beb5b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-16T03:53:17Z",
+      "side": 1,
+      "message": "Screenshot: https://screenshot.googleplex.com/ojjn247WSmfdgqM.png (tooltips are displayed when hovering over dotted underlined text)\nDemo: https://meiring-dot-luci-analysis-dev.appspot.com",
+      "revId": "1551dd0ebf3d4266fa51c177654dba92bd3c73b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
