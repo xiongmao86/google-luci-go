@@ -16,6 +16,24 @@
       "message": "tab to same distance as others.",
       "revId": "b128da0e8155a23fca8d280f2921ba2cbbac2532",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eba5b98_87e07f9b",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-16T20:06:11Z",
+      "side": 1,
+      "message": "The formatter doesn\u0027t make it easy to do that unfortunately since it\u0027s not part of the same block off fields.",
+      "parentUuid": "7a8ceea6_1dafe7ab",
+      "revId": "b128da0e8155a23fca8d280f2921ba2cbbac2532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
