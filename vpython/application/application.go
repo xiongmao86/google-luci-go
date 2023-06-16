@@ -24,7 +24,6 @@ import (
 	"time"
 
 	"github.com/maruel/subcommands"
-	"github.com/mitchellh/go-homedir"
 
 	"go.chromium.org/luci/vpython"
 	vpythonAPI "go.chromium.org/luci/vpython/api/vpython"
@@ -240,11 +239,11 @@ func (a *application) mainImpl(c context.Context, argv0 string, args []string) e
 	if v, ok := a.opts.Environ.Lookup(VirtualEnvRootENV); ok {
 		a.opts.EnvConfig.BaseDir = v
 	} else {
-		hdir, err := homedir.Dir()
+		cdir, err := os.UserCacheDir()
 		if err != nil {
-			return errors.Annotate(err, "failed to get user home directory").Err()
+			return errors.Annotate(err, "failed to get user cache directory").Err()
 		}
-		a.opts.EnvConfig.BaseDir = filepath.Join(hdir, ".vpython-root")
+		a.opts.EnvConfig.BaseDir = filepath.Join(cdir, "go.chromium.org.luci.vpython")
 	}
 
 	// Extract "vpython" arguments and parse them.

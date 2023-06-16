@@ -33,7 +33,7 @@ import (
 )
 
 // userAgent is the HTTP user agent string for led.
-var userAgent = "led 1.0.0"
+var userAgent = "led 1.1.0"
 
 func init() {
 	ver, err := version.GetStartupVersion()
