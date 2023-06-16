@@ -45,6 +45,30 @@
       },
       "revId": "1cf4526359a4c84b75162eb56c82e94be9f0cba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d969c1c_9df9b09e",
+        "filename": "analysis/frontend/ui/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-16T00:06:06Z",
+      "side": 1,
+      "message": "Addressed in follow-up.",
+      "parentUuid": "e1689ecf_5cbdb356",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "1cf4526359a4c84b75162eb56c82e94be9f0cba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
