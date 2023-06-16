@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "082b25f4_8412c962",
+        "filename": "config_service/cmd/config_server/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T21:08:01Z",
+      "side": 1,
+      "message": "right, should be NewGsProdClient.",
+      "parentUuid": "1bfd1424_187e7591",
+      "range": {
+        "startLine": 40,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "4d362ba064319cbb234b3f6193a6186f09d502af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93daf71d_aa245a63",
@@ -82,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68051db_b434bd68",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T21:08:01Z",
+      "side": 1,
+      "message": "I see the `storage.NewClient(ctx)` handles the auth itself. So I thought if we don\u0027t use the gs on behalf of other identities, no need to pass extra auth. But let me test in Dev and see if it\u0027s true.",
+      "parentUuid": "c624c196_77410b58",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "4d362ba064319cbb234b3f6193a6186f09d502af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b32cf175_2245295f",
@@ -95,6 +143,30 @@
       "writtenOn": "2023-06-15T23:31:58Z",
       "side": 1,
       "message": "nit: using [ReadAll](https://pkg.go.dev/io#ReadAll) will come handy here\n\n```\ndefer func() { _ \u003d r.Close()}\nreturn io.ReadAll(r)\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 24
+      },
+      "revId": "4d362ba064319cbb234b3f6193a6186f09d502af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc8d1aec_ecaac531",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T21:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32cf175_2245295f",
       "range": {
         "startLine": 95,
         "startChar": 0,
