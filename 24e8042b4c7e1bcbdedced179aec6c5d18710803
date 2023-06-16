@@ -22,6 +22,30 @@
       },
       "revId": "24e8042b4c7e1bcbdedced179aec6c5d18710803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee03a3ab_3cfa780a",
+        "filename": "config_service/internal/clients/gs.mock.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-16T22:42:27Z",
+      "side": 1,
+      "message": "had to add it to pass the presubmit in CQ+2...",
+      "parentUuid": "aafa5453_b1fdf119",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "24e8042b4c7e1bcbdedced179aec6c5d18710803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
