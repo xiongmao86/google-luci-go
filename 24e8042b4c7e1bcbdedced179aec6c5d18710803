@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafa5453_b1fdf119",
+        "filename": "config_service/internal/clients/gs.mock.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-16T21:52:09Z",
+      "side": 1,
+      "message": "I suspect this will be deleted anyway in next regen if any :)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "24e8042b4c7e1bcbdedced179aec6c5d18710803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
