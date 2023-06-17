@@ -52,6 +52,24 @@
       "parentUuid": "9f02a797_a0b7e845",
       "revId": "61ba956d1b8f3fc6678cbee77deaab954b4769f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98990a25_48228c6b",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-06-17T02:39:08Z",
+      "side": 1,
+      "message": "I\u0027m just thinking since the the errors field has up to 3k allocated to it why not make full use of it. I can understand capping the primary error message but it\u0027d be great if users could still see the full error message in cases where they exceed. Currently it seems that errors[0] would just contain the same value as the primary.\n\nHowever as you mentioned, this might actually be a very rare case that\u0027s not hit that often, so I defer the final call to service owner.",
+      "parentUuid": "6c24b3fe_800b8301",
+      "revId": "61ba956d1b8f3fc6678cbee77deaab954b4769f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
