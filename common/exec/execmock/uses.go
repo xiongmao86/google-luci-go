@@ -25,7 +25,8 @@ import (
 )
 
 type usage interface {
-	setOutput(any, error)
+	setOutput(any, error, string)
+	getErrorOutput() (error, string)
 }
 
 type uses interface {
@@ -75,7 +76,6 @@ func (u *Uses[Out]) Snapshot() []*Usage[Out] {
 	return ret
 }
 
-var ErrNoOutput = errors.New("sub-process did not write an output")
 var ErrProcessNotStarted = errors.New("sub-process did not start yet")
 
 // Usage represents a single `hit` for a given mock.
@@ -90,6 +90,7 @@ type Usage[Out any] struct {
 	outputWritten chan struct{}
 	output        Out
 	err           error
+	panicStack    string
 }
 
 // GetPID returns the process ID associated with this usage (i.e. the mock
@@ -145,12 +146,13 @@ func (u *Usage[Out]) Kill() error {
 	return ErrProcessNotStarted
 }
 
-func (u *Usage[Out]) setOutput(data any, err error) {
+func (u *Usage[Out]) setOutput(data any, err error, panicStack string) {
 	u.mu.Lock()
 	defer u.mu.Unlock()
 
 	u.output = data.(Out)
 	u.err = err
+	u.panicStack = panicStack
 	close(u.outputWritten)
 }
 
@@ -161,11 +163,10 @@ func (u *Usage[Out]) setOutput(data any, err error) {
 // If this is Usage[None] then this returns (nil, nil)
 //
 // Possible errors:
-//   - ErrNoOutput if the sub-process did not write an Out value.
 //   - ctx.Err() if `ctx` is Done.
 //   - errors which occured when reading the output from the sub-process.
 //   - errors which the mock itself (i.e. the RunnerFunction) returned.
-func (u *Usage[Out]) GetOutput(ctx context.Context) (value Out, err error) {
+func (u *Usage[Out]) GetOutput(ctx context.Context) (value Out, err error, panicStack string) {
 	select {
 	case <-ctx.Done():
 		err = ctx.Err()
@@ -175,5 +176,11 @@ func (u *Usage[Out]) GetOutput(ctx context.Context) (value Out, err error) {
 
 	u.mu.Lock()
 	defer u.mu.Unlock()
-	return u.output, u.err
+	return u.output, u.err, u.panicStack
+}
+
+func (u *Usage[Out]) getErrorOutput() (error, string) {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	return u.err, u.panicStack
 }
