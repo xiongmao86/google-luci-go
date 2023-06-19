@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d12608a4_29aa8ea7",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exonerations_table_row/exonerations_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-19T07:26:54Z",
+      "side": 1,
+      "message": "ok saw the screenshot, LGTM",
+      "parentUuid": "bd657fa8_706b110c",
+      "revId": "60f8831f380a59a98d09b6e140e39fcc7ff2029a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "38b22cb5_34545bd9",
         "filename": "analysis/frontend/ui/src/services/rules.ts",
         "patchSetId": 1
