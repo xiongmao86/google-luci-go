@@ -16,6 +16,46 @@
       "message": "Screenshot: https://screenshot.googleplex.com/7C73nNVzyFE2Qwu.png",
       "revId": "60f8831f380a59a98d09b6e140e39fcc7ff2029a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd657fa8_706b110c",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exonerations_table_row/exonerations_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-19T07:26:22Z",
+      "side": 1,
+      "message": "screenshot?",
+      "revId": "60f8831f380a59a98d09b6e140e39fcc7ff2029a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b22cb5_34545bd9",
+        "filename": "analysis/frontend/ui/src/services/rules.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-19T07:26:22Z",
+      "side": 1,
+      "message": "FYI: you can also do\n\ncreateUser?: string\n\nWhich means the same thing.  I think there might be a minor difference in the form you have requires explicitly assigning undefined to the field, but I am not sure on that point.",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "60f8831f380a59a98d09b6e140e39fcc7ff2029a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
