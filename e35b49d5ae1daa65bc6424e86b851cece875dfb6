@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27138820_5fbf81b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-19T07:22:02Z",
+      "side": 1,
+      "message": "Demo: https://meiring-dot-luci-analysis-dev.appspot.com/ (not much to see here, apart from some new requests in the Network tab of developer tools).",
+      "revId": "e35b49d5ae1daa65bc6424e86b851cece875dfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
