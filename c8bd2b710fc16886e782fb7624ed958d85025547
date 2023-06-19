@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c67cd3_9965cf2d",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-19T06:29:38Z",
+      "side": 1,
+      "message": "If you specify a default does it suppress the other defaults?",
+      "revId": "c8bd2b710fc16886e782fb7624ed958d85025547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
