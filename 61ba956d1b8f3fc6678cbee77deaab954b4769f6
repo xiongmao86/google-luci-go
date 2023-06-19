@@ -70,6 +70,24 @@
       "parentUuid": "6c24b3fe_800b8301",
       "revId": "61ba956d1b8f3fc6678cbee77deaab954b4769f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14806e4_71f0d37c",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-19T01:41:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "98990a25_48228c6b",
+      "revId": "61ba956d1b8f3fc6678cbee77deaab954b4769f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
