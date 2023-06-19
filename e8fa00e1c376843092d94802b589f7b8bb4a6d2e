@@ -16,6 +16,40 @@
       "message": "Adding mdraz@ for frontend review, mwarton@ for backend.",
       "revId": "e8fa00e1c376843092d94802b589f7b8bb4a6d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d2bab1_4559bb8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-19T06:54:53Z",
+      "side": 1,
+      "message": "There is a minor issue that the RPCs have been renamed, so old FE code will immediately break if it tries to talk to a new server.  That said it would be a very small window and only require a page reload to fix, so lets not worry about it for now.",
+      "revId": "e8fa00e1c376843092d94802b589f7b8bb4a6d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2165a47d_c251b2bc",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-19T06:54:53Z",
+      "side": 1,
+      "message": "Did you intentionally move the search/etc after the table?",
+      "revId": "e8fa00e1c376843092d94802b589f7b8bb4a6d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
