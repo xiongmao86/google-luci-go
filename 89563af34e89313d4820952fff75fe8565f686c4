@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce306fb_20fe0fc6",
+        "filename": "common/exec/execmock/uses.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-19T06:55:05Z",
+      "side": 1,
+      "message": "\u003e ST1008: error should be returned as the last argument\n\nActually maybe using https://pkg.go.dev/github.com/pkg/errors?utm_source\u003dgodoc#hdr-Retrieving_the_stack_trace_of_an_error_or_wrapper instead?",
+      "parentUuid": "ac048c16_1a2bd2e9",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "89563af34e89313d4820952fff75fe8565f686c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f550c9a_22b91f97",
+        "filename": "common/exec/execmock/uses.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-19T06:55:05Z",
+      "side": 1,
+      "message": "\u003e ST1008: error should be returned as the last argument\n\nSame above.",
+      "parentUuid": "b656f2f6_ca788616",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 0
+      },
+      "revId": "89563af34e89313d4820952fff75fe8565f686c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
