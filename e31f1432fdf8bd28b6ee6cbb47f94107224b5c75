@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18140ae0_2ab02d34",
+        "filename": "common/exec/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-19T06:51:24Z",
+      "side": 1,
+      "message": "Maybe add a `type chattySession struct { buf []string }` instead...This is a little difficult to understand.\n`session.Fmt(...)` and `session.Close()` will be much more readable.",
+      "revId": "e31f1432fdf8bd28b6ee6cbb47f94107224b5c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
