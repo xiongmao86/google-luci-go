@@ -50,6 +50,24 @@
       "message": "Did you intentionally move the search/etc after the table?",
       "revId": "e8fa00e1c376843092d94802b589f7b8bb4a6d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "498942c1_f4cc3952",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-19T07:02:17Z",
+      "side": 1,
+      "message": "This happened during some debugging, I will move it back.",
+      "parentUuid": "2165a47d_c251b2bc",
+      "revId": "e8fa00e1c376843092d94802b589f7b8bb4a6d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
