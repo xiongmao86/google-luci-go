@@ -16,6 +16,24 @@
       "message": "If you specify a default does it suppress the other defaults?",
       "revId": "c8bd2b710fc16886e782fb7624ed958d85025547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6dcc3e_bfb9a6ae",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-19T06:35:20Z",
+      "side": 1,
+      "message": "It currently just changes the metric which is being overriden. If you think it should do something else, let me know.",
+      "parentUuid": "a8c67cd3_9965cf2d",
+      "revId": "c8bd2b710fc16886e782fb7624ed958d85025547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
