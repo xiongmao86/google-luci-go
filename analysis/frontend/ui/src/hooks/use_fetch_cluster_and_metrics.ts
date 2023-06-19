@@ -21,7 +21,7 @@ const useFetchClusterAndMetrics = (
     id: string,
 ) => {
   const { data: cluster, error: clusterError, isLoading: clusterIsLoading } = useFetchCluster(project, algorithm, id);
-  const { data: metrics, error: metricsError, isLoading: metricsIsLoading } = useFetchMetrics();
+  const { data: metrics, error: metricsError, isLoading: metricsIsLoading } = useFetchMetrics(project);
   return {
     isLoading: metricsIsLoading || clusterIsLoading,
     metricsError: metricsError,
