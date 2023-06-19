@@ -27,6 +27,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebb28954_79fd0261",
+        "filename": "common/exec/execmock/uses.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-19T07:06:35Z",
+      "side": 1,
+      "message": "Oops sorry I thought this is something in standard library. But still, is it possible to have a nil error with a non-nil panicStack? Bundling the stack with the err as an optional info seems a bit better to me.",
+      "parentUuid": "1ce306fb_20fe0fc6",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "89563af34e89313d4820952fff75fe8565f686c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f550c9a_22b91f97",
         "filename": "common/exec/execmock/uses.go",
         "patchSetId": 3
