@@ -70,6 +70,30 @@
       },
       "revId": "d9f7bfea65d0dacf7395ecd4cd49dd9eab5380cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c85ad51_7e3e8bd4",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-20T20:29:10Z",
+      "side": 1,
+      "message": "yep, that\u0027s what I acked.",
+      "parentUuid": "9741c5f0_5c7cae9b",
+      "range": {
+        "startLine": 136,
+        "startChar": 36,
+        "endLine": 136,
+        "endChar": 54
+      },
+      "revId": "d9f7bfea65d0dacf7395ecd4cd49dd9eab5380cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
