@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e40fa19_e2d3eaf1",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-20T01:19:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cddbb082_c9bbae49",
+      "revId": "bd7caf6546dfa4222c31bc21ae17b3761e2fb634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1cd5523_6c499c9d",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-20T00:17:39Z",
       "side": 1,
       "message": "nit: split new lines? The linter should have done that",
+      "revId": "bd7caf6546dfa4222c31bc21ae17b3761e2fb634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41977548_419c3ecd",
+        "filename": "analysis/frontend/ui/src/hooks/use_fetch_cluster_and_metrics.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-20T01:19:23Z",
+      "side": 1,
+      "message": "The linter isn\u0027t doing it, but done.",
+      "parentUuid": "b1cd5523_6c499c9d",
       "revId": "bd7caf6546dfa4222c31bc21ae17b3761e2fb634",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
