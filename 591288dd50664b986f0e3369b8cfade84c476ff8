@@ -34,6 +34,24 @@
       "parentUuid": "eab4f9c6_877c2a16",
       "revId": "591288dd50664b986f0e3369b8cfade84c476ff8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f7736f_02bf9306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-20T17:26:28Z",
+      "side": 1,
+      "message": "understood. Did not make the connection for all these CLIs through `chromeinfra.DefaultAuthOptions()`, but SGTM.",
+      "parentUuid": "21fe3e3b_cda9128c",
+      "revId": "591288dd50664b986f0e3369b8cfade84c476ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
