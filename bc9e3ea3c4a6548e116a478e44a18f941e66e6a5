@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "744dc4c4_0fe03295",
+        "filename": "milo/ui/src/App.tsx",
+        "patchSetId": 25
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-20T06:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcceb150_867e32b2",
+      "revId": "bc9e3ea3c4a6548e116a478e44a18f941e66e6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b65e2c7_a484b0eb",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-20T05:45:16Z",
       "side": 1,
       "message": "Nits: As this is a new file, I suggest changing the copyright year to 2023. The same applies for other files too.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "bc9e3ea3c4a6548e116a478e44a18f941e66e6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12aa86af_4d7e617e",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 25
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-20T06:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b65e2c7_a484b0eb",
       "range": {
         "startLine": 1,
         "startChar": 13,
