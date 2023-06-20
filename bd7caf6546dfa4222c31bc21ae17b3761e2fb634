@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddbb082_c9bbae49",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-20T00:17:39Z",
+      "side": 1,
+      "message": "nit: For relative imports we should only use it for children that are at most one level deep, more than that then we should use `@` imports",
+      "revId": "bd7caf6546dfa4222c31bc21ae17b3761e2fb634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1cd5523_6c499c9d",
+        "filename": "analysis/frontend/ui/src/hooks/use_fetch_cluster_and_metrics.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-20T00:17:39Z",
+      "side": 1,
+      "message": "nit: split new lines? The linter should have done that",
+      "revId": "bd7caf6546dfa4222c31bc21ae17b3761e2fb634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
