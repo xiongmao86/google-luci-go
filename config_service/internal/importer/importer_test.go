@@ -26,27 +26,25 @@ import (
 	"testing"
 
 	"github.com/golang/mock/gomock"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/proto"
+	protoutil "go.chromium.org/luci/common/proto"
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
 	"go.chromium.org/luci/common/proto/git"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/proto/gitiles/mock_gitiles"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server/tq"
 	"go.chromium.org/luci/server/tq/tqtesting"
-	"google.golang.org/protobuf/encoding/prototext"
 
 	"go.chromium.org/luci/config_service/internal/clients"
 	"go.chromium.org/luci/config_service/internal/model"
 	"go.chromium.org/luci/config_service/internal/taskpb"
+	"go.chromium.org/luci/config_service/testutil"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -56,9 +54,7 @@ func TestImportAllConfigs(t *testing.T) {
 	t.Parallel()
 
 	Convey("import all configs", t, func() {
-		ctx := memory.UseWithAppID(context.Background(), "dev~app-id")
-		datastore.GetTestable(ctx).AutoIndex(true)
-		datastore.GetTestable(ctx).Consistent(true)
+		ctx := testutil.SetupContext()
 		ctx, sch := tq.TestingContext(ctx, nil)
 
 		ctl := gomock.NewController(t)
@@ -67,7 +63,7 @@ func TestImportAllConfigs(t *testing.T) {
 		ctx = context.WithValue(ctx, &clients.MockGitilesClientKey, mockClient)
 
 		Convey("ok", func() {
-			mockClient.EXPECT().ListFiles(gomock.Any(), proto.MatcherEqual(
+			mockClient.EXPECT().ListFiles(gomock.Any(), protoutil.MatcherEqual(
 				&gitilespb.ListFilesRequest{
 					Project:    "infradata/config",
 					Committish: "main",
@@ -101,24 +97,14 @@ func TestImportAllConfigs(t *testing.T) {
 			})
 
 			Convey("projects.cfg File entity exist", func() {
-				cfgSetID := config.MustServiceSet(info.AppID(ctx))
-				cs := &model.ConfigSet{
-					ID:             cfgSetID,
-					LatestRevision: model.RevisionInfo{ID: "rev"},
-				}
-				prjCfgBytes, err := prototext.Marshal(&cfgcommonpb.ProjectsCfg{
-					Projects: []*cfgcommonpb.Project{
-						{Id: "proj1"},
+				testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
+					"projects.cfg": &cfgcommonpb.ProjectsCfg{
+						Projects: []*cfgcommonpb.Project{
+							{Id: "proj1"},
+						},
 					},
 				})
-				So(err, ShouldBeNil)
-				f := &model.File{
-					Path:     "projects.cfg",
-					Revision: datastore.MakeKey(ctx, model.ConfigSetKind, string(cfgSetID), model.RevisionKind, "rev"),
-					Content:  prjCfgBytes,
-				}
-				So(datastore.Put(ctx, cs, f), ShouldBeNil)
-				err = ImportAllConfigs(ctx)
+				err := ImportAllConfigs(ctx)
 				So(err, ShouldBeNil)
 				cfgSetsInQueue := getCfgSetsInTaskQueue(sch)
 				So(cfgSetsInQueue, ShouldResemble, []string{"projects/proj1", "services/service1", "services/service2"})
@@ -141,20 +127,14 @@ func TestImportAllConfigs(t *testing.T) {
 			})
 
 			Convey("bad projects.cfg content", func() {
-				cfgSetID := config.MustServiceSet(info.AppID(ctx))
 				mockClient.EXPECT().ListFiles(gomock.Any(), gomock.Any()).Return(&gitilespb.ListFilesResponse{}, nil)
-				cs := &model.ConfigSet{
-					ID:             cfgSetID,
-					LatestRevision: model.RevisionInfo{ID: "rev"},
-				}
-				f := &model.File{
-					Path:     "projects.cfg",
-					Revision: datastore.MakeKey(ctx, model.ConfigSetKind, string(cfgSetID), model.RevisionKind, "rev"),
-					Content:  []byte("bad"),
-				}
-				So(datastore.Put(ctx, cs, f), ShouldBeNil)
-				err := ImportAllConfigs(ctx)
-				So(err, ShouldErrLike, `failed to load project config sets: failed to unmarshal projects.cfg file content`)
+				testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
+					"projects.cfg": &cfgcommonpb.ServicesCfg{
+						Services: []*cfgcommonpb.Service{
+							{Id: "my-service"},
+						}}, // bad type
+				})
+				So(ImportAllConfigs(ctx), ShouldErrLike, `failed to load project config sets: failed to unmarshal file "projects.cfg": proto`)
 			})
 		})
 	})
@@ -164,10 +144,7 @@ func TestImportConfigSet(t *testing.T) {
 	t.Parallel()
 
 	Convey("import single ConfigSet", t, func() {
-		ctx := memory.UseWithAppID(context.Background(), "dev~app-id")
-		ctx, _ = testclock.UseTime(ctx, testclock.TestRecentTimeUTC)
-		datastore.GetTestable(ctx).AutoIndex(true)
-		datastore.GetTestable(ctx).Consistent(true)
+		ctx := testutil.SetupContext()
 		ctl := gomock.NewController(t)
 		defer ctl.Finish()
 		mockGtClient := mock_gitiles.NewMockGitilesClient(ctl)
@@ -188,7 +165,7 @@ func TestImportConfigSet(t *testing.T) {
 
 		Convey("happy path", func() {
 			Convey("success import", func() {
-				mockGtClient.EXPECT().Log(gomock.Any(), proto.MatcherEqual(
+				mockGtClient.EXPECT().Log(gomock.Any(), protoutil.MatcherEqual(
 					&gitilespb.LogRequest{
 						Project:    "infradata/config",
 						Committish: "main",
@@ -198,9 +175,9 @@ func TestImportConfigSet(t *testing.T) {
 				)).Return(&gitilespb.LogResponse{
 					Log: []*git.Commit{latestCommit},
 				}, nil)
-				tarGzContent, err := buildTarGz(map[string]string{"file1": "file1 content", "sub_dir/file2": "file2 content", "sub_dir/": ""})
+				tarGzContent, err := buildTarGz(map[string]string{"file1": "file1 content", "sub_dir/file2": "file2 content", "sub_dir/": "", "empty_file": ""})
 				So(err, ShouldBeNil)
-				mockGtClient.EXPECT().Archive(gomock.Any(), proto.MatcherEqual(
+				mockGtClient.EXPECT().Archive(gomock.Any(), protoutil.MatcherEqual(
 					&gitilespb.ArchiveRequest{
 						Project: "infradata/config",
 						Ref:     latestCommit.Id,
@@ -251,8 +228,28 @@ func TestImportConfigSet(t *testing.T) {
 					LatestRevision: expectedLatestRevInfo,
 				})
 
-				So(files, ShouldHaveLength, 2)
+				So(files, ShouldHaveLength, 3)
 				So(files[0].Location, ShouldResembleProto, &cfgcommonpb.Location{
+					Location: &cfgcommonpb.Location_GitilesLocation{
+						GitilesLocation: &cfgcommonpb.GitilesLocation{
+							Repo: "https://chrome-internal.googlesource.com/infradata/config",
+							Ref:  latestCommit.Id,
+							Path: "dev-configs/myservice/empty_file",
+						},
+					},
+				})
+				files[0].Location = nil
+				expectedSha256 := sha256.Sum256([]byte(""))
+				expectedContent0, err := gzipCompress([]byte(""))
+				So(err, ShouldBeNil)
+				So(files[0], ShouldResemble, &model.File{
+					Path:        "empty_file",
+					Revision:    revKey,
+					CreateTime:  datastore.RoundTime(clock.Now(ctx).UTC()),
+					Content:     expectedContent0,
+					ContentHash: "sha256:" + hex.EncodeToString(expectedSha256[:]),
+				})
+				So(files[1].Location, ShouldResembleProto, &cfgcommonpb.Location{
 					Location: &cfgcommonpb.Location_GitilesLocation{
 						GitilesLocation: &cfgcommonpb.GitilesLocation{
 							Repo: "https://chrome-internal.googlesource.com/infradata/config",
@@ -261,18 +258,18 @@ func TestImportConfigSet(t *testing.T) {
 						},
 					},
 				})
-				files[0].Location = nil
-				expectedSha256 := sha256.Sum256([]byte("file1 content"))
+				files[1].Location = nil
+				expectedSha256 = sha256.Sum256([]byte("file1 content"))
 				expectedContent1, err := gzipCompress([]byte("file1 content"))
 				So(err, ShouldBeNil)
-				So(files[0], ShouldResemble, &model.File{
+				So(files[1], ShouldResemble, &model.File{
 					Path:        "file1",
 					Revision:    revKey,
 					CreateTime:  datastore.RoundTime(clock.Now(ctx).UTC()),
 					Content:     expectedContent1,
 					ContentHash: "sha256:" + hex.EncodeToString(expectedSha256[:]),
 				})
-				So(files[1].Location, ShouldResembleProto, &cfgcommonpb.Location{
+				So(files[2].Location, ShouldResembleProto, &cfgcommonpb.Location{
 					Location: &cfgcommonpb.Location_GitilesLocation{
 						GitilesLocation: &cfgcommonpb.GitilesLocation{
 							Repo: "https://chrome-internal.googlesource.com/infradata/config",
@@ -281,11 +278,11 @@ func TestImportConfigSet(t *testing.T) {
 						},
 					},
 				})
-				files[1].Location = nil
+				files[2].Location = nil
 				expectedSha256 = sha256.Sum256([]byte("file2 content"))
 				expectedContent2, err := gzipCompress([]byte("file2 content"))
 				So(err, ShouldBeNil)
-				So(files[1], ShouldResemble, &model.File{
+				So(files[2], ShouldResemble, &model.File{
 					Path:        "sub_dir/file2",
 					Revision:    revKey,
 					CreateTime:  datastore.RoundTime(clock.Now(ctx).UTC()),
@@ -349,7 +346,7 @@ func TestImportConfigSet(t *testing.T) {
 			})
 
 			Convey("empty archive", func() {
-				mockGtClient.EXPECT().Log(gomock.Any(), proto.MatcherEqual(
+				mockGtClient.EXPECT().Log(gomock.Any(), protoutil.MatcherEqual(
 					&gitilespb.LogRequest{
 						Project:    "infradata/config",
 						Committish: "main",
@@ -423,7 +420,7 @@ func TestImportConfigSet(t *testing.T) {
 					LatestRevision: model.RevisionInfo{ID: latestCommit.Id},
 				}
 				So(datastore.Put(ctx, cfgSetBeforeImport), ShouldBeNil)
-				mockGtClient.EXPECT().Log(gomock.Any(), proto.MatcherEqual(
+				mockGtClient.EXPECT().Log(gomock.Any(), protoutil.MatcherEqual(
 					&gitilespb.LogRequest{
 						Project:    "infradata/config",
 						Committish: "main",
@@ -476,30 +473,36 @@ func TestImportConfigSet(t *testing.T) {
 			})
 
 			Convey("project doesn't exist ", func() {
+				testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
+					projRegistryFilePath: &cfgcommonpb.ProjectsCfg{
+						Projects: []*cfgcommonpb.Project{
+							{
+								Id: "proj",
+								Location: &cfgcommonpb.Project_GitilesLocation{
+									GitilesLocation: &cfgcommonpb.GitilesLocation{
+										Repo: "https://chromium.googlesource.com/infra/infra",
+										Ref:  "refs/heads/main",
+										Path: "generated",
+									},
+								},
+							},
+						},
+					},
+				})
 				err := ImportConfigSet(ctx, config.MustProjectSet("unknown_proj"))
 				So(err, ShouldErrLike, `project "unknown_proj" not exist or has no gitiles location`)
 				So(ErrFatalTag.In(err), ShouldBeTrue)
 			})
 
 			Convey("no project gitiles location", func() {
-				cfgSetID := config.MustServiceSet(info.AppID(ctx))
-				cs := &model.ConfigSet{
-					ID:             cfgSetID,
-					LatestRevision: model.RevisionInfo{ID: "rev"},
-				}
-				prjCfgBytes, err := prototext.Marshal(&cfgcommonpb.ProjectsCfg{
-					Projects: []*cfgcommonpb.Project{
-						{Id: "proj"},
+				testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
+					projRegistryFilePath: &cfgcommonpb.ProjectsCfg{
+						Projects: []*cfgcommonpb.Project{
+							{Id: "proj"},
+						},
 					},
 				})
-				So(err, ShouldBeNil)
-				f := &model.File{
-					Path:     "projects.cfg",
-					Revision: datastore.MakeKey(ctx, model.ConfigSetKind, string(cfgSetID), model.RevisionKind, "rev"),
-					Content:  prjCfgBytes,
-				}
-				So(datastore.Put(ctx, cs, f), ShouldBeNil)
-				err = ImportConfigSet(ctx, config.MustProjectSet("proj"))
+				err := ImportConfigSet(ctx, config.MustProjectSet("proj"))
 				So(err, ShouldErrLike, `project "proj" not exist or has no gitiles location`)
 				So(ErrFatalTag.In(err), ShouldBeTrue)
 			})

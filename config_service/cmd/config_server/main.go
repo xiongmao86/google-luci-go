@@ -15,25 +15,37 @@
 package main
 
 import (
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
+	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/config_service/internal/clients"
+	"go.chromium.org/luci/config_service/internal/service"
 	configpb "go.chromium.org/luci/config_service/proto"
 	"go.chromium.org/luci/config_service/rpc"
 )
 
 func main() {
 	mods := []module.Module{
+		cron.NewModuleFromFlags(),
 		gaeemulation.NewModuleFromFlags(),
 		tq.NewModuleFromFlags(),
 	}
 
 	server.Main(nil, mods, func(srv *server.Server) error {
+		// Install a global Cloud Storage client.
+		gsClient, err := clients.NewGsProdClient(srv.Context)
+		if err != nil {
+			return errors.Annotate(err, "failed to initiate the global GCS client").Err()
+		}
+		srv.Context = clients.WithGsClient(srv.Context, gsClient)
+
 		mw := router.MiddlewareChain{
 			auth.Authenticate(&openid.GoogleIDTokenAuthMethod{
 				AudienceCheck: openid.AudienceMatchesHost,
@@ -44,6 +56,8 @@ func main() {
 			c.Writer.Write([]byte("Hello world!"))
 		})
 		configpb.RegisterConfigsServer(srv, rpc.NewConfigs())
+
+		cron.RegisterHandler("update-service-metadata", service.UpdateMetadata)
 		return nil
 	})
 }

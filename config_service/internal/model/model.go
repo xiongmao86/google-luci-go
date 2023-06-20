@@ -16,7 +16,11 @@
 package model
 
 import (
+	"bytes"
+	"compress/gzip"
 	"context"
+	"fmt"
+	"io"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -66,9 +70,9 @@ type File struct {
 	Revision *datastore.Key `gae:"$parent"`
 	// CreateTime is the timestamp when this File entity is imported.
 	CreateTime time.Time `gae:"create_time,noindex"`
-	// Content is the raw content of the small config file.
+	// Content is the gzipped raw content of the small config file.
 	Content []byte `gae:"content,noindex"`
-	// GcsURI is a Google Cloud Storage URI where the large file stores.
+	// GcsURI is a Google Cloud Storage URI where it stores large gzipped file.
 	// The format is "gs://<bucket>/<object_name>"
 	// Note: Either Content field or GcsUri field will be set, but not both.
 	GcsURI string `gae:"gcs_uri,noindex"`
@@ -107,25 +111,140 @@ type RevisionInfo struct {
 	// Location is a pinned location with revision info in the source repo.
 	Location *cfgcommonpb.Location `gae:"location"`
 	// CommitTime is the commit time of this revision.
-	CommitTime time.Time `gae:"time"`
+	CommitTime time.Time `gae:"commit_time"`
 	// CommitterEmail is the committer's email.
 	CommitterEmail string `gae:"committer_email"`
 }
 
+// ServiceMetadata contains the metadata of a service.
+type ServiceMetadata struct {
+	// ServiceName is the name of the service.
+	ServiceName string `gae:"$id"`
+	// Metadata describes the metadata of a service.
+	Metadata *cfgcommonpb.ServiceMetadata `gae:"metadata"`
+	// LegacyMetadata is returned by the service that is still talking in
+	// legacy LUCI Config protocol (i.e. REST based).
+	//
+	// TODO: crbug/1232565 - Remove this support once all backend services are
+	// able to talk in the new LUCI Config protocol (i.e. expose
+	// `cfgcommonpb.Consumer` interface)
+	LegacyMetadata *cfgcommonpb.ServiceDynamicMetadata `gae:"legacy_metadata"`
+	// UpdateTime is the time this entity is updated.
+	UpdateTime time.Time `gae:"update_time"`
+}
+
+// NoSuchConfigError captures the error caused by unknown config set or file.
+type NoSuchConfigError struct {
+	unknownConfigSet  string
+	unknownConfigFile struct {
+		configSet, revision, file, hash string
+	}
+}
+
+// Error implements error interface.
+func (e *NoSuchConfigError) Error() string {
+	switch {
+	case e.unknownConfigSet != "":
+		return fmt.Sprintf("can not find config set entity %q from datastore", e.unknownConfigSet)
+	case e.unknownConfigFile.file != "":
+		return fmt.Sprintf("can not find file entity %q from datastore for config set: %s, revision: %s", e.unknownConfigFile.file, e.unknownConfigFile.configSet, e.unknownConfigFile.revision)
+	case e.unknownConfigFile.hash != "":
+		return fmt.Sprintf("can not find matching file entity from datastore with hash %q", e.unknownConfigFile.hash)
+	default:
+		return ""
+	}
+}
+
+// IsUnknownConfigSet returns true the error is caused by unknown config set.
+func (e *NoSuchConfigError) IsUnknownConfigSet() bool {
+	return e.unknownConfigSet != ""
+}
+
+// IsUnknownFile returns true the error is caused by unknown file name.
+func (e *NoSuchConfigError) IsUnknownFile() bool {
+	return e.unknownConfigFile.file != ""
+}
+
+// IsUnknownFile returns true the error is caused by unknown file hash.
+func (e *NoSuchConfigError) IsUnknownFileHash() bool {
+	return e.unknownConfigFile.hash != ""
+}
+
 // GetLatestConfigFile returns the latest File for the given config set.
-func GetLatestConfigFile(ctx context.Context, configSet config.Set, filePath string) (*File, error) {
+//
+// If resolveGcsURI, download content from File.GcsURI.
+// The file content is depressed before returning.
+// Returns NoSuchConfigError when the config set or file can not be found.
+func GetLatestConfigFile(ctx context.Context, configSet config.Set, filePath string, resolveGcsURI bool) (*File, error) {
 	cfgSet := &ConfigSet{ID: configSet}
-	if err := datastore.Get(ctx, cfgSet); err != nil {
+	switch err := datastore.Get(ctx, cfgSet); {
+	case err == datastore.ErrNoSuchEntity:
+		return nil, &NoSuchConfigError{unknownConfigSet: string(configSet)}
+	case err != nil:
 		return nil, errors.Annotate(err, "failed to fetch ConfigSet %q", configSet).Err()
 	}
 	file := &File{
 		Path:     filePath,
 		Revision: datastore.MakeKey(ctx, ConfigSetKind, string(configSet), RevisionKind, cfgSet.LatestRevision.ID),
 	}
-	if err := datastore.Get(ctx, file); err != nil {
-		return nil, errors.Annotate(err, "failed to fetch file %q for config set %q", configSet, filePath).Err()
+	if err := file.Load(ctx, resolveGcsURI); err != nil {
+		return nil, err
 	}
 	return file, nil
 }
 
-// TODO(crbug.com/1446839): Add a function to uncompress the file content
+// Load loads the file entity from Datastore with content being decompressed.
+//
+// If resolveGcsURI is true, it will download content from File.GcsURI.
+// Returns NoSuchConfigError when the matching file can not be found in the
+// storage.
+func (f *File) Load(ctx context.Context, resolveGcsURI bool) error {
+	switch {
+	case f.Path != "" && f.Revision != nil:
+		switch err := datastore.Get(ctx, f); {
+		case err == datastore.ErrNoSuchEntity:
+			return &NoSuchConfigError{
+				unknownConfigFile: struct {
+					configSet, revision, file, hash string
+				}{
+					configSet: f.Revision.Root().StringID(),
+					revision:  f.Revision.StringID(),
+					file:      f.Path,
+				}}
+		case err != nil:
+			return errors.Annotate(err, "failed to fetch file %q", f.Path).Err()
+		}
+	case f.ContentHash != "":
+		err := datastore.Run(ctx, datastore.NewQuery(FileKind).Eq("content_hash", f.ContentHash), func(file *File) error {
+			*f = *file
+			return datastore.Stop
+		})
+		switch {
+		case err != nil:
+			return errors.Annotate(err, "failed to query file by hash %q", f.ContentHash).Err()
+		case f.Path == "":
+			return &NoSuchConfigError{
+				unknownConfigFile: struct {
+					configSet, revision, file, hash string
+				}{hash: f.ContentHash}}
+		}
+	default:
+		return errors.Reason("One of ContentHash or (path and revision) is required").Err()
+	}
+
+	//  TODO(crbug.com/1446839): download from GCS if resolveGcsURI is true
+
+	// For empty file, the gzipped content bytes will still be non-nil.
+	if len(f.Content) == 0 {
+		return errors.Reason("file content is nil. Might be damaged?").Err()
+	}
+	gr, err := gzip.NewReader(bytes.NewReader(f.Content))
+	if err != nil {
+		return errors.Annotate(err, "failed to create gzip reader").Err()
+	}
+	defer gr.Close()
+	if f.Content, err = io.ReadAll(gr); err != nil {
+		return errors.Annotate(err, "failed to decompress file content").Err()
+	}
+	return nil
+}
