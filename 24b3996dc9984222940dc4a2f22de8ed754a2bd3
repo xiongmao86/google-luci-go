@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004d8e65_94831bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-20T21:05:01Z",
+      "side": 1,
+      "message": "lgtm w/ nit",
+      "revId": "24b3996dc9984222940dc4a2f22de8ed754a2bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341fc8df_4082e0b8",
+        "filename": "build/gae/luci-tree-status.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-20T21:05:01Z",
+      "side": 1,
+      "message": "tree_status? that\u0027s what https://chromium.googlesource.com/infra/luci/luci-go/+/main/tree_status/ looks like anyway\n\n(this will show up with the full path `luci-go/tree_status` in the tarball repo which is fairly unambiguous; I think it\u0027s probably best to keep the number of name variants minimal...)",
+      "range": {
+        "startLine": 1,
+        "startChar": 14,
+        "endLine": 1,
+        "endChar": 30
+      },
+      "revId": "24b3996dc9984222940dc4a2f22de8ed754a2bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
