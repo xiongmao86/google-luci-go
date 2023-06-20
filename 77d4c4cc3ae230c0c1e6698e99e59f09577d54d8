@@ -128,6 +128,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3bc1a9_f2b968a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-20T03:07:27Z",
+      "side": 1,
+      "message": "SGTM 😊",
+      "parentUuid": "755bf217_6ddb179d",
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "080359e8_29f804de",
