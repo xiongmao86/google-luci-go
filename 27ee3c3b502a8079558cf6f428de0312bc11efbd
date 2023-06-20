@@ -51,6 +51,24 @@
       "parentUuid": "9580ffa0_7fccb422",
       "revId": "27ee3c3b502a8079558cf6f428de0312bc11efbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d440eeda_d271267c",
+        "filename": "config_service/internal/service/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-20T21:46:12Z",
+      "side": 1,
+      "message": "Moving away from default service account is not hard. It doesn\u0027t block anything.  So I give it a low priority and didn\u0027t do it. I think your code change will also not be blocked, since the service account is dynamically gotten in these authorization flow.",
+      "parentUuid": "1cf71f8e_7726529d",
+      "revId": "27ee3c3b502a8079558cf6f428de0312bc11efbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
