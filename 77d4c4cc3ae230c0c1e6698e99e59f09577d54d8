@@ -95,6 +95,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c24c2ee8_ea2ad475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-20T01:27:19Z",
+      "side": 1,
+      "message": "Some general comments:\n1. Will we remove the LUCI Bisection header (maybe in a separate CL).\n2. When I play with the UI, when I went to https://beining-dot-luci-milo-dev.appspot.com/ui/bisection/analysis/b/8777870533291712817, and click on the LUCI Bisection header to go back, I got an error https://screenshot.googleplex.com/7bntLG7Tg5z8rcB.",
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "080359e8_29f804de",
         "filename": "milo/ui/src/bisection/components/analyses_tables/list_analyses_table.tsx",
         "patchSetId": 22
