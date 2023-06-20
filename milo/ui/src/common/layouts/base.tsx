@@ -18,7 +18,6 @@ import { AuthState } from '@/common/api/auth_state';
 import { AuthStateProvider } from '@/common/components/auth_state_provider';
 import { ErrorBoundary } from '@/common/components/error_boundary';
 import { TopBar } from '@/common/components/top_bar';
-
 /**
  * Renders page header, and tooltip.
  */
