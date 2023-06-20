@@ -39,6 +39,30 @@
       },
       "revId": "24b3996dc9984222940dc4a2f22de8ed754a2bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ac7ec6_9c2a671a",
+        "filename": "build/gae/luci-tree-status.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-20T21:11:02Z",
+      "side": 1,
+      "message": "as discussed, this is following the convention from other services, will leave as is.",
+      "parentUuid": "341fc8df_4082e0b8",
+      "range": {
+        "startLine": 1,
+        "startChar": 14,
+        "endLine": 1,
+        "endChar": 30
+      },
+      "revId": "24b3996dc9984222940dc4a2f22de8ed754a2bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
