@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cd78e8c_3bc3a2d6",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 24
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-20T05:17:31Z",
+      "side": 1,
+      "message": "Bisection doesn\u0027t use Redux, but there are two place where it uses the `nanoid` function from the package to generate unique string. The unique string is used in the `key` prop when creating a list of elements. I think we should probably refactor this as to avoid using random string in `key` prop, and then this package be uninstalled. This will happen in another CL. \neg. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/frontend/ui/src/components/culprits_table/culprits_table.tsx;l\u003d236",
+      "parentUuid": "0e606c08_4777d603",
+      "revId": "5f02c4a6fb89a8566d42beae54c3c342373adc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c0df385_ee669197",
         "filename": "milo/ui/src/bisection/components/analyses_tables/analyses_table.css",
         "patchSetId": 24
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-20T04:05:49Z",
       "side": 1,
       "message": ":nit leading space, we also probably need Stylelint",
+      "revId": "5f02c4a6fb89a8566d42beae54c3c342373adc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0208f1d4_ff57ce50",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analyses_table.css",
+        "patchSetId": 24
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-20T05:17:31Z",
+      "side": 1,
+      "message": "Is weiwei going to add stylelint to milo?",
+      "parentUuid": "0c0df385_ee669197",
       "revId": "5f02c4a6fb89a8566d42beae54c3c342373adc28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
