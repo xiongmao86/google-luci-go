@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e606c08_4777d603",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 24
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-20T04:05:49Z",
+      "side": 1,
+      "message": "is this needed? does Bisection use Redux?",
+      "revId": "5f02c4a6fb89a8566d42beae54c3c342373adc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0df385_ee669197",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analyses_table.css",
+        "patchSetId": 24
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-20T04:05:49Z",
+      "side": 1,
+      "message": ":nit leading space, we also probably need Stylelint",
+      "revId": "5f02c4a6fb89a8566d42beae54c3c342373adc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
