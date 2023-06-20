@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bf6c2fa_88095601",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-20T01:00:31Z",
+      "side": 1,
+      "message": "not for this CL but we probably should make a `\u003cFakeAuthStateProvider /\u003e` so we don\u0027t need to use `\u003cStoreProvider /\u003e` in unit tests when the components under test don\u0027t need to access the store otherwise.",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffec42dd_3b8e624a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 22
@@ -32,6 +55,115 @@
       "side": 1,
       "message": "DEMO: https://beining-dot-luci-milo-dev.appspot.com/ui/bisection",
       "parentUuid": "ffec42dd_3b8e624a",
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60a6817_c8f58e8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-20T01:00:31Z",
+      "side": 1,
+      "message": "LGTM overall.\nBut I did not review the actual bisection business logic.\nI assumed no changes were made there.\n@nqmtuan could you take a look and see if the match the existing impl?",
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080359e8_29f804de",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_analyses_table.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-20T01:00:31Z",
+      "side": 1,
+      "message": "Q: why is this not \u0027./list_analysis_table.css\u0027?",
+      "range": {
+        "startLine": 15,
+        "startChar": 10,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69a3032_cf362c09",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-20T01:00:31Z",
+      "side": 1,
+      "message": "nit: for new code, always add an explanation for why the casting is used (and disable the tslint check for this line)\n\nHere the explanation can just be \"the query is disabled when `bbid` is defined\"",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109b80d0_b7e79d84",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-20T01:00:31Z",
+      "side": 1,
+      "message": "instead of using `!`, maybe throw an error in L68 if the param is undefined.\n`throw new Error(\u0027invariant violated: bbid should be set\u0027);`\nIt\u0027s ok to throw an error there since this is a programming error. The page should always be mounted to a path where `bbid` is mandatory.",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dfebf5b_0825563b",
+        "filename": "milo/ui/src/bisection/testing_tools/mocks/authstate_mock.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-20T01:00:31Z",
+      "side": 1,
+      "message": "some of these mocks look quite generic.\ncan we move those mocks to\n`src/testing_tools/mocks`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 32
+      },
       "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
