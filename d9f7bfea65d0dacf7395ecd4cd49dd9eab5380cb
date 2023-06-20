@@ -46,6 +46,30 @@
       },
       "revId": "d9f7bfea65d0dacf7395ecd4cd49dd9eab5380cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9741c5f0_5c7cae9b",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-20T20:26:07Z",
+      "side": 1,
+      "message": "This has now been moved to the parent CL. I think the reasoning is that if the `projects.cfg` has been been imported to LUCI Config, then we should see the error of missing config set `services/luci-config`. However, if the config set is present but just the `projects.cfg` file entity is missing, I think there\u0027s something horribly wrong going on there given that File entities are saved before config set entity. We may not want to omit error in this case.",
+      "parentUuid": "7d3b76d7_97612b5f",
+      "range": {
+        "startLine": 136,
+        "startChar": 36,
+        "endLine": 136,
+        "endChar": 54
+      },
+      "revId": "d9f7bfea65d0dacf7395ecd4cd49dd9eab5380cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

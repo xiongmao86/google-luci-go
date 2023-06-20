@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09981ca1_24154c1a",
+        "filename": "config_service/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-20T20:26:07Z",
+      "side": 1,
+      "message": "\u003e It seems there are still few things in LUCI errors where stdlib errs haven\u0027t achieved the same equivalent, e.g tags\n\nyep. that\u0027s where I\u0027d just use luci common error. Though, there is nothing wrong with `transient.Tag.Apply(fmt.Errorf(\"bad bad bad %w\", innerError))\n\n\u003e I may continue to use luci errors.\n\nSure. You don\u0027t need to follow this if you feel more comfortable with using luci common error. But also note that it is okay to mix the usage (like the example above) as luci common error is able to unwrap the error wrapped by stdlib and vice versa.",
+      "parentUuid": "09c49e32_621c7d79",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751ea607_3aaa6260",
@@ -250,6 +274,30 @@
       "writtenOn": "2023-06-20T19:58:14Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "1c784dc0_46449b4d",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 29
+      },
+      "revId": "0f522cd4b4e00b3b688d4fca4816f8410281521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42d8368_7f3ce3a4",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-20T20:26:07Z",
+      "side": 1,
+      "message": "Addressed the concern in https://crrev.com/c/4621406",
       "parentUuid": "1c784dc0_46449b4d",
       "range": {
         "startLine": 127,
