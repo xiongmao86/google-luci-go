@@ -112,6 +112,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "755bf217_6ddb179d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-20T02:58:03Z",
+      "side": 1,
+      "message": "1. I think we should keep the LUCI bisection header until we have the top bar side bar implemented. Because the header is the only thing (except the URL) that indicates information shown in these pages belong to LUCI bisectoin. \n\n2. Thanking for spotting it. Fixed now. You can check it in the demo.",
+      "parentUuid": "c24c2ee8_ea2ad475",
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "080359e8_29f804de",
         "filename": "milo/ui/src/bisection/components/analyses_tables/list_analyses_table.tsx",
         "patchSetId": 22
@@ -123,6 +141,30 @@
       "writtenOn": "2023-06-20T01:00:31Z",
       "side": 1,
       "message": "Q: why is this not \u0027./list_analysis_table.css\u0027?",
+      "range": {
+        "startLine": 15,
+        "startChar": 10,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c2e3e4_9f8f89e0",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_analyses_table.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-20T02:58:03Z",
+      "side": 1,
+      "message": "This CSS is also used in search_analysis_table.tsx.\nBTW I am not changing any logic nor refactoring the code. I will do refactoring in another CL.",
+      "parentUuid": "080359e8_29f804de",
       "range": {
         "startLine": 15,
         "startChar": 10,
@@ -156,6 +198,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "965297a9_9d8bcbdd",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-20T02:58:03Z",
+      "side": 1,
+      "message": "Done this one, there is quite a lot casting used in the migrated code. I will refactor them in another CL.",
+      "parentUuid": "b69a3032_cf362c09",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "109b80d0_b7e79d84",
@@ -179,6 +245,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e42940_4c8a2540",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-20T02:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "109b80d0_b7e79d84",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dfebf5b_0825563b",
@@ -192,6 +282,30 @@
       "writtenOn": "2023-06-20T01:00:31Z",
       "side": 1,
       "message": "some of these mocks look quite generic.\ncan we move those mocks to\n`src/testing_tools/mocks`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "77d4c4cc3ae230c0c1e6698e99e59f09577d54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dcdd07c_d59a42a7",
+        "filename": "milo/ui/src/bisection/testing_tools/mocks/authstate_mock.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-20T02:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dfebf5b_0825563b",
       "range": {
         "startLine": 19,
         "startChar": 13,
