@@ -26,6 +26,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import '@/common/styles/common_style.css';
 import '@/common/styles/color_classes.css';
 import '@/common/components/tooltip';
+import { BaseLayout as BisectionBaseLayout } from '@/bisection/layouts/base';
 import { LitEnvProvider } from '@/common/components/lit_env_provider';
 import { BaseLayout } from '@/common/layouts/base';
 import { obtainAuthState } from '@/common/libs/auth_state';
@@ -33,6 +34,8 @@ import { createStaticTrustedURL } from '@/common/libs/utils';
 import { Store, StoreProvider } from '@/common/store';
 import { theme } from '@/common/theme';
 
+import { AnalysisDetailsPage } from './bisection/pages/analysis_details';
+import { FailureAnalysesPage } from './bisection/pages/failure_analyses';
 import { ArtifactPageLayout } from './pages/artifact/artifact_page_layout';
 import { ImageDiffArtifactPage } from './pages/artifact/image_diff_artifact_page';
 import { RawArtifactPage } from './pages/artifact/raw_artifact_page';
@@ -210,6 +213,21 @@ export function App({ isDevEnv, enableUiSW }: AppProps) {
         },
         { path: 'test/:projectOrRealm/:testId', element: <TestHistoryPage /> },
         { path: '*', element: <NotFoundPage /> },
+
+        {
+          path: 'bisection',
+          element: <BisectionBaseLayout />,
+          children: [
+            {
+              index: true,
+              element: <FailureAnalysesPage />,
+            },
+            {
+              path: 'analysis/b/:bbid',
+              element: <AnalysisDetailsPage />,
+            },
+          ],
+        },
       ],
     },
   ]);
