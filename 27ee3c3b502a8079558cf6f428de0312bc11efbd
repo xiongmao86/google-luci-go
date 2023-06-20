@@ -33,6 +33,24 @@
       "message": "nit: don\u0027t forget to change here [1] to make Apps side to permit this calls. Python component should have the similar stuff as well. I haven\u0027t digged into that. I guess `fetchLegacyMetadata` is primarily for Swarming.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/server/cfgmodule/module.go;l\u003d228;drc\u003d19828b613a1d569feb2922e454b9c06886e6b832",
       "revId": "27ee3c3b502a8079558cf6f428de0312bc11efbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf71f8e_7726529d",
+        "filename": "config_service/internal/service/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-20T21:27:59Z",
+      "side": 1,
+      "message": "Yep. Thanks for brining this up. I\u0027m fully aware of it and I\u0027d like to make the code change after creating the [service account](https://cloud.google.com/run/docs/securing/service-identity) if moving away from default compute engine service account is not hard to do. The primary concern is for readability and I\u0027m afraid we will need to interpolate string like `service-account@\u003cservice-id\u003e.gserviceaccount.com`.",
+      "parentUuid": "9580ffa0_7fccb422",
+      "revId": "27ee3c3b502a8079558cf6f428de0312bc11efbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
