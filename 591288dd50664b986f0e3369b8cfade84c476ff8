@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab4f9c6_877c2a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-20T13:24:24Z",
+      "side": 1,
+      "message": "why the version upgrades if all you\u0027re updating is vpython?",
+      "revId": "591288dd50664b986f0e3369b8cfade84c476ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
