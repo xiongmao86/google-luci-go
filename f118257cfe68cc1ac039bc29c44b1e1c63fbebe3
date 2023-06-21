@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a4eced_13491b81",
+        "filename": "config_service/internal/acl/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-21T23:04:22Z",
+      "side": 1,
+      "message": "I\u0027d suggest to use dscache to replace this process cache. We can use `AddShardFunctions` to control only cache on `File(key\u003d\"acl.cfg\")` entity. ([example](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/frontend/main.go;l\u003d103-107;drc\u003da0c5ac7456065816079959ba3b5cb3c078332899), [AddShardFunctions](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/filter/dscache/doc.go;l\u003d118-120;drc\u003d895bf598005876bef4b9b69f71f4330a111de30c)).\n\nThe benefits:\n1. Global cache\n2. It can apply to `projects.cfg` and `services.cfg` File entities for cache. Importer cron flow needs it. \n3. If these files get updated, the dscache will evict it to avoid to get stale files. IIUC, the `aclCfgCache` is a process cache where it won\u0027t be evict util the it reaches to `aclCfgCacheExpiration`.\n\nNo need to address it in this CL, just purely call `common.LoadSelfConfig`.  We\u0027ll have a dedicated CL to add redis and enable dscache.",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "f118257cfe68cc1ac039bc29c44b1e1c63fbebe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4f8b7c_fc5777fa",
+        "filename": "config_service/internal/acl/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-21T23:04:22Z",
+      "side": 1,
+      "message": "nit: Since both `CanReadProjects` and  `CanReadProject` check if `proj \u003d\u003d \"\"`, we can move it into  the shared `checkProjectPerm` func.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "f118257cfe68cc1ac039bc29c44b1e1c63fbebe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0bb2e2_613a30be",
+        "filename": "config_service/internal/acl/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-21T23:04:22Z",
+      "side": 1,
+      "message": "nit: it took me a while when I tried to understand why checking `auth.IsMember` first and then checking `auth.HasPermission`, until I read the Python side code. Better to add a comment somewhere e.g -  `If a caller is allowed in the global level groups, no need to check per-project level perm`.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "f118257cfe68cc1ac039bc29c44b1e1c63fbebe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
