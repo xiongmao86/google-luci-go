@@ -105,6 +105,24 @@
       "parentUuid": "fc68a889_42316448",
       "revId": "032da07d77030546ac6c60fcfcca1d12da2ba74f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7c3e20_d6f38746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-21T18:57:59Z",
+      "side": 1,
+      "message": "I think the Task in the pubsub message should contain all the info. So that in Buildbucket we don\u0027t add special logic like this?",
+      "parentUuid": "8a1e510b_8ab43a98",
+      "revId": "032da07d77030546ac6c60fcfcca1d12da2ba74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
