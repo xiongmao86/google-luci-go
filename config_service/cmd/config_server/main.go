@@ -15,7 +15,10 @@
 package main
 
 import (
+	"fmt"
+
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
@@ -26,6 +29,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/config_service/internal/clients"
+	"go.chromium.org/luci/config_service/internal/common"
 	"go.chromium.org/luci/config_service/internal/service"
 	configpb "go.chromium.org/luci/config_service/proto"
 	"go.chromium.org/luci/config_service/rpc"
@@ -45,6 +49,8 @@ func main() {
 			return errors.Annotate(err, "failed to initiate the global GCS client").Err()
 		}
 		srv.Context = clients.WithGsClient(srv.Context, gsClient)
+		// Set the global bucket name where it stores configs
+		srv.Context = common.WithBucketName(srv.Context, fmt.Sprintf("storage-%s-cloudrun", info.AppID(srv.Context)))
 
 		mw := router.MiddlewareChain{
 			auth.Authenticate(&openid.GoogleIDTokenAuthMethod{
