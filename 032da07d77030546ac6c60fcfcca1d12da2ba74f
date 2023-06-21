@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9b2bd7d6_ef4aec4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-21T18:40:25Z",
+      "side": 1,
+      "message": "sure thing. I have it as a comment here, but I\u0027ll move the comment to the commit message.",
+      "parentUuid": "74293f29_5b273ea1",
+      "revId": "032da07d77030546ac6c60fcfcca1d12da2ba74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "882a9a5f_c0fd98d6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
