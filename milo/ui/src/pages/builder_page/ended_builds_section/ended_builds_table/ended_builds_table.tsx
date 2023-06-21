@@ -13,20 +13,22 @@
 // limitations under the License.
 
 import { Table, TableBody } from '@mui/material';
-import { useState } from 'react';
 
 import { Build } from '@/common/services/buildbucket';
-import { ExpandableEntriesState } from '@/common/store/expandable_entries_state/expandable_entries_state';
+import { ExpandableEntriesStateInstance } from '@/common/store/expandable_entries_state';
 
 import { EndedBuildsTableHead } from './ended_builds_table_head';
 import { EndedBuildsTableRow } from './ended_builds_table_row';
 
 export interface EndedBuildsTableProps {
   readonly endedBuilds: readonly Build[];
+  readonly tableState: ExpandableEntriesStateInstance;
 }
 
-export function EndedBuildsTable({ endedBuilds }: EndedBuildsTableProps) {
-  const [tableState] = useState(() => ExpandableEntriesState.create());
+export function EndedBuildsTable({
+  endedBuilds,
+  tableState,
+}: EndedBuildsTableProps) {
   const hasChanges = endedBuilds.some((b) => b.input?.gerritChanges?.length);
 
   return (

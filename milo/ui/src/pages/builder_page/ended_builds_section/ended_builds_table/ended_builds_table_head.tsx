@@ -16,7 +16,9 @@ import { ChevronRight, ExpandMore } from '@mui/icons-material';
 import { IconButton, TableCell, TableHead, TableRow } from '@mui/material';
 import { observer } from 'mobx-react-lite';
 
+import { useStore } from '@/common/store';
 import { ExpandableEntriesStateInstance } from '@/common/store/expandable_entries_state/expandable_entries_state';
+import { SummaryDisplayOption } from '@/common/store/user_config/builder_page_config';
 
 export interface EndedBuildsTableHeadProps {
   readonly tableState: ExpandableEntriesStateInstance;
@@ -25,6 +27,8 @@ export interface EndedBuildsTableHeadProps {
 
 export const EndedBuildsTableHead = observer(
   ({ tableState, displayGerritChanges }: EndedBuildsTableHeadProps) => {
+    const config = useStore().userConfig.builderPage;
+
     return (
       <TableHead
         sx={{
@@ -35,17 +39,19 @@ export const EndedBuildsTableHead = observer(
         }}
       >
         <TableRow>
-          <TableCell>
-            <IconButton
-              aria-label="toggle-all-rows"
-              size="small"
-              onClick={() => {
-                tableState.toggleAll(!tableState.defaultExpanded);
-              }}
-            >
-              {tableState.defaultExpanded ? <ExpandMore /> : <ChevronRight />}
-            </IconButton>
-          </TableCell>
+          {config.summaryDisplayOption !== SummaryDisplayOption.Inline && (
+            <TableCell>
+              <IconButton
+                aria-label="toggle-all-rows"
+                size="small"
+                onClick={() => {
+                  tableState.toggleAll(!tableState.defaultExpanded);
+                }}
+              >
+                {tableState.defaultExpanded ? <ExpandMore /> : <ChevronRight />}
+              </IconButton>
+            </TableCell>
+          )}
           <TableCell>Status</TableCell>
           <TableCell>Build #</TableCell>
           <TableCell>Create Time</TableCell>
@@ -53,6 +59,9 @@ export const EndedBuildsTableHead = observer(
           <TableCell>Run Duration</TableCell>
           <TableCell>Commit</TableCell>
           {displayGerritChanges && <TableCell>Changes</TableCell>}
+          {config.summaryDisplayOption === SummaryDisplayOption.Inline && (
+            <TableCell>Summary</TableCell>
+          )}
         </TableRow>
       </TableHead>
     );

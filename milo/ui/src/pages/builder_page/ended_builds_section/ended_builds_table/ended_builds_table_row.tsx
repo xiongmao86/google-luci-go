@@ -40,7 +40,9 @@ import {
   Build,
   getAssociatedGitilesCommit,
 } from '@/common/services/buildbucket';
+import { useStore } from '@/common/store';
 import { ExpandableEntriesStateInstance } from '@/common/store/expandable_entries_state';
+import { SummaryDisplayOption } from '@/common/store/user_config/builder_page_config';
 import {
   getGitilesCommitLabel,
   getGitilesCommitURL,
@@ -101,6 +103,8 @@ export interface EndedBuildsTableRowProps {
 
 export const EndedBuildsTableRow = observer(
   ({ tableState, build, displayGerritChanges }: EndedBuildsTableRowProps) => {
+    const config = useStore().userConfig.builderPage;
+
     const expanded = tableState.isExpanded(build.id);
 
     const createTime = DateTime.fromISO(build.createTime);
@@ -112,6 +116,15 @@ export const EndedBuildsTableRow = observer(
     const commit = getAssociatedGitilesCommit(build);
     const changes = build.input?.gerritChanges || [];
 
+    const markdown = (
+      <MarkdownContainer
+        className={`${BUILD_STATUS_CLASS_MAP[build.status]}-bg`}
+        dangerouslySetInnerHTML={{
+          __html: renderMarkdown(build.summaryMarkdown || 'No Summary.'),
+        }}
+      />
+    );
+
     return (
       <>
         <TableRow
@@ -119,15 +132,17 @@ export const EndedBuildsTableRow = observer(
             '& > td': { borderBottom: 'unset' },
           }}
         >
-          <TableCell>
-            <IconButton
-              aria-label="toggle-row"
-              size="small"
-              onClick={() => tableState.toggle(build.id, !expanded)}
-            >
-              {expanded ? <ExpandMore /> : <ChevronRight />}
-            </IconButton>
-          </TableCell>
+          {config.summaryDisplayOption !== SummaryDisplayOption.Inline && (
+            <TableCell>
+              <IconButton
+                aria-label="toggle-row"
+                size="small"
+                onClick={() => tableState.toggle(build.id, !expanded)}
+              >
+                {expanded ? <ExpandMore /> : <ChevronRight />}
+              </IconButton>
+            </TableCell>
+          )}
           <TableCell>
             <link
               rel="stylesheet"
@@ -175,19 +190,18 @@ export const EndedBuildsTableRow = observer(
               ))}
             </TableCell>
           )}
+          {config.summaryDisplayOption === SummaryDisplayOption.Inline && (
+            <TableCell>{markdown}</TableCell>
+          )}
         </TableRow>
+        {/* Render the row even when the  */}
         <TableRow>
           <TableCell colSpan={8} sx={{ p: 0 }}>
-            <Collapse in={expanded} timeout="auto">
-              <MarkdownContainer
-                className={`${BUILD_STATUS_CLASS_MAP[build.status]}-bg`}
-                dangerouslySetInnerHTML={{
-                  __html: renderMarkdown(
-                    build.summaryMarkdown || 'No Summary.'
-                  ),
-                }}
-              />
-            </Collapse>
+            {config.summaryDisplayOption !== SummaryDisplayOption.Inline && (
+              <Collapse in={expanded} timeout="auto">
+                {markdown}
+              </Collapse>
+            )}
           </TableCell>
         </TableRow>
       </>

@@ -22,7 +22,11 @@ import {
   BuildsService,
   BuildStatusMask,
 } from '@/common/services/buildbucket';
+import { useStore } from '@/common/store';
+import { ExpandableEntriesState } from '@/common/store/expandable_entries_state';
+import { SummaryDisplayOption } from '@/common/store/user_config/builder_page_config';
 
+import { BuildEntryDisplayConfig } from './build_entry_display_config';
 import { EndedBuildsTable } from './ended_builds_table';
 
 const DEFAULT_PAGE_SIZE = 25;
@@ -64,6 +68,17 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
     return currentPageToken ? [''] : [];
   });
 
+  // The config is only used during initialization.
+  // Don't need to declare the component as an observable.
+  const config = useStore().userConfig.builderPage;
+
+  const [tableState] = useState(() =>
+    ExpandableEntriesState.create({
+      defaultExpanded:
+        config.summaryDisplayOption === SummaryDisplayOption.ExpandByDefault,
+    })
+  );
+
   const { data, error, isError, isLoading, isPreviousData } = usePrpcQuery({
     host: CONFIGS.BUILDBUCKET.HOST,
     Service: BuildsService,
@@ -88,11 +103,15 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
   return (
     <>
       <h3>Ended Builds</h3>
+      <BuildEntryDisplayConfig tableState={tableState} />
       {isLoading ? (
         <CircularProgress />
       ) : (
         <>
-          <EndedBuildsTable endedBuilds={data.builds || []} />
+          <EndedBuildsTable
+            endedBuilds={data.builds || []}
+            tableState={tableState}
+          />
           <Box>
             Page Size:{' '}
             <Input
@@ -106,6 +125,8 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
               disabled={!prevPageTokens.length}
               onClick={() => {
                 const newPrevPageTokens = prevPageTokens.slice();
+                // The button is disabled when `newPrevPageTokens` is empty.
+                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                 setCurrentPageToken(newPrevPageTokens.pop()!);
                 setPrevPageTokens(newPrevPageTokens);
               }}
@@ -115,6 +136,8 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
             <Button
               disabled={isPreviousData || !data.nextPageToken}
               onClick={() => {
+                // The button is disabled when `nextPageToken` is empty.
+                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                 setCurrentPageToken(data.nextPageToken!);
                 setPrevPageTokens([...prevPageTokens, currentPageToken]);
               }}
