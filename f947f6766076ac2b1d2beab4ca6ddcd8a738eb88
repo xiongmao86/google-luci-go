@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ec36cc_d07e55b7",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-21T21:29:37Z",
+      "side": 1,
+      "message": "There are more fields in Task, e.g. status_details or summary_html that can be updated.\n\nShould you also try to update them here?",
+      "revId": "f947f6766076ac2b1d2beab4ca6ddcd8a738eb88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
