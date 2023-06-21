@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765c3fd9_0d1b140b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-21T23:29:26Z",
+      "side": 1,
+      "message": "PTAL. Mostly copy-paste. There is definitely way to be fancier can converge project and service acl check code. But I think there\u0027s always value to be explicit.",
+      "revId": "9b3a4ffe42d14358df95d79dde979df8c478b3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
