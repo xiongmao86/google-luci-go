@@ -272,6 +272,25 @@ message Clustering {
   //   like_template: "${testname}"
   // }
   repeated TestNameClusteringRule test_name_rules = 1;
+
+  // Regular expressions used to mask out part of a failure reason
+  // prior to clustering.
+  //
+  // Each regular expression is matched against the failure reason,
+  // and the part of the reason that matches the first (capturing)
+  // subexpression is masked out in the reason cluster.
+  // All non-overlapping matches are replaced.
+  //
+  // For example, given the masking expression:
+  // "^\\[Fixture failure\\] (\\w+):"
+  // The failure reason:
+  // "[Fixture failure] myFixture: some error"
+  // will yield the following output after masking:
+  // "[Fixture failure] %: some error"
+  //
+  // Masking expressions are applied in the order that they appear
+  // in the list.
+  repeated string reason_mask_patterns = 2;
 }
 
 // A rule used to cluster a test result by test name.
