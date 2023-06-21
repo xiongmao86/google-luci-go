@@ -87,6 +87,24 @@
       "parentUuid": "882a9a5f_c0fd98d6",
       "revId": "032da07d77030546ac6c60fcfcca1d12da2ba74f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1e510b_8ab43a98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-21T18:46:29Z",
+      "side": 1,
+      "message": "It is saved in the backend. It is saved when RunTask returns the task object. It gets saved at `model.BuildInfra.Backend.Task.Link` (the whole task gets saved). But when we `Update` the task, we don\u0027t want to overide any of the other attributes previously stored that are not meant to be updated.\n\nOr should we instead check for those attributes...\n\ni.e. `if task.Link` is provided, then replace it? Same with `Task.details`? WDYT?",
+      "parentUuid": "fc68a889_42316448",
+      "revId": "032da07d77030546ac6c60fcfcca1d12da2ba74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
