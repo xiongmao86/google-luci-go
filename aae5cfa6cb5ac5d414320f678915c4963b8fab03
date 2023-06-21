@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2bfb5f_a52db9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-21T01:01:31Z",
+      "side": 1,
+      "message": "Re the GCS client auth [comment](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4607768/comment/c624c196_77410b58/)\n\nI tried some GCS reads/writes in Dev. All works. It can use self Auth. No need to add auth options unless we want to run GCS on behalf of other identities in future.",
+      "revId": "aae5cfa6cb5ac5d414320f678915c4963b8fab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9521e05e_88732c37",
+        "filename": "config_service/cmd/config_server/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-21T01:01:31Z",
+      "side": 1,
+      "message": "Bucket name has to be global unique among all gCloud buckets, which means Dev and Prod cannot use the same bucket name. So we can\u0027t make it a constant. Because I use `info.AppId(ctx)` to dynamically construct the name, I define it here and inject into the context. \n\nFor every object naming, I follow the format of `{identity}/{sha256}` (i.e. importer.go L423). So for files uploaded by luci-config, it will always be under the path like `/luci-config-dev/xxxx`. It won\u0027t be mixed with the files uploaded by validation flow, since those file path will looks like `/userA/xxxx`. \n\nLMK, if this naming format looks good to you.",
+      "range": {
+        "startLine": 53,
+        "startChar": 51,
+        "endLine": 53,
+        "endChar": 109
+      },
+      "revId": "aae5cfa6cb5ac5d414320f678915c4963b8fab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
