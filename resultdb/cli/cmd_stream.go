@@ -586,7 +586,7 @@ func (r *streamRun) includeInvocation(ctx context.Context, parent, child *lucict
 }
 
 // updateInvocation sets the properties and/or source spec on the invocation.
-func (r *streamRun) updateInvocation(ctx context.Context, properties *structpb.Struct, sourceSpec *pb.SourceSpec) error {
+func (r *streamRun) updateInvocation(ctx context.Context, properties *structpb.Struct, sourceSpec *pb.SourceSpec, baselineId string) error {
 	ctx = metadata.AppendToOutgoingContext(ctx, pb.UpdateTokenMetadataKey, r.invocation.UpdateToken)
 	request := &pb.UpdateInvocationRequest{
 		Invocation: &pb.Invocation{
@@ -601,6 +601,10 @@ func (r *streamRun) updateInvocation(ctx context.Context, properties *structpb.S
 	if sourceSpec != nil {
 		request.Invocation.SourceSpec = sourceSpec
 		request.UpdateMask.Paths = append(request.UpdateMask.Paths, "source_spec")
+	}
+	if baselineId == "" {
+		request.Invocation.Baseline = baselineId
+		request.UpdateMask.Paths = append(request.UpdateMask.Paths, "baseline")
 	}
 	if len(request.UpdateMask.Paths) > 0 {
 		_, err := r.recorder.UpdateInvocation(ctx, request)
