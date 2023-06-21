@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "74293f29_5b273ea1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-21T18:23:48Z",
+      "side": 1,
+      "message": "Could you also mention why?",
+      "revId": "032da07d77030546ac6c60fcfcca1d12da2ba74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "882a9a5f_c0fd98d6",
