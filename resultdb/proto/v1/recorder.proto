@@ -109,6 +109,12 @@ message CreateInvocationRequest {
   // A random UUID is recommended.
   // This request is only idempotent if a `request_id` is provided.
   string request_id = 3;
+
+  // User-defined baseline identifier for this invocation. Restricted to
+  // 229 characters. Often users will name these after the source that ran and
+  // generated the test result, such as a builder name.
+  // For example, for project chromium, the source may be try:linux-rel.
+  string baseline = 4;
 }
 
 // A request message for BatchCreateInvocations
