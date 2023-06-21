@@ -33,6 +33,24 @@
       "message": "not for this CL but to keep in mind, we will need to build a function/utility that updates the page title. When we add analysis and bisection there will be a certain hierarchy that could be displayed in the title based on the side bar item that the user is on. For example: `LUCI | Clusters`, or `LUCI | Bisections`, `LUCI | Builders`...etc",
       "revId": "74feb16a76a29b4ef2aaa2c5b4598dca1276fc4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e41513e_fba26ef7",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-21T05:41:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "52241ad6_7fa14963",
+      "revId": "74feb16a76a29b4ef2aaa2c5b4598dca1276fc4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
