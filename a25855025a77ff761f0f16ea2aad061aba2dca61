@@ -22,6 +22,30 @@
       },
       "revId": "a25855025a77ff761f0f16ea2aad061aba2dca61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ebbded_6eb2f129",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-21T19:14:10Z",
+      "side": 1,
+      "message": "good catch. Yes.",
+      "parentUuid": "d25784c9_d0a20694",
+      "range": {
+        "startLine": 173,
+        "startChar": 23,
+        "endLine": 173,
+        "endChar": 24
+      },
+      "revId": "a25855025a77ff761f0f16ea2aad061aba2dca61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
