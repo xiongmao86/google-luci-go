@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d6d104_24c7bd0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-21T21:07:41Z",
+      "side": 1,
+      "message": "nit: i think the order is \n1) title\n2) description\n3) bug+tests",
+      "revId": "4e33bbe74825c255387e98c4a26dc0577c1ec1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb1e61a_42e84b53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-21T21:07:41Z",
+      "side": 1,
+      "message": "LGTM % comments\n\nAll question resolved offline",
+      "revId": "4e33bbe74825c255387e98c4a26dc0577c1ec1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848308cd_00be79dd",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-21T21:07:41Z",
+      "side": 1,
+      "message": "is there reason to do it in init?\n\ni think simple way is \n```\nvar (\n   // PLease add your description.\n   hostnameSuffixMatch \u003d regexp.MustCompile(`-[0-9]+-[a-z0-9]{4}$`)\n}\n```\nif there is a reason then please add reason in init method when it initialized and description for var.\n\nnit: Also if only one place to ue then easier to add it there to initialize.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "4e33bbe74825c255387e98c4a26dc0577c1ec1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
