@@ -339,6 +339,7 @@ func TestUpdateTaskEntity(t *testing.T) {
 				Id:     "1",
 				Target: "swarming",
 			},
+			Link:     "a link",
 			UpdateId: 50,
 		}
 		infraProto := &pb.BuildInfra{
@@ -373,7 +374,6 @@ func TestUpdateTaskEntity(t *testing.T) {
 						Id:     "1",
 						Target: "swarming",
 					},
-					Link:     "a link",
 					UpdateId: 100,
 				},
 			}
