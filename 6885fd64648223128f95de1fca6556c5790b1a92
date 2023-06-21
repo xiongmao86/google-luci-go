@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07b72e3_9bfb45c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-21T17:27:54Z",
+      "side": 1,
+      "message": "I\u0027m seeing a lot of `find emulator: cannot find cloud spanner emulator binary` on bionic for the failure. Any idea how to resolve?",
+      "revId": "6885fd64648223128f95de1fca6556c5790b1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
