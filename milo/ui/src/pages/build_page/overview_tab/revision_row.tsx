@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import { GitilesCommit } from '@/common/services/buildbucket';
-import { getGitilesCommitURL } from '@/common/tools/url_utils';
+import { getGitilesCommitURL } from '@/common/tools/gitiles_utils';
 
 export interface RevisionRowProps {
   readonly commit: GitilesCommit;
