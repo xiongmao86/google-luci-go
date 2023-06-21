@@ -15,7 +15,6 @@
 import { ChevronRight, ExpandMore } from '@mui/icons-material';
 import {
   Box,
-  Collapse,
   Icon,
   IconButton,
   Link,
@@ -56,6 +55,8 @@ import {
   getGerritChangeURL,
 } from '@/common/tools/url_utils';
 
+const ROW_HEIGHT = '34px';
+
 const MarkdownContainer = styled(Box)({
   padding: '0 10px',
   clear: 'both',
@@ -66,7 +67,10 @@ const MarkdownContainer = styled(Box)({
     fontSize: '12px',
   },
   '& *': {
-    marginBlock: '10px',
+    marginBlock: '5px',
+    paddingTop: '0',
+    paddingBottom: '0',
+    lineHeight: '20px',
   },
 });
 
@@ -113,84 +117,113 @@ export const EndedBuildsTableRow = observer(
     const changes = build.input?.gerritChanges || [];
 
     return (
-      <>
-        <TableRow
-          sx={{
-            '& > td': { borderBottom: 'unset' },
-          }}
-        >
+      <TableRow
+        sx={{
+          '& > td': {
+            height: ROW_HEIGHT,
+            pt: 0,
+            pb: 0,
+            // Use `vertical-align: baseline` so the cell content (including the
+            // expand button) won't shift downwards when the row is expanded.
+            verticalAlign: 'baseline',
+          },
+        }}
+      >
+        <TableCell>
+          <Icon
+            className={BUILD_STATUS_CLASS_MAP[build.status]}
+            title={BUILD_STATUS_DISPLAY_MAP[build.status]}
+            sx={{ transform: 'translateY(5px)' }}
+          >
+            {BUILD_STATUS_ICON_MAP[build.status]}
+          </Icon>
+        </TableCell>
+        <TableCell>
+          <Link href={getBuildURLPathFromBuildId(build.id)}>
+            {build.number ?? 'b' + build.id}
+          </Link>
+        </TableCell>
+        <TableCell>
+          <CompactTimestamp datetime={createTime} />
+        </TableCell>
+        <TableCell>
+          {endTime ? <CompactTimestamp datetime={endTime} /> : 'N/A'}
+        </TableCell>
+        <TableCell>
+          {runDuration ? displayDuration(runDuration) : 'N/A'}
+        </TableCell>
+        <TableCell>
+          {commit ? (
+            <Link href={getGitilesCommitURL(commit)}>
+              {getGitilesCommitLabel(commit)}
+            </Link>
+          ) : (
+            'N/A'
+          )}
+        </TableCell>
+        {displayGerritChanges && (
           <TableCell>
+            {changes.map((c, i) => (
+              <Fragment key={c.change}>
+                {i !== 0 && <>, </>}
+                <Link key={c.change} href={getGerritChangeURL(c)}>
+                  CL {c.change} (ps #{c.patchset})
+                </Link>
+              </Fragment>
+            ))}
+          </TableCell>
+        )}
+        <TableCell sx={{ pr: 0, overflow: 'hidden' }}>
+          {build.summaryMarkdown && (
             <IconButton
               aria-label="toggle-row"
               size="small"
               onClick={() => tableState.toggle(build.id, !expanded)}
+              sx={{
+                // Use a negative margin to prevent the button from expanding
+                // the size of the cell, and therefore breaking the alignment of
+                // table items.
+                marginBottom: '-10px',
+                // Translate to compensate for the negative margin.
+                transform: 'translateY(-8px)',
+              }}
             >
               {expanded ? <ExpandMore /> : <ChevronRight />}
             </IconButton>
-          </TableCell>
-          <TableCell>
-            <link
-              rel="stylesheet"
-              href="https://fonts.googleapis.com/css?family=Material+Icons&display=block"
-            />
-            <Icon
-              className={BUILD_STATUS_CLASS_MAP[build.status]}
-              title={BUILD_STATUS_DISPLAY_MAP[build.status]}
-            >
-              {BUILD_STATUS_ICON_MAP[build.status]}
-            </Icon>
-          </TableCell>
-          <TableCell>
-            <Link href={getBuildURLPathFromBuildId(build.id)}>
-              {build.number ?? 'b' + build.id}
-            </Link>
-          </TableCell>
-          <TableCell>
-            <CompactTimestamp datetime={createTime} />
-          </TableCell>
-          <TableCell>
-            {endTime ? <CompactTimestamp datetime={endTime} /> : 'N/A'}
-          </TableCell>
-          <TableCell>
-            {runDuration ? displayDuration(runDuration) : 'N/A'}
-          </TableCell>
-          <TableCell>
-            {commit ? (
-              <Link href={getGitilesCommitURL(commit)}>
-                {getGitilesCommitLabel(commit)}
-              </Link>
-            ) : (
-              'N/A'
-            )}
-          </TableCell>
-          {displayGerritChanges && (
-            <TableCell>
-              {changes.map((c, i) => (
-                <Fragment key={c.change}>
-                  {i !== 0 && <>, </>}
-                  <Link key={c.change} href={getGerritChangeURL(c)}>
-                    CL {c.change} (ps #{c.patchset})
-                  </Link>
-                </Fragment>
-              ))}
-            </TableCell>
           )}
-        </TableRow>
-        <TableRow>
-          <TableCell colSpan={8} sx={{ p: 0 }}>
-            <Collapse in={expanded} timeout="auto">
-              <MarkdownContainer
-                className={`${BUILD_STATUS_CLASS_MAP[build.status]}-bg`}
-                dangerouslySetInnerHTML={{
-                  __html: renderMarkdown(
-                    build.summaryMarkdown || 'No Summary.'
-                  ),
-                }}
-              />
-            </Collapse>
-          </TableCell>
-        </TableRow>
-      </>
+        </TableCell>
+        <TableCell
+          sx={{ p: 0 }}
+          onClick={() => {
+            if (window.getSelection()?.toString().length) {
+              return;
+            }
+            tableState.toggle(build.id, !expanded);
+          }}
+        >
+          <MarkdownContainer
+            className={`${BUILD_STATUS_CLASS_MAP[build.status]}-bg`}
+            css={{
+              transform: 'translateY(-2px)',
+              ...(expanded
+                ? {}
+                : {
+                    // Cap the size of the markdown container to only show the
+                    // first line.
+                    height: '30px',
+                    overflow: 'hidden',
+                    // Use a negative margin to prevent the button from
+                    // expanding the size of the cell, and therefore breaking
+                    // the alignment of table items.
+                    marginBottom: '-10px',
+                  }),
+            }}
+            dangerouslySetInnerHTML={{
+              __html: renderMarkdown(build.summaryMarkdown || 'No Summary.'),
+            }}
+          />
+        </TableCell>
+      </TableRow>
     );
   }
 );

@@ -106,6 +106,8 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
               disabled={!prevPageTokens.length}
               onClick={() => {
                 const newPrevPageTokens = prevPageTokens.slice();
+                // The button is disabled when `newPrevPageTokens` is empty.
+                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                 setCurrentPageToken(newPrevPageTokens.pop()!);
                 setPrevPageTokens(newPrevPageTokens);
               }}
@@ -115,6 +117,8 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
             <Button
               disabled={isPreviousData || !data.nextPageToken}
               onClick={() => {
+                // The button is disabled when `nextPageToken` is empty.
+                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                 setCurrentPageToken(data.nextPageToken!);
                 setPrevPageTokens([...prevPageTokens, currentPageToken]);
               }}
