@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882a9a5f_c0fd98d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-21T18:07:59Z",
+      "side": 1,
+      "message": "Previously, when a task was sent via the BuildTaskUpdate message in pubsub, then the entire task would be stored in datastore, That would overwrite things that came from RunTask (like the task\u0027s link). To make BuildTaskUpdate more lightweight (and backends can focus on sending a status), we need to ensure that the link and other details are not overwritten by UpdateBuildTask.",
+      "revId": "032da07d77030546ac6c60fcfcca1d12da2ba74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
