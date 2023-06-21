@@ -176,7 +176,8 @@ func updateTaskEntity(ctx context.Context, req *pb.BuildTaskUpdate, buildID int6
 			return nil
 		}
 		build.Proto.UpdateTime = timestamppb.New(clock.Now(ctx))
-		infra.Proto.Backend.Task = req.Task
+		infra.Proto.Backend.Task.Status = req.Task.Status
+		infra.Proto.Backend.Task.UpdateId = req.Task.UpdateId
 		toSave := []any{build, infra}
 		return datastore.Put(ctx, toSave)
 	}, nil)
