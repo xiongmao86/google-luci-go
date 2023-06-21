@@ -30,10 +30,27 @@ import (
 )
 
 const (
+
+	// ProjRegistryFilePath is the path of luci-config self config file where it
+	// stores a list of registered projects.
+	ProjRegistryFilePath = "projects.cfg"
+
 	// ServiceRegistryFilePath is the path of luci-config self config file where
 	// it stores a list of registered services.
 	ServiceRegistryFilePath = "services.cfg"
 )
+
+var bucketCtxKey = "hold the bucket name where it stores all configs"
+
+// WithBucketName returns a new context with the given bucket name.
+func WithBucketName(ctx context.Context, bucket string) context.Context {
+	return context.WithValue(ctx, &bucketCtxKey, bucket)
+}
+
+// GetBucketName returns the global bucket name where it stores configs.
+func GetBucketName(ctx context.Context) string {
+	return ctx.Value(&bucketCtxKey).(string)
+}
 
 // GitilesURL assembles a URL from the given gitiles location.
 // Note: it doesn't validate the format of GitilesLocation.
