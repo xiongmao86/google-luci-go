@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9ced5fd_42b51a00",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-21T23:02:18Z",
+      "side": 1,
+      "message": "get compressed content ~~with~~without content-encoding header.",
+      "parentUuid": "b185e572_8f07d104",
+      "range": {
+        "startLine": 424,
+        "startChar": 91,
+        "endLine": 424,
+        "endChar": 109
+      },
+      "revId": "aae5cfa6cb5ac5d414320f678915c4963b8fab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e69dec7b_04edc312",
         "filename": "config_service/internal/importer/importer_test.go",
         "patchSetId": 2
