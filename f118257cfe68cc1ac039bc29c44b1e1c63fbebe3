@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a64db3_adedf9de",
+        "filename": "config_service/internal/acl/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-21T23:24:34Z",
+      "side": 1,
+      "message": "+1 on enabling dscache. To my defense, I never meant to use in-process cache  instead of dscache. But specifically, in this case, I think it\u0027s reasonable to have both caches (i.e. 2 layered cache). This is simply because the nature of acls.cfg that it rarely changes (last change was ~2yrs back). Therefore, we don\u0027t need to pay the extra cost of network call and unmarshalling. Therefore, I\u0027ll ack this comment and add enabling dscache into our backlog.",
+      "parentUuid": "e5a4eced_13491b81",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "f118257cfe68cc1ac039bc29c44b1e1c63fbebe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c4f8b7c_fc5777fa",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b019a846_8f3c4176",
+        "filename": "config_service/internal/acl/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-21T23:24:34Z",
+      "side": 1,
+      "message": "good point!",
+      "parentUuid": "9c4f8b7c_fc5777fa",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "f118257cfe68cc1ac039bc29c44b1e1c63fbebe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b0bb2e2_613a30be",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-06-21T23:04:22Z",
       "side": 1,
       "message": "nit: it took me a while when I tried to understand why checking `auth.IsMember` first and then checking `auth.HasPermission`, until I read the Python side code. Better to add a comment somewhere e.g -  `If a caller is allowed in the global level groups, no need to check per-project level perm`.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "f118257cfe68cc1ac039bc29c44b1e1c63fbebe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a4b913_1842f64f",
+        "filename": "config_service/internal/acl/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-21T23:24:34Z",
+      "side": 1,
+      "message": "the comment was there before I refactor everything :P added",
+      "parentUuid": "0b0bb2e2_613a30be",
       "range": {
         "startLine": 101,
         "startChar": 1,
