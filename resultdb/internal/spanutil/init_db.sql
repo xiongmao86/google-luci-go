@@ -101,6 +101,15 @@ CREATE TABLE Invocations (
   -- invocation. Only this or InheritSources may be set, not both.
   Sources BYTES(MAX),
 
+  -- A user-specified baseline identifier. Often users will name these after the
+  -- source that ran and generated the test result, such as a builder name.
+  -- For example, for project chromium, the source may be try:linux-rel.
+  -- Allowed syntax is ^[a-zA-Z0-9\-_.\(\) ]{1,229}$. This was selected to always
+  -- allow <buildbucket bucket name>:<buildbucket builder name> as a valid baseline ID.
+  -- See go/src/go.chromium.org/luci/buildbucket/proto/builder_common.proto for
+  -- character lengths for buildbucket bucket name and builder name.
+  BaselineId STRING(229),
+
 ) PRIMARY KEY (InvocationId),
 -- Add TTL of 1.5 years to Invocations table. The row deletion policy
 -- configured in the parent table will also take effect on the interleaved child
@@ -354,4 +363,28 @@ CREATE TABLE TestMetadata (
    -- Position is always positive.
    Position INT64 NOT NULL,
 ) PRIMARY KEY (Project, TestId, RefHash, SubRealm),
-  ROW DELETION POLICY (OLDER_THAN(LastUpdated, INTERVAL 90 DAY));
+  ROW DELETION POLICY (OLDER_THAN(LastUpdated, INTERVAL 90 DAY;
+
+-- Stores test baselines. A baseline is a named set of test variants which is
+-- believed to be part of the submitted code for a project. New tests are detected
+-- by subtracting from an invocation all the test variants in its corresponding baseline.
+CREATE TABLE Baselines (
+  -- The LUCI project in which the test was observed.
+  Project STRING(40) NOT NULL,
+
+  -- A user-specified baseline identifier. Often users will name these after the
+  -- source that ran and generated the test result, such as a builder name.
+  -- For example, for project chromium, the source may be try:linux-rel.
+  -- Allowed syntax is ^[a-zA-Z0-9\-_.\(\) ]{1,229}$. This was selected to always
+  -- allow <buildbucket bucket name>:<buildbucket builder name> as a valid baseline ID.
+  -- See go/src/go.chromium.org/luci/buildbucket/proto/builder_common.proto for
+  -- character lengths for buildbucket bucket name and builder name.
+  BaselineId STRING(229) NOT NULL,
+
+  -- The time the baseline was last updated.
+  LastUpdatedTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
+
+  -- The time the baseline was created.
+  CreationTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
+) PRIMARY KEY (Project, BaselineId),
+  ROW DELETION POLICY ON LastUpdatedTime OLDER THAN 3 DAY;
