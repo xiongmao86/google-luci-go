@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eabfe29_249a6bd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:26:27Z",
+      "side": 1,
+      "message": "FYI - For rollout, we\u0027ll follow this process:\ngo/luci-analysis-process\n\n(In particular see Principle 2 - schema changes to be applied before CL is merged. The schema changes themselves LGTM so I will start applying them now. I\u0027ll let you know when that is done.)",
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41fb5bff_280447d7",
