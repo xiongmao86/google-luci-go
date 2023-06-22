@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96040df9_f602c35d",
+        "filename": "bisection/frontend/ui/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-22T04:00:38Z",
+      "side": 1,
+      "message": "This redirection doesn\u0027t work for internal page, I will make change.",
+      "parentUuid": "a8655226_8af84051",
+      "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5599c7d_2b7c24cb",
         "filename": "bisection/frontend/ui/App.tsx",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-22T03:54:31Z",
       "side": 1,
       "message": "In the case of LUCI Bisection dev, should we redirect to Milo dev instead?",
+      "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fab9c90_d32f91f0",
+        "filename": "bisection/frontend/ui/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-22T04:00:38Z",
+      "side": 1,
+      "message": "Is there a way to know which environment (staging or prod) is in?",
+      "parentUuid": "c5599c7d_2b7c24cb",
       "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
