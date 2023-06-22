@@ -15,6 +15,8 @@
 import fetchMock from 'fetch-mock-jest';
 
 import { AuthState } from '@/common/api/auth_state';
+import { AuthStateProvider } from '@/common/components/auth_state_provider';
+import { Store, StoreProvider } from '@/common/store';
 
 export const createMockAuthState = (): AuthState => {
   return {
@@ -30,4 +32,17 @@ export const createMockAuthState = (): AuthState => {
 
 export const mockFetchAuthState = () => {
   fetchMock.get('/auth/openid/state', createMockAuthState());
+};
+
+interface props {
+  children: React.ReactElement;
+}
+export const FakeAuthStateProvider = ({ children }: props) => {
+  return (
+    <StoreProvider value={Store.create()}>
+      <AuthStateProvider initialValue={createMockAuthState()}>
+        {children}
+      </AuthStateProvider>
+    </StoreProvider>
+  );
 };
