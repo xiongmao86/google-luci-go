@@ -87,6 +87,24 @@
       "parentUuid": "2fab9c90_d32f91f0",
       "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665dfb88_8dd37d50",
+        "filename": "bisection/frontend/ui/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-22T23:32:56Z",
+      "side": 1,
+      "message": "I am not sure if `window.location.host` is the right approach. It introduces dependency to the host. (The logic might break if the host change)\nAlso, I don\u0027t think any where in the bisection frontend that tells whether it is in staging or prod. \n\nIs there a strong need for redirecting LUCI bisection dev to Milo dev?",
+      "parentUuid": "4fcc5fa4_5cd491e1",
+      "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
