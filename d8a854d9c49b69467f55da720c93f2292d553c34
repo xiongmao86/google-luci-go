@@ -16,6 +16,264 @@
       "message": "oops. adding back mwarton@ and meiring@",
       "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b0d2d1_6ebc4077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "Please also update:\n\n- CreateInvocationTests to verify the value is saved correctly,\n- BatchCreateInvocations implementation and tests\n- GetInvocation tests to verify the value can be retrieved.\n- resultdb/internal/invocations/read.go to read the value\n- resultdb/internal/invocations/read_test.go to verify it is read\n\nYou can use this CL as a guide for the places you might need to update:\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4379601",
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41fb5bff_280447d7",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "the convention here is lower-dash-case, so this should be \u0027baseline-id\u0027.",
+      "range": {
+        "startLine": 176,
+        "startChar": 37,
+        "endLine": 176,
+        "endChar": 47
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb09b5e6_651aba1c",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "Please also update UpdateInvocation",
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a7457c_aaaf97a8",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "insert: \u0027 for new test detection.\u0027",
+      "range": {
+        "startLine": 104,
+        "startChar": 40,
+        "endLine": 104,
+        "endChar": 41
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9dd233a_426cc0b9",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "See other comment about missing \u0027:\u0027",
+      "range": {
+        "startLine": 107,
+        "startChar": 42,
+        "endLine": 107,
+        "endChar": 43
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485ed56a_cf2d94d5",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "see comment about \u0027:\u0027",
+      "range": {
+        "startLine": 378,
+        "startChar": 41,
+        "endLine": 378,
+        "endChar": 43
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c49f044_b18e9839",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "The regex here does not permit \u0027:\u0027 which is needed to allow the desired scheme for builders.",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8418f3fe_b3d067b8",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "Please also update invocation_test.go to add appropriate tests for this method. E.g. accepts valid baseline, does not allow empty baseline, does not allow invalid baseline.",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 21
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8ce332_32288674",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "insert: \" for new test detection\"",
+      "range": {
+        "startLine": 169,
+        "startChar": 41,
+        "endLine": 169,
+        "endChar": 42
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d96f5d_bbbde742",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "See earlier comment about missing \u0027:\u0027",
+      "range": {
+        "startLine": 172,
+        "startChar": 42,
+        "endLine": 172,
+        "endChar": 43
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a574214_566ba144",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "nit: The content of this field should either use the format\nprojects/{project}/baselines/{baseline_id}\nor the field should be named baseline_id.\n\nSee \"Fields representing another resource\", https://google.aip.dev/122.",
+      "range": {
+        "startLine": 178,
+        "startChar": 9,
+        "endLine": 178,
+        "endChar": 17
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60300429_9006eb84",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T00:21:24Z",
+      "side": 1,
+      "message": "Delete, this should be passed in via the Invocation property (see field 2).\n\nhttps://google.aip.dev/133",
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
