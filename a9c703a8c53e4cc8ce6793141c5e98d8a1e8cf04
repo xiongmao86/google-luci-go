@@ -16,6 +16,24 @@
       "message": "You should mention that the string has been SQL escaped.",
       "revId": "a9c703a8c53e4cc8ce6793141c5e98d8a1e8cf04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5920eb76_27004fd7",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T01:51:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d563727_8806026e",
+      "revId": "a9c703a8c53e4cc8ce6793141c5e98d8a1e8cf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
