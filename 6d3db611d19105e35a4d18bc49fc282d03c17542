@@ -16,6 +16,29 @@
       "message": "+meiring@ - could you help confirm that I also need to make changes at https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/master/appengine/auth_service/realms/permissions.py#141?",
       "revId": "6d3db611d19105e35a4d18bc49fc282d03c17542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21471ee_bcfd59ba",
+        "filename": "resultdb/rdbperms/rdbperms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T01:53:14Z",
+      "side": 1,
+      "message": "Please move this one to \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/recorder/permissions.go",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 70
+      },
+      "revId": "6d3db611d19105e35a4d18bc49fc282d03c17542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
