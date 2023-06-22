@@ -39,6 +39,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/terminal"
 	"go.chromium.org/luci/grpc/prpc"
+
+	"github.com/xo/terminfo"
 )
 
 var spinnerChars = []rune("⣾⣽⣻⢿⡿⣟⣯⣷")
@@ -149,7 +151,6 @@ func (p *loginSessionTokenProvider) MintToken(ctx context.Context, base *Token) 
 		session.LoginFlowUrl,
 	)
 
-	// Start a goroutine that renders the most recent confirmation code.
 	animationCtrl := startAnimation(ctx)
 	defer animationCtrl("", 0)
 	animationCtrl(session.ConfirmationCode, session.ConfirmationCodeRefresh.AsDuration())
@@ -254,15 +255,21 @@ func startAnimation(ctx context.Context) (ctrl func(string, time.Duration)) {
 	spinWG := sync.WaitGroup{}
 	spinWG.Add(1)
 
+	isDumb := terminalIsDumb()
+
 	prevCode := ""
 
 	fmt.Printf("When asked, use this confirmation code (it refreshes with time):\n\n")
-	fmt.Printf("\n\n\n\n") // allocate lines we'll keep overriding in the loop
 
-	// ESC code sequence helpers.
-	down := func(lines int) { fmt.Printf("\033[%dB", lines) }
-	up := func(lines int) { fmt.Printf("\033[%dA", lines) }
-	line := func(msg string, args ...any) { fmt.Printf("\r\033[2K"+msg+"\n", args...) }
+	var up, down func(int)
+	var line func(string, ...any)
+	if !isDumb {
+		fmt.Printf("\n\n\n\n") // allocate lines we'll keep overriding in the loop
+		// ESC code sequence helpers.
+		down = func(lines int) { fmt.Printf("\033[%dB", lines) }
+		up = func(lines int) { fmt.Printf("\033[%dA", lines) }
+		line = func(msg string, args ...any) { fmt.Printf("\r\033[2K"+msg+"\n", args...) }
+	}
 
 	go func() {
 		defer spinWG.Done()
@@ -279,9 +286,14 @@ func startAnimation(ctx context.Context) (ctrl func(string, time.Duration)) {
 				}
 				current = code
 				if current.code != prevCode {
-					up(4)
-					line("%s", current.code)
-					down(3)
+					if !isDumb {
+						up(4)
+						line("%s", current.code)
+						down(3)
+					} else {
+						fmt.Printf("%s\r", current.code)
+					}
+
 					prevCode = current.code
 				}
 			case res := <-clock.After(ctx, 100*time.Millisecond):
@@ -298,31 +310,35 @@ func startAnimation(ctx context.Context) (ctrl func(string, time.Duration)) {
 				continue
 			}
 
-			spinner := string(spinnerChars[round%len(spinnerChars)])
-			round += 1
+			if !isDumb {
+				spinner := string(spinnerChars[round%len(spinnerChars)])
+				round += 1
 
-			// Calculate a portion of code's lifetime left.
-			ratio := float32(time.Until(current.exp).Seconds() / current.life.Seconds())
+				// Calculate a portion of code's lifetime left.
+				ratio := float32(time.Until(current.exp).Seconds() / current.life.Seconds())
 
-			// Convert it into a number of progress bar characters to print.
-			total := len(current.code)
-			filled := int(ratio*float32(total)) + 1
-			if filled < 0 {
-				filled = 0
-			} else if filled > total {
-				filled = total
+				// Convert it into a number of progress bar characters to print.
+				total := len(current.code)
+				filled := int(ratio*float32(total)) + 1
+				if filled < 0 {
+					filled = 0
+				} else if filled > total {
+					filled = total
+				}
+
+				// Redraw everything but code.
+				up(3)
+				line("%s%s", strings.Repeat("─", filled), strings.Repeat(" ", total-filled))
+				line("")
+				line("Waiting for the login flow to complete in the browser %s", spinner)
 			}
-
-			// Redraw everything but code.
-			up(3)
-			line("%s%s", strings.Repeat("─", filled), strings.Repeat(" ", total-filled))
-			line("")
-			line("Waiting for the login flow to complete in the browser %s", spinner)
 		}
 
-		// Redraw the last line replacing the spinner with "Done".
-		up(1)
-		line("Waiting for the login flow to complete in the browser. Done!\n")
+		if !isDumb {
+			// Redraw the last line replacing the spinner with "Done".
+			up(1)
+			line("Waiting for the login flow to complete in the browser. Done!\n")
+		}
 	}()
 
 	return func(code string, exp time.Duration) {
@@ -336,4 +352,12 @@ func startAnimation(ctx context.Context) (ctrl func(string, time.Duration)) {
 			}
 		}
 	}
+}
+
+func terminalIsDumb() bool {
+	ti, err := terminfo.LoadFromEnv()
+	if err != nil {
+		panic("couldn't load terminal info!")
+	}
+	return !(ti.Strings[terminfo.CursorDown] != nil && ti.Strings[terminfo.CursorUp] != nil)
 }
