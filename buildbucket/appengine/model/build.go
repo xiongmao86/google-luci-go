@@ -17,6 +17,7 @@ package model
 import (
 	"context"
 	"fmt"
+	"math/rand"
 	"sort"
 	"strings"
 	"time"
@@ -49,6 +50,8 @@ const (
 	// BuildMaxCompletionTime defines the maximum duration that a Build must be
 	// completed within, from the build creation time.
 	BuildMaxCompletionTime = time.Hour * 24 * 2 // 2 days
+
+	updateTimeShards = 100
 )
 
 // isHiddenTag returns whether the given tag should be hidden by ToProto.
@@ -164,6 +167,16 @@ type Build struct {
 	// Id of the first StartBuild call Buildbucket receives for the build.
 	// Buildbucket uses this to deduplicate the other StartBuild calls.
 	StartBuildRequestID string `gae:"start_build_request_id,noindex"`
+
+	// Computed field to be used by a cron job to get the builds that have not
+	// been updated for a while.
+	//
+	// It has a format like "<shard>-<truncated_update_time>", where
+	//   * shard is the added prefix to make sure the index on this property is
+	//     sharded to avoid hot spotting.
+	//   * $truncated_update_time is the unix time of the build update time
+	//     truncated to minute.
+	UpdateTimeSharded string `gae:"update_time_sharded"`
 }
 
 // Realm returns this build's auth realm, or an empty string if not opted into the
@@ -267,6 +280,25 @@ func (b *Build) Save(withMeta bool) (datastore.PropertyMap, error) {
 		b.StatusChangedTime = b.Proto.UpdateTime.AsTime()
 	}
 	b.CreateTime = b.Proto.CreateTime.AsTime()
+
+	if b.Proto.UpdateTime != nil {
+		newUnix := fmt.Sprint(b.Proto.UpdateTime.AsTime().Truncate(time.Minute).Unix())
+		if b.UpdateTimeSharded != "" {
+			parts := strings.Split(b.UpdateTimeSharded, "-")
+			if len(parts) != 2 {
+				return nil, errors.Reason("build.UpdateTimeSharded %s is in a wrong format", b.UpdateTimeSharded).Err()
+			}
+			shard := parts[0]
+			oldUnix := parts[1]
+			if newUnix > oldUnix {
+				b.UpdateTimeSharded = fmt.Sprintf("%s-%s", shard, newUnix)
+			}
+		} else {
+			seeded := rand.New(rand.NewSource(time.Now().UnixNano()))
+			shardId := seeded.Intn(updateTimeShards)
+			b.UpdateTimeSharded = fmt.Sprintf("%d-%s", shardId, newUnix)
+		}
+	}
 
 	// Set legacy values used by Python.
 	switch b.Status {

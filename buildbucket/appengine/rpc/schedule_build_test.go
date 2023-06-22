@@ -71,6 +71,15 @@ func fv(vs ...any) []any {
 	return append(ret, vs...)
 }
 
+func cleanUpdateTimeSharded(blds []*model.Build) {
+	for _, b := range blds {
+		// empty b.UpdateTimeSharded since the shard is randomized.
+		if b != nil {
+			b.UpdateTimeSharded = ""
+		}
+	}
+}
+
 func TestScheduleBuild(t *testing.T) {
 	t.Parallel()
 
@@ -741,6 +750,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 			})
+			cleanUpdateTimeSharded(blds)
 			So(blds, ShouldResemble, []*model.Build{
 				{
 					ID:                9021868963221667745,
@@ -1034,6 +1044,7 @@ func TestScheduleBuild(t *testing.T) {
 				},
 			})
 
+			cleanUpdateTimeSharded(blds)
 			So(blds, ShouldResemble, []*model.Build{
 				{
 					ID:                9021868963221610337,
@@ -1237,6 +1248,7 @@ func TestScheduleBuild(t *testing.T) {
 				},
 				nil,
 			})
+			cleanUpdateTimeSharded(blds)
 			So(blds, ShouldResemble, []*model.Build{
 				{
 					ID:                9021868963222163313,
@@ -1439,6 +1451,7 @@ func TestScheduleBuild(t *testing.T) {
 					AncestorIds:      []int64{2, 3, 1},
 				},
 			})
+			cleanUpdateTimeSharded(blds)
 			So(blds, ShouldResemble, []*model.Build{
 				{
 					ID:                9021868963221667745,

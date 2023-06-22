@@ -16,8 +16,11 @@ package model
 
 import (
 	"context"
+	"fmt"
 	"strconv"
+	"strings"
 	"testing"
+	"time"
 
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -71,6 +74,7 @@ func TestBuild(t *testing.T) {
 			So(datastore.Get(ctx, b), ShouldBeNil)
 			p := proto.Clone(b.Proto).(*pb.Build)
 			b.Proto = &pb.Build{}
+			b.UpdateTimeSharded = ""
 			So(b, ShouldResemble, &Build{
 				ID:                1,
 				Proto:             &pb.Build{},
@@ -127,6 +131,7 @@ func TestBuild(t *testing.T) {
 				So(datastore.Get(ctx, b), ShouldBeNil)
 				p := proto.Clone(b.Proto).(*pb.Build)
 				b.Proto = &pb.Build{}
+				b.UpdateTimeSharded = ""
 				So(b, ShouldResemble, &Build{
 					ID:                1,
 					Proto:             &pb.Build{},
@@ -183,6 +188,7 @@ func TestBuild(t *testing.T) {
 				So(datastore.Get(ctx, b), ShouldBeNil)
 				p := proto.Clone(b.Proto).(*pb.Build)
 				b.Proto = &pb.Build{}
+				b.UpdateTimeSharded = ""
 				So(b, ShouldResemble, &Build{
 					ID:                1,
 					Proto:             &pb.Build{},
@@ -239,6 +245,7 @@ func TestBuild(t *testing.T) {
 				So(datastore.Get(ctx, b), ShouldBeNil)
 				p := proto.Clone(b.Proto).(*pb.Build)
 				b.Proto = &pb.Build{}
+				b.UpdateTimeSharded = ""
 				So(b, ShouldResemble, &Build{
 					ID:                1,
 					Proto:             &pb.Build{},
@@ -508,6 +515,44 @@ func TestBuild(t *testing.T) {
 				exps := []string{"+exp4", "-exp3", "+exp1", "-exp10"}
 				check(exps, "exp1|exp4")
 			})
+		})
+
+		Convey("UpdateTimeSharded", func() {
+			b := &Build{
+				ID: 1,
+				Proto: &pb.Build{
+					Id: 1,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					Status:      pb.Status_STARTED,
+					CreateTime:  t0pb,
+					UpdateTime:  t0pb,
+					AncestorIds: []int64{2, 3, 4},
+				},
+			}
+			So(datastore.Put(ctx, b), ShouldBeNil)
+
+			// First save.
+			So(datastore.Get(ctx, b), ShouldBeNil)
+			ut0 := b.UpdateTimeSharded
+			parts := strings.Split(ut0, "-")
+			So(parts, ShouldHaveLength, 2)
+			So(parts[1], ShouldEqual, fmt.Sprint(t0.Truncate(time.Minute).Unix()))
+
+			// Update within a minute, UpdateTimeSharded unchanged.
+			b.Proto.UpdateTime = timestamppb.New(t0.Add(20 * time.Second))
+			So(datastore.Put(ctx, b), ShouldBeNil)
+			So(datastore.Get(ctx, b), ShouldBeNil)
+			So(b.UpdateTimeSharded, ShouldEqual, ut0)
+
+			// update over a minute, UpdateTimeSharded changed.
+			b.Proto.UpdateTime = timestamppb.New(t0.Add(2 * time.Minute))
+			So(datastore.Put(ctx, b), ShouldBeNil)
+			So(datastore.Get(ctx, b), ShouldBeNil)
+			So(b.UpdateTimeSharded, ShouldBeGreaterThan, ut0)
 		})
 	})
 }
