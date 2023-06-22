@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12af2010_b70429b4",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-22T16:14:17Z",
+      "side": 1,
+      "message": "Simplification idea: Since this interface is customized to LUCI Config, should we make it less general purpose as the argument list now becomes pretty long? IIUC, we probably don\u0027t have any use case in LUCI Config today that needs to upload/read data without any compression and upload even if the object already exist as we expect all objects to be immutable. In that sense, should we try to simplify the APIs here and document the behavior properly? For example, I\u0027m proposing\n\n```\ntype GsClient interface {\n  // UploadIfMissing uploads data to the specified path iff the object does not exist\n  // The data SHOULD be gzip-compressed.\n  UploadIfMissing(ctx context.Context, path gs.Path, data []byte) (bool, error)\n  \n  // Read reads the object at the given path.\n  //\n  // Always try to read compressed content back if the data is compressed at rest.\n  Read(ctx context.Context, path gs.Path) ([]byte, error)\n  \n// Alternatively, UploadCompressedIfMissing and ReadCompressed if you want to highlight GsClient is always working with compressed data.\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 85
+      },
+      "revId": "3482e957b0a108727f69248817724f13493ae862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
