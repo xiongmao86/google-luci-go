@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49c3857_96bc92da",
+        "filename": "milo/ui/src/bisection/components/culprits_table/culprits_table.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-22T23:52:28Z",
+      "side": 1,
+      "message": "maybe just remove the if statement here?\nthe reviewTitle is set explicitly on L32",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "2f0cfdf15556935556fe822a5985f6fea2537c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2462c5f5_dbaf0b94",
+        "filename": "milo/ui/src/bisection/components/heuristic_analysis_table/heuristic_analysis_table_row/heuristic_analysis_table_row.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-22T23:52:28Z",
+      "side": 1,
+      "message": "would this work?\n```\n// if there\u0027s no reviewTitle, the textContent only need to contain \u0027\u0027,\n// which should always hold true\nexpect(suspectReviewLink.textContent).toContain(mockSuspect.reviewTitle || \u0027\u0027);\n```\nIf so, we can get rid of the condition above.\n\nAlso, don\u0027t we always know whether reviewTitle is populated at coding time?\nIt\u0027s deterministically generated at L28.",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 79
+      },
+      "revId": "2f0cfdf15556935556fe822a5985f6fea2537c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179ab709_67ff5aa7",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-22T23:52:28Z",
+      "side": 1,
+      "message": "@mdraz@google.com\nShould we standardize\n1. the Props interface names and,\n2. whether they should be exported, and\n3. whether the fields should all be marked with `readonly`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "2f0cfdf15556935556fe822a5985f6fea2537c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612f5c2b_fbbfb2d0",
+        "filename": "milo/ui/src/testing_tools/mocks/authstate_mock.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-22T23:52:28Z",
+      "side": 1,
+      "message": "This fake saves us from creating a store manually but it\u0027s not very flexible. We cannot easily update the auth state with a different value.\n\nI was thinking something closer to the following\n\n```\nimport {AuthStateContext} from \u0027./auth_state_provider\u0027;\n\nexport const FakeAuthStateProvider({value, children}) {\n  const valueRef \u003d useLatest(value);\n  const getAuthState \u003d useCallback(() \u003d\u003e valueRef.current, [value.identity])\n\n  return (\n    \u003cAuthStateContext.Provider value\u003d{getAuthState}\u003e\n      {children}\n    \u003c/AuthStateContext.Provider\u003e\n  )\n}\n```\n\nThen in tests, we can simply use\n```\n// Value can be changed to anything we want and be updated with `rerender`\n\u003cFakeAuthStateProvider value\u003d{{...}}\u003e\n  {...}\n\u003c/FakeAuthStateProvider\u003e\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "2f0cfdf15556935556fe822a5985f6fea2537c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
