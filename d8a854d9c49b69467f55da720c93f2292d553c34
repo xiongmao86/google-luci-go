@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0f1d7af_4d445a88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-22T01:22:07Z",
+      "side": 1,
+      "message": "Thanks for the pointers. Sounds like I need a few more tests. I\u0027ll get working on those.\n\nI\u0027m presuming that we\u0027ll need changes in result_adapter and/or result_sink for Chrome CQ to add baselines as part of the invocation. Can you confirm this?",
+      "parentUuid": "111f8054_fe7e416c",
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41fb5bff_280447d7",
         "filename": "resultdb/cli/cmd_stream.go",
         "patchSetId": 8
@@ -202,6 +220,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a7bc83_ac8e757e",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-22T01:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c49f044_b18e9839",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8418f3fe_b3d067b8",
@@ -248,6 +290,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56a90b3_c9fe4903",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-22T01:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc8ce332_32288674",
+      "range": {
+        "startLine": 169,
+        "startChar": 41,
+        "endLine": 169,
+        "endChar": 42
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53d96f5d_bbbde742",
@@ -261,6 +327,30 @@
       "writtenOn": "2023-06-22T00:21:24Z",
       "side": 1,
       "message": "See earlier comment about missing \u0027:\u0027",
+      "range": {
+        "startLine": 172,
+        "startChar": 42,
+        "endLine": 172,
+        "endChar": 43
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef012eb_a1cdd479",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-22T01:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d96f5d_bbbde742",
       "range": {
         "startLine": 172,
         "startChar": 42,
@@ -307,6 +397,24 @@
       "writtenOn": "2023-06-22T00:21:24Z",
       "side": 1,
       "message": "Delete, this should be passed in via the Invocation property (see field 2).\n\nhttps://google.aip.dev/133",
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fd07ec_049b4fcf",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-22T01:22:07Z",
+      "side": 1,
+      "message": "Ah, that\u0027s right. Removed.",
+      "parentUuid": "60300429_9006eb84",
       "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
