@@ -17,7 +17,6 @@ import './heuristic_analysis_table_row.css';
 import Link from '@mui/material/Link';
 import TableCell from '@mui/material/TableCell';
 import TableRow from '@mui/material/TableRow';
-import { nanoid } from '@reduxjs/toolkit';
 
 import { getCommitShortHash } from '@/bisection/tools/commit_formatters';
 import { HeuristicSuspect } from '@/common/services/luci_bisection';
@@ -69,8 +68,8 @@ export const HeuristicAnalysisTableRow = ({ suspect }: Props) => {
         </TableCell>
         {reasonCount > 0 && <TableCell>{reasons[0]}</TableCell>}
       </TableRow>
-      {reasons.slice(1).map((reason) => (
-        <TableRow key={nanoid()}>
+      {reasons.slice(1).map((reason, idx) => (
+        <TableRow key={idx}>
           <TableCell>{reason}</TableCell>
         </TableRow>
       ))}

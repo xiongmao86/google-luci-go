@@ -46,6 +46,7 @@ describe('Test CulpritsTable component', () => {
     expect(culpritReviewLink).toBeInTheDocument();
     expect(culpritReviewLink.getAttribute('href')).toBe(mockCulprit.reviewUrl);
     if (mockCulprit.reviewTitle) {
+      // eslint-disable-next-line jest/no-conditional-expect
       expect(culpritReviewLink.textContent).toContain(mockCulprit.reviewTitle);
     }
 
