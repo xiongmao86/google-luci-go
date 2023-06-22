@@ -24,7 +24,6 @@ import (
 	"testing"
 
 	"github.com/golang/mock/gomock"
-	grpc "google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
@@ -33,7 +32,6 @@ import (
 
 	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/common/clock/testclock"
-	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
@@ -44,6 +42,7 @@ import (
 	"go.chromium.org/luci/server/secrets/testsecrets"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/backend"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -52,58 +51,6 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
-
-type MockedClient struct {
-	Client *MockTaskBackendClient
-	Ctx    context.Context
-}
-
-// MockTaskBackendClient is a mock of TaskBackendClient interface.
-type MockTaskBackendClient struct {
-	ctrl     *gomock.Controller
-	recorder *MockTaskBackendClientMockRecorder
-}
-
-// MockTaskBackendClientMockRecorder is the mock recorder for MockTaskBackendClient.
-type MockTaskBackendClientMockRecorder struct {
-	mock *MockTaskBackendClient
-}
-
-// NewMockTaskBackendClient creates a new mock instance.
-func NewMockTaskBackendClient(ctrl *gomock.Controller) *MockTaskBackendClient {
-	mock := &MockTaskBackendClient{ctrl: ctrl}
-	mock.recorder = &MockTaskBackendClientMockRecorder{mock}
-	return mock
-}
-
-// NewMockedClient creates a MockedClient for testing.
-func NewMockedClient(ctx context.Context, ctl *gomock.Controller) *MockedClient {
-	mockClient := NewMockTaskBackendClient(ctl)
-	return &MockedClient{
-		Client: mockClient,
-		Ctx:    useTaskBackendClientForTesting(ctx, mockClient),
-	}
-}
-
-// RunTask Mocks the RunTask RPC.
-func (mc *MockedClient) RunTask(ctx context.Context, taskReq *pb.RunTaskRequest, opts ...grpc.CallOption) (*pb.RunTaskResponse, error) {
-	if taskReq.Target == "fail_me" {
-		return nil, errors.Reason("idk, wanted to fail i guess :/").Err()
-	}
-	return &pb.RunTaskResponse{
-		Task: &pb.Task{
-			Id:       &pb.TaskID{Id: "abc123", Target: taskReq.Target},
-			Link:     "this_is_a_url_link",
-			UpdateId: 1,
-		},
-	}, nil
-}
-
-// useTaskBackendClientForTesting specifies that the given test double shall be used
-// instead of making calls to TaskBackend.
-func useTaskBackendClientForTesting(ctx context.Context, client *MockTaskBackendClient) context.Context {
-	return context.WithValue(ctx, MockTaskBackendClientKey{}, client)
-}
 
 // This will help track the number of times the cipd server is called to test if the cache is working as intended.
 var numCipdCalls int
@@ -147,82 +94,6 @@ func describeBootstrapBundle(c C) http.HandlerFunc {
 		_, err = w.Write(buf)
 		c.So(err, ShouldBeNil)
 	}
-}
-
-func TestBackendTaskClient(t *testing.T) {
-	t.Parallel()
-
-	Convey("assert NewBackendClient", t, func() {
-		ctl := gomock.NewController(t)
-		defer ctl.Finish()
-		mc := NewMockedClient(context.Background(), ctl)
-		now := testclock.TestRecentTimeUTC
-		ctx, _ := testclock.UseTime(context.Background(), now)
-		ctx = context.WithValue(ctx, MockTaskBackendClientKey{}, mc)
-		ctx = memory.UseWithAppID(ctx, "dev~app-id")
-		ctx = txndefer.FilterRDS(ctx)
-		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
-		datastore.GetTestable(ctx).AutoIndex(true)
-		datastore.GetTestable(ctx).Consistent(true)
-		ctx, _ = tq.TestingContext(ctx, nil)
-		store := &testsecrets.Store{
-			Secrets: map[string]secrets.Secret{
-				"key": {Active: []byte("stuff")},
-			},
-		}
-		ctx = secrets.Use(ctx, store)
-		ctx = secrets.GeneratePrimaryTinkAEADForTest(ctx)
-
-		build := &pb.Build{
-			Builder: &pb.BuilderID{
-				Builder: "builder",
-				Bucket:  "bucket",
-				Project: "project",
-			},
-			Id: 1,
-		}
-
-		infra := &pb.BuildInfra{
-			Backend: &pb.BuildInfra_Backend{
-				Task: &pb.Task{
-					Id: &pb.TaskID{
-						Id:     "1",
-						Target: "swarming://mytarget",
-					},
-				},
-			},
-			Buildbucket: &pb.BuildInfra_Buildbucket{
-				Hostname: "some unique host name",
-			},
-		}
-
-		Convey("global settings not defined", func() {
-			_, err := NewBackendClient(ctx, build, infra)
-			So(err, ShouldErrLike, "could not get global settings config")
-		})
-
-		Convey("target not in global config", func() {
-			backendSetting := []*pb.BackendSetting{}
-			settingsCfg := &pb.SettingsCfg{Backends: backendSetting}
-			err := config.SetTestSettingsCfg(ctx, settingsCfg)
-			So(err, ShouldBeNil)
-			_, err = NewBackendClient(ctx, build, infra)
-			So(err, ShouldErrLike, "could not find target in global config settings")
-		})
-
-		Convey("target is in global config", func() {
-			backendSetting := []*pb.BackendSetting{}
-			backendSetting = append(backendSetting, &pb.BackendSetting{
-				Target:   "swarming://mytarget",
-				Hostname: "hostname",
-			})
-			settingsCfg := &pb.SettingsCfg{Backends: backendSetting}
-			err := config.SetTestSettingsCfg(ctx, settingsCfg)
-			So(err, ShouldBeNil)
-			_, err = NewBackendClient(ctx, build, infra)
-			So(err, ShouldBeNil)
-		})
-	})
 }
 
 func helpTestCipdCall(c C, ctx context.Context, infra *pb.BuildInfra) {
@@ -314,10 +185,10 @@ func TestCreateBackendTask(t *testing.T) {
 	Convey("computeBackendNewTaskReq", t, func(c C) {
 		ctl := gomock.NewController(t)
 		defer ctl.Finish()
-		mc := NewMockedClient(context.Background(), ctl)
+		mc := backend.NewMockedClient(context.Background(), ctl)
 		now := testclock.TestRecentTimeUTC
 		ctx, _ := testclock.UseTime(context.Background(), now)
-		ctx = context.WithValue(ctx, MockTaskBackendClientKey{}, mc)
+		ctx = context.WithValue(ctx, backend.MockTaskBackendClientKey{}, mc)
 		ctx = caching.WithEmptyProcessCache(ctx)
 		ctx = memory.UseWithAppID(ctx, "dev~app-id")
 		ctx = txndefer.FilterRDS(ctx)
@@ -488,10 +359,10 @@ func TestCreateBackendTask(t *testing.T) {
 	Convey("RunTask", t, func(c C) {
 		ctl := gomock.NewController(t)
 		defer ctl.Finish()
-		mc := NewMockedClient(context.Background(), ctl)
+		mc := backend.NewMockedClient(context.Background(), ctl)
 		now := testclock.TestRecentTimeUTC
 		ctx, _ := testclock.UseTime(context.Background(), now)
-		ctx = context.WithValue(ctx, MockTaskBackendClientKey{}, mc)
+		ctx = context.WithValue(ctx, backend.MockTaskBackendClientKey{}, mc)
 		ctx = caching.WithEmptyProcessCache(ctx)
 		ctx = memory.UseWithAppID(ctx, "dev~app-id")
 		ctx = txndefer.FilterRDS(ctx)
