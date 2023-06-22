@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d55520_96e97f0f",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-22T04:03:24Z",
+      "side": 1,
+      "message": "I think this is very cryptic.  We should either explain here more about how it is used, or link to some documentation.",
+      "revId": "d749aa2fb6845ed89ee39223da7335c4a97e4b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
