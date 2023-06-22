@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1638aff3_afda06b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T01:55:18Z",
+      "side": 1,
+      "message": "As a follow-up, we will need to add these permissions to roles in LUCI Auth, and get Vadim (?) to roll that out to prod:\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/auth_service/realms/permissions.py;l\u003d142?q\u003dResultDB%20permissions%20and%20roles\n\nSuggest adding me + Vadim to that CL to review (me for the role definitions, Vadim for the luci auth approval + rollout)",
+      "revId": "6d3db611d19105e35a4d18bc49fc282d03c17542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "be4dc059_a46ed4ef",
