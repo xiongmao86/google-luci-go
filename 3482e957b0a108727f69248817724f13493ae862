@@ -22,6 +22,30 @@
       },
       "revId": "3482e957b0a108727f69248817724f13493ae862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e397d03_9b5e154e",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-22T21:17:33Z",
+      "side": 1,
+      "message": "Changed to `UploadIfMissing` to get rid of the `conditions` param, since it\u0027s pretty sure we won\u0027t use other conditions. But I don\u0027t feel right to get rid of `attrs` param. It would be go to another extreme - assume all data are gzipped and blindly add the content-encoding header. I\u0027d prefer the caller to decide. Besides, what if we want to add more object attributes/custom metadata later, we have to change the func again.",
+      "parentUuid": "12af2010_b70429b4",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 85
+      },
+      "revId": "3482e957b0a108727f69248817724f13493ae862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
