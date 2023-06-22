@@ -13,12 +13,12 @@
 // limitations under the License.
 
 describe('Steps & Logs Tab', () => {
-  it('should accept arbitrary path suffix', () => {
+  test('should accept arbitrary path suffix', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252/steps/an/arbitrary/path/suffix');
     cy.location('pathname').should('equal', '/ui/p/chromium/builders/ci/linux-rel-swarming/15252/steps');
   });
 
-  it('support expanding all steps by default', () => {
+  test('support expanding all steps by default', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252/steps');
     cy.get('#expand-by-default').click();
     cy.get('milo-expandable-entry milo-bp-step-entry');

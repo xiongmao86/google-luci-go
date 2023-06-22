@@ -13,13 +13,13 @@
 // limitations under the License.
 
 describe('Timeline Tab', () => {
-  it('should render timeline correctly', () => {
+  test('should render timeline correctly', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252/timeline');
     cy.get('#timeline');
     cy.matchImageSnapshot('timeline-tab');
   });
 
-  it('can handle builds with no steps', () => {
+  test('can handle builds with no steps', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15467/timeline');
     cy.get('#no-steps').contains('No steps were run.');
   });

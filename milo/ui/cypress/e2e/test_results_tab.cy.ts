@@ -13,7 +13,7 @@
 // limitations under the License.
 
 describe('Test Results Tab', () => {
-  it('config table modal should not be overlapped by other elements', () => {
+  test('config table modal should not be overlapped by other elements', () => {
     cy.intercept('https://cr-buildbucket-dev.appspot.com/prpc/buildbucket.v2.Builds/GetBuild').as('get-build-rpc');
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252/test-results');
 
@@ -28,7 +28,7 @@ describe('Test Results Tab', () => {
     cy.matchImageSnapshot('config-table-modal', { capture: 'viewport' });
   });
 
-  it('column header dropdown should not be overlapped by other elements', () => {
+  test('column header dropdown should not be overlapped by other elements', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252/test-results');
 
     // Clicks the Name column header.
@@ -46,12 +46,12 @@ describe('Test Results Tab', () => {
     });
   });
 
-  it('should show a warning banner when the build or one of the steps infra failed', () => {
+  test('should show a warning banner when the build or one of the steps infra failed', () => {
     cy.visit('p/chromium/builders/ci/win-rel-swarming/11864/test-results');
     cy.get('#test-results-tab-warning').contains('Test results displayed here are likely incomplete');
   });
 
-  it("should not show a warning banner when there's no infra failure", () => {
+  test("should not show a warning banner when there's no infra failure", () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252/test-results');
     cy.get('#test-results-tab-warning').should('not.exist');
   });

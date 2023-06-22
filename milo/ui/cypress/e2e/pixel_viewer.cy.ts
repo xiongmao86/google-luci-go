@@ -15,7 +15,7 @@
 import { STUB_REQUEST_OPTIONS } from '../support/stub_prpc_services';
 
 describe('Pixel Viewer', () => {
-  it('should render pixel viewers correctly', () => {
+  test('should render pixel viewers correctly', () => {
     // modify prpc services to serve content cached from prod.
     cy.stubRequests(
       { url: 'https://cr-buildbucket-dev.appspot.com/prpc/**', method: 'POST' },

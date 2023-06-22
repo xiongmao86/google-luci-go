@@ -15,7 +15,7 @@
 import { STUB_REQUEST_OPTIONS } from '../support/stub_prpc_services';
 
 describe('Build Page', () => {
-  it('should navigate to the default tab', () => {
+  test('should navigate to the default tab', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252');
     cy.location('pathname').should(
       'equal',
@@ -23,7 +23,7 @@ describe('Build Page', () => {
     );
   });
 
-  it('should initiate the signin flow if the page is 404 and the user is not logged in', () => {
+  test('should initiate the signin flow if the page is 404 and the user is not logged in', () => {
     cy.visit(
       '/p/not-bound-project/builders/not-bound-bucket/not-found-builder/12479'
     );
@@ -31,7 +31,7 @@ describe('Build Page', () => {
     cy.location('pathname').should('equal', '/ui/login');
   });
 
-  it('should compute invocation ID from buildNum in URL', () => {
+  test('should compute invocation ID from buildNum in URL', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252');
     cy.get('milo-build-page')
       .invoke('prop', 'buildState')
@@ -42,7 +42,7 @@ describe('Build Page', () => {
       );
   });
 
-  it('should compute invocation ID from build ID in URL', () => {
+  test('should compute invocation ID from build ID in URL', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/b8845866669318458401');
     cy.get('milo-build-page')
       .invoke('prop', 'buildState')
@@ -50,7 +50,7 @@ describe('Build Page', () => {
       .should('eq', 'build-8845866669318458401');
   });
 
-  it('should fallback to invocation ID from buildbucket when invocation is not found', () => {
+  test('should fallback to invocation ID from buildbucket when invocation is not found', () => {
     // modified-resultdb is manually modified to respond 404 to queries with
     // computed invocation IDs.
     cy.stubRequests(
@@ -66,7 +66,7 @@ describe('Build Page', () => {
       .should('eq', 'build-8845866669318458401');
   });
 
-  it('should redirect to a long link when visited via a short link', () => {
+  test('should redirect to a long link when visited via a short link', () => {
     cy.visit('/b/8845866669318458401');
     cy.location('pathname').should(
       'equal',
@@ -74,7 +74,7 @@ describe('Build Page', () => {
     );
   });
 
-  it('should not break browser back button after internal redirection', () => {
+  test('should not break browser back button after internal redirection', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252');
     cy.location('pathname').should(
       'equal',
@@ -116,7 +116,7 @@ describe('Build Page', () => {
     cy.get('#summary-html'); // Ensure the overview tab is loaded.
   });
 
-  it('should display test name properly', () => {
+  test('should display test name properly', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252/overview');
     cy.get('milo-test-variant-entry').then((ele) => {
       const rect = ele[0].getBoundingClientRect();

@@ -26,7 +26,7 @@ describe('Raw Artifact Page', () => {
     );
   });
 
-  it('should render raw artifact when the service worker is not registered', () => {
+  test('should render raw artifact when the service worker is not registered', () => {
     cy.unregisterServiceWorkers('/ui/');
 
     cy.visit(RAW_ARTIFACT_PAGE_URL);
@@ -46,7 +46,7 @@ describe('Raw Artifact Page', () => {
     );
   });
 
-  it('should render raw artifact without URL redirection when the service worker is registered', () => {
+  test('should render raw artifact without URL redirection when the service worker is registered', () => {
     // Ensures the service worker is loaded.
     cy.intercept('/sw-loaded', (req) => req.reply('')).as('sw-loaded');
     cy.visit('/ui/');

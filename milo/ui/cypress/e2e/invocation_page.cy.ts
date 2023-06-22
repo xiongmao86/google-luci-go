@@ -13,7 +13,7 @@
 // limitations under the License.
 
 describe('Invocation Page', () => {
-  it('should get invocation ID from URL', () => {
+  test('should get invocation ID from URL', () => {
     cy.visit('/inv/build-8845866669318458401');
     cy.get('milo-invocation-page')
       .invoke('prop', 'invocationState')
@@ -21,7 +21,7 @@ describe('Invocation Page', () => {
       .should('eq', 'build-8845866669318458401');
   });
 
-  it('should initiate the signin flow if the page is 404 and the user is not logged in', () => {
+  test('should initiate the signin flow if the page is 404 and the user is not logged in', () => {
     cy.visit('/inv/not-found-8845866669318458401');
     cy.on('uncaught:exception', () => false);
     cy.location('pathname').should('equal', '/ui/login');

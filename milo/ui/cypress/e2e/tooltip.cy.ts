@@ -13,7 +13,7 @@
 // limitations under the License.
 
 describe('Tooltip', () => {
-  it('should render tooltip at the correct position', () => {
+  test('should render tooltip at the correct position', () => {
     cy.visit('/p/chromium/builders/ci/linux-rel-swarming/15252/overview');
     cy.get('.badge').first().trigger('mouseover');
 

@@ -15,7 +15,7 @@
 import { STUB_REQUEST_OPTIONS } from '../support/stub_prpc_services';
 
 describe('Builders Page', () => {
-  it('should get project ID from URL', () => {
+  test('should get project ID from URL', () => {
     cy.visit('/ui/p/chromium/builders');
     cy.get('milo-builders-page')
       .shadow()
@@ -23,7 +23,7 @@ describe('Builders Page', () => {
       .contains('chromium');
   });
 
-  it('should get group ID from URL', () => {
+  test('should get group ID from URL', () => {
     // We don't actually have a builders group in -dev.
     // Modify the RPC responses to not return 404.
     cy.stubRequests(
@@ -43,7 +43,7 @@ describe('Builders Page', () => {
       .contains('builders-group');
   });
 
-  it('should render builder rows', () => {
+  test('should render builder rows', () => {
     cy.visit('/ui/p/chromium/builders');
     cy.get('milo-builders-page-row:first-child').contains(
       'chromium/ci/android-marshmallow-arm64-rel-swarming'
@@ -52,7 +52,7 @@ describe('Builders Page', () => {
     cy.get('#loading-row').contains('Showing 9 builders.');
   });
 
-  it('should render recent builds', () => {
+  test('should render recent builds', () => {
     cy.visit('/ui/p/chromium/builders');
     cy.get('milo-builders-page-row:first-child')
       .shadow()
@@ -66,7 +66,7 @@ describe('Builders Page', () => {
       .should('have.class', 'failure-cell');
   });
 
-  it('should render pending/running builds', () => {
+  test('should render pending/running builds', () => {
     cy.visit('/ui/p/chromium/builders');
     cy.get('milo-builders-page-row:first-child')
       .shadow()
@@ -78,7 +78,7 @@ describe('Builders Page', () => {
       .contains(31);
   });
 
-  it('should be able to configure the number of builds', () => {
+  test('should be able to configure the number of builds', () => {
     cy.visit('/ui/p/chromium/builders');
     cy.get('#num-of-builds').clear().type('15{enter}', { force: true });
     cy.get('milo-builders-page-row:first-child')
