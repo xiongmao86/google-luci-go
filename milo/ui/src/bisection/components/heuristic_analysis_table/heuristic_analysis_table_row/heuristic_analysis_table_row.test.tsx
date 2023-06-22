@@ -42,6 +42,7 @@ describe('Test HeuristicAnalysisTableRow component', () => {
     expect(suspectReviewLink).toBeInTheDocument();
     expect(suspectReviewLink.getAttribute('href')).toBe(mockSuspect.reviewUrl);
     if (mockSuspect.reviewTitle) {
+      // eslint-disable-next-line jest/no-conditional-expect
       expect(suspectReviewLink.textContent).toContain(mockSuspect.reviewTitle);
     }
 
