@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6fcb34_146d3a84",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-22T18:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "132d8a74_613707d0",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 12
+      },
+      "revId": "324cd13fadf28f96fa14c0c6ff3e385e0ccd5403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "895a04cd_b9287769",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-22T18:50:14Z",
       "side": 1,
       "message": "use proto.Merge()?",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 3
+      },
+      "revId": "324cd13fadf28f96fa14c0c6ff3e385e0ccd5403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a15f40_cffd8184",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-22T18:55:49Z",
+      "side": 1,
+      "message": "Did not know about this! this was exactly what was needed haha",
+      "parentUuid": "895a04cd_b9287769",
       "range": {
         "startLine": 183,
         "startChar": 0,
