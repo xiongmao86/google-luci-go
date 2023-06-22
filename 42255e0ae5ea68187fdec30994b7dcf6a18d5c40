@@ -81,6 +81,30 @@
       },
       "revId": "42255e0ae5ea68187fdec30994b7dcf6a18d5c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e42cfe8_9bc0a9da",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-22T20:27:58Z",
+      "side": 1,
+      "message": "sure. but just out of curiosity, are you saying gzipping the same data may yield different result?",
+      "parentUuid": "f4824993_a7b522f1",
+      "range": {
+        "startLine": 494,
+        "startChar": 36,
+        "endLine": 494,
+        "endChar": 48
+      },
+      "revId": "42255e0ae5ea68187fdec30994b7dcf6a18d5c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
