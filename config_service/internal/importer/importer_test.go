@@ -492,7 +492,8 @@ func TestImportConfigSet(t *testing.T) {
 				mockGsClient.EXPECT().UploadIf(
 					gomock.Any(), gomock.Eq(common.BucketName(ctx)),
 					gomock.Eq(expectedGsFileName), gomock.Any(),
-					gomock.Eq(storage.Conditions{DoesNotExist: true})).Return(true, nil)
+					gomock.Eq(&storage.ObjectAttrs{ContentEncoding: "gzip"}),
+					gomock.Eq(&storage.Conditions{DoesNotExist: true})).Return(true, nil)
 
 				err = ImportConfigSet(ctx, config.MustServiceSet("myservice"))
 
@@ -622,7 +623,8 @@ func TestImportConfigSet(t *testing.T) {
 				mockGsClient.EXPECT().UploadIf(
 					gomock.Any(), gomock.Eq(common.BucketName(ctx)),
 					gomock.Eq(expectedGsFileName), gomock.Any(),
-					gomock.Eq(storage.Conditions{DoesNotExist: true})).Return(false, errors.New("GCS internal error"))
+					gomock.Eq(&storage.ObjectAttrs{ContentEncoding: "gzip"}),
+					gomock.Eq(&storage.Conditions{DoesNotExist: true})).Return(false, errors.New("GCS internal error"))
 
 				err = ImportConfigSet(ctx, config.MustServiceSet("myservice"))
 

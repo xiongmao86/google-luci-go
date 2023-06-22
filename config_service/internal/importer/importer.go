@@ -420,7 +420,7 @@ func importRevision(ctx context.Context, cfgSet config.Set, loc *cfgcommonpb.Git
 			file.Content = compressed.Bytes()
 		} else {
 			gsFileName := fmt.Sprintf("%s/%s", common.GSProdCfgFolder, file.ContentHash)
-			_, err := clients.GetGsClient(ctx).UploadIf(ctx, common.BucketName(ctx), gsFileName, compressed.Bytes(), storage.Conditions{DoesNotExist: true})
+			_, err := clients.GetGsClient(ctx).UploadIf(ctx, common.BucketName(ctx), gsFileName, compressed.Bytes(), &storage.ObjectAttrs{ContentEncoding: "gzip"}, &storage.Conditions{DoesNotExist: true})
 			if err != nil {
 				return errors.Annotate(err, "failed to upload file %s as %s", filePath, gsFileName).Err()
 			}
