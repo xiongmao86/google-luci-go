@@ -16,32 +16,17 @@
 import './styles/style.css';
 
 import * as React from 'react';
-import { QueryClient, QueryClientProvider } from 'react-query';
 import { Route, Routes } from 'react-router-dom';
-
-import { BaseLayout } from './src/layouts/base';
-import { AnalysisDetailsPage } from './src/views/analysis_details/analysis_details';
-import { FailureAnalysesPage } from './src/views/failure_analyses';
-import { NotFoundPage } from './src/views/not_found';
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      refetchOnWindowFocus: false,
-    },
-  },
-});
 
 export const App = () => {
   return (
-    <QueryClientProvider client={queryClient}>
-      <Routes>
-        <Route path='/' element={<BaseLayout />}>
-          <Route index element={<FailureAnalysesPage />} />
-          <Route path='analysis/b/:bbid' element={<AnalysisDetailsPage />} />
-          <Route path='*' element={<NotFoundPage />} />
-        </Route>
-      </Routes>
-    </QueryClientProvider>
+    <Routes>
+      <Route path='*' element={<Redirect />}/>
+    </Routes>
   );
+};
+
+const Redirect = () => {
+  window.location.href = 'https://ci.chromium.org/ui/bisection';
+  return <></>;
 };
