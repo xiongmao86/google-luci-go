@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8211f7_2a8e3bac",
+        "filename": "config_service/cmd/config_server/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-22T02:05:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b358708_a0406bed",
+      "range": {
+        "startLine": 53,
+        "startChar": 51,
+        "endLine": 53,
+        "endChar": 109
+      },
+      "revId": "aae5cfa6cb5ac5d414320f678915c4963b8fab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a319db_1ad39d7d",
@@ -225,6 +249,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "874aaa8d_3df88776",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-22T02:05:10Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/c/4634505",
+      "parentUuid": "6ccaa19e_42f9fc3f",
+      "range": {
+        "startLine": 424,
+        "startChar": 91,
+        "endLine": 424,
+        "endChar": 109
+      },
+      "revId": "aae5cfa6cb5ac5d414320f678915c4963b8fab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e69dec7b_04edc312",
@@ -309,6 +357,30 @@
       "side": 1,
       "message": "will be in the follow-up cl to avoid change to many files in a single CL.",
       "parentUuid": "7e954f30_92f94f4f",
+      "range": {
+        "startLine": 238,
+        "startChar": 47,
+        "endLine": 238,
+        "endChar": 51
+      },
+      "revId": "aae5cfa6cb5ac5d414320f678915c4963b8fab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916cf2f7_0cbd7052",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-22T02:05:10Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/c/4634505",
+      "parentUuid": "d2a52cdd_bd493659",
       "range": {
         "startLine": 238,
         "startChar": 47,
