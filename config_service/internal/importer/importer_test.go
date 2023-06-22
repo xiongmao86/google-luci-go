@@ -489,10 +489,10 @@ func TestImportConfigSet(t *testing.T) {
 				mockGtClient.EXPECT().Archive(gomock.Any(), gomock.Any()).Return(&gitilespb.ArchiveResponse{
 					Contents: tarGzContent,
 				}, nil)
-				mockGsClient.EXPECT().UploadIf(
+				mockGsClient.EXPECT().UploadIfMissing(
 					gomock.Any(), gomock.Eq(common.BucketName(ctx)),
 					gomock.Eq(expectedGsFileName), gomock.Any(),
-					gomock.Eq(storage.Conditions{DoesNotExist: true})).Return(true, nil)
+					gomock.Eq(&storage.ObjectAttrs{ContentEncoding: "gzip"})).Return(true, nil)
 
 				err = ImportConfigSet(ctx, config.MustServiceSet("myservice"))
 
@@ -619,10 +619,10 @@ func TestImportConfigSet(t *testing.T) {
 				mockGtClient.EXPECT().Archive(gomock.Any(), gomock.Any()).Return(&gitilespb.ArchiveResponse{
 					Contents: tarGzContent,
 				}, nil)
-				mockGsClient.EXPECT().UploadIf(
+				mockGsClient.EXPECT().UploadIfMissing(
 					gomock.Any(), gomock.Eq(common.BucketName(ctx)),
 					gomock.Eq(expectedGsFileName), gomock.Any(),
-					gomock.Eq(storage.Conditions{DoesNotExist: true})).Return(false, errors.New("GCS internal error"))
+					gomock.Eq(&storage.ObjectAttrs{ContentEncoding: "gzip"})).Return(false, errors.New("GCS internal error"))
 
 				err = ImportConfigSet(ctx, config.MustServiceSet("myservice"))
 
