@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8655226_8af84051",
+        "filename": "bisection/frontend/ui/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-22T03:54:31Z",
+      "side": 1,
+      "message": "Will it also redirect internal link? Like https://luci-bisection.appspot.com/analysis/b/8777709411832087777 should be redirected to the corresponding page in Milo?\n\nPerhaps it worths to deploy to luci-bisection-dev to make sure things are OK.",
+      "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5599c7d_2b7c24cb",
+        "filename": "bisection/frontend/ui/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-22T03:54:31Z",
+      "side": 1,
+      "message": "In the case of LUCI Bisection dev, should we redirect to Milo dev instead?",
+      "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
