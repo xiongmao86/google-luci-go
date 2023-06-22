@@ -49,6 +49,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e480f357_0ed83a1b",
+        "filename": "common/exec/execmock/uses.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-22T06:29:23Z",
+      "side": 1,
+      "message": "The stack won\u0027t cross process boundaries with any stdlib things.\n\nI had originally put this in this order because `err` here is not the typical `err` on a function; i.e. it is data which this function is returning, not an error the function is generating. Additionally the panicStack was an \"even worse\" form of err, so the output data from left to right goes GOOD, BAD, WORSE.\n\nI\u0027ll flip it around though because it does kinda look weird.",
+      "parentUuid": "ebb28954_79fd0261",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "89563af34e89313d4820952fff75fe8565f686c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f550c9a_22b91f97",
@@ -63,6 +87,30 @@
       "side": 1,
       "message": "\u003e ST1008: error should be returned as the last argument\n\nSame above.",
       "parentUuid": "b656f2f6_ca788616",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 0
+      },
+      "revId": "89563af34e89313d4820952fff75fe8565f686c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a13b1e0_e9ca2148",
+        "filename": "common/exec/execmock/uses.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-22T06:29:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f550c9a_22b91f97",
       "range": {
         "startLine": 182,
         "startChar": 0,
