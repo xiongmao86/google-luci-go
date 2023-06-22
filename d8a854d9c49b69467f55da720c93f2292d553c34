@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d2e8e13_61839202",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-22T01:28:15Z",
+      "side": 1,
+      "message": "Result sink is `rdb stream`, you are already updating that one here, so I think that one is already good.\n\nResult adapter talks to `rdb stream`, I don\u0027t think it needs to be updated as it just uploads test results, not the invocation.\n\nWe will need to roll the new version of `rdb` to prod before you can pass -baseline-id from the recipes, though.",
+      "parentUuid": "f0f1d7af_4d445a88",
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41fb5bff_280447d7",
         "filename": "resultdb/cli/cmd_stream.go",
         "patchSetId": 8
