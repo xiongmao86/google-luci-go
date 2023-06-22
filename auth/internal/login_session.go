@@ -39,6 +39,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/terminal"
 	"go.chromium.org/luci/grpc/prpc"
+
+	"github.com/xo/terminfo"
 )
 
 var spinnerChars = []rune("⣾⣽⣻⢿⡿⣟⣯⣷")
@@ -149,37 +151,59 @@ func (p *loginSessionTokenProvider) MintToken(ctx context.Context, base *Token) 
 		session.LoginFlowUrl,
 	)
 
-	// Start a goroutine that renders the most recent confirmation code.
-	animationCtrl := startAnimation(ctx)
+	ti, err := terminfo.LoadFromEnv()
+	if err != nil {
+		return nil, err
+	}
+
+	isDumb := true
+	if ti.Strings[terminfo.CursorDown] != nil && ti.Strings[terminfo.CursorUp] != nil {
+		isDumb = false
+	}
+
+	pollSession := func(session *loginsessionspb.LoginSession, updateFunc func(string, time.Duration)) error {
+		sessionID := session.Id
+		sessionPassword := session.Password
+		confirmationCode := session.ConfirmationCode
+		for session.State == loginsessionspb.LoginSession_PENDING {
+			// Use the poll interval suggested by the server, unless it is super small.
+			sleep := session.PollInterval.AsDuration()
+			if sleep < time.Second {
+				sleep = time.Second
+			}
+			if clock.Sleep(ctx, sleep).Incomplete() {
+				return ctx.Err()
+			}
+			session, err = sessions.GetLoginSession(ctx, &loginsessionspb.GetLoginSessionRequest{
+				LoginSessionId:       sessionID,
+				LoginSessionPassword: sessionPassword,
+			})
+			if err != nil {
+				return errors.Annotate(err, "failed to poll the login session").Err()
+			}
+			// Send new confirmation code to the loop that renders it.
+			if confirmationCode != session.ConfirmationCode {
+				confirmationCode = session.ConfirmationCode
+				updateFunc(confirmationCode, session.ConfirmationCodeRefresh.AsDuration())
+			}
+		}
+		return nil
+	}
+
+	animationCtrl := dumbAnimation(ctx)
 	defer animationCtrl("", 0)
+
+	if !isDumb {
+		// Start a goroutine that renders the most recent confirmation code.
+		animationCtrl = startAnimation(ctx)
+	}
 	animationCtrl(session.ConfirmationCode, session.ConfirmationCodeRefresh.AsDuration())
 
 	// Start polling the session until it moves to a finished state.
-	sessionID := session.Id
-	sessionPassword := session.Password
-	confirmationCode := session.ConfirmationCode
-	for session.State == loginsessionspb.LoginSession_PENDING {
-		// Use the poll interval suggested by the server, unless it is super small.
-		sleep := session.PollInterval.AsDuration()
-		if sleep < time.Second {
-			sleep = time.Second
-		}
-		if clock.Sleep(ctx, sleep).Incomplete() {
-			return nil, ctx.Err()
-		}
-		session, err = sessions.GetLoginSession(ctx, &loginsessionspb.GetLoginSessionRequest{
-			LoginSessionId:       sessionID,
-			LoginSessionPassword: sessionPassword,
-		})
-		if err != nil {
-			return nil, errors.Annotate(err, "failed to poll the login session").Err()
-		}
-		// Send new confirmation code to the loop that renders it.
-		if confirmationCode != session.ConfirmationCode {
-			confirmationCode = session.ConfirmationCode
-			animationCtrl(confirmationCode, session.ConfirmationCodeRefresh.AsDuration())
-		}
+	if err := pollSession(session, animationCtrl); err != nil {
+		return nil, err
 	}
+
 	animationCtrl("", 0)
 
 	// A session can expire or fail (if the user cancels it).
@@ -235,6 +259,12 @@ func deriveCodeChallenge(codeVerifier string) string {
 	return base64.RawURLEncoding.EncodeToString(codeVerifierS256[:])
 }
 
+type codeAndExp struct {
+	code string        // the code itself
+	exp  time.Time     // moment it expires
+	life time.Duration // its lifetime when we got it
+}
+
 // startAnimation starts background rendering of the most recent confirmation
 // code (plus some cute spinner animation).
 //
@@ -242,12 +272,6 @@ func deriveCodeChallenge(codeVerifier string) string {
 // a non-empty string would replace the confirmation code. Passing it an empty
 // string would stop the animation.
 func startAnimation(ctx context.Context) (ctrl func(string, time.Duration)) {
-	type codeAndExp struct {
-		code string        // the code itself
-		exp  time.Time     // moment it expires
-		life time.Duration // its lifetime when we got it
-	}
-
 	spinCh := make(chan codeAndExp)
 	spinDone := false
 
@@ -333,6 +357,56 @@ func startAnimation(ctx context.Context) (ctrl func(string, time.Duration)) {
 				spinWG.Wait()
 			} else {
 				spinCh <- codeAndExp{code, time.Now().Add(exp), exp}
+			}
+		}
+	}
+}
+
+func dumbAnimation(ctx context.Context) func(string, time.Duration) {
+	codeCh := make(chan codeAndExp)
+	codeDone := false
+
+	codeWG := sync.WaitGroup{}
+	codeWG.Add(1)
+
+	prevCode := ""
+	fmt.Printf("When asked, use this confirmation code (it refreshes with time):\n\n")
+
+	go func() {
+		defer codeWG.Done()
+		current := codeAndExp{}
+	loop:
+		for {
+			select {
+			case code, ok := <-codeCh:
+				if !ok {
+					break loop
+				}
+				current = code
+				if current.code != prevCode {
+					fmt.Printf("%s\r", current.code)
+					prevCode = current.code
+				}
+			case res := <-clock.After(ctx, 100*time.Millisecond):
+				if res.Err != nil {
+					break loop
+				}
+			}
+
+			if current.code == "" {
+				continue
+			}
+		}
+	}()
+
+	return func(code string, exp time.Duration) {
+		if !codeDone {
+			if code == "" {
+				codeDone = true
+				close(codeCh)
+				codeWG.Wait()
+			} else {
+				codeCh <- codeAndExp{code, time.Now().Add(exp), exp}
 			}
 		}
 	}
