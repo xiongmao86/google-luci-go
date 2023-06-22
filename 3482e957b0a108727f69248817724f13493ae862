@@ -70,6 +70,30 @@
       },
       "revId": "3482e957b0a108727f69248817724f13493ae862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05fc0eec_ef2e07d3",
+        "filename": "config_service/internal/clients/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-22T22:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3864a2f0_3c2fb342",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 85
+      },
+      "revId": "3482e957b0a108727f69248817724f13493ae862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

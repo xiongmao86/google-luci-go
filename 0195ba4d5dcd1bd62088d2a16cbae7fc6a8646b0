@@ -22,6 +22,30 @@
       },
       "revId": "0195ba4d5dcd1bd62088d2a16cbae7fc6a8646b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5619cd3_322c4029",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-22T22:06:19Z",
+      "side": 1,
+      "message": "We don\u0027t have a mechanism to prevent users from putting binaries or other type of files into their config folder. Actually, there are already some users put non-config files e.g .py or .star files.",
+      "parentUuid": "234e9695_f015c51d",
+      "range": {
+        "startLine": 423,
+        "startChar": 159,
+        "endLine": 423,
+        "endChar": 160
+      },
+      "revId": "0195ba4d5dcd1bd62088d2a16cbae7fc6a8646b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
