@@ -46,6 +46,30 @@
       },
       "revId": "0195ba4d5dcd1bd62088d2a16cbae7fc6a8646b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39367653_b8d76733",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-22T22:23:22Z",
+      "side": 1,
+      "message": "py or star files still fall under the \"text/plain\". Storing binary sounds like an abuse but you are right we don\u0027t have a mechanism to prevent that yet. Omitting is fine. This header is anyway not useful until the UI starts to render configuration.",
+      "parentUuid": "e5619cd3_322c4029",
+      "range": {
+        "startLine": 423,
+        "startChar": 159,
+        "endLine": 423,
+        "endChar": 160
+      },
+      "revId": "0195ba4d5dcd1bd62088d2a16cbae7fc6a8646b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
