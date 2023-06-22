@@ -69,6 +69,24 @@
       "parentUuid": "c5599c7d_2b7c24cb",
       "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fcc5fa4_5cd491e1",
+        "filename": "bisection/frontend/ui/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-22T04:09:08Z",
+      "side": 1,
+      "message": "I am not quite familiar with frontend, but I think you can check for the current window.location.host?",
+      "parentUuid": "2fab9c90_d32f91f0",
+      "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
