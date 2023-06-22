@@ -16,6 +16,24 @@
       "message": "There are more fields in Task, e.g. status_details or summary_html that can be updated.\n\nShould you also try to update them here?",
       "revId": "f947f6766076ac2b1d2beab4ca6ddcd8a738eb88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7179f1_ff2ed978",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-22T17:21:38Z",
+      "side": 1,
+      "message": "Done. I updated the code to handle all fields.",
+      "parentUuid": "01ec36cc_d07e55b7",
+      "revId": "f947f6766076ac2b1d2beab4ca6ddcd8a738eb88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
