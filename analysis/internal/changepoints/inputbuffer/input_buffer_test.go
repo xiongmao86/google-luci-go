@@ -78,8 +78,12 @@ func TestEncodeAndDecode(t *testing.T) {
 			},
 		}
 
-		encoded := EncodeHistory(history)
-		decodedHistory, err := DecodeHistory(encoded)
+		hs := &HistorySerializer{}
+		encoded := hs.Encode(history)
+		decodedHistory := History{
+			Verdicts: make([]PositionVerdict, 0, 100),
+		}
+		err := hs.DecodeInto(&decodedHistory, encoded)
 		So(err, ShouldBeNil)
 		So(len(decodedHistory.Verdicts), ShouldEqual, 4)
 		So(decodedHistory, ShouldResemble, history)
@@ -115,8 +119,12 @@ func TestEncodeAndDecode(t *testing.T) {
 				},
 			}
 		}
-		encoded := EncodeHistory(history)
-		decodedHistory, err := DecodeHistory(encoded)
+		hs := &HistorySerializer{}
+		encoded := hs.Encode(history)
+		decodedHistory := History{
+			Verdicts: make([]PositionVerdict, 0, 2000),
+		}
+		err := hs.DecodeInto(&decodedHistory, encoded)
 		So(err, ShouldBeNil)
 		So(len(decodedHistory.Verdicts), ShouldEqual, 2000)
 		So(decodedHistory, ShouldResemble, history)
