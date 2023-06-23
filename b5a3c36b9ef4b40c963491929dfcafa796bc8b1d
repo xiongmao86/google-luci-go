@@ -16,6 +16,29 @@
       "message": "It was suggested in the design doc comment - https://screenshot.googleplex.com/6yvD4nHcEjkC4BX",
       "revId": "b5a3c36b9ef4b40c963491929dfcafa796bc8b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dda27f5_c62e8995",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-23T20:57:26Z",
+      "side": 1,
+      "message": "Since you\u0027ve changed the field name to make hash algo explicit, Do we still need this prefix? I think the suggestion in the doc is either to use explicit field name like what this CL has proposed or use a value format that indicates the hashing algo like the existing behavior. It sounds a bit redundant to do both.",
+      "range": {
+        "startLine": 418,
+        "startChar": 36,
+        "endLine": 418,
+        "endChar": 43
+      },
+      "revId": "b5a3c36b9ef4b40c963491929dfcafa796bc8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
