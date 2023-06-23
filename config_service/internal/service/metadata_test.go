@@ -51,10 +51,10 @@ func (srv *testConsumerServer) GetMetadata(context.Context, *emptypb.Empty) (*cf
 	return srv.sm, nil
 }
 
-func TestUpdateMetadata(t *testing.T) {
+func TestUpdateService(t *testing.T) {
 	t.Parallel()
 
-	Convey("Update Metadata", t, func() {
+	Convey("Update Service", t, func() {
 		ctx := testutil.SetupContext()
 		ctx = authtest.MockAuthConfig(ctx)
 
@@ -71,65 +71,88 @@ func TestUpdateMetadata(t *testing.T) {
 			},
 		}
 		srv.sm = serviceMetadata
-
+		serviceInfo := &cfgcommonpb.Service{
+			Id:              serviceName,
+			ServiceEndpoint: ts.Host,
+		}
 		testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
 			common.ServiceRegistryFilePath: &cfgcommonpb.ServicesCfg{
 				Services: []*cfgcommonpb.Service{
-					{
-						Id:              serviceName,
-						ServiceEndpoint: ts.Host,
-					},
+					serviceInfo,
 				},
 			},
 		})
 
 		Convey("First time update", func() {
-			metadataEntity := &model.ServiceMetadata{
-				ServiceName: serviceName,
+			service := &model.Service{
+				Name: serviceName,
 			}
-			So(datastore.Get(ctx, metadataEntity), ShouldErrLike, datastore.ErrNoSuchEntity)
-			So(UpdateMetadata(ctx), ShouldBeNil)
-			So(datastore.Get(ctx, metadataEntity), ShouldBeNil)
-			So(metadataEntity.Metadata, ShouldResembleProto, serviceMetadata)
-			So(metadataEntity.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
+			So(datastore.Get(ctx, service), ShouldErrLike, datastore.ErrNoSuchEntity)
+			So(Update(ctx), ShouldBeNil)
+			So(datastore.Get(ctx, service), ShouldBeNil)
+			So(service.Info, ShouldResembleProto, serviceInfo)
+			So(service.Metadata, ShouldResembleProto, serviceMetadata)
+			So(service.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
 		})
 
 		Convey("Update existing", func() {
-			So(UpdateMetadata(ctx), ShouldBeNil)
-			updated := &cfgcommonpb.ServiceMetadata{
-				ConfigPatterns: []*cfgcommonpb.ConfigPattern{
-					{ConfigSet: string(config.MustProjectSet("foo")), Path: "exact:bar.cfg"},
-					{ConfigSet: string(config.MustProjectSet("foo")), Path: "exact:baz.cfg"},
-				},
-			}
-			srv.sm = updated
-			So(UpdateMetadata(ctx), ShouldBeNil)
-			metadataEntity := &model.ServiceMetadata{
-				ServiceName: serviceName,
-			}
-			So(datastore.Get(ctx, metadataEntity), ShouldBeNil)
-			So(metadataEntity.Metadata, ShouldResembleProto, updated)
-			So(metadataEntity.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
+			So(Update(ctx), ShouldBeNil)
+			Convey("Info changed", func() {
+				updatedInfo := proto.Clone(serviceInfo).(*cfgcommonpb.Service)
+				updatedInfo.Owners = append(updatedInfo.Owners, "new-owner@example.com")
+				testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
+					common.ServiceRegistryFilePath: &cfgcommonpb.ServicesCfg{
+						Services: []*cfgcommonpb.Service{
+							updatedInfo,
+						},
+					},
+				})
+				So(Update(ctx), ShouldBeNil)
+				service := &model.Service{
+					Name: serviceName,
+				}
+				So(datastore.Get(ctx, service), ShouldBeNil)
+				So(service.Info, ShouldResembleProto, updatedInfo)
+				So(service.Metadata, ShouldResembleProto, serviceMetadata)
+				So(service.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
+			})
+			Convey("Metadata changed", func() {
+				updated := &cfgcommonpb.ServiceMetadata{
+					ConfigPatterns: []*cfgcommonpb.ConfigPattern{
+						{ConfigSet: string(config.MustProjectSet("foo")), Path: "exact:bar.cfg"},
+						{ConfigSet: string(config.MustProjectSet("foo")), Path: "exact:baz.cfg"},
+					},
+				}
+				srv.sm = updated
+				So(Update(ctx), ShouldBeNil)
+				service := &model.Service{
+					Name: serviceName,
+				}
+				So(datastore.Get(ctx, service), ShouldBeNil)
+				So(service.Info, ShouldResembleProto, serviceInfo)
+				So(service.Metadata, ShouldResembleProto, updated)
+				So(service.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
+			})
 		})
 
-		Convey("Skip update for same metadata", func() {
-			So(UpdateMetadata(ctx), ShouldBeNil)
-			metadataEntity := &model.ServiceMetadata{
-				ServiceName: serviceName,
+		Convey("Skip update if nothing changed", func() {
+			So(Update(ctx), ShouldBeNil)
+			service := &model.Service{
+				Name: serviceName,
 			}
-			So(datastore.Get(ctx, metadataEntity), ShouldBeNil)
-			prevUpdateTime := metadataEntity.UpdateTime
+			So(datastore.Get(ctx, service), ShouldBeNil)
+			prevUpdateTime := service.UpdateTime
 			tc := clock.Get(ctx).(testclock.TestClock)
 			tc.Add(1 * time.Hour)
-			So(UpdateMetadata(ctx), ShouldBeNil)
-			metadataEntity = &model.ServiceMetadata{
-				ServiceName: serviceName,
+			So(Update(ctx), ShouldBeNil)
+			service = &model.Service{
+				Name: serviceName,
 			}
-			So(datastore.Get(ctx, metadataEntity), ShouldBeNil)
-			So(metadataEntity.UpdateTime, ShouldEqual, prevUpdateTime)
+			So(datastore.Get(ctx, service), ShouldBeNil)
+			So(service.UpdateTime, ShouldEqual, prevUpdateTime)
 		})
 
-		Convey("Skip update for service without endpoint", func() {
+		Convey("Update Service without metadata", func() {
 			testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
 				common.ServiceRegistryFilePath: &cfgcommonpb.ServicesCfg{
 					Services: []*cfgcommonpb.Service{
@@ -139,16 +162,42 @@ func TestUpdateMetadata(t *testing.T) {
 					},
 				},
 			})
-			So(UpdateMetadata(ctx), ShouldBeNil)
-			metadataEntity := &model.ServiceMetadata{
-				ServiceName: serviceName,
+			So(Update(ctx), ShouldBeNil)
+			service := &model.Service{
+				Name: serviceName,
 			}
-			So(datastore.Get(ctx, metadataEntity), ShouldErrLike, datastore.ErrNoSuchEntity)
+			So(datastore.Get(ctx, service), ShouldBeNil)
+			So(service.Info, ShouldResembleProto, &cfgcommonpb.Service{
+				Id: serviceName,
+			})
+			So(service.Metadata, ShouldBeNil)
+			So(service.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
+			Convey("Update again", func() {
+				testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
+					common.ServiceRegistryFilePath: &cfgcommonpb.ServicesCfg{
+						Services: []*cfgcommonpb.Service{
+							{
+								Id:     serviceName,
+								Owners: []string{"owner@example.com"},
+							},
+						},
+					},
+				})
+				So(Update(ctx), ShouldBeNil)
+				service := &model.Service{
+					Name: serviceName,
+				}
+				So(datastore.Get(ctx, service), ShouldBeNil)
+				So(service.Info, ShouldResembleProto, &cfgcommonpb.Service{
+					Id:     serviceName,
+					Owners: []string{"owner@example.com"},
+				})
+			})
 		})
 
 		Convey("Delete Metadata entity for deleted service", func() {
-			So(UpdateMetadata(ctx), ShouldBeNil)
-			er, err := datastore.Exists(ctx, datastore.MakeKey(ctx, "ServiceMetadata", serviceName))
+			So(Update(ctx), ShouldBeNil)
+			er, err := datastore.Exists(ctx, datastore.MakeKey(ctx, model.ServiceKind, serviceName))
 			So(err, ShouldBeNil)
 			So(er.All(), ShouldBeTrue)
 			testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
@@ -156,8 +205,8 @@ func TestUpdateMetadata(t *testing.T) {
 					Services: []*cfgcommonpb.Service{}, // delete the existing Service
 				},
 			})
-			So(UpdateMetadata(ctx), ShouldBeNil)
-			er, err = datastore.Exists(ctx, datastore.MakeKey(ctx, "ServiceMetadata", serviceName))
+			So(Update(ctx), ShouldBeNil)
+			er, err = datastore.Exists(ctx, datastore.MakeKey(ctx, model.ServiceKind, serviceName))
 			So(err, ShouldBeNil)
 			So(er.Any(), ShouldBeFalse)
 		})
@@ -191,84 +240,93 @@ func TestUpdateMetadata(t *testing.T) {
 			}))
 			defer legacyTestSrv.Close()
 
+			serviceInfo := &cfgcommonpb.Service{
+				Id:          serviceName,
+				MetadataUrl: legacyTestSrv.URL,
+			}
 			testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
 				common.ServiceRegistryFilePath: &cfgcommonpb.ServicesCfg{
 					Services: []*cfgcommonpb.Service{
-						{
-							Id:          serviceName,
-							MetadataUrl: legacyTestSrv.URL,
-						},
+						serviceInfo,
 					},
 				},
 			})
 
 			Convey("First time update", func() {
-				metadataEntity := &model.ServiceMetadata{
-					ServiceName: serviceName,
+				service := &model.Service{
+					Name: serviceName,
 				}
-				So(datastore.Get(ctx, metadataEntity), ShouldErrLike, datastore.ErrNoSuchEntity)
-				So(UpdateMetadata(ctx), ShouldBeNil)
-				So(datastore.Get(ctx, metadataEntity), ShouldBeNil)
-				So(metadataEntity.LegacyMetadata, ShouldResembleProto, legacyMetadata)
-				So(metadataEntity.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
+				So(datastore.Get(ctx, service), ShouldErrLike, datastore.ErrNoSuchEntity)
+				So(Update(ctx), ShouldBeNil)
+				So(datastore.Get(ctx, service), ShouldBeNil)
+				So(service.Info, ShouldResembleProto, serviceInfo)
+				So(service.LegacyMetadata, ShouldResembleProto, legacyMetadata)
+				So(service.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
 			})
 
 			Convey("Update existing", func() {
-				So(UpdateMetadata(ctx), ShouldBeNil)
-				legacyMetadata = proto.Clone(legacyMetadata).(*cfgcommonpb.ServiceDynamicMetadata)
-				legacyMetadata.SupportsGzipCompression = false
-				So(UpdateMetadata(ctx), ShouldBeNil)
-				metadataEntity := &model.ServiceMetadata{
-					ServiceName: serviceName,
-				}
-				So(datastore.Get(ctx, metadataEntity), ShouldBeNil)
-				So(metadataEntity.LegacyMetadata, ShouldResembleProto, legacyMetadata)
-				So(metadataEntity.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
-			})
-
-			Convey("Skip update for same metadata", func() {
-				So(UpdateMetadata(ctx), ShouldBeNil)
-				metadataEntity := &model.ServiceMetadata{
-					ServiceName: serviceName,
-				}
-				So(datastore.Get(ctx, metadataEntity), ShouldBeNil)
-				prevUpdateTime := metadataEntity.UpdateTime
-				tc := clock.Get(ctx).(testclock.TestClock)
-				tc.Add(1 * time.Hour)
-				So(UpdateMetadata(ctx), ShouldBeNil)
-				metadataEntity = &model.ServiceMetadata{
-					ServiceName: serviceName,
-				}
-				So(datastore.Get(ctx, metadataEntity), ShouldBeNil)
-				So(metadataEntity.UpdateTime, ShouldEqual, prevUpdateTime)
+				So(Update(ctx), ShouldBeNil)
+				Convey("Service info changed", func() {
+					updatedInfo := proto.Clone(serviceInfo).(*cfgcommonpb.Service)
+					updatedInfo.Owners = append(updatedInfo.Owners, "new-owner@example.com")
+					testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
+						common.ServiceRegistryFilePath: &cfgcommonpb.ServicesCfg{
+							Services: []*cfgcommonpb.Service{
+								updatedInfo,
+							},
+						},
+					})
+					So(Update(ctx), ShouldBeNil)
+					service := &model.Service{
+						Name: serviceName,
+					}
+					So(datastore.Get(ctx, service), ShouldBeNil)
+					So(service.Info, ShouldResembleProto, updatedInfo)
+					So(service.LegacyMetadata, ShouldResembleProto, legacyMetadata)
+					So(service.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
+				})
+				Convey("Legacy metadata changed", func() {
+					legacyMetadata = proto.Clone(legacyMetadata).(*cfgcommonpb.ServiceDynamicMetadata)
+					legacyMetadata.SupportsGzipCompression = false
+					So(Update(ctx), ShouldBeNil)
+					service := &model.Service{
+						Name: serviceName,
+					}
+					So(datastore.Get(ctx, service), ShouldBeNil)
+					So(service.Info, ShouldResembleProto, serviceInfo)
+					So(service.LegacyMetadata, ShouldResembleProto, legacyMetadata)
+					So(service.UpdateTime, ShouldEqual, clock.Now(ctx).UTC())
+				})
 			})
 
 			Convey("Upgrade from legacy to new", func() {
-				So(UpdateMetadata(ctx), ShouldBeNil)
-				metadataEntity := &model.ServiceMetadata{
-					ServiceName: serviceName,
+				So(Update(ctx), ShouldBeNil)
+				service := &model.Service{
+					Name: serviceName,
 				}
-				So(datastore.Get(ctx, metadataEntity), ShouldBeNil)
-				So(metadataEntity.Metadata, ShouldBeNil)
-				So(metadataEntity.LegacyMetadata, ShouldNotBeNil)
+				So(datastore.Get(ctx, service), ShouldBeNil)
+				So(service.Info, ShouldResembleProto, serviceInfo)
+				So(service.Metadata, ShouldBeNil)
+				So(service.LegacyMetadata, ShouldNotBeNil)
 
+				newInfo := proto.Clone(serviceInfo).(*cfgcommonpb.Service)
+				newInfo.ServiceEndpoint = ts.Host
+				newInfo.MetadataUrl = ""
 				testutil.InjectSelfConfigs(ctx, map[string]proto.Message{
 					common.ServiceRegistryFilePath: &cfgcommonpb.ServicesCfg{
 						Services: []*cfgcommonpb.Service{
-							{
-								Id:              serviceName,
-								ServiceEndpoint: ts.Host,
-							},
+							newInfo,
 						},
 					},
 				})
-				So(UpdateMetadata(ctx), ShouldBeNil)
-				metadataEntity = &model.ServiceMetadata{
-					ServiceName: serviceName,
+				So(Update(ctx), ShouldBeNil)
+				service = &model.Service{
+					Name: serviceName,
 				}
-				So(datastore.Get(ctx, metadataEntity), ShouldBeNil)
-				So(metadataEntity.Metadata, ShouldNotBeNil)
-				So(metadataEntity.LegacyMetadata, ShouldBeNil)
+				So(datastore.Get(ctx, service), ShouldBeNil)
+				So(service.Info, ShouldResembleProto, newInfo)
+				So(service.Metadata, ShouldNotBeNil)
+				So(service.LegacyMetadata, ShouldBeNil)
 			})
 		})
 	})
