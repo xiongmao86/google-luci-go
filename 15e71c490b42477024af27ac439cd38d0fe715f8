@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cbd474_2633bcfb",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T05:16:42Z",
+      "side": 1,
+      "message": "Nits: NewWithCapacity",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "15e71c490b42477024af27ac439cd38d0fe715f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29eaff61_905a91be",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T05:16:42Z",
+      "side": 1,
+      "message": "Nits: Perhaps explicitly \"30,000 bytes\"",
+      "range": {
+        "startLine": 248,
+        "startChar": 55,
+        "endLine": 248,
+        "endChar": 61
+      },
+      "revId": "15e71c490b42477024af27ac439cd38d0fe715f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea6646a_6e7ad5cf",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T05:16:42Z",
+      "side": 1,
+      "message": "I am not clear what \"the user\" here refer to?",
+      "range": {
+        "startLine": 250,
+        "startChar": 35,
+        "endLine": 250,
+        "endChar": 43
+      },
+      "revId": "15e71c490b42477024af27ac439cd38d0fe715f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
