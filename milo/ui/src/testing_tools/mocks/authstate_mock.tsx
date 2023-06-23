@@ -13,8 +13,11 @@
 // limitations under the License.
 
 import fetchMock from 'fetch-mock-jest';
+import { useCallback } from 'react';
+import { useLatest } from 'react-use';
 
 import { AuthState } from '@/common/api/auth_state';
+import { AuthStateContext } from '@/common/components/auth_state_provider';
 
 export const createMockAuthState = (): AuthState => {
   return {
@@ -22,12 +25,28 @@ export const createMockAuthState = (): AuthState => {
     email: 'user@example.com',
     picture: '',
     accessToken: 'token_text_access',
-    accessTokenExpiry: 1648105586,
     idToken: 'token_text',
-    idTokenExpiry: 1648105586,
   };
 };
 
 export const mockFetchAuthState = () => {
   fetchMock.get('/auth/openid/state', createMockAuthState());
+};
+
+interface props {
+  value?: AuthState;
+  children: React.ReactElement;
+}
+export const FakeAuthStateProvider = ({ value, children }: props) => {
+  if (!value) {
+    value = createMockAuthState();
+  }
+  const valueRef = useLatest(value);
+  const getAuthState = useCallback(() => valueRef.current, [value.identity]);
+
+  return (
+    <AuthStateContext.Provider value={getAuthState}>
+      {children}
+    </AuthStateContext.Provider>
+  );
 };
