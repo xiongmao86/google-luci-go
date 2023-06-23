@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2cb432_f4ed66a2",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T06:03:54Z",
+      "side": 1,
+      "message": "I didn\u0027t realize that this will change the cap.\n\nPerhaps it worths specifically mentioning it here, or even better, write a unit test?",
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29021734_05331d9f",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T06:03:54Z",
+      "side": 1,
+      "message": "Isn\u0027t it coldBufferCapacity+hotBufferCapacity+10?",
+      "range": {
+        "startLine": 160,
+        "startChar": 33,
+        "endLine": 160,
+        "endChar": 58
+      },
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1935c0cf_37c89680",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T06:03:54Z",
+      "side": 1,
+      "message": "Nits: len(verdicts) ?",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 34
+      },
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ff110e_008e7ba5",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T06:03:54Z",
+      "side": 1,
+      "message": "`MergeBuffer()` will create new slice. Perhaps we should do it in-place instead?",
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc329efb_90a14a96",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T06:03:54Z",
+      "side": 1,
+      "message": "What is the reason behind this line change? It does not allocate anything here, doesn\u0027t it?",
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
