@@ -247,11 +247,11 @@ func TestImportConfigSet(t *testing.T) {
 				expectedContent0, err := gzipCompress([]byte(""))
 				So(err, ShouldBeNil)
 				So(files[0], ShouldResemble, &model.File{
-					Path:        "empty_file",
-					Revision:    revKey,
-					CreateTime:  datastore.RoundTime(clock.Now(ctx).UTC()),
-					Content:     expectedContent0,
-					ContentHash: "sha256:" + hex.EncodeToString(expectedSha256[:]),
+					Path:          "empty_file",
+					Revision:      revKey,
+					CreateTime:    datastore.RoundTime(clock.Now(ctx).UTC()),
+					Content:       expectedContent0,
+					ContentSha256: "sha256:" + hex.EncodeToString(expectedSha256[:]),
 				})
 				So(files[1].Location, ShouldResembleProto, &cfgcommonpb.Location{
 					Location: &cfgcommonpb.Location_GitilesLocation{
@@ -267,11 +267,11 @@ func TestImportConfigSet(t *testing.T) {
 				expectedContent1, err := gzipCompress([]byte("file1 content"))
 				So(err, ShouldBeNil)
 				So(files[1], ShouldResemble, &model.File{
-					Path:        "file1",
-					Revision:    revKey,
-					CreateTime:  datastore.RoundTime(clock.Now(ctx).UTC()),
-					Content:     expectedContent1,
-					ContentHash: "sha256:" + hex.EncodeToString(expectedSha256[:]),
+					Path:          "file1",
+					Revision:      revKey,
+					CreateTime:    datastore.RoundTime(clock.Now(ctx).UTC()),
+					Content:       expectedContent1,
+					ContentSha256: "sha256:" + hex.EncodeToString(expectedSha256[:]),
 				})
 				So(files[2].Location, ShouldResembleProto, &cfgcommonpb.Location{
 					Location: &cfgcommonpb.Location_GitilesLocation{
@@ -287,11 +287,11 @@ func TestImportConfigSet(t *testing.T) {
 				expectedContent2, err := gzipCompress([]byte("file2 content"))
 				So(err, ShouldBeNil)
 				So(files[2], ShouldResemble, &model.File{
-					Path:        "sub_dir/file2",
-					Revision:    revKey,
-					CreateTime:  datastore.RoundTime(clock.Now(ctx).UTC()),
-					Content:     expectedContent2,
-					ContentHash: "sha256:" + hex.EncodeToString(expectedSha256[:]),
+					Path:          "sub_dir/file2",
+					Revision:      revKey,
+					CreateTime:    datastore.RoundTime(clock.Now(ctx).UTC()),
+					Content:       expectedContent2,
+					ContentSha256: "sha256:" + hex.EncodeToString(expectedSha256[:]),
 				})
 
 				So(attempt.Revision.Location, ShouldResembleProto, &cfgcommonpb.Location{
