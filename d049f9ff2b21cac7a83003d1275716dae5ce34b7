@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90cecfff_e3fbfbb0",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-23T23:02:14Z",
+      "side": 1,
+      "message": "nit: Could we rename to Content~Sha~SHA256 since SHA is an acronym ?",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 14
+      },
+      "revId": "d049f9ff2b21cac7a83003d1275716dae5ce34b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138aceac_7e9d2a67",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-23T23:02:14Z",
+      "side": 1,
+      "message": "SHA256",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 11
+      },
+      "revId": "d049f9ff2b21cac7a83003d1275716dae5ce34b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
