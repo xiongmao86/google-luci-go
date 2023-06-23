@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc83897a_f3eb690a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T00:18:17Z",
+      "side": 1,
+      "message": "Perhaps it helps to verify it on dev that things works correctly",
+      "revId": "c35e0db16ff4e4e221b00c85542f5a042147f1da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64ff70f9_1099524c",
         "filename": "bisection/frontend/ui/App.tsx",
         "patchSetId": 4
