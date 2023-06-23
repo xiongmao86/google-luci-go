@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7686636c_791d7c3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T07:12:12Z",
+      "side": 1,
+      "message": "I am happy for this CL to land when the comments are addressed, so +1 the CL to unblock you as I don\u0027t work on Monday.",
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd2cb432_f4ed66a2",
