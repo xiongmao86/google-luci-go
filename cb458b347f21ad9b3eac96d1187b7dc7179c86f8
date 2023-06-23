@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b21923c_98675062",
+        "filename": "config_service/internal/acl/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-23T02:16:00Z",
+      "side": 1,
+      "message": "It seems for all service access checking, this CL forgets to check the [service.access field](https://chrome-internal.googlesource.com/infradata/config/+/16297c8b28ebf3ae6375e733012b750cc18d91d9/configs/luci-config/services.cfg#51), like what the Py [does](https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/config_service/acl.py;l\u003d243;drc\u003dc25cb9c774ac8f7b140ef7c5758eb7bbbb745a1c)",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "cb458b347f21ad9b3eac96d1187b7dc7179c86f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
