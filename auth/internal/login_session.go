@@ -39,6 +39,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/terminal"
 	"go.chromium.org/luci/grpc/prpc"
+
+	"github.com/xo/terminfo"
 )
 
 var spinnerChars = []rune("⣾⣽⣻⢿⡿⣟⣯⣷")
@@ -149,7 +151,6 @@ func (p *loginSessionTokenProvider) MintToken(ctx context.Context, base *Token) 
 		session.LoginFlowUrl,
 	)
 
-	// Start a goroutine that renders the most recent confirmation code.
 	animationCtrl := startAnimation(ctx)
 	defer animationCtrl("", 0)
 	animationCtrl(session.ConfirmationCode, session.ConfirmationCodeRefresh.AsDuration())
@@ -235,6 +236,195 @@ func deriveCodeChallenge(codeVerifier string) string {
 	return base64.RawURLEncoding.EncodeToString(codeVerifierS256[:])
 }
 
+type codeAndExp struct {
+	code string        // the code itself
+	exp  time.Time     // moment it expires
+	life time.Duration // its lifetime when we got it
+}
+
+type animator interface {
+	setup()
+	loop(context.Context)
+	post() func(string, time.Duration)
+}
+
+type codeLoader struct {
+	ch   chan (codeAndExp)
+	wg   sync.WaitGroup
+	done bool
+
+	current  codeAndExp
+	prevCode string
+}
+
+type dumbTerminal struct {
+	codeLoader
+}
+
+func (dt *dumbTerminal) setup() {
+	dt.ch = make(chan codeAndExp)
+	dt.done = false
+	dt.wg = sync.WaitGroup{}
+	dt.prevCode = ""
+	fmt.Printf("When asked, use this confirmation code (it refreshes with time):\n\n")
+}
+
+func (dt *dumbTerminal) loop(ctx context.Context) {
+	dt.current = codeAndExp{}
+	dt.wg.Add(1)
+	defer dt.wg.Done()
+loop:
+	for {
+		select {
+		case code, ok := <-dt.ch:
+			if !ok {
+				break loop
+			}
+			dt.current = code
+			if dt.current.code != dt.prevCode {
+				fmt.Printf("%s\r", dt.current.code)
+				dt.prevCode = dt.current.code
+			}
+		case res := <-clock.After(ctx, 100*time.Millisecond):
+			if res.Err != nil {
+				break loop
+			}
+		}
+
+		// Wait until we get the first confirmation code before rendering
+		// anything. This should be fast, since we already know it by the time
+		// the goroutine starts, so we just wait for local goroutines to
+		// "synchronize".
+		if dt.current.code == "" {
+			continue
+		}
+	}
+	// Redraw the last line replacing the spinner with "Done".
+	fmt.Printf("\nWaiting for the login flow to complete in the browser. Done!\n")
+}
+
+func (dt *dumbTerminal) post() func(string, time.Duration) {
+	return func(code string, exp time.Duration) {
+		if !dt.done {
+			if code == "" {
+				dt.done = true
+				close(dt.ch)
+				dt.wg.Wait()
+			} else {
+				dt.ch <- codeAndExp{code, time.Now().Add(exp), exp}
+			}
+		}
+	}
+}
+
+type smartTerminal struct {
+	codeLoader
+
+	up   func(int)
+	down func(int)
+	line func(string, ...any)
+
+	round int
+}
+
+func (st *smartTerminal) setup() {
+	st.ch = make(chan codeAndExp)
+	st.done = false
+	st.wg = sync.WaitGroup{}
+
+	// allocate lines we'll keep overriding in the loop
+	// ESC code sequence helpers.
+	fmt.Printf("\n\n\n\n")
+	st.down = func(lines int) { fmt.Printf("\033[%dB", lines) }
+	st.up = func(lines int) { fmt.Printf("\033[%dA", lines) }
+	st.line = func(msg string, args ...any) { fmt.Printf("\r\033[2K"+msg+"\n", args...) }
+
+	st.prevCode = ""
+
+	fmt.Printf("When asked, use this confirmation code (it refreshes with time):\n\n")
+}
+
+func (st *smartTerminal) loop(ctx context.Context) {
+	st.current = codeAndExp{}
+	st.round = 0
+	st.wg.Add(1)
+	defer st.wg.Done()
+loop:
+	for {
+		select {
+		case code, ok := <-st.ch:
+			if !ok {
+				break loop
+			}
+			st.current = code
+			if st.current.code != st.prevCode {
+				st.up(4)
+				st.line("%s", st.current.code)
+				st.down(3)
+				st.prevCode = st.current.code
+			}
+		case res := <-clock.After(ctx, 100*time.Millisecond):
+			if res.Err != nil {
+				break loop
+			}
+		}
+
+		// Wait until we get the first confirmation code before rendering
+		// anything. This should be fast, since we already know it by the time
+		// the goroutine starts, so we just wait for local goroutines to
+		// "synchronize".
+		if st.current.code == "" {
+			continue
+		}
+
+		spinner := string(spinnerChars[st.round%len(spinnerChars)])
+		st.round += 1
+
+		// Calculate a portion of code's lifetime left.
+		ratio := float32(time.Until(st.current.exp).Seconds() / st.current.life.Seconds())
+
+		// Convert it into a number of progress bar characters to print.
+		total := len(st.current.code)
+		filled := int(ratio*float32(total)) + 1
+		if filled < 0 {
+			filled = 0
+		} else if filled > total {
+			filled = total
+		}
+
+		// Redraw everything but code.
+		st.up(3)
+		st.line("%s%s", strings.Repeat("─", filled), strings.Repeat(" ", total-filled))
+		st.line("")
+		st.line("Waiting for the login flow to complete in the browser %s", spinner)
+	}
+	// Redraw the last line replacing the spinner with "Done".
+	st.up(1)
+	st.line("Waiting for the login flow to complete in the browser. Done!\n")
+}
+
+func (st *smartTerminal) post() func(string, time.Duration) {
+	return func(code string, exp time.Duration) {
+		if !st.done {
+			if code == "" {
+				st.done = true
+				close(st.ch)
+				st.wg.Wait()
+			} else {
+				st.ch <- codeAndExp{code, time.Now().Add(exp), exp}
+			}
+		}
+	}
+}
+
+func dumbAnimator() animator {
+	return &dumbTerminal{}
+}
+
+func smartAnimator() animator {
+	return &smartTerminal{}
+}
+
 // startAnimation starts background rendering of the most recent confirmation
 // code (plus some cute spinner animation).
 //
@@ -242,98 +432,23 @@ func deriveCodeChallenge(codeVerifier string) string {
 // a non-empty string would replace the confirmation code. Passing it an empty
 // string would stop the animation.
 func startAnimation(ctx context.Context) (ctrl func(string, time.Duration)) {
-	type codeAndExp struct {
-		code string        // the code itself
-		exp  time.Time     // moment it expires
-		life time.Duration // its lifetime when we got it
+	a := dumbAnimator()
+	if !isDumb() {
+		a = smartAnimator()
 	}
-
-	spinCh := make(chan codeAndExp)
-	spinDone := false
-
-	spinWG := sync.WaitGroup{}
-	spinWG.Add(1)
-
-	prevCode := ""
-
-	fmt.Printf("When asked, use this confirmation code (it refreshes with time):\n\n")
-	fmt.Printf("\n\n\n\n") // allocate lines we'll keep overriding in the loop
-
-	// ESC code sequence helpers.
-	down := func(lines int) { fmt.Printf("\033[%dB", lines) }
-	up := func(lines int) { fmt.Printf("\033[%dA", lines) }
-	line := func(msg string, args ...any) { fmt.Printf("\r\033[2K"+msg+"\n", args...) }
+	a.setup()
 
 	go func() {
-		defer spinWG.Done()
-
-		current := codeAndExp{}
-		round := 0
-
-	loop:
-		for {
-			select {
-			case code, ok := <-spinCh:
-				if !ok {
-					break loop
-				}
-				current = code
-				if current.code != prevCode {
-					up(4)
-					line("%s", current.code)
-					down(3)
-					prevCode = current.code
-				}
-			case res := <-clock.After(ctx, 100*time.Millisecond):
-				if res.Err != nil {
-					break loop
-				}
-			}
-
-			// Wait until we get the first confirmation code before rendering
-			// anything. This should be fast, since we already know it by the time
-			// the goroutine starts, so we just wait for local goroutines to
-			// "synchronize".
-			if current.code == "" {
-				continue
-			}
-
-			spinner := string(spinnerChars[round%len(spinnerChars)])
-			round += 1
-
-			// Calculate a portion of code's lifetime left.
-			ratio := float32(time.Until(current.exp).Seconds() / current.life.Seconds())
-
-			// Convert it into a number of progress bar characters to print.
-			total := len(current.code)
-			filled := int(ratio*float32(total)) + 1
-			if filled < 0 {
-				filled = 0
-			} else if filled > total {
-				filled = total
-			}
-
-			// Redraw everything but code.
-			up(3)
-			line("%s%s", strings.Repeat("─", filled), strings.Repeat(" ", total-filled))
-			line("")
-			line("Waiting for the login flow to complete in the browser %s", spinner)
-		}
-
-		// Redraw the last line replacing the spinner with "Done".
-		up(1)
-		line("Waiting for the login flow to complete in the browser. Done!\n")
+		a.loop(ctx)
 	}()
+	return a.post()
+}
 
-	return func(code string, exp time.Duration) {
-		if !spinDone {
-			if code == "" {
-				spinDone = true
-				close(spinCh)
-				spinWG.Wait()
-			} else {
-				spinCh <- codeAndExp{code, time.Now().Add(exp), exp}
-			}
-		}
+func isDumb() bool {
+	ti, err := terminfo.LoadFromEnv()
+	if err != nil {
+		fmt.Printf("Error: %s, couldn't load terminal info from terminfo/", err.Error())
+		return true
 	}
+	return ti.Strings[terminfo.CursorDown] == nil || ti.Strings[terminfo.CursorUp] == nil
 }
