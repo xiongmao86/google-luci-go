@@ -309,6 +309,12 @@ func TestValidateCreateInvocationRequest(t *testing.T) {
 			So(err, ShouldErrLike, `source_spec: sources: gitiles_commit: host: unspecified`)
 		})
 
+		Convey(`invalid baseline`, func() {
+			request.Invocation.BaselineId = "try/linux-rel"
+			err := validateCreateInvocationRequest(request, now, addedInvs)
+			So(err, ShouldErrLike, `invocation.baseline_id: does not match`)
+		})
+
 		Convey(`invalid properties`, func() {
 			request.Invocation.Properties = &structpb.Struct{
 				Fields: map[string]*structpb.Value{
