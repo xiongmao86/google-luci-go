@@ -188,6 +188,25 @@ func TestValidateUpdateInvocationRequest(t *testing.T) {
 				So(err, ShouldErrLike, `invocation: source_spec: sources: gitiles_commit: host: unspecified`)
 			})
 		})
+		Convey(`baseline_id`, func() {
+			request.UpdateMask.Paths = []string{"baseline_id"}
+
+			Convey(`valid`, func() {
+				request.Invocation.BaselineId = "try:linux-rel"
+				err := validateUpdateInvocationRequest(request, now)
+				So(err, ShouldBeNil)
+			})
+			Convey(`empty`, func() {
+				request.Invocation.BaselineId = ""
+				err := validateUpdateInvocationRequest(request, now)
+				So(err, ShouldErrLike, `invocation: baseline_id: unspecified`)
+			})
+			Convey(`invalid`, func() {
+				request.Invocation.BaselineId = "try/linux-rel"
+				err := validateUpdateInvocationRequest(request, now)
+				So(err, ShouldErrLike, `invocation: baseline_id: does not match`)
+			})
+		})
 	})
 }
 

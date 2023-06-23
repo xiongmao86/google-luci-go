@@ -135,6 +135,12 @@ func validateCreateInvocationRequest(req *pb.CreateInvocationRequest, now time.T
 		return errors.Annotate(err, "source_spec").Err()
 	}
 
+	if inv.GetBaselineId() != "" {
+		if err := pbutil.ValidateBaselineID(inv.GetBaselineId()); err != nil {
+			return errors.Annotate(err, "invocation.baseline_id").Err()
+		}
+	}
+
 	if err := pbutil.ValidateProperties(req.Invocation.GetProperties()); err != nil {
 		return errors.Annotate(err, "properties").Err()
 	}
