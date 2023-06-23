@@ -74,6 +74,30 @@
       },
       "revId": "0f443cc22fad9ca590c8b7cbe6afbb2dd26c3033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05afa61f_41a1a8c4",
+        "filename": "config_service/internal/service/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-23T20:59:20Z",
+      "side": 1,
+      "message": "oops... this is certainly a bug. fixed.",
+      "parentUuid": "d6e78fd7_ebe88a03",
+      "range": {
+        "startLine": 220,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 23
+      },
+      "revId": "0f443cc22fad9ca590c8b7cbe6afbb2dd26c3033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
