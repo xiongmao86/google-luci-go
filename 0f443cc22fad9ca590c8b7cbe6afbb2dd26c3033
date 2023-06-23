@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "530a3d32_1d759982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-23T17:16:22Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "0f443cc22fad9ca590c8b7cbe6afbb2dd26c3033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47219739_8c816e50",
+        "filename": "config_service/internal/service/metadata_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-23T17:16:22Z",
+      "side": 1,
+      "message": "I will rename the file before submission for easier review because if I rename now, Gerrit will treat it as delete and add a new file instead of rename and update (maybe the diff is too large for this test).",
+      "revId": "0f443cc22fad9ca590c8b7cbe6afbb2dd26c3033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
