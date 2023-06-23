@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e89c45_018ce85b",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-23T21:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a491f69_8b0c54c7",
+      "revId": "e71eb7d34119bfc9df0c7cff3918a2d641a8c66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4afd17b8_6f70021a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94850b1f_e75a9fd1",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-23T21:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4afd17b8_6f70021a",
+      "revId": "e71eb7d34119bfc9df0c7cff3918a2d641a8c66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6769d5b_c7213748",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-23T00:07:11Z",
       "side": 1,
       "message": "I think it\u0027s easier to understand if you De Morgan this to remove the boolean negation.",
+      "revId": "e71eb7d34119bfc9df0c7cff3918a2d641a8c66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2774563_b917e06f",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-23T21:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6769d5b_c7213748",
       "revId": "e71eb7d34119bfc9df0c7cff3918a2d641a8c66e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
