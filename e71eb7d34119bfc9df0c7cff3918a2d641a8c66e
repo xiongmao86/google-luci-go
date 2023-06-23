@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a491f69_8b0c54c7",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-23T00:07:11Z",
+      "side": 1,
+      "message": "I think this way of \"surgically implanting\" conditional blocks will make maintenance a headache.  It may be cleaner to factor out the relevant logic into helper types and interfaces.\n\nexample (illustrative only):\n\n```\ntype animator interface {\n  setup()\n  loop()\n  post()\n}\n\nfunc startAnimation() {\n  a :\u003d dumbAnimator()\n  if !isDumb{\n    a \u003d smartAnimator()\n  }\n  a.setup()\n  loop {\n    a.loop()\n  }\n  a.post()\n}\n```",
+      "revId": "e71eb7d34119bfc9df0c7cff3918a2d641a8c66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afd17b8_6f70021a",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-23T00:07:11Z",
+      "side": 1,
+      "message": "I think you should default to something (and maybe log the error).\n\nTheoretically, you should default to dumb, although practically many \"modern\" applications default to not dumb, on the assumption that a user who doesn\u0027t know what the error means is using a smart terminal, and a user using a dumb terminal knows what the error means and how to fix it.",
+      "revId": "e71eb7d34119bfc9df0c7cff3918a2d641a8c66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6769d5b_c7213748",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-23T00:07:11Z",
+      "side": 1,
+      "message": "I think it\u0027s easier to understand if you De Morgan this to remove the boolean negation.",
+      "revId": "e71eb7d34119bfc9df0c7cff3918a2d641a8c66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
