@@ -70,6 +70,7 @@ const idbMockStore = new Map();
 Object.defineProperty(self, 'crypto', {
   value: {
     subtle: crypto.webcrypto.subtle,
+    getRandomValues: (arr: any) => crypto.randomBytes(arr.length),
   },
 });
 
