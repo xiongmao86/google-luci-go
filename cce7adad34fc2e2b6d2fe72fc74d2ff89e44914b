@@ -105,6 +105,24 @@
       "parentUuid": "4fcc5fa4_5cd491e1",
       "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf27ec3_6431cf5f",
+        "filename": "bisection/frontend/ui/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T00:17:11Z",
+      "side": 1,
+      "message": "I saw you already check for `window.location.host` in the new patch. I actually don\u0027t follow the bit about \"The logic might break if the host change\". Would you mind explaining more?",
+      "parentUuid": "665dfb88_8dd37d50",
+      "revId": "cce7adad34fc2e2b6d2fe72fc74d2ff89e44914b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

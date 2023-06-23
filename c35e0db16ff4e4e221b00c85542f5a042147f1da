@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ff70f9_1099524c",
+        "filename": "bisection/frontend/ui/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-23T00:17:11Z",
+      "side": 1,
+      "message": "Nits: single quote (\u0027luci-bisection.appspot.com\u0027)",
+      "range": {
+        "startLine": 36,
+        "startChar": 42,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "c35e0db16ff4e4e221b00c85542f5a042147f1da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
