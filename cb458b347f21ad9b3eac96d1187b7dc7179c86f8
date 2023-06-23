@@ -22,6 +22,30 @@
       },
       "revId": "cb458b347f21ad9b3eac96d1187b7dc7179c86f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7241e86c_42b5ad79",
+        "filename": "config_service/internal/acl/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-23T16:49:46Z",
+      "side": 1,
+      "message": "Ah good catch. I totally missed that. Okay if I do it in a follow up CL? I have another CL that can make this check a bit easier.",
+      "parentUuid": "8b21923c_98675062",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "cb458b347f21ad9b3eac96d1187b7dc7179c86f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
