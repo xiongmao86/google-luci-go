@@ -41,13 +41,16 @@ import (
 	"go.chromium.org/luci/config_service/internal/model"
 )
 
-func UpdateMetadata(ctx context.Context) error {
+// Update updates the `Service` entities for all registered services.
+//
+// Also deletes the entities for un-registered services.
+func Update(ctx context.Context) error {
 	servicesCfg := &cfgcommonpb.ServicesCfg{}
 	if err := common.LoadSelfConfig(ctx, common.ServiceRegistryFilePath, servicesCfg); err != nil {
 		return fmt.Errorf("failed to load %s. Reason: %w", common.ServiceRegistryFilePath, err)
 	}
 
-	toDelete, err := computeServiceMetadataToDelete(ctx, servicesCfg)
+	toDelete, err := computeServicesToDelete(ctx, servicesCfg)
 	if err != nil {
 		return err
 	}
@@ -56,18 +59,16 @@ func UpdateMetadata(ctx context.Context) error {
 	var errorsMu sync.Mutex
 	perr := parallel.WorkPool(8, func(workC chan<- func() error) {
 		for _, srv := range servicesCfg.GetServices() {
-			if srv.GetServiceEndpoint() != "" || srv.GetMetadataUrl() != "" {
-				srv := srv
-				workC <- func() error {
-					ctx = logging.SetField(ctx, "service", srv.GetId())
-					if err := updateServiceMetadata(ctx, srv); err != nil {
-						errorsMu.Lock()
-						errs = append(errs, err)
-						errorsMu.Unlock()
-						logging.Errorf(ctx, "failed to update service metadata. Reason: %s", err)
-					}
-					return nil
+			srv := srv
+			workC <- func() error {
+				ctx = logging.SetField(ctx, "service", srv.GetId())
+				if err := updateService(ctx, srv); err != nil {
+					errorsMu.Lock()
+					errs = append(errs, err)
+					errorsMu.Unlock()
+					logging.Errorf(ctx, "failed to update service %s. Reason: %s", srv.GetId(), err)
 				}
+				return nil
 			}
 		}
 
@@ -78,7 +79,8 @@ func UpdateMetadata(ctx context.Context) error {
 					services[i] = key.StringID()
 				}
 				if err := datastore.Delete(ctx, toDelete); err != nil {
-					return fmt.Errorf("failed to delete ServiceMetadata for deleted service(s) [%s]: %w", strings.Join(services, ", "), err)
+					errs = append(errs, fmt.Errorf("failed to delete ServiceMetadata for deleted service(s) [%s]: %w", strings.Join(services, ", "), err))
+					return nil
 				}
 				logging.Infof(ctx, "successfully deleted ServiceMetadata for deleted service(s): [%s]", strings.Join(services, ", "))
 				return nil
@@ -92,10 +94,10 @@ func UpdateMetadata(ctx context.Context) error {
 	return errors.Join(errs...)
 }
 
-func computeServiceMetadataToDelete(ctx context.Context, servicesCfg *cfgcommonpb.ServicesCfg) ([]*datastore.Key, error) {
+func computeServicesToDelete(ctx context.Context, servicesCfg *cfgcommonpb.ServicesCfg) ([]*datastore.Key, error) {
 	var keys []*datastore.Key
-	if err := datastore.GetAll(ctx, datastore.NewQuery("ServiceMetadata").KeysOnly(true), &keys); err != nil {
-		return nil, fmt.Errorf("failed to query all service metadata keys: %w", err)
+	if err := datastore.GetAll(ctx, datastore.NewQuery(model.ServiceKind).KeysOnly(true), &keys); err != nil {
+		return nil, fmt.Errorf("failed to query all service keys: %w", err)
 	}
 	currentServices := stringset.New(len(servicesCfg.GetServices()))
 	for _, srv := range servicesCfg.GetServices() {
@@ -110,33 +112,33 @@ func computeServiceMetadataToDelete(ctx context.Context, servicesCfg *cfgcommonp
 	return toDelete, nil
 }
 
-func updateServiceMetadata(ctx context.Context, srv *cfgcommonpb.Service) error {
+func updateService(ctx context.Context, info *cfgcommonpb.Service) error {
 	eg, ectx := errgroup.WithContext(ctx)
 	var metadataFromService *cfgcommonpb.ServiceMetadata
 	var legacyMetadataFromService *cfgcommonpb.ServiceDynamicMetadata
 	switch {
-	case srv.GetServiceEndpoint() != "":
+	case info.GetServiceEndpoint() != "":
 		eg.Go(func() (err error) {
-			metadataFromService, err = fetchMetadata(ctx, srv.GetServiceEndpoint())
+			metadataFromService, err = fetchMetadata(ctx, info.GetServiceEndpoint())
 			return err
 		})
-	case srv.GetMetadataUrl() != "":
+	case info.GetMetadataUrl() != "":
 		eg.Go(func() (err error) {
-			legacyMetadataFromService, err = fetchLegacyMetadata(ctx, srv.GetMetadataUrl(), srv.GetJwtAuth().GetAudience())
+			legacyMetadataFromService, err = fetchLegacyMetadata(ctx, info.GetMetadataUrl(), info.GetJwtAuth().GetAudience())
 			return err
 		})
 	default:
 		panic(errors.New("impossible; must provide either service_endpoint or metadata_url"))
 	}
 
-	metadataEntity := &model.ServiceMetadata{
-		ServiceName: srv.GetId(),
+	service := &model.Service{
+		Name: info.GetId(),
 	}
 	eg.Go(func() error {
-		switch err := datastore.Get(ectx, metadataEntity); err {
+		switch err := datastore.Get(ectx, service); err {
 		case datastore.ErrNoSuchEntity:
-			// Expect entity missing for the first time updating service metadata.
-			logging.Warningf(ectx, "missing ServiceMetadata datastore entity for %q. This is common for first time updating service metadata")
+			// Expect entity missing for the first time updating service.
+			logging.Warningf(ectx, "missing Service datastore entity for %q. This is common for first time updating service")
 			return nil
 		default:
 			return err
@@ -146,18 +148,19 @@ func updateServiceMetadata(ctx context.Context, srv *cfgcommonpb.Service) error 
 		return err
 	}
 
-	if skipUpdate(ctx, metadataEntity, metadataFromService, legacyMetadataFromService) {
-		logging.Infof(ctx, "skip updating service metadata as LUCI Config already has the latest")
+	if skipUpdate(ctx, service, info, metadataFromService, legacyMetadataFromService) {
+		logging.Infof(ctx, "skip updating service as LUCI Config already has the latest")
 		return nil
 	}
 
-	metadataEntity.Metadata = metadataFromService
-	metadataEntity.LegacyMetadata = legacyMetadataFromService
-	metadataEntity.UpdateTime = clock.Now(ctx).UTC()
-	if err := datastore.Put(ctx, metadataEntity); err != nil {
+	service.Info = info
+	service.Metadata = metadataFromService
+	service.LegacyMetadata = legacyMetadataFromService
+	service.UpdateTime = clock.Now(ctx).UTC()
+	if err := datastore.Put(ctx, service); err != nil {
 		return err
 	}
-	logging.Infof(ctx, "successfully updated service metadata")
+	logging.Infof(ctx, "successfully updated service")
 	return nil
 }
 
@@ -210,16 +213,17 @@ func fetchLegacyMetadata(ctx context.Context, metadataURL string, jwtAud string)
 	}
 }
 
-func skipUpdate(ctx context.Context, metadataEntity *model.ServiceMetadata, metadata *cfgcommonpb.ServiceMetadata, legacyMetadata *cfgcommonpb.ServiceDynamicMetadata) bool {
+func skipUpdate(ctx context.Context, service *model.Service, info *cfgcommonpb.Service, metadata *cfgcommonpb.ServiceMetadata, legacyMetadata *cfgcommonpb.ServiceDynamicMetadata) bool {
 	switch {
-	case metadataEntity == nil:
+	case service == nil:
 		panic(errors.New("nil metadataEntity"))
+	case !proto.Equal(service.Info, info):
+		return false
 	case metadata != nil:
-		return proto.Equal(metadataEntity.Metadata, metadata)
+		return proto.Equal(service.Metadata, metadata)
 	case legacyMetadata != nil:
-		return proto.Equal(metadataEntity.LegacyMetadata, legacyMetadata)
+		return proto.Equal(service.LegacyMetadata, legacyMetadata)
 	default:
-		logging.Warningf(ctx, "FIXME: both metadata and legacy metadata are nil")
 		return false
 	}
 }
