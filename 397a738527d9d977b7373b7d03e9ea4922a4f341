@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c22488e_3da1a6d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-23T05:31:58Z",
+      "side": 1,
+      "message": "I found a number of other bugs, fixes included.",
+      "revId": "397a738527d9d977b7373b7d03e9ea4922a4f341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aec6b9f3_bd70421a",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-06-23T05:16:42Z",
       "side": 1,
       "message": "span.Compress will make a new slice https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/span/compression.go;l\u003d84, which may need to be garbage-collected. I wonder whether it worth it to explicitly call GC, or make span.Compress use a preallocated buffer.",
+      "revId": "397a738527d9d977b7373b7d03e9ea4922a4f341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5017a07b_16439f05",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-23T05:31:58Z",
+      "side": 1,
+      "message": "It isn\u0027t showing up in the profiling (yet) so I might leave this as-is?",
+      "parentUuid": "aec6b9f3_bd70421a",
       "revId": "397a738527d9d977b7373b7d03e9ea4922a4f341",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
