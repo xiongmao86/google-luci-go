@@ -63,6 +63,30 @@
       },
       "revId": "b5a3c36b9ef4b40c963491929dfcafa796bc8b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f7950d_747e322a",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-23T21:40:20Z",
+      "side": 1,
+      "message": "removed sha256 prefix.",
+      "parentUuid": "43eeb259_428db4bf",
+      "range": {
+        "startLine": 418,
+        "startChar": 36,
+        "endLine": 418,
+        "endChar": 43
+      },
+      "revId": "b5a3c36b9ef4b40c963491929dfcafa796bc8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
