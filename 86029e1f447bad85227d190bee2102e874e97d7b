@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9870abc_80eaa7c7",
+        "filename": "milo/ui/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-23T02:01:46Z",
+      "side": 1,
+      "message": "nit: Activate infra env?",
+      "revId": "86029e1f447bad85227d190bee2102e874e97d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f752c8_ecc803a7",
+        "filename": "milo/ui/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-23T02:01:46Z",
+      "side": 1,
+      "message": "nit move to new line:\n\n```sh\nnpm run dev\n```",
+      "revId": "86029e1f447bad85227d190bee2102e874e97d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b01eaf_897f8044",
+        "filename": "milo/ui/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-23T02:01:46Z",
+      "side": 1,
+      "message": "nit: typo `only serves`",
+      "revId": "86029e1f447bad85227d190bee2102e874e97d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085cf51d_4e94253f",
+        "filename": "milo/ui/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-23T02:01:46Z",
+      "side": 1,
+      "message": "This one is quite difficult due to transitive dependencies, let\u0027s make the recommendation to only do the below solution.",
+      "revId": "86029e1f447bad85227d190bee2102e874e97d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
