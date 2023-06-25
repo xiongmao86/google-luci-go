@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7df429e_7c8abd81",
+        "filename": "milo/ui/src/testing_tools/fakes/fake_auth_state_provider.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-25T23:43:56Z",
+      "side": 1,
+      "message": "nit: empty line between declarations.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "85d4e04e6bebaaa288c7714e961f056d836a4ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
