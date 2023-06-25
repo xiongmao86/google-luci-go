@@ -16,6 +16,24 @@
       "message": "This is used when building release tarballs https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8777456542394768417/+/u/cloudbuildhelper_upload_milo/stdout\n\nPlease either bring it back or change https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/build/gae/milo.yaml#8",
       "revId": "c72d749b21480a53caf618be9a7574d37aa71bdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d7416b_b9f10003",
+        "filename": "milo/ui/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-25T23:37:27Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "6d783199_f2846a30",
+      "revId": "c72d749b21480a53caf618be9a7574d37aa71bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
