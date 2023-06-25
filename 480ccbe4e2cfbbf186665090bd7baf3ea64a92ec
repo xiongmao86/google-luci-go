@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2a6e94_f37f7116",
+        "filename": "milo/ui/src/testing_tools/mocks/authstate_mock.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-25T23:37:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9915f84e_cd5ee96c",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "480ccbe4e2cfbbf186665090bd7baf3ea64a92ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1113d44c_5114d5b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-23T06:59:50Z",
       "side": 1,
       "message": "nit: `unknown[]`\n\nQ: why is this needed?",
+      "range": {
+        "startLine": 73,
+        "startChar": 27,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "480ccbe4e2cfbbf186665090bd7baf3ea64a92ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66538e89_7144ebfa",
+        "filename": "milo/ui/src/testing_tools/setup_env.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-25T23:37:59Z",
+      "side": 1,
+      "message": "GetRandomValues is required by the nanoid package to run tests. Put a comment on this.",
+      "parentUuid": "1113d44c_5114d5b5",
       "range": {
         "startLine": 73,
         "startChar": 27,
