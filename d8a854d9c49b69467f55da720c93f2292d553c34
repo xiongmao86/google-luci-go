@@ -124,6 +124,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c9af1c1_7bf8dc4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Thanks. I added the changes using crrev/c/4379601 as a template.",
+      "parentUuid": "5d2e8e13_61839202",
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc559753_9bcd1ce5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Awesome. Thanks!",
+      "parentUuid": "3787ee79_586bb166",
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41fb5bff_280447d7",
@@ -137,6 +173,30 @@
       "writtenOn": "2023-06-22T00:21:24Z",
       "side": 1,
       "message": "the convention here is lower-dash-case, so this should be \u0027baseline-id\u0027.",
+      "range": {
+        "startLine": 176,
+        "startChar": 37,
+        "endLine": 176,
+        "endChar": 47
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab4b9e5_e1149b7d",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41fb5bff_280447d7",
       "range": {
         "startLine": 176,
         "startChar": 37,
@@ -164,6 +224,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d600c0_de7805f0",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb09b5e6_651aba1c",
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a7457c_aaaf97a8",
@@ -177,6 +255,30 @@
       "writtenOn": "2023-06-22T00:21:24Z",
       "side": 1,
       "message": "insert: \u0027 for new test detection.\u0027",
+      "range": {
+        "startLine": 104,
+        "startChar": 40,
+        "endLine": 104,
+        "endChar": 41
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2df819_97df8526",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a7457c_aaaf97a8",
       "range": {
         "startLine": 104,
         "startChar": 40,
@@ -210,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "107b70a1_e7e259bb",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9dd233a_426cc0b9",
+      "range": {
+        "startLine": 107,
+        "startChar": 42,
+        "endLine": 107,
+        "endChar": 43
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "485ed56a_cf2d94d5",
@@ -223,6 +349,30 @@
       "writtenOn": "2023-06-22T00:21:24Z",
       "side": 1,
       "message": "see comment about \u0027:\u0027",
+      "range": {
+        "startLine": 378,
+        "startChar": 41,
+        "endLine": 378,
+        "endChar": 43
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906f4374_0fb378b3",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "485ed56a_cf2d94d5",
       "range": {
         "startLine": 378,
         "startChar": 41,
@@ -293,6 +443,30 @@
       "writtenOn": "2023-06-22T00:21:24Z",
       "side": 1,
       "message": "Please also update invocation_test.go to add appropriate tests for this method. E.g. accepts valid baseline, does not allow empty baseline, does not allow invalid baseline.",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 21
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5264ef59_ca4a8675",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8418f3fe_b3d067b8",
       "range": {
         "startLine": 82,
         "startChar": 5,
@@ -410,6 +584,30 @@
       "writtenOn": "2023-06-22T00:21:24Z",
       "side": 1,
       "message": "nit: The content of this field should either use the format\nprojects/{project}/baselines/{baseline_id}\nor the field should be named baseline_id.\n\nSee \"Fields representing another resource\", https://google.aip.dev/122.",
+      "range": {
+        "startLine": 178,
+        "startChar": 9,
+        "endLine": 178,
+        "endChar": 17
+      },
+      "revId": "d8a854d9c49b69467f55da720c93f2292d553c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108ef74e_b85bd31a",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a574214_566ba144",
       "range": {
         "startLine": 178,
         "startChar": 9,

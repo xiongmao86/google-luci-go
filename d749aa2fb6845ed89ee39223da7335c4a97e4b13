@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57e0b8e_22e0c193",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Hm.. This syntax was pulled from http://shortn/_yEMOJj089v. Tests were run with `go test ./...` which seems I\u0027ve missed the spanner \u0026 integration flags.\nRegardless, updated.",
+      "parentUuid": "1e9878ce_d6c69f9e",
+      "range": {
+        "startLine": 390,
+        "startChar": 22,
+        "endLine": 390,
+        "endChar": 59
+      },
+      "revId": "d749aa2fb6845ed89ee39223da7335c4a97e4b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79d55520_96e97f0f",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-22T04:03:24Z",
       "side": 1,
       "message": "I think this is very cryptic.  We should either explain here more about how it is used, or link to some documentation.",
+      "revId": "d749aa2fb6845ed89ee39223da7335c4a97e4b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ccc84dc_a2b22781",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-25T15:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d55520_96e97f0f",
       "revId": "d749aa2fb6845ed89ee39223da7335c4a97e4b13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
