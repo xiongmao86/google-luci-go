@@ -175,9 +175,10 @@ func processTasksStream(tasks io.Reader) ([]*swarming.SwarmingRpcsNewTaskRequest
 
 func createNewTasks(ctx context.Context, service swarmingService, requests []*swarming.SwarmingRpcsNewTaskRequest) ([]*swarming.SwarmingRpcsTaskRequestMetadata, error) {
 	var mu sync.Mutex
-	results := make([]*swarming.SwarmingRpcsTaskRequestMetadata, 0, len(requests))
+	results := make([]*swarming.SwarmingRpcsTaskRequestMetadata, len(requests), len(requests))
 	err := parallel.WorkPool(8, func(gen chan<- func() error) {
-		for _, request := range requests {
+		for i, request := range requests {
+			i := i
 			request := request
 			gen <- func() error {
 				result, err := service.NewTask(ctx, request)
@@ -186,10 +187,18 @@ func createNewTasks(ctx context.Context, service swarmingService, requests []*sw
 				}
 				mu.Lock()
 				defer mu.Unlock()
-				results = append(results, result)
+				results[i] = result
 				return nil
 			}
 		}
 	})
-	return results, err
+
+	nonNilResults := make([]*swarming.SwarmingRpcsTaskRequestMetadata, 0, len(requests))
+	for _, res := range results {
+		if res != nil {
+			nonNilResults = append(nonNilResults, res)
+		}
+	}
+	return nonNilResults, err
 }
+
