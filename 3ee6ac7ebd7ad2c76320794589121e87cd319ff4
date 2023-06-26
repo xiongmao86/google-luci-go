@@ -16,6 +16,24 @@
       "message": "Q: What do we use service worker for?",
       "revId": "3ee6ac7ebd7ad2c76320794589121e87cd319ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b308066_e8a93eb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-26T03:11:54Z",
+      "side": 1,
+      "message": "To improve loading time.\nI will add a section to readme to explain the choice.",
+      "parentUuid": "aafee5d3_3bd861af",
+      "revId": "3ee6ac7ebd7ad2c76320794589121e87cd319ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
