@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "181fc96b_c717bda1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-26T18:11:29Z",
+      "side": 1,
+      "message": "To avoid logging \"server/tq task : rpc error: code \u003d FailedPrecondition desc \u003d there are no bots capable of executing the reservation\" as error in Swarming. This is expected error (and it marked with tq.Ignore tag already).",
+      "revId": "4110533edde8fff7f9eef648eeb5aa2256ea538f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
