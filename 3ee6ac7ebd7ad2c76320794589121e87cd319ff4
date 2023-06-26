@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafee5d3_3bd861af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-26T01:40:29Z",
+      "side": 1,
+      "message": "Q: What do we use service worker for?",
+      "revId": "3ee6ac7ebd7ad2c76320794589121e87cd319ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
