@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99990f7d_3288233f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-26T20:21:08Z",
+      "side": 1,
+      "message": "Will turn on autosubmit, +meiring@ if the last patchset lgty please re-approve and push on my behalf. Thanks!",
+      "revId": "f6bb0a32d4999016f4a7430be16a1cb7eebc3f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
