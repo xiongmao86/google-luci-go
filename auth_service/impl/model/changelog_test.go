@@ -21,6 +21,7 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
@@ -498,6 +499,21 @@ func TestGenerateChanges(t *testing.T) {
 				actualChanges, err := generateChanges(ctx, 2, false)
 				So(err, ShouldBeNil)
 				validateChanges(ctx, "change description", actualChanges, 2, ChangeIPALDescriptionChanged)
+			})
+		})
+
+		Convey("AuthGlobalConfig changes", func() {
+			Convey("AuthGlobalConfig ClientID/ClientSecret mismatch", func() {
+				baseCfg := &configspb.OAuthConfig{
+					PrimaryClientId:     "test-client-id",
+					PrimaryClientSecret: "test-client-secret",
+				}
+
+				So(UpdateAuthGlobalConfig(ctx, baseCfg, nil, false), ShouldBeNil)
+				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+				actualChanges, err := generateChanges(ctx, 1, false)
+				So(err, ShouldBeNil)
+				validateChanges(ctx, "update config with no old config present", actualChanges, 1, ChangeConfOauthClientChanged)
 			})
 		})
 	})
