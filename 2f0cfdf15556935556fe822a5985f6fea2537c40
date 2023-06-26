@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0eed3f6e_6875da93",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-26T00:04:48Z",
+      "side": 1,
+      "message": "yeah it should be fine here",
+      "parentUuid": "fb9e5881_32a549d6",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "2f0cfdf15556935556fe822a5985f6fea2537c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "612f5c2b_fbbfb2d0",
         "filename": "milo/ui/src/testing_tools/mocks/authstate_mock.tsx",
         "patchSetId": 5
