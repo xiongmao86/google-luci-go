@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49074fc1_d33440d9",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-26T05:52:57Z",
+      "side": 1,
+      "message": "tiny nit: this should really be `invocation: baseline_id` (and invocation.realm above should be `invocation: realm`) for consistency with other parts of ResultDB",
+      "range": {
+        "startLine": 140,
+        "startChar": 42,
+        "endLine": 140,
+        "endChar": 43
+      },
+      "revId": "91ab4f42544dcc073f579fa460baa023048f2a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b042850a_c4ced3f0",
+        "filename": "resultdb/internal/services/recorder/create_invocation_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-26T05:52:57Z",
+      "side": 1,
+      "message": "Please update this test as well to verify BaselineId is correctly stored via this RPC (currently you only test validation).",
+      "revId": "91ab4f42544dcc073f579fa460baa023048f2a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335af30f_e9fa6846",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-26T05:52:57Z",
+      "side": 1,
+      "message": "Please update this test to verify the baseline_id is correctly stored (currently you only test validation).",
+      "revId": "91ab4f42544dcc073f579fa460baa023048f2a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
