@@ -18,6 +18,7 @@ package main
 
 import (
 	"context"
+	"flag"
 	"fmt"
 	"net/http"
 
@@ -116,7 +117,6 @@ func pageMiddlewareChain(srv *luciserver.Server) router.MiddlewareChain {
 	return router.NewMiddlewareChain(
 		auth.Authenticate(srv.CookieAuth),
 		templates.WithTemplates(prepareTemplates(&srv.Options)),
-		checkAccess,
 	)
 }
 
@@ -152,13 +152,18 @@ func main() {
 		tq.NewModuleFromFlags(),
 	}
 
+	uiRedirectURL := ""
+	flag.StringVar(
+		&uiRedirectURL, "ui-redirect-url", uiRedirectURL, `the redirect url for the frontend.`,
+	)
 	luciserver.Main(nil, modules, func(srv *luciserver.Server) error {
 		mwc := pageMiddlewareChain(srv)
 
 		handlers.RegisterRoutes(srv.Routes, mwc)
 		srv.Routes.Static("/static/", mwc, http.Dir("./frontend/ui/dist"))
 		// Anything that is not found, serve app html and let the client side router handle it.
-		srv.Routes.NotFound(mwc, handlers.IndexPage)
+		srv.Routes.NotFound(mwc, handlers.Redirect(uiRedirectURL))
+		srv.Routes.GET("/", mwc, handlers.Redirect(uiRedirectURL))
 
 		// Pubsub handler
 		pubsubMwc := router.NewMiddlewareChain(

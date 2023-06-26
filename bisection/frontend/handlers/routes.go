@@ -21,5 +21,4 @@ import (
 // RegisterRoutes registers routes explicitly handled by the handler.
 func RegisterRoutes(r *router.Router, mw router.MiddlewareChain) {
 	r.GET("/api/authState", mw, GetAuthState)
-	r.GET("/", mw, IndexPage)
 }
