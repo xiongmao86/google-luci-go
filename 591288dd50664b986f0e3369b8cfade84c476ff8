@@ -69,6 +69,23 @@
       "message": "Holding on this to get Vadim\u0027s and Chenlin\u0027s reviews, since this could impact a fair number of things.\n\nI think this could cause logouts for a lot of folks, so:\n  * we need to make sure EVERYTHING using the luci auth libraries is rolled out \"at the same time\"\n  * a PSA lets folks know they may need to log in again.\n  \nI\u0027d also like Vadim\u0027s opinion about potentially orphaned locations of the auth files. My read of the old impl and the new impl are that they SHOULD produce the same outcome.",
       "revId": "591288dd50664b986f0e3369b8cfade84c476ff8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea6d683_91577e91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-26T16:17:37Z",
+      "side": 1,
+      "message": "Let\u0027s just use os.UserHomeDir() and avoid moving files for now. Ideally it needs to be done carefully, with backward compatibility. In presence of multiple different version of binaries used at the same time it is giant PITA.",
+      "revId": "591288dd50664b986f0e3369b8cfade84c476ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
