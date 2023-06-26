@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470c2f5e_1fb1b9eb",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-06-26T18:27:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this part. The idea is that we should not return `Nil` if there is an error sending a request because that is the existing behaviour. But that seems kinda weird and less useful than knowing which NewTask request failed.",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 2
+      },
+      "revId": "68ea21d112bba9b6cbf3082bef7324f4d070927b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
