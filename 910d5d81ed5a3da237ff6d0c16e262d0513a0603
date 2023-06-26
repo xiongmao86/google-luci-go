@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8f75fa_b247c2b5",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-26T01:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd2cb432_f4ed66a2",
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29021734_05331d9f",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-06-23T06:03:54Z",
       "side": 1,
       "message": "Isn\u0027t it coldBufferCapacity+hotBufferCapacity+10?",
+      "range": {
+        "startLine": 160,
+        "startChar": 33,
+        "endLine": 160,
+        "endChar": 58
+      },
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a39500c_8d7a6fd0",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-26T01:51:16Z",
+      "side": 1,
+      "message": "Good spot, thank you!",
+      "parentUuid": "29021734_05331d9f",
       "range": {
         "startLine": 160,
         "startChar": 33,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48801bf_71c35963",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-26T01:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1935c0cf_37c89680",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 34
+      },
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0ff110e_008e7ba5",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f43e76_ca2ac461",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-26T01:51:16Z",
+      "side": 1,
+      "message": "Invariably changes to use preallocated buffers reduce readability somewhat, so I would rather only do it if profiling indicates it is a problem. At this stage, it is not showing up in the heap profiling, although I note MergeBuffer mallocs in particular are a noticeable CPU cost.\n\nAnyway, if we decide it is worth doing, we can do it in another CL.",
+      "parentUuid": "a0ff110e_008e7ba5",
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc329efb_90a14a96",
@@ -111,6 +195,24 @@
       "writtenOn": "2023-06-23T06:03:54Z",
       "side": 1,
       "message": "What is the reason behind this line change? It does not allocate anything here, doesn\u0027t it?",
+      "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580a8e83_6daa68a5",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-26T01:51:16Z",
+      "side": 1,
+      "message": "It does allocate something, but we need to do a copy operation here to avoid verdicts being overwritten by EvictBefore().\n\nThe allocation here does not worry me too much as it only occurs upon eviction, which is on approximately ~1% of ingestions. As mentioned, the objective is not to remove all memory allocations from this code, but to remove the allocations which profiling is indicating are causing a problem.",
+      "parentUuid": "cc329efb_90a14a96",
       "revId": "910d5d81ed5a3da237ff6d0c16e262d0513a0603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
