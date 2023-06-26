@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760cffcc_cf395d10",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-26T19:59:11Z",
+      "side": 1,
+      "message": "should have some doc comments on most of these types/methods to give a reader some context without reading all of the code",
+      "revId": "548aaaf7e2d1dc1425d22f7d608c5fd52a3ed56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6415a1a1_0c7258dd",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-26T19:59:11Z",
+      "side": 1,
+      "message": "my bad for not being clear, I don\u0027t think you need to pull out all of the logic into animator since there\u0027s shared parts. It\u0027s only the parts that you previously wrapped in the separate conditional blocks where the behavior needs to change dynamically.",
+      "revId": "548aaaf7e2d1dc1425d22f7d608c5fd52a3ed56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add75e85_792f0bf2",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-26T19:59:11Z",
+      "side": 1,
+      "message": "AFAICT these can be standalone helper functions so we don\u0027t have to construct/store them specially, e.g.\n\n  func printTerminalCursorDown(count int)",
+      "range": {
+        "startLine": 338,
+        "startChar": 11,
+        "endLine": 338,
+        "endChar": 60
+      },
+      "revId": "548aaaf7e2d1dc1425d22f7d608c5fd52a3ed56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6770cde7_00dc545a",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-26T19:59:11Z",
+      "side": 1,
+      "message": "Prefer returning the concrete type rather than the interface.  It\u0027s still assignable to the interface, but it\u0027s a bit more flexible/conventional.\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#interfaces\n\nConventional name for constructors is newFoo() (e.g. https://pkg.go.dev/net/http#NewRequest)",
+      "range": {
+        "startLine": 420,
+        "startChar": 20,
+        "endLine": 420,
+        "endChar": 28
+      },
+      "revId": "548aaaf7e2d1dc1425d22f7d608c5fd52a3ed56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
