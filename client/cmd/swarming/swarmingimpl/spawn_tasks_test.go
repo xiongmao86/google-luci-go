@@ -17,6 +17,7 @@ package swarmingimpl
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"os"
 	"testing"
 
@@ -147,14 +148,18 @@ func TestCreateNewTasks(t *testing.T) {
 
 	Convey(`Test many success`, t, func() {
 		reqs := make([]*swarming.SwarmingRpcsNewTaskRequest, 0, 12)
+		expectedReqs := make([]*swarming.SwarmingRpcsTaskRequest, 0, 12)
 		for i := 0; i < 12; i++ {
-			reqs = append(reqs, req)
+			ithReq := &swarming.SwarmingRpcsNewTaskRequest{Name: fmt.Sprintf("Task %d", i)}
+			ithExpected := &swarming.SwarmingRpcsTaskRequest{Name: fmt.Sprintf("Task %d", i)}
+			reqs = append(reqs, ithReq)
+			expectedReqs = append(expectedReqs, ithExpected)
 		}
 		results, err := createNewTasks(c, goodService, reqs)
 		So(err, ShouldBeNil)
 		So(results, ShouldHaveLength, 12)
 		for i := 0; i < 12; i++ {
-			So(results[i].Request, ShouldResemble, expectReq)
+			So(results[i].Request, ShouldResemble, expectedReqs[i])
 		}
 	})
 }
