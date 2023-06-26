@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c05f670e_851f97a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-26T16:48:50Z",
+      "side": 1,
+      "message": "Removed. Used a better way to generate license header in the latest patchset.",
+      "parentUuid": "13c5ddde_26af2b6f",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "6aeefa4c1828f107307518d83dc8c593a897dd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a4e11486_c3ef8bf9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
