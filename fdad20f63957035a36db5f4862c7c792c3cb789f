@@ -16,6 +16,24 @@
       "message": "nit: add a new line",
       "revId": "fdad20f63957035a36db5f4862c7c792c3cb789f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358cb868_68340004",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7292,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T23:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d4533a7_76490356",
+      "revId": "fdad20f63957035a36db5f4862c7c792c3cb789f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
