@@ -61,6 +61,9 @@ func TestValidation(t *testing.T) {
 					project: "@internal"
 					service_account: "exclusive-4@example.com"
 				}
+
+				use_project_scoped_account: "proj1"
+				use_project_scoped_account: "proj2"
 			`,
 		},
 
@@ -133,6 +136,16 @@ func TestValidation(t *testing.T) {
 			`,
 			Errors: []string{
 				`service_account "sa@example.com" appears in more that one mapping`,
+			},
+		},
+
+		// Bad use_project_scoped_account.
+		{
+			Cfg: `
+				use_project_scoped_account: "  "
+			`,
+			Errors: []string{
+				`bad project in use_project_scoped_account #1 "  "`,
 			},
 		},
 	}
