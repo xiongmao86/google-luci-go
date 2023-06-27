@@ -109,7 +109,7 @@ type RequestMetadata interface {
 	// cookies.
 	Cookie(key string) (*http.Cookie, error)
 
-	// RemoteAddr returns the IP address the request came from.
+	// RemoteAddr returns the IP address the request came from or "" if unknown.
 	//
 	// It is used by default for IP allowlist checks if there's no EndUserIP
 	// callback set in the auth library configuration. The EndUserIP callback is
@@ -118,7 +118,7 @@ type RequestMetadata interface {
 	// metadata.
 	RemoteAddr() string
 
-	// Host returns the hostname the request was sent to.
+	// Host returns the hostname the request was sent to or "" if unknown.
 	//
 	// Also known as HTTP2 `:authority` pseudo-header.
 	Host() string
