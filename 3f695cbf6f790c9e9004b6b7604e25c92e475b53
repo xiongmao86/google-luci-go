@@ -16,6 +16,24 @@
       "message": "This is a good way to read the redirect URL from the flag? And is there a better way to set variable specific to a environment (staging or prod) ?",
       "revId": "3f695cbf6f790c9e9004b6b7604e25c92e475b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7253a1b5_1e90cb17",
+        "filename": "bisection/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-27T06:39:38Z",
+      "side": 1,
+      "message": "The other ways I can think of is to add an item in the config (like https://source.corp.google.com/chops_infra_internal/data/config/configs/luci-bisection-dev/config.cfg), or just simply very lightweight, we can check for `info.AppID(ctx) \u003d\u003d \"luci-bisection\"` (like https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/internal/gerrit/utils.go;l\u003d42).\n\nFor this case, perhaps checking `info.AppID()` is good enough, but I don\u0027t have a strong preference here, so it\u0027s up to you.",
+      "parentUuid": "0353ae4c_e0d1daf7",
+      "revId": "3f695cbf6f790c9e9004b6b7604e25c92e475b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

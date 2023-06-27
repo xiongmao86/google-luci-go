@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25085249_252923ce",
+        "filename": "bisection/frontend/handlers/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-27T06:39:38Z",
+      "side": 1,
+      "message": "Do we still need IndexPage?",
+      "revId": "12402493f238c12bf1afc46008905fc1b8e7d374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0552aaf_de048ee3",
+        "filename": "bisection/frontend/handlers/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-27T06:39:38Z",
+      "side": 1,
+      "message": "Maybe put a comment for what this function is doing?",
+      "revId": "12402493f238c12bf1afc46008905fc1b8e7d374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2798fcb6_42e3c193",
+        "filename": "bisection/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-27T06:39:38Z",
+      "side": 1,
+      "message": "Do you need this? I think NotFound should redirect all traffic?",
+      "revId": "12402493f238c12bf1afc46008905fc1b8e7d374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
