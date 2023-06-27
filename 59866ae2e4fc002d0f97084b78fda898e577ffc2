@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d830d1ad_29d96267",
+        "filename": "tokenserver/api/admin/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T20:54:09Z",
+      "side": 1,
+      "message": "It must not have any entries in the `mapping` field above.",
+      "range": {
+        "startLine": 195,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 23
+      },
+      "revId": "59866ae2e4fc002d0f97084b78fda898e577ffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681832e8_e0c3349d",
+        "filename": "tokenserver/api/minter/v1/token_minter.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T20:54:09Z",
+      "side": 1,
+      "message": "```suggestion\n  // Check (3) makes sure different LUCI projects can\u0027t just arbitrarily use each\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 61,
+        "endLine": 138,
+        "endChar": 70
+      },
+      "revId": "59866ae2e4fc002d0f97084b78fda898e577ffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98c98a0_8ba22d10",
+        "filename": "tokenserver/appengine/impl/serviceaccounts/config_validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T20:54:09Z",
+      "side": 1,
+      "message": "can track seenProjects here?",
+      "revId": "59866ae2e4fc002d0f97084b78fda898e577ffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52e3558_8ec13d04",
+        "filename": "tokenserver/appengine/impl/serviceaccounts/config_validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T20:54:09Z",
+      "side": 1,
+      "message": "and check here",
+      "revId": "59866ae2e4fc002d0f97084b78fda898e577ffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
