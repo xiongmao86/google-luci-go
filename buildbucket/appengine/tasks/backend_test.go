@@ -611,6 +611,8 @@ func TestCreateBackendTask(t *testing.T) {
 				},
 			},
 		}
+		bs := &model.BuildStatus{Build: datastore.KeyForObj(ctx, build)}
+		So(datastore.Put(ctx, build, infra, bs), ShouldBeNil)
 
 		Convey("ok", func() {
 			So(datastore.Put(ctx, build, infra), ShouldBeNil)
