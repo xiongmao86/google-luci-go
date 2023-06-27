@@ -39,6 +39,30 @@
       },
       "revId": "f63a8ef32022c3baf45e1ea2b675b68463408931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f9e326_cabf4b23",
+        "filename": "config_service/internal/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-27T15:45:19Z",
+      "side": 1,
+      "message": "You are definitely right on GCS lib can automatically derive the account and use it for signing. I actually forgot to send [this CL](https://crrev.com/c/4651449) out first. With that, I\u0027ll need to explicitly provide the client ID. Also, I think since the existing auth lib is already doing all the heavylifting. We should use the information/functionality there whenever it\u0027s available. Otherwise, GCS lib will just do repetitive work.",
+      "parentUuid": "7a6c6b63_550c3042",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "f63a8ef32022c3baf45e1ea2b675b68463408931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
