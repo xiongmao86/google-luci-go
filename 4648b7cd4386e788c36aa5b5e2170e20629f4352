@@ -33,6 +33,24 @@
       "message": "nit: you could also make the content look like\n\n    fmt.Fprintf(\u0026c.b, \"%d%s:%d%s\\n\", len(typ), typ, len(val), val)\n\nWhich I think would avoid the need for any newline stuff?",
       "revId": "4648b7cd4386e788c36aa5b5e2170e20629f4352",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881da70e_ec60557c",
+        "filename": "server/auth/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T20:16:10Z",
+      "side": 1,
+      "message": "Yeah, there are many ways. I like newline stuff :P",
+      "parentUuid": "a1d9749f_98f18a89",
+      "revId": "4648b7cd4386e788c36aa5b5e2170e20629f4352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
