@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b125e7_498b05c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-27T21:10:54Z",
+      "side": 1,
+      "message": "nice, it\u0027s much easier to understand (or maybe I\u0027ve read this code too many times).  last batch of wordsmithing comments",
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17800bdd_75ebc905",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-27T21:10:54Z",
+      "side": 1,
+      "message": "\"current code\" is ambiguous IMO.  I\u0027d suggest:\n\n    codeAndExp represents a login confirmation code and its expiration time.",
+      "range": {
+        "startLine": 239,
+        "startChar": 21,
+        "endLine": 239,
+        "endChar": 51
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf076123_5c38cfac",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-27T21:10:54Z",
+      "side": 1,
+      "message": "Following from the below comment on `printCode` naming, I\u0027d suggest being more explicit:\n\n    updateCode updates the confirmation code being displayed by the animator.",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 51
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d104d1ca_9f47b0b9",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-27T21:10:54Z",
+      "side": 1,
+      "message": "Suggest `updateCode` rather than `printCode`.  Sort of a nitpick, my thought is that this interface could theoretically be hooked up with a GUI window implementation in which case the \"print\" would be a misnomer (but the rest of the animator interface could work as-is).  Of course I doubt we\u0027d do that, but I use that as a guiding principle of what\u0027s a better way to structure/name the interface.",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 10
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73609318_58e04ebd",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-27T21:10:54Z",
+      "side": 1,
+      "message": "\"rendering current code expiry state\" seems a bit hard to grok.  Maybe something like\n\n    refreshAnimation updates any spinner animation using the remaining lifetime of the current confirmation code.",
+      "range": {
+        "startLine": 252,
+        "startChar": 43,
+        "endLine": 252,
+        "endChar": 78
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab419014_87865d55",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-27T21:10:54Z",
+      "side": 1,
+      "message": "Looks like this code erases the current line and replaces it.  Should be explicit in the doc comment so it\u0027s not confused with regular printing.",
+      "range": {
+        "startLine": 269,
+        "startChar": 21,
+        "endLine": 269,
+        "endChar": 66
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b765807_764b1233",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-27T21:10:54Z",
+      "side": 1,
+      "message": "suggest moving this to a \"setup\" method on animator (since it\u0027s implementation specific setup.  The dumbTerminal one will just be a no-op.",
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9d1dab_f54554e5",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-27T21:10:54Z",
+      "side": 1,
+      "message": "I\u0027m not really fond of my original name.  Better to be something like `finish`.\n\nMy brainstorming process went: `updateAnimationComplete` -\u003e `finishAnimation` -\u003e `finish` (since `animation` is redundant on the method for `animator`.)",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 8
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
