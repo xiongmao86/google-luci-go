@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecdbcb64_c307f525",
+        "filename": "config_service/internal/settings/globalconfig.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T02:03:25Z",
+      "side": 1,
+      "message": "The cmd is looks like `./config_server -global-config-location\u003d\u0027{\"repo\":\"https://chrome-internal.googlesource.com/infradata/config\",\"ref\":\"refs/heads/main\",\"path\":\"dev-configs\"}\u0027`\n\nRegister it as a TextVar to allow it parse a custom struct instead of a pure string. Because converting a string url into a `GitilesLocation` proto is a bit harder. We have to write extra code to break it. Especially, we have to detect which part is ref (or commit hash if we support it in future) and which part is the rest of path and if their format is right. But if directly passing a json str, we can reuse the shared func `ValidateGitilesLocation` which will be used in self `projects.cfg` validation as well.  .",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8af5fc5_e17d8620",
+        "filename": "config_service/internal/validation/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T02:03:25Z",
+      "side": 1,
+      "message": "I\u0027m thinking to have a validation pkg which contain all self configs validation functions or other common validation which can be put here. `rpc/validation.go` can also call them.",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
