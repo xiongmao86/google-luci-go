@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7479db38_b32113a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2953cacd_ab61016b",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "661b3a17_89775e13",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e278a66_548312f3",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "I specifically named it this way since it will have both authentication and authorization methods. I don\u0027t see a reason to have multiple services for this.",
+      "parentUuid": "5aa87b36_4fa7810b",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43ec6015_68fc4426",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-06-26T21:29:57Z",
       "side": 1,
       "message": "SHOULD\n\n(to highlight this to the reader)",
+      "range": {
+        "startLine": 43,
+        "startChar": 52,
+        "endLine": 43,
+        "endChar": 58
+      },
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "902ed0a6_127fd447",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43ec6015_68fc4426",
       "range": {
         "startLine": 43,
         "startChar": 52,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69c004b_87710f27",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75c8d048_fb78f1e0",
+      "range": {
+        "startLine": 55,
+        "startChar": 23,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4505750b_8f79a927",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-06-26T21:29:57Z",
       "side": 1,
       "message": "maybe `Remote address of the original caller which made the request to the application server.`?\n\n(trying to avoid ambiguity around \u0027the call\u0027)",
+      "range": {
+        "startLine": 60,
+        "startChar": 49,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f09c07c_69426ebf",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4505750b_8f79a927",
       "range": {
         "startLine": 60,
         "startChar": 49,
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e344af51_06c2540e",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "\u003e is this even sensible in the context of e.g. k8s or cloud run?\n\u003e \n\u003e i.e. wouldn\u0027t the \"real\" remote address already be encoded via metadata in some X-forwarded-for type thing?\n\u003e \nhm, good point... I\u0027ll remove this entirely for now.\n\n\u003e Speaking of, probably there needs to be configuration for this sidecar which lets it know what sorts of headers it can trust (maybe this is just a later CL)\nRight now it doesn\u0027t really trust any headers.",
+      "parentUuid": "104840cd_06e62136",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 44
+      },
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0753b07e_b0c49d49",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-06-26T21:29:57Z",
       "side": 1,
       "message": "Host\n\nWhen would the server actually fill this in? Like the comment says, Host or :authority are both likely to be in the metadata already?",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2586e267_e7dc4095",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "One thing I\u0027m concerned with is HTTP v1 vs HTTP v2. If the end-client is using HTTP2 (e.g. gRPC), we should trust \":authority\" and ignore \"Host\", and vice versa. I can see potential security issues if some buggy load balancer/server doesn\u0027t validate \"Host\" header if \":authority\" is already present or something like that.\n\nBy exposing it as a separate field we let the client figure out the correct method of extracting it from metadata.\n\nAdded an enum indicating the protocol.",
+      "parentUuid": "0753b07e_b0c49d49",
       "range": {
         "startLine": 66,
         "startChar": 14,
@@ -198,6 +366,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "35915367_5d485455",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "Nothing bad will happen if it leaks, but added a sentence.",
+      "parentUuid": "23741c3a_3c07d26d",
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "af4c4682_9d1ae226",
         "filename": "server/cmd/sidecar/main.go",
         "patchSetId": 3
@@ -209,6 +395,24 @@
       "writtenOn": "2023-06-26T21:29:57Z",
       "side": 1,
       "message": "sidenote: we need to cleanup all the various error handling crap, it\u0027s gotten ridiculous 😞",
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f2cdac_51440a93",
+        "filename": "server/cmd/sidecar/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "🙈",
+      "parentUuid": "af4c4682_9d1ae226",
       "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -236,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "debed2b3_87f475a7",
+        "filename": "server/cmd/sidecar/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aed5c54_4a99db32",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 23
+      },
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9edbd9d_308050eb",
@@ -249,6 +477,24 @@
       "writtenOn": "2023-06-26T21:29:57Z",
       "side": 1,
       "message": "and then this can just strip \"-bin\" off of `key`?",
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68035922_64f6fc12",
+        "filename": "server/cmd/sidecar/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-27T00:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9edbd9d_308050eb",
       "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
