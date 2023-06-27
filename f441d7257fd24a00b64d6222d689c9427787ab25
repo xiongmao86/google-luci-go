@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e585a61e_5b95a7e7",
+        "filename": "config_service/internal/settings/globalconfig.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T19:34:33Z",
+      "side": 1,
+      "message": "SG with the simpler format.",
+      "parentUuid": "28684968_43cb957c",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8af5fc5_e17d8620",
@@ -97,6 +121,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ade58f84_36175f6e",
+        "filename": "config_service/internal/validation/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T19:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3696918_61d2503c",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a54a7a38_dc187173",
         "filename": "config_service/internal/validation/validation.go",
         "patchSetId": 1
@@ -108,6 +156,24 @@
       "writtenOn": "2023-06-27T16:24:57Z",
       "side": 1,
       "message": "nit-nit: can this be the first case in the following switch statement?",
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4d4d43_84d4e406",
+        "filename": "config_service/internal/validation/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T19:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a54a7a38_dc187173",
       "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -131,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc5c9403_f7733907",
+        "filename": "config_service/internal/validation/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T19:34:33Z",
+      "side": 1,
+      "message": "I\u0027m thinking for Gitilies from outside (e.g projects.cfg, cmd), we only allow \"refs/xxx\" since we haven\u0027t introduced a \"committish\" field. Only the one in `File.location` field which stores a commit hash. But that one has a comment to use \u0027committish\u0027 field instead. Besides that one won\u0027t go through a validation and will only be used to construct a url string in `GetConfig` response.",
+      "parentUuid": "529e2991_309106f0",
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "745e3eea_bda093ed",
         "filename": "config_service/internal/validation/validation.go",
         "patchSetId": 1
@@ -142,6 +226,24 @@
       "writtenOn": "2023-06-27T16:24:57Z",
       "side": 1,
       "message": "nit: this should be redundant. Tricium was broken yesterday. Otherwise, it should have complained yesterday :p",
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da93837_631fc190",
+        "filename": "config_service/internal/validation/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T19:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "745e3eea_bda093ed",
       "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +273,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cc65f532_ca654e37",
+        "filename": "config_service/internal/validation/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T19:34:33Z",
+      "side": 1,
+      "message": "In general, the outside function should errors.Annotate with \"repo\". Otherwise, every err statement in the inside function has to add \"repo\" str",
+      "parentUuid": "9fd7cb20_8645349e",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fede1a8b_254e3db9",
         "filename": "config_service/internal/validation/validation.go",
         "patchSetId": 1
@@ -182,6 +308,30 @@
       "writtenOn": "2023-06-27T16:24:57Z",
       "side": 1,
       "message": "nit-nit: this can be simplified to \n\n```\nswitch u, err :\u003d url.Parse(repo); {\ncase err !\u003d nil:\n  return errors.Annotate(err, \"invalid repo url\").Err()\ncase strings.HasPrefix(....):\n  // ....\n}\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "587ebc88_ecbb8a29",
+        "filename": "config_service/internal/validation/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T19:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fede1a8b_254e3db9",
       "range": {
         "startLine": 47,
         "startChar": 0,
