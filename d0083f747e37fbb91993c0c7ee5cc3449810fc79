@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07fd929f_34072e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-27T20:52:44Z",
+      "side": 1,
+      "message": "Is this WIP or ready for review? Because I see the child CLs are set to review.\n\nFYI: could you add some general description what patterns it precompute or what the finder does, since the logic a not very straightforward after I read some.\n\nBTW, Do we allow an App to register a rule for a config where it doesn\u0027t have the ownership?\nFor example, for cr-buildbuckt, the code is like:\n`validation.Rules.Add(\"regex:projects/.*\", \"${appid}.cfg\", validateProjectCfg)` \nBut can it be \n`validation.Rules.Add(\"regex:projects/.*\", \"$luci-logdog.cfg\", validateProjectCfg)`",
+      "revId": "d0083f747e37fbb91993c0c7ee5cc3449810fc79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
