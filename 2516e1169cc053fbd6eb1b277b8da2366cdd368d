@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c07fb4b_3f70c533",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-27T21:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17800bdd_75ebc905",
+      "range": {
+        "startLine": 239,
+        "startChar": 21,
+        "endLine": 239,
+        "endChar": 51
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf076123_5c38cfac",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-27T21:10:54Z",
       "side": 1,
       "message": "Following from the below comment on `printCode` naming, I\u0027d suggest being more explicit:\n\n    updateCode updates the confirmation code being displayed by the animator.",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 51
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5012a406_3aa0b37c",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-27T21:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf076123_5c38cfac",
       "range": {
         "startLine": 249,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed329ea7_91773a1c",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-27T21:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d104d1ca_9f47b0b9",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 10
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73609318_58e04ebd",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-06-27T21:10:54Z",
       "side": 1,
       "message": "\"rendering current code expiry state\" seems a bit hard to grok.  Maybe something like\n\n    refreshAnimation updates any spinner animation using the remaining lifetime of the current confirmation code.",
+      "range": {
+        "startLine": 252,
+        "startChar": 43,
+        "endLine": 252,
+        "endChar": 78
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dcbd848_5a403a60",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-27T21:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73609318_58e04ebd",
       "range": {
         "startLine": 252,
         "startChar": 43,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8c2049_58ab4696",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-27T21:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab419014_87865d55",
+      "range": {
+        "startLine": 269,
+        "startChar": 21,
+        "endLine": 269,
+        "endChar": 66
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b765807_764b1233",
@@ -150,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af203c9_17e4a035",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-27T21:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b765807_764b1233",
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a9d1dab_f54554e5",
@@ -163,6 +301,30 @@
       "writtenOn": "2023-06-27T21:10:54Z",
       "side": 1,
       "message": "I\u0027m not really fond of my original name.  Better to be something like `finish`.\n\nMy brainstorming process went: `updateAnimationComplete` -\u003e `finishAnimation` -\u003e `finish` (since `animation` is redundant on the method for `animator`.)",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 8
+      },
+      "revId": "2516e1169cc053fbd6eb1b277b8da2366cdd368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccda16a_f2ad164f",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-27T21:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a9d1dab_f54554e5",
       "range": {
         "startLine": 396,
         "startChar": 4,
