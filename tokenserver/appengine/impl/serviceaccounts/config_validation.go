@@ -69,4 +69,10 @@ func validateMappingCfg(ctx *validation.Context, cfg *admin.ServiceAccountsProje
 
 		ctx.Exit()
 	}
+
+	for i, project := range cfg.UseProjectScopedAccount {
+		if err := realms.ValidateProjectName(project); err != nil {
+			ctx.Errorf("bad project in use_project_scoped_account #%d %q: %s", i+1, project, err)
+		}
+	}
 }
