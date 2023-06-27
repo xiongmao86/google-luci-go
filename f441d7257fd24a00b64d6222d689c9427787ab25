@@ -213,6 +213,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c661ba9a_f9e13f8a",
+        "filename": "config_service/internal/validation/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-27T20:08:36Z",
+      "side": 1,
+      "message": "Sure, as long as we make sure the current use case that passes hash won\u0027t go through this code path. This should be good.",
+      "parentUuid": "dc5c9403_f7733907",
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "745e3eea_bda093ed",
@@ -285,6 +303,30 @@
       "side": 1,
       "message": "In general, the outside function should errors.Annotate with \"repo\". Otherwise, every err statement in the inside function has to add \"repo\" str",
       "parentUuid": "9fd7cb20_8645349e",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "f441d7257fd24a00b64d6222d689c9427787ab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e80c4f3_fb96ec8a",
+        "filename": "config_service/internal/validation/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-27T20:08:36Z",
+      "side": 1,
+      "message": "ah yes. I missed the annotate above. lgtm",
+      "parentUuid": "cc65f532_ca654e37",
       "range": {
         "startLine": 45,
         "startChar": 20,
