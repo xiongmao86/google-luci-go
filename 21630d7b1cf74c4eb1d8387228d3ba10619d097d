@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "094925de_9d710984",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-28T06:35:09Z",
+      "side": 1,
+      "message": "GA4 doesn\u0027t seem to have the ability to filter events by domain.\nSo I created a tag manager container to support conditionally setting the measurement ID base on the domain.\n\nLet me know if you have a better solution.\n\nThis container is a test container I created under my own google.com account. If we decide to go with the tag manager approach, we should replace it with a container under the corp account. But I don\u0027t have the permission to create a container there.",
+      "range": {
+        "startLine": 8,
+        "startChar": 43,
+        "endLine": 8,
+        "endChar": 54
+      },
+      "revId": "21630d7b1cf74c4eb1d8387228d3ba10619d097d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
