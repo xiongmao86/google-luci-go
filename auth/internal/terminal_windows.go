@@ -44,3 +44,7 @@ func EnableVirtualTerminal() (supported bool, done func()) {
 		windows.SetConsoleMode(fd, originalMode)
 	}
 }
+
+func IsDumbTerminal() bool {
+	return false
+}
