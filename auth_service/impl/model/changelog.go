@@ -211,10 +211,10 @@ type AuthDBChange struct {
 	PermissionsRemoved []string `gae:"permissions_removed" json:"permissions_removed"`
 
 	// Fields specific to AuthProjectRealmsChange.
-	ConfigRevOld string `gae:"config_rev_old,noindex"`
-	ConfigRevNew string `gae:"config_rev_new,noindex"`
-	PermsRevOld  string `gae:"perms_rev_old,noindex"`
-	PermsRevNew  string `gae:"perms_rev_new,noindex"`
+	ConfigRevOld string `gae:"config_rev_old,noindex" json:"config_rev_old"`
+	ConfigRevNew string `gae:"config_rev_new,noindex" json:"config_rev_new"`
+	PermsRevOld  string `gae:"perms_rev_old,noindex" json:"perms_rev_old"`
+	PermsRevNew  string `gae:"perms_rev_new,noindex" json:"perms_rev_new"`
 }
 
 // ChangeLogRootKey returns the root key of an entity group with change log.
@@ -368,6 +368,7 @@ var knownHistoricalEntities = map[string]diffFunc{
 	// either implement it in full or remove it from Python code base.
 	"AuthGlobalConfigHistory":  diffGlobalConfig,
 	"AuthRealmsGlobalsHistory": diffRealmsGlobals,
+	"AuthProjectRealmsHistory": diffProjectRealms,
 }
 
 type diffFunc = func(context.Context, string, datastore.PropertyMap, datastore.PropertyMap) ([]*AuthDBChange, error)
@@ -687,6 +688,47 @@ func diffGlobalConfig(ctx context.Context, target string, old, new datastore.Pro
 func diffRealmsGlobals(ctx context.Context, target string, old, new datastore.PropertyMap) ([]*AuthDBChange, error) {
 	// TODO(cjacomet): Implement, this one is a bit tricky with current permissions representation vs Python.
 	return nil, nil
+}
+
+func diffProjectRealms(ctx context.Context, target string, old, new datastore.PropertyMap) ([]*AuthDBChange, error) {
+	changes := []*AuthDBChange{}
+	authDBRev := getInt64Prop(new, "auth_db_rev")
+	class := "AuthProjectRealmsChange"
+	if getBoolProp(new, "auth_db_deleted") {
+		changes = append(changes, makeChange(ctx, ChangeProjectRealmsRemoved, target, authDBRev, class,
+			kvPair("config_rev_old", getStringProp(new, "config_rev")),
+			kvPair("perms_rev_old", getStringProp(new, "perms_rev"))))
+		return changes, nil
+	}
+	if old == nil {
+		changes = append(changes, makeChange(ctx, ChangeProjectRealmsCreated, target, authDBRev, class,
+			kvPair("config_rev_new", getStringProp(new, "config_rev")),
+			kvPair("perms_rev_new", getStringProp(new, "perms_rev"))))
+		return changes, nil
+	}
+
+	oRealms, nRealms := getByteSliceProp(old, "realms"), getByteSliceProp(new, "realms")
+	if bytes.Equal(oRealms, nRealms) {
+		// Nothing log-worthy changed.
+		return changes, nil
+	}
+
+	configChanged := getStringProp(old, "config_rev") != getStringProp(new, "config_rev")
+	reevaluated := getStringProp(old, "perms_rev") != getStringProp(new, "perms_rev")
+
+	if configChanged || (!configChanged && !reevaluated) {
+		changes = append(changes, makeChange(ctx, ChangeProjectRealmsChanged, target, authDBRev, class,
+			kvPair("config_rev_old", getStringProp(old, "config_rev")),
+			kvPair("config_rev_new", getStringProp(new, "config_rev"))))
+	}
+
+	if reevaluated {
+		changes = append(changes, makeChange(ctx, ChangeProjectRealmsReevaluated, target, authDBRev, class,
+			kvPair("perms_rev_old", getStringProp(old, "perms_rev")),
+			kvPair("perms_rev_new", getStringProp(new, "perms_rev"))))
+	}
+
+	return changes, nil
 }
 
 // /////////////////////////////////////////////////////////////////////
