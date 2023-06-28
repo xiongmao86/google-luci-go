@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f317d0d_201d50d3",
+        "filename": "milo/ui/src/pages/build_page/build_page.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-28T07:53:45Z",
+      "side": 1,
+      "message": "Fixed it by hiding consecutive delimiters (see L120).",
+      "parentUuid": "bdab69a1_f957ef63",
+      "revId": "a3d2ac9dec2c3bd058ca0b8c1b54cbbba683bf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf75f11c_68e3e168",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b8349f_0b0c9b00",
+        "filename": "milo/ui/src/pages/build_page/custom_bug_link/custom_bug_link.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-28T07:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf75f11c_68e3e168",
+      "revId": "a3d2ac9dec2c3bd058ca0b8c1b54cbbba683bf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c5c4caf_6a224689",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-28T03:19:15Z",
       "side": 1,
       "message": "Q: why we exclude POTENTIAL_PERM_ERROR_CODES here?",
+      "revId": "a3d2ac9dec2c3bd058ca0b8c1b54cbbba683bf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf17b04_55fabd4f",
+        "filename": "milo/ui/src/pages/build_page/custom_bug_link/custom_bug_link.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-28T07:53:45Z",
+      "side": 1,
+      "message": "Added a comment to explain it.",
+      "parentUuid": "4c5c4caf_6a224689",
       "revId": "a3d2ac9dec2c3bd058ca0b8c1b54cbbba683bf99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
