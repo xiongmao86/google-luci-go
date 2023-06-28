@@ -366,7 +366,8 @@ var knownHistoricalEntities = map[string]diffFunc{
 	"AuthIPWhitelistHistory": diffIPAllowlists,
 	// TODO(cjacomet): AuthIPWhitelistAssignments hasn't been used since 2015,
 	// either implement it in full or remove it from Python code base.
-	"AuthGlobalConfigHistory": diffGlobalConfig,
+	"AuthGlobalConfigHistory":  diffGlobalConfig,
+	"AuthRealmsGlobalsHistory": diffRealmsGlobals,
 }
 
 type diffFunc = func(context.Context, string, datastore.PropertyMap, datastore.PropertyMap) ([]*AuthDBChange, error)
@@ -681,6 +682,10 @@ func diffGlobalConfig(ctx context.Context, target string, old, new datastore.Pro
 	}
 
 	return changes, nil
+}
+
+func diffRealmsGlobals(ctx context.Context, target string, old, new datastore.PropertyMap) ([]*AuthDBChange, error) {
+	return nil, nil
 }
 
 // /////////////////////////////////////////////////////////////////////
