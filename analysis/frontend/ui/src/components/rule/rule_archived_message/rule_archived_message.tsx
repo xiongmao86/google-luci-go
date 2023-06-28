@@ -27,16 +27,30 @@ const RuleArchivedMessage = () => {
       sx={{ pt: 2, pb: 2, mt: 1, mb: 3 }}
     >
       <Container maxWidth={false}>
+        <PanelHeading>This Rule is Archived</PanelHeading>
+        <Typography sx={{ fontWeight: 'bold' }}>
+          If you came here from a bug, please check if the bug has been duplicated into another bug and use that bug instead.
+        </Typography>
+        <Typography>As an archived rule:</Typography>
+        <ul>
+          <li>
+            <Typography>
+              Failures are no longer associated with this rule, even if they match the rule definition
+            </Typography>
+          </li>
+          <li>
+            <Typography>
+              This rule will not prevent new bugs from being filed by LUCI Analysis
+            </Typography>
+          </li>
+          <li>
+            <Typography>
+              The bug associated with this rule will no longer be updated
+            </Typography>
+          </li>
+        </ul>
         <Typography>
-          <PanelHeading>This Rule is Archived</PanelHeading>
-          <p><strong>If you came here from a bug, please check if the bug has been duplicated into another bug and use that bug instead.</strong></p>
-          <p>As an archived rule:</p>
-          <ul>
-            <li>Failures are no longer associated with this rule, even if they match the rule definition</li>
-            <li>This rule will not prevent new bugs from being filed by LUCI Analysis</li>
-            <li>The bug associated with this rule will no longer be updated</li>
-          </ul>
-          <p>To unarchive the rule, please use the Restore button above.</p>
+          To unarchive the rule, please use the Restore button above.
         </Typography>
       </Container>
     </Paper>
