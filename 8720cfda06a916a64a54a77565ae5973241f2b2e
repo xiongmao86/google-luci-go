@@ -56,6 +56,30 @@
       },
       "revId": "8720cfda06a916a64a54a77565ae5973241f2b2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092a214e_e48e8bc7",
+        "filename": "buildbucket/appengine/tasks/bq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-28T18:59:41Z",
+      "side": 1,
+      "message": "yes. I was assuming that if `p.Infra.Backend` was not nil, then Task wouldn\u0027t be nil either, but the safest way is would be to use `p.Infra.Backend.GetTask() !\u003d nil`. Changed!",
+      "parentUuid": "2a569d0e_115ea6d2",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "8720cfda06a916a64a54a77565ae5973241f2b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
