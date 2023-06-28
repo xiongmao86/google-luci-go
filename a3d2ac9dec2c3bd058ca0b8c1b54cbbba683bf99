@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdab69a1_f957ef63",
+        "filename": "milo/ui/src/pages/build_page/build_page.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-28T03:19:15Z",
+      "side": 1,
+      "message": "The delimiter will be there even without a bug link. Something look like \"... | | Switch to the lagacy build page\" will be shown.",
+      "revId": "a3d2ac9dec2c3bd058ca0b8c1b54cbbba683bf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf75f11c_68e3e168",
+        "filename": "milo/ui/src/pages/build_page/custom_bug_link/custom_bug_link.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-28T03:19:15Z",
+      "side": 1,
+      "message": "This prop doesn\u0027t need to be exported.",
+      "revId": "a3d2ac9dec2c3bd058ca0b8c1b54cbbba683bf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5c4caf_6a224689",
+        "filename": "milo/ui/src/pages/build_page/custom_bug_link/custom_bug_link.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-28T03:19:15Z",
+      "side": 1,
+      "message": "Q: why we exclude POTENTIAL_PERM_ERROR_CODES here?",
+      "revId": "a3d2ac9dec2c3bd058ca0b8c1b54cbbba683bf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
