@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd60bf5f_088d2604",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-28T21:40:00Z",
+      "side": 1,
+      "message": "OSX yes, Windows, it doesn\u0027t I\u0027ll fix that.",
+      "parentUuid": "215565a3_15a96196",
+      "range": {
+        "startLine": 423,
+        "startChar": 12,
+        "endLine": 423,
+        "endChar": 34
+      },
+      "revId": "42ebed14baa742c245316e6793529e5c83b4accb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16da1c69_3f2ef447",
         "filename": "auth/internal/login_session.go",
         "patchSetId": 14
