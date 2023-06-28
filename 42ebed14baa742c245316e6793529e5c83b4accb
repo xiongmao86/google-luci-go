@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6021d352_4414bfe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-28T21:13:40Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "42ebed14baa742c245316e6793529e5c83b4accb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "568caac4_07bd71d1",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-28T21:13:40Z",
+      "side": 1,
+      "message": "nit: s/it\u0027s/its/\n\npossessive, english grammar etc",
+      "range": {
+        "startLine": 239,
+        "startChar": 55,
+        "endLine": 239,
+        "endChar": 59
+      },
+      "revId": "42ebed14baa742c245316e6793529e5c83b4accb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
