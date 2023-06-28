@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751807a0_9ea34ef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-28T01:54:47Z",
+      "side": 1,
+      "message": "Hi Weiwei, this CL LGTM. But it\u0027s my first time seeing some of the stuffs in this CL (I was basically reading the related jest doc while reviewing). If you want a more comprehensive review, probably you want Mostafa to review it as well.",
+      "revId": "97c633ea19ca005ee6e22e5e3860662589f81251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95bc7603_5cd07177",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_default_tab.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-28T01:54:47Z",
+      "side": 1,
+      "message": "Can we delete this import? Same for other files",
+      "revId": "97c633ea19ca005ee6e22e5e3860662589f81251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
