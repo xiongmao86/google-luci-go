@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f0bae1b_c56a6aee",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-28T21:19:50Z",
+      "side": 1,
+      "message": "group this with other third party imports",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "42ebed14baa742c245316e6793529e5c83b4accb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "568caac4_07bd71d1",
         "filename": "auth/internal/login_session.go",
         "patchSetId": 14
@@ -36,6 +59,52 @@
         "startChar": 55,
         "endLine": 239,
         "endChar": 59
+      },
+      "revId": "42ebed14baa742c245316e6793529e5c83b4accb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215565a3_15a96196",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-28T21:19:50Z",
+      "side": 1,
+      "message": "Does this work on Windows and OSX?",
+      "range": {
+        "startLine": 423,
+        "startChar": 12,
+        "endLine": 423,
+        "endChar": 34
+      },
+      "revId": "42ebed14baa742c245316e6793529e5c83b4accb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16da1c69_3f2ef447",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-28T21:19:50Z",
+      "side": 1,
+      "message": "`fmt.Fprintf(os.Stderr, \"....\\n\", ...)` or `logging.Errorf(ctx, ...)`",
+      "range": {
+        "startLine": 425,
+        "startChar": 2,
+        "endLine": 425,
+        "endChar": 82
       },
       "revId": "42ebed14baa742c245316e6793529e5c83b4accb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
