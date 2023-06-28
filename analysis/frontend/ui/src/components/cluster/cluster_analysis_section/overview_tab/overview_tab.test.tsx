@@ -16,10 +16,7 @@ import '@testing-library/jest-dom';
 
 import fetchMock from 'fetch-mock-jest';
 
-import {
-  screen,
-  waitFor,
-} from '@testing-library/react';
+import { screen } from '@testing-library/react';
 
 import { ClusterContextProvider } from '@/components/cluster/cluster_context';
 import { QueryClusterHistoryResponse } from '@/services/cluster';
@@ -30,7 +27,10 @@ import {
   mockGetCluster,
   mockQueryHistory,
 } from '@/testing_tools/mocks/cluster_mock';
-import { mockFetchMetrics } from '@/testing_tools/mocks/metrics_mock';
+import {
+  getMockMetricsList,
+  mockFetchMetrics,
+} from '@/testing_tools/mocks/metrics_mock';
 import {
   createMockProjectConfigWithBuganizerThresholds,
   mockFetchProjectConfig,
@@ -52,7 +52,6 @@ window.ResizeObserver = ResizeObserver;
 describe('Test OverviewTab component', () => {
   beforeEach(() => {
     mockFetchAuthState();
-    mockFetchMetrics('chrome');
   });
 
   afterEach(() => {
@@ -64,8 +63,10 @@ describe('Test OverviewTab component', () => {
     const project = 'chrome';
     const algorithm = 'rules';
     const id = '123456';
-    const mockCluster = getMockCluster(id, project, algorithm);
 
+    const mockMetrics = getMockMetricsList(project);
+    mockFetchMetrics(project, mockMetrics);
+    const mockCluster = getMockCluster(id, project, algorithm);
     mockGetCluster(project, algorithm, id, mockCluster);
     const mockConfig = createMockProjectConfigWithBuganizerThresholds();
     mockFetchProjectConfig(mockConfig);
@@ -86,14 +87,19 @@ describe('Test OverviewTab component', () => {
         <ClusterContextProvider
           project={project}
           clusterAlgorithm={algorithm}
-          clusterId={id}>
+          clusterId={id} >
           <OverviewTab value='test' />
         </ClusterContextProvider>,
     );
 
-    await waitFor(() => {
-      expect(screen.getByTestId('recommended-priority-summary')).toBeInTheDocument();
-      expect(screen.getByTestId('history-charts-container')).toBeInTheDocument();
+    await screen.findByTestId('recommended-priority-summary');
+    expect(screen.getByText('P0')).toBeInTheDocument();
+
+    await screen.findByTestId('history-charts-container');
+    mockMetrics.forEach((metric) => {
+      if (metric.isDefault) {
+        expect(screen.getByTestId('chart-' + metric.metricId));
+      }
     });
   });
 });
