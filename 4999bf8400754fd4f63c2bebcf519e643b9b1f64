@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "4999bf8400754fd4f63c2bebcf519e643b9b1f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9893427_1582cf2f",
+        "filename": "buildbucket/appengine/tasks/backend_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-28T17:43:22Z",
+      "side": 1,
+      "message": "remove this since you are saving stuff in datastore in line 615.",
+      "range": {
+        "startLine": 618,
+        "startChar": 3,
+        "endLine": 618,
+        "endChar": 52
+      },
+      "revId": "4999bf8400754fd4f63c2bebcf519e643b9b1f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3bf1e5_ce1e7597",
+        "filename": "buildbucket/appengine/tasks/backend_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-28T17:43:22Z",
+      "side": 1,
+      "message": "this once can be changed to only store `infra` since it was changed",
+      "range": {
+        "startLine": 637,
+        "startChar": 3,
+        "endLine": 637,
+        "endChar": 52
+      },
+      "revId": "4999bf8400754fd4f63c2bebcf519e643b9b1f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b9198f_c74d9917",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-28T17:43:22Z",
+      "side": 1,
+      "message": "should we keep track of this and maybe emit to a metric or something? actually would it ever be useful to be aware of how often this happens?",
+      "range": {
+        "startLine": 338,
+        "startChar": 3,
+        "endLine": 340,
+        "endChar": 21
+      },
+      "revId": "4999bf8400754fd4f63c2bebcf519e643b9b1f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
