@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31dbf36f_225d679d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-06-28T07:41:46Z",
+      "side": 1,
+      "message": "I tweaked the overview tab test to explicitly wait for components, then check the content of the component.\n\nAlso updated `bug_info.test.tsx` to wait for the dialog to appear; this addresses the log sync issue that was a misleading error in the bug raised for this flaky test.\n\nIn the UI test output, there is still a warning, `validateDOMNesting`, which I believe is due to the `RuleArchivedMessage` component - I have left this as-is.",
+      "revId": "80195f0d7c83251d53ee32b70fbc0be4990a9045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
