@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e54d05_2126feed",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-29T16:33:49Z",
+      "side": 1,
+      "message": "Yes, this is definitely problematic. As you mentioned, there is no good way to restrict it in the current architecture. I also think project cfg as sensitive as service config (if not more sensitive) because it contains all the internal project information that we should be protecting and I do agree a few service config are also highly sensitive like swarming. So I decided to 🙈 while maintaining the existing security standard. However, you are right on we can at least do better on protecting service config. I implemented this idea in https://crrev.com/c/4657097 but took a slightly different and less intrusive approach so at least we don\u0027t need to deal with errors inside LUCI Config.",
+      "parentUuid": "e9a1b90b_37a1e766",
+      "range": {
+        "startLine": 368,
+        "startChar": 8,
+        "endLine": 368,
+        "endChar": 21
+      },
+      "revId": "3bab1c5642636cdc19652134aa99a955922c5511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d61505_e3212ce0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-29T01:45:21Z",
       "side": 1,
       "message": "Should `update-services` cron job also call this function to validate the patterns? So it won\u0027t end up saving bad patterns in Datastore. Otherwise, one bad pattern will fail the entire `Finder.refresh`.",
+      "range": {
+        "startLine": 189,
+        "startChar": 5,
+        "endLine": 189,
+        "endChar": 16
+      },
+      "revId": "3bab1c5642636cdc19652134aa99a955922c5511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94077e1b_4b47a9ff",
+        "filename": "config_service/internal/service/find.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-29T16:33:49Z",
+      "side": 1,
+      "message": "Good point we could just alert on update-services cron which we need to do it anyway. Followed up in  https://crrev.com/c/4657096",
+      "parentUuid": "89d61505_e3212ce0",
       "range": {
         "startLine": 189,
         "startChar": 5,
