@@ -26,6 +26,13 @@ type AuthClient interface {
 	// authenticate the caller, i.e. it extracts appropriate credentials and
 	// verifies they are valid.
 	//
+	// Optionally checks if the authenticated identity is a member of groups
+	// given by `groups` request field, returning groups the identity is a member
+	// of in `groups` response field (which will be a subset of groups passed in
+	// the request). This is useful for implementing simple broad group-based
+	// authorization checks skipping extra RPCs. For more flexible checks see
+	// CheckMembership and CheckPermission RPCs.
+	//
 	// Returns:
 	//   - OK if the server understood the request and performed the
 	//     authentication. The outcome (which can include an error if credentials
@@ -45,6 +52,16 @@ type AuthClient interface {
 	//     the end user.
 	//   - INTERNAL on transient internal errors that SHOULD be retried.
 	Authenticate(ctx context.Context, in *AuthenticateRequest, opts ...grpc.CallOption) (*AuthenticateResponse, error)
+	// CheckMembership checks if an identity belongs to any of the given groups.
+	//
+	// Returns:
+	//   - OK with the outcome of the check (which may be negative) if the check
+	//     was performed successfully.
+	//   - INVALID_ARGUMENT if the request is malformed.
+	//   - UNAUTHENTICATED the caller's credentials are invalid.
+	//   - PERMISSION_DENIED the caller is not allowed to call the sidecar server.
+	//   - INTERNAL on transient internal errors that SHOULD be retried.
+	CheckMembership(ctx context.Context, in *CheckMembershipRequest, opts ...grpc.CallOption) (*CheckMembershipResponse, error)
 }
 
 type authClient struct {
@@ -64,6 +81,15 @@ func (c *authClient) Authenticate(ctx context.Context, in *AuthenticateRequest, 
 	return out, nil
 }
 
+func (c *authClient) CheckMembership(ctx context.Context, in *CheckMembershipRequest, opts ...grpc.CallOption) (*CheckMembershipResponse, error) {
+	out := new(CheckMembershipResponse)
+	err := c.cc.Invoke(ctx, "/luci.sidecar.Auth/CheckMembership", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AuthServer is the server API for Auth service.
 // All implementations must embed UnimplementedAuthServer
 // for forward compatibility
@@ -71,6 +97,13 @@ type AuthServer interface {
 	// Authenticate receives metadata of the incoming call and uses it to
 	// authenticate the caller, i.e. it extracts appropriate credentials and
 	// verifies they are valid.
+	//
+	// Optionally checks if the authenticated identity is a member of groups
+	// given by `groups` request field, returning groups the identity is a member
+	// of in `groups` response field (which will be a subset of groups passed in
+	// the request). This is useful for implementing simple broad group-based
+	// authorization checks skipping extra RPCs. For more flexible checks see
+	// CheckMembership and CheckPermission RPCs.
 	//
 	// Returns:
 	//   - OK if the server understood the request and performed the
@@ -91,6 +124,16 @@ type AuthServer interface {
 	//     the end user.
 	//   - INTERNAL on transient internal errors that SHOULD be retried.
 	Authenticate(context.Context, *AuthenticateRequest) (*AuthenticateResponse, error)
+	// CheckMembership checks if an identity belongs to any of the given groups.
+	//
+	// Returns:
+	//   - OK with the outcome of the check (which may be negative) if the check
+	//     was performed successfully.
+	//   - INVALID_ARGUMENT if the request is malformed.
+	//   - UNAUTHENTICATED the caller's credentials are invalid.
+	//   - PERMISSION_DENIED the caller is not allowed to call the sidecar server.
+	//   - INTERNAL on transient internal errors that SHOULD be retried.
+	CheckMembership(context.Context, *CheckMembershipRequest) (*CheckMembershipResponse, error)
 	mustEmbedUnimplementedAuthServer()
 }
 
@@ -100,6 +143,9 @@ type UnimplementedAuthServer struct {
 
 func (UnimplementedAuthServer) Authenticate(context.Context, *AuthenticateRequest) (*AuthenticateResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Authenticate not implemented")
+}
+func (UnimplementedAuthServer) CheckMembership(context.Context, *CheckMembershipRequest) (*CheckMembershipResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CheckMembership not implemented")
 }
 func (UnimplementedAuthServer) mustEmbedUnimplementedAuthServer() {}
 
@@ -132,6 +178,24 @@ func _Auth_Authenticate_Handler(srv interface{}, ctx context.Context, dec func(i
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Auth_CheckMembership_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckMembershipRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServer).CheckMembership(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/luci.sidecar.Auth/CheckMembership",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServer).CheckMembership(ctx, req.(*CheckMembershipRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Auth_ServiceDesc is the grpc.ServiceDesc for Auth service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -142,6 +206,10 @@ var Auth_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Authenticate",
 			Handler:    _Auth_Authenticate_Handler,
+		},
+		{
+			MethodName: "CheckMembership",
+			Handler:    _Auth_CheckMembership_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
