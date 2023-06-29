@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d80bd7_00ff8c88",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5f75677_1b05b47a",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5765c258_31531a16",
@@ -88,6 +112,30 @@
       "writtenOn": "2023-06-29T12:58:17Z",
       "side": 1,
       "message": "Pretty sure this is not required and duplicates the below, delete",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f323383_6afd63c6",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Right, parsing also does validation through the regex check. Removed and moved method inline.",
+      "parentUuid": "5765c258_31531a16",
       "range": {
         "startLine": 39,
         "startChar": 1,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebdc4a3_94fb8ec3",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f9212cb_a71a8aeb",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acbaef61_8dca461a",
@@ -134,6 +206,30 @@
       "writtenOn": "2023-06-29T12:58:17Z",
       "side": 1,
       "message": "update to \u0027invocation\u0027 (convention is for errors to be annotated with the request field path that has the error)",
+      "range": {
+        "startLine": 46,
+        "startChar": 35,
+        "endLine": 46,
+        "endChar": 48
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996e9ad2_ef6a7111",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acbaef61_8dca461a",
       "range": {
         "startLine": 46,
         "startChar": 35,
@@ -167,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "634902f0_53ac2574",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e4b218_550dd5d7",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bde91c0_52db4bed",
@@ -180,6 +300,30 @@
       "writtenOn": "2023-06-29T12:58:17Z",
       "side": 1,
       "message": "does not seem to be called?",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 47
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da5792d_0a0d382e",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Oops. Integrated.",
+      "parentUuid": "6bde91c0_52db4bed",
       "range": {
         "startLine": 55,
         "startChar": 5,
@@ -207,6 +351,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b71daaf_2f627ce1",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5d79d32_87fc559b",
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bb00033_dd8adccf",
@@ -220,6 +382,30 @@
       "writtenOn": "2023-06-29T12:58:17Z",
       "side": 1,
       "message": "consider updating to be of form \"caller does not have permission to mark invocation/123456 submitted (or it might not exist)\" (takes a few suggestions from https://google.aip.dev/211, replaces creator with caller)",
+      "range": {
+        "startLine": 75,
+        "startChar": 51,
+        "endLine": 75,
+        "endChar": 115
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6d4de8_e35ad21f",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bb00033_dd8adccf",
       "range": {
         "startLine": 75,
         "startChar": 51,
@@ -247,6 +433,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f44a7d9_91fa4740",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fabd42b_e8248e9f",
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e102fecb_4c29c9fe",
@@ -260,6 +464,24 @@
       "writtenOn": "2023-06-29T12:58:17Z",
       "side": 1,
       "message": "optional: Normally I merge permission tests with the other whole of RPC tests as they need permissions to be setup anyway.",
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b8cc7b_cd1f5ffb",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e102fecb_4c29c9fe",
       "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -281,6 +503,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da28f5f3_cbb1a232",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "validateMarkInvocationSubmittedRequest has been deleted in favor of having it inline, so there will no be tests specific to that.\n\nAdded the other two.",
+      "parentUuid": "d0098561_58fe631e",
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9e0b01_8ab89eee",
@@ -294,6 +534,30 @@
       "writtenOn": "2023-06-29T12:58:17Z",
       "side": 1,
       "message": "nit: delete surplus \u0027.\u0027",
+      "range": {
+        "startLine": 402,
+        "startChar": 109,
+        "endLine": 402,
+        "endChar": 110
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe58c0c_70b01cbc",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f9e0b01_8ab89eee",
       "range": {
         "startLine": 402,
         "startChar": 109,
@@ -327,6 +591,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15feffa8_f043590b",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ea605a_e09d7f02",
+      "range": {
+        "startLine": 416,
+        "startChar": 47,
+        "endLine": 418,
+        "endChar": 56
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d06d669_7e882734",
@@ -344,6 +632,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "861ff38d_c6a9227a",
+        "filename": "resultdb/internal/tasks/marksubmitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d06d669_7e882734",
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7e06d93_85e84725",
@@ -357,6 +663,30 @@
       "writtenOn": "2023-06-29T12:58:17Z",
       "side": 1,
       "message": "nit/optional: delete the `try-` here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5abd9662_54856ad5",
+        "filename": "resultdb/internal/tasks/marksubmitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7e06d93_85e84725",
       "range": {
         "startLine": 28,
         "startChar": 17,
@@ -413,6 +743,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91964108_f00c6c9f",
+        "filename": "resultdb/internal/tasks/marksubmitted.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ad3b2df_34c1e697",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1bfe51a_edaa8253",
@@ -426,6 +780,30 @@
       "writtenOn": "2023-06-29T12:58:17Z",
       "side": 1,
       "message": "delete the `try` here?",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf2aa3c_45f2afd1",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T23:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1bfe51a_edaa8253",
       "range": {
         "startLine": 47,
         "startChar": 8,
