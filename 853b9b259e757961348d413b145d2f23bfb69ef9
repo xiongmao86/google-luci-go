@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce3d03e_e9926cbc",
+        "filename": "milo/ui/src/pages/build_page/build_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-29T01:23:53Z",
+      "side": 1,
+      "message": "nit: since we are refactoring, can we move this event handling code to a handler function?",
+      "revId": "853b9b259e757961348d413b145d2f23bfb69ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4feed90_ba1020d7",
+        "filename": "milo/ui/src/pages/build_page/build_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-29T01:23:53Z",
+      "side": 1,
+      "message": "nit: for a follow CL, perhaps move the tabs to their own component.",
+      "revId": "853b9b259e757961348d413b145d2f23bfb69ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
