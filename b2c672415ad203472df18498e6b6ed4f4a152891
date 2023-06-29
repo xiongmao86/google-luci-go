@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b2c672415ad203472df18498e6b6ed4f4a152891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ed4351_78fa1967",
+        "filename": "config_service/internal/service/find.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-29T19:48:29Z",
+      "side": 1,
+      "message": "I\u0027m thinking we should at least logging a warning instead of silently ignore it. Otherwise, it may hard to debug when some rules don\u0027t work and we forget this new policy. How about extract it as a common function? In update_service flow, it will also validate it, log the warning and store it in DB (or we don\u0027t store it. either works.)",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 95
+      },
+      "revId": "b2c672415ad203472df18498e6b6ed4f4a152891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
