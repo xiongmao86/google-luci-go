@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1703e71b_5ed83b37",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-29T23:43:36Z",
+      "side": 1,
+      "message": "This should be common sense and general knowledge...",
+      "parentUuid": "3a7d4b9b_db326d62",
+      "revId": "b2484b5cb1ba8444f56922ca94a9a7f33381529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bae89b1e_4fe442ca",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-29T23:31:11Z",
       "side": 1,
       "message": "could this be symmetric with the Authenticate version? e.g. return the list of groups they belong to, or empty if none?",
+      "revId": "b2484b5cb1ba8444f56922ca94a9a7f33381529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2fb0bc_eb1bed02",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-29T23:43:36Z",
+      "side": 1,
+      "message": "This was intentional. The primary use case for `groups` in Authenticate is passing a list of groups like `[\"readers\", \"writers\", \"admins\"]`. We specifically want to check every group there to know overall \"role\".\n\nThe primary use case of CheckMembership is to check if identity is a member of at least one group. Returning just a boolean flag allows making this check faster (it short-circuits on the first hit).\n\nI considered adding `bool check_all_groups \u003d 1` flag to CheckMembershipRequest to control this behavior but decided no one cares.\n\nAnother option is to have two different RPC: IsMember and CheckMembership (this is actually how Go API looks like internally). Wdyt?",
+      "parentUuid": "bae89b1e_4fe442ca",
       "revId": "b2484b5cb1ba8444f56922ca94a9a7f33381529b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
