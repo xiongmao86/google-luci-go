@@ -80,7 +80,15 @@ func (m matcher) match(s string) bool {
 
 // matchConfig returns true if any of the pre-computed pattern matches the
 // provided config file.
+//
+// If the provided config set is a service, always returns false when the
+// service name is different from the service wrapped by serviceWrapper.
+// This is for tightening access control where service A doesn't get to
+// validate (i.e. has access to) the service config for service B.
 func (sw *serviceWrapper) matchConfig(cs config.Set, filePath string) bool {
+	if domain, service := cs.Split(); domain == config.ServiceDomain && service != sw.service.Name {
+		return false
+	}
 	for _, p := range sw.patterns {
 		if p.configSetMatcher.match(string(cs)) && p.pathMatcher.match(filePath) {
 			return true

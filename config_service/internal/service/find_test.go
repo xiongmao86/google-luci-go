@@ -112,6 +112,25 @@ func TestFinder(t *testing.T) {
 					So(finder.FindInterestedServices(configSet, "bucket-foo.cfg.gz"), ShouldBeEmpty)
 				})
 			})
+
+			Convey("Don't match different service even though the pattern says so", func() {
+				updateService(func(srv *model.Service) {
+					srv.Metadata = &cfgcommonpb.ServiceMetadata{
+						ConfigPatterns: []*cfgcommonpb.ConfigPattern{
+							{
+								ConfigSet: `regex:^services/.+$`,
+								Path:      `regex:^settings\-[a-z]+\.cfg$`,
+							},
+						},
+					}
+				})
+				finder, err := NewFinder(ctx)
+				So(err, ShouldBeNil)
+				services := finder.FindInterestedServices(config.MustServiceSet(serviceName), "settings-foo.cfg")
+				So(services, ShouldNotBeEmpty)
+				services = finder.FindInterestedServices(config.MustServiceSet("not-my-service"), "settings-foo.cfg")
+				So(services, ShouldBeEmpty)
+			})
 		})
 
 		Convey("Multiple services", func() {
