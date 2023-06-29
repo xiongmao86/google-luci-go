@@ -16,6 +16,23 @@
       "message": "+meiring@ - sorry for the lengthy change.\n\n1. rpc at recorder\n2. rpc implemented at internal/services/recorder\n3. task definition at internal/tasks\n4. handler for task at services/marksubmitted/",
       "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436de9a4_ad071619",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-29T04:46:26Z",
+      "side": 1,
+      "message": "Forgot to add you as reviewer.",
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
