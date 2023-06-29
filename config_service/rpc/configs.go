@@ -22,12 +22,15 @@ import (
 // Configs implements pb.ConfigsServer
 type Configs struct {
 	pb.UnimplementedConfigsServer
+	validator validator
 }
 
 // Ensure Configs implements pb.ConfigsServer.
 var _ pb.ConfigsServer = &Configs{}
 
 // NewConfigs returns a new pb.ConfigsServer.
-func NewConfigs() pb.ConfigsServer {
-	return &Configs{}
+func NewConfigs(validator validator) pb.ConfigsServer {
+	return &Configs{
+		validator: validator,
+	}
 }
