@@ -62,6 +62,20 @@ type AuthClient interface {
 	//   - PERMISSION_DENIED the caller is not allowed to call the sidecar server.
 	//   - INTERNAL on transient internal errors that SHOULD be retried.
 	CheckMembership(ctx context.Context, in *CheckMembershipRequest, opts ...grpc.CallOption) (*CheckMembershipResponse, error)
+	// CheckPermission check if an identity has a permission a realm.
+	//
+	// Can only check permissions registered when the sidecar server was started
+	// via `-sidecar-subscribe-to-permission` command line flag. Checks for any
+	// other permission will end up with INVALID_ARGUMENT error.
+	//
+	// Returns:
+	//   - OK with the outcome of the check (which may be negative) if the check
+	//     was performed successfully.
+	//   - INVALID_ARGUMENT if the request is malformed.
+	//   - UNAUTHENTICATED the caller's credentials are invalid.
+	//   - PERMISSION_DENIED the caller is not allowed to call the sidecar server.
+	//   - INTERNAL on transient internal errors that SHOULD be retried.
+	CheckPermission(ctx context.Context, in *CheckPermissionRequest, opts ...grpc.CallOption) (*CheckPermissionResponse, error)
 }
 
 type authClient struct {
@@ -84,6 +98,15 @@ func (c *authClient) Authenticate(ctx context.Context, in *AuthenticateRequest, 
 func (c *authClient) CheckMembership(ctx context.Context, in *CheckMembershipRequest, opts ...grpc.CallOption) (*CheckMembershipResponse, error) {
 	out := new(CheckMembershipResponse)
 	err := c.cc.Invoke(ctx, "/luci.sidecar.Auth/CheckMembership", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authClient) CheckPermission(ctx context.Context, in *CheckPermissionRequest, opts ...grpc.CallOption) (*CheckPermissionResponse, error) {
+	out := new(CheckPermissionResponse)
+	err := c.cc.Invoke(ctx, "/luci.sidecar.Auth/CheckPermission", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -134,6 +157,20 @@ type AuthServer interface {
 	//   - PERMISSION_DENIED the caller is not allowed to call the sidecar server.
 	//   - INTERNAL on transient internal errors that SHOULD be retried.
 	CheckMembership(context.Context, *CheckMembershipRequest) (*CheckMembershipResponse, error)
+	// CheckPermission check if an identity has a permission a realm.
+	//
+	// Can only check permissions registered when the sidecar server was started
+	// via `-sidecar-subscribe-to-permission` command line flag. Checks for any
+	// other permission will end up with INVALID_ARGUMENT error.
+	//
+	// Returns:
+	//   - OK with the outcome of the check (which may be negative) if the check
+	//     was performed successfully.
+	//   - INVALID_ARGUMENT if the request is malformed.
+	//   - UNAUTHENTICATED the caller's credentials are invalid.
+	//   - PERMISSION_DENIED the caller is not allowed to call the sidecar server.
+	//   - INTERNAL on transient internal errors that SHOULD be retried.
+	CheckPermission(context.Context, *CheckPermissionRequest) (*CheckPermissionResponse, error)
 	mustEmbedUnimplementedAuthServer()
 }
 
@@ -146,6 +183,9 @@ func (UnimplementedAuthServer) Authenticate(context.Context, *AuthenticateReques
 }
 func (UnimplementedAuthServer) CheckMembership(context.Context, *CheckMembershipRequest) (*CheckMembershipResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CheckMembership not implemented")
+}
+func (UnimplementedAuthServer) CheckPermission(context.Context, *CheckPermissionRequest) (*CheckPermissionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CheckPermission not implemented")
 }
 func (UnimplementedAuthServer) mustEmbedUnimplementedAuthServer() {}
 
@@ -196,6 +236,24 @@ func _Auth_CheckMembership_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Auth_CheckPermission_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckPermissionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServer).CheckPermission(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/luci.sidecar.Auth/CheckPermission",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServer).CheckPermission(ctx, req.(*CheckPermissionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Auth_ServiceDesc is the grpc.ServiceDesc for Auth service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -210,6 +268,10 @@ var Auth_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CheckMembership",
 			Handler:    _Auth_CheckMembership_Handler,
+		},
+		{
+			MethodName: "CheckPermission",
+			Handler:    _Auth_CheckPermission_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
