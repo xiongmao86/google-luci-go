@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8344842_8b37b23f",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-29T23:25:57Z",
+      "side": 1,
+      "message": "MUST?",
+      "range": {
+        "startLine": 72,
+        "startChar": 55,
+        "endLine": 72,
+        "endChar": 61
+      },
+      "revId": "453fcc311bfe6b39b2cfea715188245601056431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a214a9ed_46ab3441",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-29T23:25:57Z",
+      "side": 1,
+      "message": "why? do you mean \"if the application framework already decoded the value, then the application should base64-encode ...\"\n\nWould making `value` below be `bytes` be sufficient to avoid the need for this? e.g. if the application already decoded foo-bin to binary, the application could choose to send foo with the unencoded value instead of re-encoding the value?",
+      "range": {
+        "startLine": 91,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "453fcc311bfe6b39b2cfea715188245601056431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5be2ba_490055fb",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-29T23:25:57Z",
+      "side": 1,
+      "message": "I think this is also MUST",
+      "range": {
+        "startLine": 99,
+        "startChar": 66,
+        "endLine": 99,
+        "endChar": 72
+      },
+      "revId": "453fcc311bfe6b39b2cfea715188245601056431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43b064d_2f802776",
+        "filename": "server/cmd/sidecar/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-29T23:25:57Z",
+      "side": 1,
+      "message": "should this also strip -bin off the key?",
+      "revId": "453fcc311bfe6b39b2cfea715188245601056431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

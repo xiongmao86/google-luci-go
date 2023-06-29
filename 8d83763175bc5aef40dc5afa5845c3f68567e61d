@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fedf687_d0896f18",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-29T23:25:57Z",
+      "side": 1,
+      "message": "I missed the `and to make authorization checks` bit of this 🤦‍♂️",
+      "parentUuid": "4e278a66_548312f3",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "8d83763175bc5aef40dc5afa5845c3f68567e61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43ec6015_68fc4426",
