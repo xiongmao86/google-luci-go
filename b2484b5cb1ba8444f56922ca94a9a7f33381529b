@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7d4b9b_db326d62",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-29T23:31:11Z",
+      "side": 1,
+      "message": "it may be worth calling out in the protos for the application writers to be cautious about how much work their application will do prior to calling Authenticate. For example, a mistake could be parsing the request payload and doing some heavy database interaction to look up the list of groups to check prior to authenticating the caller.",
+      "revId": "b2484b5cb1ba8444f56922ca94a9a7f33381529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae89b1e_4fe442ca",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-29T23:31:11Z",
+      "side": 1,
+      "message": "could this be symmetric with the Authenticate version? e.g. return the list of groups they belong to, or empty if none?",
+      "revId": "b2484b5cb1ba8444f56922ca94a9a7f33381529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a95dd6_e6601afd",
+        "filename": "server/cmd/sidecar/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-29T23:31:11Z",
+      "side": 1,
+      "message": "(the asymmetry is especially odd since the RPC name is CheckMembership rather than IsMember)",
+      "revId": "b2484b5cb1ba8444f56922ca94a9a7f33381529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
