@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a1b90b_37a1e766",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-29T01:45:21Z",
+      "side": 1,
+      "message": "I realized its a big flaw of the existing Luci-config. For all api calls, it always checks if the caller has read access first. But in the validation api, when sending files to the hooked Apps, it won\u0027t check read access and just blindly send it. It\u0027s a violation and can cause potential security issues. \n\nI tested in BB-dev, BB-dev is able to validate chromium swarming\u0027s service config while it doesn\u0027t have the access to read it via Get api.\n\nI know it\u0027s hard to restrict it. When an App returns the validation rules, it can\u0027t get the App\u0027s auth identity. So it cannot iterate each rule and check if it has read access for the claimed cfg. But at least, we can restrict it for service configs. Because, service configs are usually more sensitive than project configs. We can validate in `update-service` cron,  to check if `ConfigPattern.config_set is service config set`  \u0026\u0026 `ConfigPattern.config_set \u003d\u003d current service id`",
+      "range": {
+        "startLine": 368,
+        "startChar": 8,
+        "endLine": 368,
+        "endChar": 21
+      },
+      "revId": "3bab1c5642636cdc19652134aa99a955922c5511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d61505_e3212ce0",
+        "filename": "config_service/internal/service/find.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-29T01:45:21Z",
+      "side": 1,
+      "message": "Should `update-services` cron job also call this function to validate the patterns? So it won\u0027t end up saving bad patterns in Datastore. Otherwise, one bad pattern will fail the entire `Finder.refresh`.",
+      "range": {
+        "startLine": 189,
+        "startChar": 5,
+        "endLine": 189,
+        "endChar": 16
+      },
+      "revId": "3bab1c5642636cdc19652134aa99a955922c5511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
