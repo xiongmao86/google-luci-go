@@ -1,0 +1,98 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package recorder
+
+import (
+	// "context"
+	"testing"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
+
+	"go.chromium.org/luci/resultdb/internal/invocations"
+	"go.chromium.org/luci/resultdb/internal/tasks/taskspb"
+	"go.chromium.org/luci/resultdb/internal/testutil"
+	"go.chromium.org/luci/resultdb/internal/testutil/insert"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/tq"
+
+	pb "go.chromium.org/luci/resultdb/proto/v1"
+)
+
+func TestValidateMarkInvocationSubmittedRequest(t *testing.T) {
+	t.Parallel()
+
+	Convey(`TestValidateMarkInvocationSubmittedRequest`, t, func() {
+		Convey(`Valid`, func() {
+			invID, err := validateMarkInvocationSubmittedRequest(&pb.MarkInvocationSubmittedRequest{
+				InvocationName: "invocations/a",
+			})
+			So(err, ShouldBeNil)
+			So(invID, ShouldEqual, "a")
+		})
+		Convey(`Empty`, func() {
+			_, err := validateMarkInvocationSubmittedRequest(&pb.MarkInvocationSubmittedRequest{
+				InvocationName: "",
+			})
+			So(err, ShouldErrLike, "unspecified")
+		})
+		Convey(`Invalid Invocation`, func() {
+			_, err := validateMarkInvocationSubmittedRequest(&pb.MarkInvocationSubmittedRequest{
+				InvocationName: "random/invocation",
+			})
+			So(err, ShouldErrLike, "invocation: does not match")
+		})
+	})
+}
+
+func TestValidateMarkInvocationSubmittedPermissions(t *testing.T) {
+	Convey(`TestValidateMarkInvocationSubmittedPermissions`, t, func() {
+		ctx := testutil.SpannerTestContext(t)
+		ctx = auth.WithState(ctx, &authtest.FakeState{
+			Identity: "user:someone@example.com",
+			IdentityPermissions: []authtest.RealmPermission{
+				{Realm: "chromium:try", Permission: permPutBaseline},
+			},
+		})
+
+		Convey(`Valid`, func() {
+			testutil.MustApply(ctx, insert.Invocation(invocations.ID("a"), pb.Invocation_FINALIZED, map[string]any{
+				"Realm": "chromium:try",
+			}))
+			err := validateMarkInvocationSubmittedPermissions(ctx, "a")
+			So(err, ShouldBeNil)
+		})
+	})
+}
+
+func TestMarkInvocationSubmitted(t *testing.T) {
+	Convey(`TestMarkInvocationSubmitted`, t, func() {
+		ctx := testutil.SpannerTestContext(t)
+		ctx, sched := tq.TestingContext(ctx, nil)
+		recorder := newTestRecorderServer()
+
+		Convey(`Success`, func() {
+			testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_FINALIZED, nil))
+			_, err := recorder.MarkInvocationSubmitted(ctx, &pb.MarkInvocationSubmittedRequest{InvocationName: "invocations/inv"})
+			So(err, ShouldBeNil)
+
+			So(sched.Tasks(), ShouldHaveLength, 1)
+			So(sched.Tasks().Payloads(), ShouldResembleProto, []*taskspb.TryMarkInvocationSubmitted{
+				{InvocationId: "inv"},
+			})
+		})
+	})
+}
