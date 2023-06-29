@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "225a63bb_415d7daf",
+        "filename": "milo/ui/src/pages/build_page/build_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-29T04:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce3d03e_e9926cbc",
+      "revId": "853b9b259e757961348d413b145d2f23bfb69ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4feed90_ba1020d7",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-29T01:23:53Z",
       "side": 1,
       "message": "nit: for a follow CL, perhaps move the tabs to their own component.",
+      "revId": "853b9b259e757961348d413b145d2f23bfb69ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4212f90e_f26f967f",
+        "filename": "milo/ui/src/pages/build_page/build_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-29T04:09:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4feed90_ba1020d7",
       "revId": "853b9b259e757961348d413b145d2f23bfb69ef9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
