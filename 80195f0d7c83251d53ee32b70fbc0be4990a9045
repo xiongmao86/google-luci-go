@@ -16,6 +16,23 @@
       "message": "I tweaked the overview tab test to explicitly wait for components, then check the content of the component.\n\nAlso updated `bug_info.test.tsx` to wait for the dialog to appear; this addresses the log sync issue that was a misleading error in the bug raised for this flaky test.\n\nIn the UI test output, there is still a warning, `validateDOMNesting`, which I believe is due to the `RuleArchivedMessage` component - I have left this as-is.",
       "revId": "80195f0d7c83251d53ee32b70fbc0be4990a9045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50869a64_e5b0473c",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-29T01:11:47Z",
+      "side": 1,
+      "message": "conditional expects are not recommended, it might better to do:\n```js\nmockMetrics.filter(metric \u003d\u003e metric.isDefault)\n    .forEach(metric \u003d\u003e expect(...))\n```",
+      "revId": "80195f0d7c83251d53ee32b70fbc0be4990a9045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
