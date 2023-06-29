@@ -1,0 +1,97 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package recorder
+
+import (
+	"context"
+
+	"go.chromium.org/luci/grpc/appstatus"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/protobuf/types/known/emptypb"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/resultdb/internal/invocations"
+	"go.chromium.org/luci/resultdb/internal/tasks"
+	"go.chromium.org/luci/resultdb/pbutil"
+	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/realms"
+
+	"go.chromium.org/luci/server/span"
+)
+
+func validateMarkInvocationSubmittedRequest(req *pb.MarkInvocationSubmittedRequest) (string, error) {
+	// The MarkInvocationSubmittedRequest will accept non-finalized invocations, but
+	// will not process it until it becomes finalized.
+	inv := req.InvocationName
+	if err := pbutil.ValidateInvocationName(inv); err != nil {
+		return "", errors.Annotate(err, "invocation").Err()
+	}
+
+	// parse invocation id
+	invId, err := pbutil.ParseInvocationName(req.InvocationName)
+	if err != nil {
+		return "", errors.Annotate(err, "invocation_id").Err()
+	}
+
+	if err = pbutil.ValidateInvocationID(invId); err != nil {
+		return "", errors.Annotate(err, "invocation_id").Err()
+	}
+	return invId, nil
+}
+
+func validateMarkInvocationSubmittedPermissions(ctx context.Context, invId string) error {
+	readCtx, cancel := span.ReadOnlyTransaction(ctx)
+	defer cancel()
+
+	invRealm, err := invocations.ReadRealm(readCtx, invocations.ID(invId))
+	if err != nil {
+		return err
+	}
+
+	// Parse the realm to check using format <project>:@project
+	project, _ := realms.Split(invRealm)
+	realm := realms.Join(project, realms.ProjectRealm)
+	if err := realms.ValidateRealmName(realm, realms.GlobalScope); err != nil {
+		return errors.Annotate(err, "invocation: realm").Err()
+	}
+
+	switch allowed, err := auth.HasPermission(ctx, permPutBaseline, invRealm, nil); {
+	case err != nil:
+		return err
+	case !allowed:
+		return appstatus.Errorf(codes.PermissionDenied, `creator does not have permission to mark invocations submitted`)
+	}
+
+	return nil
+}
+
+// MarkInvocationSubmitted implements pb.RecorderServer.
+func (s *recorderServer) MarkInvocationSubmitted(ctx context.Context, req *pb.MarkInvocationSubmittedRequest) (*emptypb.Empty, error) {
+	invId, err := validateMarkInvocationSubmittedRequest(req)
+	if err != nil {
+		return &emptypb.Empty{}, err
+	}
+
+	_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+		// add to task queue
+		tasks.StartMarkInvocationSubmitted(ctx, invId)
+		return nil
+	})
+	if err != nil {
+		return &emptypb.Empty{}, err
+	}
+	return &emptypb.Empty{}, nil
+}
