@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "210d84ae_89c099b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-30T03:32:41Z",
+      "side": 1,
+      "message": "Follow up here: https://chromium-review.googlesource.com/c/infra/luci/luci-py/+/4652861",
+      "parentUuid": "1638aff3_afda06b9",
+      "revId": "6d3db611d19105e35a4d18bc49fc282d03c17542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "be4dc059_a46ed4ef",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
