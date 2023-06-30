@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3048b6fa_22997a9b",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-30T01:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a64c3444_ce71b472",
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b24bc656_a8d1eed5",
@@ -66,6 +84,30 @@
       "writtenOn": "2023-06-30T00:07:30Z",
       "side": 1,
       "message": "nit: extract error definition into separate method or common variable and share between lines 43 and 57, to avoid subtle differences arising between the messages which would be a security bug.",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 148
+      },
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af9449c_84aa2aba",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-30T01:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b24bc656_a8d1eed5",
       "range": {
         "startLine": 57,
         "startChar": 9,
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "953f8602_394464bf",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-30T01:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df301630_e20d8b65",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a42744dc_321c8059",
@@ -116,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e452ccfc_09ab2e3e",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-30T01:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a42744dc_321c8059",
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e98556fd_f60a79a8",
@@ -129,6 +213,24 @@
       "writtenOn": "2023-06-30T00:07:30Z",
       "side": 1,
       "message": "Prefer\nSo(err, ShouldBeRPCPermissionDenied, \"Caller does not have permission ...\")\nwhich also checks the gRPC response code is correct.\n(here and elsewhere)",
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbeef66_4ed03832",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-30T01:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e98556fd_f60a79a8",
       "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

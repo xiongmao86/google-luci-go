@@ -855,6 +855,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c1c1b1_12ef63f8",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-30T01:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd71e7f_89cd1c2a",
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff262fe3_e6da7397",
@@ -868,6 +886,30 @@
       "writtenOn": "2023-06-29T12:58:17Z",
       "side": 1,
       "message": "nit: should just be called `invocation`, see\nhttps://google.aip.dev/122 (`Fields representing another resource`)",
+      "range": {
+        "startLine": 194,
+        "startChar": 9,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "2c8efe5f581d31834de0ebe26405da345631f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30eb76d1_a3b47233",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-06-30T01:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff262fe3_e6da7397",
       "range": {
         "startLine": 194,
         "startChar": 9,
