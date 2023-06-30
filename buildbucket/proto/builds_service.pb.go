@@ -422,6 +422,9 @@ type UpdateBuildRequest struct {
 	// - build.output
 	// - build.output.properties
 	// - build.output.gitiles_commit
+	// - build.output.status
+	// - build.output.status_details
+	// - build.output.summary_html
 	// - build.status
 	// - build.status_details
 	// - build.steps
