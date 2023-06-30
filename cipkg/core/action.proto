@@ -1,0 +1,61 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+option go_package = "go.chromium.org/luci/cipkg/core";
+
+import "google/protobuf/any.proto";
+import "go.chromium.org/luci/cipkg/core/specs.proto";
+
+// Action is the building block for build steps. It provides a set of
+// predefined verbs for common build action and will be transformed into
+// derivation for actual execution.
+message Action {
+  // Metadata contains metadata information which won't affect the result of the
+  // output.
+  Metadata metadata = 1;
+  message Metadata {
+    // Name is required for all actions.
+    // It's the name of the action's output e.g. cpython3, curl, ninja.
+    string name = 1;
+    // Version is an optional version for action's output.
+    string version = 2;
+    // CacheKey is an optional key for remote server to cache the action's
+    // output.
+    string cache_key = 3;
+  }
+
+  // Deps are dependencies should be available before the action being executed.
+  // TODO: Maybe move dependencies into specs?
+  repeated Dependency deps = 2;
+  message Dependency {
+    Action action = 2;
+    bool runtime = 3;
+  }
+
+  // Spec is the action spec describing what action we want to perform.
+  // It can be extended using extension for domain-specific use cases.
+  // See infra/libs/cipkg/base/actions.ActionProcessor for additional details.
+  oneof spec {
+    ActionCommand command = 3;
+    ActionReexec reexec = 4;
+    ActionURLFetch url = 5;
+    ActionFilesCopy copy = 6;
+
+    ActionCIPDExport cipd = 7;
+
+    google.protobuf.Any extension = 99;
+  }
+}
