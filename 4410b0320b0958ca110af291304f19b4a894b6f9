@@ -208,6 +208,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f264a6fe_3edd84bc",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-30T18:49:09Z",
+      "side": 1,
+      "message": "?? I don\u0027t understand. This isn\u0027t correct because I saw the new change on L364: \n```\nelse if explicitlyIncludesOutputStatus(updateMask, req, build.Proto.Status) {\n\t\tfinalStatus \u003d req.Build.Output.GetStatus()\n\t}\n```\n\nIf an UpdateBuildReq has only the mask of `build.output.status` with the value of `SCHEDULED` , The `output.status` value will be assigned to finalStatus var at L364 and then at L374, it returns errors. If this is the behavior you expect, why not directly returning error at L364 when it finds the `output.status is SCHEDULED` ?",
+      "parentUuid": "f3b11b09_6e115903",
+      "range": {
+        "startLine": 371,
+        "startChar": 5,
+        "endLine": 371,
+        "endChar": 59
+      },
+      "revId": "4410b0320b0958ca110af291304f19b4a894b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e16444b8_eb66e2d1",
