@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "4410b0320b0958ca110af291304f19b4a894b6f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5cf9a51_367cccdd",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-30T00:11:39Z",
+      "side": 1,
+      "message": "It will fail if both `output` and `output.status` present in the updateMask.\nIt\u0027s better to check if `output` mask is included,  then use `sub :\u003d updateMask.MustSubmask(\"output\")` to get subMask and check the inclusiveness of `status`.",
+      "range": {
+        "startLine": 349,
+        "startChar": 5,
+        "endLine": 349,
+        "endChar": 35
+      },
+      "revId": "4410b0320b0958ca110af291304f19b4a894b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec4e87d_d6e6854c",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-30T00:11:39Z",
+      "side": 1,
+      "message": "The `InvalidArgument` will always be returned, when `output.status`  mask is in the req and the status is pb.Status_SCHEDULED",
+      "range": {
+        "startLine": 371,
+        "startChar": 5,
+        "endLine": 371,
+        "endChar": 59
+      },
+      "revId": "4410b0320b0958ca110af291304f19b4a894b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e16444b8_eb66e2d1",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-30T00:11:39Z",
+      "side": 1,
+      "message": "It just occurs to me that we should update the comment here [builds_service.proto](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/builds_service.proto;l\u003d285;drc\u003d47964764da6941f41b8b0b86abc63d157fe9d357), to list `build.output.status` and add a note to say it will not be updated unless the `build.output.status` is explicitly listed in the masks.",
+      "range": {
+        "startLine": 470,
+        "startChar": 4,
+        "endLine": 470,
+        "endChar": 8
+      },
+      "revId": "4410b0320b0958ca110af291304f19b4a894b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2b25c0_fe9acfd9",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-30T00:11:39Z",
+      "side": 1,
+      "message": "use another err msg to be different from the one in the above `if` condition ? it will be good for debugging. For example -  `updating build status by output.status`",
+      "range": {
+        "startLine": 479,
+        "startChar": 33,
+        "endLine": 479,
+        "endChar": 54
+      },
+      "revId": "4410b0320b0958ca110af291304f19b4a894b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
