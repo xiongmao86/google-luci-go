@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "523eead2_d39fe1b2",
+        "filename": "buildbucket/proto/builds_service.pb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-30T01:37:55Z",
+      "side": 1,
+      "message": "? add a comment to call it out e.g `build.output will not update build.output.status unless build.output.status is explicitly included.`\n\nBecause, normally, if users provide a mask, all the submask fields should be able to update.",
+      "revId": "bad6781c858ac199a5decc3937c60056bedb7a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

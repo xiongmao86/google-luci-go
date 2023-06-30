@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8b25104_28067401",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-30T01:37:55Z",
+      "side": 1,
+      "message": "Since the req is passed in, how about we directly check if `req.UpdateMask.GetPaths()` contains `build.output.status`?",
+      "parentUuid": "0170859c_9ae7182f",
+      "range": {
+        "startLine": 349,
+        "startChar": 5,
+        "endLine": 349,
+        "endChar": 35
+      },
+      "revId": "4410b0320b0958ca110af291304f19b4a894b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ec4e87d_d6e6854c",
         "filename": "buildbucket/appengine/rpc/update_build.go",
         "patchSetId": 2
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "That\u0027s expected, isn\u0027t it?\n\nRight now all UpdateBuild requests are expected to be sent after StartBuild",
       "parentUuid": "1ec4e87d_d6e6854c",
+      "range": {
+        "startLine": 371,
+        "startChar": 5,
+        "endLine": 371,
+        "endChar": 59
+      },
+      "revId": "4410b0320b0958ca110af291304f19b4a894b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d008934_99f21519",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-30T01:37:55Z",
+      "side": 1,
+      "message": "But it leads to:\n```\nUpdateBuildRequest(build.output.status\u003dStatus_SCHEDULED) -\u003e appstatus.Errorf(codes.InvalidArgument,xxx)\n\nUpdateBuildRequest(build.status\u003dStatus_SCHEDULED) -\u003e ok\n\n```\n\nThe above behaviors are not desired.\nIf we\u0027ve converted all to use StartBuild, then UpdateBuild should reject a req where the status is Status_SCHEDULED.",
+      "parentUuid": "600c5e6b_4fc2c88c",
       "range": {
         "startLine": 371,
         "startChar": 5,
