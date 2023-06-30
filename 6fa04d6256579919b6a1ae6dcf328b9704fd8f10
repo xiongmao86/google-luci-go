@@ -343,6 +343,24 @@
       "message": "This table LGTM, I will begin applying the schema to dev + prod to unblock you landing this CL.\n\nb/289469235 to track, will resolve this once done.",
       "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccb496b_25367599",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-30T07:01:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "830110b0_1d43c286",
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
