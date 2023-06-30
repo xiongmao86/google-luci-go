@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "925a0dea_fda0086e",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-30T18:20:35Z",
+      "side": 1,
+      "message": "Renamed CheckMembership to IsMember. Checking all groups at once can be added later as a separate method if necessary.",
+      "parentUuid": "1e2fb0bc_eb1bed02",
+      "revId": "b2484b5cb1ba8444f56922ca94a9a7f33381529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9a95dd6_e6601afd",
@@ -84,6 +102,24 @@
       "writtenOn": "2023-06-29T23:31:11Z",
       "side": 1,
       "message": "(the asymmetry is especially odd since the RPC name is CheckMembership rather than IsMember)",
+      "revId": "b2484b5cb1ba8444f56922ca94a9a7f33381529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "790fa3af_f2114af5",
+        "filename": "server/cmd/sidecar/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-30T18:20:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f9a95dd6_e6601afd",
       "revId": "b2484b5cb1ba8444f56922ca94a9a7f33381529b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
