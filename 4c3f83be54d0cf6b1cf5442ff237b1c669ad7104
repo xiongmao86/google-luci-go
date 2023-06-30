@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9fd645_5b807d1c",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-30T23:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d732506_a11c492e",
+      "range": {
+        "startLine": 69,
+        "startChar": 59,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "4c3f83be54d0cf6b1cf5442ff237b1c669ad7104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28f701d7_933cc984",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-30T22:27:08Z",
       "side": 1,
       "message": "or this was asked to check an unregistered permission.\n\n\n(in case someone skims the doc just for the Returns bit here)",
+      "revId": "4c3f83be54d0cf6b1cf5442ff237b1c669ad7104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5cbb60_6fc02dcc",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-30T23:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f701d7_933cc984",
       "revId": "4c3f83be54d0cf6b1cf5442ff237b1c669ad7104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80ec41c_60d2785d",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-30T23:12:26Z",
+      "side": 1,
+      "message": "go/ links aren\u0027t allowed and I don\u0027t want to maintain a non-go link (and definitely don\u0027t want to hardcode luci-py path, it is supposed to be temporary...). I think people that will be integrating with LUCI sidecar will have to get familiar with proper LUCI authorization docs separately. This proto file is only about sidecar things.",
+      "parentUuid": "1158c55f_5dae56c2",
+      "revId": "4c3f83be54d0cf6b1cf5442ff237b1c669ad7104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aec6b45_66ec4194",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-06-30T22:27:08Z",
       "side": 1,
       "message": "pointer to https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.binding or https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.restrict-attribute?",
+      "range": {
+        "startLine": 261,
+        "startChar": 45,
+        "endLine": 261,
+        "endChar": 65
+      },
+      "revId": "4c3f83be54d0cf6b1cf5442ff237b1c669ad7104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152a6e6f_77c870f6",
+        "filename": "common/proto/sidecar/auth.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-30T23:12:26Z",
+      "side": 1,
+      "message": "Nah, it is advanced feature, I assume if callers want to use it, they know already why.",
+      "parentUuid": "1aec6b45_66ec4194",
       "range": {
         "startLine": 261,
         "startChar": 45,
