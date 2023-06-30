@@ -16,6 +16,24 @@
       "message": "Perhaps putting a comment explaining the struct would be helpful, especially we expect Complete() to be called before inserting to bigquery.",
       "revId": "4bca2303aa835e9d758dce7d908e4af09aea7f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67e8145_d0c3abe7",
+        "filename": "analysis/internal/changepoints/bqexporter/bqexporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-30T00:12:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "485f71a5_cb8627e2",
+      "revId": "4bca2303aa835e9d758dce7d908e4af09aea7f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
