@@ -326,6 +326,23 @@
       "message": "testing: In this CL or in a follow-up?\n- Testing the case where a baseline already exists\n- Testing where some test variants are already in the baseline\n\nYou can write additional test cases without having to repeat all of the setup by nesting Convey(...) calls.\n\nTo create the entities, you could re-use the methods from your data access layer or define a method like SetForTesting:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/clustering/rules/testutils.go;l\u003d185?q\u003dSetForTesting",
       "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830110b0_1d43c286",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-30T06:03:13Z",
+      "side": 1,
+      "message": "This table LGTM, I will begin applying the schema to dev + prod to unblock you landing this CL.\n\nb/289469235 to track, will resolve this once done.",
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
