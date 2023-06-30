@@ -184,6 +184,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b11b09_6e115903",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-06-30T02:59:11Z",
+      "side": 1,
+      "message": "Actually... finalStatus already takes account for status update in the request, so this check is fine.",
+      "parentUuid": "0d008934_99f21519",
+      "range": {
+        "startLine": 371,
+        "startChar": 5,
+        "endLine": 371,
+        "endChar": 59
+      },
+      "revId": "4410b0320b0958ca110af291304f19b4a894b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e16444b8_eb66e2d1",
