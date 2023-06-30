@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476bb05e_b6984804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-30T00:07:30Z",
+      "side": 1,
+      "message": "Sorry to drip the comments out, I have to do something else now so sending what I have in case it is useful. I\u0027ll let you know when I\u0027m done reviewing.",
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64c3444_ce71b472",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-30T00:07:30Z",
+      "side": 1,
+      "message": "This error should only be returned if the error is NotFound, for other errors (e.g. couldn\u0027t connect to Spanner, table does not exist...) we should pass through the error (which at GRPCifyAndLogErr should get converted to an Internal error).",
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24bc656_a8d1eed5",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-30T00:07:30Z",
+      "side": 1,
+      "message": "nit: extract error definition into separate method or common variable and share between lines 43 and 57, to avoid subtle differences arising between the messages which would be a security bug.",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 148
+      },
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df301630_e20d8b65",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-30T00:07:30Z",
+      "side": 1,
+      "message": "nit: invocation",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42744dc_321c8059",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-30T00:07:30Z",
+      "side": 1,
+      "message": "Prefer \nSo(err, ShouldBeRPCInvalidArgument, \"unspecified\")\nwhich also checks the gRPC response code is correct (here and elsewhere).",
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98556fd_f60a79a8",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-30T00:07:30Z",
+      "side": 1,
+      "message": "Prefer\nSo(err, ShouldBeRPCPermissionDenied, \"Caller does not have permission ...\")\nwhich also checks the gRPC response code is correct.\n(here and elsewhere)",
+      "revId": "dfcc4d87714002f9a6fa7aaadc8c7b99bdd10cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
