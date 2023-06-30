@@ -52,6 +52,24 @@
       "parentUuid": "d1ffd63f_91945a23",
       "revId": "bad6781c858ac199a5decc3937c60056bedb7a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0f1ed5_94711c1b",
+        "filename": "buildbucket/proto/builds_service.pb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-30T18:50:13Z",
+      "side": 1,
+      "message": "typo, ` in this path` -\u003e  `in this patch`",
+      "parentUuid": "9db9fda7_db1c658a",
+      "revId": "bad6781c858ac199a5decc3937c60056bedb7a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
