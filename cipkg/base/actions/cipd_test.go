@@ -1,0 +1,45 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//	http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+package actions
+
+import (
+	_ "embed"
+	"testing"
+
+	"go.chromium.org/luci/cipkg/core"
+	"go.chromium.org/luci/cipkg/testutils"
+
+	. "github.com/smartystreets/goconvey/convey"
+)
+
+func TestProcessCIPD(t *testing.T) {
+	Convey("Test action processor for cipd", t, func() {
+		ap := NewActionProcessor("", testutils.NewMockPackageManage(""))
+
+		cipd := &core.ActionCIPDExport{
+			EnsureFile: "infra/tools/luci/vpython/linux-amd64 git_revision:98782288dfc349541691a2a5dfc0e44327f22731",
+		}
+
+		pkg, err := ap.Process(&core.Action{
+			Metadata: &core.Action_Metadata{Name: "url"},
+			Deps:     []*core.Action_Dependency{ReexecDependency()},
+			Spec:     &core.Action_Cipd{Cipd: cipd},
+		})
+		So(err, ShouldBeNil)
+
+		So(pkg.Dependencies, ShouldHaveLength, 1)
+		So(pkg.Derivation.Args[0], ShouldStartWith, pkg.Dependencies[0].Package.Handler.OutputDirectory())
+		checkReexecArg(pkg.Derivation.Args, cipd)
+	})
+}
