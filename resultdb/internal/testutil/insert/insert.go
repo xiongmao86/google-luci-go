@@ -84,6 +84,16 @@ func Inclusion(including, included invocations.ID) *spanner.Mutation {
 	})
 }
 
+// Baseline returns a spanner mutation that inserts a baseline.
+func Baseline(project, baselineID string) *spanner.Mutation {
+	return spanutil.InsertMap("Baselines", map[string]any{
+		"Project":         project,
+		"BaselineId":      baselineID,
+		"LastUpdatedTime": spanner.CommitTimestamp,
+		"CreationTime":    spanner.CommitTimestamp,
+	})
+}
+
 // TestResults returns spanner mutations to insert test results
 func TestResults(invID, testID string, v *pb.Variant, statuses ...pb.TestStatus) []*spanner.Mutation {
 	return TestResultMessages(MakeTestResults(invID, testID, v, statuses...))
