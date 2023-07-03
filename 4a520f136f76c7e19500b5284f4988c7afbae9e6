@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7e083e_636ef112",
+        "filename": "resultdb/internal/baselines/baselines.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T06:24:51Z",
+      "side": 1,
+      "message": "tiny nit: repeated parameter type, can simplify to:\n\nfunc Read(ctx context.Context, project, baselineID string)",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae81c991_05cc9142",
+        "filename": "resultdb/internal/baselines/baselines.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T06:24:51Z",
+      "side": 1,
+      "message": "comment stale?\nYou return NotFound here, so the caller just needs to check if err \u003d\u003d NotFound?",
+      "range": {
+        "startLine": 53,
+        "startChar": 79,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96257560_25756228",
+        "filename": "resultdb/internal/baselines/baselines.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T06:24:51Z",
+      "side": 1,
+      "message": "tiny nit: as above (project, baselineID string) is preferred I believe.",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e85033_36f7d6cb",
+        "filename": "resultdb/internal/baselines/baselines_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T06:24:51Z",
+      "side": 1,
+      "message": "You may wish to update\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/testutil/spantest.go;l\u003d219?q\u003dspantest%20resultdb\n\nto delete your type of entity before each test case (to avoid inter-test case interference)",
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b4f29a_7c6898c9",
+        "filename": "resultdb/internal/baselines/baselines_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T06:24:51Z",
+      "side": 1,
+      "message": "optional: span.Single() avoids the need for the `defer cancel()`",
+      "range": {
+        "startLine": 52,
+        "startChar": 17,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24dc801d_d9c73d26",
+        "filename": "resultdb/internal/baselines/baselines_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T06:24:51Z",
+      "side": 1,
+      "message": "Maybe assert LastUpdatedTime, CreationTime are set?\n\ntestutil.MustApply returns the commit timestamp, so it should be possible to assert that the timestamps match this.",
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c591f91_77a02e58",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T06:24:51Z",
+      "side": 1,
+      "message": "IIUC, we changed this so that we simply check if the Created time in the baselines table is more than 72 hours ago, and leave the record in place?",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 63
+      },
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb18665b_a7a89c38",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T06:24:51Z",
+      "side": 1,
+      "message": "If there is no error (i.e. the baseline exists), update existing baseline LastUpdatedTime to prevent automatic deletion after 3 days?",
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf6b801_ff8bba83",
+        "filename": "resultdb/internal/testutil/insert/insert.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T06:24:51Z",
+      "side": 1,
+      "message": "optional: Looks the same as your implementation Create(...) method, could use that instead?",
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
