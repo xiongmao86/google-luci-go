@@ -189,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f09c92cd_0d8f216b",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T06:26:46Z",
+      "side": 1,
+      "message": "Looking good, added comments based on latest patchset.",
+      "parentUuid": "e07bc084_c95d7558",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 4
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "998333e7_29605113",
         "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
         "patchSetId": 12
