@@ -192,7 +192,10 @@ export const SearchPage = observer(() => {
         {searchTarget === SearchTarget.Builders ? (
           <BuilderList searchQuery={pageState.searchQuery} />
         ) : (
-          <TestList />
+          <TestList
+            project={pageState.testProject}
+            searchQuery={pageState.searchQuery}
+          />
         )}
       </Box>
     </Box>

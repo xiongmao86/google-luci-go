@@ -12,62 +12,73 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Typography } from '@mui/material';
-import { observer } from 'mobx-react-lite';
-import { useEffect } from 'react';
+import { Link, Typography } from '@mui/material';
+import { Fragment } from 'react';
 
-import '@/generic_libs/components/dot_spinner';
-import { useStore } from '@/common/store';
+import { useInfinitePrpcQuery } from '@/common/hooks/use_prpc_query';
+import { TestHistoryService } from '@/common/services/luci_analysis';
 import { DotSpinner } from '@/generic_libs/components/dot_spinner';
 
-export const TestList = observer(() => {
-  const { testProject, searchQuery, testLoader } = useStore().searchPage;
+interface TestListProps {
+  readonly project: string;
+  readonly searchQuery: string;
+}
 
-  useEffect(() => {
-    testLoader?.loadFirstPage();
-  }, [testLoader]);
+export function TestList({ project, searchQuery }: TestListProps) {
+  const { data, isError, error, isLoading, fetchNextPage, hasNextPage } =
+    useInfinitePrpcQuery({
+      host: CONFIGS.LUCI_ANALYSIS.HOST,
+      Service: TestHistoryService,
+      method: 'queryTests',
+      request: {
+        project,
+        testIdSubstring: searchQuery,
+      },
+      options: {
+        enabled: searchQuery !== '',
+      },
+    });
+
+  if (isError) {
+    throw error;
+  }
 
   if (!searchQuery) {
     return <></>;
   }
 
-  if (!testLoader?.loadedFirstPage) {
-    return (
-      <Typography component="span">
-        Loading
-        <DotSpinner />
-      </Typography>
-    );
-  }
-
   return (
     <>
       <ul>
-        {testLoader.items.map((testId) => (
-          <li key={testId}>
-            <a
-              href={`/ui/test/${encodeURIComponent(
-                testProject
-              )}/${encodeURIComponent(testId)}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {testId}
-            </a>
-          </li>
+        {data?.pages.map((p, i) => (
+          <Fragment key={i}>
+            {p.testIds?.map((testId) => (
+              <li key={testId}>
+                <Link
+                  href={`/ui/test/${encodeURIComponent(
+                    project
+                  )}/${encodeURIComponent(testId)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {testId}
+                </Link>
+              </li>
+            ))}
+          </Fragment>
         ))}
       </ul>
-      {testLoader?.isLoading ?? true ? (
+      {isLoading ? (
         <Typography component="span">
           Loading
           <DotSpinner />
         </Typography>
       ) : (
-        !testLoader.loadedAll && (
+        hasNextPage && (
           <Typography
             component="span"
             className="active-text"
-            onClick={() => testLoader?.loadNextPage()}
+            onClick={() => fetchNextPage()}
           >
             [load more]
           </Typography>
@@ -75,4 +86,4 @@ export const TestList = observer(() => {
       )}
     </>
   );
-});
+}

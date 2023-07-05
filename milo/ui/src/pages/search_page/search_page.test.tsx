@@ -31,6 +31,10 @@ jest.mock('./builder_list', () => ({
   BuilderList: () => <></>,
 }));
 
+jest.mock('./test_list', () => ({
+  TestList: () => <></>,
+}));
+
 describe('SearchPage', () => {
   let store: StoreInstance;
   beforeEach(() => {
