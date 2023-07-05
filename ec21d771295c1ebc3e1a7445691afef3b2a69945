@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f48463c_d72efff3",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-05T18:06:50Z",
+      "side": 1,
+      "message": "I\u0027m assuming it\u0027s cheap to remake the `BotsClient` at every request. Reusing the `prpc` client since it uses information only available from command line args.",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 53
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
