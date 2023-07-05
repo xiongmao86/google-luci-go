@@ -22,19 +22,19 @@ import {
   TextField,
 } from '@mui/material';
 import { debounce } from 'lodash-es';
-import { observer } from 'mobx-react-lite';
-import { useCallback, useEffect, useState } from 'react';
-
-import { useStore } from '@/common/store';
-import {
-  DEFAULT_SEARCH_TARGET,
-  DEFAULT_TEST_PROJECT,
-  SearchTarget,
-} from '@/common/store/search_page';
-import { URLExt } from '@/generic_libs/tools/utils';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { BuilderList } from './builder_list';
 import { TestList } from './test_list';
+
+export enum SearchTarget {
+  Builders = 'BUILDERS',
+  Tests = 'TESTS',
+}
+
+export const DEFAULT_SEARCH_TARGET = SearchTarget.Builders;
+export const DEFAULT_TEST_PROJECT = 'chromium';
 
 const SEARCH_DELAY = Object.freeze({
   [SearchTarget.Builders]: 300,
@@ -48,67 +48,67 @@ const SEARCH_HINT = Object.freeze({
   [SearchTarget.Tests]: 'Search tests in the specified project',
 });
 
-export const SearchPage = observer(() => {
-  const pageState = useStore().searchPage;
-  const [searchQuery, setSearchQuery] = useState(pageState.searchQuery);
-  const [project, setProject] = useState(pageState.testProject);
+export function SearchPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  useEffect(() => {
-    const searchParams = new URLSearchParams(window.location.search);
-
-    const t = searchParams.get('t');
-    if (t !== null && Object.values(SearchTarget).includes(t as SearchTarget)) {
-      pageState.setSearchTarget(t as SearchTarget);
+  const testProject = searchParams.get('tp') || DEFAULT_TEST_PROJECT;
+  const setTestProject = (newTestProject: string) => {
+    if (newTestProject === DEFAULT_TEST_PROJECT) {
+      searchParams.delete('tp');
+    } else {
+      searchParams.set('tp', String(newTestProject));
     }
+    setSearchParams(searchParams);
+  };
 
-    const tp = searchParams.get('tp');
-    if (tp !== null) {
-      pageState.setTestProject(tp);
-      setProject(tp);
+  const [pendingTestProject, setPendingTestProject] = useState(testProject);
+
+  const t = searchParams.get('t');
+  const searchTarget = Object.values(SearchTarget).includes(t as SearchTarget)
+    ? (t as SearchTarget)
+    : DEFAULT_SEARCH_TARGET;
+  const setSearchTarget = (newSearchTarget: SearchTarget) => {
+    if (newSearchTarget === DEFAULT_SEARCH_TARGET) {
+      searchParams.delete('t');
+    } else {
+      searchParams.set('t', newSearchTarget);
     }
+    setSearchParams(searchParams);
+  };
 
-    const q = searchParams.get('q');
-    if (q !== null) {
-      pageState.setSearchQuery(q);
-      setSearchQuery(q);
-    }
-  }, [pageState]);
-
-  useEffect(() => {
-    const url = new URLExt(window.location.href)
-      .setSearchParam('t', pageState.searchTarget)
-      .setSearchParam('tp', pageState.testProject)
-      .setSearchParam('q', pageState.searchQuery)
-      // Make the URL shorter.
-      .removeMatchedParams({
-        t: DEFAULT_SEARCH_TARGET,
-        tp: DEFAULT_TEST_PROJECT,
-        q: '',
-      });
-    window.history.replaceState(null, '', url);
-  }, [pageState.searchTarget, pageState.testProject, pageState.searchQuery]);
-
-  const executeSearch = useCallback(
-    // Update the search query in the pageStore after a slight delay to avoid
-    // updating the list or triggering network requests too frequently.
-    debounce(
-      (newSearchQuery: string) => pageState.setSearchQuery(newSearchQuery),
-      SEARCH_DELAY[pageState.searchTarget]
-    ),
-    [pageState, pageState.searchTarget]
+  const searchQuery = searchParams.get('q') || '';
+  const setSearchQuery = useCallback(
+    (newSearchQuery: string) => {
+      if (newSearchQuery === '') {
+        searchParams.delete('q');
+      } else {
+        searchParams.set('q', String(newSearchQuery));
+      }
+      setSearchParams(searchParams);
+    },
+    [searchParams, setSearchParams]
   );
 
+  const [pendingSearchQuery, setPendingSearchQuery] = useState(searchQuery);
+
+  const executeSearch = useMemo(() => {
+    // Update the search query in the pageStore after a slight delay to avoid
+    // updating the list or triggering network requests too frequently.
+    return debounce(
+      (newSearchQuery: string) => setSearchQuery(newSearchQuery),
+      SEARCH_DELAY[searchTarget]
+    );
+  }, [setSearchQuery, searchTarget]);
+
   useEffect(() => {
-    if (searchQuery !== pageState.searchQuery) {
-      executeSearch(searchQuery);
+    if (pendingSearchQuery !== searchQuery) {
+      executeSearch(pendingSearchQuery);
     }
     // Execute search cancel the previous call automatically when the next call
     // is scheduled. However, when the search target is changed, executeSearch
     // itself is updated. Therefore we need to cancel the search explicitly.
     return () => executeSearch.cancel();
-  }, [executeSearch, searchQuery, pageState]);
-
-  const searchTarget = pageState.searchTarget;
+  }, [executeSearch, pendingSearchQuery, searchQuery]);
 
   return (
     <Box sx={{ px: 6, py: 5 }}>
@@ -117,9 +117,10 @@ export const SearchPage = observer(() => {
       >
         <Select
           value={searchTarget}
-          onChange={(e) =>
-            pageState.setSearchTarget(e.target.value as SearchTarget)
-          }
+          onChange={(e) => setSearchTarget(e.target.value as SearchTarget)}
+          inputProps={{
+            'data-testid': 'search-target',
+          }}
           MenuProps={{ disablePortal: true }}
           size="small"
           sx={{
@@ -136,17 +137,20 @@ export const SearchPage = observer(() => {
         {searchTarget === SearchTarget.Tests ? (
           <TextField
             label="project"
-            value={project}
-            onChange={(e) => setProject(e.target.value)}
+            value={pendingTestProject}
+            onChange={(e) => setPendingTestProject(e.target.value)}
             onKeyDown={(e) => {
               if (!['Tab', 'Enter'].includes(e.key)) {
                 return;
               }
-              pageState.setTestProject(project);
+              setTestProject(pendingTestProject);
             }}
-            onBlur={() => pageState.setTestProject(project)}
+            onBlur={() => setTestProject(pendingTestProject)}
             variant="outlined"
             size="small"
+            inputProps={{
+              'data-testid': 'project-input',
+            }}
             sx={{
               width: '120px',
               marginLeft: '-1px',
@@ -163,15 +167,13 @@ export const SearchPage = observer(() => {
           <TextField
             value={searchQuery}
             placeholder={SEARCH_HINT[searchTarget]}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => setPendingSearchQuery(e.target.value)}
             variant="outlined"
             size="small"
+            inputProps={{
+              'data-testid': 'filter-input',
+            }}
             InputProps={{
-              componentsProps: {
-                input: {
-                  'data-testid': 'filter-input',
-                } as React.InputHTMLAttributes<HTMLInputElement>,
-              },
               startAdornment: (
                 <InputAdornment position="start">
                   <Search />
@@ -190,14 +192,11 @@ export const SearchPage = observer(() => {
       </Box>
       <Box sx={{ mt: 5 }}>
         {searchTarget === SearchTarget.Builders ? (
-          <BuilderList searchQuery={pageState.searchQuery} />
+          <BuilderList searchQuery={searchQuery} />
         ) : (
-          <TestList
-            project={pageState.testProject}
-            searchQuery={pageState.searchQuery}
-          />
+          <TestList project={testProject} searchQuery={searchQuery} />
         )}
       </Box>
     </Box>
   );
-});
+}
