@@ -22,6 +22,122 @@
       },
       "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586e2aaa_a32dda36",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-05T21:20:32Z",
+      "side": 1,
+      "message": "yeah it is cheap, but in a long run it will result in large amount of copy-pasta of this NewBotsClient line (same for other services).\n\nI think it would be better to put `botsClient` inside `s`, so it is constructed only once.",
+      "parentUuid": "3f48463c_d72efff3",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 53
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0db00c_a084d5b7",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-05T21:20:32Z",
+      "side": 1,
+      "message": "nit: no need to have it as a separate variable,\n\n```\nreturn botsClient.TerminateBot(ctx, \u0026swarmingv2.TerminateRequest{\n\tBotId:  botID,\n\tReason: reason,\n})\n```",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 46
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da4e1f9_f3250b34",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-05T21:20:32Z",
+      "side": 1,
+      "message": "This needs UserAgent thing similar to one used by endpoints client:\n\n```\nprpcOpts :\u003d prpc.DefaultOptions()\nprpcOpts.UserAgent \u003d SwarmingUserAgent\nprpcClient :\u003d prpc.Client {\n  C: authcli,\n  Options: prpcOpts,\n}\n```",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 420,
+        "endChar": 11
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf2e24b_9a948d40",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-05T21:20:32Z",
+      "side": 1,
+      "message": "This should ever be used with localhost servers (e.g. during integration tests), using token-based authentication over unencrypted HTTP is serious security threat.\n\nIf you want to make this work:\n\n```\ncase strings.HasPrefix(c.serverURL, \"http://\"):\n  host :\u003d strings.TrimPrefix(c.serverURL, \"http://\")\n  if !lhttp.IsLocalHost(host) {\n    return \u003cerror that http cant be used with non-localhost address\u003e\n  }\n  prpcClient.Host \u003d host\n  rpcOpts.Insecure \u003d true\n```\n\nwhere IsLocalHost is https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/lhttp/utils.go;l\u003d55?q\u003dIsLocalhost%20lang:go\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 426,
+        "startChar": 1,
+        "endLine": 427,
+        "endChar": 62
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0189fd9_b01cb8b9",
+        "filename": "client/cmd/swarming/swarmingimpl/terminate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-05T21:20:32Z",
+      "side": 1,
+      "message": "\"the bot\"\n\nwe terminate only one",
+      "range": {
+        "startLine": 55,
+        "startChar": 90,
+        "endLine": 55,
+        "endChar": 94
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
