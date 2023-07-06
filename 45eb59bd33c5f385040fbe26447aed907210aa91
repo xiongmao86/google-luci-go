@@ -16,6 +16,565 @@
       "message": "cipkg needs a doc.go file which explains what\u0027s here",
       "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b1cbec_35ff2f9b",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "Consider\n\n```\nAction is a high level description of one node in the build graph.\n\nIt includes a set of predefined verbs (e.g. `command`, `reexec`, ...) and provides\nthe ability to add additional high level verbs within a single application\n(`extension` field, see the `RegisterXXX` function in this package for additional \ndetails).\n\nTypically, Actions are produced via the Generation process (see XXX for more \ndetails).\n\nAn action\u0027s dependency on additional Actions forms the high level build graph.\n\nThe Action graph is transformed into a Derivation graph via the XXX process (see \nthe `XXX` function in this package for additional details).\n\nActions exist apart from Derivations in order to maintain a serializable/debuggable \nstructure which is higher level than the raw Derivations, which end up including \nsystem specific details.\n```\n\nSpecifically, this comment says:\n  * What this thing is\n  * Where/How this thing is used (both creation and consumption)\n  * Why this exists (separately from Derivations)",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 47
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8fa1dc_733b1d42",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "This says what Metadata is not, but doesn\u0027t explain why someone would want to populate this.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7459266_48bf915f",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "This comment needs to explain what good/bad names are, and what the name will be used for.\n\nI would explicitly call out that this name does NOT need to be unique, and does not serve a deduplicative purpose (i.e. two Actions in the same graph with the name \"bob\" will not be presumed/checked for identicality)",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35634e76_c201755f",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "Again, what will this be used for? Should we suggest that this be structured as symver? Will `version` fields be compared by anything? Could this just be a timestamp? Do we want to suggest a form similar to the one 3pp uses, e.g.\n\n    major.minor.patch+\u003cpatcher\u003e.\u003cpatcher_version\u003e\n  \n?\n\nDo we want to have a more general form of the version field such as:\n\n    string upstream_version \u003d 2;  // the original source code version string, \n                                  // git commit, etc.\n    map\u003cstring, string\u003e patches \u003d 3;  // mapping of patch name -\u003e version, \n                                      // e.g. `{\u0027relocatable\u0027: \u002737\u0027}`\n                                      \nAnd then render `version` (where a single string is needed) as:\n\n    {upstream_version}[+{patch}.{patch_version}]\n\ne.g.\n\n    3.11.0rc1+relocatable.1+otherpatch.17\n    \n?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e23e90_a43bebaf",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "Again, when should it be set, how will it be used? What is an example of a good/bad cache key? What is the namespace for these keys?",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "363a1a77_ed92db03",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "I think `should` here is ambiguous; Maybe \"dependencies which cipkg will ensure are available prior to the execution of this Action\"?",
+      "range": {
+        "startLine": 40,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24e0b20_472eb6b9",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "needs a comment \"if set, __________\"",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f00f0f_e0bee536",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "needs update",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0584f5c7_db103265",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "```\nDerivation is the atomic execution unit for a single cipkg Package.\n\nThe Derivation is expected to contain all system-specific details necessary to\nexecute, and intentionally provides very little abstraction over a raw command\nexecution. See Action for it\u0027s higher-level counterpart.\n\nEvery Derivation has an ID calculated for it, which is either the hash of the\ncontents of all the fields in the Derivation, prefixed with \"$:\", or the value\nof the `fixed_output` field, if it is set.\n\nAbstractions over raw execution:\n  * The token `${out}` may appear in `args` or as part of a value in `env`. This\n    will be expanded at execution time to a real directory path, which includes\n    the ID of this derivation. Derivation ID is calculated over the literal \n    `${out}` text to avoid a circular dependency.\n```\n\nNOTE: The $: thing is new; I think we should have a way to reserve calculated IDs\nvs fixed_output IDs. If we add the hash verification thing I would propose that\nthose IDs get another prefix like \"$o:\". I would reserve \"$\" as the first character\nof fixed_output so it\u0027s always possible to find the derivations whose ID was\ncalculated out of band.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ddae34_bbd2d0df",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "can you point to where these functions are?\n\nI would consider:\n\n```\nPlatform is a textual description of the platform in which this Derivation should\nbe performed, and serves ONLY as an indicator of implicit environmental \ncontamination of the output of the derivation.\n\nActions should use the functions `go.chromium.org/luci/...` to populate this field \nappropriately.\n```\n\nAside: I still think this should be set in a more granular way.",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bac581e_8ca04b94",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "... Arguments listed here when the Derivation is returned from XXX may contain the token `${out}`, which will be replaced by XXX with the absolute path to the root of the output directory for this Derivation.",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67051c8_b8b6b374",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "note about `${out}` here, too.",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f0e386_e7f966b9",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "I think this needs to mention that the package manager will at least ensure that all these inputs are available prior to the execution of this Derivation. In the future, the package manager reserves the right to forcefully prevent access to any derivations other than the ones listed here, and when it does so, this will not be considered a breaking change.",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a7f41a_61cd3178",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "ID -\u003e This Derivation\u0027s ID",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc988b78_50bbda91",
+        "filename": "cipkg/core/derivations.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "this needs a docstring",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b9cd32_f6b6ee79",
+        "filename": "cipkg/core/derivations.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "probably needs docstring",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fccfe19c_cd4e8ba0",
+        "filename": "cipkg/core/doc.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "This is the main documentation for `core`; it should tell readers what it is, what it\u0027s for, what it\u0027s intended use is, and pointers to other places the reader may want to also read.",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bd7442_a788c868",
+        "filename": "cipkg/core/packages.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "There is no Generator here",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d915282e_c723dfee",
+        "filename": "cipkg/core/packages.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "there is no storage here either?",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08313ea1_e31dc8a9",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "can you pull this into a separate CL?",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb4160f_ca519f5c",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "this should have a package docstring which is not the copyright message",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec6ffe6_6530e4bf",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "I think I would pull StableID out of this library and back to cipkg:\n  * it hard-codes sha256, but doesn\u0027t say this\n  * it provides `n` as a means of making this function more generic, but it\u0027s not clear to the caller what values of `n` are really safe to use.\n  \nStableHash should definitely stay here though 😊. But StableID could be a private function in cipkg, or just directly embedded in the derivation id function, I think.",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee66efd_3fbf6e32",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "I would document what the hash covers, specifically:\n  * field numbers\n  * value lengths\n  * decoded Go data - specifically, all numeric types are hashed as their decoded 64 bit pattern, so the underlying serialization of a number doesn\u0027t matter (sint vs. int, `1` and `true` have the same encoding).\n  * Enums are hashed using their numeric value.\n  * google.protobuf.Any is supported via Any.UnmarshalNew: if the message is not registered, this returns an error.\n  * 0-valued scalar fields are not distinguished from absent fields**\n  \nMaps are always sorted by key.\n\n** this needs a test for all 0 value scalars. Note the proto3 now supports optional fields, again, too, so I would try this as well: https://protobuf.dev/reference/go/go-generated/#singular-scalar-proto3 (i.e. message w/o value vs message w/ 0 value)",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb0ec9c_5fcdf66e",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "StableHash walks over the message `m` in a deterministic order, feeding each field",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b832ed7c_7901f9b7",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "please either return the errors or at least panic. This would be really hard to debug if one of these methods actually returned an error.",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39934aef_e795a27f",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "nit: you can skip the sort if the map has 0 or 1 entries.",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22bcc64_7393a988",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "nit: maps always have the same kind of key, so you can move this type switch outside (i.e. switch on key type to select sort function, rather than have every comparison do a type switch)",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca8bd746_ba37e7e8",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "note that this will double panic: the recover code on 142 will cast this string to `error` and panic again",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d416f1_1adb6caa",
+        "filename": "common/proto/stable_hash_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T06:02:51Z",
+      "side": 1,
+      "message": "can you check the coverage for this test? I suspect there\u0027s a fair amount of uncovered code in stable_hash.go",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
