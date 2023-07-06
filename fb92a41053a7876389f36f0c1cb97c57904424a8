@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1202874_7b6535b6",
+        "filename": "milo/ui/src/common/hooks/use_prpc_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-06T04:05:18Z",
+      "side": 1,
+      "message": "nit: I know this is an informational comment, but we can merge that with the above and preface with `Note:`",
+      "revId": "fb92a41053a7876389f36f0c1cb97c57904424a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18087400_a97ef071",
+        "filename": "milo/ui/src/common/hooks/use_prpc_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-06T04:05:18Z",
+      "side": 1,
+      "message": "this is called useInfinite* does it mean it can also be used with finite paged queries?",
+      "revId": "fb92a41053a7876389f36f0c1cb97c57904424a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a84a5d_ff6fba93",
+        "filename": "milo/ui/src/pages/search_page/builder_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-06T04:05:18Z",
+      "side": 1,
+      "message": "is there any other way of determining whether it is insecure? perhaps we can make this fixed?",
+      "revId": "fb92a41053a7876389f36f0c1cb97c57904424a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
