@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1d90dd_f6d371d8",
+        "filename": "milo/ui/src/common/hooks/use_prpc_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-06T04:16:35Z",
+      "side": 1,
+      "message": "I think it\u0027s better to keep it in `//`.\nOtherwise the function documentation will be quite cluttered when viewed via an IDE.\nIt only matters to the one working on the implementation, not to the callers of the function.",
+      "parentUuid": "f1202874_7b6535b6",
+      "revId": "fb92a41053a7876389f36f0c1cb97c57904424a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18087400_a97ef071",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a9fa79_3309db3c",
+        "filename": "milo/ui/src/common/hooks/use_prpc_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-06T04:16:35Z",
+      "side": 1,
+      "message": "Yes. We are basically following the same naming convention as react-query.\n`useInfiniteQuery` isn\u0027t really infinite anyway. It stops when `getNextPageParam` returns `null` or `undefined`.",
+      "parentUuid": "18087400_a97ef071",
+      "revId": "fb92a41053a7876389f36f0c1cb97c57904424a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a84a5d_ff6fba93",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-07-06T04:05:18Z",
       "side": 1,
       "message": "is there any other way of determining whether it is insecure? perhaps we can make this fixed?",
+      "revId": "fb92a41053a7876389f36f0c1cb97c57904424a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbe66bb_a4e1a773",
+        "filename": "milo/ui/src/pages/search_page/builder_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-06T04:16:35Z",
+      "side": 1,
+      "message": "`insesure: true` is only needed when running on a localhost.\nWe might be able to replace this with a constant injected by Vite.\nLet\u0027s explore this in another CL.",
+      "parentUuid": "44a84a5d_ff6fba93",
       "revId": "fb92a41053a7876389f36f0c1cb97c57904424a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
