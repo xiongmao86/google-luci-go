@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec65148_3394f3b7",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-06T23:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e333a4d7_af591519",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd772c01_a2c14a53",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-29T07:04:08Z",
       "side": 1,
       "message": "Adding a logging about which service it\u0027s sending to validate and the file names, for better debugging and tracking. It would be better to have some logs on the important part in the validation api flow. Otherwise, the entire flow will be just silent.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2720a6a0_5d5e22e4",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-06T23:44:28Z",
+      "side": 1,
+      "message": "It is logged at the [caller side](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4646710/2/config_service/internal/validation/validate.go#99). Good point on adding the file names. Added in the new patchset.",
+      "parentUuid": "dd772c01_a2c14a53",
       "range": {
         "startLine": 63,
         "startChar": 2,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f916f9cb_dae5cfa6",
+        "filename": "config_service/internal/validation/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-06T23:44:28Z",
+      "side": 1,
+      "message": "I was initially thinking maybe we just add the service endpoint for luci-config and luci-config-dev and act as if it is an external service. But you are right, it probably not worth it. I\u0027ve added a special case in servicevalidator to handle local validation and I will explicitly include it in service metadata.",
+      "parentUuid": "c0e23e71_189e7d69",
+      "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b3fb2f8_eae1349f",
@@ -94,6 +160,24 @@
       "writtenOn": "2023-06-29T07:04:08Z",
       "side": 1,
       "message": "nit: comment? to make this func more readable.",
+      "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6687f0e4_d268f840",
+        "filename": "config_service/internal/validation/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-06T23:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3fb2f8_eae1349f",
       "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
