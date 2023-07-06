@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f20a223_8ae334a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-06T23:51:11Z",
+      "side": 1,
+      "message": "PTAL. This will likely cause some regressions initially (something will not be reported, something else will be reported incorrectly, etc). I\u0027ll try to test various cases before landing...",
+      "revId": "011b8c21a67e02d91043f3c4e8d032f47132e252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18de6cb9_44e25eab",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-06T23:51:11Z",
+      "side": 1,
+      "message": "no changes, just moved",
+      "range": {
+        "startLine": 2503,
+        "startChar": 1,
+        "endLine": 2523,
+        "endChar": 2
+      },
+      "revId": "011b8c21a67e02d91043f3c4e8d032f47132e252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
