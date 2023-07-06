@@ -73,7 +73,7 @@ func MustServiceSet(service string) Set {
 // Returns error if the project name is invalid. See `ValidateProjectName`.
 func ProjectSet(project string) (Set, error) {
 	if err := ValidateProjectName(project); err != nil {
-		return "", fmt.Errorf("invalid project name")
+		return "", fmt.Errorf("invalid project name: %w", err)
 	}
 	return Set(fmt.Sprintf("%s/%s", ProjectDomain, project)), nil
 }
