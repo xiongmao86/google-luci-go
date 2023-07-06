@@ -16,6 +16,24 @@
       "message": "nit: create a wrapper component function for testing",
       "revId": "1f2575a802c8a0d9c99bf3f46fb6810e7a798d29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443ecc59_b9ce021e",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/analysis_table_row.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-06T02:48:13Z",
+      "side": 1,
+      "message": "Do you mean something like `renderWithTextContext`?\nI think adding `\u003cTestContextProvider /\u003e` isn\u0027t too much boilerplate.\nUsing a `renderWithTextContext` makes it less explicit if we want to pass, say, render options.\n\nWe can add one later if needed.",
+      "parentUuid": "6acd93f7_84dd5022",
+      "revId": "1f2575a802c8a0d9c99bf3f46fb6810e7a798d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
