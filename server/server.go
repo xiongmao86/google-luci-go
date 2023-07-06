@@ -195,8 +195,15 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/status"
 
-	"contrib.go.opencensus.io/exporter/stackdriver"
-	octrace "go.opencensus.io/trace"
+	texporter "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/trace"
+	gcppropagator "github.com/GoogleCloudPlatform/opentelemetry-operations-go/propagator"
+	"go.opentelemetry.io/contrib/detectors/gcp"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/propagation"
+	"go.opentelemetry.io/otel/sdk/resource"
+	"go.opentelemetry.io/otel/sdk/trace"
+	oteltrace "go.opentelemetry.io/otel/trace"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -891,8 +898,10 @@ type Server struct {
 	cleanupM sync.Mutex // protects 'cleanup' and the actual cleanup critical section
 	cleanup  []func(context.Context)
 
-	tsmon   *tsmon.State    // manages flushing of tsmon metrics
-	sampler octrace.Sampler // trace sampler to use for top level spans
+	tsmon      *tsmon.State                  // manages flushing of tsmon metrics
+	tracingCfg internal.TracingConfigurator  // used to finish configuring tracing
+	propagator propagation.TextMapPropagator // knows how to propagate trace headers
+	tracer     oteltrace.Tracer              // recording spans opened by the server
 
 	cloudTS     oauth2.TokenSource // source of cloud-scoped tokens for Cloud APIs
 	signer      *signerImpl        // the signer used by the auth system
@@ -1005,19 +1014,20 @@ func New(ctx context.Context, opts Options, mods []module.Module) (srv *Server, 
 	// Do this very early, so that various transports created during the
 	// initialization are already wrapped with tracing. The rest of the tracing
 	// infra (e.g. actual uploads) is initialized later in initTracing.
+	var tracingCfg internal.TracingConfigurator
 	if opts.shouldEnableTracing() {
-		internal.EnableOpenCensusTracing()
+		tracingCfg = internal.EnableOpenTelemetryTracing()
 	}
 
 	srv = &Server{
-		Context:   ctx,
-		Options:   opts,
-		startTime: clock.Now(ctx).UTC(),
-		ready:     make(chan struct{}),
-		done:      make(chan struct{}),
-		rnd:       rand.New(rand.NewSource(seed)),
-		bgrDone:   make(chan struct{}),
-		sampler:   octrace.NeverSample(),
+		Context:    ctx,
+		Options:    opts,
+		startTime:  clock.Now(ctx).UTC(),
+		ready:      make(chan struct{}),
+		done:       make(chan struct{}),
+		rnd:        rand.New(rand.NewSource(seed)),
+		bgrDone:    make(chan struct{}),
+		tracingCfg: tracingCfg,
 	}
 
 	// Cleanup what we can on failures.
@@ -1754,6 +1764,23 @@ type requestResult struct {
 	extraFields  logging.Fields // extra fields to log (will be mutated!)
 }
 
+// Partially implement propagation.TextMapCarrier on top of `metadata`.
+
+// Get returns the value associated with the passed key.
+func (r *incomingRequest) Get(key string) string {
+	return r.metadata.Header(key)
+}
+
+// Set stores the key-value pair.
+func (r *incomingRequest) Set(key string, value string) {
+	panic("unexpected Set")
+}
+
+// Keys lists the keys stored in this carrier.
+func (r *incomingRequest) Keys() []string {
+	panic("unexpected Keys")
+}
+
 // startRequest prepares the per-request context.
 //
 // It returns a callback that must be called after finishing processing this
@@ -1789,7 +1816,7 @@ func (s *Server) startRequest(ctx context.Context, req *incomingRequest) (contex
 	// running on GAE. Outside of GAE it doesn't really matter and works either
 	// way.
 	spanCtx := span.SpanContext()
-	traceID := hex.EncodeToString(spanCtx.TraceID[:])
+	traceID := spanCtx.TraceID().String()
 	if s.Options.CloudProject != "" {
 		traceID = fmt.Sprintf("projects/%s/traces/%s", s.Options.CloudProject, traceID)
 	}
@@ -1820,8 +1847,8 @@ func (s *Server) startRequest(ctx context.Context, req *incomingRequest) (contex
 
 		// Associate log entries with the tracing span where they were emitted.
 		annotateWithSpan := func(ctx context.Context, e *sdlogger.LogEntry) {
-			if span := octrace.FromContext(ctx); span != nil {
-				e.SpanID = span.SpanContext().SpanID.String()
+			if spanID := oteltrace.SpanContextFromContext(ctx).SpanID(); spanID.IsValid() {
+				e.SpanID = spanID.String()
 			}
 		}
 
@@ -1846,10 +1873,11 @@ func (s *Server) startRequest(ctx context.Context, req *incomingRequest) (contex
 			defer cancelCtx()
 		}
 
-		span.AddAttributes(
-			octrace.Int64Attribute("/http/status_code", int64(res.statusCode)),
-			octrace.Int64Attribute("/http/request/size", res.requestSize),
-			octrace.Int64Attribute("/http/response/size", res.responseSize),
+		span.SetAttributes(
+			// TODO(vadimsh): Use appropriate semconv aliases.
+			attribute.Int64("/http/status_code", int64(res.statusCode)),
+			attribute.Int64("/http/request/size", res.requestSize),
+			attribute.Int64("/http/response/size", res.responseSize),
 		)
 
 		now := clock.Now(ctx)
@@ -1891,8 +1919,8 @@ func (s *Server) startRequest(ctx context.Context, req *incomingRequest) (contex
 			Severity:     severity,
 			Timestamp:    sdlogger.ToTimestamp(now),
 			TraceID:      traceID,
-			TraceSampled: span.IsRecordingEvents(),
-			SpanID:       spanCtx.SpanID.String(), // the top-level span ID
+			TraceSampled: span.IsRecording(),
+			SpanID:       spanCtx.SpanID().String(), // the top-level span ID
 			Fields:       extraFields,
 			RequestInfo: &sdlogger.RequestInfo{
 				Method:       req.method,
@@ -2441,37 +2469,29 @@ func (s *Server) initTSMon() error {
 	return nil
 }
 
-// initTracing initialized Cloud Trace opencensus.io trace exporter.
-func (s *Server) initTracing() error {
-	if !s.Options.shouldEnableTracing() {
-		return nil
-	}
+// otelResource returns an OTEL resource identifying this server instance.
+//
+// It is just a bunch of labels essentially reported to monitoring backends
+// together with traces.
+func (s *Server) otelResource(ctx context.Context) (*resource.Resource, error) {
+	return resource.New(
+		ctx,
+		resource.WithTelemetrySDK(),
+		resource.WithDetectors(gcp.NewDetector()),
+		resource.WithAttributes(
+			// TODO(vadimsh): Use appropriate semconv aliases.
+			attribute.String("cr.dev/image", s.Options.ContainerImageID),
+			attribute.String("cr.dev/service", s.Options.TsMonServiceName),
+			attribute.String("cr.dev/job", s.Options.TsMonJobName),
+			attribute.String("cr.dev/host", s.Options.Hostname),
+		),
+	)
+}
 
-	if s.Options.Serverless != module.GAE && s.Options.Serverless != module.CloudRun {
-		// Parse -trace-sampling spec to get a sampler.
-		sampling := s.Options.TraceSampling
-		if sampling == "" {
-			sampling = "0.1qps"
-		}
-		logging.Infof(s.Context, "Setting up Cloud Trace exports to %q (%s)", s.Options.CloudProject, sampling)
-		var err error
-		if s.sampler, err = internal.Sampler(sampling); err != nil {
-			return errors.Annotate(err, "bad -trace-sampling").Err()
-		}
-	} else {
-		// On GCP Serverless let the GCP load balancer make decisions about
-		// sampling. If it decides to sample a trace, it will let us know through
-		// options of the parent span in X-Cloud-Trace-Context. We will collect only
-		// traces from requests that GCP wants to sample itself.
-		logging.Infof(s.Context, "Setting up Cloud Trace exports to %q using GCP Serverless sampling strategy", s.Options.CloudProject)
-		s.sampler = func(p octrace.SamplingParameters) octrace.SamplingDecision {
-			return octrace.SamplingDecision{Sample: p.ParentContext.IsSampled()}
-		}
-	}
-
-	// Set the token source to call Cloud Trace API.
-	opts := []option.ClientOption{option.WithTokenSource(s.cloudTS)}
-
+// otelErrorHandler returns a top-level OTEL error catcher.
+//
+// It just logs errors (with some dedupping to avoid spam).
+func (s *Server) otelErrorHandler(ctx context.Context) otel.ErrorHandlerFunc {
 	// State for suppressing repeated ResourceExhausted error messages, otherwise
 	// logs may get flooded with them. They are usually not super important, but
 	// ignoring them completely is also not great.
@@ -2480,59 +2500,155 @@ func (s *Server) initTracing() error {
 		report time.Time
 		count  int
 	}{}
+	return func(err error) {
+		if !strings.Contains(err.Error(), "ResourceExhausted") {
+			logging.Warningf(ctx, "Error in Cloud Trace exporter: %s", err)
+			return
+		}
 
-	// Annotate logs from exporter so they can be filtered in Cloud Logging.
-	exporterCtx := logging.SetField(s.Context, "activity", "luci.trace")
+		errorDedup.lock.Lock()
+		defer errorDedup.lock.Unlock()
 
-	// Register the trace uploader. It is also accidentally metrics uploader, but
-	// we shouldn't be using metrics (we have tsmon instead).
-	exporter, err := stackdriver.NewExporter(stackdriver.Options{
-		Context:                 exporterCtx,
-		ProjectID:               s.Options.CloudProject,
-		MonitoringClientOptions: opts, // note: this should be effectively unused
-		TraceClientOptions:      opts,
-		BundleDelayThreshold:    time.Minute,
-		BundleCountThreshold:    3000,
-		DefaultTraceAttributes: map[string]any{
-			"cr.dev/image":   s.Options.ContainerImageID,
-			"cr.dev/service": s.Options.TsMonServiceName,
-			"cr.dev/job":     s.Options.TsMonJobName,
-			"cr.dev/host":    s.Options.Hostname,
-		},
-		OnError: func(err error) {
-			if !strings.Contains(err.Error(), "ResourceExhausted") {
-				logging.Warningf(exporterCtx, "Error in Cloud Trace exporter: %s", err)
-				return
+		errorDedup.count++
+
+		if errorDedup.report.IsZero() || time.Since(errorDedup.report) > 5*time.Minute {
+			if errorDedup.report.IsZero() {
+				logging.Warningf(ctx, "Error in Cloud Trace exporter: %s", err)
+			} else {
+				logging.Warningf(ctx, "Error in Cloud Trace exporter: %s (%d occurrences in %s since the last report)", err, errorDedup.count, time.Since(errorDedup.report))
 			}
-
-			errorDedup.lock.Lock()
-			defer errorDedup.lock.Unlock()
-
-			errorDedup.count++
-
-			if errorDedup.report.IsZero() || time.Since(errorDedup.report) > 5*time.Minute {
-				if errorDedup.report.IsZero() {
-					logging.Warningf(exporterCtx, "Error in Cloud Trace exporter: %s", err)
-				} else {
-					logging.Warningf(exporterCtx, "Error in Cloud Trace exporter: %s (%d occurrences in %s since the last report)", err, errorDedup.count, time.Since(errorDedup.report))
-				}
-				errorDedup.report = time.Now()
-				errorDedup.count = 0
-			}
-		},
-	})
-	if err != nil {
-		return err
+			errorDedup.report = time.Now()
+			errorDedup.count = 0
+		}
 	}
-	octrace.RegisterExporter(exporter)
+}
 
-	// No matter what, do not sample "random" top-level spans from background
-	// goroutines we don't control. We'll start top spans ourselves in
-	// startRequestSpan.
-	octrace.ApplyConfig(octrace.Config{DefaultSampler: octrace.NeverSample()})
+// otelSampler prepares a sampler based on CLI flags and environment.
+func (s *Server) otelSampler(ctx context.Context) (trace.Sampler, error) {
+	var sampler trace.Sampler
+	if s.Options.Serverless != module.GAE && s.Options.Serverless != module.CloudRun {
+		// Parse -trace-sampling spec to get a sampler.
+		sampling := s.Options.TraceSampling
+		if sampling == "" {
+			sampling = "0.1qps"
+		}
+		logging.Infof(ctx, "Setting up Cloud Trace exports to %q (%s)", s.Options.CloudProject, sampling)
+		var err error
+		if sampler, err = internal.Sampler(sampling); err != nil {
+			return nil, errors.Annotate(err, "bad -trace-sampling").Err()
+		}
+	} else {
+		// On GCP Serverless let the GCP load balancer make decisions about
+		// sampling. If it decides to sample a trace, it will let us know through
+		// options of the parent span in X-Cloud-Trace-Context. We will collect only
+		// traces from requests that GCP wants to sample itself. Traces without
+		// a parent context are never sampled.
+		logging.Infof(ctx, "Setting up Cloud Trace exports to %q using GCP Serverless sampling strategy", s.Options.CloudProject)
+		sampler = trace.NeverSample()
+	}
+	// Also always record local samples if the parent context is sampled.
+	return trace.ParentBased(sampler), nil
+}
 
-	// Do the final flush before exiting.
-	s.RegisterCleanup(func(context.Context) { exporter.Flush() })
+// otelSpanExporter initializes a trace spans exporter.
+func (s *Server) otelSpanExporter(ctx context.Context) (trace.SpanExporter, error) {
+	return texporter.New(
+		texporter.WithContext(ctx),
+		texporter.WithProjectID(s.Options.CloudProject),
+		texporter.WithTraceClientOptions([]option.ClientOption{
+			option.WithTokenSource(s.cloudTS),
+		}),
+	)
+}
+
+// initTracing initialized Cloud Trace exporter.
+func (s *Server) initTracing() error {
+	// Annotate logs from OpenTelemetry so they can be filtered in Cloud Logging.
+	ctx := logging.SetField(s.Context, "activity", "luci.trace")
+	otel.SetErrorHandler(s.otelErrorHandler(ctx))
+
+	// TODO(vadimsh): Install OpenTelemetry global logger using otel.SetLogger().
+	// This will require implementing a hefty logr.LogSink interface on top of
+	// the LUCI logger. Not doing that results in garbled stderr when OTEL wants
+	// to log something (unclear when it happens exactly, if at all).
+
+	// Resource defines a set of labels reported to Cloud Trace.
+	res, err := s.otelResource(ctx)
+	if err != nil {
+		return errors.Annotate(err, "failed to init OpenTelemetry resource").Err()
+	}
+
+	// Initialize OpenTelemetry library no matter what, just don't actually export
+	// anything is tracing is disabled. That way there are no risks of hitting
+	// nil dereferences or some weird defaults.
+	var tp *trace.TracerProvider
+	if s.Options.shouldEnableTracing() {
+		exp, err := s.otelSpanExporter(ctx)
+		if err != nil {
+			return errors.Annotate(err, "failed to init OpenTelemetry span exporter").Err()
+		}
+		sampler, err := s.otelSampler(ctx)
+		if err != nil {
+			return errors.Annotate(err, "failed to init OpenTelemetry sampler").Err()
+		}
+		tp = trace.NewTracerProvider(
+			trace.WithResource(res),
+			trace.WithSampler(sampler),
+			trace.WithBatcher(exp,
+				trace.WithMaxQueueSize(8192),           // how much to buffer before dropping
+				trace.WithBatchTimeout(30*time.Second), // how long to buffer before flusing
+				trace.WithExportTimeout(time.Minute),   // deadline for the export RPC call
+				trace.WithMaxExportBatchSize(3000),     // size of a single RPC
+			),
+		)
+	} else {
+		tp = trace.NewTracerProvider(
+			trace.WithResource(res),
+			trace.WithSampler(trace.NeverSample()),
+		)
+	}
+
+	// Register the global tracing implementation.
+	otel.SetTracerProvider(tp)
+	s.RegisterCleanup(func(ctx context.Context) {
+		ctx = logging.SetField(ctx, "activity", "luci.trace")
+		if err := tp.ForceFlush(ctx); err != nil {
+			logging.Errorf(ctx, "Final trace flush failed: %s", err)
+		}
+		if err := tp.Shutdown(ctx); err != nil {
+			logging.Errorf(ctx, "Error shutting down TracerProvider: %s", err)
+		}
+	})
+
+	// Tracer used by spans opened by the LUCI server framework.
+	s.tracer = tp.Tracer("go.chromium.org/luci/server")
+
+	// Register a transformer that knows how to extract span info from the context
+	// and serialize it as a bunch of headers and vice-versa. It is invoked by
+	// startRequestSpan and when creating instrumenting HTTP clients.
+	//
+	// TODO(vadimsh): This will accept `X-Cloud-Trace-Context` incoming header,
+	// but then will transform it into `traceparent` outgoing header. This would
+	// work fine if the target backend is instrumented with OpenTelemetry, but
+	// it will not work for e.g. GAE apps that expect `X-Cloud-Trace-Context`.
+	// There's CloudTraceFormatPropagator which propagates CloudTrace header,
+	// but it is not recommended for use due to some semantic incompatibility
+	// between Cloud Trace and W3C Trace Context headers, which can result in
+	// 100% of traces sampled, which is not good.
+	s.propagator = propagation.NewCompositeTextMapPropagator(
+		gcppropagator.CloudTraceOneWayPropagator{},
+		propagation.TraceContext{},
+	)
+	otel.SetTextMapPropagator(s.propagator)
+
+	// Finish configuring the LUCI tracing shim now that we have necessary OTEL
+	// objects. This finally makes it useful.
+	//
+	// TODO(vadimsh): Get rid of this.
+	if s.tracingCfg != nil {
+		s.tracingCfg.Configure(s.tracer, s.propagator)
+	}
+
 	return nil
 }
 
@@ -2759,13 +2875,8 @@ func (s *Server) initWarmup() error {
 //
 // Reuses the existing trace (if specified in the request headers) or starts
 // a new one.
-func (s *Server) startRequestSpan(ctx context.Context, req *incomingRequest, skipSampling bool) (context.Context, *octrace.Span) {
-	var sampler octrace.Sampler
-	if skipSampling {
-		sampler = octrace.NeverSample()
-	} else {
-		sampler = s.sampler
-	}
+func (s *Server) startRequestSpan(ctx context.Context, req *incomingRequest, skipSampling bool) (context.Context, oteltrace.Span) {
+	// TODO(vadimsh): Respect `skipSampling`. Looks to be non-trivial.
 
 	// Span name would be e.g. "HTTP:/some/path" or "GRPC:/Service/Method".
 	path, _, _ := strings.Cut(req.uri, "?")
@@ -2775,30 +2886,16 @@ func (s *Server) startRequestSpan(ctx context.Context, req *incomingRequest, ski
 	}
 	name := strings.ToUpper(protocol) + ":" + path
 
-	// Add this span as a child to a span propagated through X-Cloud-Trace-Context
-	// header (if any). Start a new root span otherwise.
-	var span *octrace.Span
-	if parent, hasParent := internal.SpanContextFromMetadata(req.metadata); hasParent {
-		ctx, span = octrace.StartSpanWithRemoteParent(ctx, name, parent,
-			octrace.WithSpanKind(octrace.SpanKindServer),
-			octrace.WithSampler(sampler),
-		)
-	} else {
-		ctx, span = octrace.StartSpan(ctx, name,
-			octrace.WithSpanKind(octrace.SpanKindServer),
-			octrace.WithSampler(sampler),
-		)
-	}
-
-	// Request info (some of these are recognized by Cloud Trace natively).
-	span.AddAttributes(
-		octrace.StringAttribute("/http/host", req.metadata.Host()),
-		octrace.StringAttribute("/http/method", req.method),
-		octrace.StringAttribute("/http/path", path),
-		octrace.StringAttribute("/http/protocol", req.protocol),
+	return s.tracer.Start(s.propagator.Extract(ctx, req), name,
+		oteltrace.WithSpanKind(oteltrace.SpanKindServer),
+		oteltrace.WithAttributes(
+			// TODO(vadimsh): Use appropriate semconv aliases.
+			attribute.String("/http/host", req.metadata.Host()),
+			attribute.String("/http/method", req.method),
+			attribute.String("/http/path", path),
+			attribute.String("/http/protocol", req.protocol),
+		),
 	)
-
-	return ctx, span
 }
 
 // signerImpl implements signing.Signer on top of *Server.
