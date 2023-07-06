@@ -20,7 +20,7 @@ import (
 	"testing"
 	"time"
 
-	"go.opencensus.io/trace"
+	"go.opentelemetry.io/otel/sdk/trace"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -75,7 +75,7 @@ func TestQPSSampler(t *testing.T) {
 			if _, err := rand.Read(params.TraceID[:]); err != nil {
 				panic(err)
 			}
-			if sampler.Sampler(params).Sample {
+			if sampler.ShouldSample(params).Decision == trace.RecordAndSample {
 				sampled++
 			}
 			tick(10 * time.Millisecond) // 100 QPS
