@@ -26,9 +26,11 @@ func TestConfigSet(t *testing.T) {
 	Convey(`Testing config set utility methods`, t, func() {
 		ss, err := ServiceSet("my-service")
 		So(err, ShouldBeNil)
+		So(ss.Validate(), ShouldBeNil)
 		So(ss, ShouldEqual, "services/my-service")
 		ps, err := ProjectSet("my-project")
 		So(err, ShouldBeNil)
+		So(ps.Validate(), ShouldBeNil)
 		So(ps, ShouldEqual, "projects/my-project")
 
 		s := MustServiceSet("foo")
@@ -42,6 +44,7 @@ func TestConfigSet(t *testing.T) {
 		So(s.Domain(), ShouldEqual, ProjectDomain)
 
 		s = Set("malformed/set/abc/def")
+		So(s.Validate(), ShouldNotBeNil)
 		So(s.Service(), ShouldEqual, "")
 		So(s.Project(), ShouldEqual, "")
 

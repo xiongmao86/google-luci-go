@@ -121,3 +121,19 @@ func (cs Set) Domain() Domain {
 	domain, _ := cs.Split()
 	return domain
 }
+
+// Validate checks that the config set is well-formed.
+func (cs Set) Validate() error {
+	switch domain, target := cs.Split(); domain {
+	case "":
+		return fmt.Errorf("can not extra domain from config set %q. expected syntax \"domain/target\"", cs)
+	case ProjectDomain:
+		_, err := ProjectSet(target)
+		return err
+	case ServiceDomain:
+		_, err := ServiceSet(target)
+		return err
+	default:
+		return fmt.Errorf("unknown domain %q for config set %q; currently supported domains [%s, %s]", domain, cs, ProjectDomain, ServiceDomain)
+	}
+}
