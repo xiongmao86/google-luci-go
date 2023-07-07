@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "274e8a89_fbd66cc8",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-07T23:20:52Z",
+      "side": 1,
+      "message": "\u003e It is logged at the caller side. \n\nIt\u0027s only for logging errors. I mean for a general purpose, do you think if we need to add logs for each call? So that it\u0027s easier to know and debug that which file is sent to which service for validation.  \n\nI see the current validation api does it. It could be helpful.",
+      "parentUuid": "2720a6a0_5d5e22e4",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0e23e71_189e7d69",
@@ -143,6 +167,24 @@
       "side": 1,
       "message": "I was initially thinking maybe we just add the service endpoint for luci-config and luci-config-dev and act as if it is an external service. But you are right, it probably not worth it. I\u0027ve added a special case in servicevalidator to handle local validation and I will explicitly include it in service metadata.",
       "parentUuid": "c0e23e71_189e7d69",
+      "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca809e7b_503c7e07",
+        "filename": "config_service/internal/validation/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-07T23:20:52Z",
+      "side": 1,
+      "message": "\u003e I will explicitly include it in service metadata.\n\nHow you will do that? Are you going to add them into Datastore? I think it\u0027s not worth being complicated. One simple option is to just define a map in our code which maps the self_filename -\u003e validationFunc.",
+      "parentUuid": "f916f9cb_dae5cfa6",
       "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
