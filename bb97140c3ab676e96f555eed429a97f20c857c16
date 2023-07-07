@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8a33c2_cde6fd89",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-07T23:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da59b854_45e1e17d",
+      "revId": "bb97140c3ab676e96f555eed429a97f20c857c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "142a4a51_5b748dc5",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "I\u0027d add that if you want to hide any internal error from the caller, you\u0027ll need to explicitly log the original error. Because if you rely on 1), it\u0027s likely in the rpc you return an error with all the details removed, so the automatic logging won\u0027t log anything useful. What I did for validate RPC is I [log the original error and than return an internal grpc error with general message](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4671467/1/config_service/rpc/validate.go#74).",
       "parentUuid": "4ff1619e_51423da6",
+      "revId": "bb97140c3ab676e96f555eed429a97f20c857c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "865eac85_9deb3a2c",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-07T23:30:51Z",
+      "side": 1,
+      "message": "yeah, make sense",
+      "parentUuid": "d8db5fd1_6f487389",
       "revId": "bb97140c3ab676e96f555eed429a97f20c857c16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
