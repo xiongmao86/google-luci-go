@@ -300,3 +300,16 @@ func ReadIncluded(ctx context.Context, id ID) (IDSet, error) {
 	}
 	return ret, nil
 }
+
+// ReadSubmitted returns the invocation's submitted status.
+func ReadSubmitted(ctx context.Context, id ID) (bool, error) {
+	var submitted spanner.NullBool
+	err := ReadColumns(ctx, id, map[string]any{"Submitted": &submitted})
+	if submitted.Valid {
+		return submitted.Bool, nil
+	}
+
+	// submitted values are not backfilled, so this defaults to false if the
+	// value is nil.
+	return false, err
+}
