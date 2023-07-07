@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1cf7dd_5520d1b2",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-07T00:14:01Z",
+      "side": 1,
+      "message": "ah, i\u0027ve done similar thing but in config library. Can you copy [the code and the test](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4671467/1/config/set.go) into this CL?",
+      "revId": "bb97140c3ab676e96f555eed429a97f20c857c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142a4a51_5b748dc5",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-07T00:14:01Z",
+      "side": 1,
+      "message": "is there any specific functionality you want to use from appstatus? If not, can we use plain grpc status instead like what I did [here](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4671467/1/config_service/rpc/validate.go#54)?",
+      "revId": "bb97140c3ab676e96f555eed429a97f20c857c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49fe53d7_b93279d6",
+        "filename": "config_service/rpc/get_config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-07T00:14:01Z",
+      "side": 1,
+      "message": "nit: I\u0027d recommend we test against the entire rpc directly instead of individual helper method because since what we really want to test is what the rpc will return given certain invalid argument.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "bb97140c3ab676e96f555eed429a97f20c857c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
