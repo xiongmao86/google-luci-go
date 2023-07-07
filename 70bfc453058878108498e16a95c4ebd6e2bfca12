@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23840aab_3efd1e69",
+        "filename": "server/internal/trace.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-07T23:47:54Z",
+      "side": 1,
+      "message": "I suppose it doesn\u0027t matter that this thing is not in go.chromium.org/luci/common/trace?",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb5e84a_c38cd1a9",
+        "filename": "server/internal/trace.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-07T23:47:54Z",
+      "side": 1,
+      "message": "is this a documented otel thing somewhere? cursory glance I wasn\u0027t finding it. (the o\u003d\u003cnumber\u003e thing, I mean)",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b2c27e_6b401805",
+        "filename": "server/internal/tracesampler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-07T23:47:54Z",
+      "side": 1,
+      "message": "qps?",
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8381b2ca_ef96f0bb",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-07T23:47:54Z",
+      "side": 1,
+      "message": "I really appreciate the documentation in this function 😊",
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34feae78_0334aa78",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-07T23:47:54Z",
+      "side": 1,
+      "message": "interesting...",
+      "range": {
+        "startLine": 2613,
+        "startChar": 1,
+        "endLine": 2613,
+        "endChar": 78
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1983834d_b0d28d26",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-07T23:47:54Z",
+      "side": 1,
+      "message": "I assume these were copypasta\u0027d from somewhere? Worth a link to where they came from?",
+      "range": {
+        "startLine": 2635,
+        "startChar": 26,
+        "endLine": 2635,
+        "endChar": 30
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a363f3e_b5336ef0",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-07T23:47:54Z",
+      "side": 1,
+      "message": "typo: flushing",
+      "range": {
+        "startLine": 2636,
+        "startChar": 72,
+        "endLine": 2636,
+        "endChar": 79
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f34b169_a995ed27",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-07T23:47:54Z",
+      "side": 1,
+      "message": "I assume these flushes happen out of band with requests?",
+      "range": {
+        "startLine": 2637,
+        "startChar": 27,
+        "endLine": 2637,
+        "endChar": 31
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e58ffd_8f99e56a",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2638,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-07T23:47:54Z",
+      "side": 1,
+      "message": "size is number of spans+their metadata?",
+      "range": {
+        "startLine": 2638,
+        "startChar": 46,
+        "endLine": 2638,
+        "endChar": 50
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
