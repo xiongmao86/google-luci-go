@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41cee15c_d6890b4c",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-07T22:57:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f1cf7dd_5520d1b2",
+      "revId": "bb97140c3ab676e96f555eed429a97f20c857c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "142a4a51_5b748dc5",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-07T00:14:01Z",
       "side": 1,
       "message": "is there any specific functionality you want to use from appstatus? If not, can we use plain grpc status instead like what I did [here](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4671467/1/config_service/rpc/validate.go#54)?",
+      "revId": "bb97140c3ab676e96f555eed429a97f20c857c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff1619e_51423da6",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-07T22:57:25Z",
+      "side": 1,
+      "message": "I was thinking using appstatus can help to 1) log the error response. 2) convert any pure error to internal errors. So we don\u0027t need to manually add an internal error code.\n\nBut I just realized the above isn\u0027t done autumatically. It needs to call `appstatus.GRPCifyAndLog` in the [commonPostlude](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/builds.go;l\u003d33;drc\u003defcf4dbddb198ef7a560c1f89f351c8477cf1b35) and asks server to implement a DecoratedServer, which is kind of prpc stuff. \n\nBesides for 1), Logging errors has already been achieved in luci server for [grpc](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/server.go;l\u003d1981;drc\u003d3828ec089fec490fce7cfe214e0841560fa64768).\nThen for 2), we just need to remember to manually add the codes.Internal every time.",
+      "parentUuid": "142a4a51_5b748dc5",
       "revId": "bb97140c3ab676e96f555eed429a97f20c857c16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -72,6 +108,30 @@
       "side": 1,
       "message": "Similar to what I did for Validate RPC: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4671467/1/config_service/rpc/validate_test.go#75",
       "parentUuid": "49fe53d7_b93279d6",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "bb97140c3ab676e96f555eed429a97f20c857c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef58e03_52ffedcc",
+        "filename": "config_service/rpc/get_config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-07T22:57:25Z",
+      "side": 1,
+      "message": "Either way should be fine. I keep the current tests for the inner function - `validateGetConfig` to assert the error msg is correct. What `GetConfig` function does is to attach a status code on the returned err. So I added a test for `GetConfig` to make sure the status code is there.",
+      "parentUuid": "37dfd11b_31ea77ea",
       "range": {
         "startLine": 26,
         "startChar": 5,
