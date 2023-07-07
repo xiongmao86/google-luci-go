@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8038c1a_fcb906dc",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Yes, I will create a follow up since this change is already getting quite large.",
+      "parentUuid": "4e00ab29_32f0370e",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 54
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79225bb3_746c5f85",
         "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
         "patchSetId": 12
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-30T05:39:59Z",
       "side": 1,
       "message": "nit: annotate error, e.g. `errors.Annotate(err, \"read invocation\")`",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087e0c29_e9acf61b",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79225bb3_746c5f85",
       "range": {
         "startLine": 109,
         "startChar": 14,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c217c235_991f4c4f",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b68eb704_56cec1ac",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5445551_fc878088",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-30T05:39:59Z",
       "side": 1,
       "message": "nit: In this codebase, prefer using errors.Reason(...).Err() (here and elsewhere)",
+      "range": {
+        "startLine": 114,
+        "startChar": 14,
+        "endLine": 114,
+        "endChar": 24
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a44076_6ab820e9",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5445551_fc878088",
       "range": {
         "startLine": 114,
         "startChar": 14,
@@ -211,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15cf4c68_d2c7d45b",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09c92cd_0d8f216b",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 4
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "998333e7_29605113",
@@ -224,6 +344,30 @@
       "writtenOn": "2023-06-30T05:39:59Z",
       "side": 1,
       "message": "nit: annotate error, e.g. errors.Annotate(err, \"read baseline\").Err()",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 14
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763633fa_2e4faf89",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "998333e7_29605113",
       "range": {
         "startLine": 152,
         "startChar": 11,
@@ -251,6 +395,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c809a73_ebadceac",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1773a3e3_99c0efa9",
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12d37d42_1d93b0a9",
@@ -264,6 +426,30 @@
       "writtenOn": "2023-06-30T05:39:59Z",
       "side": 1,
       "message": "very optional: \ninvID :\u003d invocations.MustParseName(inv.Name)\n\nis also OK here as the invocation was read from Spanner so should be valid.",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 2
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f0dbc2_8c390722",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d37d42_1d93b0a9",
       "range": {
         "startLine": 165,
         "startChar": 1,
@@ -297,6 +483,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "862de5dc_840e5e9d",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Nope, that\u0027s right. I didn\u0027t realize incl invocations was only a single layer until you pointed it out. Updated.",
+      "parentUuid": "9a02e5dd_26a128e9",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 2
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c9e5570_40c1ef1c",
@@ -310,6 +520,30 @@
       "writtenOn": "2023-06-30T05:39:59Z",
       "side": 1,
       "message": "I am normally a big fan of map[string]any{ \"field1\": value1, \"field2\": value 2 } + InsertOrUpdateMap, as it is more readable than passing slices of columns and values around.\n\nHowever, when you are inserting a large volume of data, past profiling work has shown the CPU cost of constructing the map just to flattening it back into an array to be meaningful.\n\nIn this case, I would recommend constructing the slice if values directly, and calling spanner.InsertOrUpdate.\n\nExample:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/testresults/span.go;l\u003d697",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 206,
+        "endChar": 26
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cab789e_c5040ce0",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c9e5570_40c1ef1c",
       "range": {
         "startLine": 205,
         "startChar": 8,
@@ -343,6 +577,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb3e36a_e644c1ce",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87585761_f0c4fe4e",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 74
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb852bc1_2ea75dd9",
@@ -356,6 +614,30 @@
       "writtenOn": "2023-06-30T05:39:59Z",
       "side": 1,
       "message": "Perhaps extract the 8000 to a constant that is also used by the implementation, so we know where the 8000 comes from.",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5870958f_8d4820c1",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb852bc1_2ea75dd9",
       "range": {
         "startLine": 81,
         "startChar": 22,
@@ -383,6 +665,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce349674_6215ed7f",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Ack, can improve in future iterations.",
+      "parentUuid": "3120e189_a2f56596",
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e838356f_9eae6949",
@@ -396,6 +696,24 @@
       "writtenOn": "2023-06-30T05:39:59Z",
       "side": 1,
       "message": "testing: In this CL or in a follow-up?\n- Testing the case where a baseline already exists\n- Testing where some test variants are already in the baseline\n\nYou can write additional test cases without having to repeat all of the setup by nesting Convey(...) calls.\n\nTo create the entities, you could re-use the methods from your data access layer or define a method like SetForTesting:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/clustering/rules/testutils.go;l\u003d185?q\u003dSetForTesting",
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ffc529_4c3f84fa",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Added baseline checks to TestEnsureBaselineExists.\n\nTesting where some test variants are already in the baseline",
+      "parentUuid": "e838356f_9eae6949",
       "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

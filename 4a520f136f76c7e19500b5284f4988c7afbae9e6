@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bdb357_3465893e",
+        "filename": "resultdb/internal/baselines/baselines.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c7e083e_636ef112",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae81c991_05cc9142",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-03T06:24:51Z",
       "side": 1,
       "message": "comment stale?\nYou return NotFound here, so the caller just needs to check if err \u003d\u003d NotFound?",
+      "range": {
+        "startLine": 53,
+        "startChar": 79,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8e2b93_aa39dc44",
+        "filename": "resultdb/internal/baselines/baselines.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Yeah, comment stale. Tests should\u0027ve been updated to check for NotFound. Removed.",
+      "parentUuid": "ae81c991_05cc9142",
       "range": {
         "startLine": 53,
         "startChar": 79,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "421d1d8b_16af2bfb",
+        "filename": "resultdb/internal/baselines/baselines.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96257560_25756228",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e85033_36f7d6cb",
@@ -83,6 +155,24 @@
       "writtenOn": "2023-07-03T06:24:51Z",
       "side": 1,
       "message": "You may wish to update\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/testutil/spantest.go;l\u003d219?q\u003dspantest%20resultdb\n\nto delete your type of entity before each test case (to avoid inter-test case interference)",
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ece586_712c012a",
+        "filename": "resultdb/internal/baselines/baselines_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e85033_36f7d6cb",
       "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3821b1_4cfa3338",
+        "filename": "resultdb/internal/baselines/baselines_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b4f29a_7c6898c9",
+      "range": {
+        "startLine": 52,
+        "startChar": 17,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24dc801d_d9c73d26",
@@ -123,6 +237,24 @@
       "writtenOn": "2023-07-03T06:24:51Z",
       "side": 1,
       "message": "Maybe assert LastUpdatedTime, CreationTime are set?\n\ntestutil.MustApply returns the commit timestamp, so it should be possible to assert that the timestamps match this.",
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca2be6e_9ab08766",
+        "filename": "resultdb/internal/baselines/baselines_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "great, thanks! done.",
+      "parentUuid": "24dc801d_d9c73d26",
       "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b204c872_2f66e352",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Right. I think we still had the 72 hour deletion policy which was what this was referring to (b/288364583). Maybe we don\u0027t need that row deletion policy, but I\u0027ll update our workflow per your comment below to update the lastupdatedtimestamp.",
+      "parentUuid": "6c591f91_77a02e58",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 63
+      },
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb18665b_a7a89c38",
@@ -167,6 +323,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a060bfc2_9b4d8edf",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb18665b_a7a89c38",
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cf6b801_ff8bba83",
@@ -180,6 +354,24 @@
       "writtenOn": "2023-07-03T06:24:51Z",
       "side": 1,
       "message": "optional: Looks the same as your implementation Create(...) method, could use that instead?",
+      "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab8e175_d49ae61c",
+        "filename": "resultdb/internal/testutil/insert/insert.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-07T02:54:54Z",
+      "side": 1,
+      "message": "Adding baselines here creates an import cycle, which prevents me from calling the baselines.Create call directly.\n\nThis being said, users can just call baselines.Create instead of having this additional insert call, so I removed this.",
+      "parentUuid": "7cf6b801_ff8bba83",
       "revId": "4a520f136f76c7e19500b5284f4988c7afbae9e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
