@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598bed38_565c4ed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-07T04:49:04Z",
+      "side": 1,
+      "message": "Looking great! It was a pleasure to read this CL.",
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5fac14_f1cac8af",
+        "filename": "resultdb/internal/baselines/baselines_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-07T04:49:04Z",
+      "side": 1,
+      "message": "nit: maybe commitTime? (to better communicate the contents of this variable)",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 7
+      },
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ef0096_a285573c",
+        "filename": "resultdb/internal/baselines/testvariants/baseline_testvariants.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-07T04:49:04Z",
+      "side": 1,
+      "message": "nit: It is typical to add comments to exported types and methods (here and on baselines.go)",
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74f3fe1_cf1ff3a1",
+        "filename": "resultdb/internal/baselines/testvariants/baseline_testvariants_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-07T04:49:04Z",
+      "side": 1,
+      "message": "nit: maybe commitTime? (to better communicate the contents of this variable)",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2312c347_0cd85938",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-07T04:49:04Z",
+      "side": 1,
+      "message": "Are we handling if an invocation has no baseline specified? I think we should try to exit early in that case instead of creating an empty baseline.",
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74e1663_0f90c54b",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-07T04:49:04Z",
+      "side": 1,
+      "message": "We are falling through here, so we are doing both the Create (specified here) and the Update (specified below?). I don\u0027t think this is intended.",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 64
+      },
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ce4d8c_bfa8695f",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-07T04:49:04Z",
+      "side": 1,
+      "message": "FYI we should probably identify if the error is a Spanner error and mark it as transient so that the task will retry (here and elsewhere). During a recent Spanner incident we found we had some bugs elsewhere along those lines...\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4666405\n\nAs it is tedious to find every call to Spanner we could do this at a higher-level (AttachHandler?)\n\nContext:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/appengine/tq/tq.go;l\u003d497?q\u003dtq%20%20transient%20lang:go",
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a871b23c_06aaa7ac",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-07T04:49:04Z",
+      "side": 1,
+      "message": "Should we add a test case for an invocation without a baseline_id set?",
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

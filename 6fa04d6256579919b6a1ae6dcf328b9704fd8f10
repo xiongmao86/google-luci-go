@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97e33984_f7f08056",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-07T04:49:04Z",
+      "side": 1,
+      "message": "Sounds good. FYI - I\u0027m not sure your task will retry currently as the error is not marked transient or Retry.",
+      "parentUuid": "e8038c1a_fcb906dc",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 54
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79225bb3_746c5f85",
         "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
         "patchSetId": 12
