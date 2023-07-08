@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbc9274_7aa7a3b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-08T03:32:39Z",
+      "side": 1,
+      "message": "There\u0027s no OWNERS file, so I\u0027m just going by `git blame` here. :)",
+      "revId": "1ba5886186dd67621fb104459efe4548992812ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
