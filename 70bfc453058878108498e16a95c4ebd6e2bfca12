@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65feff7_fd34f811",
+        "filename": "server/internal/trace.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-08T00:12:40Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter. This ends up as \"instrumentationLibrary\" (or something like that) attribute on spans, nothing really cares. Also this shim will be gone relatively soon.",
+      "parentUuid": "23840aab_3efd1e69",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fb5e84a_c38cd1a9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e36b9ac_e2d0f235",
+        "filename": "server/internal/trace.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-08T00:12:40Z",
+      "side": 1,
+      "message": "no, this is Cloud Trace thing, but the flags are compatible (because there\u0027s only one bit of information in flags: to sample or not to sample). Cloud Trace propagator does the same thing. Also this method will be replaced with something else soon when this shim is gone.",
+      "parentUuid": "1fb5e84a_c38cd1a9",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05b2c27e_6b401805",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-07-07T23:47:54Z",
       "side": 1,
       "message": "qps?",
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17db2c3_52062443",
+        "filename": "server/internal/tracesampler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-08T00:12:40Z",
+      "side": 1,
+      "message": "It is not necessarily QPS. It accepts \"0.1qps\" or \"10%\".",
+      "parentUuid": "05b2c27e_6b401805",
       "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc318a66_90947b76",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-08T00:12:40Z",
+      "side": 1,
+      "message": "I just made an educated guess based on defaults hardcoded in the library. Defaults have 5 sec flushing delay, which I know from previous experience, will result in quickly hitting Cloud Trace quotas. So I increased defaults roughly proportionally to buffer more spans to flush them less often. I suspect it may need more tuning anyway.",
+      "parentUuid": "1983834d_b0d28d26",
+      "range": {
+        "startLine": 2635,
+        "startChar": 26,
+        "endLine": 2635,
+        "endChar": 30
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a363f3e_b5336ef0",
@@ -140,6 +230,30 @@
       "writtenOn": "2023-07-07T23:47:54Z",
       "side": 1,
       "message": "typo: flushing",
+      "range": {
+        "startLine": 2636,
+        "startChar": 72,
+        "endLine": 2636,
+        "endChar": 79
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3cb96a_1d6139f2",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-08T00:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a363f3e_b5336ef0",
       "range": {
         "startLine": 2636,
         "startChar": 72,
@@ -173,6 +287,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "711276e4_4978b763",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-08T00:12:40Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "2f34b169_a995ed27",
+      "range": {
+        "startLine": 2637,
+        "startChar": 27,
+        "endLine": 2637,
+        "endChar": 31
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01e58ffd_8f99e56a",
@@ -186,6 +324,30 @@
       "writtenOn": "2023-07-07T23:47:54Z",
       "side": 1,
       "message": "size is number of spans+their metadata?",
+      "range": {
+        "startLine": 2638,
+        "startChar": 46,
+        "endLine": 2638,
+        "endChar": 50
+      },
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64b6a69_5ad86f74",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2638,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-08T00:12:40Z",
+      "side": 1,
+      "message": "I have on idea, I suspect number of spans. Default value for this is 512.",
+      "parentUuid": "01e58ffd_8f99e56a",
       "range": {
         "startLine": 2638,
         "startChar": 46,
