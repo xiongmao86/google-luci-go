@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2251f709_0c61fc74",
+        "filename": "config_service/rpc/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-08T01:04:55Z",
+      "side": 1,
+      "message": "why not letting `acl.CanValidateConfigSet` handle it? So it can handle case by case. Technically, a project owner is able to to set the ACL to allow everyone to  validate their project files, (although it\u0027s unlikely but luci-config should respect project acl.)",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "cfdfc96a558c083cfe2585f86e3f0c05fd0b7803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e03f5d_c6935fc1",
+        "filename": "config_service/rpc/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-08T01:04:55Z",
+      "side": 1,
+      "message": "directly use `auth.CurrentIdentity(ctx)` should be fine. Not all identity kinds have the [email](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/auth/identity/identity.go;l\u003d111;drc\u003da45383aa4fe35443eedaad2079b92fc1149fcbb9).",
+      "range": {
+        "startLine": 68,
+        "startChar": 140,
+        "endLine": 68,
+        "endChar": 147
+      },
+      "revId": "cfdfc96a558c083cfe2585f86e3f0c05fd0b7803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
