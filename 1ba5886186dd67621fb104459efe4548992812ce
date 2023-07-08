@@ -16,6 +16,74 @@
       "message": "There\u0027s no OWNERS file, so I\u0027m just going by `git blame` here. :)",
       "revId": "1ba5886186dd67621fb104459efe4548992812ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ecdda8_cd03a6d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-08T05:24:48Z",
+      "side": 1,
+      "message": "Thanks! lgtm, but please wait for +chanli to take a look, too.\n\nAdded suggestion for emitting a warning message when the old alias is used, too.",
+      "revId": "1ba5886186dd67621fb104459efe4548992812ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0a7d1a_c0982a89",
+        "filename": "led/ledcli/edit_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-08T05:24:48Z",
+      "side": 1,
+      "message": "add `go.chromium.org/luci/common/logging` here",
+      "revId": "1ba5886186dd67621fb104459efe4548992812ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e449a40e_5be60701",
+        "filename": "led/ledcli/edit_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-08T05:24:48Z",
+      "side": 1,
+      "message": "add a boolean `printDeprecationWarning` to this thing",
+      "revId": "1ba5886186dd67621fb104459efe4548992812ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a398af_0e6165e7",
+        "filename": "led/ledcli/edit_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-08T05:24:48Z",
+      "side": 1,
+      "message": "here you can `logging.Warningf(ctx, \"\u0027edit-cr-cl\u0027 is a deprecated alias, please use \u0027edit-gerrit-cl\u0027.\")`\n\nMaybe someone will read it? 😊",
+      "revId": "1ba5886186dd67621fb104459efe4548992812ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
