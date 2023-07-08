@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dba78e9_ae0a9d0e",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-08T00:00:54Z",
+      "side": 1,
+      "message": "Good idea for using status_detail. \n\nnit: add something like if status_detail is not empty, it will be a `BadValidationRequestFixInfo` message.\n\nOtherwise, it sounds like all InvalidArgument responses have a status_detail.\nBut for reqs which have invalid configset format or path, their response just have a code and a message.",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 64
+      },
+      "revId": "7c3553eeb7320fd5ec09fc3ebd94d247d14e2817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
