@@ -130,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "836b3778_22a8268c",
+        "filename": "server/internal/tracesampler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-08T00:37:09Z",
+      "side": 1,
+      "message": "I was meaning that this specific test case should probably be `abcqps`, not `abc%`",
+      "parentUuid": "d17db2c3_52062443",
+      "revId": "70bfc453058878108498e16a95c4ebd6e2bfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8381b2ca_ef96f0bb",
