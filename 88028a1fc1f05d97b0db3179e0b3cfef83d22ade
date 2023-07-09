@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c0ba14_b00d5fac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-09T17:12:02Z",
+      "side": 1,
+      "message": "Thanks for going through this lengthly change thoroughly!",
+      "parentUuid": "598bed38_565c4ed5",
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b5fac14_f1cac8af",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-07T04:49:04Z",
       "side": 1,
       "message": "nit: maybe commitTime? (to better communicate the contents of this variable)",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 7
+      },
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c649ea_5f3bc8a4",
+        "filename": "resultdb/internal/baselines/baselines_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-09T17:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b5fac14_f1cac8af",
       "range": {
         "startLine": 47,
         "startChar": 3,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8910ddbd_bbbbbb77",
+        "filename": "resultdb/internal/baselines/testvariants/baseline_testvariants.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-09T17:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ef0096_a285573c",
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b74f3fe1_cf1ff3a1",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-07-07T04:49:04Z",
       "side": 1,
       "message": "nit: maybe commitTime? (to better communicate the contents of this variable)",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec63c37e_911b5354",
+        "filename": "resultdb/internal/baselines/testvariants/baseline_testvariants_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-09T17:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b74f3fe1_cf1ff3a1",
       "range": {
         "startLine": 49,
         "startChar": 3,
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cde448b_366c333e",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-09T17:12:02Z",
+      "side": 1,
+      "message": "Great catch. Adding this check here.",
+      "parentUuid": "2312c347_0cd85938",
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f74e1663_0f90c54b",
@@ -111,6 +213,30 @@
       "writtenOn": "2023-07-07T04:49:04Z",
       "side": 1,
       "message": "We are falling through here, so we are doing both the Create (specified here) and the Update (specified below?). I don\u0027t think this is intended.",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 64
+      },
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac338c27_8d2ae5c0",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-09T17:12:02Z",
+      "side": 1,
+      "message": "Nope, it is not. Added a return nil right after so that we terminate early. No need to create and then update.",
+      "parentUuid": "f74e1663_0f90c54b",
       "range": {
         "startLine": 131,
         "startChar": 3,
@@ -138,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa5ca1d_413a1bd4",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-09T17:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ce4d8c_bfa8695f",
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a871b23c_06aaa7ac",
@@ -151,6 +295,24 @@
       "writtenOn": "2023-07-07T04:49:04Z",
       "side": 1,
       "message": "Should we add a test case for an invocation without a baseline_id set?",
+      "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd62c5b_b7045cf2",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-09T17:12:02Z",
+      "side": 1,
+      "message": "Yes. Added.",
+      "parentUuid": "a871b23c_06aaa7ac",
       "revId": "88028a1fc1f05d97b0db3179e0b3cfef83d22ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

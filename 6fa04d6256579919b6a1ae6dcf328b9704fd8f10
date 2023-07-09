@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3aeedf0_26615c78",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-09T17:12:02Z",
+      "side": 1,
+      "message": "I removed the comment and replaced with the finalizer comment since the follow up contains updates.",
+      "parentUuid": "97e33984_f7f08056",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 54
+      },
+      "revId": "6fa04d6256579919b6a1ae6dcf328b9704fd8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79225bb3_746c5f85",
