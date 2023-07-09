@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/services/baselineupdater"
+	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 
@@ -39,10 +40,7 @@ func noPermissionsError(invID string) string {
 }
 
 func validateMarkInvocationSubmittedPermissions(ctx context.Context, invID string) error {
-	readCtx, cancel := span.ReadOnlyTransaction(ctx)
-	defer cancel()
-
-	invRealm, err := invocations.ReadRealm(readCtx, invocations.ID(invID))
+	invRealm, err := invocations.ReadRealm(ctx, invocations.ID(invID))
 	if err != nil {
 		// If the invocation does not exist, we mask the error with permission
 		// denied to avoid leaking resource existence.
@@ -70,6 +68,15 @@ func validateMarkInvocationSubmittedPermissions(ctx context.Context, invID strin
 	return nil
 }
 
+func markInvocationSubmitted(ctx context.Context, invocation invocations.ID) {
+	values := map[string]any{
+		"InvocationId": invocation,
+		"Submitted":    true,
+	}
+
+	span.BufferWrite(ctx, spanutil.UpdateMap("Invocations", values))
+}
+
 // MarkInvocationSubmitted implements pb.RecorderServer.
 // This adds the test variants to the BaselineTestVariant table if they
 // don't exist, or updating the LastUpdated so that its retention is updated.
@@ -80,12 +87,23 @@ func (s *recorderServer) MarkInvocationSubmitted(ctx context.Context, req *pb.Ma
 	if err != nil {
 		return &emptypb.Empty{}, appstatus.Error(codes.InvalidArgument, errors.Annotate(err, "invocation").Err().Error())
 	}
-	err = validateMarkInvocationSubmittedPermissions(ctx, invID)
-	if err != nil {
-		return &emptypb.Empty{}, err
-	}
 
 	_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+		if err = validateMarkInvocationSubmittedPermissions(ctx, invID); err != nil {
+			return err
+		}
+
+		markInvocationSubmitted(ctx, invocations.MustParseName(req.Invocation))
+
+		state, err := invocations.ReadState(ctx, invocations.ID(invID))
+		if err != nil {
+			return err
+		}
+		if state != pb.Invocation_FINALIZED {
+			// Finalizer will schedule the task if it has not been finalized yet.
+			return nil
+		}
+
 		// Add this request to the task queue.
 		baselineupdater.Schedule(ctx, invID)
 		return nil
