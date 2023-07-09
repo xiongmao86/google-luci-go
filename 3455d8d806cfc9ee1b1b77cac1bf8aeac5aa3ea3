@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed83c33_9231c917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-09T17:12:49Z",
+      "side": 1,
+      "message": "See init_db.sql for Submitted bool column. This probably warrants another b/?",
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
