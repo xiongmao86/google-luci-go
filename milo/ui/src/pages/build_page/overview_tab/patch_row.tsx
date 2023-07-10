@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { GerritClLink } from '@/common/components/gerrit_cl_link';
 import { GerritChange } from '@/common/services/buildbucket';
-import { getGerritChangeURL } from '@/common/tools/url_utils';
 
 export interface PatchRowProps {
   readonly gerritChange: GerritChange;
@@ -24,9 +24,7 @@ export function PatchRow({ gerritChange }: PatchRowProps) {
     <tr>
       <td>Patch:</td>
       <td>
-        <a href={getGerritChangeURL(gerritChange)}>
-          {gerritChange.change} (ps #{gerritChange.patchset})
-        </a>
+        <GerritClLink cl={gerritChange} />
       </td>
     </tr>
   );
