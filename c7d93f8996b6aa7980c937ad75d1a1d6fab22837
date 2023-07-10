@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e99642_05f2120a",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-10T16:49:19Z",
+      "side": 1,
+      "message": "Good point. Added",
+      "parentUuid": "274e8a89_fbd66cc8",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0e23e71_189e7d69",
@@ -185,6 +209,24 @@
       "side": 1,
       "message": "\u003e I will explicitly include it in service metadata.\n\nHow you will do that? Are you going to add them into Datastore? I think it\u0027s not worth being complicated. One simple option is to just define a map in our code which maps the self_filename -\u003e validationFunc.",
       "parentUuid": "f916f9cb_dae5cfa6",
+      "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574d0ba9_d26f5fbf",
+        "filename": "config_service/internal/validation/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-10T16:49:19Z",
+      "side": 1,
+      "message": "\u003e Are you going to add them into Datastore?\n\nYes, the logic shouldn\u0027t be overly complicated. All I have to do is to insert the following logic in the service updater\n\n```\nif service.Name \u003d\u003d info.AppID(ctx) {\n  // construct ServiceMetadata from localRegisteredRules.ConfigPatterns(ctx)\n}\n```\n\nSimilar things would be done for validation.\n\nI\u0027m afraid the simple solution of defining a file to validate function mapping may end up with more code because I find LUCI Config not only validates its own config, it also validates [all json](https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/config_service/validation.py;l\u003d495-500;drc\u003d91c234e20d784136e0e8ac2609d5a44b2e681059) and [project.cfg from all project config](https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/config_service/validation.py;l\u003d358-363;drc\u003d91c234e20d784136e0e8ac2609d5a44b2e681059). Therefore, I think using the existing validation rule registry protocol even inside LUCI Config might turn out to be an easier solution because we don\u0027t need to make it a special case when matching files to service.",
+      "parentUuid": "ca809e7b_503c7e07",
       "revId": "c7d93f8996b6aa7980c937ad75d1a1d6fab22837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
