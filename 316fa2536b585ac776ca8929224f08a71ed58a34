@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c130d7a0_e96bc649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-10T19:12:43Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "316fa2536b585ac776ca8929224f08a71ed58a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd891a7_c8bf46d1",
+        "filename": "config_service/cmd/config_server/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-10T19:12:43Z",
+      "side": 1,
+      "message": "The bucket should be immutable and I like the visibility of passing it explicitly as the dependency instead of read it through context.",
+      "revId": "316fa2536b585ac776ca8929224f08a71ed58a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
