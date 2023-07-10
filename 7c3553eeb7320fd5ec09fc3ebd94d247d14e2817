@@ -22,6 +22,30 @@
       },
       "revId": "7c3553eeb7320fd5ec09fc3ebd94d247d14e2817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41409325_0fbfd131",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-10T16:59:56Z",
+      "side": 1,
+      "message": "Good point, added another sentence for explanation.",
+      "parentUuid": "0dba78e9_ae0a9d0e",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 64
+      },
+      "revId": "7c3553eeb7320fd5ec09fc3ebd94d247d14e2817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
