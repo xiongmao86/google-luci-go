@@ -16,6 +16,150 @@
       "message": "See init_db.sql for Submitted bool column. This probably warrants another b/?",
       "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b374179_026b71e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-10T00:59:12Z",
+      "side": 1,
+      "message": "Tracking rollout as b/290539550.\n\nWill keep this thread marked unresolved until rollout complete. Please hold off submitting this CL until then.",
+      "parentUuid": "0ed83c33_9231c917",
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c43af1_87e19f9b",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-10T00:59:12Z",
+      "side": 1,
+      "message": "nit: check err before we look at the result, i.e.\n```\nerr :\u003d ReadColumns(...)\nif err !\u003d nil {\n  return false, err\n}\nreturn submitted.Valid \u0026\u0026 submitted.Bool, nil\n```",
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a282d0_513e23b7",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-10T00:59:12Z",
+      "side": 1,
+      "message": "nit: update comment? not only is this not backfilled, for new invocations it is being left as NULL...",
+      "range": {
+        "startLine": 312,
+        "startChar": 13,
+        "endLine": 312,
+        "endChar": 40
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b09570_cd3f1d60",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-10T00:59:12Z",
+      "side": 1,
+      "message": "Better to do this in the transaction above, so that:\n- The FINALIZING -\u003e FINALIZED state transition, and\n- The baseline task creation\n\nHappen in the same transaction.\n\nOtherwise the risk is:\n1. The invocation is marked submitted\n2. The finalizer transaction above (lines 242-302) commits, but due to a host or network failure, the markSubmitted transaction at line 338-347 does not occur. Hence, the finalizer task does not communicate success.\n3. The finalizer task is retried, but because the invocation is already finalized, we exit early (e.g. at line 305). The baseline task is never created.\n\nI.E.\nLet NF be Not Finalized, F be Finalized, NS be Not Submitted, S be Submitted, T be the creation of the baseline Task. We want to allow only the following sequences of state transitions:\n\nNF/NS -\u003e F/NS -\u003e F/S + T (\"finalized then submitted\")\nNF/NS -\u003e NF/S -\u003e F/S + T (\"submitted then finalized\")\nNF/NS -\u003e F/NS (invocation that is finalized but never submitted)\n\nWe want this to implement: NF/S -\u003e F/S + T\nIt current implements: NF/S -\u003e F/S -(only if machine still working)-\u003e F/S + T",
+      "range": {
+        "startLine": 309,
+        "startChar": 9,
+        "endLine": 309,
+        "endChar": 34
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e617b82_712292a7",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-10T00:59:12Z",
+      "side": 1,
+      "message": "nit: The naming of this method is a bit odd given its contents, it\u0027s more of a scheduleBaselineTask(IfNeeded)",
+      "range": {
+        "startLine": 337,
+        "startChar": 5,
+        "endLine": 337,
+        "endChar": 18
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3208864c_b11ef486",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-10T00:59:12Z",
+      "side": 1,
+      "message": "N.B. This allows multiple update baseline tasks to be created for the same invocation if the RPC call is made multiple times.\n\nI.E. This implements F/NS -\u003e F/S + T -\u003e F/S + 2*T ...",
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f398d0da_85dc28a9",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-10T00:59:12Z",
+      "side": 1,
+      "message": "Can we add some text so that it is explicit that `Submitted` may be updated after the invocation is finalized, i.e. finalization does not make this field immutable.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 72
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
