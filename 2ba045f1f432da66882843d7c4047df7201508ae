@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8250d9_5b18efb9",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-10T19:11:46Z",
+      "side": 0,
+      "message": "*raised eyebrow*",
+      "revId": "2ba045f1f432da66882843d7c4047df7201508ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

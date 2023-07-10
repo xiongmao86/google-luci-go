@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf3761b_a5efe52b",
+        "filename": "common/tsmon/types/metric_data_units.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-10T19:11:46Z",
+      "side": 1,
+      "message": "lol there was a type but all the constants were just bare strings.",
+      "revId": "be924b1dc81252a7d0f89237b8bf20f9ca7d09af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
