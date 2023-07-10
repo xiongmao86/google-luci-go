@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac6ff27_cccc004d",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-10T01:20:04Z",
+      "side": 1,
+      "message": "This will make the task return a failure and write an error to the logs, when not having a baseline on an invocation is perfectly valid.\nI think we should simply exit the task early (with a success status)? Unless you plan to filter out such invocations from creating tasks upstream?",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 63
+      },
+      "revId": "3ccc863cbac747a99dcdc7517aab5f5a7ba71de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
