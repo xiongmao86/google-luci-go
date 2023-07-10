@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbe77f4_bdb88749",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-10T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8c43af1_87e19f9b",
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54a282d0_513e23b7",
@@ -84,6 +102,54 @@
       "writtenOn": "2023-07-10T00:59:12Z",
       "side": 1,
       "message": "nit: update comment? not only is this not backfilled, for new invocations it is being left as NULL...",
+      "range": {
+        "startLine": 312,
+        "startChar": 13,
+        "endLine": 312,
+        "endChar": 40
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a38ea0_0e848c22",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-10T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a282d0_513e23b7",
+      "range": {
+        "startLine": 312,
+        "startChar": 13,
+        "endLine": 312,
+        "endChar": 40
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0758f9_f195e588",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-10T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a282d0_513e23b7",
       "range": {
         "startLine": 312,
         "startChar": 13,
@@ -117,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9c5583_f80cc9f9",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-10T19:03:09Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. This makes sense - added to the same transaction after writing the finalized state.",
+      "parentUuid": "42b09570_cd3f1d60",
+      "range": {
+        "startLine": 309,
+        "startChar": 9,
+        "endLine": 309,
+        "endChar": 34
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e617b82_712292a7",
@@ -130,6 +220,30 @@
       "writtenOn": "2023-07-10T00:59:12Z",
       "side": 1,
       "message": "nit: The naming of this method is a bit odd given its contents, it\u0027s more of a scheduleBaselineTask(IfNeeded)",
+      "range": {
+        "startLine": 337,
+        "startChar": 5,
+        "endLine": 337,
+        "endChar": 18
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7deb0a3_992cb68c",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-10T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e617b82_712292a7",
       "range": {
         "startLine": 337,
         "startChar": 5,
@@ -159,6 +273,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e54aada_e906b34f",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-10T19:03:09Z",
+      "side": 1,
+      "message": "Yes, the current workflow does allow for multiple tasks for the already-marked-submitted invocation so that the baseline test variants are re-added (or updated) for reused builds. Had the build not been reused, the tests would\u0027be been re-run, refreshing the 72 hours for that baseline test variant.\n\nMultiple requests of the same invocation outside of the workflow above could affect data integrity in that the last updated time is refreshed more often than it should, but from Chromium\u0027s use case I don\u0027t necessarily see major issues with retaining those tests longer. Of course, load is increased on ResultDB side, but are there any other issues that you foresee with this? Do you think we should have a separate RPC call for re-used builds and keep this marksubmitted call only for NS cases?",
+      "parentUuid": "3208864c_b11ef486",
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f398d0da_85dc28a9",
         "filename": "resultdb/internal/spanutil/init_db.sql",
         "patchSetId": 2
@@ -170,6 +302,30 @@
       "writtenOn": "2023-07-10T00:59:12Z",
       "side": 1,
       "message": "Can we add some text so that it is explicit that `Submitted` may be updated after the invocation is finalized, i.e. finalization does not make this field immutable.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 72
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d565b59_ef620c2f",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-10T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f398d0da_85dc28a9",
       "range": {
         "startLine": 121,
         "startChar": 0,
