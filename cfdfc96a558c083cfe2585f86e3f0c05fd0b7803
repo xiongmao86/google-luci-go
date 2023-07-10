@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dde167a_3f0eb6aa",
+        "filename": "config_service/rpc/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-10T18:40:32Z",
+      "side": 1,
+      "message": "This is because the uploaded validation config is namespaced by the requester. If the requester doesn\u0027t authenticate at all. Everyone will be using the same namespace under anonymous. That\u0027s why I added this restriction here instead of in the `acl.CanValidateConfigSet` because like you said, Project owner can allow everyone to validate their project files but LUCI Config should have the authority to refuse to serve unauthenticated validation request.",
+      "parentUuid": "2251f709_0c61fc74",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "cfdfc96a558c083cfe2585f86e3f0c05fd0b7803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51e03f5d_c6935fc1",
         "filename": "config_service/rpc/validate.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-08T01:04:55Z",
       "side": 1,
       "message": "directly use `auth.CurrentIdentity(ctx)` should be fine. Not all identity kinds have the [email](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/auth/identity/identity.go;l\u003d111;drc\u003da45383aa4fe35443eedaad2079b92fc1149fcbb9).",
+      "range": {
+        "startLine": 68,
+        "startChar": 140,
+        "endLine": 68,
+        "endChar": 147
+      },
+      "revId": "cfdfc96a558c083cfe2585f86e3f0c05fd0b7803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fc6165_274ea7e8",
+        "filename": "config_service/rpc/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-10T18:40:32Z",
+      "side": 1,
+      "message": "I was thinking the requester would always be user kind but there\u0027s no harm to loose this restriction. Done.",
+      "parentUuid": "51e03f5d_c6935fc1",
       "range": {
         "startLine": 68,
         "startChar": 140,
