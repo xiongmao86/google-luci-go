@@ -101,6 +101,6 @@ func Snippet(ctx context.Context) template.HTML {
 // If the ContainerID isn't configured, this will return an empty template
 // so that it's safe to insert its return value into a page's source regardless.
 func NoScriptSnippet(ctx context.Context) template.HTML {
-	v, _ := ctx.Value(&ctxSnippetKey).(template.HTML)
+	v, _ := ctx.Value(&ctxNoScriptSnippetKey).(template.HTML)
 	return v
 }
