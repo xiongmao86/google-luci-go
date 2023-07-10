@@ -22,6 +22,30 @@
       },
       "revId": "3ccc863cbac747a99dcdc7517aab5f5a7ba71de8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef9e0b2_797ec9e1",
+        "filename": "resultdb/internal/services/baselineupdater/baselineupdater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-10T15:59:30Z",
+      "side": 1,
+      "message": "Good catch. Updated to return nil, which makes more sense here.",
+      "parentUuid": "5ac6ff27_cccc004d",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 63
+      },
+      "revId": "3ccc863cbac747a99dcdc7517aab5f5a7ba71de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
