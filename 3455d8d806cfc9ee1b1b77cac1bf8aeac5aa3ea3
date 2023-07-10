@@ -291,6 +291,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f185368_ba6cc62a",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-10T23:38:52Z",
+      "side": 1,
+      "message": "Generally LUCI CV will generally only mark as submitted once, right? (i.e. while invocations are re-used, they will only be marked submitted by the LUCI CV run that actually submits the CL?)\n\nI think multiple submission notification would generally only occur in some error cases, e.g. some CV task failed and retried or the success status from the RPC itself did not get to CV and CV retried.\n\nAnyway, I was more thinking something like this:\n\n```\nsubmitted, err :\u003d invocations.ReadSubmitted(ctx, invocations.ID(invID)))\nif err !\u003d nil {\n\treturn err\n}\nif submitted {\n\t// Invocation already marked submitted.\n\treturn nil\n}\n```\n\nTo be clear, I don\u0027t think it is necessary for load or functional reasons, it is just a small tidiness thing.",
+      "parentUuid": "5e54aada_e906b34f",
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c230b1_b6994fdb",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-10T23:38:52Z",
+      "side": 1,
+      "message": "use: invocations.ID(invID) ?",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 72
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f398d0da_85dc28a9",
         "filename": "resultdb/internal/spanutil/init_db.sql",
         "patchSetId": 2
