@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b604e23e_782fb72c",
+        "filename": "server/gtm/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-10T23:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d151ea_81ade5b4",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "728845028998decc1c3e56ecc730396ac081add8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0bae912_65880a87",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75413bd5_b071bfb2",
+        "filename": "server/gtm/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-10T23:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0bae912_65880a87",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 98
+      },
+      "revId": "728845028998decc1c3e56ecc730396ac081add8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb2fd37_61086da4",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-10T17:10:40Z",
       "side": 1,
       "message": "`-gtm-container-id`\n\ngo flag keys use one `-` per convention (though `--` is allowed, but it is \"not idiomatic\")",
+      "range": {
+        "startLine": 85,
+        "startChar": 35,
+        "endLine": 85,
+        "endChar": 53
+      },
+      "revId": "728845028998decc1c3e56ecc730396ac081add8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b9e366_7e24aceb",
+        "filename": "server/gtm/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-10T23:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb2fd37_61086da4",
       "range": {
         "startLine": 85,
         "startChar": 35,
