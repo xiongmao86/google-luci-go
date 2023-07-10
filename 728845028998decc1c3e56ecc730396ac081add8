@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d151ea_81ade5b4",
+        "filename": "server/gtm/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-10T17:10:40Z",
+      "side": 1,
+      "message": "nit: ContainerID is Google Analytics ... \n\n(per godoc standards)",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "728845028998decc1c3e56ecc730396ac081add8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bae912_65880a87",
+        "filename": "server/gtm/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-10T17:10:40Z",
+      "side": 1,
+      "message": "Context values form a linked list: there\u0027s runtime cost associated with each new value when accessing previous values (more of the linked list to traverse). Please make it one context.WithValue(...) that holds a struct with two field.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 98
+      },
+      "revId": "728845028998decc1c3e56ecc730396ac081add8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb2fd37_61086da4",
+        "filename": "server/gtm/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-10T17:10:40Z",
+      "side": 1,
+      "message": "`-gtm-container-id`\n\ngo flag keys use one `-` per convention (though `--` is allowed, but it is \"not idiomatic\")",
+      "range": {
+        "startLine": 85,
+        "startChar": 35,
+        "endLine": 85,
+        "endChar": 53
+      },
+      "revId": "728845028998decc1c3e56ecc730396ac081add8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
