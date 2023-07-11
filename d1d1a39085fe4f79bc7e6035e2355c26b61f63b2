@@ -51,6 +51,24 @@
       "parentUuid": "5f6bc86a_3da6816c",
       "revId": "d1d1a39085fe4f79bc7e6035e2355c26b61f63b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b07e21_a59a8388",
+        "filename": "config_service/internal/service/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-11T23:11:06Z",
+      "side": 1,
+      "message": "To illustrate more clearly, this is the change in [validation side](https://crrev.com/c/4680163) to allow validating against LUCI Config itself without making the rpc call.",
+      "parentUuid": "975b4870_0e9765d2",
+      "revId": "d1d1a39085fe4f79bc7e6035e2355c26b61f63b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
