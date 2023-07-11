@@ -16,3 +16,7 @@ export interface StringPair {
   readonly key: string;
   readonly value?: string;
 }
+
+export interface HealthMetrics {
+  readonly [key: string]: number;
+}

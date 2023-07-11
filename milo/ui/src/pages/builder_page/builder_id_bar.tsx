@@ -14,17 +14,21 @@
 
 import { Link } from '@mui/material';
 
-import { BuilderID } from '@/common/services/buildbucket';
+import { BuilderID, HealthStatus } from '@/common/services/buildbucket';
 import {
   getLegacyBuilderURLPath,
   getProjectURLPath,
 } from '@/common/tools/url_utils';
 
+import { BuilderHealthIndicator } from './builder_health_indicator';
+
 export interface BuilderIdBarProps {
   readonly builderId: BuilderID;
+  readonly health: HealthStatus | undefined;
+  readonly owner: string | undefined;
 }
 
-export function BuilderIdBar({ builderId }: BuilderIdBarProps) {
+export function BuilderIdBar({ builderId, health, owner }: BuilderIdBarProps) {
   return (
     <div
       css={{
@@ -59,6 +63,41 @@ export function BuilderIdBar({ builderId }: BuilderIdBarProps) {
           marginRight: '10px',
         }}
       ></div>
+      {owner && (
+        <>
+          <div id="owner">
+            Owner:{' '}
+            <a
+              href={encodeURI(
+                `https://bugs.chromium.org/p/chromium/components/detail?component=${owner}`
+              )}
+            >
+              {owner}
+            </a>
+          </div>
+          <div
+            css={{
+              borderLeft: '1px solid var(--divider-color)',
+              width: '1px',
+              marginLeft: '10px',
+              marginRight: '10px',
+            }}
+          />
+        </>
+      )}
+      {health && (
+        <>
+          <BuilderHealthIndicator {...health} />
+          <div
+            css={{
+              borderLeft: '1px solid var(--divider-color)',
+              width: '1px',
+              marginLeft: '10px',
+              marginRight: '10px',
+            }}
+          />
+        </>
+      )}
       <Link
         onClick={(e) => {
           const switchVerTemporarily =
