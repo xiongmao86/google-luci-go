@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c21e6b_05bd2623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-11T06:30:40Z",
+      "side": 1,
+      "message": "The new error that appears if you are not logged in and attempt to view the rule for a bug, and there is no rule you can see:\nhttps://screenshot.googleplex.com/6rFNNtiJs9kwa82",
+      "revId": "b02d601fe8baf8a52a00f2004f4fc250f636ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
