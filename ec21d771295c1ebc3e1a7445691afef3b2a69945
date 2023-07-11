@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e77c61_5e53a2c2",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-11T16:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "586e2aaa_a32dda36",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 53
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b0db00c_a084d5b7",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-07-05T21:20:32Z",
       "side": 1,
       "message": "nit: no need to have it as a separate variable,\n\n```\nreturn botsClient.TerminateBot(ctx, \u0026swarmingv2.TerminateRequest{\n\tBotId:  botID,\n\tReason: reason,\n})\n```",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 46
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f519e2_203ad6a8",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-11T16:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b0db00c_a084d5b7",
       "range": {
         "startLine": 255,
         "startChar": 0,
@@ -94,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c14c23_f4c4aead",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-11T16:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1da4e1f9_f3250b34",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 420,
+        "endChar": 11
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf2e24b_9a948d40",
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44735591_a72f3fc0",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-11T16:31:34Z",
+      "side": 1,
+      "message": "Ah good point!",
+      "parentUuid": "faf2e24b_9a948d40",
+      "range": {
+        "startLine": 426,
+        "startChar": 1,
+        "endLine": 427,
+        "endChar": 62
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0189fd9_b01cb8b9",
@@ -130,6 +226,30 @@
       "writtenOn": "2023-07-05T21:20:32Z",
       "side": 1,
       "message": "\"the bot\"\n\nwe terminate only one",
+      "range": {
+        "startLine": 55,
+        "startChar": 90,
+        "endLine": 55,
+        "endChar": 94
+      },
+      "revId": "ec21d771295c1ebc3e1a7445691afef3b2a69945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4ae66a_bc8cccb9",
+        "filename": "client/cmd/swarming/swarmingimpl/terminate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-11T16:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0189fd9_b01cb8b9",
       "range": {
         "startLine": 55,
         "startChar": 90,
