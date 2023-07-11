@@ -12,46 +12,80 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { cleanup, render } from '@testing-library/react';
-import { destroy } from 'mobx-state-tree';
+import { render, cleanup } from '@testing-library/react';
 
-import { ANONYMOUS_IDENTITY } from '@/common/api/auth_state';
-import { Store, StoreInstance, StoreProvider } from '@/common/store';
-import { SearchTarget } from '@/common/store/search_page';
+import { useInfinitePrpcQuery } from '@/common/hooks/use_prpc_query';
+import { TestHistoryService } from '@/common/services/luci_analysis';
+import { TestContextProvider } from '@/testing_tools/test_context_provider';
 
 import { TestList } from './test_list';
 
+jest.mock('@/common/hooks/use_prpc_query', () => {
+  return createSelectiveSpiesFromModule<
+    typeof import('@/common/hooks/use_prpc_query')
+  >('@/common/hooks/use_prpc_query', ['useInfinitePrpcQuery']);
+});
+
 describe('TestList', () => {
-  let store: StoreInstance;
+  let useInfinitePrpcQuerySpy: jest.MockedFunction<typeof useInfinitePrpcQuery>;
+  let queryTestsMock: jest.SpyInstance;
 
   beforeEach(() => {
     jest.useFakeTimers();
-    store = Store.create({
-      authState: { value: { identity: ANONYMOUS_IDENTITY } },
-    });
+    useInfinitePrpcQuerySpy = jest.mocked(useInfinitePrpcQuery);
+    queryTestsMock = jest
+      .spyOn(TestHistoryService.prototype, 'queryTests')
+      .mockResolvedValue({
+        testIds: ['test-id-1', 'test-id-2'],
+      });
   });
   afterEach(() => {
     cleanup();
-    destroy(store);
+    useInfinitePrpcQuerySpy.mockClear();
+    queryTestsMock.mockRestore();
     jest.useRealTimers();
   });
 
-  test('should load the first page of test', () => {
-    store.searchPage.setSearchQuery('test-id');
-    store.searchPage.setSearchTarget(SearchTarget.Tests);
-    const loadFirstPagesStub = jest.spyOn(
-      store.searchPage.testLoader!,
-      'loadFirstPage'
-    );
-
+  test('should NOT load the first page of test when search query is empty', async () => {
     render(
-      <StoreProvider value={store}>
-        <TestList />
-      </StoreProvider>
+      <TestContextProvider>
+        <TestList project="chromium" searchQuery="" />
+      </TestContextProvider>
     );
 
-    jest.runOnlyPendingTimers();
+    await jest.runAllTimersAsync();
 
-    expect(loadFirstPagesStub.mock.calls.length).toStrictEqual(1);
+    expect(useInfinitePrpcQuerySpy).toHaveBeenCalledWith({
+      host: CONFIGS.LUCI_ANALYSIS.HOST,
+      Service: TestHistoryService,
+      method: 'queryTests',
+      request: { project: 'chromium', testIdSubstring: '' },
+      options: {
+        enabled: false,
+      },
+    });
+    expect(queryTestsMock).not.toHaveBeenCalled();
+  });
+
+  test('should load the first page of test when search query is NOT empty', async () => {
+    render(
+      <TestContextProvider>
+        <TestList project="chromium" searchQuery="test-id" />
+      </TestContextProvider>
+    );
+
+    await jest.runAllTimersAsync();
+    await jest.runAllTimersAsync();
+
+    expect(useInfinitePrpcQuerySpy).toHaveBeenCalledWith({
+      host: CONFIGS.LUCI_ANALYSIS.HOST,
+      Service: TestHistoryService,
+      method: 'queryTests',
+      request: { project: 'chromium', testIdSubstring: 'test-id' },
+      options: {
+        enabled: true,
+      },
+    });
+    expect(queryTestsMock).toHaveBeenCalled();
   });
 });
