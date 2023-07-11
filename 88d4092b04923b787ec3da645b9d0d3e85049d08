@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e70d337f_d7aab865",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-11T23:39:09Z",
+      "side": 1,
+      "message": "Here\u0027s a design: http://screen/feJi7bT7Z2HsYuH\nWDYT?",
+      "revId": "88d4092b04923b787ec3da645b9d0d3e85049d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
