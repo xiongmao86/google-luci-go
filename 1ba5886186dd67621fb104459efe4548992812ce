@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0563fc45_e9eb45b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-11T14:55:27Z",
+      "side": 1,
+      "message": "thank you both for the review!",
+      "revId": "1ba5886186dd67621fb104459efe4548992812ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a0a7d1a_c0982a89",
@@ -65,6 +82,24 @@
       "writtenOn": "2023-07-08T05:24:48Z",
       "side": 1,
       "message": "add `go.chromium.org/luci/common/logging` here",
+      "revId": "1ba5886186dd67621fb104459efe4548992812ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f276e50_1e29372c",
+        "filename": "led/ledcli/edit_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-11T14:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a0a7d1a_c0982a89",
       "revId": "1ba5886186dd67621fb104459efe4548992812ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +121,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82171480_b5a5e186",
+        "filename": "led/ledcli/edit_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-11T14:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e449a40e_5be60701",
+      "revId": "1ba5886186dd67621fb104459efe4548992812ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a398af_0e6165e7",
@@ -99,6 +152,24 @@
       "writtenOn": "2023-07-08T05:24:48Z",
       "side": 1,
       "message": "here you can `logging.Warningf(ctx, \"\u0027edit-cr-cl\u0027 is a deprecated alias, please use \u0027edit-gerrit-cl\u0027.\")`\n\nMaybe someone will read it? 😊",
+      "revId": "1ba5886186dd67621fb104459efe4548992812ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a514d618_4ef8c957",
+        "filename": "led/ledcli/edit_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-11T14:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a398af_0e6165e7",
       "revId": "1ba5886186dd67621fb104459efe4548992812ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
