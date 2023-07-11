@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c3eeaf_e0fad844",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-07-11T00:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b25104_28067401",
+      "range": {
+        "startLine": 349,
+        "startChar": 5,
+        "endLine": 349,
+        "endChar": 35
+      },
+      "revId": "4410b0320b0958ca110af291304f19b4a894b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ec4e87d_d6e6854c",
