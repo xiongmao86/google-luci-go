@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3f9201_2efca2a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-11T23:28:52Z",
+      "side": 1,
+      "message": "demo: https://13682-324abac-weiweilin-builder-info-density-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/linux-rel-dev",
+      "revId": "a97e51cea6fbf55ab6ee0a3d9515893164527f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
