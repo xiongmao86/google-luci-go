@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d1d1a39085fe4f79bc7e6035e2355c26b61f63b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6bc86a_3da6816c",
+        "filename": "config_service/internal/service/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-11T21:10:09Z",
+      "side": 1,
+      "message": "I\u0027m confused. You will add `luci-config` section in [services.cfg](https://chrome-internal.googlesource.com/infradata/config/+/d330fffc88e1e1e175e0542739be846b771aff7a/configs/luci-config/services.cfg) file with the `service_endpoint` field? \n\nAnd the E2E flow for self configs will become like this? \nvalidationReq ---\u003e luci-config server ---\u003e luci-config server (callback via pRPC)",
+      "revId": "d1d1a39085fe4f79bc7e6035e2355c26b61f63b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
