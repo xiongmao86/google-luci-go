@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd04738_59714bfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-11T03:44:31Z",
+      "side": 1,
+      "message": "demo: https://13674-d6b656c-weiweilin-build-page-perma-link-dot-luci-milo-dev.appspot.com",
+      "revId": "3d809db8047f73f1cc03222384428aa1120834d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
