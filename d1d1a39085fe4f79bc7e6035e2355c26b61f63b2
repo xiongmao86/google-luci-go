@@ -33,6 +33,24 @@
       "message": "I\u0027m confused. You will add `luci-config` section in [services.cfg](https://chrome-internal.googlesource.com/infradata/config/+/d330fffc88e1e1e175e0542739be846b771aff7a/configs/luci-config/services.cfg) file with the `service_endpoint` field? \n\nAnd the E2E flow for self configs will become like this? \nvalidationReq ---\u003e luci-config server ---\u003e luci-config server (callback via pRPC)",
       "revId": "d1d1a39085fe4f79bc7e6035e2355c26b61f63b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975b4870_0e9765d2",
+        "filename": "config_service/internal/service/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-11T21:25:01Z",
+      "side": 1,
+      "message": "\u003e I\u0027m confused. You will add luci-config section in services.cfg file with the service_endpoint field?\n\nNo not really. Sorry the rename makes this CL a bit hard to read. So `luci-config` (same for luci-config-dev for dev env) is already a [registered service](https://chrome-internal.googlesource.com/infradata/config/+/d330fffc88e1e1e175e0542739be846b771aff7a/configs/luci-config/services.cfg#319) in `services.cfg`. I didn\u0027t plan to touch anything in the config.\n\nWhat this CL does is that when it is updating the service entity for `luci-config` itself, it will directly synthesize ServiceMetadata from registered config rules (done in [this CL](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4679441/2/config_service/internal/rules/rules.go#40)) and save it instead of makeing a GetMetadata prpc call.\n\nThis change would allows LUCI Config correctly matching config files to LUCI Config itself if LUCI Config is interested  in those config files. Now in validation, same thing will happen, if LUCI Config finds that the service to validate is `luci-config` itself. Instead of making an rpc call, it will download the files from GS and validate it locally (pretty much what [this function](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/server/cfgmodule/handler.go;l\u003d216-254;drc\u003d708543f9615d143cadf8bf9bff0af1cc3d663d1e) does). \n\nDoes that lgty?",
+      "parentUuid": "5f6bc86a_3da6816c",
+      "revId": "d1d1a39085fe4f79bc7e6035e2355c26b61f63b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
