@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3929a02f_1cf96c94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-11T22:24:36Z",
+      "side": 1,
+      "message": "😞",
+      "range": {
+        "startLine": 12,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "89115a2b173cd5e7807ad1e0729b76df17fc640c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9568c111_3a90f656",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-11T22:24:36Z",
+      "side": 1,
+      "message": "we\u0027re passing `parent` twice here now...",
+      "revId": "89115a2b173cd5e7807ad1e0729b76df17fc640c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

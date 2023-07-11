@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b5cfd4e_ab07397a",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-11T22:24:36Z",
+      "side": 0,
+      "message": "I think this was using the span from line 91 before?",
+      "range": {
+        "startLine": 100,
+        "startChar": 39,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "2bc878cc2aba67dad3a7ba4206596995665f9e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
