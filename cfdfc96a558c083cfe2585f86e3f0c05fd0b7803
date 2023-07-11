@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9a3f76_c017c37f",
+        "filename": "config_service/rpc/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-11T19:04:21Z",
+      "side": 1,
+      "message": "\u003e This is because the uploaded validation config is namespaced by the requester.\n\nMake sense. It\u0027s better to not allow anonymous",
+      "parentUuid": "0dde167a_3f0eb6aa",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "cfdfc96a558c083cfe2585f86e3f0c05fd0b7803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51e03f5d_c6935fc1",
