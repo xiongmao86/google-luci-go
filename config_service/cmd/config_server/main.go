@@ -18,6 +18,7 @@ import (
 	"flag"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
@@ -26,6 +27,9 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/tq"
+
+	// Register validation rules for LUCI Config itself.
+	_ "go.chromium.org/luci/config_service/internal/rules"
 
 	"go.chromium.org/luci/config_service/internal/clients"
 	"go.chromium.org/luci/config_service/internal/service"
@@ -38,6 +42,7 @@ import (
 func main() {
 	mods := []module.Module{
 		cron.NewModuleFromFlags(),
+		cfgmodule.NewModuleFromFlags(),
 		gaeemulation.NewModuleFromFlags(),
 		tq.NewModuleFromFlags(),
 	}
