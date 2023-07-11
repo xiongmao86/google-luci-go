@@ -19,8 +19,10 @@ import (
 	"flag"
 	"fmt"
 	"net/http"
+	"strings"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/config"
 	"go.chromium.org/luci/common/retry/transient"
@@ -236,9 +238,20 @@ func (m *serverModule) authorizeConfigService(c *router.Context, next router.Han
 		return
 	}
 
+	// TODO(yiwzhang): revert once the app starts with LUCI Config host pointing
+	// to the new LUCI Config Service
+	allowedServiceAccounts := stringset.NewFromSlice(
+		info.ServiceAccountName,
+	)
+	// Allow service accounts from new LUCI Config service.
+	if strings.Contains(m.opts.ServiceHost, "dev") {
+		allowedServiceAccounts.Add("config-service@luci-config-dev.iam.gserviceaccount.com")
+	} else {
+		allowedServiceAccounts.Add("config-service@luci-config.iam.gserviceaccount.com")
+	}
 	// Check the call is actually from the LUCI Config.
 	caller := auth.CurrentIdentity(c.Request.Context())
-	if caller.Kind() == identity.User && caller.Value() == info.ServiceAccountName {
+	if caller.Kind() == identity.User && allowedServiceAccounts.Has(caller.Value()) {
 		next(c)
 	} else {
 		http.Error(c.Writer, "Permission denied", http.StatusForbidden)
