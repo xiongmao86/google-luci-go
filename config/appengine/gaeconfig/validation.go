@@ -17,11 +17,13 @@ package gaeconfig
 import (
 	"context"
 	"net/http"
+	"strings"
 
 	"go.chromium.org/luci/gae/service/info"
 
 	"go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/config/validation"
@@ -114,8 +116,19 @@ func isAuthorizedCall(c context.Context, s *Settings) (bool, error) {
 		if err != nil {
 			return false, err
 		}
+		// TODO(yiwzhang): revert once the app starts with LUCI Config host pointing
+		// to the new LUCI Config Service
+		allowedServiceAccounts := stringset.NewFromSlice(
+			info.ServiceAccountName,
+		)
+		// Allow service accounts from new LUCI Config service.
+		if strings.Contains(s.ConfigServiceHost, "dev") {
+			allowedServiceAccounts.Add("config-service@luci-config-dev.iam.gserviceaccount.com")
+		} else {
+			allowedServiceAccounts.Add("config-service@luci-config.iam.gserviceaccount.com")
+		}
 		caller := auth.CurrentIdentity(c)
-		if caller.Kind() == identity.User && caller.Value() == info.ServiceAccountName {
+		if caller.Kind() == identity.User && allowedServiceAccounts.Has(caller.Value()) {
 			return true, nil
 		}
 	}
