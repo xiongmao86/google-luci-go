@@ -307,6 +307,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "905edc54_8bd71c9d",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-11T06:44:54Z",
+      "side": 1,
+      "message": "Yes, generally it should only be marked once. I can add the early termination clause.",
+      "parentUuid": "9f185368_ba6cc62a",
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11c230b1_b6994fdb",
@@ -320,6 +338,30 @@
       "writtenOn": "2023-07-10T23:38:52Z",
       "side": 1,
       "message": "use: invocations.ID(invID) ?",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 72
+      },
+      "revId": "3455d8d806cfc9ee1b1b77cac1bf8aeac5aa3ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31749185_59ac5a39",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-11T06:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c230b1_b6994fdb",
       "range": {
         "startLine": 96,
         "startChar": 30,
