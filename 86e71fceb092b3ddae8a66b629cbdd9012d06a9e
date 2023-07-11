@@ -16,6 +16,86 @@
       "message": "+meiring@ - I didn\u0027t see any perm checks for updateinvocation, so I\u0027ve only included it here for create_invocation, unless I might\u0027ve missed something.",
       "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63be5755_09a2f1fd",
+        "filename": "resultdb/internal/services/recorder/batch_create_invocations_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-11T23:55:45Z",
+      "side": 1,
+      "message": "FYI - Now that\nhttps://chromium-review.googlesource.com/c/chromium/tools/build/+/4659737\nhas landed, inserting new permission checks on RPCs setting the baseline may result in a full test results outage (!) unless the service accounts have the permission.\n\nThis is particularly the case once the UpdateInvocation RPC lands, as that is what seems to be used to set the baseline.\n\nFor UpdateInvocation, I would actually recommend that we start with silently handling the new permission denied errors (e.g. just drop the unauthorised update and write a warning to the logs) and only switch to enforcement once the warning is gone. Unless you are very confident the new permissions are set correctly.",
+      "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca54c83_ff1495ed",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-11T23:55:45Z",
+      "side": 1,
+      "message": "Changes to UpdateInvocation RPC will come in another CL, right?",
+      "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a345c734_855b178c",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-11T23:55:45Z",
+      "side": 1,
+      "message": "Can we update the proto documentation for this field to say the caller must have `resultdb.baselines.put` permission to set this field?",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 18
+      },
+      "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9107c54a_5716f8e0",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-11T23:55:45Z",
+      "side": 1,
+      "message": "Can we update the documentation here to reflect the changed permission?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/recorder.proto;l\u003d187?q\u003dMarkInvocationSubmitted",
+      "range": {
+        "startLine": 64,
+        "startChar": 48,
+        "endLine": 64,
+        "endChar": 74
+      },
+      "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
