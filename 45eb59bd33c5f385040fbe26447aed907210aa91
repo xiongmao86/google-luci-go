@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f98e13_1cd2fdb8",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a12c580_e8aa4e20",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60e23e90_a43bebaf",
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "Similar to version The usage of cachekey metadata is outside cipkg framework so cipkg itself won\u0027t read, write or verify it. Both of those is limited by the design that metadata have to combine all possible metadata even the framework doesn\u0027t care. Another option is using proto.Any here.",
       "parentUuid": "60e23e90_a43bebaf",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0816e4_f8741fe1",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98de6a66_46e8dd1b",
       "range": {
         "startLine": 35,
         "startChar": 7,
@@ -429,6 +477,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba62722_7c980f91",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c00730d_e072728f",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98ddae34_bbd2d0df",
@@ -460,6 +532,24 @@
       "side": 1,
       "message": "\u003e I still think this should be set in a more granular way.\n\nMy intention here is having a clear seperation between opinioned part (workflow, vpython, 3pp, wheels) and unopinioned or less opinioned part (generator, action, core).\n\nFor fields cipkg.core doesn\u0027t have an opinion on, it can be as generic as possible so in the future, any high-level change won\u0027t affect all parts of the implementation.",
       "parentUuid": "98ddae34_bbd2d0df",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba689b35_f4550a8f",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd9856b_44a6adc4",
       "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -551,6 +641,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0b2e9b_a1135304",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2f0e386_e7f966b9",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8a7f41a_61cd3178",
@@ -564,6 +672,24 @@
       "writtenOn": "2023-07-06T06:02:51Z",
       "side": 1,
       "message": "ID -\u003e This Derivation\u0027s ID",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606a24c7_492a3ac9",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a7f41a_61cd3178",
       "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -591,6 +717,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0591cb_4b4c6ff2",
+        "filename": "cipkg/core/derivations.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Ops, this is outdated. Removed.",
+      "parentUuid": "bc988b78_50bbda91",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b9cd32_f6b6ee79",
@@ -604,6 +754,24 @@
       "writtenOn": "2023-07-06T06:02:51Z",
       "side": 1,
       "message": "probably needs docstring",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f16d4f_99024ada",
+        "filename": "cipkg/core/derivations.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b9cd32_f6b6ee79",
       "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -625,6 +793,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7547a92_8e3456d9",
+        "filename": "cipkg/core/doc.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "hm, hope it\u0027s better.",
+      "parentUuid": "fccfe19c_cd4e8ba0",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32bd7442_a788c868",
@@ -642,6 +828,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "121c3252_e0958391",
+        "filename": "cipkg/core/packages.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32bd7442_a788c868",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d915282e_c723dfee",
@@ -655,6 +859,30 @@
       "writtenOn": "2023-07-06T06:02:51Z",
       "side": 1,
       "message": "there is no storage here either?",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc3254c_c4b0ec56",
+        "filename": "cipkg/core/packages.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d915282e_c723dfee",
       "range": {
         "startLine": 21,
         "startChar": 13,
@@ -712,6 +940,30 @@
       "writtenOn": "2023-07-06T06:02:51Z",
       "side": 1,
       "message": "I think I would pull StableID out of this library and back to cipkg:\n  * it hard-codes sha256, but doesn\u0027t say this\n  * it provides `n` as a means of making this function more generic, but it\u0027s not clear to the caller what values of `n` are really safe to use.\n  \nStableHash should definitely stay here though 😊. But StableID could be a private function in cipkg, or just directly embedded in the derivation id function, I think.",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7df1c5_05836be4",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-11T08:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ec6ffe6_6530e4bf",
       "range": {
         "startLine": 33,
         "startChar": 25,
