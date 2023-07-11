@@ -12,20 +12,27 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { RouterSubscriber } from '@remix-run/router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 
 import { FakeAuthStateProvider } from './fake_auth_state_provider';
 
 interface FakeContextProviderProps {
+  readonly routerOptions?: Parameters<typeof createMemoryRouter>[1];
+  readonly routerSubscriber?: RouterSubscriber;
   readonly children: React.ReactNode;
 }
 
 /**
  * Provides various contexts for testing purpose.
  */
-export function FakeContextProvider({ children }: FakeContextProviderProps) {
+export function FakeContextProvider({
+  routerOptions,
+  routerSubscriber,
+  children,
+}: FakeContextProviderProps) {
   const [client] = useState(
     () =>
       new QueryClient({
@@ -37,7 +44,16 @@ export function FakeContextProvider({ children }: FakeContextProviderProps) {
       })
   );
 
-  const router = createMemoryRouter([{ path: '/', element: children }]);
+  const router = createMemoryRouter(
+    [{ path: '/', element: children }],
+    routerOptions
+  );
+  useEffect(() => {
+    if (routerSubscriber) {
+      return router.subscribe(routerSubscriber);
+    }
+    return;
+  }, [router, routerSubscriber]);
 
   return (
     <FakeAuthStateProvider>

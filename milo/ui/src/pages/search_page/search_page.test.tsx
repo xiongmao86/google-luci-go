@@ -19,51 +19,54 @@ import {
   render,
   screen,
 } from '@testing-library/react';
-import { destroy, protect, unprotect } from 'mobx-state-tree';
 
-import { Store, StoreInstance, StoreProvider } from '@/common/store';
-import { SearchTarget } from '@/common/store/search_page';
-import { URLExt } from '@/generic_libs/tools/utils';
+import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
-import { SearchPage } from './search_page';
+import { BuilderList } from './builder_list';
+import { DEFAULT_TEST_PROJECT, SearchPage, SearchTarget } from './search_page';
+import { TestList } from './test_list';
 
 jest.mock('./builder_list', () => ({
-  BuilderList: () => <></>,
+  BuilderList: jest.fn(() => <></>),
 }));
 
 jest.mock('./test_list', () => ({
-  TestList: () => <></>,
+  TestList: jest.fn(() => <></>),
+}));
+
+jest.mock('./test_list', () => ({
+  TestList: jest.fn(() => <></>),
 }));
 
 describe('SearchPage', () => {
-  let store: StoreInstance;
+  let mockedBuilderList: jest.MockedFunctionDeep<typeof BuilderList>;
+  let mockedTestList: jest.MockedFunctionDeep<typeof TestList>;
+
   beforeEach(() => {
     jest.useFakeTimers();
-    store = Store.create({});
     const url = `${window.location.protocol}//${window.location.host}${window.location.pathname}`;
     window.history.replaceState(null, '', url);
+    mockedBuilderList = jest.mocked(BuilderList);
+    mockedTestList = jest.mocked(TestList);
   });
   afterEach(() => {
     cleanup();
-    destroy(store);
+    mockedBuilderList.mockReset();
+    mockedTestList.mockReset();
     jest.useRealTimers();
   });
 
   test('should throttle search query updates', () => {
-    unprotect(store);
-    const setSearchQuerySpy = jest.spyOn(store.searchPage, 'setSearchQuery');
-    protect(store);
-
     render(
-      <StoreProvider value={store}>
+      <FakeContextProvider>
         <SearchPage />
-      </StoreProvider>
+      </FakeContextProvider>
     );
 
+    act(() => jest.advanceTimersByTime(10));
     fireEvent.change(screen.getByTestId('filter-input'), {
       target: { value: 'builder' },
     });
-
     act(() => jest.advanceTimersByTime(10));
     fireEvent.change(screen.getByTestId('filter-input'), {
       target: { value: 'builder-id' },
@@ -82,82 +85,125 @@ describe('SearchPage', () => {
     });
     act(() => jest.runAllTimers());
 
-    expect(setSearchQuerySpy.mock.calls.length).toStrictEqual(2);
-    expect(setSearchQuerySpy.mock.calls[0]).toEqual(['builder-id-with-suffix']);
-    expect(setSearchQuerySpy.mock.calls[1]).toEqual(['another-builder-id']);
+    expect(mockedBuilderList).toHaveBeenCalledWith(
+      { searchQuery: '' },
+      expect.anything()
+    );
+    expect(mockedBuilderList).not.toHaveBeenCalledWith(
+      { searchQuery: 'builder' },
+      expect.anything()
+    );
+    expect(mockedBuilderList).not.toHaveBeenCalledWith(
+      { searchQuery: 'builder-id' },
+      expect.anything()
+    );
+    expect(mockedBuilderList).toHaveBeenCalledWith(
+      { searchQuery: 'builder-id-with-suffix' },
+      expect.anything()
+    );
+    expect(mockedBuilderList).not.toHaveBeenCalledWith(
+      { searchQuery: 'another-builder' },
+      expect.anything()
+    );
+    expect(mockedBuilderList).toHaveBeenCalledWith(
+      { searchQuery: 'another-builder-id' },
+      expect.anything()
+    );
   });
 
   test('should cancel search query updates when switching search targets', async () => {
-    unprotect(store);
-    const setSearchQuerySpy = jest.spyOn(store.searchPage, 'setSearchQuery');
-    protect(store);
-
     render(
-      <StoreProvider value={store}>
+      <FakeContextProvider>
         <SearchPage />
-      </StoreProvider>
+      </FakeContextProvider>
     );
 
+    act(() => jest.advanceTimersByTime(10));
+    fireEvent.change(screen.getByTestId('search-target'), {
+      target: { value: SearchTarget.Builders },
+    });
     fireEvent.change(screen.getByTestId('filter-input'), {
       target: { value: 'builder' },
     });
     act(() => jest.advanceTimersByTime(10));
-    act(() => store.searchPage.setSearchTarget(SearchTarget.Tests));
+    fireEvent.change(screen.getByTestId('search-target'), {
+      target: { value: SearchTarget.Tests },
+    });
     act(() => jest.advanceTimersByTime(10));
     fireEvent.change(screen.getByTestId('filter-input'), {
       target: { value: 'test-id' },
     });
     act(() => jest.runAllTimers());
 
-    expect(setSearchQuerySpy.mock.calls.length).toStrictEqual(1);
-    expect(setSearchQuerySpy.mock.calls[0]).toEqual(['test-id']);
+    expect(mockedBuilderList).toHaveBeenCalledWith(
+      { searchQuery: '' },
+      expect.anything()
+    );
+    expect(mockedBuilderList).not.toHaveBeenCalledWith(
+      { searchQuery: 'builder' },
+      expect.anything()
+    );
+    expect(mockedTestList).toHaveBeenCalledWith(
+      {
+        project: DEFAULT_TEST_PROJECT,
+        searchQuery: '',
+      },
+      expect.anything()
+    );
+    expect(mockedTestList).toHaveBeenCalledWith(
+      {
+        project: DEFAULT_TEST_PROJECT,
+        searchQuery: 'test-id',
+      },
+      expect.anything()
+    );
   });
 
   test('should read params from URL', async () => {
-    const url = new URLExt(window.location.href)
-      .setSearchParam('t', SearchTarget.Tests)
-      .setSearchParam('tp', 'project')
-      .setSearchParam('q', 'query');
-    window.history.replaceState(null, '', url);
-
     render(
-      <StoreProvider value={store}>
+      <FakeContextProvider
+        routerOptions={{ initialEntries: ['/?t=TESTS&tp=project&q=query'] }}
+      >
         <SearchPage />
-      </StoreProvider>
+      </FakeContextProvider>
     );
+    await act(() => jest.runAllTimersAsync());
 
-    expect(store.searchPage.searchTarget).toStrictEqual(SearchTarget.Tests);
-    expect(store.searchPage.testProject).toStrictEqual('project');
-    expect(store.searchPage.searchQuery).toStrictEqual('query');
-
-    // Ensure that the filters are not overwritten after all event hooks are
-    // executed.
-    await act(async () => await jest.runAllTimersAsync());
-
-    expect(store.searchPage.searchTarget).toStrictEqual(SearchTarget.Tests);
-    expect(store.searchPage.testProject).toStrictEqual('project');
-    expect(store.searchPage.searchQuery).toStrictEqual('query');
+    expect(mockedBuilderList).not.toHaveBeenCalled();
+    expect(mockedTestList).toHaveBeenCalledWith(
+      {
+        project: 'project',
+        searchQuery: 'query',
+      },
+      expect.anything()
+    );
   });
 
   test('should sync params with URL', async () => {
+    let search = '';
     render(
-      <StoreProvider value={store}>
+      <FakeContextProvider
+        routerSubscriber={(s) => {
+          search = s.location.search;
+        }}
+      >
         <SearchPage />
-      </StoreProvider>
+      </FakeContextProvider>
     );
 
-    expect(window.location.search).toStrictEqual('');
+    fireEvent.change(screen.getByTestId('search-target'), {
+      target: { value: SearchTarget.Tests },
+    });
+    fireEvent.change(screen.getByTestId('project-input'), {
+      target: { value: 'project' },
+    });
+    fireEvent.blur(screen.getByTestId('project-input'));
     fireEvent.change(screen.getByTestId('filter-input'), {
       target: { value: 'query' },
     });
-
-    act(() => {
-      store.searchPage.setSearchTarget(SearchTarget.Tests);
-      store.searchPage.setTestProject('project');
-    });
-
+    await act(async () => await jest.runAllTimersAsync());
     await act(async () => await jest.runAllTimersAsync());
 
-    expect(window.location.search).toStrictEqual('?t=TESTS&tp=project&q=query');
+    expect(search).toStrictEqual('?t=TESTS&tp=project&q=query');
   });
 });
