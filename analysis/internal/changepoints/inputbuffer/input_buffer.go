@@ -83,10 +83,22 @@ type VerdictDetails struct {
 }
 
 type Run struct {
-	// Number of non-skipped expected results in the run.
-	ExpectedResultCount int
-	// Number of non-skipped unexpected results in the run.
-	UnexpectedResultCount int
+	// Number of expected passed results in the run.
+	ExpectedPassedResultCount int
+	// Number of expected failed results in the run.
+	ExpectedFailedResultCount int
+	// Number of expected crashed results in the run.
+	ExpectedCrashedResultCount int
+	// Number of expected aborted results in the run.
+	ExpectedAbortedResultCount int
+	// Number of unexpected passed results in the run.
+	UnexpectedPassedResultCount int
+	// Number of unexpected failed results in the run.
+	UnexpectedFailedResultCount int
+	// Number of unexpected crashed results in the run.
+	UnexpectedCrashedResultCount int
+	// Number of unexpected aborted results in the run.
+	UnexpectedAbortedResultCount int
 	// Whether this run is a duplicate run.
 	IsDuplicate bool
 }
@@ -482,19 +494,61 @@ func readVerdictDetails(reader *bytes.Reader) (VerdictDetails, error) {
 
 func readRun(reader *bytes.Reader) (Run, error) {
 	r := Run{}
-	// Read expected count.
-	expectedCount, err := binary.ReadUvarint(reader)
+	// Read expected passed count.
+	expectedPassedCount, err := binary.ReadUvarint(reader)
 	if err != nil {
-		return r, errors.Annotate(err, "read expected count").Err()
+		return r, errors.Annotate(err, "read expected passed count").Err()
 	}
-	r.ExpectedResultCount = int(expectedCount)
+	r.ExpectedPassedResultCount = int(expectedPassedCount)
 
-	// Read unexpected count.
-	unexpectedCount, err := binary.ReadUvarint(reader)
+	// Read expected failed count.
+	expectedFailedCount, err := binary.ReadUvarint(reader)
 	if err != nil {
-		return r, errors.Annotate(err, "read unexpected count").Err()
+		return r, errors.Annotate(err, "read expected failed count").Err()
 	}
-	r.UnexpectedResultCount = int(unexpectedCount)
+	r.ExpectedFailedResultCount = int(expectedFailedCount)
+
+	// Read expected crashed count.
+	expectedCrashedCount, err := binary.ReadUvarint(reader)
+	if err != nil {
+		return r, errors.Annotate(err, "read expected crashed count").Err()
+	}
+	r.ExpectedCrashedResultCount = int(expectedCrashedCount)
+
+	// Read expected aborted count.
+	expectedAbortedCount, err := binary.ReadUvarint(reader)
+	if err != nil {
+		return r, errors.Annotate(err, "read expected aborted count").Err()
+	}
+	r.ExpectedAbortedResultCount = int(expectedAbortedCount)
+
+	// Read unexpected passed count.
+	unexpectedPassedCount, err := binary.ReadUvarint(reader)
+	if err != nil {
+		return r, errors.Annotate(err, "read unexpected passed count").Err()
+	}
+	r.UnexpectedPassedResultCount = int(unexpectedPassedCount)
+
+	// Read unexpected failed count.
+	unexpectedFailedCount, err := binary.ReadUvarint(reader)
+	if err != nil {
+		return r, errors.Annotate(err, "read unexpected failed count").Err()
+	}
+	r.UnexpectedFailedResultCount = int(unexpectedFailedCount)
+
+	// Read unexpected crashed count.
+	unexpectedCrashedCount, err := binary.ReadUvarint(reader)
+	if err != nil {
+		return r, errors.Annotate(err, "read unexpected crashed count").Err()
+	}
+	r.UnexpectedCrashedResultCount = int(unexpectedCrashedCount)
+
+	// Read unexpected aborted count.
+	unexpectedAbortedCount, err := binary.ReadUvarint(reader)
+	if err != nil {
+		return r, errors.Annotate(err, "read unexpected aborted count").Err()
+	}
+	r.UnexpectedAbortedResultCount = int(unexpectedAbortedCount)
 
 	// Read isDuplicate
 	isDuplicate, err := binary.ReadUvarint(reader)
@@ -519,8 +573,14 @@ func appendVerdictDetails(result []byte, vd VerdictDetails) []byte {
 }
 
 func appendRun(result []byte, run Run) []byte {
-	result = binary.AppendUvarint(result, uint64(run.ExpectedResultCount))
-	result = binary.AppendUvarint(result, uint64(run.UnexpectedResultCount))
+	result = binary.AppendUvarint(result, uint64(run.ExpectedPassedResultCount))
+	result = binary.AppendUvarint(result, uint64(run.ExpectedFailedResultCount))
+	result = binary.AppendUvarint(result, uint64(run.ExpectedCrashedResultCount))
+	result = binary.AppendUvarint(result, uint64(run.ExpectedAbortedResultCount))
+	result = binary.AppendUvarint(result, uint64(run.UnexpectedPassedResultCount))
+	result = binary.AppendUvarint(result, uint64(run.UnexpectedFailedResultCount))
+	result = binary.AppendUvarint(result, uint64(run.UnexpectedCrashedResultCount))
+	result = binary.AppendUvarint(result, uint64(run.UnexpectedAbortedResultCount))
 	result = binary.AppendUvarint(result, boolToUInt64(run.IsDuplicate))
 	return result
 }
