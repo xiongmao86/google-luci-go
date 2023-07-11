@@ -127,6 +127,16 @@
     </ul>
   </div>
   {{- end }}
+
+  {{ if .Builder.Metadata }}
+  {{ with .Builder.Metadata }}
+  <div class="column">
+    <span>Owner: .Owner</span>
+    <div>
+    {{ .Health }}
+    </div>
+  </div>
+  {{ end }}
 </div>
 
 <div class="clear"></div>
