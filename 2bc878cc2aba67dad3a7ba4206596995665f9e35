@@ -22,6 +22,30 @@
       },
       "revId": "2bc878cc2aba67dad3a7ba4206596995665f9e35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35bcb18_7e7b3e15",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T00:01:38Z",
+      "side": 0,
+      "message": "Yes, but it has the exact same TraceID (and perhaps different SpanID, which we ignore now). This same trace ID is exactly `parent`.",
+      "parentUuid": "6b5cfd4e_ab07397a",
+      "range": {
+        "startLine": 100,
+        "startChar": 39,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "2bc878cc2aba67dad3a7ba4206596995665f9e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

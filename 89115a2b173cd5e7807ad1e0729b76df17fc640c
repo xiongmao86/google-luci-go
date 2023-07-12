@@ -39,6 +39,24 @@
       "message": "we\u0027re passing `parent` twice here now...",
       "revId": "89115a2b173cd5e7807ad1e0729b76df17fc640c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdffd587_13969646",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T00:01:38Z",
+      "side": 1,
+      "message": "We were doing it before as well, it was just more hidden.\n\nI believe these operation IDs passed to logToBQ are supposed to be globally unique. `fmt.Sprintf(\"%s;%d\", parent, schIndices[i])` makes them so. And the second `parent` is the parent request (it ends up in a different field in BQ).",
+      "parentUuid": "9568c111_3a90f656",
+      "revId": "89115a2b173cd5e7807ad1e0729b76df17fc640c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
