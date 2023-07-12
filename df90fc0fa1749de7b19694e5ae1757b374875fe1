@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1cf97b_fca94393",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-12T01:13:00Z",
+      "side": 1,
+      "message": "Why add this file?",
+      "revId": "df90fc0fa1749de7b19694e5ae1757b374875fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39716620_a6502e9a",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-12T01:13:00Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "df90fc0fa1749de7b19694e5ae1757b374875fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
