@@ -34,6 +34,24 @@
       "parentUuid": "7d955923_a4db6ae1",
       "revId": "c583b8a97cf1d6306eed71eec214e2c7ad2ad4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec9dbb7_6cfabebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T23:14:38Z",
+      "side": 1,
+      "message": "\u003e It seems like golang proto generates snake_case?\n\nAh, it likely uses \"encoding/json\" with proto messages. It results in something weird. The correct way to serialize proto messages into JSON is indeed google.golang.org/protobuf/encoding/protojson, something like https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/tokenserver/cmd/luci_machine_tokend/token_file.go;l\u003d79?q\u003d%22google.golang.org%2Fprotobuf%2Fencoding%2Fprotojson%22\u0026ss\u003dchromium\n\nI guess we can pass \"UseProtoNames\" for snake_case, but there still will be incompatibilities.\n\nPlease track down where actual serialization happens and switch to using protojson for it.",
+      "parentUuid": "9ab0860a_f294ca2b",
+      "revId": "c583b8a97cf1d6306eed71eec214e2c7ad2ad4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
