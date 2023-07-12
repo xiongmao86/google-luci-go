@@ -213,6 +213,9 @@ type Invocation struct {
 	// Baselines are used to identify new tests; a subtraction between the set of
 	// test variants for a baseline in the Baselines table and test variants from
 	// a given invocation determines whether a test is new.
+	//
+	// The caller must have `resultdb.invocations.setSubmitted` to be able to
+	// modify this field.
 	BaselineId string `protobuf:"bytes,16,opt,name=baseline_id,json=baselineId,proto3" json:"baseline_id,omitempty"`
 }
 
