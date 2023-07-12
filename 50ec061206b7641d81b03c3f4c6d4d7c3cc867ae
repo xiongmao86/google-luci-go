@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f096e1_5b11e6b4",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T18:37:20Z",
+      "side": 1,
+      "message": "this makes a copy, no need to make a copy of swarmingv2.BotsClient{} struct, which is probably not a good idea if it contains any mutexes. Copying mutexes isn\u0027t allowed.\n\nJust `s.botsClient.TerminateBot(...)` or at least remove `*`",
+      "range": {
+        "startLine": 254,
+        "startChar": 15,
+        "endLine": 254,
+        "endChar": 16
+      },
+      "revId": "50ec061206b7641d81b03c3f4c6d4d7c3cc867ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60808c2_bdf4b0f6",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T18:37:20Z",
+      "side": 1,
+      "message": "rpcClient to pick up swarmingRPCRequestTimeout thing, since it is apparently important enough someone bothered to introduce it",
+      "range": {
+        "startLine": 422,
+        "startChar": 11,
+        "endLine": 422,
+        "endChar": 18
+      },
+      "revId": "50ec061206b7641d81b03c3f4c6d4d7c3cc867ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
