@@ -16,6 +16,24 @@
       "message": "Q: what is rerun and rerun build?",
       "revId": "2b063746d9c32e99c696aaa65c67194c41d53eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "993758dd_1c9943a1",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-12T07:02:18Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "4e1f66d9_03d8af58",
+      "revId": "2b063746d9c32e99c696aaa65c67194c41d53eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
