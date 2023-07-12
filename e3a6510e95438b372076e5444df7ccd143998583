@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "129ee7e7_756ba105",
+        "filename": "milo/ui/src/common/components/duration_badge/duration_badge.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-12T05:04:32Z",
+      "side": 1,
+      "message": "\u003cmilo-tooltip /\u003e handles the event.\n\nSome lit components send the event:\n\u003cmilo-timeline /\u003e, \u003cmilo-associated-bug-badges /\u003e, \u003cmilo-timeline-tab /\u003e, \u003cmilo-bp-step-cluster /\u003e, and \u003cmilo-bp-step-entry /\u003e\n\nSome react component also send the event:\n\u003cTimestamp /\u003e, \u003cChangelistsBadge /\u003e, \u003cDurationBadge /\u003e\n\nWe will migrate to a React based tooltip once there are no lit elements depends on this tooltip implementation.",
+      "parentUuid": "8cf170bc_918c5435",
+      "revId": "e3a6510e95438b372076e5444df7ccd143998583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a185ac6_d171897e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-12T04:52:05Z",
       "side": 1,
       "message": "move this to it\u0027s own file, let\u0027s aim to have 1 exported component per file",
+      "revId": "e3a6510e95438b372076e5444df7ccd143998583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04b372e_e4771f83",
+        "filename": "milo/ui/src/common/components/duration_badge/duration_badge.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-12T05:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a185ac6_d171897e",
       "revId": "e3a6510e95438b372076e5444df7ccd143998583",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
