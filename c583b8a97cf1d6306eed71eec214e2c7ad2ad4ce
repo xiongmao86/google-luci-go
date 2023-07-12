@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d955923_a4db6ae1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T20:49:25Z",
+      "side": 1,
+      "message": "Is this \"swarming request-show\"? I suspect it changes format of the output? Right now it looks like this: \n\n```\n$ ./swarming request-show -S chromium-swarm-dev.appspot.com 6364abb977cb3e10\n{\n  \"authenticated\": \"project:infra\",\n  \"bot_ping_tolerance_secs\": \"1200\",\n  \"created_ts\": \"2023-07-12T20:45:37.998925\",\n  \"expiration_secs\": \"21600\",\n  \"name\": \"bb-8775744655154826049-infra/ci/build-proto-linux-95605\",\n  \"priority\": \"30\",\n  ...\n}\n```\n\ni.e. JSON using snake_case. I suspect it becomes camelCase? This is a breaking change and we might need to find who is calling this to see if they attempt to parse the output 😞",
+      "revId": "c583b8a97cf1d6306eed71eec214e2c7ad2ad4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
