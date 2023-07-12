@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "009a13b0_7afb1e68",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T22:22:56Z",
+      "side": 1,
+      "message": "I haven\u0027t done final checkup to those CLs yesterday but I just did, they are now ready for review.",
+      "parentUuid": "744977b0_e1c2bb91",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "1ba20a763ff51fffb0b72541676339f7c1158532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89cb9751_8c616243",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4ee5746_5bdb76d6",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T22:22:56Z",
+      "side": 1,
+      "message": "Yes. So what happens is, assuming client is validating config set `projects/foo` with files `cr-buildbucket.cfg`, `project.cfg` and `bar.json`. Two serviceValidator will be created, one service validator will be for service buildbucket that is validating file `cr-buildbucket.cfg` and the other service validator will be for service `luci-config` and contains file `project.cfg` and `bar.json`. The second service validator will go though the new code path introduced in this CL to validate `project.cfg` and `bar.json`",
+      "parentUuid": "89cb9751_8c616243",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "1ba20a763ff51fffb0b72541676339f7c1158532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee2f80a0_d57c3e40",
         "filename": "config_service/internal/validation/validate_test.go",
         "patchSetId": 2
@@ -61,6 +109,30 @@
       "side": 1,
       "message": "\u003e Error return value of `vCtx.Finalize` is not checked\n\nPlease fix.",
       "parentUuid": "22500754_a282f391",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 0
+      },
+      "revId": "1ba20a763ff51fffb0b72541676339f7c1158532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8da6c9_9f5614e8",
+        "filename": "config_service/internal/validation/validate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T22:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee2f80a0_d57c3e40",
       "range": {
         "startLine": 239,
         "startChar": 0,
