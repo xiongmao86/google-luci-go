@@ -16,6 +16,24 @@
       "message": "Is this \"swarming request-show\"? I suspect it changes format of the output? Right now it looks like this: \n\n```\n$ ./swarming request-show -S chromium-swarm-dev.appspot.com 6364abb977cb3e10\n{\n  \"authenticated\": \"project:infra\",\n  \"bot_ping_tolerance_secs\": \"1200\",\n  \"created_ts\": \"2023-07-12T20:45:37.998925\",\n  \"expiration_secs\": \"21600\",\n  \"name\": \"bb-8775744655154826049-infra/ci/build-proto-linux-95605\",\n  \"priority\": \"30\",\n  ...\n}\n```\n\ni.e. JSON using snake_case. I suspect it becomes camelCase? This is a breaking change and we might need to find who is calling this to see if they attempt to parse the output 😞",
       "revId": "c583b8a97cf1d6306eed71eec214e2c7ad2ad4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab0860a_f294ca2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-12T22:55:01Z",
+      "side": 1,
+      "message": "It seems like golang `proto` generates `snake_case`? I\u0027m very confused with `protojson` at this point. This may be an issue when we port the `prpc` API to golang - we will have to make sure responses are `camelCase`. \n\nReran command you suggested and it came out as the following:\n\n```\n{\n  \"task_id\": \"6364abb977cb3e10\",\n  \"expiration_secs\": 21600,\n  \"name\": \"bb-8775744655154826049-infra/ci/build-proto-linux-95605\",\n  \"priority\": 30,\n  \"properties\": {\n    \"caches\": [\n      {\n        \"name\": \"builder_ae089741bbd95d3e6f8b5425eb2c91cd91229027e0f742796ee0b26fca2a1c94_v2\",\n        \"path\": \"cache/builder\"\n      },\n      {\n        \"name\": \"git\",\n        \"path\": \"cache/git\"\n      },\n      {\n        \"name\": \"goma\",\n        \"path\": \"cache/goma\"\n      },\n      {\n        \"name\": \"vpython\",\n        \"path\": \"cache/vpython\"\n      }\n    ],\n    ...\n  ],\n  \"service_account\": \"adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com\",\n  \"realm\": \"infra:ci\",\n  \"pubsub_topic\": \"projects/cr-buildbucket-dev/topics/swarming-go\",\n  \"pubsub_userdata\": \"{\\\"build_id\\\":8775744655154826049,\\\"created_ts\\\":1689194737964425,\\\"swarming_hostname\\\":\\\"chromium-swarm-dev.appspot.com\\\"}\",\n  \"bot_ping_tolerance_secs\": 1200\n}\n```\n\nThere are however, a few differences. `bot_ping_tolerance_seconds` for example comes out as a number instead of a string.\n\nI searched for where this is used - seems the only place is recipes. \n\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/swarming/api.py;l\u003d1426?q\u003d%22request-show%22\n\n\nBut it appears we don\u0027t actually worry and actually get some eventual benefit since we\u0027ll be able to delete all of this code which converts these stringified numbers into python `int`. \n\nThe code that does this is here: https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/swarming/api.py;l\u003d785?q\u003dtask_request_from_jsonish\n\nI still need to test `reproduce` and `collect` for this CL.",
+      "parentUuid": "7d955923_a4db6ae1",
+      "revId": "c583b8a97cf1d6306eed71eec214e2c7ad2ad4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
