@@ -158,14 +158,14 @@ func TestTrim(t *testing.T) {
 			So(err, ShouldBeNil)
 		}
 		Convey("trim scalar field", func() {
-			msg := &testMsg{Num: 1}
+			msg := &testMsg{I32: 1}
 			testTrim([]string{"str"}, msg)
 			So(msg, ShouldResembleProto, &testMsg{})
 		})
 		Convey("keep scalar field", func() {
-			msg := &testMsg{Num: 1}
+			msg := &testMsg{I32: 1}
 			testTrim([]string{"num"}, msg)
-			So(msg, ShouldResembleProto, &testMsg{Num: 1})
+			So(msg, ShouldResembleProto, &testMsg{I32: 1})
 		})
 		Convey("trim repeated scalar field", func() {
 			msg := &testMsg{Nums: []int32{1, 2}}
@@ -180,7 +180,7 @@ func TestTrim(t *testing.T) {
 		Convey("trim submessage", func() {
 			msg := &testMsg{
 				Msg: &testMsg{
-					Num: 1,
+					I32: 1,
 				},
 			}
 			testTrim([]string{"str"}, msg)
@@ -189,14 +189,14 @@ func TestTrim(t *testing.T) {
 		Convey("keep submessage entirely", func() {
 			msg := &testMsg{
 				Msg: &testMsg{
-					Num: 1,
+					I32: 1,
 					Str: "abc",
 				},
 			}
 			testTrim([]string{"msg"}, msg)
 			So(msg, ShouldResembleProto, &testMsg{
 				Msg: &testMsg{
-					Num: 1,
+					I32: 1,
 					Str: "abc",
 				},
 			})
@@ -204,7 +204,7 @@ func TestTrim(t *testing.T) {
 		Convey("keep submessage partially", func() {
 			msg := &testMsg{
 				Msg: &testMsg{
-					Num: 1,
+					I32: 1,
 					Str: "abc",
 				},
 			}
@@ -218,8 +218,8 @@ func TestTrim(t *testing.T) {
 		Convey("trim repeated message field", func() {
 			msg := &testMsg{
 				Msgs: []*testMsg{
-					{Num: 1},
-					{Num: 2},
+					{I32: 1},
+					{I32: 2},
 				},
 			}
 			testTrim([]string{"str"}, msg)
@@ -228,23 +228,23 @@ func TestTrim(t *testing.T) {
 		Convey("keep subfield of repeated message field entirely", func() {
 			msg := &testMsg{
 				Msgs: []*testMsg{
-					{Num: 1, Str: "abc"},
-					{Num: 2, Str: "bcd"},
+					{I32: 1, Str: "abc"},
+					{I32: 2, Str: "bcd"},
 				},
 			}
 			testTrim([]string{"msgs"}, msg)
 			So(msg, ShouldResembleProto, &testMsg{
 				Msgs: []*testMsg{
-					{Num: 1, Str: "abc"},
-					{Num: 2, Str: "bcd"},
+					{I32: 1, Str: "abc"},
+					{I32: 2, Str: "bcd"},
 				},
 			})
 		})
 		Convey("keep subfield of repeated message field partially", func() {
 			msg := &testMsg{
 				Msgs: []*testMsg{
-					{Num: 1, Str: "abc"},
-					{Num: 2, Str: "bcd"},
+					{I32: 1, Str: "abc"},
+					{I32: 2, Str: "bcd"},
 				},
 			}
 			testTrim([]string{"msgs.*.str"}, msg)
@@ -279,66 +279,66 @@ func TestTrim(t *testing.T) {
 		Convey("trim map (message value) ", func() {
 			msg := &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1},
-					"b": {Num: 2},
+					"a": {I32: 1},
+					"b": {I32: 2},
 				},
 			}
 			testTrim([]string{"map_str_msg.a"}, msg)
 			So(msg, ShouldResembleProto, &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1},
+					"a": {I32: 1},
 				},
 			})
 		})
 		Convey("trim map (message value) and keep message value partially", func() {
 			msg := &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1, Str: "abc"},
-					"b": {Num: 2, Str: "bcd"},
+					"a": {I32: 1, Str: "abc"},
+					"b": {I32: 2, Str: "bcd"},
 				},
 			}
 			testTrim([]string{"map_str_msg.a.num"}, msg)
 			So(msg, ShouldResembleProto, &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1},
+					"a": {I32: 1},
 				},
 			})
 		})
 		Convey("trim map (message value) with star key and keep message value partially", func() {
 			msg := &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1, Str: "abc"},
-					"b": {Num: 2, Str: "bcd"},
+					"a": {I32: 1, Str: "abc"},
+					"b": {I32: 2, Str: "bcd"},
 				},
 			}
 			testTrim([]string{"map_str_msg.*.num"}, msg)
 			So(msg, ShouldResembleProto, &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1},
-					"b": {Num: 2},
+					"a": {I32: 1},
+					"b": {I32: 2},
 				},
 			})
 		})
 		Convey("trim map (message value) with both star key and actual key", func() {
 			msg := &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1, Str: "abc"},
-					"b": {Num: 2, Str: "bcd"},
+					"a": {I32: 1, Str: "abc"},
+					"b": {I32: 2, Str: "bcd"},
 				},
 			}
 			testTrim([]string{"map_str_msg.*.num", "map_str_msg.a"}, msg)
 			// expect keep "a" entirely and "b" partially
 			So(msg, ShouldResembleProto, &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1, Str: "abc"},
-					"b": {Num: 2},
+					"a": {I32: 1, Str: "abc"},
+					"b": {I32: 2},
 				},
 			})
 		})
 		Convey("No-op for empty mask trim", func() {
-			m, msg := Mask{}, &testMsg{Num: 1}
+			m, msg := Mask{}, &testMsg{I32: 1}
 			m.Trim(msg)
-			So(msg, ShouldResembleProto, &testMsg{Num: 1})
+			So(msg, ShouldResembleProto, &testMsg{I32: 1})
 		})
 		Convey("Error when trim nil message", func() {
 			m, err := FromFieldMask(&field_mask.FieldMask{Paths: []string{"str"}}, &testMsg{}, false, false)
@@ -421,10 +421,10 @@ func TestMerge(t *testing.T) {
 			So(m.Merge(src, dest), ShouldBeNil)
 		}
 		Convey("scalar field", func() {
-			src := &testMsg{Num: 1}
-			dest := &testMsg{Num: 2}
+			src := &testMsg{I32: 1}
+			dest := &testMsg{I32: 2}
 			testMerge([]string{"num"}, src, dest)
-			So(dest, ShouldResembleProto, &testMsg{Num: 1})
+			So(dest, ShouldResembleProto, &testMsg{I32: 1})
 		})
 		Convey("repeated scalar field", func() {
 			src := &testMsg{Nums: []int32{1, 2, 3}}
@@ -435,7 +435,7 @@ func TestMerge(t *testing.T) {
 		Convey("repeated message field", func() {
 			src := &testMsg{
 				Msgs: []*testMsg{
-					{Num: 1},
+					{I32: 1},
 					{Str: "abc"},
 				},
 			}
@@ -447,7 +447,7 @@ func TestMerge(t *testing.T) {
 			testMerge([]string{"msgs"}, src, dest)
 			So(dest, ShouldResembleProto, &testMsg{
 				Msgs: []*testMsg{
-					{Num: 1},
+					{I32: 1},
 					{Str: "abc"},
 				},
 			})
@@ -455,20 +455,20 @@ func TestMerge(t *testing.T) {
 		Convey("entire submessage", func() {
 			src := &testMsg{
 				Msg: &testMsg{
-					Num: 1,
+					I32: 1,
 					Str: "abc",
 				},
 			}
 			dest := &testMsg{
 				Msg: &testMsg{
-					Num: 2,
+					I32: 2,
 					Str: "def",
 				},
 			}
 			testMerge([]string{"msg"}, src, dest)
 			So(dest, ShouldResembleProto, &testMsg{
 				Msg: &testMsg{
-					Num: 1,
+					I32: 1,
 					Str: "abc",
 				},
 			})
@@ -476,20 +476,20 @@ func TestMerge(t *testing.T) {
 		Convey("partial submessage", func() {
 			src := &testMsg{
 				Msg: &testMsg{
-					Num: 1,
+					I32: 1,
 					Str: "abc",
 				},
 			}
 			dest := &testMsg{
 				Msg: &testMsg{
-					Num: 2,
+					I32: 2,
 					Str: "def",
 				},
 			}
 			testMerge([]string{"msg.num"}, src, dest)
 			So(dest, ShouldResembleProto, &testMsg{
 				Msg: &testMsg{
-					Num: 1,
+					I32: 1,
 					Str: "def",
 				},
 			})
@@ -537,28 +537,28 @@ func TestMerge(t *testing.T) {
 		Convey("map field ", func() {
 			src := &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1},
-					"b": {Num: 2},
+					"a": {I32: 1},
+					"b": {I32: 2},
 				},
 			}
 			dest := &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"c": {Num: 1},
+					"c": {I32: 1},
 				},
 			}
 			testMerge([]string{"map_str_msg"}, src, dest)
 			So(dest, ShouldResembleProto, &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1},
-					"b": {Num: 2},
+					"a": {I32: 1},
+					"b": {I32: 2},
 				},
 			})
 		})
 		Convey("map field (dest map is nil)", func() {
 			src := &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1},
-					"b": {Num: 2},
+					"a": {I32: 1},
+					"b": {I32: 2},
 				},
 			}
 			dest := &testMsg{
@@ -567,8 +567,8 @@ func TestMerge(t *testing.T) {
 			testMerge([]string{"map_str_msg"}, src, dest)
 			So(dest, ShouldResembleProto, &testMsg{
 				MapStrMsg: map[string]*testMsg{
-					"a": {Num: 1},
-					"b": {Num: 2},
+					"a": {I32: 1},
+					"b": {I32: 2},
 				},
 			})
 		})
@@ -587,17 +587,17 @@ func TestMerge(t *testing.T) {
 			})
 		})
 		Convey("empty mask", func() {
-			src := &testMsg{Num: 1}
-			dest := &testMsg{Num: 2}
+			src := &testMsg{I32: 1}
+			dest := &testMsg{I32: 2}
 			m := &Mask{}
 			So(m.Merge(src, dest), ShouldBeNil)
-			So(dest, ShouldResembleProto, &testMsg{Num: 2})
+			So(dest, ShouldResembleProto, &testMsg{I32: 2})
 		})
 		Convey("multiple fields", func() {
-			src := &testMsg{Num: 1, Strs: []string{"a", "b"}}
-			dest := &testMsg{Num: 2, Strs: []string{"c"}}
+			src := &testMsg{I32: 1, Strs: []string{"a", "b"}}
+			dest := &testMsg{I32: 2, Strs: []string{"c"}}
 			testMerge([]string{"num", "strs"}, src, dest)
-			So(dest, ShouldResembleProto, &testMsg{Num: 1, Strs: []string{"a", "b"}})
+			So(dest, ShouldResembleProto, &testMsg{I32: 1, Strs: []string{"a", "b"}})
 		})
 		Convey("Error when one of proto message is nil", func() {
 			m, err := FromFieldMask(&field_mask.FieldMask{Paths: []string{"str"}}, &testMsg{}, false, false)
