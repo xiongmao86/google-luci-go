@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744977b0_e1c2bb91",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-12T21:38:59Z",
+      "side": 1,
+      "message": "Haven\u0027t read the CLs fully, since all are marked as WIP. Are these 3 stacked CL set to the correct status?",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "1ba20a763ff51fffb0b72541676339f7c1158532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89cb9751_8c616243",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-12T21:38:59Z",
+      "side": 1,
+      "message": "For the `project.cfg` file in each project config set, should they also be included in this case? Also for the registered rule for  all [\".json\" file](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4679441/3/config_service/internal/rules/rules.go#50)?",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "1ba20a763ff51fffb0b72541676339f7c1158532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2f80a0_d57c3e40",
+        "filename": "config_service/internal/validation/validate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-12T21:38:59Z",
+      "side": 1,
+      "message": "\u003e Error return value of `vCtx.Finalize` is not checked\n\nPlease fix.",
+      "parentUuid": "22500754_a282f391",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 0
+      },
+      "revId": "1ba20a763ff51fffb0b72541676339f7c1158532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
