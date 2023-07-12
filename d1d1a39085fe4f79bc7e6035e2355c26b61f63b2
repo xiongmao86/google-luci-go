@@ -69,6 +69,24 @@
       "parentUuid": "975b4870_0e9765d2",
       "revId": "d1d1a39085fe4f79bc7e6035e2355c26b61f63b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7a0f40_b7e878c8",
+        "filename": "config_service/internal/service/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-12T21:26:29Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "c4b07e21_a59a8388",
+      "revId": "d1d1a39085fe4f79bc7e6035e2355c26b61f63b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
