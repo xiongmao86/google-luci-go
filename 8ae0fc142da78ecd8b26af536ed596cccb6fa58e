@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e4cddf_7cda9139",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T19:01:26Z",
+      "side": 1,
+      "message": "We should also get into a habit of bumping https://chromium.googlesource.com/infra/luci/luci-go/+/main/client/cmd/swarming/swarmingimpl/version.go#25 whenever there are non-trivial changes.",
+      "revId": "8ae0fc142da78ecd8b26af536ed596cccb6fa58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
