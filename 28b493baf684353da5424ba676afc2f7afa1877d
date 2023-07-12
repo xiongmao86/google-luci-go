@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09d9a632_34c9bf80",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-12T04:44:45Z",
+      "side": 1,
+      "message": "No need to change it again as it is very minor, but FYI - the pattern in other code has been to use the word \u0027caller\u0027: \nhttps://source.chromium.org/search?q\u003d%22caller%20does%20not%20have%22%20lang:go\u0026sq\u003d",
+      "parentUuid": "79524a61_d09f3adc",
+      "range": {
+        "startLine": 92,
+        "startChar": 51,
+        "endLine": 92,
+        "endChar": 58
+      },
+      "revId": "28b493baf684353da5424ba676afc2f7afa1877d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cd7dcb4_d36ae25c",
         "filename": "resultdb/internal/services/recorder/update_invocation.go",
         "patchSetId": 2
