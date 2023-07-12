@@ -910,6 +910,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "435aac5b_0163a6aa",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-12T08:12:07Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4680869",
+      "parentUuid": "08313ea1_e31dc8a9",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bb4160f_ca519f5c",
@@ -923,6 +941,24 @@
       "writtenOn": "2023-07-06T06:02:51Z",
       "side": 1,
       "message": "this should have a package docstring which is not the copyright message",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d7c72e_fca45a28",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-12T08:12:07Z",
+      "side": 1,
+      "message": "common/proto contains a doc.go. Should we also have seperate doc for each file?",
+      "parentUuid": "5bb4160f_ca519f5c",
       "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1008,6 +1044,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f494c2_3ff5ce80",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-12T08:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adb0ec9c_5fcdf66e",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b832ed7c_7901f9b7",
@@ -1021,6 +1075,24 @@
       "writtenOn": "2023-07-06T06:02:51Z",
       "side": 1,
       "message": "please either return the errors or at least panic. This would be really hard to debug if one of these methods actually returned an error.",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd816123_c34a5f2d",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-12T08:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b832ed7c_7901f9b7",
       "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1089,6 +1161,24 @@
       "writtenOn": "2023-07-06T06:02:51Z",
       "side": 1,
       "message": "can you check the coverage for this test? I suspect there\u0027s a fair amount of uncovered code in stable_hash.go",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165bf8ec_eebc25fc",
+        "filename": "common/proto/stable_hash_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-12T08:12:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "03d416f1_1adb6caa",
       "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
