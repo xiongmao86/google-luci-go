@@ -22,6 +22,30 @@
       },
       "revId": "cd853bf55af9b5e9abf2942f242ca93b59aa3f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1f0e2b_ade28fb0",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T18:09:40Z",
+      "side": 1,
+      "message": "Done. It used to be r.URL.Path [1] but this was lost during refactorings when http.Request was abstracted to support gRPC.\n\n[1]: https://chromium.googlesource.com/infra/luci/luci-go/+/0c42baafdc7709ab3025ec65d8a6759672d111fe/server/server.go#2288",
+      "parentUuid": "c39ffd32_1b620789",
+      "range": {
+        "startLine": 1805,
+        "startChar": 18,
+        "endLine": 1805,
+        "endChar": 48
+      },
+      "revId": "cd853bf55af9b5e9abf2942f242ca93b59aa3f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
