@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e0c56b_ebb726f5",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T19:13:48Z",
+      "side": 1,
+      "message": "While I like the structure proposed here, I think LUCI Config as a general config storage has never been opinionated to how the config should be structured inside project config or service config and I do like that characteristic. Therefore, imo, client should just provide pure regex without worrying about providing the service name here. This not only makes implementation easier but also gives client more flexibility(e.g. path \u003d `regex:(cr-buildbucket.cfg|commit-queue.cfg)` to load BB and CV config at once).\n\nIf we do start to structure the service configs in the way you described in the future, I think I would also do it in a more structured way. For example:\n\n```\nmessage GetProjectConfigsRequest {\n  message ServiceScopedPatterns {\n    string service \u003d 1;\n    repeated string patterns \u003d 2;\n  }\n  ServiceScopedPatterns service_scoped_patterns \u003d 2;\n}\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 4
+      },
+      "revId": "9c03e367019e07e26094c56f258c4495d47c54e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87b34d7_91d7aeeb",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T19:13:48Z",
+      "side": 1,
+      "message": "I have a feeling that this may become a repeated field in the future (could be after years). But okay to launch it with single path for now.",
+      "revId": "9c03e367019e07e26094c56f258c4495d47c54e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fec58a_67e20efe",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T19:13:48Z",
+      "side": 1,
+      "message": "```suggestion\n  // ProjectConfigs group the responded configs by project.\n```",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "9c03e367019e07e26094c56f258c4495d47c54e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc29eb3_ad97c3b6",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T19:13:48Z",
+      "side": 1,
+      "message": "nit: Del empty line.",
+      "revId": "9c03e367019e07e26094c56f258c4495d47c54e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
