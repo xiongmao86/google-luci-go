@@ -16,6 +16,40 @@
       "message": "demo: https://13674-d6b656c-weiweilin-build-page-perma-link-dot-luci-milo-dev.appspot.com",
       "revId": "3d809db8047f73f1cc03222384428aa1120834d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f14d40d_6ca28de3",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-12T03:39:27Z",
+      "side": 1,
+      "message": "Are we testing implementation detail here rather than testing user interface updates?",
+      "revId": "3d809db8047f73f1cc03222384428aa1120834d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc37ae5_8a27c308",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-12T03:39:27Z",
+      "side": 1,
+      "message": "nit: these state updates are often done together, this should use `useReducer` to ensure that all updates cause `render` and that React can correctly batch them in case there were a large number of updates.",
+      "revId": "3d809db8047f73f1cc03222384428aa1120834d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
