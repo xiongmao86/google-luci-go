@@ -70,6 +70,24 @@
       "parentUuid": "32a63ba4_c306dac7",
       "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b159c404_4441db41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T23:16:43Z",
+      "side": 1,
+      "message": "Fine. I guess I still don\u0027t understand the difference.",
+      "parentUuid": "d2bb1a1a_0273fd2d",
+      "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
