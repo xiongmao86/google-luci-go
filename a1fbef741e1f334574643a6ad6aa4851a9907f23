@@ -39,6 +39,30 @@
       },
       "revId": "a1fbef741e1f334574643a6ad6aa4851a9907f23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b943ae73_c52f85d8",
+        "filename": "config/server/cfgmodule/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T21:46:13Z",
+      "side": 1,
+      "message": "Discussed offline. Because the old service will continue to serve get traffic until all users have been migrated, that means the backend applications will receive traffic from both old and new services. Therefore, we decide to create a group that contains both accounts and make a group membership check if the existing check doesn\u0027t go through. PTAL.",
+      "parentUuid": "e3e55362_a4b0dec5",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 18
+      },
+      "revId": "a1fbef741e1f334574643a6ad6aa4851a9907f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
