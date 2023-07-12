@@ -34,6 +34,24 @@
       "parentUuid": "e70d337f_d7aab865",
       "revId": "88d4092b04923b787ec3da645b9d0d3e85049d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5954258a_ecb48fa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-12T17:08:59Z",
+      "side": 1,
+      "message": "PRD is at go/builder-health-metrics\nDD is at go/builder-health-metrics-design\nThe metrics are generated here https://ci.chromium.org/ui/p/infra-internal/builders/prod/cr-builder-health-generate\nand here https://crsrc.org/i/go/src/infra/cr_builder_health/generate.go\n\nAlso, I\u0027m fine with the design being changed! I also plan on adding the indicator to the consoles as well.",
+      "parentUuid": "383ea801_2a60340b",
+      "revId": "88d4092b04923b787ec3da645b9d0d3e85049d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
