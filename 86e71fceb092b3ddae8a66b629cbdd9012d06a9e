@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37842dd8_f8bf9ba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-12T04:22:53Z",
+      "side": 1,
+      "message": "np, added the auth check for baseline perms.",
+      "parentUuid": "c637dae0_aa2f16c4",
+      "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63be5755_09a2f1fd",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad818258_da8bf6d8",
+        "filename": "resultdb/internal/services/recorder/batch_create_invocations_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-12T04:22:53Z",
+      "side": 1,
+      "message": "Added a warning log and silently ignored baselines if perms are not set.",
+      "parentUuid": "63be5755_09a2f1fd",
+      "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ca54c83_ff1495ed",
@@ -66,6 +102,24 @@
       "writtenOn": "2023-07-11T23:55:45Z",
       "side": 1,
       "message": "Changes to UpdateInvocation RPC will come in another CL, right?",
+      "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ea2158_2a21994a",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-12T04:22:53Z",
+      "side": 1,
+      "message": "Added to this one per your suggestions.",
+      "parentUuid": "1ca54c83_ff1495ed",
       "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -93,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4e42d9_d5b9394e",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-12T04:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a345c734_855b178c",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 18
+      },
+      "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9107c54a_5716f8e0",
@@ -106,6 +184,30 @@
       "writtenOn": "2023-07-11T23:55:45Z",
       "side": 1,
       "message": "Can we update the documentation here to reflect the changed permission?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/recorder.proto;l\u003d187?q\u003dMarkInvocationSubmitted",
+      "range": {
+        "startLine": 64,
+        "startChar": 48,
+        "endLine": 64,
+        "endChar": 74
+      },
+      "revId": "86e71fceb092b3ddae8a66b629cbdd9012d06a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c37a53_2882e1f6",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-12T04:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9107c54a_5716f8e0",
       "range": {
         "startLine": 64,
         "startChar": 48,
