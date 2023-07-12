@@ -16,6 +16,24 @@
       "message": "We should also get into a habit of bumping https://chromium.googlesource.com/infra/luci/luci-go/+/main/client/cmd/swarming/swarmingimpl/version.go#25 whenever there are non-trivial changes.",
       "revId": "8ae0fc142da78ecd8b26af536ed596cccb6fa58e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6538b7d5_a9681cc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-12T20:36:22Z",
+      "side": 1,
+      "message": "Good point - this would count as a \"0.3.x\" version change since we\u0027re not yet changing any arguments for the tool. We may have to do \"0.X++\" for `NewTask` related things but will confirm at that point.\n\nAdded to end of chain: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4682130",
+      "parentUuid": "64e4cddf_7cda9139",
+      "revId": "8ae0fc142da78ecd8b26af536ed596cccb6fa58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
