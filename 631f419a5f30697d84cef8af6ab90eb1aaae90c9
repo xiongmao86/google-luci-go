@@ -34,6 +34,24 @@
       "parentUuid": "9aa56f20_c36cbf7e",
       "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a63ba4_c306dac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T17:57:20Z",
+      "side": 1,
+      "message": "My next question is why go.chromium.org/luci/server/gtm had to be a separate module instead of just an option in existing go.chromium.org/luci/server/analytics?",
+      "parentUuid": "5e15370c_70dbaefa",
+      "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
