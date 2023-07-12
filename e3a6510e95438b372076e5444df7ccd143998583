@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cf170bc_918c5435",
+        "filename": "milo/ui/src/common/components/duration_badge/duration_badge.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-12T04:54:36Z",
+      "side": 1,
+      "message": "just curious, what uses these events?",
+      "revId": "e3a6510e95438b372076e5444df7ccd143998583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a185ac6_d171897e",
         "filename": "milo/ui/src/common/components/duration_badge/duration_badge.tsx",
         "patchSetId": 2
