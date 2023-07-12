@@ -224,13 +224,15 @@ type isConfig_Content interface {
 }
 
 type Config_RawContent struct {
-	// For small content, raw content will be included directly.
+	// For small content where the gzipped size is less than 800KB, raw content
+	// will be included directly.
 	RawContent []byte `protobuf:"bytes,3,opt,name=raw_content,json=rawContent,proto3,oneof"`
 }
 
 type Config_SignedUrl struct {
-	// For large content, a sign_url which points
-	// the actual config content will be provided.
+	// For large content, a sign_url which points the actual config content
+	// will be provided.
+	// Note: the content this url points to will always be gzipped.
 	SignedUrl string `protobuf:"bytes,4,opt,name=signed_url,json=signedUrl,proto3,oneof"`
 }
 

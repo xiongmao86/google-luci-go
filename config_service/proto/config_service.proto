@@ -74,11 +74,13 @@ message Config {
 
   // Content of the config.
   oneof content {
-    // For small content, raw content will be included directly.
+    // For small content where the gzipped size is less than 800KB, raw content
+    // will be included directly.
     bytes raw_content = 3;
 
-    // For large content, a sign_url which points
-    // the actual config content will be provided.
+    // For large content, a sign_url which points the actual config content
+    // will be provided.
+    // Note: the content this url points to will always be gzipped.
     string signed_url = 4;
   }
 
