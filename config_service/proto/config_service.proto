@@ -19,6 +19,10 @@ import "go.chromium.org/luci/common/proto/config/service_config.proto";
 service Configs {
   // Get one configuration.
   rpc GetConfig(GetConfigRequest) returns (Config) {};
+
+  // Get the specified project configs from all projects.
+  rpc GetProjectConfigs(GetProjectConfigsRequest) returns (GetProjectConfigsResponse) {};
+
   // Validates configs for a config set.
   //
   // The validation workflow works as follows (assuming first time validation):
@@ -91,6 +95,49 @@ message Config {
   // Original config file url on Git repo.
   string url = 7;
 }
+
+// Get project-level configs matched with the provided path in all `projects/xxx`
+// config_sets.
+message GetProjectConfigsRequest {
+  // Required
+  // In v1, it's only allowed to fetch one project config from each projects,
+  // which means it's always an exact match e.g `cr-buildbucket.cfg`.
+  //
+  // In v2, we support the registered service to split up their large config.
+  // For example, `cr-buildbucket.cfg` can be splitted into smaller configs and
+  // saved into a directory in the below structure:
+  // cr-buildbucket/common.cfg
+  //               /bucket-a.cfg
+  //               /bucket-b.cfg
+  //               ....
+  // Our path will support regex to match a directory to config files.
+  //
+  // To use regex match, please follow the format:
+  // "regex:{service_name}/{custom_regex_expression}",
+  // where the `service_name` must conform to ServiceNamePattern in
+  // https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/set.go;l=25;drc=c83dbc5a82b817d509869c868fdeef7e484ef585
+  // For any other formats, they will be treated as an exact match.
+  string path = 1;
+
+  // Fields of Config proto to include.
+  //
+  // By default, all fields are included.
+  google.protobuf.FieldMask fields = 2;
+}
+
+// GetProjectConfigsResponse is the response of GetProjectConfigs rpc.
+message GetProjectConfigsResponse {
+  message ProjectConfig {
+    // Project is the project these configs belong to.
+    string project = 1;
+    // The desired configs.
+    repeated Config configs = 2;
+  }
+
+  // ProjectConfig group the responded configs which are under the same project.
+  repeated ProjectConfig project_configs = 1;
+}
+
 
 // ValidateConfigsRequest is the request of ValidateConfigs rpc.
 message ValidateConfigsRequest {
