@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9b9e5e_cdfb9b55",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-12T18:54:29Z",
+      "side": 1,
+      "message": "Ah! That was confusing me 😂",
+      "parentUuid": "45d5edf1_e90a392b",
+      "range": {
+        "startLine": 99,
+        "startChar": 12,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "50ec061206b7641d81b03c3f4c6d4d7c3cc867ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13f096e1_5b11e6b4",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-12T18:37:20Z",
       "side": 1,
       "message": "this makes a copy, no need to make a copy of swarmingv2.BotsClient{} struct, which is probably not a good idea if it contains any mutexes. Copying mutexes isn\u0027t allowed.\n\nJust `s.botsClient.TerminateBot(...)` or at least remove `*`",
+      "range": {
+        "startLine": 254,
+        "startChar": 15,
+        "endLine": 254,
+        "endChar": 16
+      },
+      "revId": "50ec061206b7641d81b03c3f4c6d4d7c3cc867ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502c77e0_9c24c07a",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-12T18:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13f096e1_5b11e6b4",
       "range": {
         "startLine": 254,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8147be05_33606f49",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-12T18:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c60808c2_bdf4b0f6",
+      "range": {
+        "startLine": 422,
+        "startChar": 11,
+        "endLine": 422,
+        "endChar": 18
+      },
+      "revId": "50ec061206b7641d81b03c3f4c6d4d7c3cc867ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43965395_2958b6ee",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-12T18:41:07Z",
       "side": 1,
       "message": "```\nbotsClient: swarmingv2.NewBotsClient(\u0026prpcClient)\n```",
+      "range": {
+        "startLine": 441,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 26
+      },
+      "revId": "50ec061206b7641d81b03c3f4c6d4d7c3cc867ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8846f22b_c7f2e02b",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-12T18:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43965395_2958b6ee",
       "range": {
         "startLine": 441,
         "startChar": 2,
