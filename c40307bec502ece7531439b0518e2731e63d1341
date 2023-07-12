@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ca587c_c4a03f96",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-12T01:13:48Z",
+      "side": 0,
+      "message": "Can you regenerate the pb.go file as well? (`go generate`)?",
+      "revId": "c40307bec502ece7531439b0518e2731e63d1341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
