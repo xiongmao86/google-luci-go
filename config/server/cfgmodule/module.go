@@ -19,6 +19,7 @@ import (
 	"flag"
 	"fmt"
 	"net/http"
+	"strings"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
@@ -236,11 +237,22 @@ func (m *serverModule) authorizeConfigService(c *router.Context, next router.Han
 		return
 	}
 
-	// Check the call is actually from the LUCI Config.
 	caller := auth.CurrentIdentity(c.Request.Context())
 	if caller.Kind() == identity.User && caller.Value() == info.ServiceAccountName {
 		next(c)
 	} else {
-		http.Error(c.Writer, "Permission denied", http.StatusForbidden)
+		allowedGroup := "service-accounts-luci-config"
+		if strings.Contains(m.opts.ServiceHost, "dev") {
+			allowedGroup += "-dev"
+		}
+		switch yes, err := auth.IsMember(c.Request.Context(), allowedGroup); {
+		case err != nil:
+			errors.Log(c.Request.Context(), err)
+			http.Error(c.Writer, "error during authorization", http.StatusInternalServerError)
+		case yes:
+			next(c)
+		default:
+			http.Error(c.Writer, "Permission denied", http.StatusForbidden)
+		}
 	}
 }
