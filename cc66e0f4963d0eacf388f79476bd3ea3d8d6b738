@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94a73dd_1420aa16",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-12T01:14:39Z",
+      "side": 1,
+      "message": "so weird..... and of course the implementation is a private function https://github.com/open-telemetry/opentelemetry-go-contrib/blob/instrumentation/google.golang.org/grpc/otelgrpc/v0.42.0/instrumentation/google.golang.org/grpc/otelgrpc/interceptor.go#L506",
+      "range": {
+        "startLine": 2071,
+        "startChar": 12,
+        "endLine": 2076,
+        "endChar": 13
+      },
+      "revId": "cc66e0f4963d0eacf388f79476bd3ea3d8d6b738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "973fe9f4_2659cb34",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-12T01:14:39Z",
+      "side": 1,
+      "message": "oh good, the actual unconverted code is still here",
+      "revId": "cc66e0f4963d0eacf388f79476bd3ea3d8d6b738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
