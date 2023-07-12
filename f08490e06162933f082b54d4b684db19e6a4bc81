@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99fee58c_77460e5d",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-07-12T14:25:02Z",
+      "side": 1,
+      "message": "Do you think the use of mustIncludes in the original CL was the root cause of the builds setting a terminal status early?\n\nOutput.Status isn\u0027t even being sent by bbagent so I\u0027m not sure if this was what was affecting those builds?",
+      "range": {
+        "startLine": 350,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 30
+      },
+      "revId": "f08490e06162933f082b54d4b684db19e6a4bc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
