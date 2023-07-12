@@ -52,6 +52,24 @@
       "parentUuid": "5e15370c_70dbaefa",
       "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2bb1a1a_0273fd2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-12T23:04:42Z",
+      "side": 1,
+      "message": "we can combine them into a a single module if we want.\nBut I also don\u0027t see the benefit of that.\nI guess there\u0027s a minor difference that GTM is picky about where the scripts get inserted (one at the top of \u003chead /\u003e and another at the top of \u003cbody /\u003e) while GA4 doesn\u0027t care as much.",
+      "parentUuid": "32a63ba4_c306dac7",
+      "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
