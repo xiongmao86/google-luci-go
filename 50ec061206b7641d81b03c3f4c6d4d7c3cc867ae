@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45d5edf1_e90a392b",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T18:41:07Z",
+      "side": 1,
+      "message": "oh, BotsClient is an interface. No need to `*` for them at all, they are already secretly pointers. Just\n\n```\nbotsClient swarmingv2.BotsClient\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 12,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "50ec061206b7641d81b03c3f4c6d4d7c3cc867ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13f096e1_5b11e6b4",
         "filename": "client/cmd/swarming/swarmingimpl/common.go",
         "patchSetId": 7
@@ -42,6 +65,29 @@
         "startChar": 11,
         "endLine": 422,
         "endChar": 18
+      },
+      "revId": "50ec061206b7641d81b03c3f4c6d4d7c3cc867ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43965395_2958b6ee",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T18:41:07Z",
+      "side": 1,
+      "message": "```\nbotsClient: swarmingv2.NewBotsClient(\u0026prpcClient)\n```",
+      "range": {
+        "startLine": 441,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 26
       },
       "revId": "50ec061206b7641d81b03c3f4c6d4d7c3cc867ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
