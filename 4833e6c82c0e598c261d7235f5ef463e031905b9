@@ -16,6 +16,24 @@
       "message": "Please make sure we update\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/invocation.proto;l\u003d173?q\u003dbaseline_id\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/spanutil/init_db.sql?q\u003d%22a-zA-Z0-9%5C-_.%5C(%5C):%5D%7B1,229%22\n(three locations in this file)",
       "revId": "4833e6c82c0e598c261d7235f5ef463e031905b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8579413e_112098b3",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-12T00:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd52706b_115608d8",
+      "revId": "4833e6c82c0e598c261d7235f5ef463e031905b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
