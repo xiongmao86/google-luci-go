@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587727ee_1f4009b5",
+        "filename": "analysis/frontend/ui/src/views/bug/bug_page/bug_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-12T05:15:52Z",
+      "side": 1,
+      "message": "nit: this should be split into several lines, did the linter not fail?",
+      "revId": "80d273d70b309613b6f1bdf115cfe8dc926d6a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
