@@ -22,6 +22,30 @@
       },
       "revId": "f08490e06162933f082b54d4b684db19e6a4bc81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa87f89_070f53e0",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-07-12T18:16:01Z",
+      "side": 1,
+      "message": "Yes it\u0027s part of it. And also https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4657822/1/buildbucket/appengine/rpc/update_build.go#452 which tried to set Build.Status or Build.Output.Status in one call (I assumed that only the field that was included in the update_mask would have a value, and clearly that assumption was wrong). So in the fix I only set the status that\u0027s included in the update_mask.",
+      "parentUuid": "99fee58c_77460e5d",
+      "range": {
+        "startLine": 350,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 30
+      },
+      "revId": "f08490e06162933f082b54d4b684db19e6a4bc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
