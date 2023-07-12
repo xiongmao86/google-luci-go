@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7451c2c3_562feefa",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T18:45:13Z",
+      "side": 1,
+      "message": "nit: can we downgrade the logging level to Info because it is an expected behavior for file.Load return an error if the client provides a non-existent hash? Probably also change the message to something like \"config hash %s doesn\u0027t exist\" to indicate this is not a failure inside the service but rather a user-input error.\n\nI believe we should only log something at error level if some unexpected condition happens in our service that interferes services normal operation (e.g. Gitiles 5XX error) and we need to fix/mitigate it. However, user-input error is not something fall into that category.\n\nThe same comment also applies to L105 and L113.",
+      "revId": "2209d9f2e63f24e840709eb23f769742925c9cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9b33a6_c4b9b4ac",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T18:45:13Z",
+      "side": 1,
+      "message": "are we expecting the client explicitly passing `signed_url` in the field mask? If so, how would client know whether they should pass `raw_content` or `signed_url` in advance or they should always blindly pass both? \n\nIf I\u0027m a client, I think it would be more intuitive to pass [content](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config_service/proto/config_service.proto;l\u003d76;drc\u003d2ba045f1f432da66882843d7c4047df7201508ae) in the field mask to the server and the server will return one of signed_url or raw_content.\n\nI\u0027m not sure if this is already the behavior of mask library. I kinda suspect this is already the behavior of the library because configPb doesn\u0027t have a filed called SignedUrl. If not, I\u0027m thinking we can check at L76 that the field mask doesn\u0027t contain `raw_content` and `signed_url` and then replace `content` segment with `raw_content` and `signed_url` if any. WDYT?",
+      "range": {
+        "startLine": 131,
+        "startChar": 11,
+        "endLine": 131,
+        "endChar": 55
+      },
+      "revId": "2209d9f2e63f24e840709eb23f769742925c9cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2bd839_9950b8ae",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T18:45:13Z",
+      "side": 1,
+      "message": "Please document this behavior in the api if you want to mandate the caller to pass this header.\n\nI\u0027d also like to open the discussion whether we should mandate the caller to load compressed data and uncompress themselves or we just encourage this behavior in the documentation. In validation, we mandate the header in the protocol because we know that the backend application is fully capable of downloading the compressed data and uncompress themselves, so we can reduce the size of the data at transit. \n\nHowever, the caller of the Get API has more varieties of use cases. so they may or may not want to uncompress the data themselves. An example would be if the client app want to give its client the ability to download the file, they could just forward the url and its client can download the raw file utilizing the transcoding feature in GCS. \n\nTherefore, imo, I think it\u0027d be great to give client some flexibility here by not signing the url with `Accept-Encoding` header and strongly encourage client to pass this header in the API doc. This is based on the assumption that if I read [the documentation](https://cloud.google.com/storage/docs/authentication/canonical-requests#required-headers) correctly, headers like `Accept-Encoding` can be added as needed without explicitly signing it.",
+      "revId": "2209d9f2e63f24e840709eb23f769742925c9cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99e8db0_c9efcdbc",
+        "filename": "config_service/testutil/testing.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-12T18:45:13Z",
+      "side": 1,
+      "message": "nit-nit: I suspect this is not needed any more",
+      "range": {
+        "startLine": 111,
+        "startChar": 49,
+        "endLine": 111,
+        "endChar": 52
+      },
+      "revId": "2209d9f2e63f24e840709eb23f769742925c9cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
