@@ -16,6 +16,24 @@
       "message": "Here\u0027s a design: http://screen/feJi7bT7Z2HsYuH\nWDYT?",
       "revId": "88d4092b04923b787ec3da645b9d0d3e85049d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383ea801_2a60340b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-12T00:02:53Z",
+      "side": 1,
+      "message": "sorry. the state of the page is constantly changing.\nAs part of the effort to move towards a single LUCI (Test) UI, the builder ID bar there may no longer exist after Q3.\nBut I\u0027m happy to use the design, with the caveat that it will likely get changed next Q.\nAlso, could you point me to the design doc for the builder health system? I think I might have seen it somewhere but can\u0027t find the link anymore.",
+      "parentUuid": "e70d337f_d7aab865",
+      "revId": "88d4092b04923b787ec3da645b9d0d3e85049d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
