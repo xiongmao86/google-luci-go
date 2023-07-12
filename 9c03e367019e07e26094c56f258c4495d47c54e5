@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a6d2ca52_0407426c",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-12T23:52:22Z",
+      "side": 1,
+      "message": "Chatted offline. Leave the regex support for future work and added a comment about it.",
+      "parentUuid": "b1e0c56b_ebb726f5",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 4
+      },
+      "revId": "9c03e367019e07e26094c56f258c4495d47c54e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e87b34d7_91d7aeeb",
         "filename": "config_service/proto/config_service.proto",
         "patchSetId": 1
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b1e6b9_20fb8560",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-12T23:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61fec58a_67e20efe",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "9c03e367019e07e26094c56f258c4495d47c54e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc29eb3_ad97c3b6",
@@ -77,6 +125,24 @@
       "writtenOn": "2023-07-12T19:13:48Z",
       "side": 1,
       "message": "nit: Del empty line.",
+      "revId": "9c03e367019e07e26094c56f258c4495d47c54e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f1e4238_08f891a7",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-12T23:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc29eb3_ad97c3b6",
       "revId": "9c03e367019e07e26094c56f258c4495d47c54e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
