@@ -16,6 +16,75 @@
       "message": "Might need a revisit from you as +1 was reset.",
       "revId": "28b493baf684353da5424ba676afc2f7afa1877d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93bd7c4_3847b552",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-12T04:29:19Z",
+      "side": 1,
+      "message": "tiny nit: caller (yes, it is probably also the invocation creator but this RPC doesn\u0027t know that for sure...)",
+      "range": {
+        "startLine": 92,
+        "startChar": 51,
+        "endLine": 92,
+        "endChar": 58
+      },
+      "revId": "28b493baf684353da5424ba676afc2f7afa1877d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd7dcb4_d36ae25c",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-12T04:29:19Z",
+      "side": 1,
+      "message": "nit: This is a bit repetitious with respect to the error that will be appended, what about:\n\"Silently swallowing permission error: %s\"",
+      "range": {
+        "startLine": 145,
+        "startChar": 28,
+        "endLine": 145,
+        "endChar": 83
+      },
+      "revId": "28b493baf684353da5424ba676afc2f7afa1877d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30388c37_852b6eb3",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-12T04:29:19Z",
+      "side": 1,
+      "message": "baselines.put",
+      "range": {
+        "startLine": 183,
+        "startChar": 36,
+        "endLine": 183,
+        "endChar": 60
+      },
+      "revId": "28b493baf684353da5424ba676afc2f7afa1877d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
