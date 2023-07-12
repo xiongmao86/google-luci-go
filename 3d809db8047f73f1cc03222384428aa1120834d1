@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f102f85e_cc8631c3",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-12T04:18:16Z",
+      "side": 1,
+      "message": "This is testing against impl details.\n\nWe can change the mocked build service to return different mocked builders base on different params, then test against the DOM rather than against the usePrpcQueryMock calls.\n\nBut I don\u0027t see the benefit of doing that (for the purpose of testing whether the page token is cleared properly).\nIt makes the unit test more completed and likely more prone impl detail changes (e.g. change of table layout).",
+      "parentUuid": "8f14d40d_6ca28de3",
+      "revId": "3d809db8047f73f1cc03222384428aa1120834d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fc37ae5_8a27c308",
         "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2023-07-12T03:39:27Z",
       "side": 1,
       "message": "nit: these state updates are often done together, this should use `useReducer` to ensure that all updates cause `render` and that React can correctly batch them in case there were a large number of updates.",
+      "revId": "3d809db8047f73f1cc03222384428aa1120834d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8b6a5f_6d53eb6b",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-12T04:18:16Z",
+      "side": 1,
+      "message": "\u003e React can correctly batch them in case there were a large number of updates.\n\nDoesn\u0027t state updates occurs in the same event loop iteration always get batched together?\n\nIn any case, createdBefore and currentPageToken uses the searchParam as the source of truth. I don\u0027t think we can use `useReducer` here (at least not without significantly complicates the code).",
+      "parentUuid": "2fc37ae5_8a27c308",
       "revId": "3d809db8047f73f1cc03222384428aa1120834d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
