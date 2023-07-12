@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa56f20_c36cbf7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T03:42:16Z",
+      "side": 1,
+      "message": "What is relation between Google Analytics and Google Tag Manager? I thought this module will be deleted completely after everything switches to https://chromium.googlesource.com/infra/luci/luci-go/+/fa4aae38c4440165422afb3f29aab1b42cf5de9f.",
+      "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
