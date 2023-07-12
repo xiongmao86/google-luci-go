@@ -16,6 +16,24 @@
       "message": "What is relation between Google Analytics and Google Tag Manager? I thought this module will be deleted completely after everything switches to https://chromium.googlesource.com/infra/luci/luci-go/+/fa4aae38c4440165422afb3f29aab1b42cf5de9f.",
       "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e15370c_70dbaefa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-12T03:53:32Z",
+      "side": 1,
+      "message": "When a google tag manager is used, a page load goes through the following steps\n1. load initial HTML (and the GTM snippets)\n2. GTM snippet loads a gtag snippet configured via an online portal\n3. gtag snippet loads gtag.js and send analytics data to GA4.\n\nBasically GTM allows us to update the gtag snippet (to create content groups, add custom events, conditionally assigning measurement IDs, etc) without a code change.\n\nNot all pages need to use GTM. Plain GA4 should work for most pages.\nMilo needed this because the measurement ID of the SPA portion of milo is defined in the statically generated bundle. It also take advantage of some other GTM features. Since GTM is already setup for the SPA portion, it\u0027s better to use it for the go-template generated pages as well.",
+      "parentUuid": "9aa56f20_c36cbf7e",
+      "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
