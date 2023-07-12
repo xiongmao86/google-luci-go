@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "a1fbef741e1f334574643a6ad6aa4851a9907f23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e55362_a4b0dec5",
+        "filename": "config/server/cfgmodule/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-12T19:21:23Z",
+      "side": 1,
+      "message": "Sounds like hacky. But we can\u0027t flip the pointed config service to v2 service at once since the `Get` related stuff isn\u0027t ready. Does it mean at certain point of time, the Apps which use cfgmodule will receive validation traffic from both v1 and v2? \nIf so, can you make the comment more clear ? e.g `it\u0027s to allow v2 config server detect the validation rules and send validation calls. But for the outgoing Get related calls, it still use the server specified in \"-config-service-host\" command flag`",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 18
+      },
+      "revId": "a1fbef741e1f334574643a6ad6aa4851a9907f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
