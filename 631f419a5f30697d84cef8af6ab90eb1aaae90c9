@@ -88,6 +88,24 @@
       "parentUuid": "d2bb1a1a_0273fd2d",
       "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66938d48_bac50345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-12T23:24:07Z",
+      "side": 1,
+      "message": "TLDR:\n\ngtag \u003d\u003e inject a script to a website. add custom tracking by sending CLs to the codebase.\n\nGTM \u003d\u003e inject two scripts that can inject a gtag (and more) base on a configuration hosted on another (google) server. add custom tracking by changing the config via an online portal.",
+      "parentUuid": "b159c404_4441db41",
+      "revId": "631f419a5f30697d84cef8af6ab90eb1aaae90c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
