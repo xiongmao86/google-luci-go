@@ -39,6 +39,30 @@
       },
       "revId": "b2c672415ad203472df18498e6b6ed4f4a152891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fa6b21_6c41586a",
+        "filename": "config_service/internal/service/find.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-12T21:41:20Z",
+      "side": 1,
+      "message": "friendly ping :) This CL seems to be forgotten?",
+      "parentUuid": "c8ed4351_78fa1967",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 95
+      },
+      "revId": "b2c672415ad203472df18498e6b6ed4f4a152891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
