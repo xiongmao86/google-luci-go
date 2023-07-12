@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58cffc45_31462c53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-12T01:49:20Z",
+      "side": 1,
+      "message": "This seems to break milo-dev\n\nhttps://luci-milo-dev.appspot.com/\n\nThe last version was fine.\nhttps://13685-8418d88-dot-luci-milo-dev.appspot.com/",
+      "revId": "cdd761277e0e4facedd190104f44a9d8c52e9530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
