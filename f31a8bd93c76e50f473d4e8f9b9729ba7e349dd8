@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7721a7_469866ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-12T08:09:08Z",
+      "side": 1,
+      "message": "Test doesn\u0027t cover hash write failure \u0026 all different numeric types \u0026 bool \u0026 bytes.",
+      "revId": "f31a8bd93c76e50f473d4e8f9b9729ba7e349dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
