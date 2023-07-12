@@ -17,7 +17,7 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 import { usePrpcQuery } from '@/common/hooks/use_prpc_query';
-import { BuildersService } from '@/common/services/buildbucket';
+import { BuildersService, BuilderMask } from '@/common/services/buildbucket';
 import { parseLegacyBucketId } from '@/common/tools/build_utils';
 
 import { BuilderIdBar } from './builder_id_bar';
@@ -53,7 +53,7 @@ export function BuilderPage() {
     host: CONFIGS.BUILDBUCKET.HOST,
     Service: BuildersService,
     method: 'getBuilder',
-    request: { id: builderId },
+    request: { id: builderId, mask: { type: BuilderMask.ALL } },
     options: {
       select: (res) => ({
         swarmingHost: res.config.swarmingHost,
@@ -67,6 +67,8 @@ export function BuilderPage() {
             return { key: parts[0], value: parts[1] };
           }) || [],
         descriptionHtml: res.config.descriptionHtml,
+        metadata: res.metadata,
+        // TODO guterman: check reported date and whether it's expired
       }),
     },
   });
@@ -77,7 +79,11 @@ export function BuilderPage() {
 
   return (
     <>
-      <BuilderIdBar builderId={builderId} />
+      <BuilderIdBar
+        builderId={builderId}
+        health={data?.metadata?.health}
+        owner={data?.metadata?.owner}
+      />
       <LinearProgress
         value={100}
         variant={isLoading ? 'indeterminate' : 'determinate'}
