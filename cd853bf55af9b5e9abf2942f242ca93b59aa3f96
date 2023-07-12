@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c39ffd32_1b620789",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-12T18:00:29Z",
+      "side": 1,
+      "message": "this seems a bit cheesy (URI parsing with strings.Cut) but I can\u0027t think of a way to break it... could you add a comment here anyway, something like \"Removing query params from the URI; This should be safe because http dictates that the first ? in a URL indicates the start of the query params, and parsing with strings.Cut is substantially lighter than doing a full URI parse here.\"\n\nJust to call it out for future code readers.\n\nActually... looking at https://pkg.go.dev/net/url#URL I\u0027m wondering if this should just be `r.URL.Path`? In particular, I suspect host is not necessary in this context, scheme seems dubious, and userinfo seems very unlikely to be wanted (I realize we don\u0027t use it, but that doesn\u0027t stop someone from passing it)?",
+      "range": {
+        "startLine": 1805,
+        "startChar": 18,
+        "endLine": 1805,
+        "endChar": 48
+      },
+      "revId": "cd853bf55af9b5e9abf2942f242ca93b59aa3f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
