@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f36687c1_58af0ffa",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-13T01:54:20Z",
+      "side": 1,
+      "message": "Conceptually,  I\u0027d argue that how the component queries the services is part of the component\u0027s \"external interfaces\" and therefore a valid target to test against. The component not only interacts with the users, but it also interacts with other components/services. I don\u0027t think we should limit ourselves to only testing user-component interaction.\n\nPractically, since we cannot include the actual services in the unit test, the unit test have to depends on how the component queries the services (which is an impl detail) on way or the other. The only difference is at which layer do we mock/intercept the interactions. I think it\u0027s fine as long as the layer is considered standard layer (e.g. http, fetch, prpc client, service wrappers, hooks).",
+      "parentUuid": "ded89644_c1099746",
+      "revId": "3d809db8047f73f1cc03222384428aa1120834d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fc37ae5_8a27c308",
         "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
         "patchSetId": 1
