@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e25c1691_dd2f1b6a",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-13T19:26:26Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "a6d2ca52_0407426c",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 4
+      },
+      "revId": "9c03e367019e07e26094c56f258c4495d47c54e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e87b34d7_91d7aeeb",
         "filename": "config_service/proto/config_service.proto",
         "patchSetId": 1
