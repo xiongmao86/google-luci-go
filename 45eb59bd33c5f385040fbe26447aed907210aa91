@@ -963,6 +963,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b284d9a_abd4f76c",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-13T07:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8d7c72e_fca45a28",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ec6ffe6_6530e4bf",
@@ -1023,6 +1041,24 @@
       "writtenOn": "2023-07-06T06:02:51Z",
       "side": 1,
       "message": "I would document what the hash covers, specifically:\n  * field numbers\n  * value lengths\n  * decoded Go data - specifically, all numeric types are hashed as their decoded 64 bit pattern, so the underlying serialization of a number doesn\u0027t matter (sint vs. int, `1` and `true` have the same encoding).\n  * Enums are hashed using their numeric value.\n  * google.protobuf.Any is supported via Any.UnmarshalNew: if the message is not registered, this returns an error.\n  * 0-valued scalar fields are not distinguished from absent fields**\n  \nMaps are always sorted by key.\n\n** this needs a test for all 0 value scalars. Note the proto3 now supports optional fields, again, too, so I would try this as well: https://protobuf.dev/reference/go/go-generated/#singular-scalar-proto3 (i.e. message w/o value vs message w/ 0 value)",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732b5e26_93398a99",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-13T07:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ee66efd_3fbf6e32",
       "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1114,6 +1150,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6b642e_b543fbcf",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-13T07:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39934aef_e795a27f",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22bcc64_7393a988",
@@ -1131,6 +1185,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bef03fe_0c6666ae",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-13T07:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22bcc64_7393a988",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca8bd746_ba37e7e8",
@@ -1144,6 +1216,24 @@
       "writtenOn": "2023-07-06T06:02:51Z",
       "side": 1,
       "message": "note that this will double panic: the recover code on 142 will cast this string to `error` and panic again",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48974a98_31db907d",
+        "filename": "common/proto/stable_hash.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-13T07:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca8bd746_ba37e7e8",
       "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
