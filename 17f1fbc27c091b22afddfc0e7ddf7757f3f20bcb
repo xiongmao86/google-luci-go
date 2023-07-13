@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfbeb1a_0a4987aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-13T22:41:33Z",
+      "side": 1,
+      "message": "Weiwei let\u0027s chat offline about the Q3 redesign. I threw a meeting on the calendar for Monday.",
+      "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
