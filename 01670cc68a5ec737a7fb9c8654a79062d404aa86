@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6429454b_6f7ab437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-13T19:21:02Z",
+      "side": 1,
+      "message": "lso",
+      "revId": "01670cc68a5ec737a7fb9c8654a79062d404aa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230d6aa8_f77f289e",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-13T19:21:02Z",
+      "side": 1,
+      "message": "Not applicable in this CL but I would like to call out that, in the RPC where LUCI Config may return multiple configs (e.g. the GetProjectConfigs RPC you are going to implement next), we need to be a bit careful on when should we include the small content. Imagine client is calling GetProjectConfigs(\"foo.cfg\"), if there are 50 projects that have \"foo.cfg\" and each \"foo.cfg\" is 1MiB (maybe 100KiB after compression), then LUCI Config should not include all \"foo.cfg\"s even though each of them are small. We might need to define a window (for example 3MiB) and start to filling \"foo.cfg\"s to that window. Once the window overflows, the rest of the content will be returned as signed url.\n\n\nThat\u0027s yet another reason why we should just store everything in GCS. I have a change for that locally. I can send to you shortly.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "01670cc68a5ec737a7fb9c8654a79062d404aa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fae840_729f0e97",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-13T19:21:02Z",
+      "side": 1,
+      "message": "Can we also callout this in the RPC documentation for field mask like, pass \"content\" in the field mask to get the content back. \n\nIt might also be important to callout that explicitly passing `raw_content` doesn\u0027t guarantee getting the raw content for large config. Or, may be a better way to do it is to return invalidArgument if raw_content and signed_url are passed and force user passing \"content\" only.",
+      "revId": "01670cc68a5ec737a7fb9c8654a79062d404aa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69871497_d0b89b9c",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-13T19:21:02Z",
+      "side": 1,
+      "message": "nit-nit: can we pass nil instead of initializing an empty map?",
+      "range": {
+        "startLine": 143,
+        "startChar": 107,
+        "endLine": 143,
+        "endChar": 126
+      },
+      "revId": "01670cc68a5ec737a7fb9c8654a79062d404aa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
