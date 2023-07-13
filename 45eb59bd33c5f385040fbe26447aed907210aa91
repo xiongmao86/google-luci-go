@@ -591,6 +591,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f573ded_b9747579",
+        "filename": "cipkg/core/derivation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-13T23:03:21Z",
+      "side": 1,
+      "message": "Right but ${out} is mentioned on the comment for Derivation; I was trying to suggest additional documentation here for what that would mean.",
+      "parentUuid": "c9f3d6a0_831ca89b",
+      "revId": "45eb59bd33c5f385040fbe26447aed907210aa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c67051c8_b8b6b374",
         "filename": "cipkg/core/derivation.proto",
         "patchSetId": 9

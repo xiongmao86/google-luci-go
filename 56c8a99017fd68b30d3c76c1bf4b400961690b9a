@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "56c8a99017fd68b30d3c76c1bf4b400961690b9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c3d293_b8d04c63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-13T23:03:21Z",
+      "side": 1,
+      "message": "lgtm for now, but I think there is still more clarity we can add to the docs",
+      "revId": "56c8a99017fd68b30d3c76c1bf4b400961690b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
