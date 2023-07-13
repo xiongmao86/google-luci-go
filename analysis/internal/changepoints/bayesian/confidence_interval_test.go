@@ -141,18 +141,18 @@ func BenchmarkChangePointPositionConfidenceInterval(b *testing.B) {
 
 	for i := 0; i <= 1000; i++ {
 		vs = append(vs, inputbuffer.PositionVerdict{
-			CommitPosition:   i,
-			IsSimpleExpected: true,
+			CommitPosition:         i,
+			IsSimpleExpectedPassed: true,
 		})
 	}
 	for i := 1001; i < 2000; i++ {
 		vs = append(vs, inputbuffer.PositionVerdict{
-			CommitPosition:   i,
-			IsSimpleExpected: false,
+			CommitPosition:         i,
+			IsSimpleExpectedPassed: false,
 			Details: inputbuffer.VerdictDetails{
 				Runs: []inputbuffer.Run{
 					{
-						UnexpectedResultCount: 1,
+						UnexpectedFailedResultCount: 1,
 					},
 				},
 			},
