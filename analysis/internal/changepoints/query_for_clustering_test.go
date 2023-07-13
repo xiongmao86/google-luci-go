@@ -202,7 +202,7 @@ func unexpectedVerdictAtHour(hour int) inputbuffer.PositionVerdict {
 		Hour:           time.Unix(int64(hour)*3600, 0),
 		Details: inputbuffer.VerdictDetails{
 			Runs: []inputbuffer.Run{
-				{UnexpectedResultCount: 1},
+				{UnexpectedFailedResultCount: 1},
 			},
 		},
 	}
@@ -214,8 +214,8 @@ func flakyVerdictAtHour(hour int) inputbuffer.PositionVerdict {
 		Hour:           time.Unix(int64(hour)*3600, 0),
 		Details: inputbuffer.VerdictDetails{
 			Runs: []inputbuffer.Run{
-				{UnexpectedResultCount: 1},
-				{ExpectedResultCount: 1},
+				{UnexpectedFailedResultCount: 1},
+				{ExpectedPassedResultCount: 1},
 			},
 		},
 	}

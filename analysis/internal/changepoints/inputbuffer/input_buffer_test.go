@@ -26,51 +26,63 @@ func TestEncodeAndDecode(t *testing.T) {
 		history := History{
 			Verdicts: []PositionVerdict{
 				{
-					CommitPosition:   1345,
-					IsSimpleExpected: true,
-					Hour:             time.Unix(1000*3600, 0),
+					CommitPosition:         1345,
+					IsSimpleExpectedPassed: true,
+					Hour:                   time.Unix(1000*3600, 0),
 				},
 				{
-					CommitPosition:   1355,
-					IsSimpleExpected: false,
-					Hour:             time.Unix(1005*3600, 0),
+					CommitPosition:         1355,
+					IsSimpleExpectedPassed: false,
+					Hour:                   time.Unix(1005*3600, 0),
 					Details: VerdictDetails{
 						IsExonerated: false,
 						Runs: []Run{
 							{
-								ExpectedResultCount:   1,
-								UnexpectedResultCount: 2,
-								IsDuplicate:           false,
+								ExpectedPassedResultCount:    1,
+								ExpectedFailedResultCount:    2,
+								ExpectedCrashedResultCount:   3,
+								ExpectedAbortedResultCount:   4,
+								UnexpectedPassedResultCount:  5,
+								UnexpectedFailedResultCount:  6,
+								UnexpectedCrashedResultCount: 7,
+								UnexpectedAbortedResultCount: 8,
+								IsDuplicate:                  false,
 							},
 							{
-								ExpectedResultCount:   2,
-								UnexpectedResultCount: 3,
-								IsDuplicate:           true,
+								ExpectedPassedResultCount:   1,
+								UnexpectedFailedResultCount: 2,
+								IsDuplicate:                 true,
 							},
 						},
 					},
 				},
 				{
-					CommitPosition:   1357,
-					IsSimpleExpected: true,
-					Hour:             time.Unix(1003*3600, 0),
+					CommitPosition:         1357,
+					IsSimpleExpectedPassed: true,
+					Hour:                   time.Unix(1003*3600, 0),
 				},
 				{
-					CommitPosition:   1357,
-					IsSimpleExpected: false,
-					Hour:             time.Unix(1005*3600, 0),
+					CommitPosition:         1357,
+					IsSimpleExpectedPassed: false,
+					Hour:                   time.Unix(1005*3600, 0),
 					Details: VerdictDetails{
 						IsExonerated: true,
 						Runs: []Run{
 							{
-								ExpectedResultCount:   0,
-								UnexpectedResultCount: 1,
-								IsDuplicate:           true,
+								ExpectedPassedResultCount:   1,
+								UnexpectedFailedResultCount: 2,
+								IsDuplicate:                 true,
 							},
 							{
-								ExpectedResultCount:   0,
-								UnexpectedResultCount: 1,
-								IsDuplicate:           false,
+								ExpectedPassedResultCount:    9,
+								ExpectedFailedResultCount:    10,
+								ExpectedCrashedResultCount:   11,
+								ExpectedAbortedResultCount:   12,
+								UnexpectedPassedResultCount:  13,
+								UnexpectedFailedResultCount:  14,
+								UnexpectedCrashedResultCount: 15,
+								UnexpectedAbortedResultCount: 16,
+								IsDuplicate:                  false,
 							},
 						},
 					},
@@ -94,26 +106,26 @@ func TestEncodeAndDecode(t *testing.T) {
 		history.Verdicts = make([]PositionVerdict, 2000)
 		for i := 0; i < 2000; i++ {
 			history.Verdicts[i] = PositionVerdict{
-				CommitPosition:   i,
-				IsSimpleExpected: false,
-				Hour:             time.Unix(int64(i*3600), 0),
+				CommitPosition:         i,
+				IsSimpleExpectedPassed: false,
+				Hour:                   time.Unix(int64(i*3600), 0),
 				Details: VerdictDetails{
 					IsExonerated: false,
 					Runs: []Run{
 						{
-							ExpectedResultCount:   1,
-							UnexpectedResultCount: 2,
-							IsDuplicate:           false,
+							ExpectedPassedResultCount:   1,
+							UnexpectedFailedResultCount: 2,
+							IsDuplicate:                 false,
 						},
 						{
-							ExpectedResultCount:   1,
-							UnexpectedResultCount: 2,
-							IsDuplicate:           false,
+							ExpectedPassedResultCount:   1,
+							UnexpectedFailedResultCount: 2,
+							IsDuplicate:                 false,
 						},
 						{
-							ExpectedResultCount:   1,
-							UnexpectedResultCount: 2,
-							IsDuplicate:           false,
+							ExpectedPassedResultCount:   1,
+							UnexpectedFailedResultCount: 2,
+							IsDuplicate:                 false,
 						},
 					},
 				},
@@ -378,8 +390,8 @@ func TestInputBuffer(t *testing.T) {
 
 func createTestVerdict(pos int, hour int) PositionVerdict {
 	return PositionVerdict{
-		CommitPosition:   pos,
-		IsSimpleExpected: true,
-		Hour:             time.Unix(int64(3600*hour), 0),
+		CommitPosition:         pos,
+		IsSimpleExpectedPassed: true,
+		Hour:                   time.Unix(int64(3600*hour), 0),
 	}
 }

@@ -154,7 +154,7 @@ func toInputBufferProto(history inputbuffer.History) *pb.InputBuffer {
 			Hour:           timestamppb.New(verdict.Hour),
 			Runs:           []*pb.PositionVerdict_Run{},
 		}
-		if verdict.IsSimpleExpected {
+		if verdict.IsSimpleExpectedPassed {
 			pv.Runs = []*pb.PositionVerdict_Run{
 				{
 					ExpectedResultCount: 1,

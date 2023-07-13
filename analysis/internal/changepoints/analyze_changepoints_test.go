@@ -275,8 +275,9 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 				Results: []*rdbpb.TestResultBundle{
 					{
 						Result: &rdbpb.TestResult{
-							Name:   "invocations/abc/tests/xyz",
-							Status: rdbpb.TestStatus_PASS,
+							Name:     "invocations/abc/tests/xyz",
+							Status:   rdbpb.TestStatus_PASS,
+							Expected: true,
 						},
 					},
 				},
@@ -294,8 +295,54 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 				Results: []*rdbpb.TestResultBundle{
 					{
 						Result: &rdbpb.TestResult{
+							Name:     "invocations/def/tests/xyz",
+							Status:   rdbpb.TestStatus_PASS,
+							Expected: true,
+						},
+					},
+					{
+						Result: &rdbpb.TestResult{
+							Name:     "invocations/def/tests/xyz",
+							Status:   rdbpb.TestStatus_FAIL,
+							Expected: true,
+						},
+					},
+					{
+						Result: &rdbpb.TestResult{
+							Name:     "invocations/def/tests/xyz",
+							Status:   rdbpb.TestStatus_CRASH,
+							Expected: true,
+						},
+					},
+					{
+						Result: &rdbpb.TestResult{
+							Name:     "invocations/def/tests/xyz",
+							Status:   rdbpb.TestStatus_ABORT,
+							Expected: true,
+						},
+					},
+					{
+						Result: &rdbpb.TestResult{
+							Name:   "invocations/def/tests/xyz",
+							Status: rdbpb.TestStatus_PASS,
+						},
+					},
+					{
+						Result: &rdbpb.TestResult{
+							Name:   "invocations/def/tests/xyz",
+							Status: rdbpb.TestStatus_FAIL,
+						},
+					},
+					{
+						Result: &rdbpb.TestResult{
 							Name:   "invocations/def/tests/xyz",
 							Status: rdbpb.TestStatus_CRASH,
+						},
+					},
+					{
+						Result: &rdbpb.TestResult{
+							Name:   "invocations/def/tests/xyz",
+							Status: rdbpb.TestStatus_ABORT,
 						},
 					},
 				},
@@ -351,9 +398,9 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 				HotBuffer: inputbuffer.History{
 					Verdicts: []inputbuffer.PositionVerdict{
 						{
-							CommitPosition:   10,
-							IsSimpleExpected: true,
-							Hour:             payload.PartitionTime.AsTime(),
+							CommitPosition:         10,
+							IsSimpleExpectedPassed: true,
+							Hour:                   payload.PartitionTime.AsTime(),
 						},
 					},
 				},
@@ -389,14 +436,21 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 				HotBuffer: inputbuffer.History{
 					Verdicts: []inputbuffer.PositionVerdict{
 						{
-							CommitPosition:   10,
-							IsSimpleExpected: false,
-							Hour:             payload.PartitionTime.AsTime(),
+							CommitPosition:         10,
+							IsSimpleExpectedPassed: false,
+							Hour:                   payload.PartitionTime.AsTime(),
 							Details: inputbuffer.VerdictDetails{
 								IsExonerated: false,
 								Runs: []inputbuffer.Run{
 									{
-										UnexpectedResultCount: 1,
+										ExpectedPassedResultCount:    1,
+										ExpectedFailedResultCount:    1,
+										ExpectedCrashedResultCount:   1,
+										ExpectedAbortedResultCount:   1,
+										UnexpectedPassedResultCount:  1,
+										UnexpectedFailedResultCount:  1,
+										UnexpectedCrashedResultCount: 1,
+										UnexpectedAbortedResultCount: 1,
 									},
 								},
 							},
@@ -688,8 +742,8 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 				HotBuffer: inputbuffer.History{
 					Verdicts: []inputbuffer.PositionVerdict{
 						{
-							CommitPosition:   1,
-							IsSimpleExpected: true,
+							CommitPosition:         1,
+							IsSimpleExpectedPassed: true,
 						},
 					},
 				},
@@ -771,13 +825,13 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 				HotBuffer: inputbuffer.History{
 					Verdicts: []inputbuffer.PositionVerdict{
 						{
-							CommitPosition:   1,
-							IsSimpleExpected: true,
+							CommitPosition:         1,
+							IsSimpleExpectedPassed: true,
 						},
 						{
-							CommitPosition:   10,
-							IsSimpleExpected: true,
-							Hour:             payload.PartitionTime.AsTime(),
+							CommitPosition:         10,
+							IsSimpleExpectedPassed: true,
+							Hour:                   payload.PartitionTime.AsTime(),
 						},
 					},
 				},
