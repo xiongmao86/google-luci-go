@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525eb2b5_15ec2a5e",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-13T21:38:58Z",
+      "side": 1,
+      "message": "```suggestion\n  // Note: For content field, the client should always pass \"content\" to get\n  // the content. Populating \"raw_content\" or \"signed_url\" is a pure server\n  // side decision based on the size of the config. Therefore, explicitly\n  // passing one of \"raw_content\" or \"signed_url\" may cause unexpected\n  // behavior. For example, \"raw_content\" is passed and the content is large\n  // and supposed to return by signed_url field, the client would get an\n  // empty \"raw_content\".\n```\n\nI think this is more than just a recommendation because I can\u0027t not imagine any use case where \"raw_content\" or \"signed_url\" will be passed. So I rewrote with the emphasize on client should ALWAYS pass \"content\" to get the content back. Please accept if that lgty",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "5f5a75150e04370dc251e02da3f9ca22afbf6bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

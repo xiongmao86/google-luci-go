@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aaa8102_797fe381",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-13T21:38:58Z",
+      "side": 1,
+      "message": "Chatted offline. We agreed to set a limit to total content bytes that a single GetProjectConfigsResponse can hold and return errors if more data needs to be returned. Also will file a bug and add a TODO to address it later.",
+      "parentUuid": "0ce518d4_d2921025",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "01670cc68a5ec737a7fb9c8654a79062d404aa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05fae840_729f0e97",
