@@ -22,6 +22,30 @@
       },
       "revId": "fd641a662ad48d0795071f10f098a88302e6c676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8155d19b_0bcc44f9",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-13T21:29:17Z",
+      "side": 1,
+      "message": "Changed to ConfigGroup. \"ProjectConfigGroup\" is a bit lengthy.",
+      "parentUuid": "485f0ebc_e0d82d71",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 23
+      },
+      "revId": "fd641a662ad48d0795071f10f098a88302e6c676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
