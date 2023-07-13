@@ -670,7 +670,7 @@ func verifyTestVariantAnalysis(ctx context.Context, partitionTime time.Time, cli
 							IsExonerated: true,
 							Runs: []inputbuffer.Run{
 								{
-									UnexpectedResultCount: 1,
+									UnexpectedFailedResultCount: 1,
 								},
 							},
 						},

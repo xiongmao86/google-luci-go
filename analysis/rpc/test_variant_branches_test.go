@@ -147,9 +147,9 @@ func TestTestVariantAnalysesServer(t *testing.T) {
 					HotBuffer: inputbuffer.History{
 						Verdicts: []inputbuffer.PositionVerdict{
 							{
-								CommitPosition:   20,
-								IsSimpleExpected: true,
-								Hour:             time.Unix(3600, 0),
+								CommitPosition:         20,
+								IsSimpleExpectedPassed: true,
+								Hour:                   time.Unix(3600, 0),
 							},
 						},
 					},
@@ -162,13 +162,17 @@ func TestTestVariantAnalysesServer(t *testing.T) {
 									IsExonerated: true,
 									Runs: []inputbuffer.Run{
 										{
-											ExpectedResultCount:   3,
-											UnexpectedResultCount: 4,
-											IsDuplicate:           true,
+											ExpectedPassedResultCount:    1,
+											ExpectedFailedResultCount:    2,
+											UnexpectedCrashedResultCount: 3,
+											UnexpectedAbortedResultCount: 4,
+											IsDuplicate:                  true,
 										},
 										{
-											ExpectedResultCount:   2,
-											UnexpectedResultCount: 1,
+											ExpectedCrashedResultCount:   5,
+											ExpectedAbortedResultCount:   6,
+											UnexpectedPassedResultCount:  7,
+											UnexpectedAbortedResultCount: 8,
 										},
 									},
 								},
@@ -258,7 +262,7 @@ func TestTestVariantAnalysesServer(t *testing.T) {
 							Hour:           timestamppb.New(time.Unix(3600, 0)),
 							Runs: []*pb.PositionVerdict_Run{
 								{
-									ExpectedResultCount: 1,
+									ExpectedPassedResultCount: 1,
 								},
 							},
 						},
@@ -273,13 +277,17 @@ func TestTestVariantAnalysesServer(t *testing.T) {
 							IsExonerated:   true,
 							Runs: []*pb.PositionVerdict_Run{
 								{
-									ExpectedResultCount:   3,
-									UnexpectedResultCount: 4,
-									IsDuplicate:           true,
+									ExpectedPassedResultCount:    1,
+									ExpectedFailedResultCount:    2,
+									UnexpectedCrashedResultCount: 3,
+									UnexpectedAbortedResultCount: 4,
+									IsDuplicate:                  true,
 								},
 								{
-									ExpectedResultCount:   2,
-									UnexpectedResultCount: 1,
+									ExpectedCrashedResultCount:   5,
+									ExpectedAbortedResultCount:   6,
+									UnexpectedPassedResultCount:  7,
+									UnexpectedAbortedResultCount: 8,
 								},
 							},
 						},

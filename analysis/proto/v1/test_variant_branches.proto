@@ -151,12 +151,24 @@ message PositionVerdict {
   bool is_exonerated = 3;
 
   message Run {
-    // Number of non-skipped expected results in the run.
-    int64 expected_result_count = 1;
-    // Number of non-skipped unexpected results in the run.
-    int64 unexpected_result_count = 2;
+    // Number of expected passed results in the run.
+    int64 expected_passed_result_count = 1;
+    // Number of expected failed results in the run.
+    int64 expected_failed_result_count = 2;
+    // Number of expected crashed results in the run.
+    int64 expected_crashed_result_count = 3;
+    // Number of expected aborted results in the run.
+    int64 expected_aborted_result_count = 4;
+    // Number of unexpected passed results in the run.
+    int64 unexpected_passed_result_count = 5;
+    // Number of unexpected failed results in the run.
+    int64 unexpected_failed_result_count = 6;
+    // Number of unexpected crashed results in the run.
+    int64 unexpected_crashed_result_count = 7;
+    // Number of unexpected aborted results in the run.
+    int64 unexpected_aborted_result_count = 8;
     // Whether this run is a duplicate run.
-    bool is_duplicate = 3;
+    bool is_duplicate = 9;
   }
   repeated Run runs = 4;
 }
