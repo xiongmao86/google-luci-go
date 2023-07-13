@@ -154,19 +154,25 @@ func toInputBufferProto(history inputbuffer.History) *pb.InputBuffer {
 			Hour:           timestamppb.New(verdict.Hour),
 			Runs:           []*pb.PositionVerdict_Run{},
 		}
-		if verdict.IsSimpleExpected {
+		if verdict.IsSimpleExpectedPassed {
 			pv.Runs = []*pb.PositionVerdict_Run{
 				{
-					ExpectedResultCount: 1,
+					ExpectedPassedResultCount: 1,
 				},
 			}
 		} else {
 			pv.IsExonerated = verdict.Details.IsExonerated
 			for _, r := range verdict.Details.Runs {
 				pv.Runs = append(pv.Runs, &pb.PositionVerdict_Run{
-					ExpectedResultCount:   int64(r.ExpectedResultCount),
-					UnexpectedResultCount: int64(r.UnexpectedResultCount),
-					IsDuplicate:           r.IsDuplicate,
+					ExpectedPassedResultCount:    int64(r.ExpectedPassedResultCount),
+					ExpectedFailedResultCount:    int64(r.ExpectedFailedResultCount),
+					ExpectedCrashedResultCount:   int64(r.ExpectedCrashedResultCount),
+					ExpectedAbortedResultCount:   int64(r.ExpectedAbortedResultCount),
+					UnexpectedPassedResultCount:  int64(r.UnexpectedPassedResultCount),
+					UnexpectedFailedResultCount:  int64(r.UnexpectedFailedResultCount),
+					UnexpectedCrashedResultCount: int64(r.UnexpectedCrashedResultCount),
+					UnexpectedAbortedResultCount: int64(r.UnexpectedAbortedResultCount),
+					IsDuplicate:                  r.IsDuplicate,
 				})
 			}
 		}
