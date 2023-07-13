@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce518d4_d2921025",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-13T21:01:36Z",
+      "side": 1,
+      "message": "\u003e for example 3MiB\n\nThat\u0027s too small. The Py service allow 32MB. In Go, it shouldn\u0027t be less than 32MB as well. Otherwise, this is a regression.  Tens or hundreds more megabytes memory doesn\u0027t cost much. Don\u0027t be that frugal :) \n\n\u003e store everything in GCS. \n\nUsers will have to go to GCS to fetch them while they could get them via directly response. It will cause more delay. It looks bad when users use it in their time sensitive flows. For importer cron job flow, I\u0027m fine to upload to GCS for validation.\n\n\nIn general, it\u0027s more about GetProjectConfigs RPC impl. There are more choices other than using signed urls. For example, we can introduce pagination. \nSince GetProjectConfigs RPC hasn\u0027t supported regex for multi-files, we should be fine right now.",
+      "parentUuid": "230d6aa8_f77f289e",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "01670cc68a5ec737a7fb9c8654a79062d404aa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05fae840_729f0e97",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8ba463_ed34acf8",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-13T21:01:36Z",
+      "side": 1,
+      "message": "Added a comment which should suffice.",
+      "parentUuid": "05fae840_729f0e97",
+      "revId": "01670cc68a5ec737a7fb9c8654a79062d404aa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69871497_d0b89b9c",
@@ -89,6 +131,30 @@
       "writtenOn": "2023-07-13T19:21:02Z",
       "side": 1,
       "message": "nit-nit: can we pass nil instead of initializing an empty map?",
+      "range": {
+        "startLine": 143,
+        "startChar": 107,
+        "endLine": 143,
+        "endChar": 126
+      },
+      "revId": "01670cc68a5ec737a7fb9c8654a79062d404aa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78eb946_2bef3c76",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-13T21:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69871497_d0b89b9c",
       "range": {
         "startLine": 143,
         "startChar": 107,
