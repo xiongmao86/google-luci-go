@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad209f2a_3bf5d006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-14T05:21:35Z",
+      "side": 1,
+      "message": "+yiwzhang@ - here\u0027s a first attempt at the handler and rdb calls. Note that I\u0027ll create the integration to OnSubmitted in a separate change.",
+      "revId": "d842d6b2c8596badde2f7eb2d2435f0ed5b3a36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
