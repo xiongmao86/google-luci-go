@@ -123,7 +123,7 @@ func send(ctx context.Context, env *common.Env, client cvbq.Client, id common.Ru
 }
 
 func makeAttempt(ctx context.Context, r *run.Run, cls []*run.RunCL) (*cvbqpb.Attempt, error) {
-	builds, err := computeAttemptBuilds(ctx, r)
+	builds, err := ComputeAttemptBuilds(ctx, r)
 	if err != nil {
 		return nil, err
 	}
@@ -221,7 +221,7 @@ func attemptStatus(ctx context.Context, r *run.Run) (cvbqpb.AttemptStatus, cvbqp
 	}
 }
 
-func computeAttemptBuilds(ctx context.Context, r *run.Run) ([]*cvbqpb.Build, error) {
+func ComputeAttemptBuilds(ctx context.Context, r *run.Run) ([]*cvbqpb.Build, error) {
 	var ret []*cvbqpb.Build
 	for i, execution := range r.Tryjobs.GetState().GetExecutions() {
 		definition := r.Tryjobs.GetState().GetRequirement().GetDefinitions()[i]
