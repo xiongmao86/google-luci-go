@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354b2cc7_93082a54",
+        "filename": "milo/ui/src/pages/search/search_wrapper/search_wrapper.test.tsxp",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 0,
+      "message": "what is the `.tsxp` extension in the filename?\nIs this just a typo?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "bfe4b94d75c92e53f945065d2a0b6a40a0feaad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

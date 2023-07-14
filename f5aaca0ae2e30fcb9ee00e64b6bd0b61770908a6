@@ -1,0 +1,550 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0110442a_75d828f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "Overall it\u0027s really good. Most of my comments are just nits. Thank you for working on this.\n\nHowever, I have mostly only reviewed each individual file in isolation. Will take another look next week. Would be great if we can avoid large CLs (in the future).",
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88a7dd9_9d2a55c5",
+        "filename": "milo/ui/src/common/api/auth_state/auth_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "doesn\u0027t appear to be used anywhere.",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b8fd4b_09585d64",
+        "filename": "milo/ui/src/common/components/page_meta/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "nit: I thought wrapping this in a `usePageMeta` hook and export the hook is the more standard way? That helps ensuring the context is always provided by the provider defined below. and also allows us to return a nicer error message in case the context is not provided.\n\nBut I could be wrong.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cc2cab_01c8deea",
+        "filename": "milo/ui/src/common/components/page_meta/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "would it be better to use `\u003cSelectedPageContextData | null\u003e` instead of having a default no-op value?\nThat way, the component won\u0027t fail silently if it\u0027s not a descendant of the context provider.",
+      "range": {
+        "startLine": 26,
+        "startChar": 45,
+        "endLine": 26,
+        "endChar": 68
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a6c88f_94920b70",
+        "filename": "milo/ui/src/common/components/page_meta/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "Add a simple comment so you don\u0027t need to disable the eslint rule.\n`() \u003d\u003e {/* will be initialized by the provider */}`",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33802734_6a128fcc",
+        "filename": "milo/ui/src/common/components/page_meta/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44184a9e_bd39412b",
+        "filename": "milo/ui/src/common/components/page_meta/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "nit: why not Provider?",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa7a0b6_b957c57b",
+        "filename": "milo/ui/src/common/components/page_meta/page_meta.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "Q: out of curiosity, what happens when there are multiple mounted \u003cPageMeta /\u003es?",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28ad27b_df4029ea",
+        "filename": "milo/ui/src/common/constants.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "nit: `S`. Capitalize since it will be displayed in the title.\n\nAlternatively, we can use a UiPage -\u003e display label mapping instead.",
+      "range": {
+        "startLine": 256,
+        "startChar": 27,
+        "endLine": 256,
+        "endChar": 28
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3961304e_36b24e9c",
+        "filename": "milo/ui/src/common/layouts/app_bar/app_details/app_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "nit: luci?",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca93560_7447a393",
+        "filename": "milo/ui/src/common/layouts/app_bar/sign_in/signin.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "remove `@commom/components/signin`",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddd6df8_0acac050",
+        "filename": "milo/ui/src/common/layouts/base.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "nit: keep the comments about why 2 \u003cErrorBoundary /\u003es are needed.",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4886b17_5a0a4b76",
+        "filename": "milo/ui/src/common/layouts/side_bar/sidebar.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "nit: insert empty line",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f46102_d4088a1a",
+        "filename": "milo/ui/src/common/layouts/side_bar/sidebar.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "this rule is disabled by default in tests.",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 76
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a936bc_f017d06a",
+        "filename": "milo/ui/src/common/layouts/side_bar/sidebar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "nit: why is explicit typing needed?\n```\n  const sidebarSections \u003d useMemo(\n    () \u003d\u003e generateSidebarSections(project),\n    [project]\n  );\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 16
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6450c014_649afd94",
+        "filename": "milo/ui/src/pages/search/builder_search/builder_search.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "it\u0027s a bit weird and fragile to share the state with the wrapper by using the same search param key. again, it\u0027s probably easier to share the search box (or nothing at all) instead of sharing the wrapper.",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcbd2d1_ab73725b",
+        "filename": "milo/ui/src/pages/search/search_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "maybe `searchRedirectionLoader`?",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bcaca5b_f790e34e",
+        "filename": "milo/ui/src/pages/search/search_wrapper/search_wrapper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "not longer needed",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc9e257_6a400f87",
+        "filename": "milo/ui/src/pages/search/search_wrapper/search_wrapper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "not longer needed",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33957106_0872b24a",
+        "filename": "milo/ui/src/pages/search/search_wrapper/search_wrapper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "This prop is only used to determine the hint and search delay.\nInstead of passing the page enum, why not just pass in the hint and delay ms directly?\nThis makes it more intuitive and generic.\n\nAlso, I\u0027m not sure how much value is there in sharing a common wrapper.\nYes, both the builder search page and the test search page happens to share a common layout, search debounce strategy, and query param. But that\u0027s mostly because they are split from a single page.\n\nIf we want to be DRY, I think sharing a common search box component would be enough, and more intuitive.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636861c2_f6692618",
+        "filename": "milo/ui/src/pages/search/test_history_search/test_list.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "2023?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dffab9cc_1ba83369",
+        "filename": "milo/ui/src/pages/search/test_history_search/test_list.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "nit: insert empty line",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e0bc92_e5a9d906",
+        "filename": "milo/ui/src/pages/search/test_history_search/test_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "2023?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d620e393_970d1a9a",
+        "filename": "milo/ui/src/pages/search/test_history_search/test_search.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T07:50:20Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "f5aaca0ae2e30fcb9ee00e64b6bd0b61770908a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
