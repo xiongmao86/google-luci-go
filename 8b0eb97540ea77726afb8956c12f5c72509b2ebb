@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "8b0eb97540ea77726afb8956c12f5c72509b2ebb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82437870_36dd4197",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-14T20:39:31Z",
+      "side": 1,
+      "message": "This statement could be removed if changing the `default` statement to `case err !\u003d nil`?",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 103,
+        "endChar": 9
+      },
+      "revId": "8b0eb97540ea77726afb8956c12f5c72509b2ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
