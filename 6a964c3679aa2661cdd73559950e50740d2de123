@@ -26,6 +26,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4da008cf_8c623231",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-14T08:06:45Z",
+      "side": 1,
+      "message": "optional: it might help reduce code duplication, if you refactor this as:\n\n```\ntype ResultCounts struct {\n  PassCount int\n  FailCount\n  CrashCount\n  AbortCount\n}\n\ntype Run struct {\n  Expected ResultCounts\n  Unexpected ResultCounts\n}\n\nfunc (r ResultCounts) Count() int {\n   return r.PassCount + r.FailCount + r.CrashCount + r.AbortCount\n}\n```",
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd2e215_f27fa114",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-14T08:06:45Z",
+      "side": 1,
+      "message": "optional: I think this should be \u0027ExpectedPassCount\u0027, \u0027ExpectedFailCount\u0027 etc. to be grammatically correct, but I wouldn\u0027t waste too much time fixing it if it is hard.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e4cc894_e3503a8d",
         "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
         "patchSetId": 6
@@ -82,6 +122,52 @@
         "startChar": 59,
         "endLine": 599,
         "endChar": 60
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4154b1b3_e8c9228e",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-14T08:06:45Z",
+      "side": 1,
+      "message": "optional: I think this should be \u0027expectedly_passed_results\u0027, i.e. \u0027(un)expectedly_(passed|failed|crashed|aborted)_results\u0027.\n\nBut again, this is super nit-picky, don\u0027t bother fixing if too hard.",
+      "range": {
+        "startLine": 150,
+        "startChar": 10,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aaaa2ab_6736eee2",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-14T08:06:45Z",
+      "side": 1,
+      "message": "optional: I would probably go for the simpler and more gramattical (dropping \u0027_result\u0027 and second \u0027ed\u0027) expected_pass_count. And similiar pattern for cases below.\n\nAlternatively, expectedly_passed_result_count is also grammatically correct but a real mouthful.",
+      "range": {
+        "startLine": 155,
+        "startChar": 10,
+        "endLine": 155,
+        "endChar": 38
       },
       "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
