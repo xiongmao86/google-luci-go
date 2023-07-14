@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ba6d42_9219baf0",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-14T07:57:11Z",
+      "side": 1,
+      "message": "I think this should be: \"IsSimpleExpectedPass\" (remove the last \u0027ed\u0027)",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 28
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e4cc894_e3503a8d",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-14T07:57:11Z",
+      "side": 1,
+      "message": "Should we bump the version here? Might protect us against some unexpected corruption issues if we don\u0027t manage the rollout exactly right.",
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8470c6f0_174f1bc5",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-14T07:57:11Z",
+      "side": 1,
+      "message": "nit: pass",
+      "range": {
+        "startLine": 599,
+        "startChar": 76,
+        "endLine": 599,
+        "endChar": 82
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b956c9_5ea70805",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-14T07:57:11Z",
+      "side": 1,
+      "message": "insert: \u0027a\u0027",
+      "range": {
+        "startLine": 599,
+        "startChar": 59,
+        "endLine": 599,
+        "endChar": 60
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
