@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4db2d5_6200977b",
+        "filename": "config/server/cfgmodule/handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-14T18:52:20Z",
+      "side": 1,
+      "message": "nit: it looks bit weird to check `err \u003d\u003d nil` first. The idiomatic way is to check the err var has some errors first, and when err is nil, return the default happy path result.\n\nhow about:\n```\n\tcase errors.As(err, \u0026vErr):\n\t\treturn vErr.ToValidationResultMsgs(ctx), nil\n\tcase err !\u003d nil:\n\t\treturn []*config.ValidationResult_Message{\n\t\t\t{\n\t\t\t\tPath:     path,\n\t\t\t\tSeverity: config.ValidationResult_ERROR,\n\t\t\t\tText:     err.Error(),\n\t\t\t},\n\t\t}, nil\n\t}\n\treturn nil, nil\n\n```",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 224,
+        "endChar": 16
+      },
+      "revId": "7ced5720c263a68389a9fceb3ad514beb2932c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
