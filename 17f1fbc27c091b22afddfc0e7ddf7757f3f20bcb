@@ -16,6 +16,57 @@
       "message": "Weiwei let\u0027s chat offline about the Q3 redesign. I threw a meeting on the calendar for Monday.",
       "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24682f41_cbf16e6a",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-14T16:57:58Z",
+      "side": 1,
+      "message": "Why are these optional? I would think that is a HealthStatus exists, there would at least be a score and maybe a healthMetrics object?\n\nThe reasoning here is because it\u0027s already health? for builder metadata, so health?.healthScore? seems redundant.\n\nAlso consider naming these score and metrics, since it\u0027s already HealthStatus",
+      "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056fec42_036b5cb5",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-14T16:57:58Z",
+      "side": 1,
+      "message": "Might be wrong here, but props are usually specific to the component, so I would do something like:\n\n```\nexport function BuilderHealthIndicator({healthStatus: HealthStatus}) {\n```\nor\n```\ntype BuilderHealthIndicatorProps {\n  healthStatus: HealthStatus\n}\nexport function BuilderHealthIndicator(props: BuilderHealthIndicatorProps) {\n```\nmostly because you might want to send more props to this component, but not have to modify HealthStatus.",
+      "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640420ea_438239b8",
+        "filename": "milo/ui/src/pages/builder_page/builder_id_bar.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-14T16:57:58Z",
+      "side": 1,
+      "message": "`readonly health?: HealthStatus` is the more canonical way to do this I think.",
+      "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
