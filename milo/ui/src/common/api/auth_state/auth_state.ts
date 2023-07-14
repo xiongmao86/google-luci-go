@@ -36,6 +36,8 @@ export interface AuthState {
   readonly idTokenExpiry?: number;
 }
 
+export type AccessToken = Pick<AuthState, 'accessToken'>;
+
 const AUTH_STATE_KEY = 'auth-state-v2';
 
 // In-memory cache. Can be used to access the cache synchronously.

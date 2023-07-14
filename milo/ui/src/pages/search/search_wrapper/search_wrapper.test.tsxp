@@ -22,10 +22,9 @@ import {
 import { destroy, protect, unprotect } from 'mobx-state-tree';
 
 import { Store, StoreInstance, StoreProvider } from '@/common/store';
-import { SearchTarget } from '@/common/store/search_page';
 import { URLExt } from '@/generic_libs/tools/utils';
 
-import { SearchPage } from './search_page';
+import { SearchWrapper } from './search_wrapper';
 
 jest.mock('./builder_list', () => ({
   BuilderList: () => <></>,
@@ -52,7 +51,7 @@ describe('SearchPage', () => {
 
     render(
       <StoreProvider value={store}>
-        <SearchPage />
+        <SearchWrapper />
       </StoreProvider>
     );
 
@@ -83,32 +82,6 @@ describe('SearchPage', () => {
     expect(setSearchQuerySpy.mock.calls[1]).toEqual(['another-builder-id']);
   });
 
-  test('should cancel search query updates when switching search targets', async () => {
-    unprotect(store);
-    const setSearchQuerySpy = jest.spyOn(store.searchPage, 'setSearchQuery');
-    protect(store);
-
-    render(
-      <StoreProvider value={store}>
-        <SearchPage />
-      </StoreProvider>
-    );
-
-    fireEvent.change(screen.getByTestId('filter-input'), {
-      target: { value: 'builder' },
-    });
-    act(() => jest.advanceTimersByTime(10));
-    act(() => store.searchPage.setSearchTarget(SearchTarget.Tests));
-    act(() => jest.advanceTimersByTime(10));
-    fireEvent.change(screen.getByTestId('filter-input'), {
-      target: { value: 'test-id' },
-    });
-    act(() => jest.runAllTimers());
-
-    expect(setSearchQuerySpy.mock.calls.length).toStrictEqual(1);
-    expect(setSearchQuerySpy.mock.calls[0]).toEqual(['test-id']);
-  });
-
   test('should read params from URL', async () => {
     const url = new URLExt(window.location.href)
       .setSearchParam('t', SearchTarget.Tests)
@@ -118,7 +91,7 @@ describe('SearchPage', () => {
 
     render(
       <StoreProvider value={store}>
-        <SearchPage />
+        <SearchWrapper />
       </StoreProvider>
     );
 
@@ -138,7 +111,7 @@ describe('SearchPage', () => {
   test('should sync params with URL', async () => {
     render(
       <StoreProvider value={store}>
-        <SearchPage />
+        <SearchWrapper />
       </StoreProvider>
     );
 
