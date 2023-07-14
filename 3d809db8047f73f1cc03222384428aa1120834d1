@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "188f1579_108a4331",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-14T00:24:22Z",
+      "side": 1,
+      "message": "modified the tests to test rendered content rather than query calls.",
+      "parentUuid": "f36687c1_58af0ffa",
+      "revId": "3d809db8047f73f1cc03222384428aa1120834d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fc37ae5_8a27c308",
