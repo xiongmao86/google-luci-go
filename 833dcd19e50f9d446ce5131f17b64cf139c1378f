@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1de941_c91b3406",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-07-17T03:38:03Z",
+      "side": 1,
+      "message": "Yes, I meant to delete that but managed to miss it in the end.\n\nThis change would have introduced that limit there anyway, so there is no reason not to get rid of the function.  As you say, that limit is unlikely to be hit with exonerations only, but even if it is, it is a separate issue we will need to observe and solve independently.",
+      "parentUuid": "4bbd68f0_549571e2",
+      "revId": "833dcd19e50f9d446ce5131f17b64cf139c1378f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df23bafa_85079f1c",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-17T03:14:09Z",
       "side": 1,
       "message": "nit: annotate so we know where the error is coming from? (ditto below)",
+      "range": {
+        "startLine": 826,
+        "startChar": 17,
+        "endLine": 826,
+        "endChar": 20
+      },
+      "revId": "833dcd19e50f9d446ce5131f17b64cf139c1378f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4098a8_9c6932f8",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-07-17T03:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df23bafa_85079f1c",
       "range": {
         "startLine": 826,
         "startChar": 17,
