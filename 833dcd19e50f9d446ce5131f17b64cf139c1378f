@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bbd68f0_549571e2",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-17T03:14:09Z",
+      "side": 1,
+      "message": "As the implementation of this is now the same as Reachable(...), delete this method?\n\nThe only place I have found where there would be a semantic change is here:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/bqexporter/test_result_row.go;l\u003d243?q\u003dReachableWithoutLimit\n\nWhere previously no limit would be enforced, and now a 20k limit would apply. But as it is on the set of invocations with exonerations, maybe it is okay?",
+      "revId": "833dcd19e50f9d446ce5131f17b64cf139c1378f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df23bafa_85079f1c",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-17T03:14:09Z",
+      "side": 1,
+      "message": "nit: annotate so we know where the error is coming from? (ditto below)",
+      "range": {
+        "startLine": 826,
+        "startChar": 17,
+        "endLine": 826,
+        "endChar": 20
+      },
+      "revId": "833dcd19e50f9d446ce5131f17b64cf139c1378f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
