@@ -16,6 +16,24 @@
       "message": "```suggestion\n\t_, err :\u003d toConfigMask(req.GetFields())\n```\n\nFor consistency.",
       "revId": "e70ee093061b48d2b37331bd2589bef580f91339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5090177_2f5f9041",
+        "filename": "config_service/rpc/get_project_configs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-17T20:46:08Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "fef34315_6395419a",
+      "revId": "e70ee093061b48d2b37331bd2589bef580f91339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
