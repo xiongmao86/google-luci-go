@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed6c888_2d4eb1df",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-17T18:43:43Z",
+      "side": 1,
+      "message": "Because grpc servers omit json keys to save cycles and we\u0027re not using real grpc bindings here, just like in Riley\u0027s CLs.",
+      "parentUuid": "24682f41_cbf16e6a",
+      "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "056fec42_036b5cb5",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2ceab1_58457d09",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-17T18:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "056fec42_036b5cb5",
+      "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "640420ea_438239b8",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-07-14T16:57:58Z",
       "side": 1,
       "message": "`readonly health?: HealthStatus` is the more canonical way to do this I think.",
+      "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a408153_e1619e3c",
+        "filename": "milo/ui/src/pages/builder_page/builder_id_bar.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-17T18:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "640420ea_438239b8",
       "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
