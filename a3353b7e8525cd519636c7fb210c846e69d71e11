@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9eba34b_b7a87ec0",
+        "filename": "server/encryptedcookies/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-18T19:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b6b0a05_68bcf646",
+      "range": {
+        "startLine": 121,
+        "startChar": 59,
+        "endLine": 121,
+        "endChar": 65
+      },
+      "revId": "a3353b7e8525cd519636c7fb210c846e69d71e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ff01d17_6d55667a",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea062afa_274284eb",
+        "filename": "server/encryptedcookies/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-18T19:34:51Z",
+      "side": 1,
+      "message": "I disagree with this philosophy. If you start tinkering by changing defaults you should understand what you are doing and deal with consequences. It is impossible to make everything foolproof in software development.\n\nhttps://i.kym-cdn.com/photos/images/newsfeed/001/342/616/3ba.jpg\n\nIf you insist, I\u0027d rather remove this configurability completely and hardcode the default value.",
+      "parentUuid": "6ff01d17_6d55667a",
+      "revId": "a3353b7e8525cd519636c7fb210c846e69d71e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a61c3e89_41937081",
         "filename": "server/encryptedcookies/session/datastore/impl.go",
         "patchSetId": 1
@@ -54,6 +96,24 @@
       "writtenOn": "2023-07-18T19:27:43Z",
       "side": 1,
       "message": "Consider the case where someone sets this to 1y and then sets it back to 14 days... will we have orphaned a bunch of sessions?",
+      "revId": "a3353b7e8525cd519636c7fb210c846e69d71e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f339f3da_26634713",
+        "filename": "server/encryptedcookies/session/datastore/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-18T19:34:51Z",
+      "side": 1,
+      "message": "Yes, but only sessions that are touched while it was set to 1y and which were never touched again once the expiration was set back to 14 days.\n\n\"Touched\" \u003d used for login.",
+      "parentUuid": "a61c3e89_41937081",
       "revId": "a3353b7e8525cd519636c7fb210c846e69d71e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
