@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d1d6ec_8603b17b",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T23:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ba6d42_9219baf0",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 28
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4da008cf_8c623231",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-07-14T08:06:45Z",
       "side": 1,
       "message": "optional: it might help reduce code duplication, if you refactor this as:\n\n```\ntype ResultCounts struct {\n  PassCount int\n  FailCount\n  CrashCount\n  AbortCount\n}\n\ntype Run struct {\n  Expected ResultCounts\n  Unexpected ResultCounts\n}\n\nfunc (r ResultCounts) Count() int {\n   return r.PassCount + r.FailCount + r.CrashCount + r.AbortCount\n}\n```",
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3667c67_739a59c4",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T23:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4da008cf_8c623231",
       "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99234ffb_749ea7d7",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T23:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76af7574_3cc97ca4",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e4cc894_e3503a8d",
@@ -101,6 +167,24 @@
       "writtenOn": "2023-07-14T07:57:11Z",
       "side": 1,
       "message": "Should we bump the version here? Might protect us against some unexpected corruption issues if we don\u0027t manage the rollout exactly right.",
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0775c02f_0bf9cf16",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T23:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e4cc894_e3503a8d",
       "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +235,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "712aaad4_e3fbb7c6",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T23:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b956c9_5ea70805",
+      "range": {
+        "startLine": 599,
+        "startChar": 59,
+        "endLine": 599,
+        "endChar": 60
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b607cf46_77905e7f",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T23:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8470c6f0_174f1bc5",
+      "range": {
+        "startLine": 599,
+        "startChar": 76,
+        "endLine": 599,
+        "endChar": 82
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4154b1b3_e8c9228e",
@@ -174,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ab07ff_2e7b6144",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T23:38:43Z",
+      "side": 1,
+      "message": "I\u0027m keeping them as-is for now, because it\u0027s just used internally, and also it was quite lengthy to read when I append a \"ly\" at the end.",
+      "parentUuid": "4154b1b3_e8c9228e",
+      "range": {
+        "startLine": 150,
+        "startChar": 10,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aaaa2ab_6736eee2",
@@ -187,6 +343,30 @@
       "writtenOn": "2023-07-14T08:06:45Z",
       "side": 1,
       "message": "optional: I would probably go for the simpler and more gramattical (dropping \u0027_result\u0027 and second \u0027ed\u0027) expected_pass_count. And similiar pattern for cases below.\n\nAlternatively, expectedly_passed_result_count is also grammatically correct but a real mouthful.",
+      "range": {
+        "startLine": 155,
+        "startChar": 10,
+        "endLine": 155,
+        "endChar": 38
+      },
+      "revId": "6a964c3679aa2661cdd73559950e50740d2de123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c8e211_d007644c",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T23:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aaaa2ab_6736eee2",
       "range": {
         "startLine": 155,
         "startChar": 10,
