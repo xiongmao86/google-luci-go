@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "754eab2b_c4b974e1",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-18T06:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295c04dc_64083f87",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "574cfbd5_021ae5c9",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "939599a7_9c9b38f0",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-18T06:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "574cfbd5_021ae5c9",
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7317636_aaa86e32",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-07-18T05:37:12Z",
       "side": 1,
       "message": "Nits: Same as above",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e721ea_d5245b42",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-18T06:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7317636_aaa86e32",
       "range": {
         "startLine": 74,
         "startChar": 9,
@@ -117,6 +183,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93add0d4_11e6449e",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-18T06:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80734fd2_fc7a4e1a",
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c7d483_0424693b",
@@ -140,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee75bcd_018449ed",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-18T06:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64c7d483_0424693b",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 110,
+        "endChar": 24
+      },
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a8161e3_8f68c59e",
@@ -153,6 +261,24 @@
       "writtenOn": "2023-07-18T05:37:12Z",
       "side": 1,
       "message": "May be mention that it is from 0-1?",
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2812097_fc5c239a",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-18T06:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a8161e3_8f68c59e",
       "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
