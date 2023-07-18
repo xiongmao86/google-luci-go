@@ -16,6 +16,8 @@ syntax = "proto3";
 
 package proto;
 
+import "go.chromium.org/luci/bisection/proto/v1/common.proto";
+
 option go_package = "go.chromium.org/luci/bisection/task/proto";
 
 // Payload of the FailedBuildIngestionTask task.
@@ -47,4 +49,67 @@ message CulpritVerificationTask {
   int64 suspect_id = 2;
   // The encoded datastore key of suspect parent
   string parent_key = 3;
+}
+
+// Represents a function Variant -> bool.
+message VariantPredicate {
+  oneof predicate {
+    // A variant's key-value pairs must contain those in this one.
+    luci.bisection.v1.Variant contains = 1;
+  } 
+}
+
+// Payload for test failure detection. 
+message TestFailureDetectionTask {
+  // The project to select test failures from.
+  string project_id = 1;
+
+  // Test variants must satisfy this predicate.
+  VariantPredicate variant_predicate = 2;
+}
+
+// Payload for test failure bisection. 
+message TestFailureBisectionTask {
+  // All test failures must have the same projectID
+  string project_id = 1;
+ 
+  message TestVariant {
+    // Test ID of the test.
+    string test_id = 1;
+    // Variant hash of the test variant.
+    string variant_hash = 2;
+    // The variant itself.
+    luci.bisection.v1.Variant variant = 3;
+  }
+  // The test failures to bisect. The first one is “primary” and will be used
+  // to as the test for the bisection process.
+  // It is possible that some test failures may get “diverged” during the bisection
+  // in which case they will get ignored. Test variants in the list have to use the
+  // same builder. 
+  repeated TestVariant test_variants = 2;
+
+  // Ref and ref hash should be the same for all test failures.
+  // Hash of the source branch, as 16 lowercase hexadecimal characters.
+  string ref_hash = 3;
+
+   // The branch in source control. 
+  luci.bisection.v1.SourceRef ref = 4;
+
+  // All test failures being bisected together should have the same regression range.
+  TestFailureRegressionRange regression_range = 5;
+
+  // Priority of the bisection.
+  // Always set to 160 for now. More value can be introduced if needed.    
+  int64 priority = 6;
+}
+
+message TestFailureRegressionRange {
+  // Start position of the regression range.
+  int64 start_position = 1;
+  // End position of the regression range.
+  int64 end_position = 2;
+  // Expected failure rate for start_position.
+  float start_position_failure_rate = 3;
+  // Expected failure rate for end_position.
+  float end_position_failure_rate = 4;
 }
