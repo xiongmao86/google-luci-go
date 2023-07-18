@@ -39,6 +39,30 @@
       },
       "revId": "46fb33ece4ede4b449eff60fe83ac04ec31e2935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb4d4bb_36770bc8",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-18T17:09:07Z",
+      "side": 1,
+      "message": "Actually, I think I may go through the `rbe` docs again bc if you complete a `Lease` with a bot then you would end up with a result. Or the `Reservation` should expire? I\u0027m very confused.",
+      "parentUuid": "c02d4053_da86980a",
+      "range": {
+        "startLine": 241,
+        "startChar": 51,
+        "endLine": 241,
+        "endChar": 79
+      },
+      "revId": "46fb33ece4ede4b449eff60fe83ac04ec31e2935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
