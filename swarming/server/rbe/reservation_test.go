@@ -228,6 +228,52 @@ func TestReservationServer(t *testing.T) {
 			})
 			So(transient.Tag.In(err), ShouldBeTrue)
 		})
+
+		Convey("ExpireSliceBasedOnReservation", func() {
+			Convey("Fetch error", func() {
+
+			})
+
+			Convey("Still pending", func() {
+
+			})
+
+			Convey("Successful", func() {
+
+			})
+
+			Convey("Expired", func() {
+
+			})
+
+			Convey("No resources", func() {
+
+			})
+
+			Convey("Bot internal error", func() {
+
+			})
+
+			Convey("Aborted before claimed", func() {
+
+			})
+
+			Convey("Unexpectedly successful reservations", func() {
+
+			})
+
+			Convey("Unexpectedly canceled reservations", func() {
+
+			})
+
+			Convey("Skips already claimed TaskToRun", func() {
+
+			})
+
+			Convey("Skips missing TaskToRun", func() {
+
+			})
+		})
 	})
 }
 
