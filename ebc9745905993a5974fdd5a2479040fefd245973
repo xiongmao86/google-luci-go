@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec5a5e43_b4ab33b8",
+        "filename": "cv/internal/tryjob/update/updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-18T23:17:02Z",
+      "side": 1,
+      "message": "I suspect it is because on the function is early returned on L175 in updater.go because the code doesn\u0027t recognize the change in resultDB data as a change that should update the internal record. However, if you adopt my previous suggestion. I think the issue will be fixed automatically.",
+      "parentUuid": "0d7acf62_c7117c18",
+      "range": {
+        "startLine": 258,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 44
+      },
+      "revId": "ebc9745905993a5974fdd5a2479040fefd245973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "318f073d_6ffe7693",
         "filename": "cv/internal/tryjob/update/updater_test.go",
         "patchSetId": 1
