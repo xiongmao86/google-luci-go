@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "066f91c1_e4f4d101",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-18T23:11:34Z",
+      "side": 1,
+      "message": "I think [tryjob.Result](hhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/storage.proto;l\u003d138;drc\u003de240372a4e907fc379e925b855da66c1d46fb061) is what we use as a container hold result of the tryjob (including any data from buildbucket build). Therefore, I think it would be great if the resultDB is part of that. I\u0027d consider to add an infra field [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/storage.proto;l\u003d188-195;drc\u003de240372a4e907fc379e925b855da66c1d46fb061) which is where we store all buildbucket related data. Therefore, we could just copy build.infra over just like how we copy the status, summary_markdown and etc. That way, you don\u0027t need to change the method signature to explicitly include ResultDB which requires you to touch a lot of pieces.\n\nAlso, since we only need resultDB here. Instead of copying the whole thing in build infra, we only copy the resultDB portion with the rest of the data filtered out as long as we make it very clear in the documentation that only the resultDB portion of infra data is populated.",
+      "range": {
+        "startLine": 62,
+        "startChar": 119,
+        "endLine": 62,
+        "endChar": 134
+      },
+      "revId": "ebc9745905993a5974fdd5a2479040fefd245973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d7acf62_c7117c18",
         "filename": "cv/internal/tryjob/update/updater_test.go",
         "patchSetId": 1
