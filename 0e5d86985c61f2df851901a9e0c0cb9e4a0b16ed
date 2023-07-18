@@ -101,6 +101,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80734fd2_fc7a4e1a",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T05:58:56Z",
+      "side": 1,
+      "message": "The 99% confidence interval are inclusive I think.\n\nWe can choose one to go forward, because they are interchangeable (e.g. start_inclusive \u003d start_exclusive + 1, end_inclusive \u003d end_exclusive - 1). But we should be clear about what we choose here.",
+      "parentUuid": "d03158bf_9dcb7623",
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64c7d483_0424693b",
         "filename": "bisection/task/proto/task.proto",
         "patchSetId": 8
