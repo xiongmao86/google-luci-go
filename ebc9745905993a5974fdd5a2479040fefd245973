@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1514c8a_1d165b10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-18T18:36:02Z",
+      "side": 1,
+      "message": "+yiwzhang@ - ptal, thanks!",
+      "revId": "ebc9745905993a5974fdd5a2479040fefd245973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7acf62_c7117c18",
+        "filename": "cv/internal/tryjob/update/updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-18T18:36:02Z",
+      "side": 1,
+      "message": "+yiwzhang@, do you have any insight into why this check seems to fail? From the logic the in conditionallyUpdate call [1] I think it should still send a notification here.",
+      "range": {
+        "startLine": 258,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 44
+      },
+      "revId": "ebc9745905993a5974fdd5a2479040fefd245973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318f073d_6ffe7693",
+        "filename": "cv/internal/tryjob/update/updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-18T18:36:02Z",
+      "side": 1,
+      "message": "+yiwzhang@ - Same with here too actually.",
+      "range": {
+        "startLine": 500,
+        "startChar": 2,
+        "endLine": 500,
+        "endChar": 44
+      },
+      "revId": "ebc9745905993a5974fdd5a2479040fefd245973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
