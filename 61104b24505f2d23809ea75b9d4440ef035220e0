@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18dcc020_2ea376a7",
+        "filename": "server/cmd/encryptedcookies-session-backfill/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-18T21:52:22Z",
+      "side": 1,
+      "message": "I\u0027m very good with naming things 😎",
+      "range": {
+        "startLine": 15,
+        "startChar": 14,
+        "endLine": 15,
+        "endChar": 47
+      },
+      "revId": "61104b24505f2d23809ea75b9d4440ef035220e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
