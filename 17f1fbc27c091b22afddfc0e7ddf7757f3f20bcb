@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66b2d0ce_4eefa0a5",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-18T00:20:13Z",
+      "side": 1,
+      "message": "\u003e What does omitting json keys have to do with this\n\nThis prop comes from an api response from a golang grpc server.",
+      "parentUuid": "54ae698e_ce833041",
+      "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "056fec42_036b5cb5",
         "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
         "patchSetId": 8
