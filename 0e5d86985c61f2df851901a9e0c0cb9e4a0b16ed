@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295c04dc_64083f87",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T05:37:12Z",
+      "side": 1,
+      "message": "Nits: I think \"project\" is a more used term than \"project_id\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574cfbd5_021ae5c9",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T05:37:12Z",
+      "side": 1,
+      "message": "Nits: Perhaps an example here will make it easier to understand.",
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7317636_aaa86e32",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T05:37:12Z",
+      "side": 1,
+      "message": "Nits: Same as above",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21599d72_78f691e4",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T05:37:12Z",
+      "side": 1,
+      "message": "May be mention that it is inclusively?",
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c7d483_0424693b",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T05:37:12Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 110,
+        "endChar": 24
+      },
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8161e3_8f68c59e",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-18T05:37:12Z",
+      "side": 1,
+      "message": "May be mention that it is from 0-1?",
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
