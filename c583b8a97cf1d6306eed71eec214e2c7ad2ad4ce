@@ -52,6 +52,24 @@
       "parentUuid": "9ab0860a_f294ca2b",
       "revId": "c583b8a97cf1d6306eed71eec214e2c7ad2ad4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe9f312_c32b4536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-18T21:30:42Z",
+      "side": 1,
+      "message": "Example using `UseProtoNames: true`. Also tested the other affected routes and they seem to be working fine. \n\n```\n{\n  \"task_id\": \"6364abb977cb3e10\",\n  \"expiration_secs\": 21600,\n  \"name\": \"bb-8775744655154826049-infra/ci/build-proto-linux-95605\",\n  \"priority\": 30,\n  ....\n}\n```",
+      "parentUuid": "eec9dbb7_6cfabebd",
+      "revId": "c583b8a97cf1d6306eed71eec214e2c7ad2ad4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
