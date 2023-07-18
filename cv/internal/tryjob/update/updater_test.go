@@ -51,6 +51,7 @@ func (n *mockRMNotifier) NotifyTryjobsUpdated(ctx context.Context, run common.Ru
 type returnValues struct {
 	s   tryjob.Status
 	r   *tryjob.Result
+	rdb tryjob.ResultDB
 	err error
 }
 
@@ -58,23 +59,23 @@ type mockBackend struct {
 	returns []*returnValues
 }
 
-func (b *mockBackend) Fetch(ctx context.Context, luciProject string, eid tryjob.ExternalID) (tryjob.Status, *tryjob.Result, error) {
+func (b *mockBackend) Fetch(ctx context.Context, luciProject string, eid tryjob.ExternalID) (tryjob.Status, *tryjob.Result, tryjob.ResultDB, error) {
 	var ret *returnValues
 	switch len(b.returns) {
 	case 0:
-		return 0, nil, nil
+		return 0, nil, tryjob.ResultDB{}, nil
 	case 1:
 		ret = b.returns[0]
 	default:
 		ret = b.returns[0]
 		b.returns = b.returns[1:]
 	}
-	return ret.s, ret.r, ret.err
+	return ret.s, ret.r, ret.rdb, ret.err
 }
 
-func (b *mockBackend) Parse(ctx context.Context, data any) (tryjob.Status, *tryjob.Result, error) {
+func (b *mockBackend) Parse(ctx context.Context, data any) (tryjob.Status, *tryjob.Result, tryjob.ResultDB, error) {
 	ret := data.(*returnValues)
-	return ret.s, ret.r, ret.err
+	return ret.s, ret.r, ret.rdb, ret.err
 }
 
 func (b *mockBackend) Kind() string {
@@ -138,7 +139,7 @@ func TestHandleTask(t *testing.T) {
 			So(err, ShouldBeNil)
 			eid := tj.ExternalID
 			originalEVersion := tj.EVersion
-			mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, nil, nil}}
+			mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, nil, tryjob.ResultDB{}, nil}}
 
 			So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{ExternalId: string(eid)}), ShouldBeNil)
 			So(rn.notifiedRuns, ShouldHaveLength, 0)
@@ -148,7 +149,7 @@ func TestHandleTask(t *testing.T) {
 			So(tj.EVersion, ShouldEqual, originalEVersion)
 		})
 		Convey("succeeds updating", func() {
-			Convey("status and result", func() {
+			Convey("status, result and resultdb", func() {
 				tj, err := makeTryjob(ctx)
 				So(err, ShouldBeNil)
 				r := &run.Run{
@@ -176,7 +177,16 @@ func TestHandleTask(t *testing.T) {
 				}
 				So(datastore.Put(ctx, r), ShouldBeNil)
 				originalEVersion := tj.EVersion
-				mb.returns = []*returnValues{{tryjob.Status_ENDED, &tryjob.Result{Status: tryjob.Result_SUCCEEDED}, nil}}
+				mb.returns = []*returnValues{{
+					tryjob.Status_ENDED,
+					&tryjob.Result{
+						Status: tryjob.Result_SUCCEEDED,
+					},
+					tryjob.ResultDB{
+						Hostname:   "resultdb.host.com",
+						Invocation: "invocations/build:12345",
+					},
+					nil}}
 				Convey("by internal ID", func() {
 					So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{
 						Id: int64(tj.ID),
@@ -205,7 +215,7 @@ func TestHandleTask(t *testing.T) {
 				So(err, ShouldBeNil)
 
 				originalEVersion := tj.EVersion
-				mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, &tryjob.Result{Status: tryjob.Result_UNKNOWN}, nil}}
+				mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, &tryjob.Result{Status: tryjob.Result_UNKNOWN}, tryjob.ResultDB{}, nil}}
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{Id: int64(tj.ID)}), ShouldBeNil)
 				So(rn.notifiedRuns, ShouldHaveLength, 1)
 				So(rn.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
@@ -222,7 +232,7 @@ func TestHandleTask(t *testing.T) {
 				So(err, ShouldBeNil)
 
 				originalEVersion := tj.EVersion
-				mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, nil, nil}}
+				mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, nil, tryjob.ResultDB{}, nil}}
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{Id: int64(tj.ID)}), ShouldBeNil)
 				So(rn.notifiedRuns, ShouldHaveLength, 1)
 				So(rn.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
@@ -231,6 +241,28 @@ func TestHandleTask(t *testing.T) {
 				So(tj.EVersion, ShouldEqual, originalEVersion+1)
 				So(tj.Status, ShouldEqual, tryjob.Status_TRIGGERED)
 				So(tj.Result, ShouldBeNil)
+				So(ct.TSMonStore.GetAll(ctx), ShouldBeEmpty)
+			})
+
+			Convey("resultdb only", func() {
+				tj, err := makeTryjob(ctx)
+				So(err, ShouldBeNil)
+
+				originalEVersion := tj.EVersion
+				rdbMetadata := tryjob.ResultDB{
+					Hostname:   "resultdb.host.com",
+					Invocation: "invocations/build:12345",
+				}
+				mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, nil, rdbMetadata, nil}}
+				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{Id: int64(tj.ID)}), ShouldBeNil)
+				So(rn.notifiedRuns, ShouldHaveLength, 1)
+				So(rn.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
+
+				tj = tj.ExternalID.MustCreateIfNotExists(ctx)
+				So(tj.EVersion, ShouldEqual, originalEVersion+1)
+				So(tj.Status, ShouldEqual, tryjob.Status_TRIGGERED)
+				So(tj.Result.Status, ShouldEqual, tryjob.Result_UNKNOWN)
+				So(tj.ResultDB, ShouldResemble, rdbMetadata)
 				So(ct.TSMonStore.GetAll(ctx), ShouldBeEmpty)
 			})
 
@@ -243,7 +275,7 @@ func TestHandleTask(t *testing.T) {
 					Output: &recipe.Output{
 						Retry: recipe.Output_OUTPUT_RETRY_DENIED,
 					},
-				}, nil}}
+				}, tryjob.ResultDB{}, nil}}
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{Id: int64(tj.ID)}), ShouldBeNil)
 				So(ct.TSMonStore.GetAll(ctx), ShouldBeEmpty)
 			})
@@ -255,20 +287,21 @@ func TestHandleTask(t *testing.T) {
 				tj, err := makeTryjobWithDetails(ctx, buildID, tryjob.Status_PENDING, triggerer, reusers)
 				So(err, ShouldBeNil)
 
-				mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, &tryjob.Result{Status: tryjob.Result_UNKNOWN}, nil}}
+				mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, &tryjob.Result{Status: tryjob.Result_UNKNOWN}, tryjob.ResultDB{}, nil}}
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{Id: int64(tj.ID)}), ShouldBeNil)
 				// Should have called notifier thrice.
 				So(rn.notifiedRuns, ShouldHaveLength, 3)
 				So(rn.notifiedRuns.Equal(common.RunIDs{triggerer, reusers[0], reusers[1]}), ShouldBeTrue)
 				So(ct.TSMonStore.GetAll(ctx), ShouldBeEmpty)
 			})
+
 			Convey("and notifying reuser Run with no triggerer Run", func() {
 				buildID := int64(rand.Int31())
 				reusers := common.RunIDs{makeTestRunID(ctx, buildID+100)}
 				tj, err := makeTryjobWithDetails(ctx, buildID, tryjob.Status_TRIGGERED, "", reusers)
 				So(err, ShouldBeNil)
 
-				mb.returns = []*returnValues{{tryjob.Status_ENDED, &tryjob.Result{Status: tryjob.Result_SUCCEEDED}, nil}}
+				mb.returns = []*returnValues{{tryjob.Status_ENDED, &tryjob.Result{Status: tryjob.Result_SUCCEEDED}, tryjob.ResultDB{}, nil}}
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{Id: int64(tj.ID)}), ShouldBeNil)
 				So(rn.notifiedRuns, ShouldHaveLength, 1)
 				So(rn.notifiedRuns[0], ShouldEqual, reusers[0])
@@ -358,7 +391,7 @@ func TestUpdate(t *testing.T) {
 			So(tj.EVersion, ShouldEqual, originalEVersion)
 		})
 		Convey("succeeds updating", func() {
-			Convey("status and result", func() {
+			Convey("status, result and resultdb", func() {
 				tj, err := makeTryjob(ctx)
 				So(err, ShouldBeNil)
 				r := &run.Run{
@@ -386,12 +419,17 @@ func TestUpdate(t *testing.T) {
 				}
 				So(datastore.Put(ctx, r), ShouldBeNil)
 				originalEVersion := tj.EVersion
+				rdbMetadata := tryjob.ResultDB{
+					Hostname:   "resultdb.hostname.dev",
+					Invocation: "invocations/build:12345",
+				}
 				So(updater.Update(ctx, tj.ExternalID, &returnValues{
 					s: tryjob.Status_ENDED,
 					r: &tryjob.Result{
 						Status:     tryjob.Result_SUCCEEDED,
 						UpdateTime: timestamppb.New(clock.Now(ctx)),
 					},
+					rdb: rdbMetadata,
 				}), ShouldBeNil)
 				So(rn.notifiedRuns, ShouldHaveLength, 1)
 				So(rn.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
@@ -401,6 +439,7 @@ func TestUpdate(t *testing.T) {
 				So(tj.EVersion, ShouldEqual, originalEVersion+1)
 				So(tj.Status, ShouldEqual, tryjob.Status_ENDED)
 				So(tj.Result.Status, ShouldEqual, tryjob.Result_SUCCEEDED)
+				So(tj.ResultDB, ShouldResemble, rdbMetadata)
 				tryjob.RunWithBuilderMetricsTarget(ctx, ct.Env, tryjobDef, func(ctx context.Context) {
 					So(ct.TSMonSentValue(ctx, metrics.Public.TryjobEnded, "test", "test_config_group", true, false, apiv0pb.Tryjob_Result_SUCCEEDED.String()), ShouldEqual, 1)
 				})
@@ -442,6 +481,30 @@ func TestUpdate(t *testing.T) {
 				So(tj.EVersion, ShouldEqual, originalEVersion+1)
 				So(tj.Status, ShouldEqual, tryjob.Status_TRIGGERED)
 				So(tj.Result, ShouldBeNil)
+				So(ct.TSMonStore.GetAll(ctx), ShouldBeEmpty)
+			})
+
+			Convey("resultdb only", func() {
+				tj, err := makeTryjob(ctx)
+				So(err, ShouldBeNil)
+
+				originalEVersion := tj.EVersion
+				rdbMetadata := tryjob.ResultDB{
+					Hostname:   "resultdb.hostname.dev",
+					Invocation: "invocations/build:12345",
+				}
+				So(updater.Update(ctx, tj.ExternalID, &returnValues{
+					s:   tryjob.Status_TRIGGERED,
+					rdb: rdbMetadata,
+				}), ShouldBeNil)
+				So(rn.notifiedRuns, ShouldHaveLength, 1)
+				So(rn.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
+
+				tj = tj.ExternalID.MustCreateIfNotExists(ctx)
+				So(tj.EVersion, ShouldEqual, originalEVersion+1)
+				So(tj.Status, ShouldEqual, tryjob.Status_TRIGGERED)
+				So(tj.Result.Status, ShouldEqual, tryjob.Result_UNKNOWN)
+				So(tj.ResultDB, ShouldResemble, rdbMetadata)
 				So(ct.TSMonStore.GetAll(ctx), ShouldBeEmpty)
 			})
 

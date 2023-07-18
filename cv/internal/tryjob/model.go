@@ -117,6 +117,20 @@ type Tryjob struct {
 
 	// UntriggeredReason is the reason why LUCI CV doesn't trigger the Tryjob.
 	UntriggeredReason string `gae:",noindex"`
+
+	// ResultDB metadata used by the Tryjob.
+	// Currently supports hostname and invocation.
+	//
+	// It's used to call ResultDB's MarkInvocationSubmitted RPC.
+	ResultDB ResultDB
+}
+
+type ResultDB struct {
+	// Hostname is the hostname of the ResultDB instance used in the Tryjob.
+	Hostname string
+
+	// Invocation is the name of the invocation for results of the Tryjob.
+	Invocation string
 }
 
 // tryjobMap is intended to quickly determine if a given ExternalID is

@@ -46,10 +46,10 @@ type updaterBackend interface {
 	// Must NOT contain a slash.
 	Kind() string
 	// Fetch fetches the Tryjobs status and result from the Tryjob backend.
-	Fetch(ctx context.Context, luciProject string, eid tryjob.ExternalID) (tryjob.Status, *tryjob.Result, error)
+	Fetch(ctx context.Context, luciProject string, eid tryjob.ExternalID) (tryjob.Status, *tryjob.Result, tryjob.ResultDB, error)
 	// Parse parses the Tryjobs status and result from the data provided by
 	// the Tryjob backend.
-	Parse(ctx context.Context, data any) (tryjob.Status, *tryjob.Result, error)
+	Parse(ctx context.Context, data any) (tryjob.Status, *tryjob.Result, tryjob.ResultDB, error)
 }
 
 // rmNotifier abstracts out the Run Manager's Notifier.
@@ -120,7 +120,7 @@ func (u *Updater) Update(ctx context.Context, eid tryjob.ExternalID, data any) e
 		return errors.Annotate(err, "resolving backend for %v", tj).Err()
 	}
 
-	switch status, result, err := backend.Parse(ctx, data); {
+	switch status, result, resultDB, err := backend.Parse(ctx, data); {
 	case err != nil:
 		return errors.Reason("failed to parse status and result for tryjob %s", eid).Err()
 	case tj.Result.GetUpdateTime() != nil && result.GetUpdateTime() != nil && tj.Result.GetUpdateTime().AsTime().After(result.GetUpdateTime().AsTime()):
@@ -129,7 +129,7 @@ func (u *Updater) Update(ctx context.Context, eid tryjob.ExternalID, data any) e
 	case status == tj.Status && proto.Equal(tj.Result, result):
 		return nil
 	default:
-		return u.conditionallyUpdate(ctx, tj.ID, status, result, tj.EVersion)
+		return u.conditionallyUpdate(ctx, tj.ID, status, result, resultDB, tj.EVersion)
 	}
 }
 
@@ -168,14 +168,14 @@ func (u *Updater) handleTask(ctx context.Context, task *tryjob.UpdateTryjobTask)
 		return errors.Annotate(err, "resolving backend for %v", tj).Err()
 	}
 
-	status, result, err := backend.Fetch(ctx, tj.LUCIProject(), tj.ExternalID)
+	status, result, resultdb, err := backend.Fetch(ctx, tj.LUCIProject(), tj.ExternalID)
 	switch {
 	case err != nil:
 		return errors.Annotate(err, "reading status and result from %q", tj.ExternalID).Err()
 	case status == tj.Status && proto.Equal(tj.Result, result):
 		return nil
 	}
-	return u.conditionallyUpdate(ctx, tj.ID, status, result, tj.EVersion)
+	return u.conditionallyUpdate(ctx, tj.ID, status, result, resultdb, tj.EVersion)
 }
 
 // errTryjobEntityHasChanged is returned if there is a race updating Tryjob
@@ -187,7 +187,7 @@ var errTryjobEntityHasChanged = errors.New("Tryjob entity has changed", transien
 //
 // Returns errTryjobEntityHasChanged if the Tryjob entity in the datastore has
 // been modified already (i.e. EVersion no longer matches `expectedEVersion`).
-func (u *Updater) conditionallyUpdate(ctx context.Context, id common.TryjobID, status tryjob.Status, result *tryjob.Result, expectedEVersion int64) error {
+func (u *Updater) conditionallyUpdate(ctx context.Context, id common.TryjobID, status tryjob.Status, result *tryjob.Result, resultDB tryjob.ResultDB, expectedEVersion int64) error {
 	// Capture the error that may cause the transaction to commit, and any
 	// relevant tags.
 	var innerErr error
@@ -233,6 +233,7 @@ func (u *Updater) conditionallyUpdate(ctx context.Context, id common.TryjobID, s
 		tj.EVersion++
 		tj.Status = status
 		tj.Result = result
+		tj.ResultDB = resultDB
 		if err := datastore.Put(ctx, tj); err != nil {
 			return errors.Annotate(err, "failed to save Tryjob %d", tj.ID).Tag(transient.Tag).Err()
 		}

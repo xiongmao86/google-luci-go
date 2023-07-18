@@ -59,37 +59,45 @@ func init() {
 
 // Fetch retrieves the Buildbucket build for the given external ID and returns
 // its current status and result.
-func (f *Facade) Fetch(ctx context.Context, luciProject string, eid tryjob.ExternalID) (tryjob.Status, *tryjob.Result, error) {
+func (f *Facade) Fetch(ctx context.Context, luciProject string, eid tryjob.ExternalID) (tryjob.Status, *tryjob.Result, tryjob.ResultDB, error) {
 	host, buildID, err := eid.ParseBuildbucketID()
 	if err != nil {
-		return 0, nil, err
+		return 0, nil, tryjob.ResultDB{}, err
 	}
 
 	bbClient, err := f.ClientFactory.MakeClient(ctx, host, luciProject)
 	if err != nil {
-		return 0, nil, err
+		return 0, nil, tryjob.ResultDB{}, err
 	}
 
 	build, err := bbClient.GetBuild(ctx, &bbpb.GetBuildRequest{Id: buildID, Mask: defaultMask})
 	switch code := status.Code(err); {
 	case code == codes.OK:
-		return parseStatusAndResult(ctx, build)
+		status, result, err := parseStatusAndResult(ctx, build)
+		return status, result, tryjob.ResultDB{
+			Hostname:   build.GetInfra().GetResultdb().GetHostname(),
+			Invocation: build.GetInfra().GetResultdb().GetInvocation(),
+		}, err
 	case grpcutil.IsTransientCode(code) || code == codes.DeadlineExceeded:
-		return 0, nil, transient.Tag.Apply(err)
+		return 0, nil, tryjob.ResultDB{}, transient.Tag.Apply(err)
 	default:
-		return 0, nil, err
+		return 0, nil, tryjob.ResultDB{}, err
 	}
 }
 
 // Parse parses tryjob status and result from the buildbucket build.
 //
 // Returns error if the given data is not a buildbucket build.
-func (f *Facade) Parse(ctx context.Context, data any) (tryjob.Status, *tryjob.Result, error) {
+func (f *Facade) Parse(ctx context.Context, data any) (tryjob.Status, *tryjob.Result, tryjob.ResultDB, error) {
 	build, ok := data.(*bbpb.Build)
 	if !ok {
-		return tryjob.Status_STATUS_UNSPECIFIED, nil, errors.Reason("expected data to be *bbpb.Build, got %T", data).Err()
+		return tryjob.Status_STATUS_UNSPECIFIED, nil, tryjob.ResultDB{}, errors.Reason("expected data to be *bbpb.Build, got %T", data).Err()
 	}
-	return parseStatusAndResult(ctx, build)
+	status, result, err := parseStatusAndResult(ctx, build)
+	return status, result, tryjob.ResultDB{
+		Hostname:   build.GetInfra().GetResultdb().GetHostname(),
+		Invocation: build.GetInfra().GetResultdb().GetInvocation(),
+	}, err
 }
 
 // CancelTryjob asks buildbucket to cancel a running tryjob.
