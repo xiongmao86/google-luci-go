@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "a43541ce0fb7e90ae85ac7216129ae65b6c53da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d678b7fb_010740fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-18T22:39:21Z",
+      "side": 1,
+      "message": "Just realized there is a CL to review this afternoon. Was OOO for a couple hours last Fri.",
+      "revId": "a43541ce0fb7e90ae85ac7216129ae65b6c53da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc606750_6b926b15",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-18T22:39:21Z",
+      "side": 1,
+      "message": "nit: add a `User-Agent` header which will be good for Applications side tracking and indicate this call is from v2",
+      "range": {
+        "startLine": 220,
+        "startChar": 12,
+        "endLine": 220,
+        "endChar": 29
+      },
+      "revId": "a43541ce0fb7e90ae85ac7216129ae65b6c53da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b6d660_6cb7205a",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-18T22:39:21Z",
+      "side": 1,
+      "message": "It would be better to check if it\u0027s empty or not before sending or skipping the req. Because the service metadata validation part allows the url to be empty.",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 4
+      },
+      "revId": "a43541ce0fb7e90ae85ac7216129ae65b6c53da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2daa62_959a5ef4",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-18T22:39:21Z",
+      "side": 1,
+      "message": "nit: adding a logging about which url it\u0027s sending to before actually sending out?",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 7
+      },
+      "revId": "a43541ce0fb7e90ae85ac7216129ae65b6c53da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
