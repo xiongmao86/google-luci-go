@@ -63,6 +63,30 @@
       },
       "revId": "46fb33ece4ede4b449eff60fe83ac04ec31e2935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcdddbf_d6aa0c30",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-18T17:25:06Z",
+      "side": 1,
+      "message": "There\u0027s Lease.result field https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/internal/remoteworkers/bots.proto#163\n\nIt is *supposed* to be set to something when a bot reports the lease in COMPLETED state, but if the bot doesn\u0027t, RBE still accepts the call and the corresponding reservation ends up with status INTERNAL with a message like \"no result was provided\".\n\nThis should not be happening in Swarming.\n\nBut RBE APIs are poorly documented and messy, so I decided to be defensive in this method and handle potentially impossible cases.",
+      "parentUuid": "7eb4d4bb_36770bc8",
+      "range": {
+        "startLine": 241,
+        "startChar": 51,
+        "endLine": 241,
+        "endChar": 79
+      },
+      "revId": "46fb33ece4ede4b449eff60fe83ac04ec31e2935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
