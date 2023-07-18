@@ -18,6 +18,7 @@ import (
 	"context"
 	"fmt"
 	"sync"
+	"time"
 
 	"go.chromium.org/luci/server/encryptedcookies/session"
 	"go.chromium.org/luci/server/module"
@@ -31,7 +32,7 @@ var (
 // StoreImpl represents a factory for producing session.Store.
 type StoreImpl struct {
 	ID      string
-	Factory func(ctx context.Context, namespace string) (session.Store, error)
+	Factory func(ctx context.Context, namespace string, exp time.Duration) (session.Store, error)
 	Deps    []module.Dependency
 }
 

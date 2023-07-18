@@ -20,6 +20,7 @@ import (
 	"fmt"
 	"strings"
 	"sync/atomic"
+	"time"
 
 	"github.com/google/tink/go/tink"
 
@@ -65,6 +66,13 @@ type ModuleOptions struct {
 
 	// SessionStoreNamespace can be used to namespace sessions in the store.
 	SessionStoreNamespace string
+
+	// InactiveSessionExpiration is how long to keep inactive sessions in the
+	// store.
+	//
+	// If a session is not updated for longer than this, it will be removed from
+	// the store.
+	InactiveSessionExpiration time.Duration
 
 	// RequiredScopes is a list of required OAuth scopes that will be requested
 	// when making the OAuth authorization request, in addition to the default
@@ -142,6 +150,12 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 		o.SessionStoreNamespace,
 		`Namespace for the sessions in the store.`,
 	)
+	f.DurationVar(
+		&o.InactiveSessionExpiration,
+		"encrypted-cookies-inactive-session-expiration",
+		o.InactiveSessionExpiration,
+		`How long to keep inactive sessions in the store.`,
+	)
 	f.Var(
 		&o.RequiredScopes,
 		`encrypted-cookies-required-scopes`, `Required OAuth scopes that will be requested when `+
@@ -163,11 +177,15 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 	)
 }
 
+const defaultInactiveSessionExpiration = 14 * 24 * time.Hour
+
 // NewModule returns a server module that configures an authentication method
 // based on encrypted cookies.
 func NewModule(opts *ModuleOptions) module.Module {
 	if opts == nil {
-		opts = &ModuleOptions{}
+		opts = &ModuleOptions{
+			InactiveSessionExpiration: defaultInactiveSessionExpiration,
+		}
 	}
 	return &serverModule{opts: opts}
 }
@@ -178,7 +196,9 @@ func NewModule(opts *ModuleOptions) module.Module {
 // Calling this function registers flags in flag.CommandLine. They are usually
 // parsed in server.Main(...).
 func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
+	opts := &ModuleOptions{
+		InactiveSessionExpiration: defaultInactiveSessionExpiration,
+	}
 	opts.Register(flag.CommandLine)
 	return NewModule(opts)
 }
@@ -214,6 +234,9 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 	// Fill in defaults.
 	if m.opts.DiscoveryURL == "" {
 		m.opts.DiscoveryURL = openid.GoogleDiscoveryURL
+	}
+	if m.opts.InactiveSessionExpiration == 0 {
+		m.opts.InactiveSessionExpiration = defaultInactiveSessionExpiration
 	}
 
 	// Check required flags.
@@ -311,7 +334,7 @@ func (m *serverModule) initSessionStore(ctx context.Context) (session.Store, err
 		}
 	}
 
-	return impl.Factory(ctx, m.opts.SessionStoreNamespace)
+	return impl.Factory(ctx, m.opts.SessionStoreNamespace, m.opts.InactiveSessionExpiration)
 }
 
 // loadOpenIDConfig loads the client secret and constructs OpenIDConfig with it.
