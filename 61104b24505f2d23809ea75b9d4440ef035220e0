@@ -22,6 +22,64 @@
       },
       "revId": "61104b24505f2d23809ea75b9d4440ef035220e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04e5439_09594b3a",
+        "filename": "server/cmd/encryptedcookies-session-backfill/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-18T22:01:11Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "18dcc020_2ea376a7",
+      "range": {
+        "startLine": 15,
+        "startChar": 14,
+        "endLine": 15,
+        "endChar": 47
+      },
+      "revId": "61104b24505f2d23809ea75b9d4440ef035220e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47eb8564_e6969bc7",
+        "filename": "server/cmd/encryptedcookies-session-backfill/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-18T22:01:11Z",
+      "side": 1,
+      "message": "nit; I would move this output block to `visitor` and have it print it out every ~10s or so - I suspect that the current thing may take some time to run (for real) and folks may ctrl-C if it prints absolutely nothing until it\u0027s done.",
+      "revId": "61104b24505f2d23809ea75b9d4440ef035220e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69675f2d_ff4a3bdf",
+        "filename": "server/cmd/encryptedcookies-session-backfill/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-18T22:01:11Z",
+      "side": 1,
+      "message": "meganit/opinion: I usually prefer to put the mutex immediately above the mutable fields it protects (in this case I would put `rewrite` and `now` in their own section above `m`)",
+      "revId": "61104b24505f2d23809ea75b9d4440ef035220e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
