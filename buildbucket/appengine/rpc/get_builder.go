@@ -19,6 +19,9 @@ import (
 	"fmt"
 	"sort"
 
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/types/known/structpb"
+
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/common/errors"
@@ -62,6 +65,30 @@ func applyShadowAdjustment(cfg *pb.BuilderConfig) {
 			cfg.Dimensions[poolIdx] = poolDim
 		} else {
 			cfg.Dimensions = append(cfg.Dimensions, poolDim)
+		}
+	}
+	if shadowBldrCfg.Properties != "" {
+		if cfg.GetProperties() == "" {
+			cfg.Properties = shadowBldrCfg.Properties
+		} else {
+			origProp := &structpb.Struct{}
+			shadowProp := &structpb.Struct{}
+			if err := protojson.Unmarshal([]byte(cfg.Properties), origProp); err != nil {
+				// Builder config should have been validated already.
+				panic(errors.Annotate(err, "error unmarshaling builder properties for %q", cfg.Name).Err())
+			}
+			if err := protojson.Unmarshal([]byte(shadowBldrCfg.Properties), shadowProp); err != nil {
+				// Builder config should have been validated already.
+				panic(errors.Annotate(err, "error unmarshaling builder shadow properties for %q", cfg.Name).Err())
+			}
+			for k, v := range shadowProp.GetFields() {
+				origProp.Fields[k] = v
+			}
+			updatedProp, err := protojson.Marshal(origProp)
+			if err != nil {
+				panic(errors.Annotate(err, "error marshaling builder properties for %q", cfg.Name).Err())
+			}
+			cfg.Properties = string(updatedProp)
 		}
 	}
 	cfg.ShadowBuilderAdjustments = nil
