@@ -83,6 +83,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d03158bf_9dcb7623",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-18T05:41:05Z",
+      "side": 1,
+      "message": "For deterministic failure, we have \nregression start \u003d  end position of the previous segment \nregression end \u003d  start position of the current segment. \nIs the regression range (regression start, regression end] ? \n\nWhat about non-deterministic failure when using the 99% confidence interval?",
+      "parentUuid": "21599d72_78f691e4",
+      "revId": "0e5d86985c61f2df851901a9e0c0cb9e4a0b16ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64c7d483_0424693b",
         "filename": "bisection/task/proto/task.proto",
         "patchSetId": 8
