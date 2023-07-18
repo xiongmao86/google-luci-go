@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6b0a05_68bcf646",
+        "filename": "server/encryptedcookies/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-18T19:27:43Z",
+      "side": 1,
+      "message": "```suggestion\n// By default a session is considered expired if it wasn\u0027t accessed for more than\n```",
+      "range": {
+        "startLine": 121,
+        "startChar": 59,
+        "endLine": 121,
+        "endChar": 65
+      },
+      "revId": "a3353b7e8525cd519636c7fb210c846e69d71e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff01d17_6d55667a",
+        "filename": "server/encryptedcookies/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-18T19:27:43Z",
+      "side": 1,
+      "message": "Should this have a maximum w/ a comment so someone doesn\u0027t set it to 1y?",
+      "revId": "a3353b7e8525cd519636c7fb210c846e69d71e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61c3e89_41937081",
+        "filename": "server/encryptedcookies/session/datastore/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-18T19:27:43Z",
+      "side": 1,
+      "message": "Consider the case where someone sets this to 1y and then sets it back to 14 days... will we have orphaned a bunch of sessions?",
+      "revId": "a3353b7e8525cd519636c7fb210c846e69d71e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
