@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe78e91_397b6e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "It looks good in overall, but I added some mostly code-style related comments.\nAgain, thank you for working on this.",
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddc3e6f_3faae017",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "it\u0027s probably a bit too late at this point.\nBut why is this a string instead of a number?\n\nI understand that int64 gets serialized into string by pRPC. But why do we use `int64` instead of `int32`? It seems like the health_score is extremely unlikely to need 64 bits.",
+      "range": {
+        "startLine": 411,
+        "startChar": 25,
+        "endLine": 411,
+        "endChar": 31
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450680aa_854c135f",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "according to the proto def, `HealthMetrics` isn\u0027t a declared message type.\nMaybe just\n```\nreadonly healthMetrics?: {readonly [key: string]: number};\n```",
+      "range": {
+        "startLine": 412,
+        "startChar": 2,
+        "endLine": 412,
+        "endChar": 41
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bc2fc7_41238afd",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "`readonly docLinks?: {readonly [domain: string]: string};`",
+      "range": {
+        "startLine": 414,
+        "startChar": 22,
+        "endLine": 414,
+        "endChar": 39
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a4a189_b5df51b0",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 415,
+        "startChar": 11,
+        "endLine": 415,
+        "endChar": 20
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb55dccb_8eb11db9",
+        "filename": "milo/ui/src/common/services/common.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "nit: remove this.",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649aea8f_41bc2279",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "nit: `readonly healthStatus: HealthStatus`",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72dd6cc_bee8fe90",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "nit: adding an early return at L26 would probably be better than using a conditional returning statement here.\ne.g.\n```\nif (!healthStatus) {\n  return;\n}\n```\n\nThis can reduce the levels of indentation by 2.\n\nAlso, isn\u0027t this always defined? (according to L19).",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc811688_2193655c",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "nit: use \u003cLink /\u003e from MUI.",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0731c521_024cf4ee",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "instead of using a switch statement, can we convert this to a map?\ne.g.\n```\nconst HEALTH_SCORE_COLOR_MAP \u003d Object.freeze({\n  \u0027\u0027: \u0027var(--greyed-out-text-color)\u0027,\n  \u00271\u0027: \u0027var(--failure-color)\u0027,\n  ...\n})\n\n...\n\n{\n  color: HEALTH_SCORE_COLOR_MAP[healthScore || \u0027\u0027]\n}\n\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dded9951_f1ff2517",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "maybe `var(--greyed-out-text-color)`?",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7e2730_21574cf2",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "`var(--failure-color)`",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3d55cac_0182d47d",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "`var(--success-color)`",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af86e8d7_88bff41e",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "I\u0027d love to reserve `console.error` for things we truly don\u0027t expect to happen (or in some limited case, unhandled yet not critical user errors).\n\nAccording to the proto def, we will have score between 2~9.\n\nshould we define a color for 2~9?\nMaybe a warning color?\n\nThen we can turn this logic into\n0 -\u003e grey out because it\u0027s unknown.\n1 -\u003e red because it\u0027s broken.\n2 ~ 9 -\u003e yellow because it\u0027s partially broken\n\u003e\u003d10 -\u003e green because its health.\n\nAnd we no longer need to deal with unknown health score.",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 54
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbb6339_e9cd37f4",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "From the HealthStatus proto def:\n```\n// Reasoning for scores from 2 to 9 are to be configured by the builder owner.\n// Since each set of metrics used to calculate the health score can vary, the\n// builder owners must provide the score and reasoning (using the description\n// field). This allows for complicated metric calculation while preserving a\n// binary solution for less complex forms of metric calculation.\n```\n\nShould we display the user defined description when the score is between 2 and 9?",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 54
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18040e2_9e7823de",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "This can be replaced with\n`return dataLinks[userDomain] || \u0027\u0027`\n\nAlso, according to the proto description\n```\n  // The empty domain value will be used as a fallback for anonymous users, or\n  // if the user identity domain doesn\u0027t have a matching entry in this map.\n```\nI think the default value should be `dataLinks[\u0027\u0027]`.\n\nSo I think this should just be\n```\nreturn dataLinks[userDomain] || dataLinks[\u0027\u0027] || \u0027\u0027\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9216993_7afad0f6",
+        "filename": "milo/ui/src/pages/builder_page/builder_id_bar.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-18T04:37:01Z",
+      "side": 1,
+      "message": "nit:\n```\nconst Divider \u003d styled.div({\n  borderLeft: \u00271px solid var(--divider-color)\u0027,\n  width: \u00271px\u0027,\n  marginLeft: \u002710px\u0027,\n  marginRight: \u002710px\u0027,\n});\n```\nAnd move it out of the component (e.g. to L29).\nThen you can use\n```\n\u003cDivider /\u003e\n```\nat L67 and L71.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "9a5d108984a414bbde5affc089e578dff5980e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
