@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d151aad_661059c8",
+        "filename": "logdog/appengine/coordinator/flex/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-18T21:56:18Z",
+      "side": 1,
+      "message": "ugh... I forgot about that",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 73
+      },
+      "revId": "bb76dd9ba9c6f58542ce7bdb33daae1e2a177feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9c9acb_1dd72a91",
+        "filename": "logdog/appengine/coordinator/flex/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-18T21:56:18Z",
+      "side": 1,
+      "message": "just `err`\n\nThe error is wrapped after that anyway. Otherwise the full error message would be `failed to sign stream URL: failed to sign URL: blah` which is redundant",
+      "range": {
+        "startLine": 222,
+        "startChar": 14,
+        "endLine": 222,
+        "endChar": 62
+      },
+      "revId": "bb76dd9ba9c6f58542ce7bdb33daae1e2a177feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a12c77_6a7c35eb",
+        "filename": "logdog/client/butler/output/logdog/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-18T21:56:18Z",
+      "side": 1,
+      "message": "haha... no errors, removing fallbacks...",
+      "range": {
+        "startLine": 119,
+        "startChar": 42,
+        "endLine": 120,
+        "endChar": 49
+      },
+      "revId": "bb76dd9ba9c6f58542ce7bdb33daae1e2a177feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
