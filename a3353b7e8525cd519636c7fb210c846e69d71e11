@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51086cf4_1a8ae384",
+        "filename": "server/encryptedcookies/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-18T21:01:49Z",
+      "side": 1,
+      "message": "(I think I would just remove it for now then)",
+      "parentUuid": "ea062afa_274284eb",
+      "revId": "a3353b7e8525cd519636c7fb210c846e69d71e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a61c3e89_41937081",
