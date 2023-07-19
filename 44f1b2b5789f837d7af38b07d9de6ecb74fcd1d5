@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d107ba_e794db65",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-19T03:17:19Z",
+      "side": 1,
+      "message": "very minor nit: I prefer to import like:\n\n`import Box from \u0027@mui/material/Box`.\n\nMakes it clearer for me.",
+      "revId": "44f1b2b5789f837d7af38b07d9de6ecb74fcd1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
