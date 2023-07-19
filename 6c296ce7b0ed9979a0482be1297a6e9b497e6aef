@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b534342f_996e17d7",
+        "filename": "milo/ui/src/pages/build_page/build_default_tab.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-19T03:30:16Z",
+      "side": 1,
+      "message": "perhaps not in this CL, but does redirection change the displayed elements? shouldn\u0027t we test that they were updated?",
+      "revId": "6c296ce7b0ed9979a0482be1297a6e9b497e6aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
