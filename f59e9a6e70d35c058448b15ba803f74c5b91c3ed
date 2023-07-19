@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a51c310_038f2672",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-07-19T18:58:17Z",
+      "side": 1,
+      "message": "Do you add this field because of https://chromium-review.googlesource.com/c/infra/luci/luci-py/+/4615686/comment/bc0f29cc_76a062cc/? \n\nIf yes, shouldn\u0027t this be pubsub_topic?",
+      "range": {
+        "startLine": 233,
+        "startChar": 9,
+        "endLine": 233,
+        "endChar": 28
+      },
+      "revId": "f59e9a6e70d35c058448b15ba803f74c5b91c3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd0671e_27002a91",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-07-19T18:58:17Z",
+      "side": 1,
+      "message": "I don\u0027t really understand the necessity of making this templated. Why not just keep the subscription name here?",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "f59e9a6e70d35c058448b15ba803f74c5b91c3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
