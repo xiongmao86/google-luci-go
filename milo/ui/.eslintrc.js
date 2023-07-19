@@ -18,7 +18,14 @@ module.exports = {
     browser: true,
     es2021: true,
   },
-  plugins: ['react', '@typescript-eslint', 'prettier', 'jsx-a11y', 'import'],
+  plugins: [
+    'react',
+    '@typescript-eslint',
+    'prettier',
+    'jsx-a11y',
+    'import',
+    'deprecation',
+  ],
   extends: [
     'eslint:recommended',
     'plugin:react/recommended',
@@ -51,6 +58,7 @@ module.exports = {
     },
     ecmaVersion: 'latest',
     sourceType: 'module',
+    project: './tsconfig.json'
   },
   rules: {
     '@typescript-eslint/no-unused-vars': [
@@ -68,6 +76,8 @@ module.exports = {
         varsIgnorePattern: '^_',
       },
     ],
+
+    'deprecation/deprecation': 'error',
 
     // We need to import Lit component definition file separately as a
     // side-effect (e.g. `import './a_component'`) because type-only imports
@@ -120,11 +130,12 @@ module.exports = {
       { code: 120, ignoreUrls: true, ignoreRegExpLiterals: true },
     ],
 
-    // console.error/warn is still useful for error reporting from our users
-    // (most of them know how to work with the browser dev console).
-    // Ban the usage of console.log to prevent temporary debug code from being
-    // merged.
-    'no-console': ['error', { allow: ['error', 'warn'] }],
+    // Ban `console.log` to encourage displaying message via DOM and prevent
+    // debugging statements from being accidentally left in the codebase.
+    // `console.error/warn` is still useful for error reporting from our users
+    // (most of them know how to work with the browser dev console). But they
+    // should be accessed via `@/common/tools/logging`.
+    'no-console': ['error'],
 
     // Modify the prettier config to make it match the eslint rule from other
     // presets better.
@@ -164,6 +175,13 @@ module.exports = {
 
         // It's very common to use an empty mock implementation in tests.
         '@typescript-eslint/no-empty-function': 0,
+      },
+    },
+    {
+      files: ['.eslintrc.js'],
+      // See https://typescript-eslint.io/linting/troubleshooting/#i-get-errors-telling-me-eslint-was-configured-to-run--however-that-tsconfig-does-not--none-of-those-tsconfigs-include-this-file
+      parserOptions: {
+        project: null
       },
     },
   ],
