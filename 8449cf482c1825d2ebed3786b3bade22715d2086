@@ -33,6 +33,24 @@
       "message": "I\u0027m fine with landing this. I\u0027m curious though if any client is critically depending on the compressing functionality?",
       "revId": "8449cf482c1825d2ebed3786b3bade22715d2086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2190c3e_6fece05a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-19T19:00:45Z",
+      "side": 1,
+      "message": "If we don\u0027t enable and clients explicitly ask for a compression response to make the data transfer faster. They will encounter errors. In general, server side should support compression response like what pRPC does.",
+      "parentUuid": "f3867ae9_15485f80",
+      "revId": "8449cf482c1825d2ebed3786b3bade22715d2086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
