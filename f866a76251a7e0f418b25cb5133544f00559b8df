@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3f85ce_28fb5370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-19T16:39:43Z",
+      "side": 1,
+      "message": "+yiwzhang@ as primary reviewer\n+ddoman@ for golang + general implementation in cv.\n\nptal - thanks to both!",
+      "revId": "f866a76251a7e0f418b25cb5133544f00559b8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
