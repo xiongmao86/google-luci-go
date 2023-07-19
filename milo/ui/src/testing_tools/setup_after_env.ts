@@ -88,6 +88,5 @@ Object.defineProperty(self, 'crypto', {
   },
 });
 
-self.console.error = () => {
-  // Silence errors printed out to the console during test.
-};
+// Disable logging during tests to reduce noise.
+jest.mock('@/common/tools/logging');
