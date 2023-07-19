@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff715fd_f4f82274",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T18:23:58Z",
+      "side": 1,
+      "message": "```suggestion\n  string name \u003d 1;\n```\n\n`configSet.GetConfigSet()` looks odd to me.",
+      "range": {
+        "startLine": 236,
+        "startChar": 9,
+        "endLine": 236,
+        "endChar": 19
+      },
+      "revId": "c5d2d11c0cc787c1320e6468eaa280ba2ef88b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099a1745_91d8d4b5",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T18:23:58Z",
+      "side": 1,
+      "message": "Ah, I think this will also benefit from the change in https://crrev.com/c/4702685 so that you don\u0027t need to make extra datastore query.",
+      "revId": "c5d2d11c0cc787c1320e6468eaa280ba2ef88b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
