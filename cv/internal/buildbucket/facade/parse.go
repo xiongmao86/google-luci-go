@@ -38,6 +38,8 @@ var fieldsToParse = []string{
 	"status_details",
 	"summary_markdown",
 	"update_time",
+	"infra.resultdb.hostname",
+	"infra.resultdb.invocation",
 }
 
 func parseStatusAndResult(ctx context.Context, b *bbpb.Build) (tryjob.Status, *tryjob.Result, error) {
@@ -51,6 +53,9 @@ func parseStatusAndResult(ctx context.Context, b *bbpb.Build) (tryjob.Status, *t
 				Builder:         b.GetBuilder(),
 				Status:          b.GetStatus(),
 				SummaryMarkdown: b.GetSummaryMarkdown(),
+				Infra: &bbpb.BuildInfra{
+					Resultdb: b.GetInfra().GetResultdb(),
+				},
 			},
 		},
 	}

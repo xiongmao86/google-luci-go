@@ -164,6 +164,7 @@ func TestLaunch(t *testing.T) {
 							Id:      id,
 							Status:  bbpb.Status_SCHEDULED,
 							Builder: builderID,
+							Infra:   &bbpb.BuildInfra{},
 						},
 					},
 				})
