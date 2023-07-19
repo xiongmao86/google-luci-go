@@ -33,6 +33,24 @@
       "message": "lgtm, but this will be considered done only after the new client is deployed everywhere and nothing breaks. I\u0027m still afraid there may be minor incompatibilities that break something. \n\nI assume you want to convert more subcommands to use pRPC before deploying it?",
       "revId": "ac2d3842c3d41f54e7f914ce80363e46aed830bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9437d08a_e5eccac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-19T23:01:53Z",
+      "side": 1,
+      "message": "I was thinking of doing them in small updates, but yeah, a big bang change will probably be less disruptive... I\u0027m assuming the new code will get propagated once its merged into `main` - at least it looks that way from seeing cipd history of tool. \n\nThe main ones I\u0027m a bit afraid of are `trigger` and `spawn-task` bc they put the `NewTask` into and out of a file. Most of the complexity we may have is with the `task_request` object and making sure all of the recipes work still. \n\nI\u0027m going to leave this comment unresolved for now bc I realized that there is a more systematic way of checking whether the recipes will still function as they have unit tests. EG https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/swarming/test_api.py;l\u003d47",
+      "parentUuid": "f749e220_922cc1d8",
+      "revId": "ac2d3842c3d41f54e7f914ce80363e46aed830bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
