@@ -16,6 +16,24 @@
       "message": "perhaps not in this CL, but does redirection change the displayed elements? shouldn\u0027t we test that they were updated?",
       "revId": "6c296ce7b0ed9979a0482be1297a6e9b497e6aef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83632ae1_107c28c6",
+        "filename": "milo/ui/src/pages/build_page/build_default_tab.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-19T03:37:23Z",
+      "side": 1,
+      "message": "The displayed element is the dummy element I declared at L208-209.\nAt the moment they are both the same anyway (i.e. incorrect redirection will still display the same content).\n\nSince this is a pattern used in more than just this CL, let\u0027s address this in a follow up CL.",
+      "parentUuid": "b534342f_996e17d7",
+      "revId": "6c296ce7b0ed9979a0482be1297a6e9b497e6aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
