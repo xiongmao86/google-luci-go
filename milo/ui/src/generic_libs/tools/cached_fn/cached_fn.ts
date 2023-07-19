@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { logging } from '@/common/tools/logging';
+
 export interface CacheConfig<T extends unknown[], V> {
   /**
    * Computes a cache key given the parameters.
@@ -89,7 +91,7 @@ export function cached<T extends unknown[], V>(
             // there's nothing we can do when the expire function rejects
             // other than logging it.
             // use a catch statement to prevent it from failing unit tests.
-            console.error(e);
+            logging.error(e);
           })
           // Also invalidates the cache when the promise is rejected to
           // prevent unexpected cache build up.

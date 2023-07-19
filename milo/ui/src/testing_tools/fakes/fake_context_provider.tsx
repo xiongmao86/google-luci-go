@@ -16,6 +16,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React, { useState } from 'react';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 
+import { logging } from '@/common/tools/logging';
+
 import { FakeAuthStateProvider } from './fake_auth_state_provider';
 
 interface FakeContextProviderProps {
@@ -40,6 +42,7 @@ export function FakeContextProvider({
             retry: false,
           },
         },
+        logger: logging,
       })
   );
 
