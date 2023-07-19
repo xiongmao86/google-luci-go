@@ -64,6 +64,9 @@ type ConfigSet struct {
 	// Version is the global version of the config set.
 	// It may be used to decide to force a refresh.
 	Version int64 `gae:"version,noindex"`
+	// Files are the name of the config files that that the latest revision of
+	// config set contains.
+	Files []string `gae:"files,noindex"`
 }
 
 // File represents a single config file. Immutable

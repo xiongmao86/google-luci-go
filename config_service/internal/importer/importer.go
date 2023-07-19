@@ -416,6 +416,7 @@ func importRevision(ctx context.Context, cfgSet config.Set, loc *cfgcommonpb.Git
 			file.GcsURI = gs.MakePath(common.BucketName(ctx), gsFileName)
 		}
 		files = append(files, file)
+		configSet.Files = append(configSet.Files, filePath)
 	}
 
 	// TODO(crbug.com/1446839): change them based on validateConfig response

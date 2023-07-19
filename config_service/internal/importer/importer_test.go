@@ -242,6 +242,7 @@ func TestImportConfigSet(t *testing.T) {
 				So(cfgSet, ShouldResemble, &model.ConfigSet{
 					ID:             "services/myservice",
 					LatestRevision: expectedLatestRevInfo,
+					Files:          []string{"empty_file", "file1", "sub_dir/file2"},
 				})
 
 				So(files, ShouldHaveLength, 3)
