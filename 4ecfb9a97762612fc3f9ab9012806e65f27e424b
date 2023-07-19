@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575edf56_d53bb33a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-19T22:44:02Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "4ecfb9a97762612fc3f9ab9012806e65f27e424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "787a4ea6_26adda9f",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-19T22:44:02Z",
+      "side": 1,
+      "message": "Currently pubsub message contain only reservation ID like \"chromium-swarm-dev-63891aba89004b10-0\", but we also need project ID and RBE instance ID to fetch the reservation. They will be propagated via \"project_id\" and \"instance_id\" message attributes, but this change hasn\u0027t been deployed yet.\n\nUntil it is, the pubsub push subscription will be configured to push messages to \"/pubsub/rbe/scheduler?project_id\u003d...\u0026instance_id\u003d...\" This is temporary and will be removed.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 5
+      },
+      "revId": "4ecfb9a97762612fc3f9ab9012806e65f27e424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
