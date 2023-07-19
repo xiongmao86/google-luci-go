@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a178cc4_ae170298",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-19T23:58:45Z",
+      "side": 1,
+      "message": "Make sense",
+      "parentUuid": "eff715fd_f4f82274",
+      "range": {
+        "startLine": 236,
+        "startChar": 9,
+        "endLine": 236,
+        "endChar": 19
+      },
+      "revId": "c5d2d11c0cc787c1320e6468eaa280ba2ef88b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "099a1745_91d8d4b5",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-07-19T18:23:58Z",
       "side": 1,
       "message": "Ah, I think this will also benefit from the change in https://crrev.com/c/4702685 so that you don\u0027t need to make extra datastore query.",
+      "revId": "c5d2d11c0cc787c1320e6468eaa280ba2ef88b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8402a84b_7ce50e3e",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-19T23:58:45Z",
+      "side": 1,
+      "message": "Actually, this rpc is a merge of `config.get_config_sets` and `config.get_projects`. Since `config.get_config_sets` can fetch all config sets which overlaps with `config.get_projects` to fetch only project config sets. \n\nBut the returns in `config.get_projects` don\u0027t have file paths. And [config.get_config_sets](https://screenshot.googleplex.com/7PdCajmMSzn4uBS) forbid to fetch file paths when query all config sets.  \n\nI\u0027m thinking maybe I should also forbid to list files in this rpc. Because Luci-config is here for years and pretty mature. If no one asks in all these years, it most likely won\u0027t be asked in future, unless some needs changes largely.\n\nAlso, one more thing to point out, the usage of `config.get_config_sets` for a single config set with `include_files\u003dTrue` is also rare.",
+      "parentUuid": "099a1745_91d8d4b5",
       "revId": "c5d2d11c0cc787c1320e6468eaa280ba2ef88b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
