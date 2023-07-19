@@ -51,6 +51,24 @@
       "parentUuid": "f749e220_922cc1d8",
       "revId": "ac2d3842c3d41f54e7f914ce80363e46aed830bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe259d2_ec555e55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-19T23:08:24Z",
+      "side": 1,
+      "message": "It should not be deployed right after commit, at least not for production use cases.\n\nThe scariest thing to updated would be https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/swarming/api.py;l\u003d24?q\u003d%22infra%2Ftools%2Fluci%2Fswarming%22\u0026ss\u003dchromium\n\nThis is the version that is used by recipes.",
+      "parentUuid": "9437d08a_e5eccac1",
+      "revId": "ac2d3842c3d41f54e7f914ce80363e46aed830bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
