@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ccab99_a2ccaddb",
+        "filename": "cv/internal/buildbucket/facade/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-19T21:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef1158a_1560cd8f",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "9d89c3d9b02cb82337e905ce6f3b11461b8e2f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdd0600a_baec8a5f",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d890e07_fb48c405",
+        "filename": "cv/internal/buildbucket/facade/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-19T21:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdd0600a_baec8a5f",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "9d89c3d9b02cb82337e905ce6f3b11461b8e2f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9eea27a_22c61867",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-19T17:03:26Z",
       "side": 1,
       "message": "nit: it looks weird to me that resultdb host is the same as buildbucket host? Can we just hardcode it to something like \"resultdb.example.com\". Alternatively, you can extend the WithInvocation API to take in resultdb host as well (e.g. `WithInvocation(rdbHost, invID string)`)",
+      "range": {
+        "startLine": 271,
+        "startChar": 31,
+        "endLine": 271,
+        "endChar": 38
+      },
+      "revId": "9d89c3d9b02cb82337e905ce6f3b11461b8e2f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948d620a_6ce60e9a",
+        "filename": "cv/internal/buildbucket/fake/construct.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-19T21:03:29Z",
+      "side": 1,
+      "message": "Updated the call to support adding a host.",
+      "parentUuid": "f9eea27a_22c61867",
       "range": {
         "startLine": 271,
         "startChar": 31,
