@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4b1e54_a438bf23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T18:17:18Z",
+      "side": 1,
+      "message": "How do you feel about [this change](https://crrev.com/c/4702685) that pays very little extra storage cost but should simplify the logic in this CL. I can think following advantages:\n\n1. Can decide whether a file exists in the config set immediately after loading config set entity without including it in the datastore request to attempt to load the file.\n2. Avoid extra index on `ConfigSetV2.latest_revision.id`. If you need it anyway in some later Get API implementation, then this advantage doesn\u0027t count.\n3. Future proof when we switch to support Regex. The current approach won\u0027t work, it will need to load all File Entities key and then do the filtering. However, if we store the filenames in config set. Regexp filtering can be done immediately after loading the config set entity.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 68
+      },
+      "revId": "e55d8634925b37d596a735f8bfb868678d26c8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ffe938b_a7f58a7e",
+        "filename": "config_service/rpc/get_project_configs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T18:17:18Z",
+      "side": 1,
+      "message": "nit-nit: it took me a while to realize what\u0027s going on here since `projectt` is not really a word 😄. Let\u0027s maybe use slash instead? E.g. `Gt(config.ProjectKind+\"/\")` and `Lt(config.ProjectKind+\"0\")`. You can also add a comment that `query all config sets start with \"projects/\". int(\u00270\u0027) \u003d\u003d int(\u0027/\u0027) +1`",
+      "range": {
+        "startLine": 69,
+        "startChar": 61,
+        "endLine": 69,
+        "endChar": 69
+      },
+      "revId": "e55d8634925b37d596a735f8bfb868678d26c8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183c2c31_bde21745",
+        "filename": "config_service/rpc/get_project_configs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T18:17:18Z",
+      "side": 1,
+      "message": "Is there a reason why you pick Unknown status because this seems like an known error? I also agree that there\u0027s no good error code that can accurately describe it. The closest to me are RESOURCE_EXHAUSTED or FAILED_PRECONDITION.",
+      "range": {
+        "startLine": 121,
+        "startChar": 30,
+        "endLine": 121,
+        "endChar": 43
+      },
+      "revId": "e55d8634925b37d596a735f8bfb868678d26c8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a1a9cf_45464d07",
+        "filename": "config_service/rpc/get_project_configs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T18:17:18Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tconfigPbShaStr :\u003d hex.EncodeToString(configPbSha)\n```",
+      "revId": "e55d8634925b37d596a735f8bfb868678d26c8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
