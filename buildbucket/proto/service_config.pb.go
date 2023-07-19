@@ -151,6 +151,11 @@ type BackendSetting struct {
 	Hostname string `protobuf:"bytes,2,opt,name=hostname,proto3" json:"hostname,omitempty"`
 	// The associated UpdateBuildTask pubsub subscription for this task backend.
 	// This must be set in order for buildbucket to recieve task updates.
+	// This subscription needs to be templated so that buildbucket host can be
+	// populated by buildbucket.
+	// i.e.
+	//
+	//	project/%s/subscriptions/<YOUR_SUBSCRIPTION_NAME>
 	Subscription string `protobuf:"bytes,3,opt,name=subscription,proto3" json:"subscription,omitempty"`
 }
 

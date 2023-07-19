@@ -335,8 +335,9 @@ func TestCreateBackendTask(t *testing.T) {
 
 		backendSetting := []*pb.BackendSetting{}
 		backendSetting = append(backendSetting, &pb.BackendSetting{
-			Target:   "swarming://mytarget",
-			Hostname: "hostname",
+			Target:       "swarming:/chromium-swarm-dev",
+			Hostname:     "chromium-swarm-dev",
+			Subscription: "projects/%s/subscriptions/chromium-swarm-dev-backend",
 		})
 		settingsCfg := &pb.SettingsCfg{Backends: backendSetting}
 		err := config.SetTestSettingsCfg(ctx, settingsCfg)
@@ -482,6 +483,7 @@ func TestCreateBackendTask(t *testing.T) {
 				"cow_eggs_experiment",
 				"are_cow_eggs_real_experiment",
 			})
+			So(req.PubsubSubscription, ShouldEqual, "projects/app-id/subscriptions/chromium-swarm-dev-backend")
 		})
 	})
 

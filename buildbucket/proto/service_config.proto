@@ -54,6 +54,10 @@ message BackendSetting {
 
   // The associated UpdateBuildTask pubsub subscription for this task backend.
   // This must be set in order for buildbucket to recieve task updates.
+  // This subscription needs to be templated so that buildbucket host can be
+  // populated by buildbucket.
+  // i.e. 
+  //     project/%s/subscriptions/<YOUR_SUBSCRIPTION_NAME>
   string subscription = 3;
 }
 
