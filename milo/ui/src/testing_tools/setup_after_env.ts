@@ -91,3 +91,7 @@ Object.defineProperty(self, 'crypto', {
 self.console.error = () => {
   // Silence errors printed out to the console during test.
 };
+
+// jsdom does not support `scrollIntoView`.
+// See https://github.com/jsdom/jsdom/issues/1695
+window.HTMLElement.prototype.scrollIntoView = jest.fn();
