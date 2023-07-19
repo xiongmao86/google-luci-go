@@ -16,6 +16,23 @@
       "message": "tested in dev.",
       "revId": "8449cf482c1825d2ebed3786b3bade22715d2086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3867ae9_15485f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T18:18:50Z",
+      "side": 1,
+      "message": "I\u0027m fine with landing this. I\u0027m curious though if any client is critically depending on the compressing functionality?",
+      "revId": "8449cf482c1825d2ebed3786b3bade22715d2086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
