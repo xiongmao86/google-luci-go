@@ -16,6 +16,23 @@
       "message": "PTAL 😊",
       "revId": "ac2d3842c3d41f54e7f914ce80363e46aed830bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f749e220_922cc1d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-19T20:37:44Z",
+      "side": 1,
+      "message": "lgtm, but this will be considered done only after the new client is deployed everywhere and nothing breaks. I\u0027m still afraid there may be minor incompatibilities that break something. \n\nI assume you want to convert more subcommands to use pRPC before deploying it?",
+      "revId": "ac2d3842c3d41f54e7f914ce80363e46aed830bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
