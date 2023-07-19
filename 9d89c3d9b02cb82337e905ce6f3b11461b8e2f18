@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fbec08_7a1a104d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T17:03:26Z",
+      "side": 1,
+      "message": "lgtm % nits. Thank you for your contribution.",
+      "revId": "9d89c3d9b02cb82337e905ce6f3b11461b8e2f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef1158a_1560cd8f",
+        "filename": "cv/internal/buildbucket/facade/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T17:03:26Z",
+      "side": 1,
+      "message": "I think `infra.resultdb` would just work to request all data under resultdb field. This will also avoid future breakage if we introduce more data into resultdb field.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "9d89c3d9b02cb82337e905ce6f3b11461b8e2f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd0600a_baec8a5f",
+        "filename": "cv/internal/buildbucket/facade/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T17:03:26Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\t},\n\t\t\t},\n\t\t},\n\t}\n\n\tif resultdb :\u003d b.GetInfra().GetResultdb(); resultdb !\u003d nil {\n\t\tr.GetBuildbucket().Infra \u003d \u0026bbpb.BuildInfra{\n\t\t\tResultdb: b.GetInfra().GetResultdb(),\n\t\t}\n\t}\n```\n\nnit-nit: I would avoid initializing the infra field if resultdb is nil.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "9d89c3d9b02cb82337e905ce6f3b11461b8e2f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9eea27a_22c61867",
+        "filename": "cv/internal/buildbucket/fake/construct.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-19T17:03:26Z",
+      "side": 1,
+      "message": "nit: it looks weird to me that resultdb host is the same as buildbucket host? Can we just hardcode it to something like \"resultdb.example.com\". Alternatively, you can extend the WithInvocation API to take in resultdb host as well (e.g. `WithInvocation(rdbHost, invID string)`)",
+      "range": {
+        "startLine": 271,
+        "startChar": 31,
+        "endLine": 271,
+        "endChar": 38
+      },
+      "revId": "9d89c3d9b02cb82337e905ce6f3b11461b8e2f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
