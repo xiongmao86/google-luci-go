@@ -37,6 +37,7 @@ import (
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/common/eventbox"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/run"
@@ -194,6 +195,40 @@ func (*Impl) OnCLsSubmitted(ctx context.Context, rs *state.RunState, clids commo
 	return &Result{State: rs}, nil
 }
 
+// markRunSubmitted determines all tryjobs from the run and prepare each one to be
+// marked submitted through ResultDB's MarkInvocationSubmitted RPC.
+func (impl *Impl) markRunSubmitted(ctx context.Context, id common.RunID) (eventbox.SideEffectFn, error) {
+	r := &run.Run{ID: id}
+	// Verify that the run exists.
+	switch err := datastore.Get(ctx, r); {
+	case err == datastore.ErrNoSuchEntity:
+		// no action to take if the run doesn't exist.
+		return eventbox.Chain(), nil
+	case err != nil:
+		return eventbox.Chain(), errors.Annotate(err, "failed to fetch Run").Tag(transient.Tag).Err()
+	}
+
+	// State and executions are finalized once the Run is ended. It should be
+	// stable enough to get all attempts and mark them submitted.
+	// Attempts may include failed and retried, but it should be safe to mark
+	// them submitted if submission is completed.
+	se := eventbox.Chain()
+	for _, execution := range r.Tryjobs.GetState().GetExecutions() {
+		for _, attempt := range execution.GetAttempts() {
+			// attempt.GetResult().GetBuildbucket().GetInfra().GetResultdb()
+			rdb := attempt.GetResult().GetBuildbucket().GetInfra().GetResultdb()
+			se = eventbox.Chain(
+				se,
+				func(ctx context.Context) error {
+					return impl.RdbNotifier.Schedule(ctx, rdb.GetHostname(), rdb.GetInvocation())
+				},
+			)
+		}
+	}
+
+	return se, nil
+}
+
 // OnSubmissionCompleted implements Handler interface.
 func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState, sc *eventpb.SubmissionCompleted) (*Result, error) {
 	switch status := rs.Status; {
@@ -225,6 +260,18 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 	switch sc.GetResult() {
 	case eventpb.SubmissionResult_SUCCEEDED:
 		se := impl.endRun(ctx, rs, run.Status_SUCCEEDED, cg)
+		// Only mark run submitted to ResultDB when submission run is successful.
+		// This takes all tryjob attempts from the run and schedules them
+		// to be marked submitted to ResultDB. Each tryjob has ResultDB host and
+		// invocation information.
+		events, err := impl.markRunSubmitted(ctx, rs.ID)
+		if err != nil {
+			return nil, errors.Annotate(err, "MarkInvocationSubmitted").Err()
+		}
+		se = eventbox.Chain(
+			se,
+			events,
+		)
 		return &Result{
 			State:        rs,
 			SideEffectFn: se,
