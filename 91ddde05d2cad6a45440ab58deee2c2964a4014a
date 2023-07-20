@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb726c2_ab0aa275",
+        "filename": "milo/ui/src/common/components/page_meta/page_meta_provider.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-20T05:46:07Z",
+      "side": 1,
+      "message": "why do we use builders as the default value?",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 28
+      },
+      "revId": "91ddde05d2cad6a45440ab58deee2c2964a4014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee18eb6e_a97956c3",
+        "filename": "milo/ui/src/common/layouts/base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-20T05:46:07Z",
+      "side": 1,
+      "message": "how does the page look like when there\u0027s an error from `\u003cOutlet /\u003e`?\nWould missing `\u003cMain /\u003e` break the layout?\nShall we move this to only wrap `\u003cOutlet /\u003e`?\ne.g.\n```\n\u003cMain open\u003d{sideBarOpen}\u003e\n  \u003cErrorBoundary\u003e\n    \u003cOutlet /\u003e\n  \u003c/ErrorBoundary\u003e\n\u003c/Main\u003e\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 27
+      },
+      "revId": "91ddde05d2cad6a45440ab58deee2c2964a4014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eed3b77_6d4a4030",
+        "filename": "milo/ui/src/pages/search/test_history_search/test_search.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-20T05:46:07Z",
+      "side": 1,
+      "message": "add a test case to check if the update is throttled?",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "91ddde05d2cad6a45440ab58deee2c2964a4014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b78a302_7995a0c3",
+        "filename": "milo/ui/src/pages/search/test_history_search/test_search.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-20T05:46:07Z",
+      "side": 1,
+      "message": "I don\u0027t think we should use `useMemo`.\n\nI don\u0027t know exactly how `useSearchParams` work. If `useSearchParams` returns a different `searchParams` object (reference-wise), it will eventually lead to new `executeSearch` being generated every time searchParam is updated (`executeSearch` transitively depends on `searchParams`).\n\nWhen a new `executeSearch` will be generated, calling `executeSearch` again will no longer cancel the previous `executeSearch` since they are two different functions. Previously this was not an issue because we had a `useEffect` hook that had a clean up function to cancel `executeSearch` manually. But now we no longer have (nor do we need) that `useEffect` hook.\n\nThis is not an issue if `useSearchParams` always return the same `searchParams`, but we probably shouldn\u0027t rely on that behavior even if that\u0027s the case.\n\nSo I\u0027d suggest to change this to the following.\n```\n  const setSearchQueryRef \u003d useLatest((newSearchQuery: string) \u003d\u003e {\n    if (newSearchQuery \u003d\u003d\u003d \u0027\u0027) {\n      searchParams.delete(\u0027q\u0027);\n    } else {\n      searchParams.set(\u0027q\u0027, String(newSearchQuery));\n    }\n    setSearchParams(searchParams);\n  });\n\n  // `useState` looks cleaner because it supports a value initializer.\n  // `useRef` looks uglier but it\u0027s more semantically correct since our objective\n  // is to obtain a stable reference.\n  const [executeSearch] \u003d useState(() \u003d\u003e {\n    // Update the search query in the state after a slight delay to avoid\n    // updating the list or triggering network requests too frequently.\n    return debounce(\n      (newSearchQuery: string) \u003d\u003e setSearchQueryRef.current(newSearchQuery),\n      600\n    );\n  });\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "91ddde05d2cad6a45440ab58deee2c2964a4014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355b04ee_c5b9f960",
+        "filename": "milo/ui/src/testing_tools/fakes/fake_context_provider.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-20T05:46:07Z",
+      "side": 1,
+      "message": "maybe `initPageMeta` since this is only used during init (i.e. update won\u0027t have any effect)?",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "91ddde05d2cad6a45440ab58deee2c2964a4014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
