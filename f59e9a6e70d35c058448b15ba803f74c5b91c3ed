@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4650e591_6d442c5b",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-07-20T17:18:38Z",
+      "side": 1,
+      "message": "Technically it is the subscription_name we want. I am changing accordingly.\nSee https://screenshot.googleplex.com/3v9LGuRYdxBmRLj.",
+      "parentUuid": "3a51c310_038f2672",
+      "range": {
+        "startLine": 233,
+        "startChar": 9,
+        "endLine": 233,
+        "endChar": 28
+      },
+      "revId": "f59e9a6e70d35c058448b15ba803f74c5b91c3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fd0671e_27002a91",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-19T18:58:17Z",
       "side": 1,
       "message": "I don\u0027t really understand the necessity of making this templated. Why not just keep the subscription name here?",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "f59e9a6e70d35c058448b15ba803f74c5b91c3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c143933_ef53acd2",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-07-20T17:18:38Z",
+      "side": 1,
+      "message": "mmm Yeah I think we can not do this templated. It should be subscription_name. See\nhttps://screenshot.googleplex.com/3v9LGuRYdxBmRLj",
+      "parentUuid": "4fd0671e_27002a91",
       "range": {
         "startLine": 60,
         "startChar": 17,
