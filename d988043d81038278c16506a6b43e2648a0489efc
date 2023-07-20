@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "403cd875_256ef2ac",
+        "filename": "server/auth/authdb/internal/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-07-20T19:00:59Z",
+      "side": 1,
+      "message": "Byte sgtm.",
+      "parentUuid": "62c659c9_576c5c8c",
+      "revId": "d988043d81038278c16506a6b43e2648a0489efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2328c2d8_43e758ab",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-20T18:57:44Z",
       "side": 1,
       "message": "this is the major change",
+      "revId": "d988043d81038278c16506a6b43e2648a0489efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3d8499_00037195",
+        "filename": "server/auth/authdb/internal/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-07-20T19:00:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2328c2d8_43e758ab",
       "revId": "d988043d81038278c16506a6b43e2648a0489efc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
