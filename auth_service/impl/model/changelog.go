@@ -59,10 +59,6 @@ const (
 	ChangeIPALSubnetsRemoved     ChangeType = 3300
 	ChangeIPALDeleted            ChangeType = 3400
 
-	// AuthDBIPAllowlistAssignmentChange change types.
-	ChangeIPALAssignSet   ChangeType = 5000
-	ChangeIPALAssignUnset ChangeType = 5100
-
 	// AuthDBConfigChange change types.
 	ChangeConfOauthClientChanged    ChangeType = 7000
 	ChangeConfClientIDsAdded        ChangeType = 7100
