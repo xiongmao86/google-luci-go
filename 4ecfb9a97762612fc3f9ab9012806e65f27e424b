@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9d4d1970_e3ec27da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-20T20:00:25Z",
+      "side": 1,
+      "message": "LGTM! Just had one question",
+      "revId": "4ecfb9a97762612fc3f9ab9012806e65f27e424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1d85b1_1253b0ef",
+        "filename": "swarming/internal/notifications/notifications.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-20T20:00:25Z",
+      "side": 1,
+      "message": "Why is this included in the proto if we do not use it? Is this defined somewhere by RBE?",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "4ecfb9a97762612fc3f9ab9012806e65f27e424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "787a4ea6_26adda9f",
         "filename": "swarming/server/cmd/main.go",
         "patchSetId": 3
