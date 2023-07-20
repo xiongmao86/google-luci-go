@@ -16,6 +16,24 @@
       "message": "why not use `logging` here too?",
       "revId": "58f6e8cc1dc1330a36099c31b467ec50014d3a24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74b07bc_b2f12bd8",
+        "filename": "milo/ui/src/generic_libs/tools/cached_fn/cached_fn.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-20T04:07:18Z",
+      "side": 1,
+      "message": "`@/generic_libs/` is basically our own \"3rd party libs\" in the sense that it shouldn\u0027t contain any app/project-specific logic. (packages in @/generic_libs/ are publishable to NPM should we want to).\n\nTherefore packages in `@/generic_libs/` should not depends on `@/common/` (which contains app-specific logic, just not project-specific).",
+      "parentUuid": "1e7f5354_6515eac0",
+      "revId": "58f6e8cc1dc1330a36099c31b467ec50014d3a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
