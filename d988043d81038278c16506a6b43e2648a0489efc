@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62c659c9_576c5c8c",
+        "filename": "server/auth/authdb/internal/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-20T18:58:22Z",
+      "side": 1,
+      "message": "I think byte is correct here, but I\u0027m not sure if `int` is actually better?",
+      "revId": "d988043d81038278c16506a6b43e2648a0489efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2328c2d8_43e758ab",
         "filename": "server/auth/authdb/internal/graph/graph.go",
         "patchSetId": 1
