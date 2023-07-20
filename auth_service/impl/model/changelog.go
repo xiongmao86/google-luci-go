@@ -59,10 +59,6 @@ const (
 	ChangeIPALSubnetsRemoved     ChangeType = 3300
 	ChangeIPALDeleted            ChangeType = 3400
 
-	// AuthDBIPAllowlistAssignmentChange change types.
-	ChangeIPALAssignSet   ChangeType = 5000
-	ChangeIPALAssignUnset ChangeType = 5100
-
 	// AuthDBConfigChange change types.
 	ChangeConfOauthClientChanged    ChangeType = 7000
 	ChangeConfClientIDsAdded        ChangeType = 7100
@@ -104,10 +100,6 @@ var (
 		3200: "IPWL_SUBNETS_ADDED",
 		3300: "IPWL_SUBNETS_REMOVED",
 		3400: "IPWL_DELETED",
-
-		// AuthDBIPWhitelistAssignmentChange change types.
-		5000: "IPWLASSIGN_SET",
-		5100: "IPWLASSIGN_UNSET",
 
 		// AuthDBConfigChange change types.
 		7000: "CONF_OAUTH_CLIENT_CHANGED",
