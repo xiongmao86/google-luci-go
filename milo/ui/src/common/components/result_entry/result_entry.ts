@@ -48,6 +48,7 @@ import {
 import { getInvURLPath, getRawArtifactURLPath } from '@/common/tools/url_utils';
 import { reportRenderError } from '@/generic_libs/tools/error_handler';
 import { consumer } from '@/generic_libs/tools/lit_context';
+import { logging } from '@/generic_libs/tools/logging';
 import { unwrapObservable } from '@/generic_libs/tools/mobx_utils';
 import { unwrapOrElse } from '@/generic_libs/tools/utils';
 
@@ -113,7 +114,7 @@ export class ResultEntryElement extends MobxLitElement {
       // Optional resource, users may not have access to the artifacts.
       (e) => {
         if (!(e instanceof GrpcError && e.code === RpcCode.PERMISSION_DENIED)) {
-          console.error(e);
+          logging.error(e);
         }
         return [];
       }
@@ -138,7 +139,7 @@ export class ResultEntryElement extends MobxLitElement {
       // Optional resource, users may not have access to the artifacts.
       (e) => {
         if (!(e instanceof GrpcError && e.code === RpcCode.PERMISSION_DENIED)) {
-          console.error(e);
+          logging.error(e);
         }
         return [];
       }

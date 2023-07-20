@@ -93,6 +93,8 @@ import 'reflect-metadata';
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { PropertyValues } from 'lit';
 
+import { logging } from '@/generic_libs/tools/logging';
+
 interface ContextEventDetail {
   onCtxUpdate(newCtxValue: unknown): void;
   addDisconnectedEventCB(cb: () => void): void;
@@ -227,7 +229,7 @@ export function provider<Cls extends Constructor<MobxLitElement>>(cls: Cls) {
 
         if (opt.global) {
           if (globalContextProviders.has(eventType)) {
-            console.warn('Overriding a global context provider.');
+            logging.warn('Overriding a global context provider.');
           }
 
           globalContextProviders.set(eventType, eventCB);

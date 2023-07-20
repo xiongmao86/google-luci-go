@@ -41,6 +41,7 @@ import {
 } from '@/common/services/resultdb';
 import { ServicesStore } from '@/common/store/services';
 import { createContextLink } from '@/generic_libs/tools/lit_context';
+import { logging } from '@/generic_libs/tools/logging';
 import {
   keepAliveComputed,
   unwrapObservable,
@@ -300,7 +301,7 @@ export const InvocationState = types
             this._setSearchFilter(parseTestResultSearchQuery(self.searchText));
           } catch (e) {
             // TODO(weiweilin): display the error to the user.
-            console.error(e);
+            logging.error(e);
           }
         })
       );
