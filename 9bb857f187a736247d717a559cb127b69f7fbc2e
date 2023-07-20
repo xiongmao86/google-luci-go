@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "689015a7_b16582e3",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-07-20T19:28:25Z",
+      "side": 1,
+      "message": "It\u0027s included in this CL",
+      "parentUuid": "e04c20df_66de2811",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 24
+      },
+      "revId": "9bb857f187a736247d717a559cb127b69f7fbc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e03bbb_a34b3c80",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-20T19:09:46Z",
       "side": 1,
       "message": "nit: remove the trailing spaces",
+      "range": {
+        "startLine": 230,
+        "startChar": 67,
+        "endLine": 230,
+        "endChar": 68
+      },
+      "revId": "9bb857f187a736247d717a559cb127b69f7fbc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60818eee_3957047b",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-07-20T19:28:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e03bbb_a34b3c80",
       "range": {
         "startLine": 230,
         "startChar": 67,
