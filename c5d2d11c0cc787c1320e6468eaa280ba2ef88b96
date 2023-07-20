@@ -99,6 +99,24 @@
       "parentUuid": "8402a84b_7ce50e3e",
       "revId": "c5d2d11c0cc787c1320e6468eaa280ba2ef88b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a489c0ad_a93eb9e6",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-20T01:36:41Z",
+      "side": 1,
+      "message": "Chatted offline and agreed to not support \"file_paths\" for now to keep it act the same as it\u0027s in Py service. Because no use case for it currently. In future, if there is a need, it can be done via adding files list into ConfigSet entity or just doing a low cost key only query.",
+      "parentUuid": "5ca7a4c7_1827b818",
+      "revId": "c5d2d11c0cc787c1320e6468eaa280ba2ef88b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
