@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eeaa14b_c48867e3",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-07-20T20:13:42Z",
+      "side": 1,
+      "message": "Ah, how could I miss that...",
+      "parentUuid": "689015a7_b16582e3",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 24
+      },
+      "revId": "9bb857f187a736247d717a559cb127b69f7fbc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e03bbb_a34b3c80",
