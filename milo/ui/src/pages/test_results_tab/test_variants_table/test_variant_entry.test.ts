@@ -43,6 +43,8 @@ import {
 import { provideProject, provideTestTabUrl } from './context';
 import { TestVariantEntryElement } from './test_variant_entry';
 
+jest.mock('@/common/tools/logging');
+
 const clusteringVersion = {
   algorithmsVersion: '1',
   rulesVersion: '1',

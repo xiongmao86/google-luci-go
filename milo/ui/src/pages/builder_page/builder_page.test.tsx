@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import { GrpcError, RpcCode } from '@chopsui/prpc-client';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 
 import {
   BuilderItem,
@@ -26,6 +26,8 @@ import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider
 import { BuilderPage } from './builder_page';
 import { EndedBuildsSection } from './ended_builds_section';
 import { MachinePoolSection } from './machine_pool_section';
+
+jest.mock('@/common/tools/logging');
 
 jest.mock('@/pages/builder_page/machine_pool_section', () =>
   createSelectiveMockFromModule<
@@ -105,7 +107,7 @@ describe('BuilderPage', () => {
       </FakeContextProvider>
     );
 
-    await jest.runAllTimersAsync();
+    await act(() => jest.runAllTimersAsync());
 
     expect(
       screen.queryByText(
@@ -146,7 +148,7 @@ describe('BuilderPage', () => {
       </FakeContextProvider>
     );
 
-    await jest.runAllTimersAsync();
+    await act(() => jest.runAllTimersAsync());
 
     expect(
       screen.getByText(
