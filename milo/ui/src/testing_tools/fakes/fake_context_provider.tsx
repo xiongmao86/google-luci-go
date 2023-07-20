@@ -16,16 +16,34 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React, { useState } from 'react';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 
+import { PageMetaProvider } from '@/common/components/page_meta/page_meta_provider';
+import { UiPage } from '@/common/constants';
+
 import { FakeAuthStateProvider } from './fake_auth_state_provider';
 
 interface FakeContextProviderProps {
   readonly children: React.ReactNode;
+  readonly pageMeta?: {
+    project?: string;
+    selectedPage?: UiPage;
+  };
+  routePath?: string;
+  routerOptions?: {
+    basename?: string;
+    initialEntries?: string[];
+    initialIndex?: number;
+  };
 }
 
 /**
  * Provides various contexts for testing purpose.
  */
-export function FakeContextProvider({ children }: FakeContextProviderProps) {
+export function FakeContextProvider({
+  children,
+  pageMeta,
+  routePath,
+  routerOptions,
+}: FakeContextProviderProps) {
   const [client] = useState(
     () =>
       new QueryClient({
@@ -37,12 +55,20 @@ export function FakeContextProvider({ children }: FakeContextProviderProps) {
       })
   );
 
-  const router = createMemoryRouter([{ path: '/', element: children }]);
+  const router = createMemoryRouter(
+    [{ path: routePath || '/', element: children }],
+    routerOptions
+  );
 
   return (
     <FakeAuthStateProvider>
       <QueryClientProvider client={client}>
-        <RouterProvider router={router} />
+        <PageMetaProvider
+          initPage={pageMeta?.selectedPage}
+          initProject={pageMeta?.project}
+        >
+          <RouterProvider router={router} />
+        </PageMetaProvider>
       </QueryClientProvider>
     </FakeAuthStateProvider>
   );
