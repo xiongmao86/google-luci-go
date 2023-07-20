@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04c20df_66de2811",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-07-20T19:09:46Z",
+      "side": 1,
+      "message": "I don\u0027t see this field in https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/backend.proto;l\u003d67. Did you forget to add it there?",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 24
+      },
+      "revId": "9bb857f187a736247d717a559cb127b69f7fbc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e03bbb_a34b3c80",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-07-20T19:09:46Z",
+      "side": 1,
+      "message": "nit: remove the trailing spaces",
+      "range": {
+        "startLine": 230,
+        "startChar": 67,
+        "endLine": 230,
+        "endChar": 68
+      },
+      "revId": "9bb857f187a736247d717a559cb127b69f7fbc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
