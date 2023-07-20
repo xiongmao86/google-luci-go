@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2328c2d8_43e758ab",
+        "filename": "server/auth/authdb/internal/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-20T18:57:44Z",
+      "side": 1,
+      "message": "this is the major change",
+      "revId": "d988043d81038278c16506a6b43e2648a0489efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f5acfc_52e2d590",
+        "filename": "server/auth/authdb/internal/legacy/groups.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-20T18:57:44Z",
+      "side": 1,
+      "message": "surprise legacy change!",
+      "revId": "d988043d81038278c16506a6b43e2648a0489efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4009aa_66b4456b",
+        "filename": "server/auth/authdb/snapshot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-20T18:57:44Z",
+      "side": 1,
+      "message": "log 1",
+      "revId": "d988043d81038278c16506a6b43e2648a0489efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7771cf4c_600d7773",
+        "filename": "server/auth/authdb/snapshot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-20T18:57:44Z",
+      "side": 1,
+      "message": "log 2",
+      "revId": "d988043d81038278c16506a6b43e2648a0489efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
