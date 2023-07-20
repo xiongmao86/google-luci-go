@@ -81,6 +81,24 @@
       "parentUuid": "099a1745_91d8d4b5",
       "revId": "c5d2d11c0cc787c1320e6468eaa280ba2ef88b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca7a4c7_1827b818",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-20T00:44:05Z",
+      "side": 1,
+      "message": "I agree with what you said above and I\u0027m thinking would it be problematic if we remove files from the response but in the meantime also suggesting caller to use `ListConfigSets+GetConfig` as a replacement for `GetProjectConfigs`? Are we expecting the caller to get all the projects back and fire `GetConfig` calls regardless of whether the configset has the config. I think it would be a nicer UX if the caller has a way to decide locally whether the configset contain the file they want and make the GetConfig call. \n\n\nAn alternative API design (to be clear, not suggesting we should go that way but just a thought) where fileless response makes sense to me is `ListConfigSets` also takes a predicate on path. Basically `ListConfigSets` allow users to express I want all config sets that are of project kind and have \"cr-buildbucket.cfg\"(for example) config. That way we could even ditch GetProjectConfigs API (that saves us from large number of small configs problem) and move everyone to one single flow of `ListConfigSets + GetConfig`.",
+      "parentUuid": "8402a84b_7ce50e3e",
+      "revId": "c5d2d11c0cc787c1320e6468eaa280ba2ef88b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
