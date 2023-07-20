@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783acc04_9e667457",
+        "filename": "milo/ui/src/common/store/invocation_state/invocation_state.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-20T04:08:34Z",
+      "side": 1,
+      "message": "would `jest.restoreMocks` be better here?",
+      "revId": "2ecadbbac78d816b7a8f18d07e9ebc51182f15c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e83997_88ff7298",
+        "filename": "milo/ui/src/pages/test_results_tab/test_variants_table/test_variant_entry.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-20T04:08:34Z",
+      "side": 1,
+      "message": "make sure to clear this mock.",
+      "revId": "2ecadbbac78d816b7a8f18d07e9ebc51182f15c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92859bf8_59254aff",
+        "filename": "milo/ui/src/testing_tools/setup_after_env.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-20T04:08:34Z",
+      "side": 1,
+      "message": "how will this mock be cleared?",
+      "revId": "2ecadbbac78d816b7a8f18d07e9ebc51182f15c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
