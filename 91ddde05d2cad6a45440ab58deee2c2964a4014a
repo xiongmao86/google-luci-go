@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b34b2fd_e943db72",
+        "filename": "milo/ui/src/pages/search/test_history_search/test_search.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-20T06:00:10Z",
+      "side": 1,
+      "message": "Actually, it just occurs to me that we can just move the throttling logic to `\u003cSearchInput /\u003e` (and maybe rename it to `\u003cThrottledSearchInput /\u003e` or even generalize it to `\u003cThrottledInput /\u003e`). Doing so\n1. we don\u0027t need to repeat the throttling logic, and\n2. each search page can still maintain their own state/layout independently, and\n3. `\u003cThrottledInput /\u003e` itself is quite generic and easy to understand.\n\nThe new `\u003cSearchInput /\u003e` can still maintain the same interface (i.e. Props) (possibly with an additional `debounceMs` to configure debounce duration).\nbut internally it has a pending value and only yields update after user stopped typing for a while.",
+      "parentUuid": "4b78a302_7995a0c3",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "91ddde05d2cad6a45440ab58deee2c2964a4014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "355b04ee_c5b9f960",
         "filename": "milo/ui/src/testing_tools/fakes/fake_context_provider.tsx",
         "patchSetId": 6
