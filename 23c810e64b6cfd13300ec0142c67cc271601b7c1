@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4dccd9_bd90873c",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-21T01:08:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9063a241_14517e56",
+      "revId": "23c810e64b6cfd13300ec0142c67cc271601b7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf16654e_f9519d86",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79468a3_a262d86f",
+        "filename": "cv/internal/run/rdb/rdb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-21T01:08:36Z",
+      "side": 1,
+      "message": "Oops. Yes this is too large. The default is probably larger than what we need, but will set it to that just in case (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/grpc/prpc/client.go;l\u003d71;drc\u003d0961ad2e9d39015ab7a16ca654db51b3dc563c70)",
+      "parentUuid": "bf16654e_f9519d86",
+      "revId": "23c810e64b6cfd13300ec0142c67cc271601b7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e78a409a_b282c5cf",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-07-21T00:18:28Z",
       "side": 1,
       "message": "del",
+      "revId": "23c810e64b6cfd13300ec0142c67cc271601b7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "844f1428_e464c16a",
+        "filename": "cv/internal/run/rdb/testutil.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-21T01:08:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e78a409a_b282c5cf",
       "revId": "23c810e64b6cfd13300ec0142c67cc271601b7c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
