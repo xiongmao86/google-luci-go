@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0679d11_3a6a88d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T17:55:30Z",
+      "side": 1,
+      "message": "no worries",
+      "parentUuid": "d678b7fb_010740fb",
+      "revId": "a43541ce0fb7e90ae85ac7216129ae65b6c53da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc606750_6b926b15",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-07-18T22:39:21Z",
       "side": 1,
       "message": "nit: add a `User-Agent` header which will be good for Applications side tracking and indicate this call is from v2",
+      "range": {
+        "startLine": 220,
+        "startChar": 12,
+        "endLine": 220,
+        "endChar": 29
+      },
+      "revId": "a43541ce0fb7e90ae85ac7216129ae65b6c53da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41a572a_f30bb29d",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T17:55:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc606750_6b926b15",
       "range": {
         "startLine": 220,
         "startChar": 12,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5088548_056efc2b",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T17:55:30Z",
+      "side": 1,
+      "message": "I was being lazy because I assume all the application today will return the url and soon, this code path will not be used by most of the applications anyway. Added a check during importing and panicked here.",
+      "parentUuid": "c6b6d660_6cb7205a",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 4
+      },
+      "revId": "a43541ce0fb7e90ae85ac7216129ae65b6c53da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a2daa62_959a5ef4",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-07-18T22:39:21Z",
       "side": 1,
       "message": "nit: adding a logging about which url it\u0027s sending to before actually sending out?",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 7
+      },
+      "revId": "a43541ce0fb7e90ae85ac7216129ae65b6c53da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52bd13f2_68eeb20c",
+        "filename": "config_service/internal/validation/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T17:55:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2daa62_959a5ef4",
       "range": {
         "startLine": 266,
         "startChar": 1,
