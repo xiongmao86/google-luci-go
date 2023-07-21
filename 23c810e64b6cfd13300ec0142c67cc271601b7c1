@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81e7e2e_c641e4be",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T00:18:28Z",
+      "side": 1,
+      "message": "This seems to be O(# of builds) tasks to schedule which might go crazy. I\u0027d consider to offload that to the task handler. Meaning here we only schedule 1 task that contains the run_id. The task handler after getting the run_id, can load the Run and make resultdb call for each attempt (even in parallel!!). WDYT?",
+      "revId": "23c810e64b6cfd13300ec0142c67cc271601b7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9063a241_14517e56",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T00:18:28Z",
+      "side": 1,
+      "message": "You\u0027ll need to add the queue [here](https://chromium.googlesource.com/infra/luci/luci-go/+/a82bb4833bbeffeb88ccc339094a3b76ff20a349/cv/appengine/queue.yaml). In fact, I was chatting with my teammate yesterday and I do want to consolidate this workflow (also includes bq-export) with the existing longOps workflow as they way they work are very close. That said, I don\u0027t mind if you just reuse the \"bq-export\" queue here and add a `TODO(yiwzhang): migrate this workflow to longops that works similar to post action` instead of creating a new queue.",
+      "revId": "23c810e64b6cfd13300ec0142c67cc271601b7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf16654e_f9519d86",
+        "filename": "cv/internal/run/rdb/rdb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T00:18:28Z",
+      "side": 1,
+      "message": "This looks fairly large. Is it necessary? The [response](https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/go.chromium.org/luci/resultdb/proto/v1/recorder.proto;l\u003d70-71;drc\u003d22d1043ae9f78797431c351f08b27ca3bdd246ce) seems to be empty.",
+      "revId": "23c810e64b6cfd13300ec0142c67cc271601b7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78a409a_b282c5cf",
+        "filename": "cv/internal/run/rdb/testutil.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T00:18:28Z",
+      "side": 1,
+      "message": "del",
+      "revId": "23c810e64b6cfd13300ec0142c67cc271601b7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
