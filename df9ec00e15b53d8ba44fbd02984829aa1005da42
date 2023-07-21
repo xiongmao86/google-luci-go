@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d133094c_3a8ec3eb",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-21T02:56:52Z",
+      "side": 1,
+      "message": "Yes, I think so. In the case of flakiness, we probably need to rerun a test at a revision a few times to compare the failure rate with the expected failure rate to see which direction we should proceed with bisection.",
+      "parentUuid": "150df009_0a3191a4",
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "744a6b7e_aa1a1487",
         "filename": "bisection/model/model.go",
         "patchSetId": 1
@@ -143,6 +161,30 @@
       "writtenOn": "2023-07-21T02:51:54Z",
       "side": 1,
       "message": "Updated the comment.",
+      "parentUuid": "dd9a8e55_7c6d42c2",
+      "range": {
+        "startLine": 351,
+        "startChar": 46,
+        "endLine": 352,
+        "endChar": 10
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b098f7_7588253f",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-21T02:56:52Z",
+      "side": 1,
+      "message": "SGTM.",
       "parentUuid": "dd9a8e55_7c6d42c2",
       "range": {
         "startLine": 351,
@@ -214,6 +256,30 @@
       "writtenOn": "2023-07-21T02:51:54Z",
       "side": 1,
       "message": "Updated to use `bool`.",
+      "parentUuid": "d44e25f9_dbabe085",
+      "range": {
+        "startLine": 355,
+        "startChar": 12,
+        "endLine": 355,
+        "endChar": 13
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27972d07_9d7a9662",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-21T02:56:52Z",
+      "side": 1,
+      "message": "I am not sure how datastore can store a pointer here. If we want 3 states, I think we can define an enum instead of *bool.",
       "parentUuid": "d44e25f9_dbabe085",
       "range": {
         "startLine": 355,
@@ -309,6 +375,30 @@
       "side": 1,
       "message": "This is to distinguish unset and 0. \nFor non-primary test failure `RedundancyScore` should between nil.\nFor primary test failure `RedundancyScore` should between zero to 1.",
       "parentUuid": "cee16b00_b02b64bf",
+      "range": {
+        "startLine": 364,
+        "startChar": 17,
+        "endLine": 364,
+        "endChar": 18
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18d201a_37dd5abf",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-21T02:56:52Z",
+      "side": 1,
+      "message": "Same as above, I am not sure how datastore can store a pointer.\n\nIf we want to distinguish the primary test failure, can we just check the MergedFailureKey \u003d\u003d nil?",
+      "parentUuid": "8eb4262d_5f0bbcf0",
       "range": {
         "startLine": 364,
         "startChar": 17,
