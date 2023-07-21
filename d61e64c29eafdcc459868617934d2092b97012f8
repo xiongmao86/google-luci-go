@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3dee7e6_281e8988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:51:54Z",
+      "side": 1,
+      "message": "Update some of the comments. Added the `IsPrimary` field in TestFailure to make it clear of the primary test failure.",
+      "revId": "d61e64c29eafdcc459868617934d2092b97012f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

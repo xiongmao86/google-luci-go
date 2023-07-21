@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca95d4b4_80727e8e",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de1c9ae_fc51b3ac",
+      "range": {
+        "startLine": 334,
+        "startChar": 1,
+        "endLine": 334,
+        "endChar": 3
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ed93a29_c5368b7b",
@@ -108,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7eae3fba_8c40e9fd",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:51:54Z",
+      "side": 1,
+      "message": "Updated the comment.",
+      "parentUuid": "dd9a8e55_7c6d42c2",
+      "range": {
+        "startLine": 351,
+        "startChar": 46,
+        "endLine": 352,
+        "endChar": 10
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7525bc7_54067552",
         "filename": "bisection/model/model.go",
         "patchSetId": 1
@@ -143,6 +191,30 @@
       "side": 1,
       "message": "`IsDiverged \u003d nil` when the bisection is not finished yet. Nil represent an unknown state. But I am fine with just bool there. Then `IsDiverged \u003d false` indicate bisection finished and test not diverged or bisection not finished.",
       "parentUuid": "e7525bc7_54067552",
+      "range": {
+        "startLine": 355,
+        "startChar": 12,
+        "endLine": 355,
+        "endChar": 13
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf094e2_a743a3ab",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:51:54Z",
+      "side": 1,
+      "message": "Updated to use `bool`.",
+      "parentUuid": "d44e25f9_dbabe085",
       "range": {
         "startLine": 355,
         "startChar": 12,
@@ -260,6 +332,30 @@
       "writtenOn": "2023-07-21T02:02:58Z",
       "side": 1,
       "message": "Nits: maybe \"primary TestFailure entity\"?",
+      "range": {
+        "startLine": 374,
+        "startChar": 15,
+        "endLine": 374,
+        "endChar": 34
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c40f037_18734e67",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c92bfcf1_8c26bbde",
       "range": {
         "startLine": 374,
         "startChar": 15,
