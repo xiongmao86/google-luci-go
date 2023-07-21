@@ -525,6 +525,30 @@
       },
       "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d5ba15_b2108a50",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-21T03:00:29Z",
+      "side": 1,
+      "message": "I think it may be clearer if we can add a comment here",
+      "parentUuid": "aaa30d51_f9f48aa9",
+      "range": {
+        "startLine": 376,
+        "startChar": 27,
+        "endLine": 376,
+        "endChar": 37
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
