@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6884fc04_11a54226",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T00:34:12Z",
+      "side": 1,
+      "message": "Chatted offline and we decide to go with the existing approach and re-evaluate once we decide to support regexp search. Also, please add index.yaml file. We should also later create a README.md to include this as a step for deploying the app.",
+      "parentUuid": "edd1964e_46868a51",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 68
+      },
+      "revId": "e55d8634925b37d596a735f8bfb868678d26c8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ffe938b_a7f58a7e",
         "filename": "config_service/rpc/get_project_configs.go",
         "patchSetId": 2
@@ -173,6 +197,24 @@
       "side": 1,
       "message": "actually, sha256.Sum256 returns an array not a slice. So have to use [:] here.",
       "parentUuid": "79a1a9cf_45464d07",
+      "revId": "e55d8634925b37d596a735f8bfb868678d26c8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dfaea46_68475a6f",
+        "filename": "config_service/rpc/get_project_configs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T00:34:12Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "724898ac_883baf99",
       "revId": "e55d8634925b37d596a735f8bfb868678d26c8cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
