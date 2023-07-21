@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43460a26_b1183d25",
+        "filename": "milo/ui/src/common/store/invocation_state/invocation_state.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-21T00:13:07Z",
+      "side": 1,
+      "message": "I don\u0027t think we should call `jest.restoreMocks` anywhere other than in the out most `afterAll` hook.\nBecause otherwise it may unexpectedly restore a mock that is meant to last longer.",
+      "parentUuid": "783acc04_9e667457",
+      "revId": "2ecadbbac78d816b7a8f18d07e9ebc51182f15c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28e83997_88ff7298",
         "filename": "milo/ui/src/pages/test_results_tab/test_variants_table/test_variant_entry.test.ts",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-20T04:08:34Z",
       "side": 1,
       "message": "make sure to clear this mock.",
+      "revId": "2ecadbbac78d816b7a8f18d07e9ebc51182f15c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be057f35_d322097a",
+        "filename": "milo/ui/src/pages/test_results_tab/test_variants_table/test_variant_entry.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-21T00:13:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28e83997_88ff7298",
       "revId": "2ecadbbac78d816b7a8f18d07e9ebc51182f15c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2023-07-20T04:08:34Z",
       "side": 1,
       "message": "how will this mock be cleared?",
+      "revId": "2ecadbbac78d816b7a8f18d07e9ebc51182f15c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66255c18_d1a4cf06",
+        "filename": "milo/ui/src/testing_tools/setup_after_env.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-21T00:13:07Z",
+      "side": 1,
+      "message": "It does not get cleared.\n\nI don\u0027t think there\u0027s an easy way to clear it. Jest doesn\u0027t seem to offer a way to clear module-level mocks.\n\nI think it\u0027s only necessary to clear mock between tests. Given that\n1. the mock is suppose to last for the entire test file, and\n2. each test file is isolated from each other anyway, and\n3. the mock doesn\u0027t store any internal state anyway.\nI don\u0027t think we need to clear this mock.\n\nAbout the following issue\n\u003e A worker process has failed to exit gracefully and has been force exited. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.\n\nI tried to fix it by following the instruction. But unfortunately, `--detectOpenHandles` doesn\u0027t seem to be very helpful. Once I added that flag, the tests passes without giving me any warning, not even the `A worker process has failed to exit gracefully and has been force exited.`\n\nAdding a global `afterAll(() \u003d\u003e jest.restoreAllMocks())` doesn\u0027t seem to help either.",
+      "parentUuid": "92859bf8_59254aff",
       "revId": "2ecadbbac78d816b7a8f18d07e9ebc51182f15c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
