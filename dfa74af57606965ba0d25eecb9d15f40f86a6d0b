@@ -33,6 +33,53 @@
       "message": "need to fix the path issue.",
       "revId": "dfa74af57606965ba0d25eecb9d15f40f86a6d0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c672e1_e164f24f",
+        "filename": "config_service/testutil/testing.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-21T18:40:46Z",
+      "side": 1,
+      "message": "\u003e SA1019: \"io/ioutil\" has been deprecated since Go 1.19: As of Go 1.16, the same functionality is now provided by package io or package os, and those implementations should be preferred in new code. See the specific function documentation for details. \n\nPlease fix.",
+      "parentUuid": "9bb06c99_51b13c90",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "dfa74af57606965ba0d25eecb9d15f40f86a6d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c66b6c_9c9cfc84",
+        "filename": "config_service/testutil/testing.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-21T18:40:46Z",
+      "side": 1,
+      "message": "[FindAndParseIndexYAML](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/datastore.go;l\u003d76;drc\u003d49e1e62fb582af06c09fe7e5ef408d7ff050cd75) will help",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "dfa74af57606965ba0d25eecb9d15f40f86a6d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
