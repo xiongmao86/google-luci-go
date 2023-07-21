@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6de1c9ae_fc51b3ac",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-21T02:05:18Z",
+      "side": 1,
+      "message": "Nits: I think \"ID\" is the proper name. There are other names in the code that used \"Id\", but we can fix them later.",
+      "range": {
+        "startLine": 334,
+        "startChar": 1,
+        "endLine": 334,
+        "endChar": 3
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ed93a29_c5368b7b",
         "filename": "bisection/model/model.go",
         "patchSetId": 1
