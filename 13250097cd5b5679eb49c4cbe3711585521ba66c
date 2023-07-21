@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ab67b292_cb7dd0f7",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-21T01:29:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f22506cf_e1c80191",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 20
+      },
+      "revId": "13250097cd5b5679eb49c4cbe3711585521ba66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8be29103_63615bc6",
         "filename": "config_service/proto/config_service.proto",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-20T22:49:49Z",
       "side": 1,
       "message": "oh. I might misunderstood yesterday. I thought you are just gonna not returning file_path at all for both rpcs. It sounds like GetConfigSet rpc still need it. So should I land https://crrev.com/c/4702685?",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 22
+      },
+      "revId": "13250097cd5b5679eb49c4cbe3711585521ba66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13f2bab_03f23284",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-21T01:29:07Z",
+      "side": 1,
+      "message": "Chatted offline. Will not add file list into ConfigSet for now.",
+      "parentUuid": "8be29103_63615bc6",
       "range": {
         "startLine": 201,
         "startChar": 0,
