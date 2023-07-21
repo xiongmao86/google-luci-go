@@ -21,13 +21,18 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
+	"fmt"
 	"io"
+	"os"
+	"path/filepath"
 	"strconv"
 	"testing"
 	"time"
 
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
+	"gopkg.in/yaml.v2"
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/logging"
@@ -62,8 +67,34 @@ func SetupContext() context.Context {
 	ctx = memory.UseWithAppID(ctx, "dev~"+AppID)
 	datastore.GetTestable(ctx).Consistent(true)
 	// Intentionally not enabling AutoIndex to ensure the composite index must
-	// be explicitly added
+	// be explicitly added to index.yaml.
 	datastore.GetTestable(ctx).AutoIndex(false)
+	path, err := os.Getwd()
+	if err != nil {
+		panic(fmt.Errorf("can not get the cwd: %w", err))
+	}
+	for {
+		if filepath.Base(path) == "config_service" {
+			break
+		}
+		path = filepath.Dir(path)
+	}
+	if path == "." {
+		panic(errors.New("can not find the root of config_service; may be the package is renamed?"))
+	}
+	indexYAML, err := os.ReadFile(filepath.Join(path, "cmd", "config_server", "index.yaml"))
+	if err != nil {
+		panic(fmt.Errorf("failed to read index.yaml file: %w; path: %s", err, path))
+	}
+	var indexes struct {
+		Defs []*datastore.IndexDefinition `yaml:"indexes"`
+	}
+	if err := yaml.Unmarshal(indexYAML, &indexes); err != nil {
+		panic(fmt.Errorf("failed to unmarshal index.yaml: %w", err))
+	}
+
+	datastore.GetTestable(ctx).AddIndexes(indexes.Defs...)
+
 	ctx = caching.WithEmptyProcessCache(ctx)
 	ctx = auth.ModifyConfig(ctx, func(cfg auth.Config) auth.Config {
 		cfg.Signer = signingtest.NewSigner(&signing.ServiceInfo{
