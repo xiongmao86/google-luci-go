@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e1af569_51bc14d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-21T01:05:26Z",
+      "side": 1,
+      "message": "Added the index.yaml in https://crrev.com/c/4707211.",
+      "parentUuid": "6884fc04_11a54226",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 68
+      },
+      "revId": "e55d8634925b37d596a735f8bfb868678d26c8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ffe938b_a7f58a7e",
