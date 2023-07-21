@@ -16,6 +16,23 @@
       "message": "`go fmt ./...` wants to seem to edit proto/v1/common.pb.go, but `go generate ./...` brings it back to this.",
       "revId": "7adc55cbc67935dcf13b200798f75c5c60dbfa0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "919a26ce_345ca72f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-21T03:15:38Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "7adc55cbc67935dcf13b200798f75c5c60dbfa0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
