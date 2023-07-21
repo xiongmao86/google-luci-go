@@ -16,7 +16,6 @@ package swarmingimpl
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"os"
 
@@ -28,6 +27,8 @@ import (
 	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/flag/stringmapflag"
 	"go.chromium.org/luci/common/system/signals"
+
+	swarming "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // CmdBots returns an object for the `bots` subcommand.
@@ -77,6 +78,18 @@ func (b *botsRun) Parse() error {
 	return nil
 }
 
+func showBots(bots []*swarming.BotInfo) ([]byte, error) {
+	var b []byte
+	var err error
+	for _, bot := range bots {
+		b, err = DefaultProtoMarshalOpts.MarshalAppend(b, bot)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return b, nil
+}
+
 func (b *botsRun) main(_ subcommands.Application) error {
 	ctx, cancel := context.WithCancel(b.defaultFlags.MakeLoggingContext(os.Stderr))
 	defer cancel()
@@ -86,37 +99,41 @@ func (b *botsRun) main(_ subcommands.Application) error {
 		return err
 	}
 
-	dims := make([]string, 0, len(b.dimensions))
+	dims := make([]*swarming.StringPair, 0, len(b.dimensions))
 	for k, v := range b.dimensions {
-		dims = append(dims, k+":"+v)
+		dims = append(dims, &swarming.StringPair{
+			Key:   k,
+			Value: v,
+		})
 	}
 
-	var data any
+	var output []byte
 	if b.count {
-		data, err = service.CountBots(ctx, dims...)
+		count, err := service.CountBots(ctx, dims)
 		if err != nil {
 			return err
 		}
+		output, err = DefaultProtoMarshalOpts.Marshal(count)
+		if err != nil {
+			return err
+		}
+
 	} else {
-		data, err = service.ListBots(ctx, dims, b.fields)
+		bots, err := service.ListBots(ctx, dims)
+		if err != nil {
+			return err
+		}
+		output, err = showBots(bots)
 		if err != nil {
 			return err
 		}
 	}
 
 	if !b.defaultFlags.Quiet {
-		j, err := json.MarshalIndent(data, "", " ")
-		if err != nil {
-			return err
-		}
-		fmt.Printf("%s\n", j)
+		fmt.Printf("%s\n", output)
 	}
 	if b.outfile != "" {
-		j, err := json.Marshal(data)
-		if err != nil {
-			return err
-		}
-		if err := os.WriteFile(b.outfile, j, 0644); err != nil {
+		if err := os.WriteFile(b.outfile, output, 0644); err != nil {
 			return err
 		}
 	}
