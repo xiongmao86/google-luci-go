@@ -63,6 +63,30 @@
       },
       "revId": "b2c672415ad203472df18498e6b6ed4f4a152891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5864c5dc_6ed37e2a",
+        "filename": "config_service/internal/service/find.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T20:59:43Z",
+      "side": 1,
+      "message": "sorry for late followup as I was prioritizing other development. Added a logging here but it\u0027s kinda tricky to do it in update_service workflow as we have regexp. I would probably just do it in general effort of step 2 in mitigation plan. After we make sure cross-service is not happening now, we can just make it an error here.",
+      "parentUuid": "92fa6b21_6c41586a",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 95
+      },
+      "revId": "b2c672415ad203472df18498e6b6ed4f4a152891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
