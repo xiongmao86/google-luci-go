@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b48485_cb61bdf1",
+        "filename": "milo/ui/src/pages/search/builder_search/builder_search.test.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-21T06:46:07Z",
+      "side": 1,
+      "message": "is this still needed?\nI think the memory router doesn\u0027t actually update the URL.\nBut I could be wrong.",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "a9441b187095be1ca607bdc7848969c048977110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4deab78c_d4df0cd5",
+        "filename": "milo/ui/src/pages/search/builder_search/builder_search.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-21T06:46:07Z",
+      "side": 1,
+      "message": "nit: isn\u0027t `pendingSearchQuery` always a string?",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "a9441b187095be1ca607bdc7848969c048977110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3002d4a_7b510463",
+        "filename": "milo/ui/src/pages/search/test_search/test_search.test.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-21T06:46:07Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "a9441b187095be1ca607bdc7848969c048977110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e1c492_98f642fc",
+        "filename": "milo/ui/src/pages/search/test_search/test_search.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-21T06:46:07Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 39,
+        "startChar": 30,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "a9441b187095be1ca607bdc7848969c048977110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
