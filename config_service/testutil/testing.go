@@ -21,13 +21,16 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"io"
+	"io/ioutil"
 	"strconv"
 	"testing"
 	"time"
 
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
+	"gopkg.in/yaml.v2"
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/logging"
@@ -64,6 +67,19 @@ func SetupContext() context.Context {
 	// Intentionally not enabling AutoIndex to ensure the composite index must
 	// be explicitly added
 	datastore.GetTestable(ctx).AutoIndex(false)
+	indexYAML, err := ioutil.ReadFile("../cmd/config_server/index.yaml")
+	if err != nil {
+		panic(fmt.Errorf("failed to read index.yaml file: %w", err))
+	}
+	var indexes struct {
+		Defs []*datastore.IndexDefinition `yaml:"indexes"`
+	}
+	if err := yaml.Unmarshal(indexYAML, &indexes); err != nil {
+		panic(fmt.Errorf("failed to unmarshal index.yaml: %w", err))
+	}
+
+	datastore.GetTestable(ctx).AddIndexes(indexes.Defs...)
+
 	ctx = caching.WithEmptyProcessCache(ctx)
 	ctx = auth.ModifyConfig(ctx, func(cfg auth.Config) auth.Config {
 		cfg.Signer = signingtest.NewSigner(&signing.ServiceInfo{
