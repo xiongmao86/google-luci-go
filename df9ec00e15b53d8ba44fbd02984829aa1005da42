@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3472e195_d2d99e5e",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T05:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d133094c_3a8ec3eb",
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "744a6b7e_aa1a1487",
@@ -291,6 +309,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df143da2_535e7142",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T05:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27972d07_9d7a9662",
+      "range": {
+        "startLine": 355,
+        "startChar": 12,
+        "endLine": 355,
+        "endChar": 13
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "144a04ef_9673d2f7",
@@ -328,6 +370,30 @@
       "side": 1,
       "message": "I agree, it is impossible to have this field to be 1 in datastore. I just want to mention how to interpret this score here. I will update this comment.",
       "parentUuid": "144a04ef_9673d2f7",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 32
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7927b46e_f582331c",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T05:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c84a203_e9871ee1",
       "range": {
         "startLine": 363,
         "startChar": 4,
@@ -423,6 +489,30 @@
       "side": 1,
       "message": "I mean for non-primary test failure, MergedFailureKey !\u003d nil\nI mean for primary test failure, MergedFailureKey \u003d\u003d nil. Redundancy score can range [0, 1) for primary test failure.",
       "parentUuid": "a18d201a_37dd5abf",
+      "range": {
+        "startLine": 364,
+        "startChar": 17,
+        "endLine": 364,
+        "endChar": 18
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb52b43_0642c5e8",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T05:59:03Z",
+      "side": 1,
+      "message": "According to the doc, I think pointer to float64 is supported. https://pkg.go.dev/cloud.google.com/go/datastore#hdr-Pointer_Fields\n\nI am not too fuzzy about using either `*float64` or `float64`, but I feel that identifying the primary test failure with `MergedFailureKey \u003d\u003d nil` is not very intuitive. \n\nSo I added a `IsPrimary` field. I think this helps readability.",
+      "parentUuid": "5e78dc74_44a556f8",
       "range": {
         "startLine": 364,
         "startChar": 17,
@@ -541,6 +631,30 @@
       "side": 1,
       "message": "I think it may be clearer if we can add a comment here",
       "parentUuid": "aaa30d51_f9f48aa9",
+      "range": {
+        "startLine": 376,
+        "startChar": 27,
+        "endLine": 376,
+        "endChar": 37
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a96e6d6_5b18ce84",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T05:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d5ba15_b2108a50",
       "range": {
         "startLine": 376,
         "startChar": 27,
