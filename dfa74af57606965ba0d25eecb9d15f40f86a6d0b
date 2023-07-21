@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfae82bd_a182a8ae",
+        "filename": "config_service/testutil/testing.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T20:03:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "96c672e1_e164f24f",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "dfa74af57606965ba0d25eecb9d15f40f86a6d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59c66b6c_9c9cfc84",
@@ -72,6 +96,30 @@
       "writtenOn": "2023-07-21T18:40:46Z",
       "side": 1,
       "message": "[FindAndParseIndexYAML](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/datastore.go;l\u003d76;drc\u003d49e1e62fb582af06c09fe7e5ef408d7ff050cd75) will help",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "dfa74af57606965ba0d25eecb9d15f40f86a6d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7088d33c_6ab9065a",
+        "filename": "config_service/testutil/testing.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-21T20:03:10Z",
+      "side": 1,
+      "message": "Ah, how come I miss this util function. I\u0027m able to use \"ParseIndexYAML\" but find portion doesn\u0027t work here as the `index.yaml` is not under any of the ancestor directories. I wrote my own finding logic. PTAL",
+      "parentUuid": "59c66b6c_9c9cfc84",
       "range": {
         "startLine": 70,
         "startChar": 0,
