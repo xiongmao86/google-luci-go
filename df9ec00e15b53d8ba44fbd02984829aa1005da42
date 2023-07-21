@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "150df009_0a3191a4",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:18:39Z",
+      "side": 1,
+      "message": "Do we need the failure rate in the bisection process?",
+      "parentUuid": "6ed93a29_c5368b7b",
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "744a6b7e_aa1a1487",
         "filename": "bisection/model/model.go",
         "patchSetId": 1
@@ -54,6 +72,30 @@
       "writtenOn": "2023-07-21T02:02:58Z",
       "side": 1,
       "message": "Do you mean \"returns a different culprit\"?",
+      "range": {
+        "startLine": 351,
+        "startChar": 46,
+        "endLine": 352,
+        "endChar": 10
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9a8e55_7c6d42c2",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:18:39Z",
+      "side": 1,
+      "message": "I mean in a build, a test passed, where the primary test failed.(Or the other way round). Then this test is diverged.",
+      "parentUuid": "744a6b7e_aa1a1487",
       "range": {
         "startLine": 351,
         "startChar": 46,
@@ -89,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d44e25f9_dbabe085",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:18:39Z",
+      "side": 1,
+      "message": "`IsDiverged \u003d nil` when the bisection is not finished yet. Nil represent an unknown state. But I am fine with just bool there. Then `IsDiverged \u003d false` indicate bisection finished and test not diverged or bisection not finished.",
+      "parentUuid": "e7525bc7_54067552",
+      "range": {
+        "startLine": 355,
+        "startChar": 12,
+        "endLine": 355,
+        "endChar": 13
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "144a04ef_9673d2f7",
         "filename": "bisection/model/model.go",
         "patchSetId": 1
@@ -112,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c84a203_e9871ee1",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:18:39Z",
+      "side": 1,
+      "message": "I agree, it is impossible to have this field to be 1 in datastore. I just want to mention how to interpret this score here. I will update this comment.",
+      "parentUuid": "144a04ef_9673d2f7",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 32
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cee16b00_b02b64bf",
         "filename": "bisection/model/model.go",
         "patchSetId": 1
@@ -123,6 +213,30 @@
       "writtenOn": "2023-07-21T02:02:58Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 364,
+        "startChar": 17,
+        "endLine": 364,
+        "endChar": 18
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb4262d_5f0bbcf0",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:18:39Z",
+      "side": 1,
+      "message": "This is to distinguish unset and 0. \nFor non-primary test failure `RedundancyScore` should between nil.\nFor primary test failure `RedundancyScore` should between zero to 1.",
+      "parentUuid": "cee16b00_b02b64bf",
       "range": {
         "startLine": 364,
         "startChar": 17,
@@ -169,6 +283,30 @@
       "writtenOn": "2023-07-21T02:02:58Z",
       "side": 1,
       "message": "In this case, does it mean the time when the detector first created the entity?",
+      "range": {
+        "startLine": 376,
+        "startChar": 27,
+        "endLine": 376,
+        "endChar": 37
+      },
+      "revId": "df9ec00e15b53d8ba44fbd02984829aa1005da42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa30d51_f9f48aa9",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-21T02:18:39Z",
+      "side": 1,
+      "message": "I believe so.",
+      "parentUuid": "470b572e_cbca6ef6",
       "range": {
         "startLine": 376,
         "startChar": 27,
