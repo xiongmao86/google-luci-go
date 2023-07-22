@@ -30,6 +30,7 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/luci/common/clock"
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
 
@@ -117,6 +118,7 @@ func InjectConfigSet(ctx context.Context, cfgSet config.Set, configs map[string]
 	default:
 		So(err, ShouldBeNil)
 	}
+	cs.LatestRevision.CommitTime = clock.Now(ctx)
 
 	var files []*model.File
 	for filepath, msg := range configs {
