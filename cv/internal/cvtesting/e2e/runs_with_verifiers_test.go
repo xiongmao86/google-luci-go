@@ -15,10 +15,13 @@
 package e2e
 
 import (
+	"context"
 	"fmt"
 	"sort"
 	"testing"
 	"time"
+
+	"github.com/golang/mock/gomock"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -35,6 +38,7 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/pubsub"
+	"go.chromium.org/luci/cv/internal/run/rdb"
 	"go.chromium.org/luci/cv/internal/tryjob"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -361,6 +365,11 @@ func TestCreatesSingularFullRunSuccess(t *testing.T) {
 		ctx, cancel := ct.SetUp()
 		defer cancel()
 
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mc := rdb.NewMockRecorderClient(ctl)
+		ctx = context.WithValue(ctx, &rdb.MockRecorderClientKey, mc.Client)
+
 		const lProject = "infra"
 		const gHost = "g-review"
 		const gRepo = "re/po"
@@ -597,6 +606,11 @@ func TestCreatesMultiCLsFullRunSuccess(t *testing.T) {
 		ctx, cancel := ct.SetUp()
 		defer cancel()
 
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mc := rdb.NewMockRecorderClient(ctl)
+		ctx = context.WithValue(ctx, &rdb.MockRecorderClientKey, mc.Client)
+
 		const lProject = "infra"
 		const gHost = "g-review"
 		const gRepo = "re/po"
@@ -757,6 +771,11 @@ func TestCreatesSingularFullRunWithAllowOpenDeps(t *testing.T) {
 		ct := Test{}
 		ctx, cancel := ct.SetUp()
 		defer cancel()
+
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mc := rdb.NewMockRecorderClient(ctl)
+		ctx = context.WithValue(ctx, &rdb.MockRecorderClientKey, mc.Client)
 
 		const lProject = "infra"
 		const gHost = "g-review"

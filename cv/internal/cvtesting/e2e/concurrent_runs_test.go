@@ -15,10 +15,13 @@
 package e2e
 
 import (
+	"context"
 	"fmt"
 	"sort"
 	"testing"
 	"time"
+
+	"github.com/golang/mock/gomock"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -32,6 +35,7 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/run/rdb"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -45,6 +49,11 @@ func TestConcurrentRunsSingular(t *testing.T) {
 		ct := Test{}
 		ctx, cancel := ct.SetUp()
 		defer cancel()
+
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mc := rdb.NewMockRecorderClient(ctl)
+		ctx = context.WithValue(ctx, &rdb.MockRecorderClientKey, mc.Client)
 
 		const lProject = "infra"
 		const gHost = "g-review"

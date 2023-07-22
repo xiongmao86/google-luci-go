@@ -48,6 +48,7 @@ import (
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/impl/submit"
 	"go.chromium.org/luci/cv/internal/run/pubsub"
+	runrdb "go.chromium.org/luci/cv/internal/run/rdb"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
@@ -102,10 +103,12 @@ func New(
 			CLUpdater:  clu,
 			CLMutator:  clm,
 			BQExporter: runbq.NewExporter(n.TasksBinding.TQDispatcher, bqc, env),
-			GFactory:   g,
-			TreeClient: tc,
-			Publisher:  pubsub.NewPublisher(n.TasksBinding.TQDispatcher, env),
-			Env:        env,
+			// 8 retries = 4 min. 15 seconds
+			RdbNotifier: runrdb.NewNotifier(n.TasksBinding.TQDispatcher, 8),
+			GFactory:    g,
+			TreeClient:  tc,
+			Publisher:   pubsub.NewPublisher(n.TasksBinding.TQDispatcher, env),
+			Env:         env,
 		},
 	}
 	n.TasksBinding.ManageRun.AttachHandler(
