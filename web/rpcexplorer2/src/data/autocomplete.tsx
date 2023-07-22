@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import * as prpc from './prpc';
+
 
 // Defines the lexical meaning of a parsed token.
 export enum TokenKind {
@@ -293,4 +295,185 @@ export const getContext = (text: string): Context | undefined => {
   }
 
   return { state, path };
+};
+
+
+// Completion knows how to list fields and values of a particular JSON
+// object or a list based on a protobuf schema.
+//
+// Most often it maps to a prpc.Message or a repeated field, but it also
+// supports value completion of `map<...>` fields, since they are represented as
+// objects in JSON.
+export interface Completion {
+  // All known fields of the current object.
+  fields: prpc.Field[];
+  // Enumeration of *values* of a particular field or a list element.
+  values(field: string): Value[];
+}
+
+
+// A possible value of a string-typed JSON field.
+export interface Value {
+  // Actual value.
+  value: string;
+  // Documentation string for this value.
+  doc: string;
+}
+
+
+// TraversalContext is used internally by completionForPath.
+interface TraversalContext {
+  // completion produces the Completion matching this context, if any.
+  completion(): Completion | undefined;
+  // visitField is used by completionForPath to descend into a field.
+  visitField(key: string): TraversalContext | undefined;
+  // visitElement is used by completionForPath to descend into a list element.
+  visitElement(): TraversalContext | undefined;
+}
+
+
+// MessageTraversal implements TraversalContext using prpc.Message as a source.
+class MessageTraversal implements TraversalContext {
+  constructor(readonly msg: prpc.Message) {}
+
+  completion(): Completion {
+    return {
+      fields: this.msg.fields,
+      values: (field) => {
+        const fieldObj = this.msg.fieldByJsonName(field);
+        if (fieldObj && !fieldObj.repeated) {
+          return fieldValues(fieldObj);
+        }
+        return [];
+      },
+    };
+  }
+
+  visitField(key: string): TraversalContext | undefined {
+    const field = this.msg.fieldByJsonName(key);
+    if (!field) {
+      return undefined;
+    }
+    const inner = field.message;
+    if (field.repeated) {
+      if (inner?.mapEntry) {
+        return new MapTraversal(inner);
+      }
+      return new ListTraversal(field);
+    }
+    return inner ? new MessageTraversal(inner) : undefined;
+  }
+
+  visitElement(): TraversalContext | undefined {
+    // Message objects are not lists, can't descend into an element.
+    return undefined;
+  }
+}
+
+
+// ListTraversal implements TraversalContext using a repeated field as a source.
+class ListTraversal implements TraversalContext {
+  constructor(readonly field: prpc.Field) {}
+
+  completion(): Completion {
+    return {
+      fields: [],
+      values: () => fieldValues(this.field),
+    };
+  }
+
+  visitField(): TraversalContext | undefined {
+    // Lists have no fields.
+    return undefined;
+  }
+
+  visitElement(): TraversalContext | undefined {
+    const inner = this.field.message;
+    return inner ? new MessageTraversal(inner) : undefined;
+  }
+}
+
+
+// MapTraversal implements TraversalContext using a map entry as a source.
+class MapTraversal implements TraversalContext {
+  constructor(readonly entry: prpc.Message) {}
+
+  completion(): Completion {
+    return {
+      // Can't enumerate map<...> keys, they are dynamic.
+      fields: [],
+      // All entries have the same type, can list possible values based on it.
+      values: () => {
+        const fieldObj = this.entry.fieldByJsonName('value');
+        if (fieldObj) {
+          return fieldValues(fieldObj);
+        }
+        return [];
+      },
+    };
+  }
+
+  visitField(): TraversalContext | undefined {
+    const field = this.entry.fieldByJsonName('value');
+    if (!field) {
+      return undefined;
+    }
+    const inner = field.message;
+    return inner ? new MessageTraversal(inner) : undefined;
+  }
+
+  visitElement(): TraversalContext | undefined {
+    // Map objects are not lists, can't descend into a single element.
+    return undefined;
+  }
+}
+
+
+// Helper for collecting possible values of a given field.
+const fieldValues = (field: prpc.Field) : Value[] => {
+  // We know only how to auto-complete enums.
+  const enumObj = field.enum;
+  if (!enumObj) {
+    return [];
+  }
+  return enumObj.values.map((val) => {
+    return {
+      value: val.name,
+      doc: val.doc,
+    };
+  });
+};
+
+
+// Traverses the protobuf descriptors starting from `root` by following the
+// given JSON field path, returning the resulting completion, if any.
+export const completionForPath = (
+    root: prpc.Message,
+    path: PathItem[]): Completion | undefined => {
+  if (path.length == 0 || path[0].kind != 'root') {
+    throw new Error('The path must start with root');
+  }
+  let cur: TraversalContext = new MessageTraversal(root);
+  for (const elem of path.slice(1)) {
+    let next: TraversalContext | undefined;
+    switch (elem.kind) {
+      case 'obj':
+        if (!elem.key) {
+          return undefined;
+        }
+        next = cur.visitField(elem.key.val);
+        break;
+      case 'list':
+        next = cur.visitElement();
+        break;
+      default:
+        // This should not happen.
+        throw new Error(`Unexpected path item kind: ${elem.kind}`);
+    }
+    if (!next) {
+      return undefined;
+    }
+    cur = next;
+  }
+  return cur.completion();
 };
