@@ -97,6 +97,7 @@ func main() {
 		})
 
 		cron.RegisterHandler("update-services", service.Update)
+		importer.RegisterImportConfigsCron(&tq.Default)
 		return nil
 	})
 }

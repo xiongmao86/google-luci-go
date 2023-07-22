@@ -41,6 +41,7 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/config_service/internal/clients"
@@ -76,21 +77,44 @@ type Importer struct {
 	Validator validator
 }
 
-func init() {
-	tq.RegisterTaskClass(tq.TaskClass{
+// RegisterImportConfigsCron register the cron to trigger import for all config
+// sets
+func (i Importer) RegisterImportConfigsCron(dispatcher *tq.Dispatcher) {
+	i.registerTQTask(dispatcher)
+	cron.RegisterHandler("import-configs", func(ctx context.Context) error {
+		return importAllConfigs(ctx, dispatcher)
+	})
+}
+
+func (i Importer) registerTQTask(dispatcher *tq.Dispatcher) {
+	dispatcher.RegisterTaskClass(tq.TaskClass{
 		ID:        "import-configs",
 		Kind:      tq.NonTransactional,
 		Prototype: (*taskpb.ImportConfigs)(nil),
 		Queue:     "backend-v2",
 		Handler: func(ctx context.Context, payload proto.Message) error {
-			return errors.Reason("import-configs handler hasn't implemented").Err()
+			task := payload.(*taskpb.ImportConfigs)
+			cs := config.Set(task.GetConfigSet())
+			if err := cs.Validate(); err != nil {
+				return tq.Fatal.Apply(errors.Annotate(err, "can't import due to invalid config set name %q", cs).Err())
+			}
+			switch err := i.ImportConfigSet(ctx, cs); {
+			case err == nil:
+				return nil
+			case ErrFatalTag.In(err):
+				return tq.Fatal.Apply(err)
+			default:
+				// Do not retry on non-fatal error as the next cron invocation would
+				// anyway import the same config set again.
+				return tq.Ignore.Apply(err)
+			}
 		},
 	})
 }
 
-// ImportAllConfigs schedules a task for each service and project config set to
+// importAllConfigs schedules a task for each service and project config set to
 // import configs from Gitiles and clean up stale config sets.
-func ImportAllConfigs(ctx context.Context) error {
+func importAllConfigs(ctx context.Context, dispatcher *tq.Dispatcher) error {
 	cfgLoc := settings.GetGlobalConfigLoc(ctx)
 
 	// Get all config sets.
@@ -109,7 +133,7 @@ func ImportAllConfigs(ctx context.Context) error {
 		for _, cs := range cfgSets {
 			cs := cs
 			workCh <- func() error {
-				err := tq.AddTask(ctx, &tq.Task{
+				err := dispatcher.AddTask(ctx, &tq.Task{
 					Payload: &taskpb.ImportConfigs{ConfigSet: cs}},
 				)
 				return errors.Annotate(err, "failed to enqueue ImportConfigs task for %q: %s", cs, err).Err()
