@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6dd7aa7_1dce481a",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-22T06:35:25Z",
+      "side": 1,
+      "message": "This makes sense to me. The major drive for O(# builds) was to be able to handle transient retries through the TQ, but per your suggestion I\u0027ve parallelized the call with backoff handling in the task.\n\nI\u0027m not sure about error handling here though - if you\u0027ve got any feedback that\u0027d be appreciated. Thanks!",
+      "parentUuid": "f81e7e2e_c641e4be",
+      "revId": "23c810e64b6cfd13300ec0142c67cc271601b7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9063a241_14517e56",
         "filename": "cv/internal/run/rdb/notifier.go",
         "patchSetId": 4
