@@ -88,6 +88,34 @@ type File struct {
 	Location *cfgcommonpb.Location `gae:"location"`
 }
 
+// GetPath returns that path to the File.
+func (f *File) GetPath() string {
+	return f.Path
+}
+
+// GetGSPath returns the GCS path to where the config file is stored.
+func (f *File) GetGSPath() gs.Path {
+	return f.GcsURI
+}
+
+// GetRawContent returns the raw and uncompressed content of this config.
+//
+// May download content from Google Cloud Storage.
+func (f *File) GetRawContent(ctx context.Context, gsClient clients.GsClient) ([]byte, error) {
+	switch {
+	case len(f.Content) > 0:
+		return ungzipData(f.Content)
+	case f.GcsURI != "":
+		gzippedData, err := gsClient.Read(ctx, f.GcsURI.Bucket(), f.GcsURI.Filename(), false)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to read from %s", f.GcsURI).Err()
+		}
+		return ungzipData(gzippedData)
+	default:
+		panic("both content and gcs_uri are empty")
+	}
+}
+
 // ImportAttempt describes what happened last time we tried to import a config
 // set.
 type ImportAttempt struct {
@@ -255,13 +283,23 @@ func (f *File) Load(ctx context.Context, resolveGcsURI bool) error {
 	if len(f.Content) == 0 {
 		return errors.Reason("file content is nil. Might be damaged?").Err()
 	}
-	gr, err := gzip.NewReader(bytes.NewReader(f.Content))
+	rawData, err := ungzipData(f.Content)
 	if err != nil {
-		return errors.Annotate(err, "failed to create gzip reader").Err()
+		return err
 	}
-	defer gr.Close()
-	if f.Content, err = io.ReadAll(gr); err != nil {
-		return errors.Annotate(err, "failed to decompress file content").Err()
-	}
+	f.Content = rawData
 	return nil
+}
+
+func ungzipData(data []byte) ([]byte, error) {
+	gr, err := gzip.NewReader(bytes.NewReader(data))
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to create gzip reader").Err()
+	}
+	defer func() { _ = gr.Close() }()
+	ret, err := io.ReadAll(gr)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to decompress file content").Err()
+	}
+	return ret, nil
 }
