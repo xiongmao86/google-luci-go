@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131671ce_e4dc17e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "(partial review comments; sorry for not finishing this yet)",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6ffa9b_8c6163f7",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "exported symbols need docs; what is this type, how is it used, what are the semantics of e.g. `out`, etc.",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdc8f3d_87a5d2cc",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "Wdyt about calling this ReexecRegistry? Otherwise this is `actions.Main` which I think is pretty confusing.\n\nOr maybe `actions` should really be split into sub packages?\n\nThe doc here I would say something like\n\n```\nReexecRegistry keeps a mapping of proto message type to Executor.\n\nBy default, NewMain registers the following Reexec Executors:\n  * core.ActionReexec\n  * core.ActionURLFetch\n  * core.ActionFilesCopy\n  * core.ActionCIPDExport\n  \nIn order for a binary to work with reexec actions, you must call the .Intercept() function very early in your program\u0027s `main()`. This will intercept the invocation of this program and divert execution control to the registered Executor.\n\nPrograms may register additional Executors in this registry using SetExecutor or MustSetExecutor functions from this package.\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc39048_dae12c26",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "it seems like this is supported now?",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c3f69d_46fe0acb",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "sealed?",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52f1fd2_0f0e6833",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "executor existed?",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34831a3e_0283f173",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "These sorts of docstrings aren\u0027t that helpful, imo; You can guess all of this from the function signature. Some questions when reading this:\n\n  * What happens if two executors are registered for the same action?\n  * When will the executor be called - what other symbol can I go to to learn more about how this works.\n  * What sorts of errors may be encountered (referring to SetExecutor is fine... but it\u0027s doctring is even less helpful :/)",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3056ffb6_5dff4067",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "I would document why `InterceptReexec()` doesn\u0027t work instead e.g.\n\n```\nfunc main() {\n  actions.InterceptReexec()  // no-op or does os.Exit\n  // the rest of main\n}\n```\n\nAnd if this does work... I would recommend this over the callback wrapper style.",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6be080a_9956794d",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "How does this work? It would change every time the program ran, right?\n\nshould we use a hash of the executable at least?",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f5dd3b_7894adf1",
+        "filename": "cipkg/internal/testutils/mock.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "are you certain this won\u0027t be useful in other packages? e.g. could this just be a `memory` implementation of package manager, not hidden inside `internal`?\n\nActually... will this not just be the same as a \u0027local\u0027 package manager implementation?",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d805f8d_f205684c",
+        "filename": "cipkg/internal/testutils/proto.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-24T06:48:38Z",
+      "side": 1,
+      "message": "We already have this: https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20230719222537-091fd7984fa9/common/testing/assertions#ShouldResembleProto",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
