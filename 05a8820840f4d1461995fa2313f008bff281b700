@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f623be_9893dd0b",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-24T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6ffa9b_8c6163f7",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cdc8f3d_87a5d2cc",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-07-24T06:48:38Z",
       "side": 1,
       "message": "Wdyt about calling this ReexecRegistry? Otherwise this is `actions.Main` which I think is pretty confusing.\n\nOr maybe `actions` should really be split into sub packages?\n\nThe doc here I would say something like\n\n```\nReexecRegistry keeps a mapping of proto message type to Executor.\n\nBy default, NewMain registers the following Reexec Executors:\n  * core.ActionReexec\n  * core.ActionURLFetch\n  * core.ActionFilesCopy\n  * core.ActionCIPDExport\n  \nIn order for a binary to work with reexec actions, you must call the .Intercept() function very early in your program\u0027s `main()`. This will intercept the invocation of this program and divert execution control to the registered Executor.\n\nPrograms may register additional Executors in this registry using SetExecutor or MustSetExecutor functions from this package.\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c124903_fc1c4575",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-24T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cdc8f3d_87a5d2cc",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c66f30_5a71f90f",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-24T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc39048_dae12c26",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16c3f69d_46fe0acb",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-07-24T06:48:38Z",
       "side": 1,
       "message": "sealed?",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0370e5_de5b96d3",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-24T14:33:43Z",
+      "side": 1,
+      "message": "Oops.",
+      "parentUuid": "16c3f69d_46fe0acb",
       "range": {
         "startLine": 77,
         "startChar": 9,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe3ea72_59ee47bc",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-24T14:33:43Z",
+      "side": 1,
+      "message": "I guess I confused myself when copy-pasting the code...",
+      "parentUuid": "d52f1fd2_0f0e6833",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34831a3e_0283f173",
@@ -134,6 +242,30 @@
       "writtenOn": "2023-07-24T06:48:38Z",
       "side": 1,
       "message": "These sorts of docstrings aren\u0027t that helpful, imo; You can guess all of this from the function signature. Some questions when reading this:\n\n  * What happens if two executors are registered for the same action?\n  * When will the executor be called - what other symbol can I go to to learn more about how this works.\n  * What sorts of errors may be encountered (referring to SetExecutor is fine... but it\u0027s doctring is even less helpful :/)",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de30fc26_d6b1dbdd",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-24T14:33:43Z",
+      "side": 1,
+      "message": "Updated SetExecutor.",
+      "parentUuid": "34831a3e_0283f173",
       "range": {
         "startLine": 91,
         "startChar": 1,
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7302a9_b064a15f",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-24T14:33:43Z",
+      "side": 1,
+      "message": "Ah, this does work. Changed to Intercept.",
+      "parentUuid": "3056ffb6_5dff4067",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6be080a_9956794d",
@@ -174,6 +324,24 @@
       "writtenOn": "2023-07-24T06:48:38Z",
       "side": 1,
       "message": "How does this work? It would change every time the program ran, right?\n\nshould we use a hash of the executable at least?",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db97497_e94c3ace",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-24T14:33:43Z",
+      "side": 1,
+      "message": "\u003e It would change every time the program ran\n\nYes. Actions using reexec have their own fixed_output so in the fast-path (everything already setup), it will be skipped.\n\n\u003e should we use a hash of the executable at least?\n\nWe can. The runtime cost will be open the binary + hash everytime (to generate the fixed output) versus zero cost in the fast-path and duplicate the binary in slow-path.\n\nConsidering vpython may be executed thousands of times after the environment setup, optimizing for fast-path feels fine?",
+      "parentUuid": "f6be080a_9956794d",
       "revId": "05a8820840f4d1461995fa2313f008bff281b700",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -214,6 +382,24 @@
       "writtenOn": "2023-07-24T06:48:38Z",
       "side": 1,
       "message": "We already have this: https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20230719222537-091fd7984fa9/common/testing/assertions#ShouldResembleProto",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c40b06_309e176f",
+        "filename": "cipkg/internal/testutils/proto.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-24T14:33:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "3d805f8d_f205684c",
       "revId": "05a8820840f4d1461995fa2313f008bff281b700",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
