@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e54a9ed_a59e0555",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-24T06:12:25Z",
+      "side": 1,
+      "message": "Apart from a few exceptions, it\u0027s better to keep the module initialization only contain item declarations.\n\nCould we use the default value instead?\n```\ncss\u003d{{color: SCORE_COLOR_MAP[healthScore] || \u0027var(--warning-color\u0027)}}\n```\n\nAlternatively, you can modify L24 to\n```\nconst SCORE_COLOR_MAP: {readonly [score: string]: string} \u003d Object.freeze({\n  \u00270\u0027: \u0027var(--greyed-out-text-color)\u0027,\n  \u00271\u0027: \u0027var(--failure-color)\u0027,\n  ...Object.fromEntries(Array(8).fill(0).map((_, i) \u003d\u003e [`${i + 2}`, \u0027var(--warning-color)\u0027])),\n  \u002710\u0027: \u0027var(--success-color)\u0027,\n});\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "790ed8e783cfd5072967b36e25fa2a9ce4902b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2c14f9_c401870a",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-24T06:12:25Z",
+      "side": 1,
+      "message": "didn\u0027t you say that this could potentially be very long?\nMaybe we can display `partially unhealthy` for value between 2 and 9.",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "790ed8e783cfd5072967b36e25fa2a9ce4902b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacb800c_242a45d4",
+        "filename": "milo/ui/src/pages/builder_page/builder_id_bar.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-24T06:12:25Z",
+      "side": 1,
+      "message": "nit: move this `Divider` out of the function body (e.g. to L23).",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "790ed8e783cfd5072967b36e25fa2a9ce4902b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

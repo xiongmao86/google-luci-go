@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6561f76_3221840f",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-24T06:12:25Z",
+      "side": 1,
+      "message": "the browser communicates with the server via pRPC not gRPC. pRPC is basically a protocol built on top of gRPC. It supports HTTP1 and therefore can be used by the browser.\n\nWhen pRPC serializes a proto message to JSON, if a field\u0027s value matches the default value, the field will be omitted.\nE.g. `{\"numberField\": 0 }` will become simply `{}`.\nAs a result, on the JS side, we need to mark such field as optional.",
+      "parentUuid": "66b2d0ce_4eefa0a5",
+      "revId": "17f1fbc27c091b22afddfc0e7ddf7757f3f20bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "056fec42_036b5cb5",
         "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
         "patchSetId": 8
