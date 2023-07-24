@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f310aa27_8f7f242c",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-24T23:58:06Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of making everything an `xxx-ter` or `xxx-tor` like this when it can be just a pure and straightforward function. It increases code complexity and has to manage dependency injections. But since the validation logic has been injected a validator.  If any code wants to call that validation part, it has to be injected a validator via a certain way 😞. (That\u0027s a downside of making `xxx-tor`)\n\nActually, I\u0027m wondering what was your consideration to make a `validator` in validation rpc at the very beginning ? (Not saying we should refactor that code. Just asking).  We only have one type of validator. No need to make a factory pattern to adapt to different types of validators. The only benefit I can see is it\u0027s just making unit tests easier.",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
