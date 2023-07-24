@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18d3fc1_ee787cf8",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-24T23:56:57Z",
+      "side": 1,
+      "message": "```\n// File implements validation.File. \nvar _ File \u003d \u0026validationFile{}\n\n```\nI\u0027d suggest to add above to explicitly ensure model.File alway implements validation.File.",
+      "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2625bd89_12036ee4",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-24T23:56:57Z",
+      "side": 1,
+      "message": "Add a comment to explicitly say something like `assume f.Content is compressed`, in case any future callers misuse it. Because `f` here is not fetched from Datastore and the content might already has been decompressed.",
+      "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
