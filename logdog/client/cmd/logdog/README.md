@@ -3,6 +3,35 @@ LogDog CLI
 
 LogDog's `logdog` tool is a command-line LogDog **Coordinator** client.
 
+## Installation
+
+For first-time installation of the `logdog` tool:
+
+*   Install
+    [depot_tools](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up).
+*   Run `mkdir some/path && cd some/path` to find a place for where you want to
+    install the `logdog` tool. The `logdog` tool is self-contained and can
+    be installed in any directory; it doesn't make any assumptions about where
+    it is located.
+*   Run the following command to install `logdog` and add it to your PATH:
+
+```bash
+$ cipd init -force && cipd install 'infra/tools/luci/logdog/logdog/${platform}'
+```
+
+Add logdog to your PATH:
+
+```bash
+$ echo "export PATH=\$PATH:$(pwd)" >> ~/.bashrc && source ~/.bashrc
+```
+
+NOTE: '${platform}' is NOT a shell variable. The string '${platform}' is a
+magical cipd value that refers to your current operating system and
+architecture.
+
+*   You need to [log in](#authentication-auth_login) before being able to run
+    most commands.
+
 ## Subcommands
 
 The `logdog` tool supports several subcommands. To see a list, run `logdog`
