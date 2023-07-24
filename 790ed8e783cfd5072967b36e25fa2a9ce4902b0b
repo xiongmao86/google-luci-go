@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "336d9b3f_1b83adee",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-24T17:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e54a9ed_a59e0555",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "790ed8e783cfd5072967b36e25fa2a9ce4902b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2c14f9_c401870a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f03872_61f16ca1",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-24T17:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df2c14f9_c401870a",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "790ed8e783cfd5072967b36e25fa2a9ce4902b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eacb800c_242a45d4",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-24T06:12:25Z",
       "side": 1,
       "message": "nit: move this `Divider` out of the function body (e.g. to L23).",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "790ed8e783cfd5072967b36e25fa2a9ce4902b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73b5b90_dbaae6cc",
+        "filename": "milo/ui/src/pages/builder_page/builder_id_bar.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-24T17:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eacb800c_242a45d4",
       "range": {
         "startLine": 32,
         "startChar": 2,
