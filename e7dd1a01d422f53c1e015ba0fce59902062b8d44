@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16677529_6a9df378",
+        "filename": "cv/internal/cvtesting/e2e/concurrent_runs_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-25T05:31:06Z",
+      "side": 1,
+      "message": "Thanks for the example! This makes sense to me. I\u0027ve updated the code accordingly.",
+      "parentUuid": "c783997b_6b9ea885",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 69
+      },
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "437b3650_53c73e55",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-07-25T00:14:30Z",
       "side": 1,
       "message": "The error might be marked as transient that triggers task level retry. I don\u0027t think we\u0027d want that because the request has already been retried in task.  Can we strip the tag out using transient.Tag.Off().Apply(err)",
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5454e51_99665d9e",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-25T05:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "437b3650_53c73e55",
       "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb68a0c_880c97c4",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-25T05:31:06Z",
+      "side": 1,
+      "message": "This is great. Didn\u0027t realize we had a retry lib. Thanks!",
+      "parentUuid": "9d8c0037_329b8ff6",
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0e675fa_0cd14a0f",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-07-25T00:14:30Z",
       "side": 1,
       "message": "Do we have `Annotatef`?",
+      "range": {
+        "startLine": 118,
+        "startChar": 20,
+        "endLine": 118,
+        "endChar": 29
+      },
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19efdff6_e3fe73af",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-25T05:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e675fa_0cd14a0f",
       "range": {
         "startLine": 118,
         "startChar": 20,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ce0e1c_deaa099d",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-25T05:31:06Z",
+      "side": 1,
+      "message": "Ack. Removed.",
+      "parentUuid": "d116b553_a48a13c4",
+      "range": {
+        "startLine": 122,
+        "startChar": 79,
+        "endLine": 122,
+        "endChar": 98
+      },
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8b87d7f_efd34ef4",
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbaaa35_2fb9c496",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-25T05:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b87d7f_efd34ef4",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 11
+      },
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c48c877a_464a999a",
@@ -140,6 +272,30 @@
       "writtenOn": "2023-07-25T00:14:30Z",
       "side": 1,
       "message": "Please delete",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c893f2_3be54b3d",
+        "filename": "cv/internal/run/rdb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-25T05:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c48c877a_464a999a",
       "range": {
         "startLine": 28,
         "startChar": 0,
