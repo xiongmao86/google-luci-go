@@ -39,6 +39,23 @@
       },
       "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "181f9d1e_5df482e2",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-25T00:25:57Z",
+      "side": 1,
+      "message": "Add code as below to clean the `f.GcsURI` field. Otherwise, some flows will fail once this CL gets merged. Because they are all based the assumption that either `File.Content` or `File.GcsURI` will exist but not both (e.g `model.File.Load()` method). You can add a ToDo if you decide to introduce a `size` field and change the File model to always have GcsURI. \n```\nif len(f.Content) \u003e compressedContentLimit {\n  f.GcsURI \u003d \"\"\n}\n```",
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
