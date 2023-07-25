@@ -16,6 +16,24 @@
       "message": "This changes the output of messages slightly since it will emit:\n```\n{\n  Items: [bot_info_list]\n}\n```\n\nInstead of `[bot_info_list]`. Did this as `protojson` only works on protobuf Message types rather than lists of messages. I think this will simplify the code. \n\nAlso added idea for two subsequent improvements for `swarming bots` as bugs:\n- `protorpc` had the ability to restrict fields. I plan to readd this functionality in https://crbug.com/1467263\n- Add progress bar for botinfo https://crbug.com/1467348",
       "revId": "37c340061a1af5d35f44691db3fb37fe3d5e93b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d604ac1_23593a9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-25T21:31:40Z",
+      "side": 1,
+      "message": "I\u0027m afraid it may break some clients. It will definitely break https://chrome-internal.googlesource.com/infra/infra_internal/+/949d90b5aee511e572a61fad7d9fef84955da2ed/go/src/infra_internal/tools/botmap_updater/gather.go#40 (which I happen to know about, but I don\u0027t the rest).\n\nConstructing a JSON list should be relatively easy by hand. It is just \"[\u003cjson dict\u003e, \u003cjson dict\u003e, ...]\".",
+      "parentUuid": "312dbeb2_6d362567",
+      "revId": "37c340061a1af5d35f44691db3fb37fe3d5e93b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

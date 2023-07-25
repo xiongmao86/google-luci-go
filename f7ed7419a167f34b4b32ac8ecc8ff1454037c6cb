@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674cae18_d43d3073",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-25T21:31:40Z",
+      "side": 1,
+      "message": "nit: it is customary to end names of packages with protos with \u0027pb\u0027 e.g. `swarmingpb`. That way it is clear that e.g. `swarmingpb.StringPair` is a proto message.\n\nOr at least use the same alias consistently (in other files it is named \"swarmingv2\").",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "f7ed7419a167f34b4b32ac8ecc8ff1454037c6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462c27b0_ebe99cff",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-25T21:31:40Z",
+      "side": 1,
+      "message": "From Go perspective this looks awkward. Better to keep only `out io.Writer` and make the caller pass a https://pkg.go.dev/io#MultiWriter that writes to both os.Stdout and a file (and tests will just pass \u0026bytes.Buffer{}).",
+      "range": {
+        "startLine": 88,
+        "startChar": 69,
+        "endLine": 88,
+        "endChar": 106
+      },
+      "revId": "f7ed7419a167f34b4b32ac8ecc8ff1454037c6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
