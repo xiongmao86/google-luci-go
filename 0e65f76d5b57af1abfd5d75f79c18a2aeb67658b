@@ -34,6 +34,92 @@
       "parentUuid": "fb210776_a4167d5c",
       "revId": "0e65f76d5b57af1abfd5d75f79c18a2aeb67658b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a9b92c_49701dc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-25T15:28:51Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "0e65f76d5b57af1abfd5d75f79c18a2aeb67658b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb30e56d_3e72c59f",
+        "filename": "web/rpcexplorer2/src/data/autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-25T15:28:51Z",
+      "side": 1,
+      "message": "I don\u0027t think this is actually using `jsx` anywhere so it can be renamed to just being a `.ts` file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "0e65f76d5b57af1abfd5d75f79c18a2aeb67658b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb59614_1a701aa9",
+        "filename": "web/rpcexplorer2/src/data/autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-25T15:28:51Z",
+      "side": 1,
+      "message": "It may be clearer to separate this into different cases. \nIE\n```\ncase TokenKind.String:\ncase TokenKind.EverythingElse:\nreturn State.AfterKey\ncase TokenKind.IncompleteString:\n...\n```",
+      "range": {
+        "startLine": 198,
+        "startChar": 10,
+        "endLine": 202,
+        "endChar": 12
+      },
+      "revId": "0e65f76d5b57af1abfd5d75f79c18a2aeb67658b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80203c66_b5155ebc",
+        "filename": "web/rpcexplorer2/src/data/autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-25T15:28:51Z",
+      "side": 1,
+      "message": "It would probably be helpful if `Confused` had the `token` and previous state attached.",
+      "range": {
+        "startLine": 281,
+        "startChar": 6,
+        "endLine": 281,
+        "endChar": 27
+      },
+      "revId": "0e65f76d5b57af1abfd5d75f79c18a2aeb67658b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
