@@ -128,3 +128,4 @@ message GitilesRef {
   // Not the branch name, use "refs/heads/branch"
   string ref = 3;
 }
+

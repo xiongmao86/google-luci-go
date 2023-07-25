@@ -18,6 +18,7 @@ package main
 
 import (
 	"context"
+	"flag"
 	"fmt"
 	"net/http"
 
@@ -27,10 +28,12 @@ import (
 	"go.chromium.org/luci/bisection/culpritverification"
 	"go.chromium.org/luci/bisection/frontend/handlers"
 	"go.chromium.org/luci/bisection/internal/config"
+	"go.chromium.org/luci/bisection/internal/lucianalysis"
 	"go.chromium.org/luci/bisection/metrics"
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/pubsub"
 	"go.chromium.org/luci/bisection/server"
+	"go.chromium.org/luci/bisection/testfailuredetection"
 	"go.chromium.org/luci/grpc/prpc"
 
 	"github.com/golang/protobuf/proto"
@@ -48,6 +51,7 @@ import (
 	// Store auth sessions in the datastore.
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 
+	tpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
@@ -151,6 +155,10 @@ func main() {
 		secrets.NewModuleFromFlags(),          // Needed by encryptedcookies.
 		tq.NewModuleFromFlags(),
 	}
+	luciAnalysisProject := ""
+	flag.StringVar(
+		&luciAnalysisProject, "luci-analysis-project", luciAnalysisProject, `the GCP project id of LUCI analysis.`,
+	)
 
 	luciserver.Main(nil, modules, func(srv *luciserver.Server) error {
 		mwc := pageMiddlewareChain(srv)
@@ -175,6 +183,22 @@ func main() {
 			} else {
 				pubsub.BuildbucketPubSubHandler(ctx)
 			}
+		})
+
+		srv.Routes.GET("/testfailuredetection/:p", mwc, func(c *router.Context) {
+			project := c.Params.ByName("p")
+			ctx := c.Request.Context()
+			ac, _ := lucianalysis.NewClient(ctx, srv.Options.CloudProject, "luci-analysis-dev")
+			d := &testfailuredetection.TestFailureDetector{Lucianalysis: ac}
+			e := d.Find(ctx, &tpb.TestFailureDetectionTask{
+				Project:          project,
+				VariantPredicate: &tpb.VariantPredicate{},
+			})
+			if e != nil {
+				logging.Errorf(ctx, "Got error when running test failure detection: %v", e)
+				return
+			}
+			c.Writer.Write([]byte("Done"))
 		})
 
 		// Installs gRPC service.
@@ -204,6 +228,7 @@ func main() {
 		revertculprit.RegisterTaskClass()
 		cancelanalysis.RegisterTaskClass()
 		culpritverification.RegisterTaskClass()
+		testfailuredetection.RegisterTaskClass(srv, luciAnalysisProject)
 
 		return nil
 	})
