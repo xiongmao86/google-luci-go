@@ -1,0 +1,369 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b732194_b8a4fe81",
+        "filename": "bisection/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Should it be the other way round? luci-bisection-dev points to luci-analysis-dev, and luci-bisection points to luci-analysis?",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73cae7fd_418af88f",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Perhaps you can add a comment to explain gcpProject and luciAnalysisProject",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404d3947_eb909dac",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Maybe \"LUCI Analysis Project\"?",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 51
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b714b1_4ee23fa2",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "I thought with deterministic failure, the blamelist should be nominal_upper - nominal_lower?",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 78
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca21e14_9f72544e",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "I know it\u0027s unlikely, but perhaps we should put a LIMIT clause, just in case something went wrong and we don\u0027t run into memory issue.",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77378d91_010fdcbd",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "I think you did this in the other CL",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82b86b1_956df300",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "I think we have agreed to keep this?",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5e9289_3f947fcb",
+        "filename": "bisection/proto/v1/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Super nits: one new line only (this file has 2)?",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d315b6_cd794bb2",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Nits: I would name it LUCIAnalysis",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cdcc53_95e68324",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Nits: Do you want to annotate this error?",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc91cbfe_03fd237f",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Perhaps we should annotate this as well",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00332f34_f2353476",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Nits: testFailuresToBisect (with \"s\")",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d36ce3_a1ccd198",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Do you need this? I think datastore will create the ID.",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ac839d_d24cce3a",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Nits: Using clock.Now() will make it easier to test.",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e747ad83_993af33c",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Should we set the status \u003d CREATE here as well?",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee934b5_7c5dafa4",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Nits: Perhaps make this a const",
+      "range": {
+        "startLine": 126,
+        "startChar": 14,
+        "endLine": 126,
+        "endChar": 17
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "506ff37d_eef232db",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "We should set testFailureAnalysis.TestFailure to the primary test failure as well.",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826d9393_8ef80767",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Should we do an assert here that this should be between [0-1]?",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4b1cd2_b7c93111",
+        "filename": "bisection/util/datastoreutil/test_failure_queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-25T04:40:45Z",
+      "side": 1,
+      "message": "Nits: I think if variantHash !\u003d \"\" is easier to read",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
