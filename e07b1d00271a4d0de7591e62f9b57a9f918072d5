@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cf67fd_88df8714",
+        "filename": "config_service/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-25T22:02:29Z",
+      "side": 1,
+      "message": "annotate the error with msg `failed to get raw content` ?",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 12
+      },
+      "revId": "e07b1d00271a4d0de7591e62f9b57a9f918072d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c12b33_5d1109ae",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-25T22:02:29Z",
+      "side": 1,
+      "message": "Instead of panic, how about bubbling up the err and let the caller decide, after all the caller can pass a *File which is not fetched from DB.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 7
+      },
+      "revId": "e07b1d00271a4d0de7591e62f9b57a9f918072d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6c176c_34b7a85f",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-25T22:02:29Z",
+      "side": 1,
+      "message": "file content -\u003e data (since it\u0027s extracted into a separate function)",
+      "range": {
+        "startLine": 134,
+        "startChar": 57,
+        "endLine": 134,
+        "endChar": 69
+      },
+      "revId": "e07b1d00271a4d0de7591e62f9b57a9f918072d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3811b4_5a361f31",
+        "filename": "config_service/internal/model/model_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-25T22:02:29Z",
+      "side": 1,
+      "message": "\u003e Error return value of `file.GetRawContent` is not checked\n\nPlease fix.",
+      "parentUuid": "ae74ce69_783fb7aa",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "e07b1d00271a4d0de7591e62f9b57a9f918072d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53506b41_5ae2a7be",
+        "filename": "config_service/rpc/get_project_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-25T22:02:29Z",
+      "side": 1,
+      "message": "rawContent",
+      "range": {
+        "startLine": 115,
+        "startChar": 24,
+        "endLine": 115,
+        "endChar": 33
+      },
+      "revId": "e07b1d00271a4d0de7591e62f9b57a9f918072d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
