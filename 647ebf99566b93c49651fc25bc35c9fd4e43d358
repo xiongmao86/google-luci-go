@@ -16,6 +16,52 @@
       "message": "PTAL 😊",
       "revId": "647ebf99566b93c49651fc25bc35c9fd4e43d358",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2cc42c_53538a42",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-25T21:45:56Z",
+      "side": 1,
+      "message": "not necessary anymore: the capacity already defaults to length",
+      "range": {
+        "startLine": 178,
+        "startChar": 75,
+        "endLine": 178,
+        "endChar": 90
+      },
+      "revId": "647ebf99566b93c49651fc25bc35c9fd4e43d358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b6a012_50eb74c9",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-25T21:45:56Z",
+      "side": 1,
+      "message": "not necessary anymore: each goroutine writes to its own memory slot, they do not collide with one another anymore",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "647ebf99566b93c49651fc25bc35c9fd4e43d358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "68ea21d112bba9b6cbf3082bef7324f4d070927b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c019c51e_ad78d299",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-25T21:45:56Z",
+      "side": 1,
+      "message": "`err` theoretically encodes what requests failed (by secretly being an https://pkg.go.dev/go.chromium.org/luci/common/errors#MultiError).\n\nI think it is OK to return only successful results as before. The only nit is to use this idiom for filtering the list https://abhinavg.net/2019/07/11/zero-alloc-slice-filter/ (it doesn\u0027t matter much here, but generally it avoid doing extra allocations).",
+      "parentUuid": "470c2f5e_1fb1b9eb",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 2
+      },
+      "revId": "68ea21d112bba9b6cbf3082bef7324f4d070927b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
