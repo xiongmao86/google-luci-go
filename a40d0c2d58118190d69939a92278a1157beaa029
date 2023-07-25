@@ -34,6 +34,24 @@
       "parentUuid": "241a9402_32946927",
       "revId": "a40d0c2d58118190d69939a92278a1157beaa029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f58646_4e98db4d",
+        "filename": "config_service/rpc/list_config_sets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T21:28:10Z",
+      "side": 1,
+      "message": "TODO sgtm and why is there an extra call? I thought it\u0027s just one Get call to load both ConfigSet and Attempt entities though the call will carries more data than today for sure.",
+      "parentUuid": "00057706_aa3fa3a1",
+      "revId": "a40d0c2d58118190d69939a92278a1157beaa029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
