@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44960167_c50cd02d",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-25T00:08:40Z",
+      "side": 1,
+      "message": "nit: can remove this, `ImportConfigSet` can handle it.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "86cef5ac8b3428d14ba7d2c34c038ee121576344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4e189b_ebaa9d76",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-25T00:08:40Z",
+      "side": 1,
+      "message": "Actually,  the reason why I introduced a `ErrFatalTag` is to decide whether to retry no not . It\u0027s better to have a immediate retry especially something transient. No harm to do it. Also, the import cron job flow is triggered every 10 min, which is relative longer.  I can add a check latter to drop the task if the number of retries passed some limit.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "86cef5ac8b3428d14ba7d2c34c038ee121576344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
