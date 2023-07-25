@@ -15,26 +15,23 @@
 package rdb
 
 import (
+	"context"
+
 	"github.com/golang/mock/gomock"
-
-	"google.golang.org/protobuf/types/known/emptypb"
-
-	"go.chromium.org/luci/common/proto"
 
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-type MockRecorderClient struct {
-	Client *rdbpb.MockRecorderClient
+type mockClientFactory struct {
+	mc *rdbpb.MockRecorderClient
 }
 
-func NewMockRecorderClient(ctl *gomock.Controller) *MockRecorderClient {
-	mockClient := rdbpb.NewMockRecorderClient(ctl)
-	return &MockRecorderClient{
-		Client: mockClient,
-	}
+func (mcf *mockClientFactory) MakeClient(ctx context.Context, host string) (*RecorderClient, error) {
+	return &RecorderClient{
+		client: mcf.mc,
+	}, nil
 }
 
-func (mc *MockRecorderClient) MarkInvocationSubmitted(req *rdbpb.MarkInvocationSubmittedRequest, err error) {
-	mc.Client.EXPECT().MarkInvocationSubmitted(gomock.Any(), proto.MatcherEqual(req)).AnyTimes().Return(&emptypb.Empty{}, err)
+func NewMockNewRecorderClientFactory(ctl *gomock.Controller) *mockClientFactory {
+	return &mockClientFactory{mc: rdbpb.NewMockRecorderClient(ctl)}
 }

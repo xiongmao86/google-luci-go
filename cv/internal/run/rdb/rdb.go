@@ -30,29 +30,13 @@ import (
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-// mockRecorderClientKey is a context key indicating that a mocked resultdb is being used.
-var MockRecorderClientKey = "used in tests only for setting the mock resultdb client"
-
-type RecorderClient struct {
-	client rdbpb.RecorderClient
+type RecorderClientFactory interface {
+	MakeClient(ctx context.Context, host string) (*RecorderClient, error)
 }
 
-// NewRecorderClient creates a new client to communicate with ResultDB, acting as LUCI CV
-// to access data.
-//
-// Warning: Callers should be cautious to avoid "confuse deputy" issues when using this client.
-// ResultDB does not check the accessed resource is in the project that it was intended in.
-//
-// A mock ResultDB Client is returned for testing when the the ResultDB client key is
-// present in the context.
-func NewRecorderClient(ctx context.Context, host string) (*RecorderClient, error) {
-	// testing client
-	mockClient, ok := ctx.Value(&MockRecorderClientKey).(*rdbpb.MockRecorderClient)
-	if ok {
-		return &RecorderClient{
-			client: mockClient,
-		}, nil
-	}
+type prodClientFactory struct{}
+
+func (pcf *prodClientFactory) MakeClient(ctx context.Context, host string) (*RecorderClient, error) {
 
 	transport, err := auth.GetRPCTransport(ctx, auth.AsSelf)
 	if err != nil {
@@ -68,6 +52,14 @@ func NewRecorderClient(ctx context.Context, host string) (*RecorderClient, error
 				MaxContentLength: prpc.DefaultMaxContentLength,
 			}),
 	}, nil
+}
+
+func NewRecorderClientFactory() RecorderClientFactory {
+	return &prodClientFactory{}
+}
+
+type RecorderClient struct {
+	client rdbpb.RecorderClient
 }
 
 func (rc *RecorderClient) MarkInvocationSubmitted(ctx context.Context, invocation string) error {

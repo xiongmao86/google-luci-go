@@ -45,7 +45,7 @@ const notifierTaskClass = "rdb-notifier"
 var backoffPolicy = []int{}
 
 // NewNotifier creates a new Notifier, registering it to the given TQ dispatcher.
-func NewNotifier(tqd *tq.Dispatcher, retries int) *Notifier {
+func NewNotifier(tqd *tq.Dispatcher, retries int, clientFactory RecorderClientFactory) *Notifier {
 	notifier := &Notifier{tqd, retries}
 
 	tqd.RegisterTaskClass(tq.TaskClass{
@@ -59,7 +59,7 @@ func NewNotifier(tqd *tq.Dispatcher, retries int) *Notifier {
 		Kind:  tq.Transactional,
 		Handler: func(ctx context.Context, payload proto.Message) error {
 			task := payload.(*MarkInvocationSubmittedTask)
-			err := MarkInvocationSubmitted(ctx, common.RunID(task.GetRunId()), retries)
+			err := MarkInvocationSubmitted(ctx, clientFactory, common.RunID(task.GetRunId()), retries)
 			return common.TQifyError(ctx, err)
 		},
 	})
@@ -76,7 +76,7 @@ func (n *Notifier) Schedule(ctx context.Context, id common.RunID) error {
 }
 
 // MarkInvocationSubmitted marks all builds under the given run submitted through ResultDB.
-func MarkInvocationSubmitted(ctx context.Context, id common.RunID, retries int) error {
+func MarkInvocationSubmitted(ctx context.Context, clientFactory RecorderClientFactory, id common.RunID, retries int) error {
 	r := &run.Run{ID: id}
 	// Verify that the run exists.
 	switch err := datastore.Get(ctx, r); {
@@ -104,18 +104,18 @@ func MarkInvocationSubmitted(ctx context.Context, id common.RunID, retries int) 
 					for i := 0; i < retries; i++ {
 						time.Sleep(time.Duration(math.Pow(2, float64(i))) * time.Second)
 
-						prodClient, err := NewRecorderClient(ctx, rdb.GetHostname())
+						client, err := clientFactory.MakeClient(ctx, rdb.GetHostname())
 						if err != nil {
 							lastError = errors.Annotate(err, "failed to init recorder client").Tag(transient.Tag).Err()
 							continue
 						}
 
-						if err := prodClient.MarkInvocationSubmitted(ctx, rdb.GetInvocation()); err != nil {
+						if err := client.MarkInvocationSubmitted(ctx, rdb.GetInvocation()); err != nil {
 							switch grpcutil.Code(err) {
 							case codes.PermissionDenied, codes.InvalidArgument:
 								// RPC will return Permission Denied if the invocation does not exist.
 								// Terminate early without retry.
-								e := errors.Annotatef(err, "failed to mark invocation %s submitted", rdb.GetInvocation()).Err()
+								e := errors.Annotate(err, "failed to mark invocation %s submitted", rdb.GetInvocation()).Err()
 								common.LogError(ctx, e)
 								return e
 							default:

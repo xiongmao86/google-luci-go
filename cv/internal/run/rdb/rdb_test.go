@@ -15,7 +15,6 @@
 package rdb
 
 import (
-	"context"
 	"fmt"
 	"testing"
 
@@ -23,8 +22,10 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	"google.golang.org/grpc/codes"
+	"google.golang.org/protobuf/types/known/emptypb"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/proto"
 	"go.chromium.org/luci/common/retry/transient"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/cv/internal/cvtesting"
@@ -39,19 +40,15 @@ func TestRecorderClient(t *testing.T) {
 		defer cancel()
 
 		ctl := gomock.NewController(t)
-		defer ctl.Finish()
-
-		mc := NewMockRecorderClient(ctl)
-		ctx = context.WithValue(ctx, &MockRecorderClientKey, mc.Client)
-
-		rc, err := NewRecorderClient(ctx, "rdbhost")
+		cf := NewMockNewRecorderClientFactory(ctl)
+		rc, err := cf.MakeClient(ctx, "rdbhost")
 		So(err, ShouldBeNil)
 
 		Convey(`OK`, func() {
 			inv := "invocations/build-100001"
-			mc.MarkInvocationSubmitted(&rdbpb.MarkInvocationSubmittedRequest{
+			cf.mc.EXPECT().MarkInvocationSubmitted(gomock.Any(), proto.MatcherEqual(&rdbpb.MarkInvocationSubmittedRequest{
 				Invocation: inv,
-			}, nil)
+			})).Return(&emptypb.Empty{}, nil)
 
 			err := rc.MarkInvocationSubmitted(ctx, inv)
 			So(err, ShouldBeNil)
@@ -59,9 +56,9 @@ func TestRecorderClient(t *testing.T) {
 
 		Convey(`Permission Denied`, func() {
 			inv := "invocations/build-100001"
-			mc.MarkInvocationSubmitted(&rdbpb.MarkInvocationSubmittedRequest{
+			cf.mc.EXPECT().MarkInvocationSubmitted(gomock.Any(), proto.MatcherEqual(&rdbpb.MarkInvocationSubmittedRequest{
 				Invocation: inv,
-			}, appstatus.Error(codes.PermissionDenied, "permission denied"))
+			})).Return(&emptypb.Empty{}, appstatus.Error(codes.PermissionDenied, "permission denied"))
 
 			err := rc.MarkInvocationSubmitted(ctx, inv)
 			So(err, ShouldHaveAppStatus, codes.PermissionDenied)

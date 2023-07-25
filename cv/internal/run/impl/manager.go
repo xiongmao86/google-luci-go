@@ -48,6 +48,7 @@ import (
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/impl/submit"
 	"go.chromium.org/luci/cv/internal/run/pubsub"
+	"go.chromium.org/luci/cv/internal/run/rdb"
 	runrdb "go.chromium.org/luci/cv/internal/run/rdb"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
@@ -86,6 +87,7 @@ func New(
 	bb buildbucket.ClientFactory,
 	tc tree.Client,
 	bqc bq.Client,
+	rdb rdb.RecorderClientFactory,
 	env *common.Env,
 ) *RunManager {
 	rm := &RunManager{
@@ -104,7 +106,7 @@ func New(
 			CLMutator:  clm,
 			BQExporter: runbq.NewExporter(n.TasksBinding.TQDispatcher, bqc, env),
 			// 8 retries = 4 min. 15 seconds
-			RdbNotifier: runrdb.NewNotifier(n.TasksBinding.TQDispatcher, 8),
+			RdbNotifier: runrdb.NewNotifier(n.TasksBinding.TQDispatcher, 8, rdb),
 			GFactory:    g,
 			TreeClient:  tc,
 			Publisher:   pubsub.NewPublisher(n.TasksBinding.TQDispatcher, env),
