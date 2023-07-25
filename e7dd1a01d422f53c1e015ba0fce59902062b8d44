@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c783997b_6b9ea885",
+        "filename": "cv/internal/cvtesting/e2e/concurrent_runs_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T00:14:30Z",
+      "side": 1,
+      "message": "in LUCI CV code base, we explicitly avoid passing dependencies through context to make dependency injection explicit. Therefore, I think we should try to follow the same pattern here. I\u0027ve created https://crrev.com/c/4711873 to showcase what I think is a canonical pattern for interfacing rdb client and passing different instance in production and in test (note that the CL doesn\u0027t compile at all because I only touched most important pieces). Can you incorporate that in this CL? \n\nI have also created https://crrev.com/c/4713129 to provide better support for gomock in LUCI CV testing.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 69
+      },
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "437b3650_53c73e55",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T00:14:30Z",
+      "side": 1,
+      "message": "The error might be marked as transient that triggers task level retry. I don\u0027t think we\u0027d want that because the request has already been retried in task.  Can we strip the tag out using transient.Tag.Off().Apply(err)",
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8c0037_329b8ff6",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T00:14:30Z",
+      "side": 1,
+      "message": "You should be able to utilize the [retry package](https://pkg.go.dev/go.chromium.org/luci/common/retry) instead of developing your own solution. \n\nHere\u0027s an [existing example](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/submit/submitter.go;l\u003d160-168;drc\u003dcf74ad6cf580d491454df8675e6deebfec223ac7). I believe what you need is \n\n```\ntransient.Only(func() retry.Iterator {\n\treturn \u0026retry.ExponentialBackoff{\n\t\tLimited: retry.Limited{\n\t\t\tDelay:   1 * time.Second,\n\t\t\tRetries: 8,\n\t\t},\n\t\tMultiplier: 2,\n\t}\n})\n```\n\nor you can just do \n\n\n```\ntransient.Only(func() retry.Iterator {\n\treturn \u0026retry.ExponentialBackoff{\n\t\tLimited: retry.Limited{\n\t\t\tDelay:   1 * time.Second,\n\t\t\tMaxTotal: 5.time.Minute,\n\t\t},\n\t\tMultiplier: 2,\n\t}\n})\n```\nto retry up to 5 minutes.",
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e675fa_0cd14a0f",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T00:14:30Z",
+      "side": 1,
+      "message": "Do we have `Annotatef`?",
+      "range": {
+        "startLine": 118,
+        "startChar": 20,
+        "endLine": 118,
+        "endChar": 29
+      },
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d116b553_a48a13c4",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T00:14:30Z",
+      "side": 1,
+      "message": "nit: this looks a bit redundant because transient tag is marked already inside the client.",
+      "range": {
+        "startLine": 122,
+        "startChar": 79,
+        "endLine": 122,
+        "endChar": 98
+      },
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b87d7f_efd34ef4",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T00:14:30Z",
+      "side": 1,
+      "message": "nit: this seems to be the same as `return parallel.WorkPool(10, taskGenerator)`",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 11
+      },
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48c877a_464a999a",
+        "filename": "cv/internal/run/rdb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T00:14:30Z",
+      "side": 1,
+      "message": "Please delete",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "e7dd1a01d422f53c1e015ba0fce59902062b8d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
