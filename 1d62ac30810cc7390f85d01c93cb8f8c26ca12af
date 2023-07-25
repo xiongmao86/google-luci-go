@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38013ee7_dbb1c38a",
+        "filename": "milo/ui/src/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-25T01:14:31Z",
+      "side": 1,
+      "message": "some of the style map values are objects `{color: \u0027color_string\u0027 }` while others are simply string `\u0027color_string\u0027`.\n\nWe should make it consistent. Since we only change color here, I suggest you can just convert all of them to just color strings.\ne.g.\n\n```\nconst SCORE_COLOR_MAP: {readonly [score: string]: string} \u003d Object.freeze({\n  \u00270\u0027: \u0027var(--greyed-out-text-color)\u0027,\n  \u00271\u0027: \u0027var(--failure-color)\u0027,\n  ...Object.fromEntries(Array(8).fill(0).map((_, i) \u003d\u003e [`${i + 2}`, \u0027var(--warning-color)\u0027])),\n  \u002710\u0027: \u0027var(--success-color)\u0027,\n});\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "1d62ac30810cc7390f85d01c93cb8f8c26ca12af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
