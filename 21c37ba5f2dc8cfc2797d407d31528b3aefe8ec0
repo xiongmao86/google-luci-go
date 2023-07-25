@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c49ccf2_4eaa1eb4",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T22:21:28Z",
+      "side": 1,
+      "message": "The primary reason for me to organize the code this way is to decouple importing logic with validation logic and make unit test a lot easier. I don\u0027t know if there\u0027s any better way to achieve that. I agree with you that it\u0027d be great to avoid all those `XXX-ter` if it can be just a pure and straightforward function. However, I don\u0027t think the entire validation logic is a pure and straightforward function here. If we just call `validation.ValidateConfigs(...)` in the importer, in the importing test, I\u0027ll have to setup the service metadata, remote backend service mock, GCS signed url generation. If there\u0027s a new step introduced in validation, we may also have to fix the failures in importing test and likely the test for validation rpc. That\u0027s what makes me encapsulate the validation logic behind a validator so the caller of validator can easily assume the result of validation logic without having to setup the test in a way to make validation happy.\n\n\u003e Actually, I\u0027m wondering what was your consideration to make a validator in validation rpc at the very beginning ?\n\nIt is actually not that I decide to make a validator for validation rpc. It is because I know the importing logic will need to call validate configs as well so I encapsulate the validation logic into a validator for easier testing in both importer and rpc. If importer doesn\u0027t need to call validation, I might just use the pure function way and the test for rpc could just be the integration test for the entire rpc rather than the unit test that just tests the the code in the rpc package.",
+      "parentUuid": "f310aa27_8f7f242c",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "181f9d1e_5df482e2",
         "filename": "config_service/internal/importer/importer.go",
         "patchSetId": 8
@@ -54,6 +78,24 @@
       "writtenOn": "2023-07-25T00:25:57Z",
       "side": 1,
       "message": "Add code as below to clean the `f.GcsURI` field. Otherwise, some flows will fail once this CL gets merged. Because they are all based the assumption that either `File.Content` or `File.GcsURI` will exist but not both (e.g `model.File.Load()` method). You can add a ToDo if you decide to introduce a `size` field and change the File model to always have GcsURI. \n```\nif len(f.Content) \u003e compressedContentLimit {\n  f.GcsURI \u003d \"\"\n}\n```",
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4da996a_66709000",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T22:21:28Z",
+      "side": 1,
+      "message": "hmm, I think I need GCSURI regardless even for small configs that stores the content in File entity. For example, I need to generate signed url for those configs to pass to the backend for validation. Also, the File entity should always have gcs_uri after [this change](https://crrev.com/c/4706381). I can run a thorough check in our codebase to make sure none of the code makes any assumption that only one of content and gcs_uri exist. WDYT?",
+      "parentUuid": "181f9d1e_5df482e2",
       "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
