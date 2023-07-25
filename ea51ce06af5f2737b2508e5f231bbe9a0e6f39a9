@@ -50,6 +50,24 @@
       "message": "Add a comment to explicitly say something like `assume f.Content is compressed`, in case any future callers misuse it. Because `f` here is not fetched from Datastore and the content might already has been decompressed.",
       "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f8b362_eaf29fd5",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T18:47:58Z",
+      "side": 1,
+      "message": "\u003e Add a comment to explicitly say something like assume f.Content is compressed, in case any future callers misuse it. \n\nThis is an excellent point. Even I was being very cautious to figure out whether f.Content is compressed or decompressed. I think a better way than adding documentation to ensure developer doesn\u0027t misuse is to never modify f.Content and provide another way for them to resolve GCSURI if needed and decompress (i.e. this GetRawContent). With that, I created https://crrev.com/c/4718185 and let me know if you think it should be the way to go.",
+      "parentUuid": "2625bd89_12036ee4",
+      "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
