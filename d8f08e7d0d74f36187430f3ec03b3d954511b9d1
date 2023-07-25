@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d5a5bd_375ef6ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-25T23:28:25Z",
+      "side": 1,
+      "message": "LGTM. Again, thanks for contributing to milo 😊",
+      "revId": "d8f08e7d0d74f36187430f3ec03b3d954511b9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
