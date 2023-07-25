@@ -49,6 +49,8 @@ type AnalysisRunStatus int32
 
 const (
 	AnalysisRunStatus_ANALYSIS_RUN_STATUS_UNSPECIFIED AnalysisRunStatus = 0
+	// The analysis schedules and not started yet.
+	AnalysisRunStatus_SCHEDULED AnalysisRunStatus = 1
 	// The analysis started and is still running.
 	AnalysisRunStatus_STARTED AnalysisRunStatus = 2
 	// The analysis has ended (either it stopped naturally or ran into an error).

@@ -19,7 +19,6 @@ import (
 	"time"
 
 	pb "go.chromium.org/luci/bisection/proto/v1"
-
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/gae/service/datastore"
 )
@@ -359,11 +358,8 @@ type TestFailure struct {
 	// the primary test failure. This suggests that this test failure has a different root cause.
 	// We will not attempt to re-bisect this test failure.
 	IsDiverged bool `gae:"is_diverged"`
-	// Key to the TestFailure that this failure merges into.
-	// If this exists, this test failure shares the same TestFailureAnalysis
-	// with the merged failure.
-	// This key is not set only when this is a primary test failure.
-	MergedFailureKey *datastore.Key `gae:"merged_failure_key"`
+	// Key to the TestFailureAnalysis that includes this TestFailure.
+	AnalysisKey *datastore.Key `gae:"analysis_key"`
 	// RedundancyScore of the test failure, between 0 and 1, larger score means more redundant.
 	// Only set for primary test failure.
 	RedundancyScore float64 `gae:"redundancy_score"`
@@ -376,8 +372,6 @@ type TestFailure struct {
 // some metadata for the analysis.
 type TestFailureAnalysis struct {
 	ID int64 `gae:"$id"`
-	// Key to the primary TestFailure entity that this analysis analyses.
-	TestFailure *datastore.Key `gae:"test_failure"`
 	// Time when the entity is first created.
 	CreateTime time.Time `gae:"create_time"`
 	// Time when the analysis starts to run.
