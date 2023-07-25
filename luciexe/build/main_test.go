@@ -103,9 +103,10 @@ func TestMain(t *testing.T) {
 				So(getFinal(), ShouldResembleProto, &bbpb.Build{
 					StartTime: nowpb,
 					EndTime:   nowpb,
-					Status:    bbpb.Status_SUCCESS,
-					Output:    &bbpb.Build_Output{},
-					Input:     &bbpb.Build_Input{},
+					Output: &bbpb.Build_Output{
+						Status: bbpb.Status_SUCCESS,
+					},
+					Input: &bbpb.Build_Input{},
 				})
 			})
 
@@ -119,9 +120,10 @@ func TestMain(t *testing.T) {
 				So(getFinal(), ShouldResembleProto, &bbpb.Build{
 					StartTime: nowpb,
 					EndTime:   nowpb,
-					Status:    bbpb.Status_SUCCESS,
-					Output:    &bbpb.Build_Output{},
-					Input:     &bbpb.Build_Input{},
+					Output: &bbpb.Build_Output{
+						Status: bbpb.Status_SUCCESS,
+					},
+					Input: &bbpb.Build_Input{},
 				})
 			})
 
@@ -163,9 +165,10 @@ func TestMain(t *testing.T) {
 				So(getFinal(), ShouldResembleProto, &bbpb.Build{
 					StartTime: nowpb,
 					EndTime:   nowpb,
-					Status:    bbpb.Status_FAILURE,
-					Output:    &bbpb.Build_Output{},
-					Input:     &bbpb.Build_Input{},
+					Output: &bbpb.Build_Output{
+						Status: bbpb.Status_FAILURE,
+					},
+					Input: &bbpb.Build_Input{},
 				})
 				So(logs, memlogger.ShouldHaveLog, logging.Error, "set status: FAILURE: bad stuff")
 			})
@@ -179,9 +182,10 @@ func TestMain(t *testing.T) {
 				So(getFinal(), ShouldResembleProto, &bbpb.Build{
 					StartTime: nowpb,
 					EndTime:   nowpb,
-					Status:    bbpb.Status_INFRA_FAILURE,
-					Output:    &bbpb.Build_Output{},
-					Input:     &bbpb.Build_Input{},
+					Output: &bbpb.Build_Output{
+						Status: bbpb.Status_INFRA_FAILURE,
+					},
+					Input: &bbpb.Build_Input{},
 				})
 				So(logs, memlogger.ShouldHaveLog, logging.Error, "set status: INFRA_FAILURE: PANIC")
 				So(logs, memlogger.ShouldHaveLog, logging.Error, "recovered panic: BAD THINGS")
@@ -198,10 +202,11 @@ func TestMain(t *testing.T) {
 				})
 				So(err, ShouldErrLike, "parsing top-level properties")
 				So(getFinal(), ShouldResembleProto, &bbpb.Build{
-					StartTime:       nowpb,
-					EndTime:         nowpb,
-					Status:          bbpb.Status_INFRA_FAILURE,
-					Output:          &bbpb.Build_Output{},
+					StartTime: nowpb,
+					EndTime:   nowpb,
+					Output: &bbpb.Build_Output{
+						Status: bbpb.Status_INFRA_FAILURE,
+					},
 					SummaryMarkdown: "fatal error starting build: parsing top-level properties: proto: (line 1:2): unknown field \"bogus\"",
 					Input: &bbpb.Build_Input{
 						Properties: mkStruct(map[string]any{

@@ -258,6 +258,7 @@ func mkSendFn(ctx context.Context, client BuildsClient, bID int64, canceledBuild
 			}
 			b.Meta = req
 			b.Data[0].Item = nil
+			logging.Infof(ctx, "UpdateBuild with Build status: %s, Build.output.Status: %s", build.Status, build.Output.GetStatus())
 		}
 
 		updatedBuild, err := client.UpdateBuild(ctx, req)

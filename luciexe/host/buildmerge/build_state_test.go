@@ -76,7 +76,7 @@ func TestBuildState(t *testing.T) {
 		ctx, cancel := context.WithCancel(ctx)
 		defer cancel()
 
-		merger, err := New(ctx, "u/", &bbpb.Build{}, func(ns, stream types.StreamName) (url, viewURL string) {
+		merger, err := New(ctx, "u/", &bbpb.Build{Output: &bbpb.Build_Output{}}, func(ns, stream types.StreamName) (url, viewURL string) {
 			return fmt.Sprintf("url://%s%s", ns, stream), fmt.Sprintf("view://%s%s", ns, stream)
 		})
 		So(err, ShouldBeNil)
@@ -98,9 +98,11 @@ func TestBuildState(t *testing.T) {
 			assertStateEqual(bs.latestState, &buildState{
 				build: &bbpb.Build{
 					SummaryMarkdown: "\n\nError in build protocol: nope",
-					Status:          bbpb.Status_INFRA_FAILURE,
 					UpdateTime:      now,
 					EndTime:         now,
+					Output: &bbpb.Build_Output{
+						Status: bbpb.Status_INFRA_FAILURE,
+					},
 				},
 				closed: true,
 				final:  true,
@@ -134,8 +136,10 @@ func TestBuildState(t *testing.T) {
 					build: &bbpb.Build{
 						EndTime:         now,
 						UpdateTime:      now,
-						Status:          bbpb.Status_INFRA_FAILURE,
 						SummaryMarkdown: "Never received any build data.",
+						Output: &bbpb.Build_Output{
+							Status: bbpb.Status_INFRA_FAILURE,
+						},
 					},
 					closed: true,
 					final:  true,
@@ -150,8 +154,10 @@ func TestBuildState(t *testing.T) {
 						build: &bbpb.Build{
 							EndTime:         now,
 							UpdateTime:      now,
-							Status:          bbpb.Status_INFRA_FAILURE,
 							SummaryMarkdown: "Never received any build data.",
+							Output: &bbpb.Build_Output{
+								Status: bbpb.Status_INFRA_FAILURE,
+							},
 						},
 					})
 				})
@@ -168,8 +174,10 @@ func TestBuildState(t *testing.T) {
 						build: &bbpb.Build{
 							EndTime:         now,
 							UpdateTime:      now,
-							Status:          bbpb.Status_INFRA_FAILURE,
 							SummaryMarkdown: "Never received any build data.",
+							Output: &bbpb.Build_Output{
+								Status: bbpb.Status_INFRA_FAILURE,
+							},
 						}},
 					)
 
@@ -253,7 +261,6 @@ func TestBuildState(t *testing.T) {
 						build: &bbpb.Build{
 							SummaryMarkdown: ("some stuff\n\n" +
 								"Error in build protocol: parsing Build: proto:"),
-							Status: bbpb.Status_INFRA_FAILURE,
 							Steps: []*bbpb.Step{
 								{Name: "Parent", EndTime: now, Status: bbpb.Status_CANCELED,
 									SummaryMarkdown: "step was never finalized; did the build crash?"},
@@ -275,6 +282,7 @@ func TestBuildState(t *testing.T) {
 									Url:     "url://ns/stderr",
 									ViewUrl: "view://ns/stderr",
 								}},
+								Status: bbpb.Status_INFRA_FAILURE,
 							},
 						},
 					})
@@ -291,7 +299,6 @@ func TestBuildState(t *testing.T) {
 							SummaryMarkdown: ("some stuff\n\nError in build protocol: " +
 								"Expected a terminal build status, " +
 								"got STATUS_UNSPECIFIED."),
-							Status: bbpb.Status_INFRA_FAILURE,
 							Steps: []*bbpb.Step{
 								{Name: "Parent", EndTime: now, Status: bbpb.Status_CANCELED,
 									SummaryMarkdown: "step was never finalized; did the build crash?"},
@@ -313,6 +320,7 @@ func TestBuildState(t *testing.T) {
 									Url:     "url://ns/stderr",
 									ViewUrl: "view://ns/stderr",
 								}},
+								Status: bbpb.Status_INFRA_FAILURE,
 							},
 						},
 					})
@@ -334,9 +342,11 @@ func TestBuildState(t *testing.T) {
 					invalid: true,
 					build: &bbpb.Build{
 						SummaryMarkdown: ("\n\nError in build protocol: parsing Build: proto:"),
-						Status:          bbpb.Status_INFRA_FAILURE,
 						UpdateTime:      now,
 						EndTime:         now,
+						Output: &bbpb.Build_Output{
+							Status: bbpb.Status_INFRA_FAILURE,
+						},
 					},
 				})
 
@@ -349,9 +359,11 @@ func TestBuildState(t *testing.T) {
 						closed:  true,
 						build: &bbpb.Build{
 							SummaryMarkdown: ("\n\nError in build protocol: parsing Build: proto:"),
-							Status:          bbpb.Status_INFRA_FAILURE,
 							UpdateTime:      now,
 							EndTime:         now,
+							Output: &bbpb.Build_Output{
+								Status: bbpb.Status_INFRA_FAILURE,
+							},
 						},
 					})
 				})
@@ -466,9 +478,11 @@ func TestBuildState(t *testing.T) {
 									}},
 								},
 							},
-							Status:     bbpb.Status_INFRA_FAILURE,
 							UpdateTime: now,
 							EndTime:    now,
+							Output: &bbpb.Build_Output{
+								Status: bbpb.Status_INFRA_FAILURE,
+							},
 						},
 					})
 				})
@@ -498,8 +512,8 @@ func TestBuildState(t *testing.T) {
 									Name: "log",
 									Url:  "!!badnews!!",
 								}},
+								Status: bbpb.Status_INFRA_FAILURE,
 							},
-							Status:     bbpb.Status_INFRA_FAILURE,
 							UpdateTime: now,
 							EndTime:    now,
 						},

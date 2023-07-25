@@ -18,6 +18,7 @@ import (
 	"bytes"
 	"compress/zlib"
 	"context"
+	"fmt"
 	"io"
 	"sync"
 
@@ -187,6 +188,7 @@ func (t *buildStateTracker) parseBuild(data []byte) (*bbpb.Build, error) {
 			return parsedBuild, errors.Annotate(err, "build.output.logs[%q]", log.Name).Err()
 		}
 	}
+
 	parsedBuild.UpdateTime = t.merger.clockNow()
 	return parsedBuild, nil
 }
@@ -268,7 +270,9 @@ func (t *buildStateTracker) finalize() {
 	if state.build == nil {
 		state.build = &bbpb.Build{
 			SummaryMarkdown: "Never received any build data.",
-			Status:          bbpb.Status_INFRA_FAILURE,
+			Output: &bbpb.Build_Output{
+				Status: bbpb.Status_INFRA_FAILURE,
+			},
 		}
 	}
 	processFinalBuild(t.merger.clockNow(), state.build)
@@ -288,6 +292,11 @@ func (t *buildStateTracker) parseAndSend(data *buffer.Batch) error {
 	}
 
 	newBuild, err := t.parseBuild(data.Data[0].Item.([]byte))
+	if err == nil {
+		fmt.Println("build status", newBuild.GetStatus(), newBuild.GetOutput().GetStatus())
+	} else {
+		fmt.Println("err parsing build", err)
+	}
 	// may set state.closed on an error
 	t.updateState(newBuild, err)
 
