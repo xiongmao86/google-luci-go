@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ff4225_549c9504",
+        "filename": "web/rpcexplorer2/src/data/autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-25T22:16:28Z",
+      "side": 1,
+      "message": "If following this rule I\u0027ll need to rename a bunch of other files, and they are modified in future CLs. I think it will introduce a ton of merge conflicts. I\u0027ll rename them all in a separate commit in the end instead.",
+      "parentUuid": "cb30e56d_3e72c59f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "0e65f76d5b57af1abfd5d75f79c18a2aeb67658b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edb59614_1a701aa9",
@@ -99,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f81eb6_77f02fc8",
+        "filename": "web/rpcexplorer2/src/data/autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-25T22:16:28Z",
+      "side": 1,
+      "message": "Done, but I need to copy-paste `path[path.length - 1].key \u003d tok;` then.",
+      "parentUuid": "edb59614_1a701aa9",
+      "range": {
+        "startLine": 198,
+        "startChar": 10,
+        "endLine": 202,
+        "endChar": 12
+      },
+      "revId": "0e65f76d5b57af1abfd5d75f79c18a2aeb67658b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80203c66_b5155ebc",
@@ -112,6 +160,30 @@
       "writtenOn": "2023-07-25T15:28:51Z",
       "side": 1,
       "message": "It would probably be helpful if `Confused` had the `token` and previous state attached.",
+      "range": {
+        "startLine": 281,
+        "startChar": 6,
+        "endLine": 281,
+        "endChar": 27
+      },
+      "revId": "0e65f76d5b57af1abfd5d75f79c18a2aeb67658b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5336d16c_53a35d89",
+        "filename": "web/rpcexplorer2/src/data/autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-25T22:16:28Z",
+      "side": 1,
+      "message": "It is used only internally inside this function. getContext just returns `undefined` if the parser gets confused (which happens if it is fed verifiably malformed JSON). An exception is used to avoid explicitly returning errors from various functions.",
+      "parentUuid": "80203c66_b5155ebc",
       "range": {
         "startLine": 281,
         "startChar": 6,
