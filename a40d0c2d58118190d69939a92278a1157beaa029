@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241a9402_32946927",
+        "filename": "config_service/rpc/list_config_sets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-25T00:27:16Z",
+      "side": 1,
+      "message": "nit: It\u0027s possible that config set and attempt become inconsistent. For example. \n\nT1: config set X is loaded with revision ID A\nT2: new version of config set X imported with revision ID A\u0027\nT3: LUCI Config load attempt entity and the revision ID is A\u0027\nT4: LUCI Config returns a response with config_set at revision A and attempt at revision A\u0027\n\nThe ideal fix would be query the config set key only and then transactionally retrieve configset entity and attempt entity. I think this may not be happen very frequently and even if it does, the consequence won\u0027t be too bad. Therefore, I\u0027d probably leave a TODO/FIXME here.",
+      "revId": "a40d0c2d58118190d69939a92278a1157beaa029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
