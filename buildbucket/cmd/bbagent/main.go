@@ -254,6 +254,7 @@ func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, tas
 		check(ctx, errors.Annotate(err, "failed to start build").Err())
 		build = res.Build
 		secrets.BuildToken = res.UpdateBuildToken
+		logging.Infof(ctx, "after calling StartBuild: build status : %s, output.status: %s", res.Build.Status, res.Build.Output.GetStatus())
 	}
 
 	input := &bbpb.BBAgentArgs{
@@ -545,7 +546,7 @@ func finalizeBuild(ctx context.Context, bbclient BuildsClient, finalBuild *bbpb.
 			UpdateMask: &fieldmaskpb.FieldMask{Paths: updateMask},
 		})
 	if bbErr != nil {
-		logging.Errorf(ctx, "Failed to update Buildbucket due to %s", bbErr)
+		logging.Errorf(ctx, "Failed to update Buildbucket due to %s. Build status: %s, Build.output.Status: %s, UpdateMask: %v", bbErr, finalBuild.Status, finalBuild.Output.GetStatus(), updateMask)
 		retcode = 2
 	}
 	return retcode
@@ -786,11 +787,9 @@ func mainImpl() int {
 	buildsCh.CloseAndDrain(cctx)
 
 	// Now that the builds channel has been closed, update bb directly.
-	// TODO(crbug.com/4698582): use build.output.status instead when changing
-	// luciexe to update Build.Output.Status instead of Build.Status.
 	updateMask := []string{
-		"build.status",
-		"build.status_details",
+		"build.output.status",
+		"build.output.status_details",
 		"build.summary_markdown",
 	}
 	var retcode int
