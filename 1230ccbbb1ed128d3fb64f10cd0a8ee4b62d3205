@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a17381_36c21793",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T03:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34329921_c09d221c",
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24f204ac_93e1a85f",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "024e5d6c_c7eca417",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T03:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24f204ac_93e1a85f",
+      "range": {
+        "startLine": 61,
+        "startChar": 33,
+        "endLine": 61,
+        "endChar": 59
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbfcea7c_424bb45f",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-07-26T00:44:48Z",
       "side": 1,
       "message": "nit: I don\u0027t think this is necessary as the code should be able to access the ctx from outer scope.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 12
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d838a57a_f273dbbe",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T03:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbfcea7c_424bb45f",
       "range": {
         "startLine": 99,
         "startChar": 0,
@@ -128,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac29356_5175d77d",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T03:25:21Z",
+      "side": 1,
+      "message": "this sgtm.",
+      "parentUuid": "6c00792e_def16179",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 44
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75de6eea_4f50ff23",
@@ -141,6 +231,30 @@
       "writtenOn": "2023-07-26T00:44:48Z",
       "side": 1,
       "message": "can we also add a task case where mark submit fail due to permission denied?",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea80a9e_14992b5c",
+        "filename": "cv/internal/run/rdb/notifier_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T03:25:21Z",
+      "side": 1,
+      "message": "Do you have any suggestions on how to capture the task failure and ensure that it did fail? \n\nI\u0027ve set the return to `Return(\u0026emptypb.Empty{}, appstatus.Error(codes.PermissionDenied, \"denied\"))`, but the task seems to end up in ct.SucceededTQTasks.\n\nHere\u0027s what I\u0027ve tried, but the tasks don\u0027t end up in neither TaskFailed nor capturedTask:\n\n```\nvar failedTasks tqtesting.TaskList\nct.TQ.TaskFailed \u003d tqtesting.TasksCollector(\u0026failedTasks)\n```\n\nand\n\n```\nvar capturedTask *tqtesting.Task\nct.TQ.TaskFailed \u003d func(_ context.Context, t *tqtesting.Task) {\n    capturedTask \u003d t\n}\n```",
+      "parentUuid": "75de6eea_4f50ff23",
       "range": {
         "startLine": 105,
         "startChar": 10,
@@ -174,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af296717_8f714557",
+        "filename": "cv/internal/run/rdb/rdb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T03:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015826be_804a390c",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d07e8f6_800b544b",
@@ -187,6 +325,30 @@
       "writtenOn": "2023-07-26T00:44:48Z",
       "side": 1,
       "message": "oops. clearly I have a typo. it should be NewMock~~New~~RecorderClientFactory",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f01d6e_18d0ef0d",
+        "filename": "cv/internal/run/rdb/testutil.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T03:25:21Z",
+      "side": 1,
+      "message": "hah, can\u0027t believe I missed this too. updated.",
+      "parentUuid": "1d07e8f6_800b544b",
       "range": {
         "startLine": 34,
         "startChar": 5,
