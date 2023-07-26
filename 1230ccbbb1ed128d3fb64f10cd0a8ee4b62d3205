@@ -1,6 +1,86 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f0ebdd_a3ac8330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:44:48Z",
+      "side": 1,
+      "message": "We are getting very close to land it.",
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34329921_c09d221c",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:44:48Z",
+      "side": 1,
+      "message": "Del. This is decided in RdbNotifier now",
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f204ac_93e1a85f",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:44:48Z",
+      "side": 1,
+      "message": "ah, I think this should be move to L137 as we do want to retry if datastore gives us an transient error when loading Run. Also, can we add a comment on why we are doing this (i.e. because retry is done in task)?",
+      "range": {
+        "startLine": 61,
+        "startChar": 33,
+        "endLine": 61,
+        "endChar": 59
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfcea7c_424bb45f",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:44:48Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think this is necessary as the code should be able to access the ctx from outer scope.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 12
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f4a69c_305a6de7",
@@ -19,6 +99,99 @@
         "startChar": 5,
         "endLine": 109,
         "endChar": 44
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c00792e_def16179",
+        "filename": "cv/internal/run/rdb/notifier.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:44:48Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this setup at all because iiuc, L116 will return non-transient error for PermissionDenied or InvalidArgument. Since your retry factory is configured to retry transient error only. It won\u0027t retry at all if PermissionDenied or InvalidArgument is encountered. You may also simplify L117-L125 to `return errors.Annotate(err, \"failed to mark invocation submitted\").Err()` and purely rely on client.MarkInvocationSubmitted to correctly tag the error.",
+      "parentUuid": "86f4a69c_305a6de7",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 44
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75de6eea_4f50ff23",
+        "filename": "cv/internal/run/rdb/notifier_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:44:48Z",
+      "side": 1,
+      "message": "can we also add a task case where mark submit fail due to permission denied?",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015826be_804a390c",
+        "filename": "cv/internal/run/rdb/rdb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:44:48Z",
+      "side": 1,
+      "message": "nit:Can you help fix the documentation in this package?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d07e8f6_800b544b",
+        "filename": "cv/internal/run/rdb/testutil.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:44:48Z",
+      "side": 1,
+      "message": "oops. clearly I have a typo. it should be NewMock~~New~~RecorderClientFactory",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 36
       },
       "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
