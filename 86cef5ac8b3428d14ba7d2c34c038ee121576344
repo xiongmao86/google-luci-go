@@ -45,6 +45,30 @@
       },
       "revId": "86cef5ac8b3428d14ba7d2c34c038ee121576344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ffd9fb_5f51fadb",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:24:18Z",
+      "side": 1,
+      "message": "somehow I remember from one of our discussion that the internal is 1 minute. That\u0027s why I feel waiting for the next one is okay. But clearly I misremembered.\n\n\u003e I can add a check latter to drop the task if the number of retries passed some limit.\n\nHow will you add the check? I thought we need to configure the Cloud Task instead to limit the number of retries. Or we could just do in-task retry for non-fatal failure.",
+      "parentUuid": "ce4e189b_ebaa9d76",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "86cef5ac8b3428d14ba7d2c34c038ee121576344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
