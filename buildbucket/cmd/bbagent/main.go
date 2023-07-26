@@ -545,7 +545,7 @@ func finalizeBuild(ctx context.Context, bbclient BuildsClient, finalBuild *bbpb.
 			UpdateMask: &fieldmaskpb.FieldMask{Paths: updateMask},
 		})
 	if bbErr != nil {
-		logging.Errorf(ctx, "Failed to update Buildbucket due to %s", bbErr)
+		logging.Errorf(ctx, "Failed to update Buildbucket due to %s. Build status: %s, Build.output.Status: %s, UpdateMask: %v", bbErr, finalBuild.Status, finalBuild.Output.GetStatus(), updateMask)
 		retcode = 2
 	}
 	return retcode
