@@ -265,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c5b7a1_347bfb58",
+        "filename": "cv/internal/run/rdb/notifier_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T22:27:06Z",
+      "side": 1,
+      "message": "Instead of a TQ check, I\u0027ve run the MarkInvocationSubmitted call directly and ensured that it\u0027s failing.",
+      "parentUuid": "eea80a9e_14992b5c",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "1230ccbbb1ed128d3fb64f10cd0a8ee4b62d3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "015826be_804a390c",
