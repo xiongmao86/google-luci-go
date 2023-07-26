@@ -67,6 +67,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d4e2f92_5db006fc",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-26T01:07:52Z",
+      "side": 1,
+      "message": "I see. Make sense to have a validator interface which will largely simplify the unit tests.  \n\nHowever, there is only one validator object initiated and shared globally in main.go. I think the main reason is the `Finder `has to be a singleton since it has a cron job to convert and cache service metadata from Datastore. If the Finder caches the service metadata into Redis. Then the validator can be created on-demand in any code flow while it won\u0027t sacrifice the convenience of writing unit tests. Then, there is no need to convert other code into a `xxx-ter` struct and be forced to inject the validator dependency at the very beginning. \n\n\nOr if we maintain the current design, the global validator can be put into the context, which the unit test can still be easy.(I didn\u0027t find any guidance if it\u0027s good to put into a context in such situation) \n\n\nAnyway, it\u0027s a brainstorming and figure out the above two possible solutions. But it will be a substantial change (for solution 1) and require more SWE time, which looks not a wise investment. So I gonna just CR+1.",
+      "parentUuid": "4c49ccf2_4eaa1eb4",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70db190a_0be930e8",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-26T01:07:52Z",
+      "side": 1,
+      "message": "To double confirm, since the validation part has been hooked up. Will the importer flow be broken in the current situation(no v2 Apps are ready for the new validation logic.)?  I guess it will work instead of receiving errors, right?",
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "181f9d1e_5df482e2",
         "filename": "config_service/internal/importer/importer.go",
         "patchSetId": 8
@@ -96,6 +137,24 @@
       "side": 1,
       "message": "hmm, I think I need GCSURI regardless even for small configs that stores the content in File entity. For example, I need to generate signed url for those configs to pass to the backend for validation. Also, the File entity should always have gcs_uri after [this change](https://crrev.com/c/4706381). I can run a thorough check in our codebase to make sure none of the code makes any assumption that only one of content and gcs_uri exist. WDYT?",
       "parentUuid": "181f9d1e_5df482e2",
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d19e712_3561df24",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-26T01:07:52Z",
+      "side": 1,
+      "message": "SG. Since ` model.File.Load()` has already been changed. There might be no other code based on this assumption.",
+      "parentUuid": "f4da996a_66709000",
       "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
