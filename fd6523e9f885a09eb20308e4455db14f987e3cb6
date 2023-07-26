@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47ef295_d9fda253",
+        "filename": "client/cmd/swarming/swarmingimpl/bots_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-26T20:38:24Z",
+      "side": 1,
+      "message": "So this becomes necessary because sometimes protojson will transform the array in the unpredictable ways, for example:\n```\n{\n  \"hello\": \"world\"\n}\n```\n\nAs well as:\n```\n{\n  \"hello\":   \"world\"\n}\n```\n\nThis occurs infrequently when I run the test repeatedly locally. I read through the `protojson` code and it is unclear how this could happen. I\u0027m happy to spend more cycles doing more thorough research but I think whitespace is not that important to test so just decided on this hack.",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 115
+      },
+      "revId": "fd6523e9f885a09eb20308e4455db14f987e3cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

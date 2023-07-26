@@ -34,6 +34,24 @@
       "parentUuid": "312dbeb2_6d362567",
       "revId": "37c340061a1af5d35f44691db3fb37fe3d5e93b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7654954_bf028732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-26T20:38:24Z",
+      "side": 1,
+      "message": "Done! Hand constructed the json although there is some weirdness associated.",
+      "parentUuid": "9d604ac1_23593a9f",
+      "revId": "37c340061a1af5d35f44691db3fb37fe3d5e93b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

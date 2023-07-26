@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e16d50_22fa94cf",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-26T20:38:24Z",
+      "side": 1,
+      "message": "Done - going for `swarmingv2` in rest of code.",
+      "parentUuid": "674cae18_d43d3073",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "f7ed7419a167f34b4b32ac8ecc8ff1454037c6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "462c27b0_ebe99cff",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-25T21:31:40Z",
       "side": 1,
       "message": "From Go perspective this looks awkward. Better to keep only `out io.Writer` and make the caller pass a https://pkg.go.dev/io#MultiWriter that writes to both os.Stdout and a file (and tests will just pass \u0026bytes.Buffer{}).",
+      "range": {
+        "startLine": 88,
+        "startChar": 69,
+        "endLine": 88,
+        "endChar": 106
+      },
+      "revId": "f7ed7419a167f34b4b32ac8ecc8ff1454037c6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93dcd9f_9f92b81d",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-26T20:38:24Z",
+      "side": 1,
+      "message": "Thanks for suggestion - this makes it much clearer!",
+      "parentUuid": "462c27b0_ebe99cff",
       "range": {
         "startLine": 88,
         "startChar": 69,

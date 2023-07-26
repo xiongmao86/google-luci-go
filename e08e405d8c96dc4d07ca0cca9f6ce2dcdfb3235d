@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd62c19_c41bfb4e",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-26T20:38:24Z",
+      "side": 1,
+      "message": "This function signature is a bit awkward. When using `proto.Message` as the input type to a similar version (`messages []proto.Message`) of the function, I could not compile the code which had the following error.  \n\n```\ncannot use bots (variable of type []*apipb.BotInfo) as []protoreflect.ProtoMessage\n```\n\nIn theory `apipb.BotInfo` should implement `protoreflect.ProtoMessage`. Further, if you call `DefaultOptions().Marshal(singleBotInfoProto)` it compiles. so just used this function signature to avoid that issue...\n\nI did find https://pkg.go.dev/google.golang.org/protobuf/reflect/protoreflect#hdr-Value_Interfaces\n\nWhich has the quote: \n```\nThe \"github.com/golang/protobuf/proto\".MessageReflect function can be used to obtain a reflective view on older messages.\n```\n\nBut v2 messages are more than 3 years old at this point so I\u0027m unsure what is going on...",
+      "range": {
+        "startLine": 324,
+        "startChar": 22,
+        "endLine": 324,
+        "endChar": 39
+      },
+      "revId": "e08e405d8c96dc4d07ca0cca9f6ce2dcdfb3235d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
