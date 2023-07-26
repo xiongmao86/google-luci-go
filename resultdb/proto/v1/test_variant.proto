@@ -109,3 +109,16 @@ message TestVariantPredicate {
   // A test variant must have this status.
   TestVariantStatus status = 1;
 }
+
+// Represents a new test, which contains minimal information to uniquely identify a TestVariant.
+message NewTestVariant {
+  // A unique identifier of the test in a LUCI project.
+  // Regex: ^[[::print::]]{1,256}$
+  //
+  // Refer to TestResult.test_id for details.
+  string test_id = 1;
+
+  // Hash of the variant.
+  // hex(sha256(sorted(''.join('%s:%s\n' for k, v in variant.items())))).
+  string variant_hash = 3;
+}
