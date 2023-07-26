@@ -16,8 +16,8 @@ package swarmingimpl
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 
 	"google.golang.org/api/googleapi"
@@ -28,6 +28,8 @@ import (
 	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/flag/stringmapflag"
 	"go.chromium.org/luci/common/system/signals"
+
+	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // CmdBots returns an object for the `bots` subcommand.
@@ -77,6 +79,56 @@ func (b *botsRun) Parse() error {
 	return nil
 }
 
+func showBots(bots []*swarmingv2.BotInfo) ([]byte, error) {
+	botBlobs := make([][]byte, len(bots))
+	options := DefaultProtoMarshalOpts()
+	for i, bot := range bots {
+		blob, err := options.Marshal(bot)
+		if err != nil {
+			return nil, err
+		}
+		botBlobs[i] = blob
+	}
+	return EmbedInJsonArray(botBlobs), nil
+}
+
+func (b *botsRun) bots(ctx context.Context, service swarmingService, out io.Writer) error {
+	dims := make([]*swarmingv2.StringPair, 0, len(b.dimensions))
+	for k, v := range b.dimensions {
+		dims = append(dims, &swarmingv2.StringPair{
+			Key:   k,
+			Value: v,
+		})
+	}
+
+	var output []byte
+	if b.count {
+		count, err := service.CountBots(ctx, dims)
+		if err != nil {
+			return err
+		}
+		output, err = DefaultProtoMarshalOpts().Marshal(count)
+		if err != nil {
+			return err
+		}
+
+	} else {
+		bots, err := service.ListBots(ctx, dims)
+		if err != nil {
+			return err
+		}
+		output, err = showBots(bots)
+		if err != nil {
+			return err
+		}
+	}
+	_, err := out.Write(append(output, 10))
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
 func (b *botsRun) main(_ subcommands.Application) error {
 	ctx, cancel := context.WithCancel(b.defaultFlags.MakeLoggingContext(os.Stderr))
 	defer cancel()
@@ -85,42 +137,19 @@ func (b *botsRun) main(_ subcommands.Application) error {
 	if err != nil {
 		return err
 	}
-
-	dims := make([]string, 0, len(b.dimensions))
-	for k, v := range b.dimensions {
-		dims = append(dims, k+":"+v)
-	}
-
-	var data any
-	if b.count {
-		data, err = service.CountBots(ctx, dims...)
-		if err != nil {
-			return err
-		}
-	} else {
-		data, err = service.ListBots(ctx, dims, b.fields)
-		if err != nil {
-			return err
-		}
-	}
-
+	writers := make([]io.Writer, 0, 2)
 	if !b.defaultFlags.Quiet {
-		j, err := json.MarshalIndent(data, "", " ")
-		if err != nil {
-			return err
-		}
-		fmt.Printf("%s\n", j)
+		writers = append(writers, os.Stdout)
 	}
 	if b.outfile != "" {
-		j, err := json.Marshal(data)
+		f, err := os.OpenFile(b.outfile, 0644, os.FileMode(os.O_APPEND|os.O_CREATE|os.O_WRONLY))
 		if err != nil {
 			return err
 		}
-		if err := os.WriteFile(b.outfile, j, 0644); err != nil {
-			return err
-		}
+		writers = append(writers, f)
 	}
-	return nil
+	out := io.MultiWriter(writers...)
+	return b.bots(ctx, service, out)
 }
 
 func (b *botsRun) Run(a subcommands.Application, args []string, _ subcommands.Env) int {
