@@ -16,6 +16,138 @@
       "message": "I moved the files out to a new wrapper because I couldn\u0027t use the fake context provider.",
       "revId": "785cee419f769a54f6d0b60b4dc77d4df6ae0810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59207902_fdaac10f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-26T23:47:20Z",
+      "side": 1,
+      "message": "I\u0027ve only reviewed `use_local_storage_item`. Will take a look at other changes later.",
+      "revId": "785cee419f769a54f6d0b60b4dc77d4df6ae0810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f67003ea_a59d5a4c",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-26T23:47:20Z",
+      "side": 1,
+      "message": "What\u0027s stopping us from reusing the `value` state declared in this hook (at L36)?\ni.e. In addition to updating local storage, let `setStorageValue` update `value` as well.\n\nThen `useLocalStorageItem` will be similar to `useState` except that we only support strings and that the value is persisted to local storage.",
+      "range": {
+        "startLine": 23,
+        "startChar": 51,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "785cee419f769a54f6d0b60b4dc77d4df6ae0810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f56dc62_9626189d",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-26T23:47:20Z",
+      "side": 1,
+      "message": "maybe add a unit test for this?\nOptionally we can split this into a separate CL.",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "785cee419f769a54f6d0b60b4dc77d4df6ae0810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7639c3_d1e02cba",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-26T23:47:20Z",
+      "side": 1,
+      "message": "is it common to run side effect in the rendering loop?\nshould we move this into a `useEffect` hook?",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "785cee419f769a54f6d0b60b4dc77d4df6ae0810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320acf9b_155965fe",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-26T23:47:20Z",
+      "side": 1,
+      "message": "Sorry I\u0027m not able to follow this.\nThe `useEffect` hook below doesn\u0027t seem to do what the description says. And it doesn\u0027t return a clean up function to run when unmounting. \nIs the comment outdated?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "785cee419f769a54f6d0b60b4dc77d4df6ae0810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a6d1d7_d03e4cae",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-26T23:47:20Z",
+      "side": 1,
+      "message": "nit: the setXXXState from `useState` don\u0027t return anything. Is there any reason we need to return this here?",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 10
+      },
+      "revId": "785cee419f769a54f6d0b60b4dc77d4df6ae0810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
