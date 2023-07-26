@@ -16,9 +16,11 @@ package baselines
 
 import (
 	"testing"
+	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
 
+	"go.chromium.org/luci/common/clock"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/server/span"
 
@@ -52,6 +54,32 @@ func TestRead(t *testing.T) {
 			So(res.BaselineID, ShouldEqual, expected.BaselineID)
 			So(res.LastUpdatedTime, ShouldEqual, commitTime)
 			So(res.CreationTime, ShouldEqual, commitTime)
+		})
+	})
+}
+
+func TestIsSpinningUp(t *testing.T) {
+	Convey(`IsSpinningUp`, t, func() {
+		ctx := testutil.SpannerTestContext(t)
+
+		Convey(`Yes`, func() {
+			b := &Baseline{
+				Project:         "chromium",
+				BaselineID:      "try:linux-rel",
+				LastUpdatedTime: clock.Now(ctx).UTC().Add(-time.Hour * 1),
+				CreationTime:    clock.Now(ctx).UTC().Add(-time.Hour * 2),
+			}
+			So(b.IsSpinningUp(clock.Now(ctx)), ShouldBeTrue)
+		})
+
+		Convey(`No`, func() {
+			b := &Baseline{
+				Project:         "chromium",
+				BaselineID:      "try:linux-rel",
+				LastUpdatedTime: clock.Now(ctx).UTC().Add(-time.Hour * 1),
+				CreationTime:    clock.Now(ctx).UTC().Add(-time.Hour * 100),
+			}
+			So(b.IsSpinningUp(clock.Now(ctx)), ShouldBeFalse)
 		})
 	})
 }
