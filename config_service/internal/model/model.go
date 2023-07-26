@@ -91,6 +91,16 @@ type File struct {
 	rawContent []byte `gae:"-"`
 }
 
+// GetPath returns that path to the File.
+func (f *File) GetPath() string {
+	return f.Path
+}
+
+// GetGSPath returns the GCS path to where the config file is stored.
+func (f *File) GetGSPath() gs.Path {
+	return f.GcsURI
+}
+
 // GetRawContent returns the raw and uncompressed content of this config.
 //
 // May download content from Google Cloud Storage if content is not
@@ -286,4 +296,17 @@ func (f *File) Load(ctx context.Context) error {
 		return errors.Reason("One of ContentSHA256 or (path and revision) is required").Err()
 	}
 	return nil
+}
+
+func ungzipData(data []byte) ([]byte, error) {
+	gr, err := gzip.NewReader(bytes.NewReader(data))
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to create gzip reader").Err()
+	}
+	defer func() { _ = gr.Close() }()
+	ret, err := io.ReadAll(gr)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to decompress file content").Err()
+	}
+	return ret, nil
 }
