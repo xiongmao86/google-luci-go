@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79dd1c27_3e452d4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-26T23:58:54Z",
+      "side": 1,
+      "message": "LGTM ;\u003e",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62012ce7_2828a420",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-26T23:58:54Z",
+      "side": 1,
+      "message": "Should we just return error here. The caller of `Run` will handle error logging or return transient error.",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32191a5_3b27c3d1",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-26T23:58:54Z",
+      "side": 1,
+      "message": "Are we only fetch the primary failure to get `project` here? Maybe it\u0027s worth to add the `project` field in the TestFailureAnalysis?",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e633b9_bf08ec39",
+        "filename": "bisection/testfailureanalysis/bisection/bisector_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-26T23:58:54Z",
+      "side": 1,
+      "message": "nit: put a line break before calling `Run`. This can make the tests more readable.",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7b47a2_a57de534",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-26T23:58:54Z",
+      "side": 1,
+      "message": "nit: Run runs bisection for the given analysis. \nSince the input is the full object.",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e218ea0d_2d7b505e",
+        "filename": "bisection/util/datastoreutil/analysis_result_queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-26T23:58:54Z",
+      "side": 1,
+      "message": "nit: get test failure analysis",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4099a88_5f74fd18",
+        "filename": "bisection/util/datastoreutil/analysis_result_queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-07-26T23:58:54Z",
+      "side": 1,
+      "message": "nit: log the TestFailure.ID",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
