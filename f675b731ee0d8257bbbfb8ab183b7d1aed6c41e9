@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfb348d_50fc11cc",
+        "filename": "vpython/system_posix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T23:05:36Z",
+      "side": 1,
+      "message": "we only need the modern version of this now; everything is on go 1.20",
+      "revId": "f675b731ee0d8257bbbfb8ab183b7d1aed6c41e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
