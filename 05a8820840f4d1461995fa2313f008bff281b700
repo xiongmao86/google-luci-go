@@ -371,6 +371,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ba49cfc_ca8c6b89",
+        "filename": "cipkg/internal/testutils/mock.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-26T05:59:13Z",
+      "side": 1,
+      "message": "\u0027local\u0027 package manager uses fslock and will create directories \u0026 stamps. Package manager is used during `Action -\u003e Derivation`. My assumption is for higher-level implementations they should either:\n- Verify the content of actions (so we don\u0027t need package manager), or\n- Execute the derivation (then we need a real one).",
+      "parentUuid": "60f5dd3b_7894adf1",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d805f8d_f205684c",
         "filename": "cipkg/internal/testutils/proto.go",
         "patchSetId": 15
