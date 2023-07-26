@@ -69,6 +69,30 @@
       },
       "revId": "86cef5ac8b3428d14ba7d2c34c038ee121576344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54b3585_cfb544f0",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-26T01:19:19Z",
+      "side": 1,
+      "message": "There is a `ExecutionCount` in https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/tq/dispatcher.go;l\u003d457;drc\u003d8418d8836dec771c032cbee101e879e6ecb42f2a\n\nAlso I\u0027m concerned the silently ignoring won\u0027t tigger an alert.  As a TODO in future, we can pass it into a gmon metric when the retries \u003e N times.",
+      "parentUuid": "66ffd9fb_5f51fadb",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "86cef5ac8b3428d14ba7d2c34c038ee121576344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
