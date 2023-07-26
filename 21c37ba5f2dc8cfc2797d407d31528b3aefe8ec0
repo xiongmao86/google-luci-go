@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4394eae4_6a621560",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T17:18:11Z",
+      "side": 1,
+      "message": "Thanks for the ideas and the stamp. To me, the ultimate solution would be having full in memory implementation of validation in testing and also expose hooks to manipulate the behaviors. That means Google Storage fake this is capable of generating signed url and read from it; that means we can register a local test service that can handle the validation request and return mocked response. If we are to offload the metadata cache to redis, then we need to setup an local redis instance. Then, assuming all the setup are encapsulated in the testutil package, in the importer test, we can focus on testing the logic in importer without paying attention to how to setup to make validation works. This is very similar to the datastore lib, where you just inject the context and everything just start to work in-memory but you also have the ability to control the behavior (i.e. index and etc.)",
+      "parentUuid": "8d4e2f92_5db006fc",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70db190a_0be930e8",
@@ -102,6 +126,24 @@
       "writtenOn": "2023-07-26T01:07:52Z",
       "side": 1,
       "message": "To double confirm, since the validation part has been hooked up. Will the importer flow be broken in the current situation(no v2 Apps are ready for the new validation logic.)?  I guess it will work instead of receiving errors, right?",
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cba4714_c6e331ac",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T17:18:11Z",
+      "side": 1,
+      "message": "Yes, it will work. Also the validation knows how to talk in v1 protocol if the backend app hasn\u0027t been migrated to v2. Therefore, if any error shows up, that will be a bug rather than WAI.",
+      "parentUuid": "70db190a_0be930e8",
       "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
