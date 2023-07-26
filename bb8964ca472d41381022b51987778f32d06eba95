@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d21f537_5fdb9ae1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:47:46Z",
+      "side": 1,
+      "message": "Sorry for all the comments -- Looks great overall and looking forward to seeing this in production!",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d2452b8_6084647e",
@@ -221,6 +238,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6820e218_c73a508f",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:47:46Z",
+      "side": 1,
+      "message": "FYI - if you pass an IDSet here, it should \"just work\" as ToSpannerMap() calls ToSpanner() on the underlying values:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/spanutil/buffer.go;l\u003d290?q\u003dToSpannerMap\u0026type\u003dcs",
+      "range": {
+        "startLine": 146,
+        "startChar": 16,
+        "endLine": 146,
+        "endChar": 23
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03afd031_2e533c48",
         "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
         "patchSetId": 3
@@ -254,6 +294,52 @@
         "startChar": 1,
         "endLine": 185,
         "endChar": 2
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97edb7a_40498be3",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:47:46Z",
+      "side": 1,
+      "message": "nit: \"reachable invocations\"?",
+      "range": {
+        "startLine": 206,
+        "startChar": 51,
+        "endLine": 206,
+        "endChar": 60
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c61f8a2_a5ce85eb",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:47:46Z",
+      "side": 1,
+      "message": "nit: \"test variants\"?",
+      "range": {
+        "startLine": 211,
+        "startChar": 60,
+        "endLine": 211,
+        "endChar": 65
       },
       "revId": "bb8964ca472d41381022b51987778f32d06eba95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
