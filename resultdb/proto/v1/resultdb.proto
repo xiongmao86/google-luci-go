@@ -74,6 +74,12 @@ service ResultDB {
   rpc QueryTestResultStatistics(QueryTestResultStatisticsRequest)
       returns (QueryTestResultStatisticsResponse) {};
 
+  // QueryNewtestVariants calculates the difference between the test variants run
+  // in the provided invocation against all test variants for the baseline that
+  // are associated with a successfully submitted CV run.
+  rpc QueryNewTestVariants(QueryNewTestVariantsRequest)
+      returns (QueryNewTestVariantsResponse) {};
+
   // == Artifacts =============================================================
 
   // Retrieves an artifact.
@@ -493,7 +499,6 @@ message BatchGetTestVariantsResponse {
   map<string, Sources> sources = 2;
 }
 
-
 // A request message for QueryTestMetadata RPC.
 message QueryTestMetadataRequest {
   // The LUCI Project to query.
@@ -526,4 +531,24 @@ message QueryTestMetadataResponse {
   // If this field is omitted, there were no subsequent pages at the time of
   // request.
   string next_page_token = 2;
+}
+
+// A request message for QueryNewTestVaraints RPC.
+message QueryNewTestVariantsRequest {
+  // A user provided identifier defined through invocations that maps test variants
+  // to that baseline. See go.chromium.org/luci/resultdb/proto/v1/invocation.proto
+  // for more details.
+  string baseline_id = 1;
+
+  // The name of an invocation, usually of format invocations/{invocation_id}
+  string invocation = 2;
+}
+
+// A response message for QueryNewTestVaraints RPC.
+message QueryNewTestVariantsResponse {
+  repeated NewTestVariant new_tests = 1;
+
+  // A flag indicating whether the baseline is ready for use.
+  // A baseline is ready when it has had 72 hours to build its set of test variants.
+  bool is_baseline_ready = 2;
 }
