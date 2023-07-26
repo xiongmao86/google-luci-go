@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5644fe_4c313ba0",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "The way set spanner read context at the upper level makes permissions.VerifyInvocationByName created a nested read, which isn\u0027t permitted so I added the auth.HasPermission check here for rdbperms.PermListTestResults instead.",
+      "parentUuid": "2d2452b8_6084647e",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c746b3af_81645909",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f0ac50_3a74626f",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c746b3af_81645909",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aac82c52_b9e2307a",
@@ -88,6 +130,30 @@
       "writtenOn": "2023-07-26T03:41:46Z",
       "side": 1,
       "message": "When the request contains a specification of the project of the baseline, use that here instead of the invocation project.",
+      "range": {
+        "startLine": 93,
+        "startChar": 39,
+        "endLine": 93,
+        "endChar": 46
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443516b8_faa7e037",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac82c52_b9e2307a",
       "range": {
         "startLine": 93,
         "startChar": 39,
@@ -144,6 +210,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973d27ca_0aef7cce",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e82927d_ac707119",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 61
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39c125d_e546c811",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56bb067b_72c776fa",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c8cfc6a_6f2d7af6",
@@ -157,6 +271,30 @@
       "writtenOn": "2023-07-26T03:41:46Z",
       "side": 1,
       "message": "Extract this logic checking baseline readiness into a new method, so validateQueryNewTestVariantsRequest has a single purpose: validating the request.\n\nYou will probably want to have a helper method pbutil.MustParseBaselineName to call from the new method, so you can obtain the baseline project and baseline_id.",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 2
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca1c35d_d6f6252a",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c8cfc6a_6f2d7af6",
       "range": {
         "startLine": 91,
         "startChar": 1,
@@ -190,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d0f64b_a22cdcf1",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95c0700a_38f3d646",
+      "range": {
+        "startLine": 137,
+        "startChar": 32,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d386f095_5e6d42a7",
@@ -203,6 +365,30 @@
       "writtenOn": "2023-07-26T03:41:46Z",
       "side": 1,
       "message": "micro nit: TestId (inconsistent capitalization)",
+      "range": {
+        "startLine": 139,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 25
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01afa455_4432ecba",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d386f095_5e6d42a7",
       "range": {
         "startLine": 139,
         "startChar": 19,
@@ -236,6 +422,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4a08c1_a03ab727",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Yup, missed that. Done",
+      "parentUuid": "bedd1042_96b929d2",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 20
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6820e218_c73a508f",
@@ -249,6 +459,30 @@
       "writtenOn": "2023-07-26T03:47:46Z",
       "side": 1,
       "message": "FYI - if you pass an IDSet here, it should \"just work\" as ToSpannerMap() calls ToSpanner() on the underlying values:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/spanutil/buffer.go;l\u003d290?q\u003dToSpannerMap\u0026type\u003dcs",
+      "range": {
+        "startLine": 146,
+        "startChar": 16,
+        "endLine": 146,
+        "endChar": 23
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a4440e_ef0cdd4e",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Saves me from going back n forth. Thanks!",
+      "parentUuid": "6820e218_c73a508f",
       "range": {
         "startLine": 146,
         "startChar": 16,
@@ -276,6 +510,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee4d247_4c27dfff",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03afd031_2e533c48",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ee5352c_5da14fc1",
@@ -289,6 +541,30 @@
       "writtenOn": "2023-07-26T03:41:46Z",
       "side": 1,
       "message": "In ResultDB codebase, we generally don\u0027t pass the raw invocation keys around, but use the invocations.ID type for as long as possible to abstract us away from those details.\n\nHere, I recommend calling invs.IDSet() and passing around an IDSet. Then, right before you pass it to Spanner, call .ToSpanner() which will return the []string with the Spanner (hash-prefixed) keys in it.",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 2
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9d440e_92c7b544",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Thanks for the tip. Updated to IDSet.",
+      "parentUuid": "3ee5352c_5da14fc1",
       "range": {
         "startLine": 179,
         "startChar": 1,
@@ -322,6 +598,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1094d804_7e8957a5",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e97edb7a_40498be3",
+      "range": {
+        "startLine": 206,
+        "startChar": 51,
+        "endLine": 206,
+        "endChar": 60
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c61f8a2_a5ce85eb",
@@ -335,6 +635,30 @@
       "writtenOn": "2023-07-26T03:47:46Z",
       "side": 1,
       "message": "nit: \"test variants\"?",
+      "range": {
+        "startLine": 211,
+        "startChar": 60,
+        "endLine": 211,
+        "endChar": 65
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d107efe_cde3220c",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c61f8a2_a5ce85eb",
       "range": {
         "startLine": 211,
         "startChar": 60,
@@ -362,6 +686,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb3018c_a87ba21a",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4efbd561_50b1970b",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d8ad9c2_038d667c",
@@ -375,6 +717,30 @@
       "writtenOn": "2023-07-26T03:41:46Z",
       "side": 1,
       "message": "typo: should be QueryTestVariants (swap \u0027i\u0027 and \u0027a\u0027 in Variants)",
+      "range": {
+        "startLine": 536,
+        "startChar": 25,
+        "endLine": 536,
+        "endChar": 45
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d7c04f_9e15c3f1",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8ad9c2_038d667c",
       "range": {
         "startLine": 536,
         "startChar": 25,
@@ -402,6 +768,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28fc27c_9e0f14a1",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "I should\u0027ve referenced the dd for this, forgot about that. Updated.",
+      "parentUuid": "a29ce447_741d9633",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53c24d42_82f7c7e7",
@@ -415,6 +799,30 @@
       "writtenOn": "2023-07-26T03:41:46Z",
       "side": 1,
       "message": "typo: should be QueryNewTestVariants",
+      "range": {
+        "startLine": 547,
+        "startChar": 26,
+        "endLine": 547,
+        "endChar": 46
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08329541_82cfcdb6",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53c24d42_82f7c7e7",
       "range": {
         "startLine": 547,
         "startChar": 26,
@@ -465,6 +873,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d027cc6b_8c8dd8dd",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1512143e_ab8474b6",
+      "range": {
+        "startLine": 549,
+        "startChar": 26,
+        "endLine": 549,
+        "endChar": 35
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efb14c8_73fc0199",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4126269_83919e18",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bc31884_c832b7b2",
@@ -482,6 +932,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5884e10d_dfb08d7c",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bc31884_c832b7b2",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdc0e2a2_6bfd7e87",
@@ -495,6 +963,30 @@
       "writtenOn": "2023-07-26T03:41:46Z",
       "side": 1,
       "message": "nit: 2",
+      "range": {
+        "startLine": 123,
+        "startChar": 24,
+        "endLine": 123,
+        "endChar": 25
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a292d8be_a8f7a031",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T16:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdc0e2a2_6bfd7e87",
       "range": {
         "startLine": 123,
         "startChar": 24,
