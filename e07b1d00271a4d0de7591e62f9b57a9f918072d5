@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f1658b_235071e4",
+        "filename": "config_service/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11cf67fd_88df8714",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 12
+      },
+      "revId": "e07b1d00271a4d0de7591e62f9b57a9f918072d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0c12b33_5d1109ae",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2033a3ee_61a2e8f4",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0c12b33_5d1109ae",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 7
+      },
+      "revId": "e07b1d00271a4d0de7591e62f9b57a9f918072d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e6c176c_34b7a85f",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-25T22:02:29Z",
       "side": 1,
       "message": "file content -\u003e data (since it\u0027s extracted into a separate function)",
+      "range": {
+        "startLine": 134,
+        "startChar": 57,
+        "endLine": 134,
+        "endChar": 69
+      },
+      "revId": "e07b1d00271a4d0de7591e62f9b57a9f918072d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0277b5_cc4437e3",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e6c176c_34b7a85f",
       "range": {
         "startLine": 134,
         "startChar": 57,
@@ -94,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a286cf7e_b509a27a",
+        "filename": "config_service/internal/model/model_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:19:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa3811b4_5a361f31",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "e07b1d00271a4d0de7591e62f9b57a9f918072d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53506b41_5ae2a7be",
@@ -107,6 +203,30 @@
       "writtenOn": "2023-07-25T22:02:29Z",
       "side": 1,
       "message": "rawContent",
+      "range": {
+        "startLine": 115,
+        "startChar": 24,
+        "endLine": 115,
+        "endChar": 33
+      },
+      "revId": "e07b1d00271a4d0de7591e62f9b57a9f918072d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07316521_67efc413",
+        "filename": "config_service/rpc/get_project_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T00:19:58Z",
+      "side": 1,
+      "message": "oops. Good catch",
+      "parentUuid": "53506b41_5ae2a7be",
       "range": {
         "startLine": 115,
         "startChar": 24,
