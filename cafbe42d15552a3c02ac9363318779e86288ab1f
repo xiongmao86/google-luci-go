@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "cafbe42d15552a3c02ac9363318779e86288ab1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3601fd87_f0fde275",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-07-26T20:20:04Z",
+      "side": 1,
+      "message": "what about this status change here? is it still approprate?",
+      "range": {
+        "startLine": 313,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 36
+      },
+      "revId": "cafbe42d15552a3c02ac9363318779e86288ab1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897bdd61_3ac25d4e",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-07-26T20:20:04Z",
+      "side": 1,
+      "message": "so in UpdateBuild, are we using `build.output.SummaryHtml` to update `build.summaryMarkdown`? I see validation logic for `build.output.SummaryHtml` but don\u0027t see how it affects top level build summaryMarkdown. Unless it\u0027s not supposed to change the top level?",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 64
+      },
+      "revId": "cafbe42d15552a3c02ac9363318779e86288ab1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
