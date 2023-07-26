@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade8f7ea_886fdd57",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-26T18:47:32Z",
+      "side": 1,
+      "message": "\u003e  then we need to setup an local redis instance\n\nfyi, the redis is part of gcloud memorystore. GlobalCache in `luci/server/caching` has implemented the mock like datastore lib.",
+      "parentUuid": "4394eae4_6a621560",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70db190a_0be930e8",
@@ -144,6 +168,24 @@
       "side": 1,
       "message": "Yes, it will work. Also the validation knows how to talk in v1 protocol if the backend app hasn\u0027t been migrated to v2. Therefore, if any error shows up, that will be a bug rather than WAI.",
       "parentUuid": "70db190a_0be930e8",
+      "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d507dbd_7b66aa6f",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-26T18:47:32Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "4cba4714_c6e331ac",
       "revId": "21c37ba5f2dc8cfc2797d407d31528b3aefe8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
