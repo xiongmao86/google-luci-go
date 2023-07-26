@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "3e497faeedfc7dde5c6c70e854b013638b5a9cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f896ba62_eb651ba4",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-26T21:57:16Z",
+      "side": 1,
+      "message": "Do we need to log build.id as well?",
+      "range": {
+        "startLine": 510,
+        "startChar": 87,
+        "endLine": 510,
+        "endChar": 89
+      },
+      "revId": "3e497faeedfc7dde5c6c70e854b013638b5a9cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
