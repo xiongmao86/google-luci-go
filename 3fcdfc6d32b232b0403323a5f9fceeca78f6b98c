@@ -16,6 +16,24 @@
       "message": "```suggestion\n// Creates a client to interact with Recorder, acting as LUCI CV to access data.\n```",
       "revId": "3fcdfc6d32b232b0403323a5f9fceeca78f6b98c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17f2722_88ad46da",
+        "filename": "cv/internal/run/rdb/rdb.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T22:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2349ed9a_fd750403",
+      "revId": "3fcdfc6d32b232b0403323a5f9fceeca78f6b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
