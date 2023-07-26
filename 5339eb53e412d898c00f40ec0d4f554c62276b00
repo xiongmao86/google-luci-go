@@ -33,6 +33,23 @@
       "message": "Maybe this should just be included in depot_tools. Either way, this looks fine. However, I lack OWNERS.",
       "revId": "5339eb53e412d898c00f40ec0d4f554c62276b00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c289b53e_42161446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T17:02:22Z",
+      "side": 1,
+      "message": "I suspect that we should direct folks to using the `bb` tool, instead, though? It\u0027s already in buildbucket and a lot more accessible.  wdyt?",
+      "revId": "5339eb53e412d898c00f40ec0d4f554c62276b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
