@@ -16,6 +16,52 @@
       "message": "ping",
       "revId": "fe857c8cbdda1712b970b58e6980630dc53a5b48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "201e0c27_cd712654",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T23:27:09Z",
+      "side": 1,
+      "message": "oh man, we really need to refactor this, the argument length is getting crazy.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 119
+      },
+      "revId": "fe857c8cbdda1712b970b58e6980630dc53a5b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2e3579_836f296e",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T23:27:09Z",
+      "side": 1,
+      "message": "I\u0027m curious if it can just be \n```\nreturn \u0026Manager{qapp: srvquota.Register(\"cv\", \u0026srvquota.ApplicationOptions{\n\t\t\tResourceTypes: []string{\"runs\", \"tryjobs\"},\n\t\t})}\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "fe857c8cbdda1712b970b58e6980630dc53a5b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
