@@ -22,6 +22,30 @@
       },
       "revId": "7023a81978854263da5f741e3f1c7c49a8fe5f56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2461e4bc_2d34e158",
+        "filename": "led/ledcmd/edit_isolated.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-07-26T21:38:15Z",
+      "side": 0,
+      "message": "Ugh, I\u0027m sorry, I tested the change but failed to rebuild the binary. You\u0027re right.\n\nOK, I can put this behind a build tag and just have it fail on operating systems that go-tty doesn\u0027t support.",
+      "parentUuid": "c13ec560_0d3da1b4",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "7023a81978854263da5f741e3f1c7c49a8fe5f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
