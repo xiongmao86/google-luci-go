@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee42c58_f428afac",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-26T17:03:03Z",
+      "side": 1,
+      "message": "+meiring@ - I remember that the CQ builders only get access to @root. Is that going to be problematic as part of this check here?",
+      "range": {
+        "startLine": 82,
+        "startChar": 31,
+        "endLine": 82,
+        "endChar": 50
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
