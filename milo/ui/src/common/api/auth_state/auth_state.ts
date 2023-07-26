@@ -77,7 +77,7 @@ export async function getAuthStateCache() {
  * state.
  */
 export async function queryAuthState(fetchImpl = fetch): Promise<AuthState> {
-  const res = await fetchImpl('/auth/openid/state');
+  const res = await fetchImpl(self.origin + '/auth/openid/state');
   if (!res.ok) {
     throw new Error('failed to get auth state:\n' + (await res.text()));
   }
