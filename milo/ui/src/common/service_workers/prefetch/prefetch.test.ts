@@ -92,9 +92,7 @@ describe('Prefetcher', () => {
       ));
 
     await prefetcher.prefetchResources(
-      new URL(
-        'https://luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/Win7%20Tests%20(1)/116372'
-      )
+      '/ui/p/chromium/builders/ci/Win7%20Tests%20(1)/116372'
     );
 
     await aTimeout(100);
@@ -105,7 +103,7 @@ describe('Prefetcher', () => {
     expect(requestedUrls.length).toStrictEqual(4);
     expect(requestedUrls).toEqual(
       expect.arrayContaining([
-        '/auth/openid/state',
+        self.origin + '/auth/openid/state',
         `https://${CONFIGS.BUILDBUCKET.HOST}/prpc/buildbucket.v2.Builds/GetBuild`,
         `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/GetInvocation`,
         `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/QueryTestVariants`,
@@ -192,9 +190,7 @@ describe('Prefetcher', () => {
 
     const invName = 'invocations/' + getInvIdFromBuildId('123456789');
 
-    await prefetcher.prefetchResources(
-      new URL('https://luci-milo-dev.appspot.com/ui/b/123456789')
-    );
+    await prefetcher.prefetchResources('/ui/b/123456789');
 
     await aTimeout(100);
 
@@ -204,7 +200,7 @@ describe('Prefetcher', () => {
     expect(requestedUrls.length).toStrictEqual(4);
     expect(requestedUrls).toEqual(
       expect.arrayContaining([
-        '/auth/openid/state',
+        self.origin + '/auth/openid/state',
         `https://${CONFIGS.BUILDBUCKET.HOST}/prpc/buildbucket.v2.Builds/GetBuild`,
         `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/GetInvocation`,
         `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/QueryTestVariants`,
@@ -286,10 +282,7 @@ describe('Prefetcher', () => {
     fetchStub.mockResolvedValueOnce(artifactResponse);
 
     await prefetcher.prefetchResources(
-      new URL(
-        // eslint-disable-next-line max-len
-        'https://luci-milo-dev.appspot.com/ui/artifact/raw/invocations/inv-id/tests/test-id/results/result-id/artifacts/artifact-id'
-      )
+      '/ui/artifact/raw/invocations/inv-id/tests/test-id/results/result-id/artifacts/artifact-id'
     );
 
     await aTimeout(100);
@@ -300,7 +293,7 @@ describe('Prefetcher', () => {
     expect(requestedUrls.length).toStrictEqual(2);
     expect(requestedUrls).toEqual(
       expect.arrayContaining([
-        '/auth/openid/state',
+        self.origin + '/auth/openid/state',
         `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/GetArtifact`,
       ])
     );
