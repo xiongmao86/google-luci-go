@@ -93,6 +93,30 @@
       },
       "revId": "86cef5ac8b3428d14ba7d2c34c038ee121576344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "239386cb_745f406f",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T19:23:39Z",
+      "side": 1,
+      "message": "ah right. I totally forgot we have that. Why don\u0027t we just do it now then? I didn\u0027t publish a tsmon metric because I know tq will be publishing the retry metrics (example: http://shortn/_DYL3BmnkeD). We just need to setup the tq alert for that: http://shortn/_WC0AyOXJ3H instead of using a bespoke metric. PTAL",
+      "parentUuid": "b54b3585_cfb544f0",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "86cef5ac8b3428d14ba7d2c34c038ee121576344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
