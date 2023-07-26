@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6dbc845_f70119ed",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-26T18:43:58Z",
+      "side": 1,
+      "message": "import loop... I see.",
+      "parentUuid": "5ae5cf89_d6ffc4ec",
+      "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2625bd89_12036ee4",
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "I think it is done correctly as nothing from previous CL shows up on my end. Did you compare the right patchset (i.e. base vs patchset 3)?",
       "parentUuid": "82b42eed_b2f40837",
+      "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e232597_7b6006d3",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-26T18:43:58Z",
+      "side": 1,
+      "message": "right. should compare to base instead of patchset 1.",
+      "parentUuid": "f4d83a48_16e89443",
       "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
