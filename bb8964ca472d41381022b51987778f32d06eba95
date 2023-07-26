@@ -16,6 +16,390 @@
       "message": "+meiring@",
       "revId": "bb8964ca472d41381022b51987778f32d06eba95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2452b8_6084647e",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "Missing validation of resultdb.testResults.list permission on the requested invocation.\n\nYou can validate this with:\n```\npermissions.VerifyInvocationByName(ctx, inv, rdbperms.PermListTestResults)\n```",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c746b3af_81645909",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "Once the specification of the baseline project is included in the request, this can be deleted (no need to infer from invocation).",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac82c52_b9e2307a",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "When the request contains a specification of the project of the baseline, use that here instead of the invocation project.",
+      "range": {
+        "startLine": 93,
+        "startChar": 39,
+        "endLine": 93,
+        "endChar": 46
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e82927d_ac707119",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "Suggest adding a method in resultdb/internal/baselines to return if a baseline is in spin-up state, with 72 extracted to a constant in that package.\n\ne.g.\n```\nconst SpinUpDuration \u003d 72 * time.Hour\n\n// I pass `now` instead of `ctx` as I would use ctx only to get the time,\n// and this simplifes unit testing this method.\nfunc (b Baseline) IsSpinningUp(now time.Time) {\n  \n}\n```",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 61
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56bb067b_72c776fa",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "use clock.Now(ctx) to allow mocking/faking of time in unit tests.",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c8cfc6a_6f2d7af6",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "Extract this logic checking baseline readiness into a new method, so validateQueryNewTestVariantsRequest has a single purpose: validating the request.\n\nYou will probably want to have a helper method pbutil.MustParseBaselineName to call from the new method, so you can obtain the baseline project and baseline_id.",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 2
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c0700a_38f3d646",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "append: AND Project \u003d @baselineProject\n\nnote: even if baselineID were unique across projects, filtering to a prefix of the table primary key will help our performance, as it means we don\u0027t need to do a full table scan but can do only a partial table scan.",
+      "range": {
+        "startLine": 137,
+        "startChar": 32,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d386f095_5e6d42a7",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "micro nit: TestId (inconsistent capitalization)",
+      "range": {
+        "startLine": 139,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 25
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedd1042_96b929d2",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "append: , tr.VariantHash\nLIMIT 10000\n\n(10000 is agreed limit in design?)",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 20
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03afd031_2e533c48",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "nit: The invocation is likely not finalized when the RPC is called. To avoid inconsistent reads (reachable invocations and test results read from different database snapshots), lift the transaction creation up one level.\n\nSee:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/resultdb/query_test_results.go;l\u003d94?q\u003dquerytestresults\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee5352c_5da14fc1",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "In ResultDB codebase, we generally don\u0027t pass the raw invocation keys around, but use the invocations.ID type for as long as possible to abstract us away from those details.\n\nHere, I recommend calling invs.IDSet() and passing around an IDSet. Then, right before you pass it to Spanner, call .ToSpanner() which will return the []string with the Spanner (hash-prefixed) keys in it.",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 2
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8ad9c2_038d667c",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "typo: should be QueryTestVariants (swap \u0027i\u0027 and \u0027a\u0027 in Variants)",
+      "range": {
+        "startLine": 536,
+        "startChar": 25,
+        "endLine": 536,
+        "endChar": 45
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29ce447_741d9633",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "The request message differs from the one agreed in the design. Suggest copy-pasting the agreed format from the design:\n```\n// A request message for QueryNewTestVariants RPC.\n// To use this RPC, callers need:\n// - resultdb.baselines.get in the realm the \u003cbaseline_project\u003e:@project, where\n//   baseline_project is the LUCI project that contains the baseline.\n// - resultdb.testResults.list in the realm of the invocation which is being\n//   queried.\nmessage QueryNewTestVariantsRequest {\n  // Name of the invocation, e.g. \"invocations/{id}\".\n  string invocation \u003d 1 [ (google.api.field_behavior) \u003d REQUIRED ];\n\n  // The baseline to compare test variants against, to determine if they are new, .\n  // e.g. “projects/{project}/baselines/{baseline_id}”.\n  // For example, in the project \"chromium\", the baseline_id may be\n  // \"try:linux-rel\".\n  string baseline \u003d 2 [ (google.api.field_behavior) \u003d REQUIRED ];\n}\n```\n\n- Comments on the request indicating permissions required are missing.\n- The ordering of the request parameters differs (invocation is the primary object of the request so should come first)\n- Baseline should be specified as a resource name instead of by one of its ID components. See https://google.aip.dev/122, \"Fields representing another resource\".",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c24d42_82f7c7e7",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "typo: should be QueryNewTestVariants",
+      "range": {
+        "startLine": 547,
+        "startChar": 26,
+        "endLine": 547,
+        "endChar": 46
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4126269_83919e18",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "rename to: new_test_variants (as per design doc?)",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1512143e_ab8474b6",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "Add comment as per design doc, and also add a comment indicating the response will be limited to 10,000 new test variants.",
+      "range": {
+        "startLine": 549,
+        "startChar": 26,
+        "endLine": 549,
+        "endChar": 35
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc31884_c832b7b2",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "Suggest nesting this definition inside QueryNewTestVariantsResponse for now to keep it together and as we don\u0027t need it anywhere else.",
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc0e2a2_6bfd7e87",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-26T03:41:46Z",
+      "side": 1,
+      "message": "nit: 2",
+      "range": {
+        "startLine": 123,
+        "startChar": 24,
+        "endLine": 123,
+        "endChar": 25
+      },
+      "revId": "bb8964ca472d41381022b51987778f32d06eba95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
