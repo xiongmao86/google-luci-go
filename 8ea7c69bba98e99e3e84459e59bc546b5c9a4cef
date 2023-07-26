@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3921e8c2_379b5873",
+        "filename": "milo/ui/src/common/components/auth_state_provider/auth_state_provider.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-26T03:47:48Z",
+      "side": 1,
+      "message": "nit: Elaborate on why too rapidly is not good",
+      "revId": "8ea7c69bba98e99e3e84459e59bc546b5c9a4cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
