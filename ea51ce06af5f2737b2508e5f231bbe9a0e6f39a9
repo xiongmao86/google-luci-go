@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae5cf89_d6ffc4ec",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T16:34:57Z",
+      "side": 1,
+      "message": "oh I forgot to send my reply out. I can\u0027t do it here because it will cause import loop. But I have done it in the validation side instead.",
+      "parentUuid": "fe78755b_5fe7e556",
+      "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2625bd89_12036ee4",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "emmm, interesting, why the code in another cl shows up here. Is the `git rebase` done correctly?",
       "parentUuid": "65f8b362_eaf29fd5",
+      "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d83a48_16e89443",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-26T16:34:57Z",
+      "side": 1,
+      "message": "I think it is done correctly as nothing from previous CL shows up on my end. Did you compare the right patchset (i.e. base vs patchset 3)?",
+      "parentUuid": "82b42eed_b2f40837",
       "revId": "ea51ce06af5f2737b2508e5f231bbe9a0e6f39a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
