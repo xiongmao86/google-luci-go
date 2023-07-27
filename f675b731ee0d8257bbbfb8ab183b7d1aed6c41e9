@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab7e989_3368abde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-07-27T19:22:59Z",
+      "side": 1,
+      "message": "PTAL; I did some more stuff and I think I may be done with this repo.",
+      "revId": "f675b731ee0d8257bbbfb8ab183b7d1aed6c41e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdfb348d_50fc11cc",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-07-26T23:05:36Z",
       "side": 1,
       "message": "we only need the modern version of this now; everything is on go 1.20",
+      "revId": "f675b731ee0d8257bbbfb8ab183b7d1aed6c41e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c179ae5d_66dd66e7",
+        "filename": "vpython/system_posix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-07-27T19:22:59Z",
+      "side": 1,
+      "message": "I think I\u0027d rather stay consistent in the repository. If you want them gone, I\u0027m very happy to send a separate cleanup CL.",
+      "parentUuid": "fdfb348d_50fc11cc",
       "revId": "f675b731ee0d8257bbbfb8ab183b7d1aed6c41e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

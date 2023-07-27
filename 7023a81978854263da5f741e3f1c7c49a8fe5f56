@@ -70,6 +70,30 @@
       },
       "revId": "7023a81978854263da5f741e3f1c7c49a8fe5f56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ec976c_384045eb",
+        "filename": "led/ledcmd/edit_isolated.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-07-27T19:22:59Z",
+      "side": 0,
+      "message": "Done.",
+      "parentUuid": "5202aea8_8aa9589f",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "7023a81978854263da5f741e3f1c7c49a8fe5f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
