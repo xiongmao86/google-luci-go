@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "969d7525_ef8e6b1e",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-27T05:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb041e63_273107ce",
+      "range": {
+        "startLine": 23,
+        "startChar": 48,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "1705c55861164fba4ad479e612ba23c37490efe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "269ef635_304f65f9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bffc355_6805e999",
+        "filename": "milo/ui/src/common/layouts/base.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-27T05:47:21Z",
+      "side": 1,
+      "message": "will do in another CL",
+      "parentUuid": "269ef635_304f65f9",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "1705c55861164fba4ad479e612ba23c37490efe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcede0b3_5b712590",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-27T05:14:57Z",
       "side": 1,
       "message": "do we still need this after we changed the `useLocalStorageItem`?\nCan we simply use\n```\nconst sidebarOpen \u003d sidebarOpenCache \u003d\u003d\u003d \u0027true\u0027;\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "1705c55861164fba4ad479e612ba23c37490efe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe0372ba_dfcea222",
+        "filename": "milo/ui/src/common/layouts/main_content/main_content.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-27T05:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcede0b3_5b712590",
       "range": {
         "startLine": 52,
         "startChar": 0,
