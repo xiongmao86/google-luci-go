@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "309ac06e_f91784bf",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-27T02:10:36Z",
+      "side": 1,
+      "message": "I think the error here is for UpdateStatus. If we return err here we may lose the original reterr error (which is probably more interesting) - unless we want to return []error.\n\nSo I prefer still returning the error from the main flow, and just log the error from UpdateStatus.",
+      "parentUuid": "62012ce7_2828a420",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f32191a5_3b27c3d1",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-07-26T23:58:54Z",
       "side": 1,
       "message": "Are we only fetch the primary failure to get `project` here? Maybe it\u0027s worth to add the `project` field in the TestFailureAnalysis?",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6387cd_da9317e2",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-27T02:10:36Z",
+      "side": 1,
+      "message": "Yes, currently we only need project (probably need more in the future). I think the fetch here is fast and inexpensive, because it just fetches by key, so probably not worth it to add now (and I also a bit reluctant to add duplicate data in both model). Perhaps if we have more use cases for it we can add, but I\u0027ll just leave it for now.",
+      "parentUuid": "f32191a5_3b27c3d1",
       "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77cd1718_7876493a",
+        "filename": "bisection/testfailureanalysis/bisection/bisector_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-27T02:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26e633b9_bf08ec39",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea7b47a2_a57de534",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-07-26T23:58:54Z",
       "side": 1,
       "message": "nit: Run runs bisection for the given analysis. \nSince the input is the full object.",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7eced7_ea4c9158",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-27T02:10:36Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "ea7b47a2_a57de534",
       "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdddd52d_afce0968",
+        "filename": "bisection/util/datastoreutil/analysis_result_queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-27T02:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e218ea0d_2d7b505e",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4099a88_5f74fd18",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-07-26T23:58:54Z",
       "side": 1,
       "message": "nit: log the TestFailure.ID",
+      "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c31e464f_ef5b92c9",
+        "filename": "bisection/util/datastoreutil/analysis_result_queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-27T02:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4099a88_5f74fd18",
       "revId": "8e06d272de6e08a1cbf52b41c1e0c1b405e4ddfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
