@@ -70,6 +70,30 @@
       },
       "revId": "68ea21d112bba9b6cbf3082bef7324f4d070927b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf35398_3f8b0f08",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-27T17:18:22Z",
+      "side": 1,
+      "message": "This will be a breakage change for the clients. Also I didn\u0027t realize it was a goal. If so, the result ideally should contain a list of Task|Error elements, since `null` is not a very good error message (but better then nothing I guess).",
+      "parentUuid": "1950cdd3_81b0df47",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 2
+      },
+      "revId": "68ea21d112bba9b6cbf3082bef7324f4d070927b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
