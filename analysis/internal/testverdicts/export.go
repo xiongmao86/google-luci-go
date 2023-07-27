@@ -17,6 +17,7 @@ package testverdicts
 
 import (
 	"context"
+	"encoding/hex"
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
@@ -96,8 +97,18 @@ func prepareExportRow(tv *rdbpb.TestVariant, sourcesByID map[string]*rdbpb.Sourc
 	}
 
 	var sources *pb.Sources
+	var sourceRefHash string
 	if tv.SourcesId != "" {
 		sources = pbutil.SourcesFromResultDB(sourcesByID[tv.SourcesId])
+		sourceRefHash = hex.EncodeToString(pbutil.SourceRefHash(&pb.SourceRef{
+			System: &pb.SourceRef_Gitiles{
+				Gitiles: &pb.GitilesRef{
+					Host:    sources.GetGitilesCommit().GetHost(),
+					Project: sources.GetGitilesCommit().GetProject(),
+					Ref:     sources.GetGitilesCommit().GetRef(),
+				},
+			},
+		}))
 	}
 
 	var metadata *pb.TestMetadata
@@ -139,6 +150,7 @@ func prepareExportRow(tv *rdbpb.TestVariant, sourcesByID map[string]*rdbpb.Sourc
 		BuildbucketBuild:  build,
 		ChangeVerifierRun: cvRun,
 		Sources:           sources,
+		SourceRefHash:     sourceRefHash,
 		TestMetadata:      metadata,
 	}, nil
 }

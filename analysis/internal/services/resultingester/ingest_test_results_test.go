@@ -16,6 +16,7 @@ package resultingester
 
 import (
 	"context"
+	"encoding/hex"
 	"sort"
 	"strings"
 	"testing"
@@ -1274,6 +1275,15 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 				},
 				IsDirty: false,
 			},
+			SourceRefHash: hex.EncodeToString(pbutil.SourceRefHash(&pb.SourceRef{
+				System: &pb.SourceRef_Gitiles{
+					Gitiles: &pb.GitilesRef{
+						Host:    "project.googlesource.com",
+						Project: "myproject/src",
+						Ref:     "refs/heads/main",
+					},
+				},
+			})),
 		},
 		{
 			Project:       "project",
