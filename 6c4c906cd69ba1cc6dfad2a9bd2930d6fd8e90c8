@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07bc1bcf_aaf3927d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-27T19:55:15Z",
+      "side": 1,
+      "message": "lgtm. I also wonder what would it take to move the existing tool using [the other client in the lib](https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/common/api/gerrit/rest.go) which is actively maintained by us.",
+      "revId": "6c4c906cd69ba1cc6dfad2a9bd2930d6fd8e90c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
