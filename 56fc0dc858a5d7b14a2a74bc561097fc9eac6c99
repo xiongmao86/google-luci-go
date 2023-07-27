@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf55676_a67e7b9c",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-27T04:43:03Z",
+      "side": 1,
+      "message": "I think a simple map works here as we need to mock the localStorage implementation anyway",
+      "parentUuid": "8b708b76_4e642f25",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "56fc0dc858a5d7b14a2a74bc561097fc9eac6c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b208de8_6088daf0",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-07-27T04:19:57Z",
       "side": 1,
       "message": "Q: I wonder if it\u0027s better to NOT persist the default value to the storage here.\nThat gives us the option to change the default value when the user never actively set the value.\nWDYT?\nIt won\u0027t matter for the menu since it\u0027s going to be toggled all the time anyway. So feel free to defer this discussion to a later date/CL.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "56fc0dc858a5d7b14a2a74bc561097fc9eac6c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "275cccbe_87d95921",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-27T04:43:03Z",
+      "side": 1,
+      "message": "this handles the case where the user wants a default value to be stored (as in a default value to be set in the storage if there isn\u0027t one). If we want to have a default value handled in the component rather than the storage we can also do that.\nFor this case, I opted for making the default value stored.",
+      "parentUuid": "7b208de8_6088daf0",
       "range": {
         "startLine": 51,
         "startChar": 4,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0284cfa_49d68353",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-27T04:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3700cb79_3ef9925f",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "56fc0dc858a5d7b14a2a74bc561097fc9eac6c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f78e33be_546d1f14",
@@ -116,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5b9a09_544b0160",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-27T04:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f78e33be_546d1f14",
+      "range": {
+        "startLine": 31,
+        "startChar": 53,
+        "endLine": 31,
+        "endChar": 55
+      },
+      "revId": "56fc0dc858a5d7b14a2a74bc561097fc9eac6c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5990802_1f84d6c5",
@@ -129,6 +225,30 @@
       "writtenOn": "2023-07-27T04:19:57Z",
       "side": 1,
       "message": "why not simply\n```\nreturn [value, setValue];\n```",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "56fc0dc858a5d7b14a2a74bc561097fc9eac6c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff1183f_624f5b7e",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-27T04:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5990802_1f84d6c5",
       "range": {
         "startLine": 38,
         "startChar": 2,
