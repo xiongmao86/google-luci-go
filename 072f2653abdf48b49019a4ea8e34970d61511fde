@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc8adaa_ed3cd5b4",
+        "filename": "bisection/proto/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-27T05:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba4f309_06613ab3",
+      "revId": "072f2653abdf48b49019a4ea8e34970d61511fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddac05bc_bfb5db57",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-27T04:28:31Z",
       "side": 1,
       "message": "ditto",
+      "revId": "072f2653abdf48b49019a4ea8e34970d61511fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d2277d_13b58a04",
+        "filename": "bisection/proto/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-07-27T05:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddac05bc_bfb5db57",
       "revId": "072f2653abdf48b49019a4ea8e34970d61511fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
