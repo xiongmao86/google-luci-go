@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af8e1f9_2cae8851",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T02:53:21Z",
+      "side": 1,
+      "message": "I know what this field is, but for other folks it may be a bit hard to grasp (what fields contain branch information?).\n\nI saw in clustered_failures table, we have:\n- sources\n- source_ref\n- source_ref_hash\n\nShould we do the same here? If we also add source_ref in here, then we will be able to say source_ref_hash is simply a hash of the source_ref fields.",
+      "revId": "d28da7740d6a7f028a87afcc26d028e46e84fdca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
