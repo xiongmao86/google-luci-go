@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "af41ca3b_143a3226",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-07-27T01:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cfd3177_b61bab3f",
+      "revId": "fe857c8cbdda1712b970b58e6980630dc53a5b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "201e0c27_cd712654",
         "filename": "cv/appengine/main.go",
         "patchSetId": 4
@@ -54,6 +72,30 @@
       "writtenOn": "2023-07-26T23:27:09Z",
       "side": 1,
       "message": "I\u0027m curious if it can just be \n```\nreturn \u0026Manager{qapp: srvquota.Register(\"cv\", \u0026srvquota.ApplicationOptions{\n\t\t\tResourceTypes: []string{\"runs\", \"tryjobs\"},\n\t\t})}\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "fe857c8cbdda1712b970b58e6980630dc53a5b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ab574e_eda2f3e3",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-07-27T01:58:20Z",
+      "side": 1,
+      "message": "First of all, it\u0027s because srvquota.Register() panics on already-registered-appID.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/register.go;l\u003d63\n\nIn fact, my first patchset contains the same changes as your snippet.\n```\n// NewManager creates a new quota manager.\n//\n// ***Panics*** if called more than once.\nfunc NewManager() *Manager {\n    ...\n}\n```\n\nSecondly, the *top-level* Convey()s are executed within the same process, I found that it\u0027s better to write it in the way the current patchset does.\n\nFor example, in manager_test.go, there are two top-level conveys().\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/manager_test.go;l\u003d76\n[2]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/manager_test.go;l\u003d407\n\nIf QM is created separately in each of the top-level Convey()s, then srvquota.Register() panics. Alternatively, I could call quota.NewManager() out of the top-level Convey()s, but there are too many other unit tests. There is no reason to carry the panic() behaviour to all unit tests.",
+      "parentUuid": "3d2e3579_836f296e",
       "range": {
         "startLine": 55,
         "startChar": 0,
