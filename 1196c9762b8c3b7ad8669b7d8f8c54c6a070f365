@@ -16,6 +16,24 @@
       "message": "Does this happen in the intermediate state of recognizing that the user is logged in and reloading the page?",
       "revId": "1196c9762b8c3b7ad8669b7d8f8c54c6a070f365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0936695d_d5b1d2a0",
+        "filename": "milo/ui/src/pages/login_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-27T04:31:38Z",
+      "side": 1,
+      "message": "Is this comment for the `isLoggedIn` below?\nThis can happen when the user logged in via a different browser tab, and then the auth state is refreshed.\nAdded a comment below to explain this.",
+      "parentUuid": "f2dc5ba2_59a503d4",
+      "revId": "1196c9762b8c3b7ad8669b7d8f8c54c6a070f365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
