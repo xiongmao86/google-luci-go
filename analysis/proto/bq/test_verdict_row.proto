@@ -38,7 +38,7 @@ option go_package = "go.chromium.org/luci/analysis/proto/bq;bqpb";
 //   retain data for 540 days.
 // - Cluster by project, test_id.
 //
-// NextId: 15
+// NextId: 16
 message TestVerdictRow {
   // The LUCI Project. E.g. "chromium".
   string project = 1;
@@ -267,6 +267,12 @@ message TestVerdictRow {
   // invocation, this is the resolved code sources (if they could be resolved).
   // Unset otherwise.
   luci.analysis.v1.Sources sources = 13;
+
+  // Hash of the branch information from the sources field, 
+  // as 16 lowercase hexadecimal characters.
+  // Can be used to uniquely identify a branch in a source code
+  // version control system.
+  string source_ref_hash = 15;
 
   // Metadata of the test case,
   // e.g. the original test name and test location.
