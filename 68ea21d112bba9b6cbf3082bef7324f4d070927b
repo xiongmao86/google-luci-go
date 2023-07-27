@@ -94,6 +94,30 @@
       },
       "revId": "68ea21d112bba9b6cbf3082bef7324f4d070927b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e0d1d1_4221bd35",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-07-27T17:23:52Z",
+      "side": 1,
+      "message": "Ah, right. How about providing a request index value in the task request metadata? That shouldn\u0027t break any existing clients but provide a reliably way for the caller to do the correlation.",
+      "parentUuid": "bbf35398_3f8b0f08",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 2
+      },
+      "revId": "68ea21d112bba9b6cbf3082bef7324f4d070927b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
