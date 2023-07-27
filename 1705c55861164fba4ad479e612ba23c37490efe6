@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb041e63_273107ce",
+        "filename": "milo/ui/src/common/hooks/use_local_storage_item.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-27T05:14:57Z",
+      "side": 1,
+      "message": "is this outdated?",
+      "range": {
+        "startLine": 23,
+        "startChar": 48,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "1705c55861164fba4ad479e612ba23c37490efe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "269ef635_304f65f9",
+        "filename": "milo/ui/src/common/layouts/base.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-27T05:14:57Z",
+      "side": 1,
+      "message": "I find it a bit counter intuitive that\n`\u003cMainContent /\u003e` contains the base layout for the page\nwhile `\u003cBaseLayout /\u003e` is now just a context provider.\n\nI added `\u003cAuthStateProvider /\u003e` to `\u003cBaseLayout /\u003e` because it needed to use the data loader. But that was probably a mistake. It\u0027s probably better to use a separate component for that.\n\nCan we move the `\u003cPageMetaProvider /\u003e` to `\u003cApp /\u003e`, and `\u003cAuthStateProvider /\u003e` (and `useLoaderData`) to a separate component?\nSo the `\u003cMainContent /\u003e` can be merged back to `\u003cBaseLayout /\u003e` and still be testable?\n\nBut feel free to leave it as is. We can address it in a different CL.",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "1705c55861164fba4ad479e612ba23c37490efe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcede0b3_5b712590",
+        "filename": "milo/ui/src/common/layouts/main_content/main_content.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-07-27T05:14:57Z",
+      "side": 1,
+      "message": "do we still need this after we changed the `useLocalStorageItem`?\nCan we simply use\n```\nconst sidebarOpen \u003d sidebarOpenCache \u003d\u003d\u003d \u0027true\u0027;\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "1705c55861164fba4ad479e612ba23c37490efe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
