@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2dc5ba2_59a503d4",
+        "filename": "milo/ui/src/pages/login_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-07-27T03:48:34Z",
+      "side": 1,
+      "message": "Does this happen in the intermediate state of recognizing that the user is logged in and reloading the page?",
+      "revId": "1196c9762b8c3b7ad8669b7d8f8c54c6a070f365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
