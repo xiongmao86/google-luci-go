@@ -46,6 +46,30 @@
       },
       "revId": "68ea21d112bba9b6cbf3082bef7324f4d070927b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1950cdd3_81b0df47",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-07-27T17:13:23Z",
+      "side": 1,
+      "message": "What is the objection to returning null elements? It\u0027s not clear to me how the user would reliably correlate the task request metadata with the corresponding task request unless the position is the same in the response and the request.",
+      "parentUuid": "c019c51e_ad78d299",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 2
+      },
+      "revId": "68ea21d112bba9b6cbf3082bef7324f4d070927b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
