@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca53c89_0021bf32",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-07-27T20:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0493081d_70a25404",
+      "range": {
+        "startLine": 63,
+        "startChar": 65,
+        "endLine": 63,
+        "endChar": 66
+      },
+      "revId": "70545fdf684885fec0d9a89876da478b0f86fbc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6454ffac_53d4de53",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-07-27T20:26:56Z",
       "side": 1,
       "message": "So for each backend pubsub topic, Buildbucket will subscribe to them with the subscription name the same as the pubsub_id, right? Could you mention it here in the comment?",
+      "revId": "70545fdf684885fec0d9a89876da478b0f86fbc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f18a0b_44004020",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-07-27T20:36:55Z",
+      "side": 1,
+      "message": "sure thing!",
+      "parentUuid": "6454ffac_53d4de53",
       "revId": "70545fdf684885fec0d9a89876da478b0f86fbc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
