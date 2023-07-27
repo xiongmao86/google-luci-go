@@ -1,6 +1,115 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e06f8d_037c18af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T00:30:52Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18480613_d142fc29",
+        "filename": "resultdb/internal/baselines/baselines.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T00:30:52Z",
+      "side": 1,
+      "message": "nit: Add godoc?",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3ea1ba_be6a6474",
+        "filename": "resultdb/internal/baselines/baselines.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T00:30:52Z",
+      "side": 1,
+      "message": "nit:\n\nSpinUpDuration \u003d 72 * time.Hour\n\nnow.Sub(b.CreationTime) \u003c\u003d SpinUpDuration\n\nshould be equivalent (.UTC() not required, .Hours() not required) and slightly more idiomatic",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 63
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066308be_f50dd069",
+        "filename": "resultdb/internal/baselines/baselines_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T00:30:52Z",
+      "side": 1,
+      "message": "nit: I generally avoid depending on the system time in tests unless I can avoid it as it can cause flakiness sometimes. (N.B. clock.Now() returns current time unless testclock is setup in the context).\n\nIn this case, you could simply create a time variable `now` in your test and use it instead of clock.Now(ctx).UTC()?\n\nnow :\u003d time.Date(2026, 1, 2, 3, 4, 5, 6, time.UTC)",
+      "range": {
+        "startLine": 69,
+        "startChar": 21,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fcad7ab_10fd43a1",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T00:30:52Z",
+      "side": 1,
+      "message": "maybe name this invocationRealm and the other one baselineRealm to avoid confusion?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fee42c58_f428afac",
@@ -19,6 +128,53 @@
         "startChar": 31,
         "endLine": 82,
         "endChar": 50
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93295f98_4c45bc4a",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T00:30:52Z",
+      "side": 1,
+      "message": "No, \u003cproject\u003e:@project (and every other realm) is implicitly granted when you have \u003cproject\u003e:@root 😊",
+      "parentUuid": "fee42c58_f428afac",
+      "range": {
+        "startLine": 82,
+        "startChar": 31,
+        "endLine": 82,
+        "endChar": 50
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00f536a_2d8a087b",
+        "filename": "resultdb/pbutil/baseline.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T00:30:52Z",
+      "side": 1,
+      "message": "Consider refactoring this line below so it also uses your constant? (maybe move to same file or something?)\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/pbutil/test_result.go?q\u003d%22%5Ba-z0-9%5C-%5D%7B1,40%7D%22",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 40
       },
       "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
