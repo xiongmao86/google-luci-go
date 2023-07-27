@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff84814_c8a9cf17",
+        "filename": "resultdb/internal/baselines/baselines.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-27T04:58:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18480613_d142fc29",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d3ea1ba_be6a6474",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-27T00:30:52Z",
       "side": 1,
       "message": "nit:\n\nSpinUpDuration \u003d 72 * time.Hour\n\nnow.Sub(b.CreationTime) \u003c\u003d SpinUpDuration\n\nshould be equivalent (.UTC() not required, .Hours() not required) and slightly more idiomatic",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 63
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20602558_efb40e82",
+        "filename": "resultdb/internal/baselines/baselines.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-27T04:58:10Z",
+      "side": 1,
+      "message": "Thanks for the suggestion!",
+      "parentUuid": "4d3ea1ba_be6a6474",
       "range": {
         "startLine": 45,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa33a8e8_fc7608cb",
+        "filename": "resultdb/internal/baselines/baselines_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-27T04:58:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "066308be_f50dd069",
+      "range": {
+        "startLine": 69,
+        "startChar": 21,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fcad7ab_10fd43a1",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-27T00:30:52Z",
       "side": 1,
       "message": "maybe name this invocationRealm and the other one baselineRealm to avoid confusion?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4822d4f_f59154ec",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-27T04:58:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fcad7ab_10fd43a1",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -170,6 +266,30 @@
       "writtenOn": "2023-07-27T00:30:52Z",
       "side": 1,
       "message": "Consider refactoring this line below so it also uses your constant? (maybe move to same file or something?)\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/pbutil/test_result.go?q\u003d%22%5Ba-z0-9%5C-%5D%7B1,40%7D%22",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "90abb8978bfdb799533fe52d593d75717dd62f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c821736e_3645cbfc",
+        "filename": "resultdb/pbutil/baseline.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-07-27T04:58:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d00f536a_2d8a087b",
       "range": {
         "startLine": 25,
         "startChar": 24,
