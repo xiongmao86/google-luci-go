@@ -34,6 +34,24 @@
       "parentUuid": "9af8e1f9_2cae8851",
       "revId": "d28da7740d6a7f028a87afcc26d028e46e84fdca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf48372_c0da3a28",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T03:33:57Z",
+      "side": 1,
+      "message": "Sounds good. Yes, it does duplicate a bit of data but BigQuery storage is not that expensive so I think it is OK. And in practice we get very good compression (stored size is ~1% of logical size) because the same values are repeated over and over.",
+      "parentUuid": "2f608be2_7b7d17ae",
+      "revId": "d28da7740d6a7f028a87afcc26d028e46e84fdca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

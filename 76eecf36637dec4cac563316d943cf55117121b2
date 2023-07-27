@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac559cd2_8dbf9019",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T03:33:57Z",
+      "side": 1,
+      "message": "Use pbutil.SourceRefFromSources(...) https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/pbutil/resultdb.go;l\u003d233?q\u003dpb.SourceRef%20lang:go",
+      "range": {
+        "startLine": 104,
+        "startChar": 18,
+        "endLine": 104,
+        "endChar": 27
+      },
+      "revId": "76eecf36637dec4cac563316d943cf55117121b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
