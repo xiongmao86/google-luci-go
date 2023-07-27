@@ -52,6 +52,10 @@ func (s *State) Modify(cb func(*View)) {
 		if v.SummaryMarkdown != s.buildPb.SummaryMarkdown {
 			modified = true
 			s.buildPb.SummaryMarkdown = v.SummaryMarkdown
+			if s.buildPb.Output == nil {
+				s.buildPb.Output = &bbpb.Build_Output{}
+			}
+			s.buildPb.Output.SummaryHtml = v.SummaryMarkdown
 		}
 		if v.Critical != s.buildPb.Critical {
 			modified = true
