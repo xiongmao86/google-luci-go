@@ -16,6 +16,23 @@
       "message": "+meiring@ - seems I passed the wrong var for perm checks here.",
       "revId": "a3879890f12e204be4e3f90c4902b263b829c3f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d279317_6303591e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-27T01:12:49Z",
+      "side": 1,
+      "message": "Good catch!",
+      "revId": "a3879890f12e204be4e3f90c4902b263b829c3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
