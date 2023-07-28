@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99be4719_391fa491",
+        "filename": "config/appengine/gaeconfig/default.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-28T17:23:46Z",
+      "side": 1,
+      "message": "I\u0027m curious why can\u0027t we support it? Is it because there\u0027s no where to call cleanupFn?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 2
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee762548_c82a942e",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-28T17:23:46Z",
+      "side": 1,
+      "message": "Maybe this could just be part of the config.Interface or another composed interface like\n\n```\ntype ClientInterface interface {\n  config.Interface\n  Close() error\n}\n```\n\ninstead of bubbling the cleanup function all the way up and breaking the return signature?",
+      "range": {
+        "startLine": 74,
+        "startChar": 63,
+        "endLine": 74,
+        "endChar": 72
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355cda9c_0a78c289",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-28T17:23:46Z",
+      "side": 1,
+      "message": "nit-nit: \n\n```suggestion\n\tcase opts.ServiceHost !\u003d \"\" \u0026\u0026 IsV1Host(opts.ServiceHost):\n\t\tbase \u003d remote.NewV1(opts.ServiceHost, false, opts.ClientFactory)\n\tcase opts.ServiceHost !\u003d \"\":\n\t\tbase, cleanupFn, err \u003d remote.NewV2(ctx, opts.ServiceHost)\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
