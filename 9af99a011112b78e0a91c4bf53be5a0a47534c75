@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3205af69_bc7d37f0",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-28T20:06:01Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "ee762548_c82a942e",
+      "range": {
+        "startLine": 74,
+        "startChar": 63,
+        "endLine": 74,
+        "endChar": 72
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "355cda9c_0a78c289",
         "filename": "config/cfgclient/client.go",
         "patchSetId": 1
@@ -65,6 +89,75 @@
         "startChar": 0,
         "endLine": 93,
         "endChar": 3
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6e7272_db1c940d",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-28T20:06:01Z",
+      "side": 1,
+      "message": "`.appspot.com`",
+      "range": {
+        "startLine": 113,
+        "startChar": 33,
+        "endLine": 113,
+        "endChar": 44
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865b5d65_785428ee",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-28T20:06:01Z",
+      "side": 1,
+      "message": "Better just to add `Close(ctx) error` method to config.Interface (with empty implementations on all other structs).",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a582d1fd_dc541b67",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-28T20:06:01Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 19
       },
       "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
