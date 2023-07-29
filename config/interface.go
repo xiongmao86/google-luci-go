@@ -108,4 +108,7 @@ type Interface interface {
 
 	// ListFiles returns the list of files for a config set.
 	ListFiles(ctx context.Context, configSet Set) ([]string, error)
+
+	// Close closes resources the config.Interface uses.
+	Close() error
 }
