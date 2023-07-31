@@ -16,6 +16,76 @@
       "message": "Gentle Ping 😊",
       "revId": "e3b1cb37bfa18827623dd13bd3c8b9d4da98f630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1123eab_43327f69",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-31T20:53:04Z",
+      "side": 1,
+      "message": "what is this? is it a new line? `\u0027\\n\u0027` should work, it is a byte.",
+      "range": {
+        "startLine": 135,
+        "startChar": 36,
+        "endLine": 135,
+        "endChar": 38
+      },
+      "revId": "e3b1cb37bfa18827623dd13bd3c8b9d4da98f630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdbf3cc_00eb5d02",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-31T20:53:04Z",
+      "side": 1,
+      "message": "O_TRUNC\n\n(per what WriteFile did https://cs.opensource.google/go/go/+/refs/tags/go1.20.6:src/os/file.go;l\u003d721)",
+      "range": {
+        "startLine": 155,
+        "startChar": 38,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "revId": "e3b1cb37bfa18827623dd13bd3c8b9d4da98f630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf4c6b5_99d0cc14",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-31T20:53:04Z",
+      "side": 1,
+      "message": "\u003e Error return value of `f.Close` is not checked\n\nPlease fix. This is important. This is where written data is flushed to OS. If there are errors storing data, the command must fail.",
+      "parentUuid": "494ec4d5_ee06e168",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 0
+      },
+      "revId": "e3b1cb37bfa18827623dd13bd3c8b9d4da98f630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
