@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1e8a79_737040a9",
+        "filename": "config/appengine/gaeconfig/default.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-31T20:49:56Z",
+      "side": 1,
+      "message": "Yeah, there is no way to close the connection. I thought no services are on GAE v1, but gce provider, logdog and luci-scheduler still on GAE v1. Will allow the they to use the new Config client. Our Config server will close any idle connections. Should be fine.",
+      "parentUuid": "99be4719_391fa491",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 2
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee762548_c82a942e",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73fe461a_9e1782fe",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-31T20:49:56Z",
+      "side": 1,
+      "message": "Done. Expose the new method in https://crrev.com/c/4730643.",
+      "parentUuid": "3205af69_bc7d37f0",
+      "range": {
+        "startLine": 74,
+        "startChar": 63,
+        "endLine": 74,
+        "endChar": 72
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "355cda9c_0a78c289",
@@ -84,6 +132,30 @@
       "writtenOn": "2023-07-28T17:23:46Z",
       "side": 1,
       "message": "nit-nit: \n\n```suggestion\n\tcase opts.ServiceHost !\u003d \"\" \u0026\u0026 IsV1Host(opts.ServiceHost):\n\t\tbase \u003d remote.NewV1(opts.ServiceHost, false, opts.ClientFactory)\n\tcase opts.ServiceHost !\u003d \"\":\n\t\tbase, cleanupFn, err \u003d remote.NewV2(ctx, opts.ServiceHost)\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27505c52_cb0b49f7",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-31T20:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "355cda9c_0a78c289",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "930284b0_9d8f9dfe",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-31T20:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd6e7272_db1c940d",
+      "range": {
+        "startLine": 113,
+        "startChar": 33,
+        "endLine": 113,
+        "endChar": 44
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "865b5d65_785428ee",
@@ -140,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a30c2090_afff0cb6",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-31T20:49:56Z",
+      "side": 1,
+      "message": "Done. Expose the new method in https://crrev.com/c/4730643.",
+      "parentUuid": "865b5d65_785428ee",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a582d1fd_dc541b67",
@@ -153,6 +273,30 @@
       "writtenOn": "2023-07-28T20:06:01Z",
       "side": 1,
       "message": "not necessary",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "9af99a011112b78e0a91c4bf53be5a0a47534c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a23f75_07886eff",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-31T20:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a582d1fd_dc541b67",
       "range": {
         "startLine": 47,
         "startChar": 2,
