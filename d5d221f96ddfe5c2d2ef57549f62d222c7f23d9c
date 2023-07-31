@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c347b4_563b4ffd",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-31T20:26:45Z",
+      "side": 0,
+      "message": "Clients which are consuming this should be able to handle empty defaults. I think we should rely on protojson as in other CLs in this change. Hopefully this won\u0027t be too disruptive a change.",
+      "range": {
+        "startLine": 311,
+        "startChar": 5,
+        "endLine": 311,
+        "endChar": 36
+      },
+      "revId": "d5d221f96ddfe5c2d2ef57549f62d222c7f23d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "823c3a1f_dc1f4701",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-31T20:26:45Z",
+      "side": 0,
+      "message": "`protojson` automatically does an integer of task states so deleted this.",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 20
+      },
+      "revId": "d5d221f96ddfe5c2d2ef57549f62d222c7f23d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

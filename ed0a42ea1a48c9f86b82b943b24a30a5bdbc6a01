@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7690b501_51e5ff22",
+        "filename": "client/cmd/swarming/swarmingimpl/collect_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-31T20:26:45Z",
+      "side": 1,
+      "message": "Differences between old and new besides ordering:\n\n- numbers are strings; numbers are just numbers\n- anything with byte as output is a string; anything with byte output is a b64 encoded string effects (affects \"performance_stats\")\n- isolated_download, isolated_upload show \"zero\" values; performance_stats show default values\n- empty outputs is emitted as null; empty outputs is not emitted\n- current_task_slice is always emitted; current_task_slice only emitted when it is not zero\n\nI plan to revisit this CL if it turns out it\u0027s way to much work to remove these incompatibilities.",
+      "range": {
+        "startLine": 480,
+        "startChar": 2,
+        "endLine": 480,
+        "endChar": 10
+      },
+      "revId": "ed0a42ea1a48c9f86b82b943b24a30a5bdbc6a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

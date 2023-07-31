@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761f6487_32329800",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-07-31T20:26:45Z",
+      "side": 1,
+      "message": "This method is not great.\n\n1. it marshals json\n2. unmarshals it to different type\n3. adds output field\n3. remarshals\n\nOne way of fixing this would be to create a different kind of datastructure - basically change \"shards\" to be\n\n```\ntype shard struct {\n  output string\n  result swarmingv2.TaskResult\n}\n```\n\nBut that is changing the shame of the data. Perhaps that is okay but this change already introduces many incompatible changes...",
+      "range": {
+        "startLine": 375,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 44
+      },
+      "revId": "4e5dabec8c3fc9c0f267ec68d8b6a61300a218ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
