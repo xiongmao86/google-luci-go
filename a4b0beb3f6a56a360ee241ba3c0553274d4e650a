@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d93808_5239b9bf",
+        "filename": "config/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-07-31T21:03:58Z",
+      "side": 1,
+      "message": "nit: probably add \"caller is expected to always call Close() after consuming config.Interface\"?",
+      "range": {
+        "startLine": 112,
+        "startChar": 52,
+        "endLine": 112,
+        "endChar": 53
+      },
+      "revId": "a4b0beb3f6a56a360ee241ba3c0553274d4e650a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
