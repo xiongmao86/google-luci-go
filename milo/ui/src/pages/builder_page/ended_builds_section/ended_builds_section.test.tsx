@@ -24,7 +24,7 @@ import {
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
 import { EndedBuildsSection } from './ended_builds_section';
-import { EndedBuildsTable } from './ended_builds_table';
+import { EndedBuildTable } from './ended_build_table';
 
 jest.mock('./ended_builds_table', () => ({
   EndedBuildsTable: jest.fn(() => <></>),
@@ -81,7 +81,7 @@ const pages: {
 };
 
 describe('EndedBuildsSection', () => {
-  let endedBuildsTableMock: jest.MockedFunctionDeep<typeof EndedBuildsTable>;
+  let endedBuildsTableMock: jest.MockedFunctionDeep<typeof EndedBuildTable>;
 
   beforeEach(() => {
     jest.useFakeTimers();
@@ -91,7 +91,7 @@ describe('EndedBuildsSection', () => {
         async ({ pageToken, predicate }) =>
           pages[predicate.createTime?.endTime || ''][pageToken || '']
       );
-    endedBuildsTableMock = jest.mocked(EndedBuildsTable);
+    endedBuildsTableMock = jest.mocked(EndedBuildTable);
   });
 
   afterEach(() => {
