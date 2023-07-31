@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813fe620_81ee1b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-31T21:03:46Z",
+      "side": 1,
+      "message": "lgtm, but again there\u0027ll be work in deploying this change...",
+      "revId": "54beb13f33133c12e77a0b57e3fed57c13873113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

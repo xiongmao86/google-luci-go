@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "78319e0f_f246f7ea",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-31T21:03:46Z",
+      "side": 0,
+      "message": "Hopefully not, but it was specifically added for some reason 😞",
+      "parentUuid": "c2c347b4_563b4ffd",
+      "range": {
+        "startLine": 311,
+        "startChar": 5,
+        "endLine": 311,
+        "endChar": 36
+      },
+      "revId": "d5d221f96ddfe5c2d2ef57549f62d222c7f23d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "823c3a1f_dc1f4701",
         "filename": "client/cmd/swarming/swarmingimpl/common.go",
         "patchSetId": 3
