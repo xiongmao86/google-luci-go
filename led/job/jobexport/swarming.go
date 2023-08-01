@@ -15,38 +15,36 @@
 package jobexport
 
 import (
-	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/led/job"
-	apipb "go.chromium.org/luci/swarming/proto/api"
+	swarming "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 var (
 	// In order to have swarming service to upload output to RBE-CAS when no inputs.
-	dummyCasDigest = &swarming.SwarmingRpcsDigest{
-		Hash:            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-		SizeBytes:       0,
-		ForceSendFields: []string{"SizeBytes"},
+	dummyCasDigest = &swarming.Digest{
+		Hash:      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+		SizeBytes: 0,
 	}
 )
 
 // ToSwarmingNewTask renders a swarming proto task to a
 // SwarmingRpcsNewTaskRequest.
-func ToSwarmingNewTask(sw *job.Swarming) (*swarming.SwarmingRpcsNewTaskRequest, error) {
+func ToSwarmingNewTask(sw *job.Swarming) (*swarming.NewTaskRequest, error) {
 	task := sw.Task
-	ret := &swarming.SwarmingRpcsNewTaskRequest{
-		BotPingToleranceSecs: task.GetBotPingTolerance().GetSeconds(),
+	ret := &swarming.NewTaskRequest{
+		BotPingToleranceSecs: task.GetBotPingToleranceSecs(),
 		Name:                 task.Name,
 		User:                 task.User,
 		ParentTaskId:         task.ParentTaskId,
-		Priority:             int64(task.Priority),
+		Priority:             task.Priority,
 		ServiceAccount:       task.ServiceAccount,
 		Realm:                task.Realm,
 		Tags:                 task.Tags,
-		TaskSlices:           make([]*swarming.SwarmingRpcsTaskSlice, 0, len(task.TaskSlices)),
+		TaskSlices:           make([]*swarming.TaskSlice, 0, len(task.TaskSlices)),
 	}
 	if rdbEnabled := task.GetResultdb().GetEnable(); rdbEnabled {
-		ret.Resultdb = &swarming.SwarmingRpcsResultDBCfg{
+		ret.Resultdb = &swarming.ResultDBCfg{
 			Enable: true,
 		}
 	}
@@ -65,33 +63,34 @@ func ToSwarmingNewTask(sw *job.Swarming) (*swarming.SwarmingRpcsNewTaskRequest, 
 					"Call ConsolidateIsolateds before calling ToSwarmingNewTask.", i).Err()
 		}
 
-		toAdd := &swarming.SwarmingRpcsTaskSlice{
-			ExpirationSecs:  slice.Expiration.Seconds,
+		toAdd := &swarming.TaskSlice{
+			ExpirationSecs:  slice.ExpirationSecs,
 			WaitForCapacity: slice.WaitForCapacity,
-			Properties: &swarming.SwarmingRpcsTaskProperties{
-				Caches: make([]*swarming.SwarmingRpcsCacheEntry, 0, len(props.NamedCaches)),
+			Properties: &swarming.TaskProperties{
+				Caches: make([]*swarming.CacheEntry, 0, len(props.Caches)),
 
-				Dimensions: make([]*swarming.SwarmingRpcsStringPair, 0, len(props.Dimensions)),
+				Dimensions: make([]*swarming.StringPair, 0, len(props.Dimensions)),
 
-				ExecutionTimeoutSecs: props.GetExecutionTimeout().GetSeconds(),
-				GracePeriodSecs:      props.GetGracePeriod().GetSeconds(),
-				IoTimeoutSecs:        props.GetIoTimeout().GetSeconds(),
+				ExecutionTimeoutSecs: props.GetExecutionTimeoutSecs(),
+				GracePeriodSecs:      props.GetGracePeriodSecs(),
+				IoTimeoutSecs:        props.GetIoTimeoutSecs(),
 
-				CipdInput: &swarming.SwarmingRpcsCipdInput{
-					Packages: make([]*swarming.SwarmingRpcsCipdPackage, 0, len(props.CipdInputs)),
+				CipdInput: &swarming.CipdInput{
+					Packages: make([]*swarming.CipdPackage, 0, len(props.CipdInput.Packages)),
 				},
 
-				Env:         make([]*swarming.SwarmingRpcsStringPair, 0, len(props.Env)),
-				EnvPrefixes: make([]*swarming.SwarmingRpcsStringListPair, 0, len(props.EnvPaths)),
+				Env:         make([]*swarming.StringPair, 0, len(props.Env)),
+				EnvPrefixes: make([]*swarming.StringListPair, 0, len(props.EnvPrefixes)),
 
 				Command:     props.Command,
 				RelativeCwd: props.RelativeCwd,
 			},
 		}
 
-		if con := props.GetContainment(); con.GetContainmentType() != apipb.Containment_NOT_SPECIFIED {
-			toAdd.Properties.Containment = &swarming.SwarmingRpcsContainment{
-				ContainmentType: con.GetContainmentType().String(),
+		// bniche check containment type
+		if con := props.GetContainment(); con.GetContainmentType() != swarming.ContainmentType_NOT_SPECIFIED {
+			toAdd.Properties.Containment = &swarming.Containment{
+				ContainmentType: con.GetContainmentType(),
 			}
 		}
 
@@ -103,7 +102,7 @@ func ToSwarmingNewTask(sw *job.Swarming) (*swarming.SwarmingRpcsNewTaskRequest, 
 		//
 		// (The twisted logic will look a little bit better, after completely getting rid of isolate.)
 
-		var casToUse *apipb.CASReference
+		var casToUse *swarming.CASReference
 		sliceCas := props.CasInputRoot
 		jobCas := casUserPayload
 		switch {
@@ -118,12 +117,11 @@ func ToSwarmingNewTask(sw *job.Swarming) (*swarming.SwarmingRpcsNewTaskRequest, 
 		}
 
 		if casToUse != nil {
-			toAdd.Properties.CasInputRoot = &swarming.SwarmingRpcsCASReference{
+			toAdd.Properties.CasInputRoot = &swarming.CASReference{
 				CasInstance: casToUse.CasInstance,
-				Digest: &swarming.SwarmingRpcsDigest{
-					Hash:            casToUse.Digest.GetHash(),
-					SizeBytes:       casToUse.Digest.GetSizeBytes(),
-					ForceSendFields: []string{"SizeBytes"}, // in case SizeBytes value is 0.
+				Digest: &swarming.Digest{
+					Hash:      casToUse.Digest.GetHash(),
+					SizeBytes: casToUse.Digest.GetSizeBytes(),
 				},
 			}
 		} else {
@@ -132,7 +130,7 @@ func ToSwarmingNewTask(sw *job.Swarming) (*swarming.SwarmingRpcsNewTaskRequest, 
 			if err != nil {
 				return nil, err
 			}
-			toAdd.Properties.CasInputRoot = &swarming.SwarmingRpcsCASReference{
+			toAdd.Properties.CasInputRoot = &swarming.CASReference{
 				CasInstance: casIns,
 				Digest:      dummyCasDigest,
 			}
@@ -142,41 +140,39 @@ func ToSwarmingNewTask(sw *job.Swarming) (*swarming.SwarmingRpcsNewTaskRequest, 
 		}
 
 		for _, env := range props.Env {
-			toAdd.Properties.Env = append(toAdd.Properties.Env, &swarming.SwarmingRpcsStringPair{
+			toAdd.Properties.Env = append(toAdd.Properties.Env, &swarming.StringPair{
 				Key:   env.Key,
 				Value: env.Value,
 			})
 		}
 
-		for _, path := range props.EnvPaths {
-			toAdd.Properties.EnvPrefixes = append(toAdd.Properties.EnvPrefixes, &swarming.SwarmingRpcsStringListPair{
+		for _, path := range props.EnvPrefixes {
+			toAdd.Properties.EnvPrefixes = append(toAdd.Properties.EnvPrefixes, &swarming.StringListPair{
 				Key:   path.Key,
-				Value: path.Values,
+				Value: path.Value,
 			})
 		}
 
-		for _, cache := range props.NamedCaches {
-			toAdd.Properties.Caches = append(toAdd.Properties.Caches, &swarming.SwarmingRpcsCacheEntry{
+		for _, cache := range props.Caches {
+			toAdd.Properties.Caches = append(toAdd.Properties.Caches, &swarming.CacheEntry{
 				Name: cache.Name,
-				Path: cache.DestPath,
+				Path: cache.Path,
 			})
 		}
 
-		for _, pkg := range props.CipdInputs {
-			toAdd.Properties.CipdInput.Packages = append(toAdd.Properties.CipdInput.Packages, &swarming.SwarmingRpcsCipdPackage{
+		for _, pkg := range props.CipdInput.Packages {
+			toAdd.Properties.CipdInput.Packages = append(toAdd.Properties.CipdInput.Packages, &swarming.CipdPackage{
 				PackageName: pkg.PackageName,
 				Version:     pkg.Version,
-				Path:        pkg.DestPath,
+				Path:        pkg.Path,
 			})
 		}
 
 		for _, dim := range props.Dimensions {
-			for _, val := range dim.Values {
-				toAdd.Properties.Dimensions = append(toAdd.Properties.Dimensions, &swarming.SwarmingRpcsStringPair{
-					Key:   dim.Key,
-					Value: val,
-				})
-			}
+			toAdd.Properties.Dimensions = append(toAdd.Properties.Dimensions, &swarming.StringPair{
+				Key:   dim.Key,
+				Value: dim.Value,
+			})
 		}
 
 		ret.TaskSlices = append(ret.TaskSlices, toAdd)

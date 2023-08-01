@@ -27,18 +27,16 @@ import (
 
 	"go.chromium.org/luci/buildbucket/cmd/bbagent/bbinput"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/led/job"
-	swarmingpb "go.chromium.org/luci/swarming/proto/api"
+	swarming "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // Returns "bbagent", "kitchen" or "raw" depending on the type of task detected.
-func detectMode(r *swarming.SwarmingRpcsNewTaskRequest) string {
-	arg0, ts := "", &swarming.SwarmingRpcsTaskSlice{}
-	ts = r.TaskSlices[0]
+func detectMode(r *swarming.NewTaskRequest) string {
+	arg0, ts := "", r.TaskSlices[0]
 	if ts.Properties != nil {
 		if len(ts.Properties.Command) > 0 {
 			arg0 = ts.Properties.Command[0]
@@ -84,7 +82,7 @@ func setPriority(build *bbpb.Build, priorityDiff int) {
 // If the task's first slice looks like either a bbagent or kitchen-based
 // Buildbucket task, the returned Definition will have the `buildbucket`
 // field populated, otherwise the `swarming` field will be populated.
-func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequest, name, swarmingHost string, ks job.KitchenSupport, priorityDiff int, bld *bbpb.Build, extraTags []string, authClient *http.Client) (ret *job.Definition, err error) {
+func FromNewTaskRequest(ctx context.Context, r *swarming.NewTaskRequest, name, swarmingHost string, ks job.KitchenSupport, priorityDiff int, bld *bbpb.Build, extraTags []string, authClient *http.Client) (ret *job.Definition, err error) {
 	if len(r.TaskSlices) == 0 {
 		return nil, errors.New("swarming tasks without task slices are not supported")
 	}
@@ -199,8 +197,8 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 	}
 
 	// ensure isolate/rbe-cas source consistency
-	casUserPayload := &swarmingpb.CASReference{
-		Digest: &swarmingpb.Digest{},
+	casUserPayload := &swarming.CASReference{
+		Digest: &swarming.Digest{},
 	}
 	for i, slice := range r.TaskSlices {
 		if cir := slice.Properties.CasInputRoot; cir != nil {
@@ -248,7 +246,7 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 	return ret, err
 }
 
-func populateCasPayload(cas *swarmingpb.CASReference, cir *swarming.SwarmingRpcsCASReference) error {
+func populateCasPayload(cas *swarming.CASReference, cir *swarming.CASReference) error {
 	if cas.CasInstance == "" {
 		cas.CasInstance = cir.CasInstance
 	} else if cas.CasInstance != cir.CasInstance {

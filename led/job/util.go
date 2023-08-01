@@ -23,7 +23,7 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
-	api "go.chromium.org/luci/swarming/proto/api"
+	api "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 func keysOf(mapish any) []string {
