@@ -154,6 +154,11 @@ message VM {
 
   // The labels to attach to this VM.
   map<string, string> label = 11;
+
+  // Whether to enable secure boot for this VM.  This implies enabling both
+  // Integrity Monitoring and vTPM, which are enabled by default for Shielded
+  // VMs.
+  bool enable_secure_boot = 12;
 }
 
 // A length of time.
