@@ -229,9 +229,10 @@ message ReportArtifactDigestRequest {
     //      * GCS: provenance will be uploaded alongside the artifact.
     //      * CIPD: provenance will be added to package metadata.
     Artifact artifact = 2;
-    // Identifies important information about a particular artifact.  This is
-    // used by Spike to do special processing for the artifact.
-    repeated ArtifactType artifact_types = 3;
+
+    // If set, identifies that the artifact is an SBOM for other artifacts,
+    // identified by SHA256 digest.
+    repeated string sbom_subjects = 3;
 }
 
 message ReportCipdRequest {
