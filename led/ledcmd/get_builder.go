@@ -23,10 +23,10 @@ import (
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	swarmbucket "go.chromium.org/luci/common/api/buildbucket/swarmbucket/v1"
-	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/job/jobcreate"
+	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // GetBuildersOpts are the options for GetBuilder.
@@ -88,7 +88,7 @@ func GetBuilder(ctx context.Context, authClient *http.Client, opts GetBuildersOp
 		return nil, transient.Tag.Apply(err)
 	}
 
-	newTask := &swarming.SwarmingRpcsNewTaskRequest{}
+	newTask := &swarmingpb.NewTaskRequest{}
 	r := strings.NewReader(answer.TaskDefinition)
 	if err = json.NewDecoder(r).Decode(newTask); err != nil {
 		return nil, err
