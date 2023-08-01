@@ -21,7 +21,7 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	api "go.chromium.org/luci/swarming/proto/api"
+	api "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 func TestClearCurrentIsolated(t *testing.T) {
