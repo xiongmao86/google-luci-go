@@ -20,17 +20,20 @@ import (
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	swarmbucket "go.chromium.org/luci/common/api/buildbucket/swarmbucket/v1"
-	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/grpc/prpc"
+	swarming "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
-func newSwarmClient(authClient *http.Client, host string) *swarming.Service {
-	swarm, err := swarming.New(authClient)
-	if err != nil {
-		panic(err)
+func newSwarmTasksClient(authClient *http.Client, host string) swarming.TasksClient {
+	prpcOpts := prpc.DefaultOptions()
+	//prpcOpts.UserAgent = SwarmingUserAgent
+	//prpcOpts.PerRPCTimeout = swarmingRPCRequestTimeout
+	prpcClient := prpc.Client{
+		C:       authClient,
+		Options: prpcOpts,
 	}
-	swarm.BasePath = fmt.Sprintf("https://%s/_ah/api/swarming/v1/", host)
-	return swarm
+	prpcClient.Host = host
+	return swarming.NewTasksClient(&prpcClient)
 }
 
 func newSwarmbucketClient(authClient *http.Client, host string) *swarmbucket.Service {

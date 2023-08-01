@@ -18,7 +18,7 @@ import (
 	"testing"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	api "go.chromium.org/luci/swarming/proto/api"
+	api "go.chromium.org/luci/swarming/proto/api_v2"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -71,7 +71,7 @@ func TestGetCurrentIsolated(t *testing.T) {
 			Convey(`rbe-cas`, func() {
 				Convey(`one slice`, func() {
 					jd := testSWJob()
-					jd.GetSwarming().Task = &api.TaskRequest{
+					jd.GetSwarming().Task = &api.NewTaskRequest{
 						TaskSlices: []*api.TaskSlice{
 							{
 								Properties: &api.TaskProperties{CasInputRoot: &api.CASReference{
@@ -88,7 +88,7 @@ func TestGetCurrentIsolated(t *testing.T) {
 				Convey(`slice+CasUserPayload (match)`, func() {
 					jd := testSWJob()
 					jd.GetSwarming().CasUserPayload = &api.CASReference{CasInstance: "instance"}
-					jd.GetSwarming().Task = &api.TaskRequest{
+					jd.GetSwarming().Task = &api.NewTaskRequest{
 						TaskSlices: []*api.TaskSlice{
 							{
 								Properties: &api.TaskProperties{CasInputRoot: &api.CASReference{
@@ -105,7 +105,7 @@ func TestGetCurrentIsolated(t *testing.T) {
 				Convey(`slice+CasUserPayload (mismatch)`, func() {
 					jd := testSWJob()
 					jd.GetSwarming().CasUserPayload = &api.CASReference{Digest: &api.Digest{Hash: "new hash"}}
-					jd.GetSwarming().Task = &api.TaskRequest{
+					jd.GetSwarming().Task = &api.NewTaskRequest{
 						TaskSlices: []*api.TaskSlice{
 							{
 								Properties: &api.TaskProperties{CasInputRoot: &api.CASReference{
