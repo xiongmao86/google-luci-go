@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17e751d_881f6d69",
+        "filename": "gce/api/config/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2023-08-01T17:44:52Z",
+      "side": 1,
+      "message": "Maybe this field should just be is_shielded_vm or some such?",
+      "range": {
+        "startLine": 158,
+        "startChar": 49,
+        "endLine": 160,
+        "endChar": 9
+      },
+      "revId": "f7c7eacb86f3b8b1697ae2c0c1e1515461c3dab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
