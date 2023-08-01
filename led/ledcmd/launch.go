@@ -25,13 +25,13 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/buildbucket"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/gcloud/googleoauth"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/job/jobexport"
 	"go.chromium.org/luci/lucictx"
+	swarming "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // UserAgentTag is added by default to all Swarming tasks launched by LED.
@@ -99,7 +99,7 @@ func GetUID(ctx context.Context, authenticator *auth.Authenticator) (string, err
 
 // LaunchSwarming launches the given job Definition on swarming, returning the
 // NewTaskRequest launched, as well as the launch metadata.
-func LaunchSwarming(ctx context.Context, authClient *http.Client, jd *job.Definition, opts LaunchSwarmingOpts) (*swarming.SwarmingRpcsNewTaskRequest, *swarming.SwarmingRpcsTaskRequestMetadata, error) {
+func LaunchSwarming(ctx context.Context, authClient *http.Client, jd *job.Definition, opts LaunchSwarmingOpts) (*swarming.NewTaskRequest, *swarming.TaskRequestMetadataResponse, error) {
 	if opts.KitchenSupport == nil {
 		opts.KitchenSupport = job.NoKitchenSupport()
 	}
@@ -111,7 +111,6 @@ func LaunchSwarming(ctx context.Context, authClient *http.Client, jd *job.Defini
 	if err := jd.FlattenToSwarming(ctx, opts.UserID, opts.ParentTaskId, opts.KitchenSupport, opts.ResultDB); err != nil {
 		return nil, nil, errors.Annotate(err, "failed to flatten job definition to swarming").Err()
 	}
-
 	st, err := jobexport.ToSwarmingNewTask(jd.GetSwarming())
 	if err != nil {
 		return nil, nil, err
@@ -125,10 +124,10 @@ func LaunchSwarming(ctx context.Context, authClient *http.Client, jd *job.Defini
 		return st, nil, nil
 	}
 
-	swarm := newSwarmClient(authClient, jd.Info().SwarmingHostname())
+	swarmTasksClient := newSwarmTasksClient(authClient, jd.Info().SwarmingHostname())
 
 	logging.Infof(ctx, "launching swarming task")
-	req, err := swarm.Tasks.New(st).Do()
+	req, err := swarmTasksClient.NewTask(ctx, st)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -137,7 +136,7 @@ func LaunchSwarming(ctx context.Context, authClient *http.Client, jd *job.Defini
 	return st, req, nil
 }
 
-func addUserAgentTag(req *swarming.SwarmingRpcsNewTaskRequest) {
+func addUserAgentTag(req *swarming.NewTaskRequest) {
 	for _, t := range req.Tags {
 		if t == UserAgentTag {
 			return

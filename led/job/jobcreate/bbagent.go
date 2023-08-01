@@ -19,11 +19,11 @@ import (
 
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/led/job"
+	swarming "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
-func bbCommonFromTaskRequest(bb *job.Buildbucket, r *swarming.SwarmingRpcsNewTaskRequest) {
+func bbCommonFromTaskRequest(bb *job.Buildbucket, r *swarming.NewTaskRequest) {
 	ts := r.TaskSlices[0]
 
 	bb.EnsureBasics()

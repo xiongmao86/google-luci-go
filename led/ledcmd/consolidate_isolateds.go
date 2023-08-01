@@ -25,7 +25,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/led/job"
-	api "go.chromium.org/luci/swarming/proto/api"
+	api "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // ConsolidateRbeCasSources combines RBE-CAS inputs in slice.Properties.CasInputRoot
