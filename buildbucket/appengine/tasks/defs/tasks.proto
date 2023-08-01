@@ -8,6 +8,7 @@ package taskdefs;
 
 option go_package = "go.chromium.org/luci/buildbucket/appengine/tasks/defs;taskdefs";
 
+import "google/protobuf/timestamp.proto";
 import "go.chromium.org/luci/buildbucket/proto/project_config.proto";
 
 // A task to cancel a Swarming task in Python.
@@ -125,4 +126,19 @@ message NotifyPubSubGoProxy {
 
   // The project that the build belongs to.
   string project = 2;
+}
+
+// SyncBuildsWithBackendTasks fetches backend tasks for the builds of a project,
+// then updates the builds.
+message SyncBuildsWithBackendTasks {
+  // IDs of the builds to update after fetching backend tasks for them.
+  //
+  // All builds should belong to the same LUCI project and run on the same backend.
+  repeated int64 build_ids = 1;
+
+  // Cutoff time of the latest update time of the builds.
+  //
+  // Builds that have been updated on or after the update_time_cutoff don't need
+  // to sync.
+  google.protobuf.Timestamp update_time_cutoff = 2;
 }

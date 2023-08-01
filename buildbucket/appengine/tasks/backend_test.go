@@ -16,12 +16,14 @@ package tasks
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/golang/mock/gomock"
 	grpc "google.golang.org/grpc"
@@ -85,7 +87,7 @@ func NewMockedClient(ctx context.Context, ctl *gomock.Controller) *MockedClient 
 	}
 }
 
-// RunTask Mocks the RunTask RPC.
+// RunTask mocks the RunTask RPC.
 func (mc *MockedClient) RunTask(ctx context.Context, taskReq *pb.RunTaskRequest, opts ...grpc.CallOption) (*pb.RunTaskResponse, error) {
 	if taskReq.Target == "fail_me" {
 		return nil, errors.Reason("idk, wanted to fail i guess :/").Err()
@@ -97,6 +99,30 @@ func (mc *MockedClient) RunTask(ctx context.Context, taskReq *pb.RunTaskRequest,
 			UpdateId: 1,
 		},
 	}, nil
+}
+
+// FetchTasks mocks the FetchTasks RPC.
+func (mc *MockedClient) FetchTasks(ctx context.Context, taskReq *pb.FetchTasksRequest, opts ...grpc.CallOption) (*pb.FetchTasksResponse, error) {
+	tasks := make([]*pb.Task, 0, len(taskReq.TaskIds))
+	for _, tID := range taskReq.TaskIds {
+		if strings.HasSuffix(tID.Id, "all_fail") {
+			return nil, errors.Reason("idk, wanted to fail i guess :/").Err()
+		}
+		if strings.HasSuffix(tID.Id, "fail_me") {
+			continue
+		}
+
+		status := pb.Status_STARTED
+		if strings.HasSuffix(tID.Id, "ended") {
+			status = pb.Status_SUCCESS
+		}
+		tasks = append(tasks, &pb.Task{
+			Id:       tID,
+			Status:   status,
+			UpdateId: 10,
+		})
+	}
+	return &pb.FetchTasksResponse{Tasks: tasks}, nil
 }
 
 // useTaskBackendClientForTesting specifies that the given test double shall be used
@@ -642,6 +668,160 @@ func TestCreateBackendTask(t *testing.T) {
 			So(err, ShouldErrLike, "failed to create a backend task")
 			So(expectedBuild.Proto.Status, ShouldEqual, pb.Status_INFRA_FAILURE)
 			So(expectedBuild.Proto.SummaryMarkdown, ShouldContainSubstring, "Backend task creation failure.")
+		})
+	})
+}
+
+func prepEntities(ctx context.Context, bID int64, status pb.Status, tIDSuffix string, updateTime *timestamppb.Timestamp) {
+	b := &model.Build{
+		ID: bID,
+		Proto: &pb.Build{
+			Id: bID,
+			Builder: &pb.BuilderID{
+				Project: "project",
+				Bucket:  "bucket",
+				Builder: "builder",
+			},
+			Status:     status,
+			UpdateTime: updateTime,
+		},
+		Status: status,
+	}
+	bk := datastore.KeyForObj(ctx, b)
+	inf := &model.BuildInfra{
+		Build: bk,
+		Proto: &pb.BuildInfra{
+			Backend: &pb.BuildInfra_Backend{
+				Task: &pb.Task{
+					Status: status,
+					Id: &pb.TaskID{
+						Id:     fmt.Sprintf("task%d%s", bID, tIDSuffix),
+						Target: "swarming",
+					},
+					Link:     "a link",
+					UpdateId: 5,
+				},
+			},
+		},
+	}
+	bs := &model.BuildStatus{
+		Build:  bk,
+		Status: status,
+	}
+	So(datastore.Put(ctx, b, inf, bs), ShouldBeNil)
+}
+
+func TestSyncBuildsWithBackendTasks(t *testing.T) {
+	ctl := gomock.NewController(t)
+	defer ctl.Finish()
+	ctx := context.Background()
+	mc := NewMockedClient(ctx, ctl)
+	now := testclock.TestRecentTimeUTC
+	ctx, _ = testclock.UseTime(ctx, now)
+	ctx = context.WithValue(ctx, MockTaskBackendClientKey{}, mc)
+	ctx = caching.WithEmptyProcessCache(ctx)
+	ctx = memory.UseWithAppID(ctx, "dev~app-id")
+	ctx = txndefer.FilterRDS(ctx)
+	ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
+	datastore.GetTestable(ctx).AutoIndex(true)
+	datastore.GetTestable(ctx).Consistent(true)
+
+	t.Parallel()
+	Convey("SyncBuildsWithBackendTasks", t, func() {
+		ctx, sch := tq.TestingContext(ctx, nil)
+		backendSetting := []*pb.BackendSetting{
+			&pb.BackendSetting{
+				Target:   "swarming",
+				Hostname: "hostname",
+			},
+		}
+		settingsCfg := &pb.SettingsCfg{Backends: backendSetting}
+		err := config.SetTestSettingsCfg(ctx, settingsCfg)
+		So(err, ShouldBeNil)
+
+		getEntities := func(bIDs []int64) []*model.Build {
+			var blds []*model.Build
+			for _, id := range bIDs {
+				blds = append(blds, &model.Build{ID: id})
+			}
+			So(datastore.Get(ctx, blds), ShouldBeNil)
+			return blds
+		}
+
+		Convey("nothing to update", func() {
+			updateTime := now.Add(-2 * time.Minute)
+			prepEntities(ctx, 3, pb.Status_STARTED, "", timestamppb.New(updateTime))
+			err := SyncBuildsWithBackendTasks(ctx, []int64{3}, timestamppb.New(now.Add(-10*time.Minute)))
+			So(err, ShouldBeNil)
+			So(sch.Tasks(), ShouldBeEmpty)
+			bld := &model.Build{ID: 3}
+			So(datastore.Get(ctx, bld), ShouldBeNil)
+			So(bld.Proto.UpdateTime.AsTime(), ShouldEqual, updateTime)
+		})
+
+		Convey("ok", func() {
+			updateTimePb := timestamppb.New(now.Add(-time.Hour))
+			bIDs := []int64{1, 2}
+			for _, id := range bIDs {
+				prepEntities(ctx, id, pb.Status_STARTED, "", updateTimePb)
+			}
+
+			err := SyncBuildsWithBackendTasks(ctx, bIDs, timestamppb.New(now.Add(-10*time.Minute)))
+			So(err, ShouldBeNil)
+			So(sch.Tasks(), ShouldBeEmpty)
+			blds := getEntities(bIDs)
+			for _, b := range blds {
+				So(b.Proto.UpdateTime.AsTime(), ShouldEqual, now)
+			}
+		})
+
+		Convey("ok end builds", func() {
+			updateTimePb := timestamppb.New(now.Add(-time.Hour))
+			bIDs := []int64{3, 4}
+			for _, id := range bIDs {
+				prepEntities(ctx, id, pb.Status_STARTED, "ended", updateTimePb)
+			}
+
+			err := SyncBuildsWithBackendTasks(ctx, bIDs, timestamppb.New(now.Add(-10*time.Minute)))
+			So(err, ShouldBeNil)
+			// TQ tasks for pubsub-notification *2, bq-export, and invocation-finalization per build.
+			So(sch.Tasks(), ShouldHaveLength, 8)
+			blds := getEntities(bIDs)
+			for _, b := range blds {
+				So(b.Proto.UpdateTime.AsTime(), ShouldEqual, now)
+				So(b.Status, ShouldEqual, pb.Status_SUCCESS)
+			}
+		})
+
+		Convey("partially ok", func() {
+			updateTime := now.Add(-time.Hour)
+			updateTimePb := timestamppb.New(updateTime)
+			bIDs := []int64{5, 6}
+			prepEntities(ctx, 5, pb.Status_STARTED, "", updateTimePb)
+			prepEntities(ctx, 6, pb.Status_STARTED, "fail_me", updateTimePb)
+
+			err := SyncBuildsWithBackendTasks(ctx, bIDs, timestamppb.New(now.Add(-10*time.Minute)))
+			So(err, ShouldBeNil)
+			So(sch.Tasks(), ShouldBeEmpty)
+			blds := getEntities(bIDs)
+			So(blds[0].Proto.UpdateTime.AsTime(), ShouldEqual, now)
+			So(blds[1].Proto.UpdateTime.AsTime(), ShouldEqual, updateTime)
+		})
+
+		Convey("all fail", func() {
+			updateTime := now.Add(-time.Hour)
+			updateTimePb := timestamppb.New(updateTime)
+			bIDs := []int64{5, 6}
+			prepEntities(ctx, 5, pb.Status_STARTED, "", updateTimePb)
+			prepEntities(ctx, 6, pb.Status_STARTED, "all_fail", updateTimePb)
+
+			err := SyncBuildsWithBackendTasks(ctx, bIDs, timestamppb.New(now.Add(-10*time.Minute)))
+			So(err, ShouldErrLike, "idk, wanted to fail i guess :/")
+			So(sch.Tasks(), ShouldBeEmpty)
+			blds := getEntities(bIDs)
+			for _, b := range blds {
+				So(b.Proto.UpdateTime.AsTime(), ShouldEqual, updateTime)
+			}
 		})
 	})
 }
