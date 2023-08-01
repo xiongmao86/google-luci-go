@@ -325,3 +325,28 @@ func GetPrimaryTestFailure(ctx context.Context, analysis *model.TestFailureAnaly
 	}
 	return testFailure, nil
 }
+
+// GetTestFailures gets all TestFailure models for a TestFailureAnalysis.
+// The primary test failure will be at index 0.
+func GetTestFailures(ctx context.Context, tfa *model.TestFailureAnalysis) ([]*model.TestFailure, error) {
+	q := datastore.NewQuery("TestFailure").Eq("analysis_key", datastore.KeyForObj(ctx, tfa))
+	tfs := []*model.TestFailure{}
+	err := datastore.GetAll(ctx, q, &tfs)
+	if err != nil {
+		return nil, errors.Annotate(err, "get test failures for analysis").Err()
+	}
+	if len(tfs) == 0 {
+		return nil, errors.New("no test failure for analysis")
+	}
+	// Swap the primary test failure to the front.
+	for i, tf := range tfs {
+		if tf.IsPrimary {
+			tfs[0], tfs[i] = tfs[i], tfs[0]
+			break
+		}
+	}
+	if !tfs[0].IsPrimary {
+		return nil, errors.New("no primary test failure for analysis")
+	}
+	return tfs, nil
+}

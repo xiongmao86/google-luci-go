@@ -340,6 +340,12 @@ type TestFailure struct {
 	VariantHash string `gae:"variant_hash"`
 	// The variant of the test.
 	Variant *pb.Variant `gae:"variant"`
+	// The name of the test (used in recipe). Note that it is different
+	// from TestID.
+	TestName string `gae:"test_name"`
+	// The name of the test suite that this test variant belongs to.
+	// For chromium, this information can be derived from Variant field.
+	TestSuiteName string `gae:"test_suite_name"`
 	// Hash of the ref to identify the branch in the source control.
 	RefHash string `gae:"ref_hash"`
 	// The branch where this failure happens.
@@ -375,6 +381,10 @@ type TestFailureAnalysis struct {
 	ID int64 `gae:"$id"`
 	// The LUCI project of the test variants this analysis analyses.
 	Project string `gae:"project"`
+	// The LUCI bucket for the builder that this analysis analyses.
+	Bucket string `gae:"bucket"`
+	// The name for the builder that this analysis analyses.
+	Builder string `gae:"builder"`
 	// Key to the primary TestFailure entity that this analysis analyses.
 	TestFailure *datastore.Key `gae:"test_failure"`
 	// Time when the entity is first created.
@@ -391,6 +401,14 @@ type TestFailureAnalysis struct {
 	VerifiedCulprit *datastore.Key `gae:"verified_culprit"`
 	// Priority of this run.
 	Priority int32 `gae:"priority"`
+	// The start commit hash of the regression range that this analysis analyses.
+	// It corresponds to the RegressionStartPosition.
+	StartCommitHash string `gae:"start_commit_hash"`
+	// The end commit hash of the regression range that this analysis analyses.
+	// It corresponds to the RegressionEndPosition.
+	EndCommitHash string `gae:"end_commit_hash"`
+	// An example Buildbucket ID in which the test failed.
+	FailedBuildID int64 `gae:"failed_build_id"`
 }
 
 func (cfa *CompileFailureAnalysis) HasEnded() bool {
