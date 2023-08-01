@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9ff74c_a678f718",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-01T22:52:08Z",
+      "side": 1,
+      "message": "`./led get-builder -B cr-buildbucket-dev.appspot.com -real-build infra/ci/linux-rel-buildbucket` gives me these results. \n\nhttps://paste.googleplex.com/6473270550331392\nhttps://paste.googleplex.com/4741327148285952\nhttps://paste.googleplex.com/5512973039697920  \n\nThey are almost the same except for these diffs. The `depot_tools/led` also generate same slightly different results. \n\u003e             \"luci.buildbucket.canary_software\",\n\u003e             \"luci.buildbucket.parent_tracking\",\n\u003e         \"canary\": true,",
+      "parentUuid": "376d0a3f_5bcf2702",
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80294fd8_cf4dc5fc",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-08-01T19:08:57Z",
       "side": 1,
       "message": "Nit (this is actually quite a large nit haha): Lets use `swarmingpb` consistently in all places. Noticed that `apipb`, `swarming` and `swarmingpb` are all being used.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8204437_1014079c",
+        "filename": "led/job/jobexport/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-01T22:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80294fd8_cf4dc5fc",
       "range": {
         "startLine": 20,
         "startChar": 1,
@@ -90,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f4b3f41_5535eaf8",
+        "filename": "led/ledcmd/clients.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-01T22:52:08Z",
+      "side": 1,
+      "message": "Let me find out if `led 1.0.0` user-agent already shows up in the swarming loggings.",
+      "parentUuid": "40c7b6e7_717dfb77",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c1af4e2_245362a4",
         "filename": "led/ledcmd/clients.go",
         "patchSetId": 5
@@ -101,6 +167,24 @@
       "writtenOn": "2023-08-01T22:03:45Z",
       "side": 1,
       "message": "if there\u0027s no special options, I think this func can be as simple as newBuildbucketClient below",
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1aaeae_e0f53aa4",
+        "filename": "led/ledcmd/clients.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-01T22:52:08Z",
+      "side": 1,
+      "message": "ah... Not sure how to call NewTasksClient. \n`https://%s/_ah/api/swarming/v1/newtasks`? or `https://%s/_ah/api/swarming/newtasks/v1/`?\n\nOr we can just get the prpc client `https://%s/_ah/api/swarming/v1/`\nI\u0027ll try it out.",
+      "parentUuid": "7c1af4e2_245362a4",
       "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

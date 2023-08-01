@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0365c8_9dddebf7",
+        "filename": "led/ledcmd/launch.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-01T22:52:08Z",
+      "side": 1,
+      "message": "We can possibly just replace with  `st :\u003d jd.GetSwarming().GetTask()` since they are the same `NewTaskRequest` type now. Maybe in another CL?",
+      "range": {
+        "startLine": 116,
+        "startChar": 12,
+        "endLine": 116,
+        "endChar": 57
+      },
+      "revId": "18f1308b23c80f2d9eecb945603777c6f2ca4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
