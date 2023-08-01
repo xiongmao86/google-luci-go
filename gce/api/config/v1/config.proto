@@ -154,6 +154,9 @@ message VM {
 
   // The labels to attach to this VM.
   map<string, string> label = 11;
+
+  // Whether to enable secure boot for this VM.
+  bool enable_secure_boot = 12;
 }
 
 // A length of time.
