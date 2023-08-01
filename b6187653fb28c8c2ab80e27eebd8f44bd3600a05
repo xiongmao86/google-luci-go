@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80294fd8_cf4dc5fc",
+        "filename": "led/job/jobexport/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-01T19:08:57Z",
+      "side": 1,
+      "message": "Nit (this is actually quite a large nit haha): Lets use `swarmingpb` consistently in all places. Noticed that `apipb`, `swarming` and `swarmingpb` are all being used.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60823e2_10042756",
+        "filename": "led/ledcmd/clients.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-01T19:08:57Z",
+      "side": 1,
+      "message": "We should specify the user agent here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
