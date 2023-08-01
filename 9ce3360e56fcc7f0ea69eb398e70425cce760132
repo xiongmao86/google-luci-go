@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cd72f3_3bd04a60",
+        "filename": "web/rpcexplorer2/src/data/prpc.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-01T14:57:36Z",
+      "side": 1,
+      "message": "Seems a little late now, but why not use a protobuf library for js/ts?\n\nhttps://github.com/protobufjs/protobuf.js/",
+      "range": {
+        "startLine": 801,
+        "startChar": 0,
+        "endLine": 803,
+        "endChar": 1
+      },
+      "revId": "9ce3360e56fcc7f0ea69eb398e70425cce760132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
