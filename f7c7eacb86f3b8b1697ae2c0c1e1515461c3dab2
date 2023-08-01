@@ -39,6 +39,30 @@
       },
       "revId": "f7c7eacb86f3b8b1697ae2c0c1e1515461c3dab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c178708e_fc91d317",
+        "filename": "gce/api/config/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-08-01T22:07:14Z",
+      "side": 1,
+      "message": "A rename to `is_shielded_vm` would be nice. Alternatively we can also replicate ShieldedInstanceConfig by putting `integrityMonitoring`, `secureBoot` and `vTPM` in the VM config. I don\u0027t think there is a current use case for this. But I forsee a situation where image builders (for gce) where one might need vTPM but not secure boot. (I\u0027m thinking windows 11, but we use qemu for that. so probably not).",
+      "parentUuid": "f17e751d_881f6d69",
+      "range": {
+        "startLine": 158,
+        "startChar": 49,
+        "endLine": 160,
+        "endChar": 9
+      },
+      "revId": "f7c7eacb86f3b8b1697ae2c0c1e1515461c3dab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
