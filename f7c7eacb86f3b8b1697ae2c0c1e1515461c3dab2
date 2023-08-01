@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ecc62dd_2765be45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-01T17:59:19Z",
+      "side": 1,
+      "message": "I think this should be reviewed by the current GCE Provider owners.",
+      "revId": "f7c7eacb86f3b8b1697ae2c0c1e1515461c3dab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f17e751d_881f6d69",
