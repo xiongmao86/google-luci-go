@@ -24,6 +24,70 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d047ab06_4785fcde",
+        "filename": "config/helpers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-02T16:22:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0e7a608_f17ab05b",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "b27dfcfc5495cdcf4c7f9a6bf271bc3bbae60778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492b1812_01a5891a",
+        "filename": "config/helpers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-02T16:22:49Z",
+      "side": 1,
+      "message": "nit: if you are validating input, might as well check signedURL is empty",
+      "revId": "b27dfcfc5495cdcf4c7f9a6bf271bc3bbae60778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d79341_38cb7308",
+        "filename": "config/helpers_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-02T16:22:49Z",
+      "side": 1,
+      "message": "TIL.",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "b27dfcfc5495cdcf4c7f9a6bf271bc3bbae60778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5560a7a_5ebd2efb",
@@ -37,6 +101,30 @@
       "writtenOn": "2023-08-02T02:46:25Z",
       "side": 1,
       "message": "I found the Content-Encoding header will disappear in the response. It means this code `case res.Header.Get(\"Content-Encoding\") \u003d\u003d \"gzip\":` in `DownloadConfigFromSignedURL` func will never be executed. So Have to let the fakeSrv returns raw data instead of gzipped data.\n\nNot sure if it\u0027s the httptest special behavior or we\u0027ll encounter the same behavior in real http response. I can test it after my new config client has implemented the GetConfig interface.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "b27dfcfc5495cdcf4c7f9a6bf271bc3bbae60778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77960938_0488b035",
+        "filename": "config/helpers_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-02T16:22:49Z",
+      "side": 1,
+      "message": "I think I was tripped by the same thing before. Setting the header after WriteHeader is basically no op according to [the documentation](https://pkg.go.dev/net/http#ResponseWriter). you might just want to mimic what I did [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/server/cfgmodule/handler_test.go;l\u003d254-280;drc\u003d708543f9615d143cadf8bf9bff0af1cc3d663d1e)",
+      "parentUuid": "e5560a7a_5ebd2efb",
       "range": {
         "startLine": 44,
         "startChar": 4,
