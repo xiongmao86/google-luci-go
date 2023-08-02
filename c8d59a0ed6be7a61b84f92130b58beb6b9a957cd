@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2578b5_c5a8f0a3",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-02T04:47:38Z",
+      "side": 1,
+      "message": "Is it better to populate all these above in the detector? \nOtherwise, if detector is running and bisector is not, we will get partial TestFailures in datastore. And it is a more expected behaviour to include all information when saving the entity to database for the first time.",
+      "revId": "c8d59a0ed6be7a61b84f92130b58beb6b9a957cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c8dfb0_4ac36ccb",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-02T04:47:38Z",
+      "side": 1,
+      "message": "I think `testSuite, ok :\u003d tf.Variant.Def[\"test_suite\"]` will work here.",
+      "revId": "c8d59a0ed6be7a61b84f92130b58beb6b9a957cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
