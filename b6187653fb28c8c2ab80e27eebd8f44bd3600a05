@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4ee5236_4a160903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-02T17:13:32Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "2fddf31c_5c24ac9b",
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80294fd8_cf4dc5fc",
         "filename": "led/job/jobexport/swarming.go",
         "patchSetId": 5
@@ -172,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4264abff_4eb45441",
+        "filename": "led/ledcmd/clients.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-02T17:13:32Z",
+      "side": 1,
+      "message": "it does have user-agent info. https://screenshot.googleplex.com/3Qk3FHkKsbPr65z",
+      "parentUuid": "4f4b3f41_5535eaf8",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c1af4e2_245362a4",
@@ -221,6 +263,24 @@
       "side": 1,
       "message": "I meant this function could be:\n\n```\nfunc newSwarmTasksClient(authClient *http.Client, host string) swarmingpb.TasksClient {\t\n\treturn swarmingpb.NewTasksClient(\u0026prpc.Client{\n\t\tC:    authClient,\n\t\tHost: host,\n\t})\n}\n```",
       "parentUuid": "5e1aaeae_e0f53aa4",
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5592d7b4_b423dfe5",
+        "filename": "led/ledcmd/clients.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-02T17:13:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e4791eda_5583615f",
       "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

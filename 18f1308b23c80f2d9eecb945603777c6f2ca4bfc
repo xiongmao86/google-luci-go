@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1eb31b9_3a590b6d",
+        "filename": "led/job/kitchen_support.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-02T17:13:32Z",
+      "side": 1,
+      "message": "Great catch! thank you Chan!",
+      "parentUuid": "144f26ef_5a793a0d",
+      "revId": "18f1308b23c80f2d9eecb945603777c6f2ca4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c07b89fb_3b383d56",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-02T00:11:37Z",
       "side": 1,
       "message": "This will fail for the non real build case... E.g. `./led get-builder -B cr-buildbucket-dev.appspot.com infra/ci/linux-rel-buildbucket`\n\nI think you\u0027ll have to keep the  \u0026swarming.SwarmingRpcsNewTaskRequest{} here, and do a conversion after json decode",
+      "revId": "18f1308b23c80f2d9eecb945603777c6f2ca4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbef0e1f_cd9f329b",
+        "filename": "led/ledcmd/get_builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-02T17:13:32Z",
+      "side": 1,
+      "message": "Looks like we may need to do the swarmbucket TODO.\n\n```\nfunc newSwarmbucketClient(authClient *http.Client, host string) *swarmbucket.Service {\n\t// TODO(iannucci): Switch this to prpc endpoints\n\tsbucket, err :\u003d swarmbucket.New(authClient)\n\tif err !\u003d nil {\n\t\tpanic(err)\n\t}\n\tsbucket.BasePath \u003d fmt.Sprintf(\"https://%s/_ah/api/swarmbucket/v1/\", host)\n\treturn sbucket\n}\n```\n\nNVM swarmbucket prpc might not be ready yet.",
+      "parentUuid": "c07b89fb_3b383d56",
       "revId": "18f1308b23c80f2d9eecb945603777c6f2ca4bfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

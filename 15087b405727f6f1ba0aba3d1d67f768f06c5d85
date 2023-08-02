@@ -22,6 +22,54 @@
       },
       "revId": "15087b405727f6f1ba0aba3d1d67f768f06c5d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516b6d83_abdb04e4",
+        "filename": "led/job/edit_swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-02T17:13:32Z",
+      "side": 1,
+      "message": "It\u0027s complaining invalid type. \n` job/edit_swarming.go:222:28: invalid operation: cannot take address of slc.Properties.GetCipdInput().GetPackages() (value of type []*apipb.CipdPackage)`\n\nLooks like we can only take an address of a variable `packages` but not the return value of a function `GetPackages()`.",
+      "parentUuid": "633ba6bc_b87208a7",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 61
+      },
+      "revId": "15087b405727f6f1ba0aba3d1d67f768f06c5d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f8b6ab_1df28297",
+        "filename": "led/job/edit_swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-02T17:13:32Z",
+      "side": 1,
+      "message": "It\u0027s complaining invalid type. \n` job/edit_swarming.go:222:28: invalid operation: cannot take address of slc.Properties.GetCipdInput().GetPackages() (value of type []*apipb.CipdPackage)`\n\nLooks like we can only take an address of a variable `packages` but not the return value of a function `GetPackages()`.\n\nI do notice that there are many places we use the getter function.",
+      "parentUuid": "633ba6bc_b87208a7",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 61
+      },
+      "revId": "15087b405727f6f1ba0aba3d1d67f768f06c5d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
