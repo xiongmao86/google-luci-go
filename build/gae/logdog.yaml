@@ -11,5 +11,5 @@ build:
     dest: ${contextdir}/default
   - go_gae_bundle: ${inputsdir}/services/module-services.yaml
     dest: ${contextdir}/services
-  - go_gae_bundle: ${inputsdir}/static/module-static.yaml
+  - go_gae_bundle: ${inputsdir}/static/service-static.yaml
     dest: ${contextdir}/static
