@@ -56,6 +56,23 @@
       "message": "lgtm, 👍 on the detailed description",
       "revId": "8b8ff74323e6998ccfe5cd8e95340078006b0ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b7f3b4_96e08627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-08-02T17:10:57Z",
+      "side": 1,
+      "message": "👏 thank you Vadim!",
+      "revId": "8b8ff74323e6998ccfe5cd8e95340078006b0ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
