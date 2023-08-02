@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9191f032_5acc9849",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-02T16:43:04Z",
+      "side": 1,
+      "message": "It",
+      "range": {
+        "startLine": 22,
+        "startChar": 58,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "8b8ff74323e6998ccfe5cd8e95340078006b0ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2dab0ca2_0810b368",
@@ -14,6 +37,23 @@
       "writtenOn": "2023-08-02T03:49:48Z",
       "side": 1,
       "message": "PTAL. I tried to explain what it all means... There\u0027s no one really who is familiar with this stuff. I\u0027d normally send this to Robbie, but he is OOO.\n\nWas discovered in https://chromium-review.googlesource.com/c/chromiumos/config/+/4739880",
+      "revId": "8b8ff74323e6998ccfe5cd8e95340078006b0ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e85f794e_4caeffda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-02T16:43:04Z",
+      "side": 1,
+      "message": "lgtm, 👍 on the detailed description",
       "revId": "8b8ff74323e6998ccfe5cd8e95340078006b0ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
