@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/quota"
 
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
@@ -100,6 +101,15 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 	case err != nil:
 		return nil, err
 	case !ok:
+		return &Result{State: rs}, nil
+	}
+
+	_, err = impl.QM.CreditRunQuota(ctx)
+	switch err {
+	case nil:
+		logging.Debugf(ctx, "Quota credited for the run.")
+	case quota.ErrQuotaApply:
+		logging.Debugf(ctx, "Quota denied.")
 		return &Result{State: rs}, nil
 	}
 

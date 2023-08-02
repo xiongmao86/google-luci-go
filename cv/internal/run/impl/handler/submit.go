@@ -204,6 +204,16 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 		if err := releaseSubmitQueueIfTaken(ctx, rs, impl.RM); err != nil {
 			return nil, err
 		}
+
+		// Debit back the run quota on submission completed.
+		_, err := impl.QM.DebitRunQuota(ctx)
+		switch err {
+		case nil:
+			logging.Debugf(ctx, "Quota debited back.")
+		default:
+			panic(fmt.Errorf("cannot debit quota"))
+		}
+
 		return &Result{State: rs}, nil
 	case status != run.Status_SUBMITTING:
 		return nil, errors.Reason("expected SUBMITTING status; got %s", status).Err()
