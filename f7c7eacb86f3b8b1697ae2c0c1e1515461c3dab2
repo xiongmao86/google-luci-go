@@ -87,6 +87,30 @@
       },
       "revId": "f7c7eacb86f3b8b1697ae2c0c1e1515461c3dab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "912183fa_067cfd23",
+        "filename": "gce/api/config/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-08-02T15:55:02Z",
+      "side": 1,
+      "message": "Let\u0027s add all three of the settings. But add the inverted versions `DisableIntegrityMonitoring` and `DisablevTPM`. The `EnableSecureBoot` will be not inverted. This way defaults are preserved. The `ShieldedInstanceConfig` generator can then convert the options accordingly.",
+      "parentUuid": "87e3fbcc_ea0844fd",
+      "range": {
+        "startLine": 158,
+        "startChar": 49,
+        "endLine": 160,
+        "endChar": 9
+      },
+      "revId": "f7c7eacb86f3b8b1697ae2c0c1e1515461c3dab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
