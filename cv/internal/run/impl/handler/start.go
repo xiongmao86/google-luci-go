@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/quota"
 
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
@@ -100,6 +101,17 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 	case err != nil:
 		return nil, err
 	case !ok:
+		return &Result{State: rs}, nil
+	}
+
+	// A run quota must be credited to start the current run. When run quota
+	// is unavailable, the run is left in the pending state.
+	qres, err := impl.QM.CreditRunQuota(ctx)
+	switch err {
+	case nil:
+		logging.Debugf(ctx, "Quota credit approved; remaining : %d", qres.GetNewBalance())
+	case quota.ErrQuotaApply:
+		logging.Debugf(ctx, "Quota unavailable for the current request")
 		return &Result{State: rs}, nil
 	}
 
