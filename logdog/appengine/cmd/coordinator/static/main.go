@@ -16,23 +16,20 @@
 // target so that the static pages for this service can be available.
 //
 // We include a warmup handler because it is a prerequisite for application-wide
-// version switching.
+// version switching:
+// https://cloud.google.com/appengine/docs/admin-api/migrating-splitting-traffic#before_you_begin
 package main
 
 import (
-	"net/http"
-
-	"google.golang.org/appengine"
-
-	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/warmup"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/module"
 )
 
 func main() {
-	r := router.New()
+	modules := []module.Module{}
 
-	warmup.InstallHandlersDeprecated(r, nil)
-
-	http.Handle("/", r)
-	appengine.Main()
+	// Main automatically registers a warmup handler.
+	server.Main(nil, modules, func(srv *server.Server) error {
+		return nil
+	})
 }
