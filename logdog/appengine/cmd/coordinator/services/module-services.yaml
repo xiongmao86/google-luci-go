@@ -14,8 +14,6 @@
 
 service: services
 runtime: go120
-app_engine_apis: true
-
 instance_class: F4_1G
 
 inbound_services:
@@ -30,3 +28,8 @@ handlers:
 - url: "/.*"
   script: auto
   secure: always
+
+entrypoint: >
+  main
+  -auth-service-host ${AUTH_SERVICE_HOST}
+  -ts-mon-account ${TS_MON_ACCOUNT}
