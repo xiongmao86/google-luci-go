@@ -67,6 +67,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ff23ec24_8470b747",
+        "filename": "config/helpers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-02T22:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "492b1812_01a5891a",
+      "revId": "b27dfcfc5495cdcf4c7f9a6bf271bc3bbae60778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "66d79341_38cb7308",
         "filename": "config/helpers_test.go",
         "patchSetId": 3
@@ -125,6 +143,30 @@
       "side": 1,
       "message": "I think I was tripped by the same thing before. Setting the header after WriteHeader is basically no op according to [the documentation](https://pkg.go.dev/net/http#ResponseWriter). you might just want to mimic what I did [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/server/cfgmodule/handler_test.go;l\u003d254-280;drc\u003d708543f9615d143cadf8bf9bff0af1cc3d663d1e)",
       "parentUuid": "e5560a7a_5ebd2efb",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "b27dfcfc5495cdcf4c7f9a6bf271bc3bbae60778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe0330c_5a9e4d73",
+        "filename": "config/helpers_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-02T22:15:32Z",
+      "side": 1,
+      "message": "Thanks. Good to know.",
+      "parentUuid": "77960938_0488b035",
       "range": {
         "startLine": 44,
         "startChar": 4,
