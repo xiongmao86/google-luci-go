@@ -15,48 +15,36 @@
 package main
 
 import (
-	"net/http"
-
-	"google.golang.org/appengine"
-
-	gaeserver "go.chromium.org/luci/appengine/gaeauth/server"
-	"go.chromium.org/luci/appengine/gaemiddleware/standard"
-	"go.chromium.org/luci/grpc/grpcmon"
-	"go.chromium.org/luci/grpc/grpcutil"
-	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server"
 
 	registrationPb "go.chromium.org/luci/logdog/api/endpoints/coordinator/registration/v1"
 	servicesPb "go.chromium.org/luci/logdog/api/endpoints/coordinator/services/v1"
 	"go.chromium.org/luci/logdog/appengine/coordinator/endpoints/registration"
 	"go.chromium.org/luci/logdog/appengine/coordinator/endpoints/services"
 	"go.chromium.org/luci/logdog/server/config"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/gaeemulation"
+	"go.chromium.org/luci/server/module"
 )
 
-// Run installs and executes this site.
+// main is the entrypoint for the `services` service.
 func main() {
-	r := router.New()
-
-	// Setup Cloud Endpoints.
-	svr := prpc.Server{
-		UnaryServerInterceptor: grpcutil.ChainUnaryServerInterceptors(
-			grpcmon.UnaryServerInterceptor,
-			auth.AuthenticatingInterceptor([]auth.Method{
-				&gaeserver.OAuth2Method{Scopes: []string{gaeserver.EmailScope}},
-			}).Unary(),
-		),
+	modules := []module.Module{
+		gaeemulation.NewModuleFromFlags(), // For datastore support.
 	}
-	servicesPb.RegisterServicesServer(&svr, services.New(services.ServerSettings{
-		NumQueues: 10,
-	}))
-	registrationPb.RegisterRegistrationServer(&svr, registration.New())
 
-	// Standard HTTP endpoints.
-	base := standard.Base().Extend(config.Middleware(&config.Store{}))
-	svr.InstallHandlers(r, base)
-	standard.InstallHandlers(r)
+	server.Main(nil, modules, func(srv *server.Server) error {
+		// Install the in-memory cache for configs in datastore, warm it up.
+		srv.Context = config.WithStore(srv.Context, &config.Store{})
+		if _, err := config.Config(srv.Context); err != nil {
+			return errors.Annotate(err, "failed to fetch the initial service config").Err()
+		}
 
-	http.Handle("/", r)
-	appengine.Main()
+		// Register pRPC services.
+		servicesPb.RegisterServicesServer(srv, services.New(services.ServerSettings{
+			NumQueues: 10,
+		}))
+		registrationPb.RegisterRegistrationServer(srv, registration.New())
+		return nil
+	})
 }
