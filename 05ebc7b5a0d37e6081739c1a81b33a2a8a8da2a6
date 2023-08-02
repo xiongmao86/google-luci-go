@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83abd11_271e4ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-02T04:20:30Z",
+      "side": 1,
+      "message": "Unfortunately this will not work as is because Logdog is using Appenging Pull Task Queues which are supported only on \"first-generation runtimes\" (which this CL is migrating away).\n\nSome links:\nhttps://cloud.google.com/appengine/docs/legacy/standard/go111/taskqueue/pull\nhttps://cloud.google.com/appengine/docs/standard/services/overview?tab\u003dgo\n\nThe dependency is here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/logdog/appengine/coordinator/endpoints/services/taskQueue.go?q\u003dtaskQueue.go\u0026ss\u003dchromium\n\nIt will blow up with weird errors (probably nil dereferences) when these methods are called at runtime: taskqueue.Add, taskqueue.Delete.\n\nThis is how Logdog distributes work to `archivist` and `collector` fleets. I don\u0027t recall right now why PubSub was not good enough... I suspect transactional enqueueing was essential, which PubSub doesn\u0027t support natively (but which is now supported in some form via https://pkg.go.dev/go.chromium.org/luci/server/tq).\n\nSo options are:\n1. Rewrite this part to use PubSub instead of legacy pull queues.\n2. Somehow make a full legacy GAE context available in the luci/server app and keep using existing taskqueue.Add(...) call (also keeping `app_engine_apis: true` in the YAML as well to allow legacy API to work). I\u0027m not a fan of this approach, since it will likely be messy to maintain (and also will make it harder to get rid of GAE as a dependency). E.g. to make transactions work, we\u0027ll likely need to keep GAE implementation of datastore client as well (to pick up integration with datastore transactions).\n3. Selective expose *only* task queue RPCs by copy-pasting gae protos, similar to how was done for GAE Mail API in https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/server/internal/gae/, figure out how to integrate it with Cloud Datastore transactions (might not be possible).",
+      "revId": "05ebc7b5a0d37e6081739c1a81b33a2a8a8da2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
