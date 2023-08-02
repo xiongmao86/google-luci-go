@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e7a608_f17ab05b",
+        "filename": "config/helpers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-02T02:46:25Z",
+      "side": 1,
+      "message": "Move the func to luci/config/helpers.go instead of luci/config/cfgclient/helpers.go to avoid import cycle, since the luci/config/impl/remote pkg will call it.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "b27dfcfc5495cdcf4c7f9a6bf271bc3bbae60778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5560a7a_5ebd2efb",
+        "filename": "config/helpers_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-02T02:46:25Z",
+      "side": 1,
+      "message": "I found the Content-Encoding header will disappear in the response. It means this code `case res.Header.Get(\"Content-Encoding\") \u003d\u003d \"gzip\":` in `DownloadConfigFromSignedURL` func will never be executed. So Have to let the fakeSrv returns raw data instead of gzipped data.\n\nNot sure if it\u0027s the httptest special behavior or we\u0027ll encounter the same behavior in real http response. I can test it after my new config client has implemented the GetConfig interface.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "b27dfcfc5495cdcf4c7f9a6bf271bc3bbae60778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
