@@ -550,6 +550,115 @@ func TestSynthesizeBuild(t *testing.T) {
 				So(b, ShouldResembleProto, expected)
 			})
 
+			Convey("builder use original", func() {
+				So(datastore.Put(ctx, &model.Bucket{
+					ID:     "bucket",
+					Parent: model.ProjectKey(ctx, "project"),
+					Proto: &pb.Bucket{
+						Acls: []*pb.Acl{
+							{
+								Identity: "user:caller@example.com",
+								Role:     pb.Acl_READER,
+							},
+						},
+						Shadow: "bucket.shadow",
+					},
+				}), ShouldBeNil)
+				expected := &pb.Build{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					Exe: &pb.Executable{
+						Cmd: []string{"recipes"},
+					},
+					ExecutionTimeout: &durationpb.Duration{
+						Seconds: 10800,
+					},
+					GracePeriod: &durationpb.Duration{
+						Seconds: 30,
+					},
+					Infra: &pb.BuildInfra{
+						Bbagent: &pb.BuildInfra_BBAgent{
+							CacheDir:    "cache",
+							PayloadPath: "kitchen-checkout",
+						},
+						Buildbucket: &pb.BuildInfra_Buildbucket{
+							Hostname: "app.appspot.com",
+							Agent: &pb.BuildInfra_Buildbucket_Agent{
+								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+								},
+							},
+						},
+						Logdog: &pb.BuildInfra_LogDog{
+							Project: "project",
+						},
+						Resultdb: &pb.BuildInfra_ResultDB{
+							Hostname: "rdbHost",
+						},
+						Swarming: &pb.BuildInfra_Swarming{
+							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+								{
+									Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
+									Path: "builder",
+									WaitForWarmCache: &durationpb.Duration{
+										Seconds: 240,
+									},
+								},
+							},
+							Priority:           30,
+							TaskServiceAccount: "sa@chops-service-accounts.iam.gserviceaccount.com",
+							TaskDimensions: []*pb.RequestedDimension{
+								{
+									Key:   "pool",
+									Value: "pool1",
+								},
+							},
+						},
+					},
+					Input: &pb.Build_Input{
+						Properties: &structpb.Struct{
+							Fields: map[string]*structpb.Value{
+								"a": {
+									Kind: &structpb.Value_StringValue{
+										StringValue: "b",
+									},
+								},
+								"b": {
+									Kind: &structpb.Value_StringValue{
+										StringValue: "b",
+									},
+								},
+							},
+						},
+					},
+					SchedulingTimeout: &durationpb.Duration{
+						Seconds: 21600,
+					},
+					Tags: []*pb.StringPair{
+						{
+							Key:   "builder",
+							Value: "builder",
+						},
+					},
+				}
+				req := &pb.SynthesizeBuildRequest{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					UseOriginalConfig: true,
+				}
+				b, err := srv.SynthesizeBuild(ctx, req)
+				So(err, ShouldBeNil)
+
+				So(b, ShouldResembleProto, expected)
+			})
+
 		})
 	})
 }

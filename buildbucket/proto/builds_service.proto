@@ -574,6 +574,13 @@ message SynthesizeBuildRequest {
   //
   // See `Builder.experiments` for well-known experiments.
   map<string, bool> experiments = 3;
+
+  // Use the builder's original config instead of shadow adjustment to
+  // synthesize the build.
+  //
+  // This is a temporary field for `led get-builder` to use so that we could
+  // move away from the deprecated swarmbucket api.
+  bool use_original_config = 4;
 }
 
 // A request message for StartBuild RPC.

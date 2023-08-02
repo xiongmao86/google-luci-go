@@ -46,7 +46,7 @@ func validateSynthesize(req *pb.SynthesizeBuildRequest) error {
 	return nil
 }
 
-func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest) (*pb.Build, error) {
+func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest, useOrigCfg bool) (*pb.Build, error) {
 	builder := schReq.GetBuilder()
 	if builder == nil {
 		return nil, errors.Reason("builder must be specified").Err()
@@ -71,13 +71,13 @@ func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest) (*pb.
 		return nil, errors.Annotate(err, "failed to get builder config").Err()
 	}
 
-	if bktCfg.Proto.GetShadow() != "" && bktCfg.Proto.Shadow != builder.Bucket {
+	if !useOrigCfg && bktCfg.Proto.GetShadow() != "" && bktCfg.Proto.Shadow != builder.Bucket {
 		applyShadowAdjustment(bldrCfg.Config)
 	}
 
 	bld := buildFromScheduleRequest(ctx, schReq, nil, "", bldrCfg.Config, globalCfg)
 
-	if bktCfg.Proto.GetShadow() != "" && bktCfg.Proto.Shadow != builder.Bucket {
+	if !useOrigCfg && bktCfg.Proto.GetShadow() != "" && bktCfg.Proto.Shadow != builder.Bucket {
 		bld.Input.Properties.Fields["$recipe_engine/led"] = &structpb.Value{
 			Kind: &structpb.Value_StructValue{
 				StructValue: &structpb.Struct{
@@ -110,7 +110,7 @@ func synthesizeBuildFromTemplate(ctx context.Context, req *pb.SynthesizeBuildReq
 	} else {
 		ret.Experiments = map[string]bool{}
 	}
-	return synthesizeBuild(ctx, ret)
+	return synthesizeBuild(ctx, ret, req.UseOriginalConfig)
 }
 
 // SynthesizeBuild handles a request to synthesize a build. Implements pb.BuildsServer.
@@ -130,5 +130,5 @@ func (*Builds) SynthesizeBuild(ctx context.Context, req *pb.SynthesizeBuildReque
 	return synthesizeBuild(ctx, &pb.ScheduleBuildRequest{
 		Builder:     req.GetBuilder(),
 		Experiments: exps,
-	})
+	}, req.UseOriginalConfig)
 }
