@@ -33,6 +33,23 @@
       "message": "I think `testSuite, ok :\u003d tf.Variant.Def[\"test_suite\"]` will work here.",
       "revId": "c8d59a0ed6be7a61b84f92130b58beb6b9a957cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddb74f8_747711d2",
+        "filename": "bisection/util/datastoreutil/analysis_result_queries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-02T04:54:01Z",
+      "side": 1,
+      "message": "I feel that put and retrieve primary test failure by array index is a bit fragile, and reference where the primary failure is used. What about create struct `TestFailureBundle` which contains a list of TestFailures and has a function `primary()` that returns the primary failure?",
+      "revId": "c8d59a0ed6be7a61b84f92130b58beb6b9a957cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
