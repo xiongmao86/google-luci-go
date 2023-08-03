@@ -16,9 +16,9 @@ syntax = "proto3";
 
 package proto;
 
-import "go.chromium.org/luci/bisection/proto/v1/common.proto";
-
 option go_package = "go.chromium.org/luci/bisection/task/proto";
+
+import "go.chromium.org/luci/bisection/proto/v1/common.proto";
 
 // Payload of the FailedBuildIngestionTask task.
 message FailedBuildIngestionTask {
