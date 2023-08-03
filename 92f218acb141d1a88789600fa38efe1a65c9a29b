@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd560f6d_7b5218dc",
+        "filename": "logdog/appengine/cmd/coordinator/static/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-03T17:41:48Z",
+      "side": 1,
+      "message": "nit: this looks out of place now, since the code below makes no references to warmup handler (because it is always exposed by server.Server).",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 97
+      },
+      "revId": "92f218acb141d1a88789600fa38efe1a65c9a29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e5204f_ad1c8c4b",
+        "filename": "logdog/appengine/cmd/coordinator/static/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-03T17:41:48Z",
+      "side": 1,
+      "message": "nil",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "92f218acb141d1a88789600fa38efe1a65c9a29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91174e78_015de9b2",
+        "filename": "logdog/appengine/cmd/coordinator/static/module-static.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-03T17:41:48Z",
+      "side": 1,
+      "message": "this module isn\u0027t supposed to be running at all, let\u0027s keep it at default",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "92f218acb141d1a88789600fa38efe1a65c9a29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
