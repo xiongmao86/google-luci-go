@@ -186,6 +186,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ea10bcd_48c6c73e",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T06:14:16Z",
+      "side": 1,
+      "message": "Nit: calculate?",
+      "range": {
+        "startLine": 118,
+        "startChar": 32,
+        "endLine": 118,
+        "endChar": 40
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01502fcd_85a6d957",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T06:14:16Z",
+      "side": 1,
+      "message": "I think this log may be a bit misleading. How about \"Cannot find new test failures to bisect\"?",
+      "range": {
+        "startLine": 129,
+        "startChar": 22,
+        "endLine": 129,
+        "endChar": 60
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0ff92f3_d00076fb",
         "filename": "bisection/testfailuredetection/test_failure_detection.go",
         "patchSetId": 8
@@ -197,6 +243,29 @@
       "writtenOn": "2023-08-03T02:56:21Z",
       "side": 1,
       "message": "I found sending task to bisector is kind of unexpected, given the name of the function. Maybe we should rename or at least add a comment?",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a181bb6_b2f3de3e",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T06:14:16Z",
+      "side": 1,
+      "message": "Nits: Maybe `saveTestFailuresAndAnalysis`?",
+      "range": {
+        "startLine": 216,
+        "startChar": 5,
+        "endLine": 216,
+        "endChar": 31
+      },
       "revId": "ee36065b939738b17459b40528b165a0844b6b13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
