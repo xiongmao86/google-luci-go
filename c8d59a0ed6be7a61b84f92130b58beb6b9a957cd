@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a52dd1_659467bb",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:21:04Z",
+      "side": 1,
+      "message": "Those information is required by the Chromium bisector to run tests for the chromium recipe, so in a sense they are specific requirement for chromium (especially for the test name and test suite name). For other projects, they may or may not need those information, or can get the information from other sources. So I\u0027d prefer keeping at least the test name and test suite name in the (Chromium) bisector.\n\nFor the commitHash and build, I think likely we will need them for most(all?) projects, so it probably fine for the detector to populate those fields. I prefer the detector to be more generic, rather than need to care about individual project.\n\n\u003e Otherwise, if detector is running and bisector is not, we will get partial TestFailures in datastore\n\nI think it\u0027s fine. Only the (chromium) bisector needs to use the test name and test suite name for bisecting purpose.\n\nI\u0027ll remove the `populateCommitHashAndBuild` and keep the `populateTestSuiteName` and `populateTestNames`",
+      "parentUuid": "6f2578b5_c5a8f0a3",
+      "revId": "c8d59a0ed6be7a61b84f92130b58beb6b9a957cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71c8dfb0_4ac36ccb",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b67e93_0c46c8ab",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:21:04Z",
+      "side": 1,
+      "message": "Oh, thanks. Fixed 😄",
+      "parentUuid": "71c8dfb0_4ac36ccb",
+      "revId": "c8d59a0ed6be7a61b84f92130b58beb6b9a957cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cddb74f8_747711d2",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-02T04:54:01Z",
       "side": 1,
       "message": "I feel that put and retrieve primary test failure by array index is a bit fragile, and reference where the primary failure is used. What about create struct `TestFailureBundle` which contains a list of TestFailures and has a function `primary()` that returns the primary failure?",
+      "revId": "c8d59a0ed6be7a61b84f92130b58beb6b9a957cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "969d384c_6afca2f4",
+        "filename": "bisection/util/datastoreutil/analysis_result_queries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:21:04Z",
+      "side": 1,
+      "message": "Good suggestion! Done.",
+      "parentUuid": "cddb74f8_747711d2",
       "revId": "c8d59a0ed6be7a61b84f92130b58beb6b9a957cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
