@@ -212,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c505eb05_128b127a",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "121bc206_058b88e4",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfdd2a29_ce82624b",
@@ -337,6 +355,24 @@
       "side": 1,
       "message": "I have created a follow-up CL that checks the flag https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4745081",
       "parentUuid": "e21df150_426725cc",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8568a54e_c12f6936",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00fcf840_3beac1f1",
       "revId": "ee36065b939738b17459b40528b165a0844b6b13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -548,6 +584,24 @@
       "side": 1,
       "message": "I can\u0027t come up a good name for this. `saveTestFailureAndAnalysisAndSendTaskToBisector` feels a bit too long. \nI just added a comment.",
       "parentUuid": "f0ff92f3_d00076fb",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17abdc11_641fad76",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2403b49_c6861428",
       "revId": "ee36065b939738b17459b40528b165a0844b6b13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
