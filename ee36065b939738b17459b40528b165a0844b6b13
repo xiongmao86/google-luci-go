@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb586ec_8a8d44b1",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e07991_26fc8675",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbd18630_88c11518",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-03T02:56:21Z",
       "side": 1,
       "message": "Nits: perhaps put a comment here that it is luci-bisection or luci-bisection-dev?",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a1228a_01eb46a3",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd18630_88c11518",
       "range": {
         "startLine": 33,
         "startChar": 42,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39212379_823415c4",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2fa2880_b3e5dcf0",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ff8829b_7515f8d8",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-08-03T02:56:21Z",
       "side": 1,
       "message": "Maybe adding \"e.g. chromium\"?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 20
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28430fc8_b3fbba8c",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ff8829b_7515f8d8",
       "range": {
         "startLine": 96,
         "startChar": 4,
@@ -106,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "121bc206_058b88e4",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Thanks for mentioning that. \nFollowing this doc, I have created two CLs to add the sweeper cron job and task queue. I am not sure if there is anything else I need to do to enable that. \nhttps://critique.corp.google.com/cl/548870647\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4745240",
+      "parentUuid": "d8d2be73_eca62dad",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfdd2a29_ce82624b",
         "filename": "bisection/testfailureanalysis/bisection/bisector.go",
         "patchSetId": 8
@@ -117,6 +225,30 @@
       "writtenOn": "2023-08-03T02:56:21Z",
       "side": 1,
       "message": "nits: to perform",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9457f8_b8f259eb",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfdd2a29_ce82624b",
       "range": {
         "startLine": 68,
         "startChar": 28,
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "519b6b4d_e2afa8f5",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Thanks. Updated",
+      "parentUuid": "5041ddfb_6c2d87f8",
+      "range": {
+        "startLine": 65,
+        "startChar": 29,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e21df150_426725cc",
@@ -169,6 +325,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00fcf840_3beac1f1",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "I have created a follow-up CL that checks the flag https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4745081",
+      "parentUuid": "e21df150_426725cc",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6e0ff07_905f2621",
         "filename": "bisection/testfailuredetection/test_failure_detection.go",
         "patchSetId": 8
@@ -180,6 +354,24 @@
       "writtenOn": "2023-08-03T02:56:21Z",
       "side": 1,
       "message": "Should we log something here for debugging purpose?",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9cf304_96ad775d",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6e0ff07_905f2621",
       "revId": "ee36065b939738b17459b40528b165a0844b6b13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd724076_9902fe26",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea10bcd_48c6c73e",
+      "range": {
+        "startLine": 118,
+        "startChar": 32,
+        "endLine": 118,
+        "endChar": 40
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01502fcd_85a6d957",
@@ -220,6 +436,30 @@
       "writtenOn": "2023-08-03T06:14:16Z",
       "side": 1,
       "message": "I think this log may be a bit misleading. How about \"Cannot find new test failures to bisect\"?",
+      "range": {
+        "startLine": 129,
+        "startChar": 22,
+        "endLine": 129,
+        "endChar": 60
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a938940e_2d1d1e21",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01502fcd_85a6d957",
       "range": {
         "startLine": 129,
         "startChar": 22,
@@ -266,6 +506,48 @@
         "endLine": 216,
         "endChar": 31
       },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ff645b_5bcad783",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a181bb6_b2f3de3e",
+      "range": {
+        "startLine": 216,
+        "startChar": 5,
+        "endLine": 216,
+        "endChar": 31
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2403b49_c6861428",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T23:37:05Z",
+      "side": 1,
+      "message": "I can\u0027t come up a good name for this. `saveTestFailureAndAnalysisAndSendTaskToBisector` feels a bit too long. \nI just added a comment.",
+      "parentUuid": "f0ff92f3_d00076fb",
       "revId": "ee36065b939738b17459b40528b165a0844b6b13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
