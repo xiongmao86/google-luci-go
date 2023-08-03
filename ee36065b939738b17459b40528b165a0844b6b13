@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e07991_26fc8675",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:56:21Z",
+      "side": 1,
+      "message": "Nits: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd18630_88c11518",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:56:21Z",
+      "side": 1,
+      "message": "Nits: perhaps put a comment here that it is luci-bisection or luci-bisection-dev?",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2fa2880_b3e5dcf0",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:56:21Z",
+      "side": 1,
+      "message": "I think adding some comments here will make things easier to understand.",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ff8829b_7515f8d8",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:56:21Z",
+      "side": 1,
+      "message": "Maybe adding \"e.g. chromium\"?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 20
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d2be73_eca62dad",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:56:21Z",
+      "side": 1,
+      "message": "Do we need to enable the sweeper too? https://pkg.go.dev/go.chromium.org/luci/server/tq#hdr-Enabling_the_sweeper_on_Appengine",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfdd2a29_ce82624b",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:56:21Z",
+      "side": 1,
+      "message": "nits: to perform",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5041ddfb_6c2d87f8",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:56:21Z",
+      "side": 1,
+      "message": "Nits: I think LUCIAnalysis is \"more correct\"\n\nSee\n\nhttps://source.chromium.org/search?q\u003d%22LUCIAnalysis%22%20case:yes\u0026sq\u003d\nvs\nhttps://source.chromium.org/search?q\u003d%22LUCIanalysis%22%20case:yes",
+      "range": {
+        "startLine": 65,
+        "startChar": 29,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21df150_426725cc",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:56:21Z",
+      "side": 1,
+      "message": "Perhaps we should check for the enabled flag here, or at least put a TODO to do it, I think it may be easy to forget.",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e0ff07_905f2621",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:56:21Z",
+      "side": 1,
+      "message": "Should we log something here for debugging purpose?",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ff92f3_d00076fb",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T02:56:21Z",
+      "side": 1,
+      "message": "I found sending task to bisector is kind of unexpected, given the name of the function. Maybe we should rename or at least add a comment?",
+      "revId": "ee36065b939738b17459b40528b165a0844b6b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
