@@ -50,6 +50,11 @@ func (qm *Manager) CreditTryjobQuota(ctx context.Context) (*quotapb.OpResult, er
 	return nil, nil
 }
 
+// WritePolicy writes lucicfg updates to the srvquota policies.
+func (qm *Manager) WritePolicy(ctx context.Context) error {
+	return nil
+}
+
 // NewManager creates a new quota manager.
 func NewManager() *Manager {
 	qinit.Do(func() {

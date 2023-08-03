@@ -43,7 +43,8 @@ func TestConfigRefreshCron(t *testing.T) {
 		defer cancel()
 
 		pm := mockPM{}
-		pcr := NewRefresher(ct.TQDispatcher, &pm, ct.Env)
+		qm := mockQM{}
+		pcr := NewRefresher(ct.TQDispatcher, &pm, &qm, ct.Env)
 
 		Convey("for a new project", func() {
 			ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
@@ -150,5 +151,11 @@ func (m *mockPM) Poke(ctx context.Context, luciProject string) error {
 
 func (m *mockPM) UpdateConfig(ctx context.Context, luciProject string) error {
 	m.updates = append(m.updates, luciProject)
+	return nil
+}
+
+type mockQM struct{}
+
+func (qm *mockQM) WritePolicy(ctx context.Context) error {
 	return nil
 }
