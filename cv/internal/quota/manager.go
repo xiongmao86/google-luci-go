@@ -50,6 +50,21 @@ func (qm *Manager) CreditTryjobQuota(ctx context.Context) (*quotapb.OpResult, er
 	return nil, nil
 }
 
+// WritePolicy writes lucicfg updates to the srvquota policies.
+func (qm *Manager) WritePolicy(ctx context.Context, project string) error {
+	// TODO(aravindvasudev):
+	// 1. Get config from the datastore for the given `project`.
+	// 2. Construct policy config for each config group. credit/debit will
+	// have to use a deterministic fn which would walk through each and decide
+	// which one to use for the current run. For now, just write all the
+	// policies. (Note: this might be slow).
+	// 3. Call `qm.qapp.LoadPoliciesAuto()` for each policy. This fn is
+	// idempotent and is a noop when the policy already exists so we don't
+	// have to worry about checking if the policy exists first.
+
+	return nil
+}
+
 // NewManager creates a new quota manager.
 func NewManager() *Manager {
 	qinit.Do(func() {
