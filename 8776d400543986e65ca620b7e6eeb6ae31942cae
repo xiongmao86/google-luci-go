@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a754a0_ce3b163b",
+        "filename": "logdog/appengine/cmd/coordinator/default/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-03T01:15:40Z",
+      "side": 1,
+      "message": "Do we need to setup auth things to get RPC explorer to work correctly?",
+      "revId": "8776d400543986e65ca620b7e6eeb6ae31942cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
