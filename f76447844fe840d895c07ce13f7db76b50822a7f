@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60538fd_6ec8fe85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-03T02:37:56Z",
+      "side": 1,
+      "message": "One thing I forgot about is that GAE memcache is not accessible outside of GAEv1. This cron now writes datastore entities without clearing the cache, but other parts of logdog still may read them from cache.\n\nNeed to disable caching for them completely, otherwise there\u0027ll be stale reads. Something like this https://source.chromium.org/search?q\u003d%22$dscache.enable,false%22\u0026ss\u003dchromium",
+      "revId": "f76447844fe840d895c07ce13f7db76b50822a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
