@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4632ae7_df0ad341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-03T01:23:49Z",
+      "side": 1,
+      "message": "lgtm assuming no RPCs are actually hit (but instead intercepted by dispatch.yaml as comments suggest), because Pull Task Queues stuff will not really work.",
+      "revId": "8776d400543986e65ca620b7e6eeb6ae31942cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a754a0_ce3b163b",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-08-03T01:15:40Z",
       "side": 1,
       "message": "Do we need to setup auth things to get RPC explorer to work correctly?",
+      "revId": "8776d400543986e65ca620b7e6eeb6ae31942cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "692fca3f_58eb6543",
+        "filename": "logdog/appengine/cmd/coordinator/default/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-03T01:23:49Z",
+      "side": 1,
+      "message": "No. It uses OAuth tokens that are supported by default.",
+      "parentUuid": "76a754a0_ce3b163b",
       "revId": "8776d400543986e65ca620b7e6eeb6ae31942cae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
