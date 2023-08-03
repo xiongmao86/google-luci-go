@@ -20,3 +20,4 @@ cron:
 - description: "Global metrics collection"
   url: /internal/cron/collect-global-metrics
   schedule: every 5 minutes
+  
