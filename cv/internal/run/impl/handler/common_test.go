@@ -24,6 +24,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/quota/quotapb"
 	"go.chromium.org/luci/server/tq/tqtesting"
 
 	"go.chromium.org/luci/common/clock/testclock"
@@ -464,6 +465,7 @@ func makeImpl(ct *cvtesting.Test) (*Impl, dependencies) {
 		BQExporter:  bq.NewExporter(ct.TQDispatcher, ct.BQFake, ct.Env),
 		RdbNotifier: rdb.NewNotifier(ct.TQDispatcher, cf),
 		Publisher:   pubsub.NewPublisher(ct.TQDispatcher, ct.Env),
+		QM:          &quotaManagerMock{},
 		Env:         ct.Env,
 	}
 	return impl, deps
@@ -493,4 +495,22 @@ func (t *tryjobNotifierMock) ScheduleUpdate(ctx context.Context, id common.Tryjo
 	t.updateScheduled = append(t.updateScheduled, id)
 	t.m.Unlock()
 	return nil
+}
+
+type quotaManagerMock struct{}
+
+func (qm *quotaManagerMock) DebitRunQuota(ctx context.Context) (*quotapb.OpResult, error) {
+	return &quotapb.OpResult{}, nil
+}
+
+func (qm *quotaManagerMock) CreditRunQuota(ctx context.Context) (*quotapb.OpResult, error) {
+	return &quotapb.OpResult{}, nil
+}
+
+func (qm *quotaManagerMock) DebitTryjobQuota(ctx context.Context) (*quotapb.OpResult, error) {
+	return nil, nil
+}
+
+func (qm *quotaManagerMock) CreditTryjobQuota(ctx context.Context) (*quotapb.OpResult, error) {
+	return nil, nil
 }

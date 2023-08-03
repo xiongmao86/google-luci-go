@@ -32,12 +32,12 @@ type Manager struct {
 
 // DebitRunQuota debits the run quota from a given user's account.
 func (qm *Manager) DebitRunQuota(ctx context.Context) (*quotapb.OpResult, error) {
-	return nil, nil
+	return &quotapb.OpResult{}, nil
 }
 
 // CreditRunQuota credits the run quota into a given user's account.
 func (qm *Manager) CreditRunQuota(ctx context.Context) (*quotapb.OpResult, error) {
-	return nil, nil
+	return &quotapb.OpResult{}, nil
 }
 
 // DebitTryjobQuota debits the tryjob quota from a given user's account.
