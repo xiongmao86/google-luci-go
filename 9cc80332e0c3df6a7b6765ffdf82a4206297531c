@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2d40ad_962b0c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-03T16:58:52Z",
+      "side": 1,
+      "message": "(Please use vadimsh@chromium.org here if possible, I unfortunately need my @google.com separate for git admin tasks, so it shows up in auto-complete as well).",
+      "revId": "9cc80332e0c3df6a7b6765ffdf82a4206297531c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
