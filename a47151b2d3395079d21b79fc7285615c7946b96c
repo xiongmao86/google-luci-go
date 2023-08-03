@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aed0484_5f84b974",
+        "filename": "bisection/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b732194_b8a4fe81",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73cae7fd_418af88f",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "258917ae_21829cf9",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73cae7fd_418af88f",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "404d3947_eb909dac",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-07-25T04:40:45Z",
       "side": 1,
       "message": "Maybe \"LUCI Analysis Project\"?",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 51
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bed37ad_6c8dc044",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "404d3947_eb909dac",
       "range": {
         "startLine": 39,
         "startChar": 26,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d707a66_32eb3206",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b714b1_4ee23fa2",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 78
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bca21e14_9f72544e",
@@ -94,6 +178,24 @@
       "writtenOn": "2023-07-25T04:40:45Z",
       "side": 1,
       "message": "I know it\u0027s unlikely, but perhaps we should put a LIMIT clause, just in case something went wrong and we don\u0027t run into memory issue.",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf30a80_d088bff7",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done, update the limit to 5000",
+      "parentUuid": "bca21e14_9f72544e",
       "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2485c485_c1e0a18e",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77378d91_010fdcbd",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e82b86b1_956df300",
@@ -128,6 +248,24 @@
       "writtenOn": "2023-07-25T04:40:45Z",
       "side": 1,
       "message": "I think we have agreed to keep this?",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "514cdf92_ca81cf72",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e82b86b1_956df300",
       "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +287,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "501aff41_06b74886",
+        "filename": "bisection/proto/v1/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da5e9289_3f947fcb",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77d315b6_cd794bb2",
@@ -162,6 +318,30 @@
       "writtenOn": "2023-07-25T04:40:45Z",
       "side": 1,
       "message": "Nits: I would name it LUCIAnalysis",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64daa0ef_7fb21beb",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d315b6_cd794bb2",
       "range": {
         "startLine": 78,
         "startChar": 1,
@@ -195,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0411e1_2bf00dcd",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47cdcc53_95e68324",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc91cbfe_03fd237f",
@@ -208,6 +412,24 @@
       "writtenOn": "2023-07-25T04:40:45Z",
       "side": 1,
       "message": "Perhaps we should annotate this as well",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850e684d_09d2139a",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc91cbfe_03fd237f",
       "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +457,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a022d0_78763e68",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00332f34_f2353476",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74d36ce3_a1ccd198",
@@ -248,6 +494,24 @@
       "writtenOn": "2023-07-25T04:40:45Z",
       "side": 1,
       "message": "Do you need this? I think datastore will create the ID.",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc39e5c_1e5db5db",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74d36ce3_a1ccd198",
       "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -269,6 +533,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6ce468_a11b29ca",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ac839d_d24cce3a",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e747ad83_993af33c",
@@ -282,6 +564,24 @@
       "writtenOn": "2023-07-25T04:40:45Z",
       "side": 1,
       "message": "Should we set the status \u003d CREATE here as well?",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9c8f85_0bf8ca50",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e747ad83_993af33c",
       "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -309,6 +609,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ed3aab_2fb59efa",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fee934b5_7c5dafa4",
+      "range": {
+        "startLine": 126,
+        "startChar": 14,
+        "endLine": 126,
+        "endChar": 17
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "506ff37d_eef232db",
@@ -322,6 +646,24 @@
       "writtenOn": "2023-07-25T04:40:45Z",
       "side": 1,
       "message": "We should set testFailureAnalysis.TestFailure to the primary test failure as well.",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9cc5930_78bfd086",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506ff37d_eef232db",
       "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -345,6 +687,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5120eddc_7d3bd9c4",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "why we want to assert this? If the calculate is correct, it should be always [0-1].",
+      "parentUuid": "826d9393_8ef80767",
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e4b1cd2_b7c93111",
         "filename": "bisection/util/datastoreutil/test_failure_queries.go",
         "patchSetId": 2
@@ -356,6 +716,30 @@
       "writtenOn": "2023-07-25T04:40:45Z",
       "side": 1,
       "message": "Nits: I think if variantHash !\u003d \"\" is easier to read",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "a47151b2d3395079d21b79fc7285615c7946b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2b7af2_d950436b",
+        "filename": "bisection/util/datastoreutil/test_failure_queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-03T01:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4b1cd2_b7c93111",
       "range": {
         "startLine": 32,
         "startChar": 4,
