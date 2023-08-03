@@ -18,6 +18,7 @@ package main
 
 import (
 	"context"
+	"flag"
 	"fmt"
 	"net/http"
 
@@ -31,6 +32,8 @@ import (
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/pubsub"
 	"go.chromium.org/luci/bisection/server"
+	"go.chromium.org/luci/bisection/testfailureanalysis/bisection"
+	"go.chromium.org/luci/bisection/testfailuredetection"
 	"go.chromium.org/luci/grpc/prpc"
 
 	"github.com/golang/protobuf/proto"
@@ -151,6 +154,10 @@ func main() {
 		secrets.NewModuleFromFlags(),          // Needed by encryptedcookies.
 		tq.NewModuleFromFlags(),
 	}
+	luciAnalysisProject := ""
+	flag.StringVar(
+		&luciAnalysisProject, "luci-analysis-project", luciAnalysisProject, `the GCP project id of LUCI analysis.`,
+	)
 
 	luciserver.Main(nil, modules, func(srv *luciserver.Server) error {
 		mwc := pageMiddlewareChain(srv)
@@ -204,6 +211,8 @@ func main() {
 		revertculprit.RegisterTaskClass()
 		cancelanalysis.RegisterTaskClass()
 		culpritverification.RegisterTaskClass()
+		testfailuredetection.RegisterTaskClass(srv, luciAnalysisProject)
+		bisection.RegisterTaskClass()
 
 		return nil
 	})
