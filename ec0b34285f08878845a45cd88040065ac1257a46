@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27dbec6_6dcfcb0e",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-03T15:43:10Z",
+      "side": 1,
+      "message": "This is cool. Couple of questions/suggestions:\n1. The variable name should not be retrypolicy as it does more than that. As [the doc](https://github.com/grpc/grpc/blob/master/doc/service_config.md) suggests, I\u0027d suggest to rename it to ServiceConfig.\n2. If we did go with this approach, I don\u0027t think we should put the config here. It is the config that LUCI Config exposes to all its clients (not only the client here). So you probably want to move it close to where service proto is defined.\n3. If all you care is just retry, you can achieve the same with `context.WithDeadline` + [retry function](https://pkg.go.dev/github.com/luci/luci-go/common/retry#Retry) without having to handcraft the service config",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68836fda_7d25edcc",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-03T15:43:10Z",
+      "side": 1,
+      "message": "Content should really be `[]byte` but the ship has sailed too far I guess.",
+      "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18494022_71b84532",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-03T15:43:10Z",
+      "side": 1,
+      "message": "I think it still has value to initialize our own http client and setting `auth.GetRPCTransport(ctx, auth.NoAuth)` as transport so that we get all the [instrumentation](https://chromium.googlesource.com/infra/luci/luci-go/+/72970777cc8b/server/auth/client.go#347) for free. WDYT?",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 20
+      },
+      "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a107890e_a36f50d5",
+        "filename": "config/impl/remote/remote_v2_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-03T15:43:10Z",
+      "side": 1,
+      "message": "I believe this is not needed any more: https://screenshot.googleplex.com/3gBdNMbcL77PLta",
+      "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
