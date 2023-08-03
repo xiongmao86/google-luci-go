@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ee239a_67820c71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-03T06:14:53Z",
+      "side": 1,
+      "message": "I saw your CLs on the sweeper, so I\u0027m happy to approve this CL 😊",
+      "revId": "fec888eed688428921f97269d5d34eb573ecd0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
