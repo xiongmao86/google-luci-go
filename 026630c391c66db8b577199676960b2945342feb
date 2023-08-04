@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff9f1006_a3b72750",
+        "filename": "bisection/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T05:58:32Z",
+      "side": 1,
+      "message": "It is not used anymore. I will create a follow-up CL to clean up.",
+      "parentUuid": "e520c10c_2c614763",
+      "revId": "026630c391c66db8b577199676960b2945342feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6e39986_cddf54e7",
         "filename": "bisection/main.go",
         "patchSetId": 3
