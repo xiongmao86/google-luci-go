@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af1c701_f9ca9b05",
+        "filename": "bisection/frontend/handlers/index.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-04T06:54:53Z",
+      "side": 1,
+      "message": "nit:\nshall we preserve anchors and querystrings as well (i.e. `#` and `?`(? \nprobably doesn\u0027t matter if no existing pages support that.",
+      "range": {
+        "startLine": 27,
+        "startChar": 50,
+        "endLine": 27,
+        "endChar": 71
+      },
+      "revId": "fec22b574a70d6f2575b55ba2b7e1a4e9ff72149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
