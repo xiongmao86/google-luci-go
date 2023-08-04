@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d343d325_bd6d6576",
+        "filename": "bisection/frontend/handlers/index.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-04T06:01:42Z",
+      "side": 1,
+      "message": "q: why do we need to handle this separately?",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "026630c391c66db8b577199676960b2945342feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e520c10c_2c614763",
         "filename": "bisection/main.go",
         "patchSetId": 3
