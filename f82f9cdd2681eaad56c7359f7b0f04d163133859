@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e79c9f0_92646a18",
+        "filename": "bisection/util/variant_util_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-04T01:02:08Z",
+      "side": 1,
+      "message": "This test is flaky, fails on unrelated CLs e.g. https://ci.chromium.org/ui/p/infra/builders/try/luci-go-try-bionic-64/b8773736072703210897/overview",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 73
+      },
+      "revId": "f82f9cdd2681eaad56c7359f7b0f04d163133859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
