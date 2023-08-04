@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9e8560ed_3a8f40b8",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-04T20:42:29Z",
+      "side": 1,
+      "message": "Note, This code follows the official grpc example [client code](https://github.com/grpc/grpc-go/blob/master/examples/features/retry/README.md). I\u0027d prefer it\u0027s be more grpc-standard-style instead of duplicating the wheels or using a LUCI-style only code, unless we find out any significant drawbacks in future.",
+      "parentUuid": "15acd9e3_12ce2f69",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "68836fda_7d25edcc",
         "filename": "config/impl/remote/remote_v2.go",
         "patchSetId": 2
