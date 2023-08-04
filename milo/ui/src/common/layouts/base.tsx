@@ -12,12 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useLoaderData } from 'react-router-dom';
-
-import { AuthState } from '@/common/api/auth_state';
-import { AuthStateProvider } from '@/common/components/auth_state_provider';
 import { ErrorBoundary } from '@/common/components/error_boundary';
-import { PageMetaProvider } from '@/common/components/page_meta/page_meta_provider';
 
 import { MainContent } from './main_content/main_content';
 
@@ -25,15 +20,9 @@ import { MainContent } from './main_content/main_content';
  * Renders page header, and tooltip.
  */
 export function BaseLayout() {
-  const initialAuthState = useLoaderData() as AuthState;
-
   return (
     <ErrorBoundary>
-      <AuthStateProvider initialValue={initialAuthState}>
-        <PageMetaProvider>
-          <MainContent />
-        </PageMetaProvider>
-      </AuthStateProvider>
+      <MainContent />
     </ErrorBoundary>
   );
 }
