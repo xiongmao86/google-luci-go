@@ -15,11 +15,22 @@
 package handlers
 
 import (
+	"fmt"
+	"net/http"
+	"regexp"
+
 	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/templates"
 )
 
-// IndexPage serves a GET request for the index page for the frontend
-func IndexPage(ctx *router.Context) {
-	templates.MustRender(ctx.Request.Context(), ctx.Writer, "pages/index.html", templates.Args{})
+var analysisPageRE = regexp.MustCompile("^/analysis/b/([0-9]+)$")
+
+// Redirect returns a handler that redirect traffics to Milo.
+func Redirect(redirectURL string) func(ctx *router.Context) {
+	return func(ctx *router.Context) {
+		if matches := analysisPageRE.FindStringSubmatch(ctx.Request.URL.Path); len(matches) > 0 {
+			http.Redirect(ctx.Writer, ctx.Request, fmt.Sprintf("%s/analysis/b/%s", redirectURL, matches[1]), http.StatusFound)
+			return
+		}
+		http.Redirect(ctx.Writer, ctx.Request, redirectURL, http.StatusFound)
+	}
 }
