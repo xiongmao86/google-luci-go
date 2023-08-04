@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e2933d_4e090add",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T02:14:06Z",
+      "side": 1,
+      "message": "Should the detector populate these two field?",
+      "revId": "092b8c28a46fb2a88b2a83428c0016097ab94ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbabd6f_e8db6e82",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T02:14:06Z",
+      "side": 1,
+      "message": "FYI, I will refactor Detector to use this TestFailureBundle",
+      "revId": "092b8c28a46fb2a88b2a83428c0016097ab94ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

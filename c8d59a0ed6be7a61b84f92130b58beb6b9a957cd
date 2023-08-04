@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fb7e8ab_75d6e347",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T02:14:06Z",
+      "side": 1,
+      "message": "I see your point. \nBut since `test name` and `test suite name` are specific to Chromium and the `TestFailure` model is intended to support other LUCI projects, should we make the field more generic, otherwise we will have lots of field for different project? For example,  \n```\nmessage metadata {\n   oneof project {\n      ChromiumMatadata chromiumMetadata \u003d 1;\n   }\n}\n\nmessage ChromiumMatadata {\n   string testName \u003d 1;\n   string testSuiteName \u003d 2;\n}\n```",
+      "parentUuid": "d6a52dd1_659467bb",
+      "revId": "c8d59a0ed6be7a61b84f92130b58beb6b9a957cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71c8dfb0_4ac36ccb",
         "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
         "patchSetId": 1
