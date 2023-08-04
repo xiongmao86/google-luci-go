@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc2e256_8efd353d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-04T07:46:01Z",
+      "side": 1,
+      "message": "I reviewed the usages in infra/infra here:\nhttps://source.chromium.org/search?q\u003dShouldResembleProto%20-filepath:go%2Fsrc%2Fgo.chromium.org%2F\n\nI couldn\u0027t see any other examples of .Tasks().Payloads() slices being compared, so hopefully the roll into infra/infra is clean...",
+      "revId": "aab75be9dce758230e33f99a013f5f2bb1b6374f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
