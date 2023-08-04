@@ -42,6 +42,7 @@ import { createStaticTrustedURL } from '@/generic_libs/tools/utils';
 import { AuthStateInitializer } from './common/components/auth_state_provider';
 import { PageMetaProvider } from './common/components/page_meta/page_meta_provider';
 import { NON_TRANSIENT_ERROR_CODES } from './common/constants';
+import { withErrorEle } from './common/tools/router_utils';
 import { ArtifactPageLayout } from './pages/artifact/artifact_page_layout';
 import { ImageDiffArtifactPage } from './pages/artifact/image_diff_artifact_page';
 import { RawArtifactPage } from './pages/artifact/raw_artifact_page';
@@ -169,113 +170,121 @@ export function App({ initOpts }: AppProps) {
     [store]
   );
 
-  const router = createBrowserRouter([
-    {
-      // Use a 'ui' route to enclose all routes instead of setting the basename
-      // to 'ui' so the URLs work the same whether they are consumed by a
-      // component/function imported from 'react-router' or from other modules.
-      path: 'ui',
-      element: (
-        <AuthStateInitializer>
-          <BaseLayout />
-        </AuthStateInitializer>
-      ),
-      loader: async () => obtainAuthState(),
-      children: [
-        { path: 'login', element: <LoginPage /> },
-        { path: 'search', loader: searchRedirectionLoader },
-        { path: 'builder-search', element: <BuilderSearch /> },
-        {
-          path: 'p/:project/test-search',
-          element: <TestSearch />,
-        },
-        { path: 'p/:project/builders', element: <BuildersPage /> },
-        { path: 'p/:project/g/:group/builders', element: <BuildersPage /> },
-        {
-          path: 'p/:project/builders/:bucket/:builder',
-          element: <BuilderPage />,
-        },
-        { path: 'b/:buildId/*?', element: <BuildPageShortLink /> },
-        {
-          path: 'p/:project/builders/:bucket/:builder/:buildNumOrId',
-          element: <BuildPage />,
-          children: [
-            { index: true, element: <BuildDefaultTab /> },
-            { path: BuildPageTab.Overview, element: <OverviewTab /> },
-            { path: BuildPageTab.TestResults, element: <TestResultsTab /> },
-            {
-              path: BuildPageTab.Steps,
-              element: <StepsTab />,
-              children: [
-                // Some old systems generate links to a step by appending suffix
-                // to /steps/ (crbug/1204954).
-                // This allows those links to continue to work.
-                { path: '*' },
-              ],
-            },
-            { path: BuildPageTab.RelatedBuilds, element: <RelatedBuildsTab /> },
-            { path: BuildPageTab.Timeline, element: <TimelineTab /> },
-            { path: BuildPageTab.Blamelist, element: <BlamelistTab /> },
-          ],
-        },
-        {
-          path: 'inv/:invId',
-          element: <InvocationPage />,
-          children: [
-            { index: true, element: <InvocationDefaultTab /> },
-            { path: 'test-results', element: <TestResultsTab /> },
-            { path: 'invocation-details', element: <InvocationDetailsTab /> },
-          ],
-        },
-        {
-          path: 'artifact',
-          element: <ArtifactPageLayout />,
-          children: [
-            {
-              path: 'text-diff/invocations/:invId/artifacts/:artifactId',
-              element: <TextDiffArtifactPage />,
-            },
-            {
-              path: 'text-diff/invocations/:invId/tests/:testId/results/:resultId/artifacts/:artifactId',
-              element: <TextDiffArtifactPage />,
-            },
-            {
-              path: 'image-diff/invocations/:invId/artifacts/:artifactId',
-              element: <ImageDiffArtifactPage />,
-            },
-            {
-              path: 'image-diff/invocations/:invId/tests/:testId/results/:resultId/artifacts/:artifactId',
-              element: <ImageDiffArtifactPage />,
-            },
-            {
-              path: 'raw/invocations/:invId/artifacts/:artifactId',
-              element: <RawArtifactPage />,
-            },
-            {
-              path: 'raw/invocations/:invId/tests/:testId/results/:resultId/artifacts/:artifactId',
-              element: <RawArtifactPage />,
-            },
-          ],
-        },
-        { path: 'test/:projectOrRealm/:testId', element: <TestHistoryPage /> },
-        { path: '*', element: <NotFoundPage /> },
-        {
-          path: 'bisection',
-          element: <BisectionLayout />,
-          children: [
-            {
-              index: true,
-              element: <FailureAnalysesPage />,
-            },
-            {
-              path: 'analysis/b/:bbid',
-              element: <AnalysisDetailsPage />,
-            },
-          ],
-        },
-      ],
-    },
-  ]);
+  const router = createBrowserRouter(
+    withErrorEle([
+      {
+        // Use a 'ui' route to enclose all routes instead of setting the basename
+        // to 'ui' so the URLs work the same whether they are consumed by a
+        // component/function imported from 'react-router' or from other modules.
+        path: 'ui',
+        element: (
+          <AuthStateInitializer>
+            <BaseLayout />
+          </AuthStateInitializer>
+        ),
+        loader: async () => obtainAuthState(),
+        children: [
+          { path: 'login', element: <LoginPage /> },
+          { path: 'search', loader: searchRedirectionLoader },
+          { path: 'builder-search', element: <BuilderSearch /> },
+          {
+            path: 'p/:project/test-search',
+            element: <TestSearch />,
+          },
+          { path: 'p/:project/builders', element: <BuildersPage /> },
+          { path: 'p/:project/g/:group/builders', element: <BuildersPage /> },
+          {
+            path: 'p/:project/builders/:bucket/:builder',
+            element: <BuilderPage />,
+          },
+          { path: 'b/:buildId/*?', element: <BuildPageShortLink /> },
+          {
+            path: 'p/:project/builders/:bucket/:builder/:buildNumOrId',
+            element: <BuildPage />,
+            children: [
+              { index: true, element: <BuildDefaultTab /> },
+              { path: BuildPageTab.Overview, element: <OverviewTab /> },
+              { path: BuildPageTab.TestResults, element: <TestResultsTab /> },
+              {
+                path: BuildPageTab.Steps,
+                element: <StepsTab />,
+                children: [
+                  // Some old systems generate links to a step by appending suffix
+                  // to /steps/ (crbug/1204954).
+                  // This allows those links to continue to work.
+                  { path: '*' },
+                ],
+              },
+              {
+                path: BuildPageTab.RelatedBuilds,
+                element: <RelatedBuildsTab />,
+              },
+              { path: BuildPageTab.Timeline, element: <TimelineTab /> },
+              { path: BuildPageTab.Blamelist, element: <BlamelistTab /> },
+            ],
+          },
+          {
+            path: 'inv/:invId',
+            element: <InvocationPage />,
+            children: [
+              { index: true, element: <InvocationDefaultTab /> },
+              { path: 'test-results', element: <TestResultsTab /> },
+              { path: 'invocation-details', element: <InvocationDetailsTab /> },
+            ],
+          },
+          {
+            path: 'artifact',
+            element: <ArtifactPageLayout />,
+            children: [
+              {
+                path: 'text-diff/invocations/:invId/artifacts/:artifactId',
+                element: <TextDiffArtifactPage />,
+              },
+              {
+                path: 'text-diff/invocations/:invId/tests/:testId/results/:resultId/artifacts/:artifactId',
+                element: <TextDiffArtifactPage />,
+              },
+              {
+                path: 'image-diff/invocations/:invId/artifacts/:artifactId',
+                element: <ImageDiffArtifactPage />,
+              },
+              {
+                path: 'image-diff/invocations/:invId/tests/:testId/results/:resultId/artifacts/:artifactId',
+                element: <ImageDiffArtifactPage />,
+              },
+              {
+                path: 'raw/invocations/:invId/artifacts/:artifactId',
+                element: <RawArtifactPage />,
+              },
+              {
+                path: 'raw/invocations/:invId/tests/:testId/results/:resultId/artifacts/:artifactId',
+                element: <RawArtifactPage />,
+              },
+            ],
+          },
+          {
+            path: 'test/:projectOrRealm/:testId',
+            element: <TestHistoryPage />,
+          },
+          { path: '*', element: <NotFoundPage /> },
+          {
+            path: 'bisection',
+            element: <BisectionLayout />,
+            children: [
+              {
+                index: true,
+                element: <FailureAnalysesPage />,
+              },
+              {
+                path: 'analysis/b/:bbid',
+                element: <AnalysisDetailsPage />,
+              },
+            ],
+          },
+        ],
+      },
+    ])
+  );
 
   return (
     <LocalizationProvider dateAdapter={AdapterLuxon}>
