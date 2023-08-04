@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f28a2e1e_846005ad",
+        "filename": "led/ledcmd/get_builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-04T01:58:49Z",
+      "side": 1,
+      "message": "conversion `toNewTaskRequest` added. Now non real build case works and seems to work the same as swarming v1 version.",
+      "parentUuid": "bbef0e1f_cd9f329b",
+      "revId": "18f1308b23c80f2d9eecb945603777c6f2ca4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b0365c8_9dddebf7",
         "filename": "led/ledcmd/launch.go",
         "patchSetId": 7
