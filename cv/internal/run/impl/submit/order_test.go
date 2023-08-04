@@ -62,7 +62,7 @@ func TestComputeOrder(t *testing.T) {
 				},
 			}
 			So(mustComputeOrder([]*run.RunCL{clHard, clSoft}),
-				ShouldResembleProto,
+				ShouldResembleProtoLegacy,
 				[]*run.RunCL{clHard, clSoft},
 			)
 		})
