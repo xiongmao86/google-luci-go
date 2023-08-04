@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc07eeba_289505dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T05:42:25Z",
+      "side": 1,
+      "message": "Hi Tuan, I lost this branch on my local. \nI will abandon this CL and create another one to address your comments.",
+      "revId": "12402493f238c12bf1afc46008905fc1b8e7d374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25085249_252923ce",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-06-27T06:39:38Z",
       "side": 1,
       "message": "Do we still need IndexPage?",
+      "revId": "12402493f238c12bf1afc46008905fc1b8e7d374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73af8227_e5230dd8",
+        "filename": "bisection/frontend/handlers/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T05:42:25Z",
+      "side": 1,
+      "message": "Done, removed",
+      "parentUuid": "25085249_252923ce",
       "revId": "12402493f238c12bf1afc46008905fc1b8e7d374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -35,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4c69e1_bce5a6c9",
+        "filename": "bisection/frontend/handlers/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T05:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0552aaf_de048ee3",
+      "revId": "12402493f238c12bf1afc46008905fc1b8e7d374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2798fcb6_42e3c193",
@@ -48,6 +101,24 @@
       "writtenOn": "2023-06-27T06:39:38Z",
       "side": 1,
       "message": "Do you need this? I think NotFound should redirect all traffic?",
+      "revId": "12402493f238c12bf1afc46008905fc1b8e7d374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5523e470_2ab4ef9e",
+        "filename": "bisection/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T05:42:25Z",
+      "side": 1,
+      "message": "Agreed. Removed the GET /",
+      "parentUuid": "2798fcb6_42e3c193",
       "revId": "12402493f238c12bf1afc46008905fc1b8e7d374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
