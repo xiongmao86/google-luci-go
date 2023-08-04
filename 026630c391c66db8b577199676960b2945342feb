@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbcb09d9_cb9c15e8",
+        "filename": "bisection/frontend/handlers/index.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-04T06:15:05Z",
+      "side": 1,
+      "message": "With the current structure, do we need to update the redirection code if bisection has more pages in the future?\n\nWould it be better to unconditionally redirect frontend visits to Milo?\nIf you want to handle invalid URLs, you can add additional handlers in Milo.\n\nThis way, the analysis backend doesn\u0027t need to know how the frontend route is structured (apart from the fact that there\u0027s always a \u0027/ui/bisection/\u0027 prefix).",
+      "parentUuid": "5ff37b5d_2923d6b5",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "026630c391c66db8b577199676960b2945342feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e520c10c_2c614763",
         "filename": "bisection/main.go",
         "patchSetId": 3
