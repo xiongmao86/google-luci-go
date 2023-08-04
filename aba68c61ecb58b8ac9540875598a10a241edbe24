@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86cdb88_3dd57fb3",
+        "filename": "logdog/appengine/cmd/coordinator/default/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-04T02:23:13Z",
+      "side": 1,
+      "message": "I believe a `luci_gae_vars` section is still necessary to declare vars before using the below (even if values are later overridden during automated deployment). But I\u0027m not 100% sure.\n\nThe usual pattern is to hardcode the dev instance of the service in luci_gae_vars:\n\n```\nluci_gae_vars:\n  luci-analysis-dev:\n    AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com\n    CONFIG_SERVICE_HOST: luci-config.appspot.com\n    TS_MON_ACCOUNT: app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com\n```\n\nThat way it is still possible to deploy to -dev from local checkout using `gae.py` tool.",
+      "revId": "aba68c61ecb58b8ac9540875598a10a241edbe24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
