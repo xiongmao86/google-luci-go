@@ -707,6 +707,10 @@ func mainImpl() int {
 			CacheDir: cache,
 			Env:      environ.System(),
 		}
+		experiments := stringset.NewFromSlice(bbclientInput.input.Build.Input.Experiments...)
+		if experiments.Has("luci.recipes.use_python3") {
+			invokeOpts.Env.Set("RECIPES_USE_PY3", "true")
+		}
 
 		go func() {
 			select {
