@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c0c94a_e6173c85",
+        "filename": "milo/ui/src/App.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-04T04:47:04Z",
+      "side": 1,
+      "message": "why were these reordered?",
+      "revId": "b7b1a7dad8a2ed7cc29f16c44b0a145ffd016000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
