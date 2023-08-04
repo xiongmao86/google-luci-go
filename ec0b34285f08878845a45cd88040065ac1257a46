@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "15acd9e3_12ce2f69",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-04T19:22:06Z",
+      "side": 1,
+      "message": "I admit that I just skimmed through the doc before and I read it carefully this time. I honestly don\u0027t follow why it is designed this way. Even though it is not explicitly called out, I think [this doc](https://screenshot.googleplex.com/BuGLmF5qKiJ4omu) is hinting retry configuration is controlled and distributed by the service while I do agree with you it\u0027s better to define it at the client side but it is okay for service to provide a standard default retry policy. Also [this doc](https://screenshot.googleplex.com/3GTaEXfGrkmhTMj) seems to suggest once we start to configure the service config in our DNS, the service config/retry policy defined at the client side is basically useless.\n\nSo to conclude, I\u0027m really not a fan of how retry is designed in the grpc library. but I\u0027m okay with going with this since it\u0027s unlikely to change and we are unlikely to put service config in our dns resolution. I also attempted using retry lib and to me, it\u0027s not really that bad if we use a callback pattern (See: https://crrev.com/c/4754212). I\u0027ll approve this change and you can make the final call.",
+      "parentUuid": "36764be6_c6d93b57",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "68836fda_7d25edcc",
         "filename": "config/impl/remote/remote_v2.go",
         "patchSetId": 2
