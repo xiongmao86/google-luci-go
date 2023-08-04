@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ff37b5d_2923d6b5",
+        "filename": "bisection/frontend/handlers/index.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T06:08:56Z",
+      "side": 1,
+      "message": "Because we want to make sub-directory working, eg `https://luci-bisection.appspot.com/analysis/b/8773886519250552865` redirect to `https://ci.chromium.org/ui/bisection/analysis/b/8773886519250552865`. \nThis also redirect wrong URL eg `https://luci-bisection.appspot.com/somethingwrong` to valid bisection page in milo.",
+      "parentUuid": "d343d325_bd6d6576",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "026630c391c66db8b577199676960b2945342feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e520c10c_2c614763",
         "filename": "bisection/main.go",
         "patchSetId": 3
