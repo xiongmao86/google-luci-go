@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a61060_14d7d1aa",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-04T02:44:12Z",
+      "side": 1,
+      "message": "Discussed via chat 😊",
+      "parentUuid": "2fb7e8ab_75d6e347",
+      "revId": "c8d59a0ed6be7a61b84f92130b58beb6b9a957cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71c8dfb0_4ac36ccb",

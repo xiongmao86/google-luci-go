@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f00a19_4bed320d",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-04T02:44:12Z",
+      "side": 1,
+      "message": "Yes, I think this will be used for most (all?) projects?",
+      "parentUuid": "17e2933d_4e090add",
+      "revId": "092b8c28a46fb2a88b2a83428c0016097ab94ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dbabd6f_e8db6e82",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-04T02:14:06Z",
       "side": 1,
       "message": "FYI, I will refactor Detector to use this TestFailureBundle",
+      "revId": "092b8c28a46fb2a88b2a83428c0016097ab94ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "507923a7_a23224f6",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-04T02:44:12Z",
+      "side": 1,
+      "message": "Noted.",
+      "parentUuid": "1dbabd6f_e8db6e82",
       "revId": "092b8c28a46fb2a88b2a83428c0016097ab94ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
