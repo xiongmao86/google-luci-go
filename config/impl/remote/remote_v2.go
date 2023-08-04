@@ -16,12 +16,16 @@ package remote
 
 import (
 	"context"
+	"time"
 
 	"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials"
+	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry"
 	pb "go.chromium.org/luci/config_service/proto"
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/server/auth"
@@ -65,6 +69,22 @@ type remoteV2Impl struct {
 }
 
 func (r *remoteV2Impl) GetConfig(ctx context.Context, configSet config.Set, path string, metaOnly bool) (*config.Config, error) {
+	req := &pb.GetConfigRequest{
+		ConfigSet: string(configSet),
+		Path:      path,
+	}
+	var res *pb.Config
+	err := retry.Retry(ctx, grpcRetryFactory, func() (err error) {
+		res, err = r.client.GetConfig(ctx, req)
+		return err
+	}, nil)
+
+	switch {
+	case status.Code(err) == codes.NotFound:
+		return nil, config.ErrNoConfig
+	case err != nil:
+		return nil, err
+	}
 	return nil, errors.New("Hasn't implemented yet. Please don't point to Luci-Config v2 service")
 }
 
@@ -85,4 +105,36 @@ func (r *remoteV2Impl) Close() error {
 		return nil
 	}
 	return r.conn.Close()
+}
+
+type grpcRetryIterator struct {
+	inner          retry.Iterator
+	retryableCodes []codes.Code
+}
+
+func (i *grpcRetryIterator) Next(ctx context.Context, err error) time.Duration {
+	switch s, ok := status.FromError(err); {
+	case !ok:
+		return retry.Stop
+	default:
+		for _, c := range i.retryableCodes {
+			if s.Code() == c {
+				return i.inner.Next(ctx, err)
+			}
+		}
+		return retry.Stop
+	}
+}
+
+var grpcRetryFactory retry.Factory = func() retry.Iterator {
+	return &grpcRetryIterator{
+		inner: &retry.ExponentialBackoff{
+			Limited: retry.Limited{
+				Delay:   100 * time.Millisecond,
+				Retries: 5,
+			},
+			Multiplier: 2,
+		},
+		retryableCodes: []codes.Code{codes.Unavailable, codes.Internal, codes.Unknown},
+	}
 }
