@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "940fe694_b0363b04",
+        "filename": "bisection/frontend/handlers/index.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T06:50:45Z",
+      "side": 1,
+      "message": "Updated.\n\n\u003e With the current structure, do we need to update the redirection code if bisection has more pages in the future?\n\nMaybe No? Since people will only arrive `https://luci-bisection.appspot.com/` via old links, after the redirection is done. \n\nAnyway, unconditionally redirect does save couple line of code. I updated it to just prepend the milo host to the path.",
+      "parentUuid": "bbcb09d9_cb9c15e8",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "026630c391c66db8b577199676960b2945342feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e520c10c_2c614763",
         "filename": "bisection/main.go",
         "patchSetId": 3
@@ -120,6 +144,24 @@
       "writtenOn": "2023-08-04T05:56:22Z",
       "side": 1,
       "message": "Super nits: I think it\u0027s a bit easier to read if we move this to line 162, near to where it is used.",
+      "revId": "026630c391c66db8b577199676960b2945342feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4027e9f7_933b4530",
+        "filename": "bisection/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-04T06:50:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6e39986_cddf54e7",
       "revId": "026630c391c66db8b577199676960b2945342feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
