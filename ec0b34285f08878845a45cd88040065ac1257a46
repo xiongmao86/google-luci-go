@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "36764be6_c6d93b57",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-04T01:03:53Z",
+      "side": 1,
+      "message": "\u003e1\nThis example [code](https://github.com/grpc/grpc-go/blob/master/examples/features/retry/README.md) does it in the same way. We should keep the name as `retrypolicy`. There are many other fields in serviceConfig. But here, it only focus on retry. \n\n\u003e2 \nI guess you\u0027re misled by this sentence `The service config is a mechanism that allows service owners to publish parameters to be automatically used by all clients of their service.` \nin the service config [doc](https://github.com/grpc/grpc/blob/master/doc/service_config.md). I was also misled at the first time.  But it means the server will *automatically* return a service config by the client side name resolver. It doesn\u0027t mean the retry policy should be put in server side repo. \n\nMoreover, it makes more sense that each client controls how they want to do the retries by themself.\n\n\u003e3\nUse luci retry function will add more code and it\u0027s tedious. It has to be wrapped in each implementation. Now that there is an official standard way to do retry, I\u0027d prefer to use that.",
+      "parentUuid": "b27dbec6_6dcfcb0e",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "68836fda_7d25edcc",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-08-03T15:43:10Z",
       "side": 1,
       "message": "Content should really be `[]byte` but the ship has sailed too far I guess.",
+      "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "663cb9c2_fa894d95",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-04T01:03:53Z",
+      "side": 1,
+      "message": "yeah, it\u0027s already been used everywhere across repos.",
+      "parentUuid": "68836fda_7d25edcc",
       "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66cc434_4e9648f1",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-04T01:03:53Z",
+      "side": 1,
+      "message": "make sense.",
+      "parentUuid": "18494022_71b84532",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 20
+      },
+      "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a107890e_a36f50d5",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-08-03T15:43:10Z",
       "side": 1,
       "message": "I believe this is not needed any more: https://screenshot.googleplex.com/3gBdNMbcL77PLta",
+      "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230ae55a_b513b99e",
+        "filename": "config/impl/remote/remote_v2_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-04T01:03:53Z",
+      "side": 1,
+      "message": "thx, good to know.",
+      "parentUuid": "a107890e_a36f50d5",
       "revId": "ec0b34285f08878845a45cd88040065ac1257a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
