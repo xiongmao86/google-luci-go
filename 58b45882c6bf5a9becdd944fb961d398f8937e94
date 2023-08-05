@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706df5cb_5a90d1d7",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-05T00:00:25Z",
+      "side": 1,
+      "message": "Unify and make all methods bind to `*Importer`. Currently they\u0027re mixed. Some of them are bound on `Importer` and some are bound to `*Importer`",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 9
+      },
+      "revId": "58b45882c6bf5a9becdd944fb961d398f8937e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
