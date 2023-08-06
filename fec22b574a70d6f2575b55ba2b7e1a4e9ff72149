@@ -22,6 +22,30 @@
       },
       "revId": "fec22b574a70d6f2575b55ba2b7e1a4e9ff72149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39583dca_e9bf0531",
+        "filename": "bisection/frontend/handlers/index.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-06T23:37:34Z",
+      "side": 1,
+      "message": "you\u0027re right. bisection doesn\u0027t use `#` or `?`.",
+      "parentUuid": "4af1c701_f9ca9b05",
+      "range": {
+        "startLine": 27,
+        "startChar": 50,
+        "endLine": 27,
+        "endChar": 71
+      },
+      "revId": "fec22b574a70d6f2575b55ba2b7e1a4e9ff72149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
