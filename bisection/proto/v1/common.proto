@@ -132,3 +132,9 @@ message GitilesRef {
   // Not the branch name, use "refs/heads/branch"
   string ref = 3;
 }
+
+// A key-value pair of strings.
+message StringPair {
+  string key = 1;
+  string value = 2;
+}
