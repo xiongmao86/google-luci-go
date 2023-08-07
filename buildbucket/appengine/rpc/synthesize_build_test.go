@@ -55,7 +55,7 @@ func TestValidateSynthesize(t *testing.T) {
 					Builder: "builder",
 				},
 			}
-			So(validateSynthesize(req), ShouldErrLike, "builder:")
+			So(validateSynthesize(req), ShouldErrLike, "builderrr:")
 		})
 	})
 
