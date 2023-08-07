@@ -56,7 +56,7 @@ export const FailedTestSection = observer(() => {
       store.buildPage.buildNumOrIdParam
     ) + '/test-results';
 
-  if (!testLoader?.firstPageLoaded) {
+  if (!testLoader?.firstPageLoaded || !store.buildPage.build) {
     return (
       <>
         <Header url={testsTabUrl} />
@@ -116,7 +116,7 @@ export const FailedTestSection = observer(() => {
           columnGetters={invState.columnGetters}
           historyUrl={urlSetSearchQueryParam(
             getTestHistoryURLPath(
-              store.buildPage.build!.data.builder.project,
+              store.buildPage.build.data.builder.project,
               testVariant.testId
             ),
             'q',
