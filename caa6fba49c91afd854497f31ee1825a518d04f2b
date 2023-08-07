@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3f11ccc_69ffbc9c",
+        "filename": "cipkg/base/generators/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T05:26:15Z",
+      "side": 1,
+      "message": "I mean... cli.Main would be available via reexec https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20230807040052-8a45e40ba894/cipd/client/cli#Main\n\nThe only downside would be that all executables which do this need to be updated any time `cipd` needs to be updated. I suspect that if we do deployment in an orderly fashion and can indicate this dependency via alerts/tracking/etc. then it wouldn\u0027t be a big deal, but in the absence of that it\u0027s annoying.",
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e2497f_e9bbec67",
+        "filename": "cipkg/base/generators/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T05:26:15Z",
+      "side": 1,
+      "message": "probably should be a .Clone method of ensure.File instead",
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a35695_92309c70",
+        "filename": "cipkg/base/generators/embed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T05:26:15Z",
+      "side": 1,
+      "message": "NewEmbeddedFS?",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d3f696_df8a2cd5",
+        "filename": "cipkg/base/generators/embed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T05:26:15Z",
+      "side": 1,
+      "message": "this can double register?",
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa605329_b19856a5",
+        "filename": "cipkg/base/generators/import.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T05:26:15Z",
+      "side": 1,
+      "message": "Does this need to be exported?",
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff9e9409_0baf4c13",
+        "filename": "cipkg/base/generators/url.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T05:26:15Z",
+      "side": 1,
+      "message": "tbh I\u0027m still not entirely sure why we truncate this at all?",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
