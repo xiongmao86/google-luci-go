@@ -1,0 +1,415 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93da1387_d44c95e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "Sorry this review is dragging :/... Can\u0027t wait until we get down to small reviews again...",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f85838_2204825f",
+        "filename": "cipkg/base/actions/cipd.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "I would note here that it is implemented by finding an unpinned version of `cipd` on PATH, including relying on `cipd.bat` in windows contexts.\n\nOtherwise a reader may assume that this is somehow directly implementing the cipd export behavior (which is possible since the cipd client code does live in this same repo and is linkable).",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3e3d21_defb9319",
+        "filename": "cipkg/base/actions/cipd.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "Does this need to be an exported symbol? It seems a bit out of place vs the Action* symbols in this package.",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380a6b8c_980269b3",
+        "filename": "cipkg/base/actions/cipd.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "this is also really unfortunate",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77de310e_9e013033",
+        "filename": "cipkg/base/actions/cipd.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "I would note that on windows this can do some really screwy things if `%PATHEXT%` is set weird (e.g. if it has `py` in it or something like that).",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d201daf8_57dbccfa",
+        "filename": "cipkg/base/actions/command.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "can we use the proto message names in all the docstrings (e.g. `core.ActionCommand`) rather than making additional terminology?",
+      "range": {
+        "startLine": 25,
+        "startChar": 59,
+        "endLine": 25,
+        "endChar": 73
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc24db8_199554bb",
+        "filename": "cipkg/base/actions/command.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "I don\u0027t understand what\u0027s going on with renderDerivation, renderAll and render... is `template` really necessary? I usually associate that with UI rendering. Can these at least get some docstrings to explain what they\u0027re doing and why?\n\nLooking at the tests it seems that the templates are actually provided by the user in ActionCommand... is that documented on ActionCommand?",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed1c698_261ca287",
+        "filename": "cipkg/base/actions/copy.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 35,
+        "startChar": 60,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f31f6b1_126184dd",
+        "filename": "cipkg/base/actions/copy.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "are we guaranteed that this is a valid environment variable key? Is that documented as a constraint on d.Package.Action.Name? Is that enforced anywhere?",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b9a723_51a22558",
+        "filename": "cipkg/base/actions/copy.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "why does this need to be exported? It seems like it\u0027s an internal type?",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e438b4_37dfbed9",
+        "filename": "cipkg/base/actions/copy.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is a good use of `sync.Map` vs a (rw)mutex plus a typed `map[string]embed.FS`?",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa4e9ea_29761267",
+        "filename": "cipkg/base/actions/copy.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "iiuc they are silently discarded now? I suspect this should panic instead (another reason to just use a mutex and map instead)",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5234b0_2aea03e4",
+        "filename": "cipkg/base/actions/doc.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "can these match the proto message names they correspond to?",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d925833_aa7d13bd",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "not sure if golangci-lint is out of date here, or if this is real?",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea2598b_2f77da38",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 34
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f6b979_0d780384",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "quick docstring on Runtime (I think this is \"is this dependency only required for the execution of the derivation which depends on it\"?)\n\nActually, if that\u0027s the case, why not have Dependencies and RuntimeDependencies as separate fields in Package instead?",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ffd025f_59197096",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "globally? Or just within a package manager?",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf14d733_284ddc43",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "are you sure these should be struct values and not pointers? Or will there only be a single tree of these things in the end?",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d24a6617_fd15bafb",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "definitely needs docstring",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba1df74_435c8608",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "how do we detect loops? Or is this the reason why it\u0027s struct value instead of pointer?",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589ec2c9_024ea812",
+        "filename": "cipkg/base/actions/url.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-07T04:59:30Z",
+      "side": 1,
+      "message": "I suspect that errors closing the body or writing the file should actually fail this action.",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
