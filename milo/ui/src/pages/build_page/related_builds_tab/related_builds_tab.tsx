@@ -20,7 +20,7 @@ import '@/generic_libs/components/dot_spinner';
 import { useStore } from '@/common/store';
 import { DotSpinner } from '@/generic_libs/components/dot_spinner';
 
-import { RelatedBuildTable } from './related_builds_tab/related_build_table';
+import { RelatedBuildTable } from './related_build_table';
 
 export const RelatedBuildsTab = observer(() => {
   const store = useStore();
