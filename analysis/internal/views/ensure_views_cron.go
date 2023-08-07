@@ -22,7 +22,7 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/analysis/internal/bqutil"
-	"go.chromium.org/luci/analysis/internal/config"
+	"go.chromium.org/luci/analysis/pbutil"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -77,7 +77,7 @@ type makeTableMetadata func(luciProject string) *bigquery.TableMetadata
 
 var luciProjectViewQueries = map[string]makeTableMetadata{
 	"failure_association_rules": func(luciProject string) *bigquery.TableMetadata {
-		if !config.ProjectRe.MatchString(luciProject) {
+		if !pbutil.ProjectRe.MatchString(luciProject) {
 			panic("invalid LUCI Project")
 		}
 		return &bigquery.TableMetadata{
@@ -85,7 +85,7 @@ var luciProjectViewQueries = map[string]makeTableMetadata{
 		}
 	},
 	"clustered_failures": func(luciProject string) *bigquery.TableMetadata {
-		if !config.ProjectRe.MatchString(luciProject) {
+		if !pbutil.ProjectRe.MatchString(luciProject) {
 			panic("invalid LUCI Project")
 		}
 		return &bigquery.TableMetadata{
@@ -93,7 +93,7 @@ var luciProjectViewQueries = map[string]makeTableMetadata{
 		}
 	},
 	"cluster_summaries": func(luciProject string) *bigquery.TableMetadata {
-		if !config.ProjectRe.MatchString(luciProject) {
+		if !pbutil.ProjectRe.MatchString(luciProject) {
 			panic("invalid LUCI Project")
 		}
 		return &bigquery.TableMetadata{
@@ -101,7 +101,7 @@ var luciProjectViewQueries = map[string]makeTableMetadata{
 		}
 	},
 	"test_verdicts": func(luciProject string) *bigquery.TableMetadata {
-		if !config.ProjectRe.MatchString(luciProject) {
+		if !pbutil.ProjectRe.MatchString(luciProject) {
 			panic("invalid LUCI Project")
 		}
 		return &bigquery.TableMetadata{
@@ -109,7 +109,7 @@ var luciProjectViewQueries = map[string]makeTableMetadata{
 		}
 	},
 	"test_variant_segments": func(luciProject string) *bigquery.TableMetadata {
-		if !config.ProjectRe.MatchString(luciProject) {
+		if !pbutil.ProjectRe.MatchString(luciProject) {
 			panic("invalid LUCI Project")
 		}
 		return &bigquery.TableMetadata{
@@ -117,7 +117,7 @@ var luciProjectViewQueries = map[string]makeTableMetadata{
 		}
 	},
 	"test_variant_segments_unexpected_realtime": func(luciProject string) *bigquery.TableMetadata {
-		if !config.ProjectRe.MatchString(luciProject) {
+		if !pbutil.ProjectRe.MatchString(luciProject) {
 			panic("invalid LUCI Project")
 		}
 		viewQuery := fmt.Sprintf(segmentsUnexpectedRealtimeQuery, luciProject)
