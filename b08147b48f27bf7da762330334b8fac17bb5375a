@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0bf0728_426e6aa7",
+        "filename": "milo/ui/src/build/components/build_table/build_num_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-07T01:42:34Z",
+      "side": 1,
+      "message": "In some parts we use `export const Component \u003d () \u003d\u003e {...}` and here we use `export function`, we need to standardise our component creation style.",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a76670_3b8dad5e",
+        "filename": "milo/ui/src/build/components/build_table/build_table.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-07T01:42:34Z",
+      "side": 1,
+      "message": "nit: make children optional?",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687adf19_e513bdf8",
+        "filename": "milo/ui/src/build/components/build_table/commit_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-07T01:42:34Z",
+      "side": 1,
+      "message": "Can we use one component per file? especially for exported components that are used separately, they can share a directory but be in separate files.\n\nI am also not sure why we need to make the cell a separate component? This will increase the number of components we need to render and MUI already renders quite a bit of them.",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17544f98_a3b9f674",
+        "filename": "milo/ui/src/build/components/build_table/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-07T01:42:34Z",
+      "side": 1,
+      "message": "nit: Rename file to `context.ts`",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7512cb09_5d77e651",
+        "filename": "milo/ui/src/build/components/build_table/create_time_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-07T01:42:34Z",
+      "side": 1,
+      "message": "what does the width 1px do?",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002583ff_1278cafa",
+        "filename": "milo/ui/src/build/components/build_table/run_duration_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-07T01:42:34Z",
+      "side": 1,
+      "message": "nit: maybe `Duration`",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b31e6f7_9ae99160",
+        "filename": "milo/ui/src/build/components/build_table/status_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-07T01:42:34Z",
+      "side": 1,
+      "message": "What happens if we put the full name `status`?",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
