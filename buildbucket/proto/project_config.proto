@@ -472,6 +472,11 @@ message BuilderConfig {
   }
 
   BuilderHealthLinks builder_health_metrics_links = 37;
+
+  // The owning team's contact email. This team is responsible for fixing
+  // any builder health issues (see Builder.Metadata.HealthSpec).
+  // Use with caution as this has no built-in validation.
+  string contact_team_email = 38;
 }
 
 // Configuration of buildbucket-swarming integration for one bucket.
