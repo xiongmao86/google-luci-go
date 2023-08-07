@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2130a10_d7c07575",
+        "filename": "milo/ui/src/build/components/build_table/build_num_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-07T02:09:28Z",
+      "side": 1,
+      "message": "I\u0027m fine either either syntax. Given that both styles already exist. I will leave it as it. Feel free to raise a CL to standardize and enforce the style.",
+      "parentUuid": "a0bf0728_426e6aa7",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8a76670_3b8dad5e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-07T01:42:34Z",
       "side": 1,
       "message": "nit: make children optional?",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a3873b_8b8f20bd",
+        "filename": "milo/ui/src/build/components/build_table/build_table.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-07T02:09:28Z",
+      "side": 1,
+      "message": "I will leave this as is given that it has the marginal benefit of reminding us to actually include rows when used in practice.",
+      "parentUuid": "f8a76670_3b8dad5e",
       "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bcfa063_944cf39f",
+        "filename": "milo/ui/src/build/components/build_table/commit_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-07T02:09:28Z",
+      "side": 1,
+      "message": "\u003e Can we use one component per file? especially for exported components that are used separately, they can share a directory but be in separate files.\n\nCopied from my other comment.\n\n\u003e @mdraz\nI did some search and it seems like the one component per file rule is usually enforced loosely.\nAnd given that most head and content cells are tiny and highly related, I decided to put them into the same file . Let me know what you think.\n\nPersonally, I feel following that rule too strictly can make files harder to work with especially when those components are tiny and highly coupled. But the difference is minimal and I\u0027m happy to split them if you disagree.\n\n\u003e I am also not sure why we need to make the cell a separate component?\n\nDo you mean merging the Cells with the rows? This is explained in the CL comment. The goal is to make the table more composible. We could (and will) have another build table sharing the same implementation but have different columns.\n\nOr do you mean merging the head cell and the content cell? I\u0027m not sure how to achieve that given that the HeadCell and ContentCell need to go to different places (under \u003cTableHead /\u003e and \u003cTableBody /\u003e respectively).",
+      "parentUuid": "687adf19_e513bdf8",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17544f98_a3b9f674",
         "filename": "milo/ui/src/build/components/build_table/common.ts",
         "patchSetId": 5
@@ -65,6 +119,24 @@
       "writtenOn": "2023-08-07T01:42:34Z",
       "side": 1,
       "message": "nit: Rename file to `context.ts`",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c5af5e_7f66cf60",
+        "filename": "milo/ui/src/build/components/build_table/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-07T02:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17544f98_a3b9f674",
       "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35200eaf_d29db505",
+        "filename": "milo/ui/src/build/components/build_table/create_time_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-07T02:09:28Z",
+      "side": 1,
+      "message": "That\u0027s a common strategy to make a table column shrink to fit content.\nThis leaves more space for other columns like the summary column.",
+      "parentUuid": "7512cb09_5d77e651",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "002583ff_1278cafa",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5746b379_2f40a919",
+        "filename": "milo/ui/src/build/components/build_table/run_duration_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-07T02:09:28Z",
+      "side": 1,
+      "message": "This is intentional to make the column smaller.\nAdded a comment.",
+      "parentUuid": "002583ff_1278cafa",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b31e6f7_9ae99160",
@@ -116,6 +224,24 @@
       "writtenOn": "2023-08-07T01:42:34Z",
       "side": 1,
       "message": "What happens if we put the full name `status`?",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9c0522_7f183c03",
+        "filename": "milo/ui/src/build/components/build_table/status_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-07T02:09:28Z",
+      "side": 1,
+      "message": "That will make the column a lot wider.\nAdded a comment.",
+      "parentUuid": "5b31e6f7_9ae99160",
       "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
