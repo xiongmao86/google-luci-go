@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bba87e_c6379d05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-07T05:29:53Z",
+      "side": 1,
+      "message": "Demo: https://13852-8a45e40-weiweil-move-related-builds-tab-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/win11-rel-dev/1815/related-builds",
+      "revId": "4edc4d1f3a7808804191ca50980bb84240791e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
