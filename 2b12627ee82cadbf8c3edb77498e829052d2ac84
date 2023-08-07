@@ -16,6 +16,24 @@
       "message": "Why do some places use this directly?  Is it to allow an empty project?  If so, maybe that should be an alternate function - ValidateProjectOrEmpty?",
       "revId": "2b12627ee82cadbf8c3edb77498e829052d2ac84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee454eef_e82fd991",
+        "filename": "analysis/pbutil/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-07T01:50:40Z",
+      "side": 1,
+      "message": "Made projectRe private, but ProjectRePattern must be exposed as it is used from rpc/names.go to construct the regexp patterns for resource names.",
+      "parentUuid": "c824a946_9176a2e7",
+      "revId": "2b12627ee82cadbf8c3edb77498e829052d2ac84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
