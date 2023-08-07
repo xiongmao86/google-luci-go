@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fff3fd_8adc2ef3",
+        "filename": "milo/ui/src/build/components/build_table/commit_column.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-07T03:14:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4bcfa063_944cf39f",
+      "revId": "b08147b48f27bf7da762330334b8fac17bb5375a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17544f98_a3b9f674",

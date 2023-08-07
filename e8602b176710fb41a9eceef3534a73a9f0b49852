@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0359e8fa_89f1b316",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-07T03:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f25f79_6670e2bc",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "e8602b176710fb41a9eceef3534a73a9f0b49852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "354fd2ef_4c3a50f0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-31T01:06:20Z",
       "side": 1,
       "message": "@mdraz\nI did some search and it seems like the one component per file rule is usually enforced loosely.\nAnd given that most head and content cells are tiny and highly related, I decided to put them into the same file . Let me know what you think.",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "e8602b176710fb41a9eceef3534a73a9f0b49852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d6e6a6_f8dfd2f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-07T03:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "354fd2ef_4c3a50f0",
       "range": {
         "startLine": 15,
         "startChar": 28,
