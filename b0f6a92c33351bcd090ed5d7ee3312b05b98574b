@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd98eae_b0b7e14c",
+        "filename": "config/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-08T01:59:10Z",
+      "side": 1,
+      "message": "In v1, it has `get_projects` api, where it fetches `Name` from each `project.cfg` file in each project repo. In V2, it\u0027s `ListConfigSets` rpc where it fetches from ConfigSet entity. `Name` and `ID` are basically the same. No need to parse all `project.cfg` file entities to extract the \"name\" field.\n\nBesides, I checked the BQ log, there are no any Prod requests to v1 `get_projects` endpoint in the past half of a year. So no dependency on the old `Name`. It\u0027s safe to make them the same.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 5
+      },
+      "revId": "b0f6a92c33351bcd090ed5d7ee3312b05b98574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
