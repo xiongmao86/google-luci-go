@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51832cb9_fe998141",
+        "filename": "luci_notify/notify/notify.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-08T05:55:51Z",
+      "side": 1,
+      "message": "I wonder if this could be really spammy? I guess cloud logging should dedup these pretty well... I would maybe just omit this and take its absence as an indicator instead.",
+      "revId": "4d6b0cc585091d18605c59b0cc553cdce97cd593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e59b95a_42bbe118",
+        "filename": "luci_notify/notify/notify.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-08T05:55:51Z",
+      "side": 1,
+      "message": "kind of unfortunate that `failingSteps` shadows the function; maybe the function could be `findFailingSteps`?",
+      "revId": "4d6b0cc585091d18605c59b0cc553cdce97cd593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b849ef_33a93492",
+        "filename": "luci_notify/notify/notify.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-08T05:55:51Z",
+      "side": 1,
+      "message": "nit: copy is a builtin function; maybe `msg`?",
+      "revId": "4d6b0cc585091d18605c59b0cc553cdce97cd593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a683c6e5_5290faa0",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-08T05:55:51Z",
+      "side": 1,
+      "message": "worth logging around here?",
+      "range": {
+        "startLine": 239,
+        "startChar": 29,
+        "endLine": 239,
+        "endChar": 44
+      },
+      "revId": "4d6b0cc585091d18605c59b0cc553cdce97cd593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
