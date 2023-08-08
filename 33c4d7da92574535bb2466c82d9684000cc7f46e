@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce62b9d_51fcc011",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-08T06:52:34Z",
+      "side": 1,
+      "message": "Perhaps it worths it to check if this row corresponds to the end position, and the next one corresponds to the start position?",
+      "revId": "33c4d7da92574535bb2466c82d9684000cc7f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
