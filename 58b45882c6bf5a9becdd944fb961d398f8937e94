@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "393d3200_fde94f53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-08T18:45:49Z",
+      "side": 1,
+      "message": "gentle ping",
+      "revId": "58b45882c6bf5a9becdd944fb961d398f8937e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "706df5cb_5a90d1d7",
         "filename": "config_service/internal/importer/importer.go",
         "patchSetId": 1
