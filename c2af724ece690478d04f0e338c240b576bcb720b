@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717e4b35_a501566e",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-08T00:24:59Z",
+      "side": 1,
+      "message": "Do we want to limit only looking at the last X days for test_verdicts?",
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da51f053_28ab9b74",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-08T00:24:59Z",
+      "side": 1,
+      "message": "Should we hardcode it to \"chromium\"?\n\nDo we need to add permission for LUCI Bisection to query from Buildbucket BQ?",
+      "range": {
+        "startLine": 140,
+        "startChar": 27,
+        "endLine": 140,
+        "endChar": 35
+      },
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d22482_4ba6d841",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-08T00:24:59Z",
+      "side": 1,
+      "message": "I think 3 days is probably OK, if we found it is too restricted, we can increase it later.\n\nBut I think we should add a comment to explain why we choose 3 days.",
+      "range": {
+        "startLine": 142,
+        "startChar": 63,
+        "endLine": 142,
+        "endChar": 77
+      },
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687c863d_058afa14",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-08T00:24:59Z",
+      "side": 1,
+      "message": "Do we need this? I think we already set the datasetID?",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 196,
+        "endChar": 14
+      },
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d215fb_e130b3fd",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-08T00:24:59Z",
+      "side": 1,
+      "message": "Should we limit to the past 30 days?\n\nIf we limit 1 there is a chance that it will scan the entire table.",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 8
+      },
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7da853_9f1458a6",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-08T00:24:59Z",
+      "side": 1,
+      "message": "When I tested on my CL, the running time is ~10sec for a query.\n\nBut if we combine RegressionStartPosition and RegressionEndPosition in one query, it also takes 10 secs (e.g. commit_position \u003d \u003cstart\u003e OR commit_position \u003d \u003cend\u003e)\n\nShould we combine them instead of using 2 separate query?",
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
