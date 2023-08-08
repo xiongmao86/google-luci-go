@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fb6134_88b2dc1e",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T18:28:07Z",
+      "side": 1,
+      "message": "nit: this seems to duplicate L120-L137 in GetConfig. can we create a helper function like ` (r *remoteV2Impl) populateConfig(ccontext.Context, *pb.Config) (config.Config,error) ` and parallel them instead?",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 3
+      },
+      "revId": "478402a048c141c48d25d7db53fa34171ad4631b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f865ac61_9b2e13ac",
+        "filename": "config/impl/remote/remote_v2_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T18:28:07Z",
+      "side": 1,
+      "message": "\u003e Error return value of `w.Write` is not checked\n\nPlease fix.",
+      "parentUuid": "c6a9b867_45dea0c2",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 0
+      },
+      "revId": "478402a048c141c48d25d7db53fa34171ad4631b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
