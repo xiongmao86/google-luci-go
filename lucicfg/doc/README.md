@@ -3081,7 +3081,7 @@ swarming.cache struct with fields `path`, `name` and `wait_for_warm_cache`.
 ### swarming.dimension {#swarming.dimension}
 
 ```python
-swarming.dimension(value, expiration = None)
+swarming.dimension(value, expiration = None, allow_empty = None)
 ```
 
 
@@ -3107,6 +3107,7 @@ luci.builder(
 
 * **value**: string value of the dimension. Required.
 * **expiration**: how long to wait (with minutes precision) for a bot with this dimension to become available and pick up the build, or None to wait until the overall build expiration timeout.
+* **allow_empty**: If True, the dimension value could be empty.
 
 
 #### Returns  {#swarming.dimension-returns}
@@ -3147,7 +3148,15 @@ Validates list of caches (may be an empty list, never None).
 ### swarming.validate_dimensions {#swarming.validate-dimensions}
 
 ```python
-swarming.validate_dimensions(attr, dimensions, allow_none = None)
+swarming.validate_dimensions(
+    # Required arguments.
+    attr,
+    dimensions,
+
+    # Optional arguments.
+    allow_none = None,
+    allow_empty_value = None,
+)
 ```
 
 
@@ -3166,6 +3175,7 @@ or a list of thereof (for repeated dimensions).
 * **attr**: field name with dimensions, for error messages. Required.
 * **dimensions**: a dict `{string: string|swarming.dimension}`. Required.
 * **allow_none**: if True, allow None values (indicates absence of the dimension).
+* **allow_empty_value**: If True, the dimension value could be empty.
 
 
 #### Returns  {#swarming.validate-dimensions-returns}

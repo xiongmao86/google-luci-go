@@ -311,7 +311,7 @@ def _builder(
         "shadow_service_account": validate.string("shadow_service_account", shadow_service_account, required = False),
         "shadow_pool": validate.string("shadow_pool", shadow_pool, required = False),
         "shadow_properties": validate.str_dict("shadow_properties", shadow_properties, required = False),
-        "shadow_dimensions": swarming.validate_dimensions("shadow_dimensions", shadow_dimensions, allow_none = True),
+        "shadow_dimensions": swarming.validate_dimensions("shadow_dimensions", shadow_dimensions, allow_none = True, allow_empty_value = True),
     }
 
     # Merge explicitly passed properties with the module-scoped defaults.
