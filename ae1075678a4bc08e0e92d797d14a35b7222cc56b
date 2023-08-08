@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6af7efa_dbf48e44",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-08T19:21:01Z",
+      "side": 1,
+      "message": "This doesn\u0027t lead anywhere. If you want to reference a line of code, use e.g. https://chromium.googlesource.com/infra/luci/luci-py/+/b517353c0df0b52b4bdda4231ff37e749dc627af/appengine/swarming/api_common.py#144 with commit hash in it.",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 70
+      },
+      "revId": "ae1075678a4bc08e0e92d797d14a35b7222cc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b2454c_c442eac4",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-08T19:21:01Z",
+      "side": 1,
+      "message": "a const can (and in this case probably should) be declared inside the function\n\n```\nfunc() {\n  const outputLength \u003d ...\n}\n```\n\nAlso what is this units? 1/10th of megabyte? Why not \"16 * 1000 * 1024\"?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 37
+      },
+      "revId": "ae1075678a4bc08e0e92d797d14a35b7222cc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a442b0_4cfb9ebb",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-08T19:21:01Z",
+      "side": 1,
+      "message": "unnecessary",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 197,
+        "endChar": 11
+      },
+      "revId": "ae1075678a4bc08e0e92d797d14a35b7222cc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
