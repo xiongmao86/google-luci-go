@@ -16,6 +16,23 @@
       "message": "Friendly ping :)",
       "revId": "d4b1377bbd3af8d73862f080dd8133d3a6fc439f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7069e96_04f8ec79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-08T02:29:18Z",
+      "side": 1,
+      "message": "LGTM, but I think we should wait for approval from Vadim as well.",
+      "revId": "d4b1377bbd3af8d73862f080dd8133d3a6fc439f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
