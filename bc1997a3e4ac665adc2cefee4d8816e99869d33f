@@ -53,6 +53,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "893e2801_6514c8ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-08T16:52:53Z",
+      "side": 1,
+      "message": "That is where the \"check if it\u0027s a luci group\" validation would go. Since this is mostly unvalidated (just the one check here that ensures it\u0027s a valid email), then nothing will be needed in buildbucket/appengine/internal/config/project.go.",
+      "parentUuid": "b137001a_fb4d68aa",
+      "revId": "bc1997a3e4ac665adc2cefee4d8816e99869d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f23140_65d486e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-08T16:52:53Z",
+      "side": 1,
+      "message": "nope. This is the lib that regenerates the starlark! There are tests where you should test that your validator works and that the builder is created properly with email\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/testdata/",
+      "parentUuid": "7016576f_160a0bd2",
+      "revId": "bc1997a3e4ac665adc2cefee4d8816e99869d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9fa8aa7_932d2504",
