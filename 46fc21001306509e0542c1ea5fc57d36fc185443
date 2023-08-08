@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990e531e_ad51d45c",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-08T06:50:06Z",
+      "side": 1,
+      "message": "I think this may not necessarily return the result for both the start and end position because there may be more than 1 row per (test_id, variant_hash, source_ref_hash, commit position).\n\nFor example, if there are 2 rows for endPosition and 1 row for start position, both rows for endPosition will be return.\n\nI think a group may help here.",
+      "revId": "46fc21001306509e0542c1ea5fc57d36fc185443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce28c23d_a261cfba",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-08T06:50:06Z",
+      "side": 1,
+      "message": "Nits: Should we annotate differently for the start position?",
+      "range": {
+        "startLine": 260,
+        "startChar": 44,
+        "endLine": 260,
+        "endChar": 77
+      },
+      "revId": "46fc21001306509e0542c1ea5fc57d36fc185443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
