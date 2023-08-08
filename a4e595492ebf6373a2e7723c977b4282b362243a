@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53fddf14_56628a99",
+        "filename": "milo/ui/src/generic_libs/components/routed_tabs/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-08T03:15:12Z",
+      "side": 1,
+      "message": "Are we keeping the state of the selected tab in two places, the url and the state? I have seen that it was better to make one a source of truth for the other, and it was always good to make that the URL.",
+      "revId": "a4e595492ebf6373a2e7723c977b4282b362243a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c9b456_94336282",
+        "filename": "milo/ui/src/generic_libs/components/routed_tabs/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-08T03:15:12Z",
+      "side": 1,
+      "message": "nit: `within ActiveTabContext`",
+      "revId": "a4e595492ebf6373a2e7723c977b4282b362243a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18847df2_98b01e8a",
+        "filename": "milo/ui/src/generic_libs/components/routed_tabs/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-08T03:15:12Z",
+      "side": 1,
+      "message": "nit: maybe `ActiveTabSetterContext` or `ActiveTabUpdaterContext`",
+      "revId": "a4e595492ebf6373a2e7723c977b4282b362243a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36eaa46_e260392e",
+        "filename": "milo/ui/src/generic_libs/components/routed_tabs/reducer.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-08T03:15:12Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be easier to just allow two values in the type field, all other fields are the same",
+      "revId": "a4e595492ebf6373a2e7723c977b4282b362243a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
