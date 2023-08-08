@@ -16,6 +16,24 @@
       "message": "Perhaps it worths it to check if this row corresponds to the end position, and the next one corresponds to the start position?",
       "revId": "33c4d7da92574535bb2466c82d9684000cc7f46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848a6700_190525bf",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-08T06:55:39Z",
+      "side": 1,
+      "message": "I believe if we group by commit position and order by commit position, the first row should be guaranteed to be end position, and the second row is start position.",
+      "parentUuid": "fce62b9d_51fcc011",
+      "revId": "33c4d7da92574535bb2466c82d9684000cc7f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
