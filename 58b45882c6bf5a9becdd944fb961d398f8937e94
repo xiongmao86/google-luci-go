@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "388a18fb_74854445",
+        "filename": "config_service/cmd/config_server/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T20:45:53Z",
+      "side": 1,
+      "message": "consider `/internal/reimport` as this is an api internal to LUCI Config so far.",
+      "range": {
+        "startLine": 103,
+        "startChar": 19,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "58b45882c6bf5a9becdd944fb961d398f8937e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "706df5cb_5a90d1d7",
@@ -36,6 +59,116 @@
         "startChar": 8,
         "endLine": 91,
         "endChar": 9
+      },
+      "revId": "58b45882c6bf5a9becdd944fb961d398f8937e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47c2d78_8dd6a1f6",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T20:45:53Z",
+      "side": 1,
+      "message": "thanks for the fix.",
+      "parentUuid": "706df5cb_5a90d1d7",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 9
+      },
+      "revId": "58b45882c6bf5a9becdd944fb961d398f8937e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f82bc6_7f39ee6b",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T20:45:53Z",
+      "side": 1,
+      "message": "Please add documentation",
+      "revId": "58b45882c6bf5a9becdd944fb961d398f8937e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83e3cda_38daecaa",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T20:45:53Z",
+      "side": 1,
+      "message": "typo: reimporting; same for L 552",
+      "range": {
+        "startLine": 542,
+        "startChar": 47,
+        "endLine": 542,
+        "endChar": 60
+      },
+      "revId": "58b45882c6bf5a9becdd944fb961d398f8937e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c0e36a_ac55ab43",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T20:45:53Z",
+      "side": 1,
+      "message": "Del or change L535 to NotFound",
+      "range": {
+        "startLine": 546,
+        "startChar": 51,
+        "endLine": 546,
+        "endChar": 88
+      },
+      "revId": "58b45882c6bf5a9becdd944fb961d398f8937e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab0e1f6_295b42d0",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T20:45:53Z",
+      "side": 1,
+      "message": "nit-nit: would be better the error message just directly tell requester the config set is expected to be non-empty.",
+      "range": {
+        "startLine": 831,
+        "startChar": 50,
+        "endLine": 831,
+        "endChar": 111
       },
       "revId": "58b45882c6bf5a9becdd944fb961d398f8937e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
