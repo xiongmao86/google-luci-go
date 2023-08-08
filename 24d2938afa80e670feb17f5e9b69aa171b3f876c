@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0fa44f_b01c3fc0",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-08T19:16:10Z",
+      "side": 1,
+      "message": "Done! Also did testing with smaller chunks and it worked.",
+      "parentUuid": "a7c58b67_7ecc34c2",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 34
+      },
+      "revId": "24d2938afa80e670feb17f5e9b69aa171b3f876c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc756073_9354ea73",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-25T21:38:56Z",
       "side": 1,
       "message": "nit: `output.Len()` and ditch `offset`",
+      "range": {
+        "startLine": 185,
+        "startChar": 11,
+        "endLine": 185,
+        "endChar": 17
+      },
+      "revId": "24d2938afa80e670feb17f5e9b69aa171b3f876c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80e9d5b_5c3eecf2",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-08T19:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc756073_9354ea73",
       "range": {
         "startLine": 185,
         "startChar": 11,
