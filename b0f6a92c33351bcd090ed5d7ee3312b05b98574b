@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cce003_3db192ef",
+        "filename": "config/impl/remote/remote_v2_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-08T22:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c90745cf_5fc02e69",
+      "revId": "b0f6a92c33351bcd090ed5d7ee3312b05b98574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "959031f4_7efe6a14",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-08T18:47:06Z",
       "side": 1,
       "message": "Del",
+      "revId": "b0f6a92c33351bcd090ed5d7ee3312b05b98574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "169bd557_ad754c1e",
+        "filename": "config/impl/remote/remote_v2_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-08T22:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "959031f4_7efe6a14",
       "revId": "b0f6a92c33351bcd090ed5d7ee3312b05b98574b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -72,6 +108,30 @@
       "side": 1,
       "message": "I don\u0027t see any usage of this field. Should we just go ahead and delete it?\n\nUpdate: actually, nobody is even calling GetProjects. Maybe we could just delete this API entirely from the interface?",
       "parentUuid": "8bd98eae_b0b7e14c",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 5
+      },
+      "revId": "b0f6a92c33351bcd090ed5d7ee3312b05b98574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f55ba7c_0b83ed85",
+        "filename": "config/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-08T22:58:48Z",
+      "side": 1,
+      "message": "I\u0027m hesitating of deleting the entire GetProjects method. There are other 5 implementations of this interface. Not sure if any other dependencies on any one of them. And, it doesn\u0027t take much effort of implementing in in V2. So I just add it. \nI can delete it in another dedicated CL. It\u0027ll be much easier, in case if we want to bring this method and all impls back,",
+      "parentUuid": "75b45fc7_219af74c",
       "range": {
         "startLine": 78,
         "startChar": 1,
