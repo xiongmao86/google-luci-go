@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7f98c55_4e3ef4db",
+        "filename": "milo/ui/src/generic_libs/components/routed_tabs/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-08T03:45:59Z",
+      "side": 1,
+      "message": "Making the URL the source of truth is difficult because\n1. the tab ID is part of the path, not search params. There\u0027s no good mechanism to retrieve/update a single path segment given that path templates can be different.\n2. the tabs are statically mounted anyway, they cannot be retrieved nor set.\n3. if we change the tabs to be mounted to a dynamic route with a `/:tabId` segment, this will significantly complicates routing, and is not idiomatic react-router pattern.\n\nWhen used in practice, the state itself is invisible to the outside of the module. The child tabs do not need to \"set the tab ID state\", they merely need to declare the associated tab ID with the `useTabId` hook.\n\nNote that we also keep the selected project/page in react states, even though they are also available through URLs, for mostly the same reason.",
+      "parentUuid": "53fddf14_56628a99",
+      "revId": "a4e595492ebf6373a2e7723c977b4282b362243a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80c9b456_94336282",
         "filename": "milo/ui/src/generic_libs/components/routed_tabs/context.tsx",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-08T03:15:12Z",
       "side": 1,
       "message": "nit: `within ActiveTabContext`",
+      "revId": "a4e595492ebf6373a2e7723c977b4282b362243a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9accdd9d_1d48bfe4",
+        "filename": "milo/ui/src/generic_libs/components/routed_tabs/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-08T03:45:59Z",
+      "side": 1,
+      "message": "In practice, the context will be provided by the `\u003cRoutedTabs /\u003e` (the providers themselves are not reexported by `index.ts`).\nSo it would be more informative to tell users of this module to ensure everything is wrapped under `\u003cRoutedTabs /\u003e`.",
+      "parentUuid": "80c9b456_94336282",
       "revId": "a4e595492ebf6373a2e7723c977b4282b362243a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e093b91_223f549f",
+        "filename": "milo/ui/src/generic_libs/components/routed_tabs/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-08T03:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18847df2_98b01e8a",
+      "revId": "a4e595492ebf6373a2e7723c977b4282b362243a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f36eaa46_e260392e",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-08-08T03:15:12Z",
       "side": 1,
       "message": "wouldn\u0027t it be easier to just allow two values in the type field, all other fields are the same",
+      "revId": "a4e595492ebf6373a2e7723c977b4282b362243a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2a60d5_52a79694",
+        "filename": "milo/ui/src/generic_libs/components/routed_tabs/reducer.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-08T03:45:59Z",
+      "side": 1,
+      "message": "good point. merged.",
+      "parentUuid": "f36eaa46_e260392e",
       "revId": "a4e595492ebf6373a2e7723c977b4282b362243a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
