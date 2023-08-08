@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c90745cf_5fc02e69",
+        "filename": "config/impl/remote/remote_v2_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T18:47:06Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "b0f6a92c33351bcd090ed5d7ee3312b05b98574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959031f4_7efe6a14",
+        "filename": "config/impl/remote/remote_v2_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T18:47:06Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "b0f6a92c33351bcd090ed5d7ee3312b05b98574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bd98eae_b0b7e14c",
         "filename": "config/interface.go",
         "patchSetId": 2
@@ -14,6 +48,30 @@
       "writtenOn": "2023-08-08T01:59:10Z",
       "side": 1,
       "message": "In v1, it has `get_projects` api, where it fetches `Name` from each `project.cfg` file in each project repo. In V2, it\u0027s `ListConfigSets` rpc where it fetches from ConfigSet entity. `Name` and `ID` are basically the same. No need to parse all `project.cfg` file entities to extract the \"name\" field.\n\nBesides, I checked the BQ log, there are no any Prod requests to v1 `get_projects` endpoint in the past half of a year. So no dependency on the old `Name`. It\u0027s safe to make them the same.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 5
+      },
+      "revId": "b0f6a92c33351bcd090ed5d7ee3312b05b98574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b45fc7_219af74c",
+        "filename": "config/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-08T18:47:06Z",
+      "side": 1,
+      "message": "I don\u0027t see any usage of this field. Should we just go ahead and delete it?\n\nUpdate: actually, nobody is even calling GetProjects. Maybe we could just delete this API entirely from the interface?",
+      "parentUuid": "8bd98eae_b0b7e14c",
       "range": {
         "startLine": 78,
         "startChar": 1,
