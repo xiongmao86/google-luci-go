@@ -33,6 +33,23 @@
       "message": "LGTM, but I think we should wait for approval from Vadim as well.",
       "revId": "d4b1377bbd3af8d73862f080dd8133d3a6fc439f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18545de4_7c15e335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-08T02:37:20Z",
+      "side": 1,
+      "message": "Awesome! Also good to see, because go-cmp is exactly the lever I was planning to lean on for the replacement for these assertions...",
+      "revId": "d4b1377bbd3af8d73862f080dd8133d3a6fc439f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
