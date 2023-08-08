@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e814a75_ed383a2b",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-08T07:12:20Z",
+      "side": 1,
+      "message": "Done. Thanks for spotting this ;\u003e",
+      "parentUuid": "990e531e_ad51d45c",
+      "revId": "46fc21001306509e0542c1ea5fc57d36fc185443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce28c23d_a261cfba",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-08-08T06:50:06Z",
       "side": 1,
       "message": "Nits: Should we annotate differently for the start position?",
+      "range": {
+        "startLine": 260,
+        "startChar": 44,
+        "endLine": 260,
+        "endChar": 77
+      },
+      "revId": "46fc21001306509e0542c1ea5fc57d36fc185443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f058d56_7daf4b54",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-08T07:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce28c23d_a261cfba",
       "range": {
         "startLine": 260,
         "startChar": 44,

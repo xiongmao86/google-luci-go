@@ -52,6 +52,24 @@
       "parentUuid": "848a6700_190525bf",
       "revId": "33c4d7da92574535bb2466c82d9684000cc7f46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46bf8c18_a3de45a7",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-08T07:12:20Z",
+      "side": 1,
+      "message": "Added the checks. \nI understand your concern, though I think ideally we would like to assert implementation correctness in test files instead of in the actual code. However, there is no way to write unit test for BigQuery query yet, so I guess we have to sacrifice some code readability to make sure no nasty things happen.",
+      "parentUuid": "fd4dcca8_8cd44427",
+      "revId": "33c4d7da92574535bb2466c82d9684000cc7f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
