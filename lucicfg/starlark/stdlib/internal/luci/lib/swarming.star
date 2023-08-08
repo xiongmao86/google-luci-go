@@ -119,7 +119,7 @@ def _cache(path, *, name = None, wait_for_warm_cache = None):
         ),
     )
 
-def _dimension(value, *, expiration = None):
+def _dimension(value, *, expiration = None, allow_empty = False):
     """A value of some Swarming dimension, annotated with its expiration time.
 
     Intended to be used as a value in `dimensions` dict of luci.builder(...)
@@ -142,12 +142,12 @@ def _dimension(value, *, expiration = None):
       expiration: how long to wait (with minutes precision) for a bot with this
         dimension to become available and pick up the build, or None to wait
         until the overall build expiration timeout.
-
+      allow_empty: If True, the dimension value could be empty.
     Returns:
       swarming.dimension struct with fields `value` and `expiration`.
     """
     return _dimension_ctor(
-        value = validate.string("value", value),
+        value = validate.string("value", value, allow_empty = allow_empty),
         expiration = validate.duration(
             "expiration",
             expiration,
@@ -186,7 +186,7 @@ def _validate_caches(attr, caches):
         per_name[c.name] = c
     return caches
 
-def _validate_dimensions(attr, dimensions, *, allow_none = False):
+def _validate_dimensions(attr, dimensions, *, allow_none = False, allow_empty_value = False):
     """Validates and normalizes a dict with dimensions.
 
     The dict should have string keys and values are swarming.dimension, a string
@@ -199,6 +199,7 @@ def _validate_dimensions(attr, dimensions, *, allow_none = False):
       attr: field name with dimensions, for error messages. Required.
       dimensions: a dict `{string: string|swarming.dimension}`. Required.
       allow_none: if True, allow None values (indicates absence of the dimension).
+      allow_empty_value: If True, the dimension value could be empty.
 
     Returns:
       Validated and normalized dict in form `{string: [swarming.dimension]}`.
@@ -211,15 +212,15 @@ def _validate_dimensions(attr, dimensions, *, allow_none = False):
         elif type(v) == "list":
             out[k] = [_as_dim(k, x) for x in v]
         else:
-            out[k] = [_as_dim(k, v)]
+            out[k] = [_as_dim(k, v, allow_empty_value)]
     return out
 
-def _as_dim(key, val):
+def _as_dim(key, val, allow_empty_value = False):
     """string|swarming.dimension -> swarming.dimension."""
     if val == None:
         fail("bad dimension %r: None value is not allowed" % key)
     if type(val) == "string":
-        return _dimension(val)
+        return _dimension(val, allow_empty = allow_empty_value)
     return validate.struct(key, val, _dimension_ctor)
 
 def _validate_tags(attr, tags):
