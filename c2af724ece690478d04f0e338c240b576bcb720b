@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91509d27_0fe0bc1b",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-08T06:34:49Z",
+      "side": 1,
+      "message": "limit to the last 3 days on line 142.",
+      "parentUuid": "717e4b35_a501566e",
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da51f053_28ab9b74",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-08-08T00:24:59Z",
       "side": 1,
       "message": "Should we hardcode it to \"chromium\"?\n\nDo we need to add permission for LUCI Bisection to query from Buildbucket BQ?",
+      "range": {
+        "startLine": 140,
+        "startChar": 27,
+        "endLine": 140,
+        "endChar": 35
+      },
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8391f131_4749a989",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-08T06:34:49Z",
+      "side": 1,
+      "message": "Done. Removed the hardcode, created a CL to grant luci-bisection permission to access this buildbucket table",
+      "parentUuid": "da51f053_28ab9b74",
       "range": {
         "startLine": 140,
         "startChar": 27,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5577f688_7a278d25",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-08T06:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d22482_4ba6d841",
+      "range": {
+        "startLine": 142,
+        "startChar": 63,
+        "endLine": 142,
+        "endChar": 77
+      },
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "687c863d_058afa14",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-08-08T00:24:59Z",
       "side": 1,
       "message": "Do we need this? I think we already set the datasetID?",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 196,
+        "endChar": 14
+      },
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38606eb3_cfe04ebb",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-08T06:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687c863d_058afa14",
       "range": {
         "startLine": 196,
         "startChar": 6,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5437cec_f31f2fed",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-08T06:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d215fb_e130b3fd",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 8
+      },
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe7da853_9f1458a6",
@@ -123,6 +237,24 @@
       "writtenOn": "2023-08-08T00:24:59Z",
       "side": 1,
       "message": "When I tested on my CL, the running time is ~10sec for a query.\n\nBut if we combine RegressionStartPosition and RegressionEndPosition in one query, it also takes 10 secs (e.g. commit_position \u003d \u003cstart\u003e OR commit_position \u003d \u003cend\u003e)\n\nShould we combine them instead of using 2 separate query?",
+      "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6759d4_3ae35d91",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-08T06:34:49Z",
+      "side": 1,
+      "message": "Updated. \nI initially thought it would be more readable to query them separately. But now I guess saving 3 sec is probably worth sacrificing some readability.",
+      "parentUuid": "fe7da853_9f1458a6",
       "revId": "c2af724ece690478d04f0e338c240b576bcb720b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
