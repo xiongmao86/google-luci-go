@@ -33,9 +33,9 @@ import (
 func clearLastUpdatedUserColumn(ctx context.Context) (int64, error) {
 	stmt := spanner.NewStatement(`
 	UPDATE  FailureAssociationRules
-	SET  LastUpdatedUser = ''
-	WHERE LastUpdated <= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY)
-	AND LastUpdatedUser <> ''
+	SET  LastAuditableUpdateUser = ''
+	WHERE LastAuditableUpdate <= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY)
+	AND LastAuditableUpdateUser <> ''
 	`)
 	var rows int64
 	var err error
