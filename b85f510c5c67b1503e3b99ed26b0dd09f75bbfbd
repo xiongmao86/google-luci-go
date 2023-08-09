@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4203d96_ce1c144a",
+        "filename": "bisection/util/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-09T07:19:07Z",
+      "side": 1,
+      "message": "\u003e ST1022: comment on exported const VariantHashRePattern should be of the form \"VariantHashRePattern ...\"\n\nPlease fix.",
+      "parentUuid": "371df890_13eb7aa7",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "b85f510c5c67b1503e3b99ed26b0dd09f75bbfbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ed8dd8_a09a203b",
+        "filename": "bisection/util/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-09T07:19:07Z",
+      "side": 1,
+      "message": "\u003e ST1022: comment on exported const RefHashRePattern should be of the form \"RefHashRePattern ...\"\n\nPlease fix.",
+      "parentUuid": "329a4a30_4ffa44e2",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "b85f510c5c67b1503e3b99ed26b0dd09f75bbfbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c2b121_65aea00e",
+        "filename": "bisection/util/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-09T07:19:07Z",
+      "side": 1,
+      "message": "Ref Hash %s must match ....",
+      "revId": "b85f510c5c67b1503e3b99ed26b0dd09f75bbfbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
