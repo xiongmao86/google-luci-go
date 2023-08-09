@@ -164,6 +164,30 @@
       },
       "revId": "b0f6a92c33351bcd090ed5d7ee3312b05b98574b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13f121b_1b89b976",
+        "filename": "config/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-09T01:09:49Z",
+      "side": 1,
+      "message": "sg. will have a followup cl.",
+      "parentUuid": "b4f681bc_15514883",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 5
+      },
+      "revId": "b0f6a92c33351bcd090ed5d7ee3312b05b98574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
