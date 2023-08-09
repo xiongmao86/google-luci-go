@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68061ff_0d656355",
+        "filename": "bisection/util/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-09T23:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4203d96_ce1c144a",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "b85f510c5c67b1503e3b99ed26b0dd09f75bbfbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68ed8dd8_a09a203b",
@@ -49,6 +73,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f568d003_e90bbbd9",
+        "filename": "bisection/util/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-09T23:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ed8dd8_a09a203b",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "b85f510c5c67b1503e3b99ed26b0dd09f75bbfbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81c2b121_65aea00e",
@@ -62,6 +110,24 @@
       "writtenOn": "2023-08-09T07:19:07Z",
       "side": 1,
       "message": "Ref Hash %s must match ....",
+      "revId": "b85f510c5c67b1503e3b99ed26b0dd09f75bbfbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf3aee4_bcdf0ecd",
+        "filename": "bisection/util/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-09T23:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c2b121_65aea00e",
       "revId": "b85f510c5c67b1503e3b99ed26b0dd09f75bbfbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
