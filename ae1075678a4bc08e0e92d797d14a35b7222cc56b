@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e1f25e_37d4967b",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-09T16:46:29Z",
+      "side": 1,
+      "message": "Good tip! Thanks",
+      "parentUuid": "f6af7efa_dbf48e44",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 70
+      },
+      "revId": "ae1075678a4bc08e0e92d797d14a35b7222cc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82b2454c_c442eac4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddcd7c30_038fe061",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-09T16:46:29Z",
+      "side": 1,
+      "message": "Done and added more clear comment.",
+      "parentUuid": "82b2454c_c442eac4",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 37
+      },
+      "revId": "ae1075678a4bc08e0e92d797d14a35b7222cc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4a442b0_4cfb9ebb",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-08T19:21:01Z",
       "side": 1,
       "message": "unnecessary",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 197,
+        "endChar": 11
+      },
+      "revId": "ae1075678a4bc08e0e92d797d14a35b7222cc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0220ab5f_1e929a8f",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-09T16:46:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4a442b0_4cfb9ebb",
       "range": {
         "startLine": 197,
         "startChar": 5,
