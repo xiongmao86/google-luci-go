@@ -10,6 +10,8 @@ package config;
 
 import "google/type/dayofweek.proto";
 
+import "google/protobuf/empty.proto";
+
 import "go.chromium.org/luci/common/proto/options.proto";
 
 option (luci.file_metadata) = {
@@ -251,7 +253,13 @@ message Config {
   // Should only be set by the server. The current amount of VMs the server is
   // trying to create.
   int32 current_amount = 8;
+
+  // Set of VMs to be created.
+  // Updated dynamically via rpc.
+  map<string, google.protobuf.Empty> labels = 10;
 }
+
+message Empty {}
 
 // A config for several types of VMs.
 message Configs {

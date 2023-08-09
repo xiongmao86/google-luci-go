@@ -49,6 +49,8 @@ message CreateVM {
   string config = 3;
   // The timestamp when this task was created.
   google.protobuf.Timestamp created = 4;
+  // DUT is the name of the matched DUT.
+  string DUT = 11;
   // The index of the VM to create.
   int32 index = 5;
   // The lifetime of the VM in seconds.

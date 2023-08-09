@@ -83,7 +83,7 @@ func manageMissingBot(c context.Context, vm *model.VM) error {
 	// Set that the bot has not yet connected to Swarming.
 	switch {
 	// the case that the VM is drained is not handled here due to b/264921632, that some newly created VM
-	// can be set to drained immidiately, but hasn't been connected to Swarming. If we destroy it here, there's
+	// can be set to drained immediately, but hasn't been connected to Swarming. If we destroy it here, there's
 	// a small chance that the bot is up during the destroyment and pick up a test but fail it.
 	case vm.Lifetime > 0 && vm.Created+vm.Lifetime < time.Now().Unix():
 		logging.Debugf(c, "deadline %d exceeded", vm.Created+vm.Lifetime)

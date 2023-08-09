@@ -16,14 +16,17 @@ package backend
 
 import (
 	"context"
+	"fmt"
 	"math/rand"
 	"net/http"
 	"testing"
+
 	"time"
 
 	"google.golang.org/api/compute/v1"
 	"google.golang.org/genproto/googleapis/type/dayofweek"
 	"google.golang.org/protobuf/testing/protocmp"
+	"google.golang.org/protobuf/types/known/emptypb"
 
 	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/appengine/tq/tqtesting"
@@ -402,115 +405,229 @@ func TestQueues(t *testing.T) {
 			})
 
 			Convey("valid", func() {
-				Convey("none", func() {
-					So(datastore.Put(c, &model.Config{
-						ID: "id",
-						Config: config.Config{
-							Attributes: &config.VM{
-								Project: "project",
+				Convey("Amount", func() {
+					Convey("none", func() {
+						So(datastore.Put(c, &model.Config{
+							ID: "id",
+							Config: config.Config{
+								Attributes: &config.VM{
+									Project: "project",
+								},
+								Prefix: "prefix",
 							},
-							Prefix: "prefix",
-						},
-					}), ShouldBeNil)
-					err := expandConfig(c, &tasks.ExpandConfig{
-						Id: "id",
+						}), ShouldBeNil)
+						err := expandConfig(c, &tasks.ExpandConfig{
+							Id: "id",
+						})
+						So(err, ShouldBeNil)
+						So(tqt.GetScheduledTasks(), ShouldBeEmpty)
+						cfg := &model.Config{
+							ID: "id",
+						}
+						So(datastore.Get(c, cfg), ShouldBeNil)
+						So(cfg.Config.CurrentAmount, ShouldEqual, 0)
 					})
-					So(err, ShouldBeNil)
-					So(tqt.GetScheduledTasks(), ShouldBeEmpty)
-					cfg := &model.Config{
-						ID: "id",
-					}
-					So(datastore.Get(c, cfg), ShouldBeNil)
-					So(cfg.Config.CurrentAmount, ShouldEqual, 0)
-				})
 
-				Convey("default", func() {
-					So(datastore.Put(c, &model.Config{
-						ID: "id",
-						Config: config.Config{
-							Attributes: &config.VM{
-								Project: "project",
+					Convey("default", func() {
+						So(datastore.Put(c, &model.Config{
+							ID: "id",
+							Config: config.Config{
+								Attributes: &config.VM{
+									Project: "project",
+								},
+								Amount: &config.Amount{
+									Min: 3,
+									Max: 3,
+								},
+								Prefix: "prefix",
 							},
-							Amount: &config.Amount{
-								Min: 3,
-								Max: 3,
-							},
-							Prefix: "prefix",
-						},
-					}), ShouldBeNil)
-					err := expandConfig(c, &tasks.ExpandConfig{
-						Id: "id",
+						}), ShouldBeNil)
+						err := expandConfig(c, &tasks.ExpandConfig{
+							Id: "id",
+						})
+						So(err, ShouldBeNil)
+						So(tqt.GetScheduledTasks(), ShouldHaveLength, 3)
+						cfg := &model.Config{
+							ID: "id",
+						}
+						So(datastore.Get(c, cfg), ShouldBeNil)
+						So(cfg.Config.CurrentAmount, ShouldEqual, 3)
 					})
-					So(err, ShouldBeNil)
-					So(tqt.GetScheduledTasks(), ShouldHaveLength, 3)
-					cfg := &model.Config{
-						ID: "id",
-					}
-					So(datastore.Get(c, cfg), ShouldBeNil)
-					So(cfg.Config.CurrentAmount, ShouldEqual, 3)
-				})
 
-				Convey("schedule", func() {
-					So(datastore.Put(c, &model.Config{
-						ID: "id",
-						Config: config.Config{
-							Attributes: &config.VM{
-								Project: "project",
-							},
-							Amount: &config.Amount{
-								Min: 2,
-								Max: 2,
-								Change: []*config.Schedule{
-									{
-										Min: 5,
-										Max: 5,
-										Length: &config.TimePeriod{
-											Time: &config.TimePeriod_Duration{
-												Duration: "1h",
+					Convey("schedule", func() {
+						So(datastore.Put(c, &model.Config{
+							ID: "id",
+							Config: config.Config{
+								Attributes: &config.VM{
+									Project: "project",
+								},
+								Amount: &config.Amount{
+									Min: 2,
+									Max: 2,
+									Change: []*config.Schedule{
+										{
+											Min: 5,
+											Max: 5,
+											Length: &config.TimePeriod{
+												Time: &config.TimePeriod_Duration{
+													Duration: "1h",
+												},
 											},
-										},
-										Start: &config.TimeOfDay{
-											Day:  dayofweek.DayOfWeek_MONDAY,
-											Time: "1:00",
+											Start: &config.TimeOfDay{
+												Day:  dayofweek.DayOfWeek_MONDAY,
+												Time: "1:00",
+											},
 										},
 									},
 								},
+								Prefix: "prefix",
 							},
-							Prefix: "prefix",
-						},
-					}), ShouldBeNil)
+						}), ShouldBeNil)
 
-					Convey("default", func() {
-						now := time.Time{}
-						So(now.Weekday(), ShouldEqual, time.Monday)
-						c, _ = testclock.UseTime(c, now)
-						err := expandConfig(c, &tasks.ExpandConfig{
-							Id: "id",
+						Convey("default", func() {
+							now := time.Time{}
+							So(now.Weekday(), ShouldEqual, time.Monday)
+							c, _ = testclock.UseTime(c, now)
+							err := expandConfig(c, &tasks.ExpandConfig{
+								Id: "id",
+							})
+							So(err, ShouldBeNil)
+							So(tqt.GetScheduledTasks(), ShouldHaveLength, 2)
+							cfg := &model.Config{
+								ID: "id",
+							}
+							So(datastore.Get(c, cfg), ShouldBeNil)
+							So(cfg.Config.CurrentAmount, ShouldEqual, 2)
 						})
-						So(err, ShouldBeNil)
-						So(tqt.GetScheduledTasks(), ShouldHaveLength, 2)
-						cfg := &model.Config{
-							ID: "id",
-						}
-						So(datastore.Get(c, cfg), ShouldBeNil)
-						So(cfg.Config.CurrentAmount, ShouldEqual, 2)
+
+						Convey("scheduled", func() {
+							now := time.Time{}.Add(time.Hour)
+							So(now.Weekday(), ShouldEqual, time.Monday)
+							So(now.Hour(), ShouldEqual, 1)
+							c, _ = testclock.UseTime(c, now)
+							err := expandConfig(c, &tasks.ExpandConfig{
+								Id: "id",
+							})
+							So(err, ShouldBeNil)
+							So(tqt.GetScheduledTasks(), ShouldHaveLength, 5)
+							cfg := &model.Config{
+								ID: "id",
+							}
+							So(datastore.Get(c, cfg), ShouldBeNil)
+							So(cfg.Config.CurrentAmount, ShouldEqual, 5)
+						})
 					})
-
-					Convey("scheduled", func() {
-						now := time.Time{}.Add(time.Hour)
-						So(now.Weekday(), ShouldEqual, time.Monday)
-						So(now.Hour(), ShouldEqual, 1)
-						c, _ = testclock.UseTime(c, now)
+				})
+				Convey("labels", func() {
+					e := &emptypb.Empty{}
+					Convey("default", func() {
+						So(datastore.Put(c, &model.Config{
+							ID: "id",
+							Config: config.Config{
+								Attributes: &config.VM{
+									Project: "project",
+								},
+								Amount: &config.Amount{
+									Min: 0,
+									Max: 0,
+								},
+								Prefix: "prefix",
+								Labels: map[string]*emptypb.Empty{
+									"dut1": e,
+									"dut2": e,
+									"dut3": e,
+								},
+							},
+						}), ShouldBeNil)
 						err := expandConfig(c, &tasks.ExpandConfig{
 							Id: "id",
 						})
 						So(err, ShouldBeNil)
-						So(tqt.GetScheduledTasks(), ShouldHaveLength, 5)
+						So(tqt.GetScheduledTasks(), ShouldHaveLength, 3)
 						cfg := &model.Config{
 							ID: "id",
 						}
 						So(datastore.Get(c, cfg), ShouldBeNil)
-						So(cfg.Config.CurrentAmount, ShouldEqual, 5)
+						So(fmt.Sprint(cfg.Config.Labels), ShouldEqual, fmt.Sprint(map[string]*emptypb.Empty{
+							"dut1": e,
+							"dut2": e,
+							"dut3": e,
+						}))
+					})
+					Convey("labels have priority", func() {
+						So(datastore.Put(c, &model.Config{
+							ID: "id",
+							Config: config.Config{
+								Attributes: &config.VM{
+									Project: "project",
+								},
+								Amount: &config.Amount{
+									Min: 5,
+									Max: 6,
+								},
+								Prefix: "prefix",
+								Labels: map[string]*emptypb.Empty{
+									"dut1": e,
+									"dut2": e,
+									"dut3": e,
+								},
+							},
+						}), ShouldBeNil)
+						err := expandConfig(c, &tasks.ExpandConfig{
+							Id: "id",
+						})
+						So(err, ShouldBeNil)
+						So(tqt.GetScheduledTasks(), ShouldHaveLength, 3)
+						cfg := &model.Config{
+							ID: "id",
+						}
+						So(datastore.Get(c, cfg), ShouldBeNil)
+						So(fmt.Sprint(cfg.Config.Labels), ShouldEqual, fmt.Sprint(map[string]*emptypb.Empty{
+							"dut1": e,
+							"dut2": e,
+							"dut3": e,
+						}))
+					})
+					Convey("dynamic prefixing", func() {
+						So(datastore.Put(c, &model.Config{
+							ID: "id",
+							Config: config.Config{
+								Attributes: &config.VM{
+									Project: "project",
+								},
+								Amount: &config.Amount{
+									Min: 0,
+									Max: 0,
+								},
+								Prefix: "prefix",
+								Labels: map[string]*emptypb.Empty{
+									"dut1": e,
+									"dut2": e,
+									"dut3": e,
+								},
+							},
+						}), ShouldBeNil)
+						err := expandConfig(c, &tasks.ExpandConfig{
+							Id: "id",
+						})
+						So(err, ShouldBeNil)
+
+						// Test prefixes match labels.
+						wants := []string{"prefix-dut1", "prefix-dut2", "prefix-dut3"}
+						for i := 0; i < 3; i++ {
+							v := tqt.GetScheduledTasks()[i].Payload.(*tasks.CreateVM)
+							So(v.Prefix, ShouldBeIn, wants)
+						}
+
+						cfg := &model.Config{
+							ID: "id",
+						}
+						So(datastore.Get(c, cfg), ShouldBeNil)
+						So(fmt.Sprint(cfg.Config.Labels), ShouldEqual, fmt.Sprint(map[string]*emptypb.Empty{
+							"dut1": e,
+							"dut2": e,
+							"dut3": e,
+						}))
 					})
 				})
 			})

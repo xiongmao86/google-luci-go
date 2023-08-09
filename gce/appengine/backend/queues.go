@@ -109,9 +109,14 @@ func drainVM(c context.Context, vm *model.VM) error {
 	case err != nil:
 		return errors.Annotate(err, "failed to fetch config").Err()
 	}
-	if cfg.Config.CurrentAmount > vm.Index {
+	// VM still present in config.
+	if _, ok := cfg.Config.Labels[vm.DUT]; ok {
 		return nil
 	}
+	if len(cfg.Config.Labels) == 0 && cfg.Config.CurrentAmount > vm.Index {
+		return nil
+	}
+
 	logging.Debugf(c, "config %q only specifies %d VMs", cfg.ID, cfg.Config.CurrentAmount)
 	return datastore.RunInTransaction(c, func(c context.Context) error {
 		switch err := datastore.Get(c, vm); {
@@ -160,6 +165,7 @@ func createVM(c context.Context, payload proto.Message) error {
 		ID:         task.Id,
 		Config:     task.Config,
 		Configured: clock.Now(c).Unix(),
+		DUT:        task.DUT,
 		Hostname:   fmt.Sprintf("%s-%d-%s", task.Prefix, task.Index, getSuffix(c)),
 		Index:      task.Index,
 		Lifetime:   task.Lifetime,
@@ -243,23 +249,42 @@ func updateCurrentAmount(c context.Context, id string) (cfg *model.Config, now t
 	return
 }
 
-// expandConfigQueue is the name of the expand config task handler queue.
-const expandConfigQueue = "expand-config"
+// filloutTasksLabels sets CreateVM tasks with a custom prefix based on labels.
+func filloutTasksLabels(t []*tq.Task, task *tasks.ExpandConfig, cfg *model.Config, now time.Time) error {
+	if len(cfg.Config.Labels) == 0 {
+		return errors.Reason("Labels is empty").Err()
+	}
+	var i int32 = 0
+	for dut := range cfg.Config.Labels {
+		prefix := fmt.Sprintf("%s-%s", cfg.Config.Prefix, dut)
+		t[i] = &tq.Task{
+			Payload: &tasks.CreateVM{
+				Id:         fmt.Sprintf("%s-%d", prefix, i),
+				Attributes: cfg.Config.Attributes,
+				Config:     task.Id,
+				Created: &timestamppb.Timestamp{
+					Seconds: now.Unix(),
+				},
+				DUT:      dut,
+				Index:    i,
+				Lifetime: cfg.Config.Lifetime.GetSeconds(),
+				Prefix:   prefix,
+				Revision: cfg.Config.Revision,
+				Swarming: cfg.Config.Swarming,
+				Timeout:  cfg.Config.Timeout.GetSeconds(),
+			},
+		}
+		i++
+	}
+	return nil
+}
 
-// expandConfig creates task queue tasks to create each VM in the given config.
-func expandConfig(c context.Context, payload proto.Message) error {
-	task, ok := payload.(*tasks.ExpandConfig)
-	switch {
-	case !ok:
-		return errors.Reason("unexpected payload type %T", payload).Err()
-	case task.GetId() == "":
-		return errors.Reason("ID is required").Err()
+// filloutTasksAmount sets CreateVM tasks with fixed prefix.
+// This is the most common path.
+func filloutTasksAmount(t []*tq.Task, task *tasks.ExpandConfig, cfg *model.Config, now time.Time) error {
+	if len(cfg.Config.Labels) > 0 {
+		return errors.Reason("Labels is none empty").Err()
 	}
-	cfg, now, err := updateCurrentAmount(c, task.Id)
-	if err != nil {
-		return err
-	}
-	t := make([]*tq.Task, cfg.Config.CurrentAmount)
 	for i := int32(0); i < cfg.Config.CurrentAmount; i++ {
 		t[i] = &tq.Task{
 			Payload: &tasks.CreateVM{
@@ -277,6 +302,38 @@ func expandConfig(c context.Context, payload proto.Message) error {
 				Timeout:  cfg.Config.Timeout.GetSeconds(),
 			},
 		}
+	}
+	return nil
+}
+
+// expandConfigQueue is the name of the expand config task handler queue.
+const expandConfigQueue = "expand-config"
+
+// expandConfig creates task queue tasks to create each VM in the given config.
+func expandConfig(c context.Context, payload proto.Message) error {
+	task, ok := payload.(*tasks.ExpandConfig)
+	switch {
+	case !ok:
+		return errors.Reason("unexpected payload type %T", payload).Err()
+	case task.GetId() == "":
+		return errors.Reason("ID is required").Err()
+	}
+	cfg, now, err := updateCurrentAmount(c, task.Id)
+	if err != nil {
+		return err
+	}
+
+	// Labels take priority.
+	var t []*tq.Task
+	if l := cfg.Config.GetLabels(); len(l) > 0 {
+		t = make([]*tq.Task, len(cfg.Config.Labels))
+		err = filloutTasksLabels(t, task, cfg, now)
+	} else {
+		t = make([]*tq.Task, cfg.Config.GetCurrentAmount())
+		err = filloutTasksAmount(t, task, cfg, now)
+	}
+	if err != nil {
+		return err
 	}
 	logging.Debugf(c, "for config %s, creating %d VMs", cfg.Config.Prefix, len(t))
 	if err := getDispatcher(c).AddTask(c, t...); err != nil {

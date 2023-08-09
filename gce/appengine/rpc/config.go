@@ -16,7 +16,6 @@ package rpc
 
 import (
 	"context"
-
 	"github.com/golang/protobuf/proto"
 
 	"google.golang.org/grpc/codes"
@@ -120,11 +119,51 @@ func (*Config) Update(c context.Context, req *config.UpdateRequest) (*config.Con
 		return nil, status.Errorf(codes.InvalidArgument, "update mask is required")
 	}
 	for _, p := range req.UpdateMask.Paths {
-		if p != "config.current_amount" {
+		switch p {
+		case "config.current_amount":
+			ret, err := updateAmount(c, req)
+			return ret, err
+		case "config.labels":
+			ret, err := updateLabels(c, req)
+			return ret, err
+		default:
 			return nil, status.Errorf(codes.InvalidArgument, "field %q is invalid or immutable", p)
 		}
-		logging.Debugf(c, "update config %s current_amount to %d", req.GetId(), req.GetConfig().GetCurrentAmount())
 	}
+	return nil, nil
+}
+
+func updateLabels(c context.Context, req *config.UpdateRequest) (*config.Config, error) {
+	logging.Debugf(c, "update config %s labels to %d", req.GetId(), req.GetConfig().GetLabels())
+
+	var ret *config.Config
+
+	if err := datastore.RunInTransaction(c, func(c context.Context) error {
+		cfg, err := getConfigByID(c, req.Id)
+		if err != nil {
+			return err
+		}
+		ret = &cfg.Config
+		labels := req.Config.GetLabels()
+		switch {
+		// TODO: Should do some equality check.
+		// case labels == cfg.Config.Labels:
+		// 	return nil
+		default:
+			cfg.Config.Labels = labels
+			if err := datastore.Put(c, cfg); err != nil {
+				return errors.Annotate(err, "failed to store config").Err()
+			}
+			return nil
+		}
+	}, nil); err != nil {
+		return nil, err
+	}
+	return ret, nil
+}
+
+func updateAmount(c context.Context, req *config.UpdateRequest) (*config.Config, error) {
+	logging.Debugf(c, "update config %s current_amount to %d", req.GetId(), req.GetConfig().GetCurrentAmount())
 
 	var ret *config.Config
 
@@ -151,7 +190,6 @@ func (*Config) Update(c context.Context, req *config.UpdateRequest) (*config.Con
 	}, nil); err != nil {
 		return nil, err
 	}
-
 	return ret, nil
 }
 

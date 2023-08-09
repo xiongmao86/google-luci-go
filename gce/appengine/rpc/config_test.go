@@ -16,6 +16,7 @@ package rpc
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	"google.golang.org/genproto/protobuf/field_mask"
@@ -410,6 +411,7 @@ func TestConfig(t *testing.T) {
 						"owners",
 					},
 					Prefix: "prefix",
+					Labels: map[string]*emptypb.Empty{"dut1": &emptypb.Empty{}},
 				},
 			}), ShouldBeNil)
 
@@ -488,12 +490,31 @@ func TestConfig(t *testing.T) {
 						So(mdl.Config.CurrentAmount, ShouldEqual, 1)
 					})
 
-					Convey("other", func() {
+					Convey("invalid mask", func() {
 						cfg, err := srv.Update(c, &config.UpdateRequest{
 							Id: "id",
 							UpdateMask: &field_mask.FieldMask{
 								Paths: []string{
 									"config.amount.default",
+								},
+							},
+						})
+						So(err, ShouldErrLike, "invalid or immutable")
+						So(cfg, ShouldBeNil)
+						mdl := &model.Config{
+							ID: "id",
+						}
+						err = datastore.Get(c, mdl)
+						So(err, ShouldBeNil)
+						So(mdl.Config.CurrentAmount, ShouldEqual, 1)
+					})
+
+					Convey("immutable field", func() {
+						cfg, err := srv.Update(c, &config.UpdateRequest{
+							Id: "id",
+							UpdateMask: &field_mask.FieldMask{
+								Paths: []string{
+									"config.prefix",
 								},
 							},
 						})
@@ -534,67 +555,104 @@ func TestConfig(t *testing.T) {
 				})
 
 				Convey("authorized", func() {
-					Convey("min", func() {
-						cfg, err := srv.Update(c, &config.UpdateRequest{
-							Id: "id",
-							UpdateMask: &field_mask.FieldMask{
-								Paths: []string{
-									"config.current_amount",
+					Convey("CurrentAmount", func() {
+						Convey("min", func() {
+							cfg, err := srv.Update(c, &config.UpdateRequest{
+								Id: "id",
+								UpdateMask: &field_mask.FieldMask{
+									Paths: []string{
+										"config.current_amount",
+									},
 								},
-							},
+							})
+							So(err, ShouldBeNil)
+							So(cfg.CurrentAmount, ShouldEqual, 1)
+							mdl := &model.Config{
+								ID: "id",
+							}
+							err = datastore.Get(c, mdl)
+							So(err, ShouldBeNil)
+							So(mdl.Config.CurrentAmount, ShouldEqual, 1)
 						})
-						So(err, ShouldBeNil)
-						So(cfg.CurrentAmount, ShouldEqual, 1)
-						mdl := &model.Config{
-							ID: "id",
-						}
-						err = datastore.Get(c, mdl)
-						So(err, ShouldBeNil)
-						So(mdl.Config.CurrentAmount, ShouldEqual, 1)
-					})
 
-					Convey("max", func() {
-						cfg, err := srv.Update(c, &config.UpdateRequest{
-							Id: "id",
-							Config: &config.Config{
-								CurrentAmount: 4,
-							},
-							UpdateMask: &field_mask.FieldMask{
-								Paths: []string{
-									"config.current_amount",
+						Convey("max", func() {
+							cfg, err := srv.Update(c, &config.UpdateRequest{
+								Id: "id",
+								Config: &config.Config{
+									CurrentAmount: 4,
 								},
-							},
+								UpdateMask: &field_mask.FieldMask{
+									Paths: []string{
+										"config.current_amount",
+									},
+								},
+							})
+							So(err, ShouldBeNil)
+							So(cfg.CurrentAmount, ShouldEqual, 3)
+							mdl := &model.Config{
+								ID: "id",
+							}
+							err = datastore.Get(c, mdl)
+							So(err, ShouldBeNil)
+							So(mdl.Config.CurrentAmount, ShouldEqual, 3)
 						})
-						So(err, ShouldBeNil)
-						So(cfg.CurrentAmount, ShouldEqual, 3)
-						mdl := &model.Config{
-							ID: "id",
-						}
-						err = datastore.Get(c, mdl)
-						So(err, ShouldBeNil)
-						So(mdl.Config.CurrentAmount, ShouldEqual, 3)
-					})
 
-					Convey("updates", func() {
-						cfg, err := srv.Update(c, &config.UpdateRequest{
-							Id: "id",
-							Config: &config.Config{
-								CurrentAmount: 2,
-							},
-							UpdateMask: &field_mask.FieldMask{
-								Paths: []string{
-									"config.current_amount",
+						Convey("updates", func() {
+							cfg, err := srv.Update(c, &config.UpdateRequest{
+								Id: "id",
+								Config: &config.Config{
+									CurrentAmount: 2,
 								},
-							},
+								UpdateMask: &field_mask.FieldMask{
+									Paths: []string{
+										"config.current_amount",
+									},
+								},
+							})
+							So(err, ShouldBeNil)
+							So(cfg.CurrentAmount, ShouldEqual, 2)
+							mdl := &model.Config{
+								ID: "id",
+							}
+							err = datastore.Get(c, mdl)
+							So(err, ShouldBeNil)
+							So(mdl.Config.CurrentAmount, ShouldEqual, 2)
 						})
-						So(err, ShouldBeNil)
-						So(cfg.CurrentAmount, ShouldEqual, 2)
-						mdl := &model.Config{
-							ID: "id",
-						}
-						err = datastore.Get(c, mdl)
-						So(err, ShouldBeNil)
-						So(mdl.Config.CurrentAmount, ShouldEqual, 2)
+					})
+					Convey("labels", func() {
+						Convey("updates", func() {
+							cfg, err := srv.Update(c, &config.UpdateRequest{
+								Id: "id",
+								Config: &config.Config{
+									Labels: map[string]*emptypb.Empty{
+										"hello": &emptypb.Empty{},
+										"world": &emptypb.Empty{},
+									},
+								},
+								UpdateMask: &field_mask.FieldMask{
+									Paths: []string{
+										"config.labels",
+									},
+								},
+							})
+							So(err, ShouldBeNil)
+							So(cfg.CurrentAmount, ShouldEqual, 1)
+							Printf("%v", cfg.Labels)
+							So(fmt.Sprint((cfg.Labels)), ShouldEqual, fmt.Sprint(map[string]*emptypb.Empty{
+								"hello": &emptypb.Empty{},
+								"world": &emptypb.Empty{},
+							}))
+							mdl := &model.Config{
+								ID: "id",
+							}
+							err = datastore.Get(c, mdl)
+							So(err, ShouldBeNil)
+							So(mdl.Config.CurrentAmount, ShouldEqual, 1)
+							So(fmt.Sprint(mdl.Config.Labels), ShouldEqual, fmt.Sprint(map[string]*emptypb.Empty{
+								"hello": &emptypb.Empty{},
+								"world": &emptypb.Empty{},
+							}))
+						})
 					})
 				})
 			})
