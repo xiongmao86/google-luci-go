@@ -17,12 +17,14 @@ package lucianalysis
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"cloud.google.com/go/bigquery"
 	tpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/bisection/util"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"google.golang.org/api/iterator"
 	"google.golang.org/api/option"
@@ -171,4 +173,79 @@ func (c *Client) ReadTestFailures(ctx context.Context, opts ReadTestFailuresOpti
 		groups = append(groups, row)
 	}
 	return groups, nil
+}
+
+type TestVerdictKey struct {
+	TestID      string
+	VariantHash string
+	RefHash     string
+}
+
+type TestNameResult struct {
+	TestID      bigquery.NullString
+	VariantHash bigquery.NullString
+	RefHash     bigquery.NullString
+	TestName    bigquery.NullString
+}
+
+// ReadTestNames queries LUCI Analysis for test names.
+// It supports querying for multiple keys at a time to save time and resources.
+// Returns a map of TestVerdictKey -> test name.
+func (c *Client) ReadTestNames(ctx context.Context, project string, keys []TestVerdictKey) (map[TestVerdictKey]string, error) {
+	if len(keys) == 0 {
+		return nil, errors.New("no key specified")
+	}
+	whereClause := "("
+	for _, key := range keys {
+		whereClause += fmt.Sprintf("(test_id = %s AND variant_hash = %s AND source_ref_hash = %s)", key.TestID, key.VariantHash, key.RefHash)
+	}
+	whereClause += ")"
+
+	// We expect a test to have result in the last 5 days.
+	// Set the partition time to 5 days to reduce the cost.
+	query := `
+		SELECT
+			test_id,
+			variant_hash,
+			source_ref_hash,
+			ARRAY_AGG (
+				(	SELECT value FROM UNNEST(tv.results[0].tags) WHERE KEY = "test_name")
+					ORDER BY tv.partition_time DESC
+					LIMIT 1
+				)[OFFSET(0)] as test_name,
+		FROM test_verdicts tv
+		WHERE ` + whereClause + `
+		AND partition_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 5 DAY)
+		GROUP BY test_id, variant_hash, source_ref_hash
+ 	`
+	logging.Infof(ctx, "Running query %s", query)
+	q := c.client.Query(query)
+	q.DefaultDatasetID = project
+	q.DefaultProjectID = c.luciAnalysisProject
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "querying last build").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "read").Err()
+	}
+	results := map[TestVerdictKey]string{}
+	for {
+		row := &TestNameResult{}
+		err := it.Next(row)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next row").Err()
+		}
+		key := TestVerdictKey{
+			TestID:      row.TestID.String(),
+			VariantHash: row.VariantHash.String(),
+			RefHash:     row.RefHash.String(),
+		}
+		results[key] = row.TestName.String()
+	}
+	return results, nil
 }
