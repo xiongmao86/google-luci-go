@@ -366,6 +366,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19494e9e_7868fc60",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "As mentioned in the comment, I think it can be cached if we e.g. bake the git commit into the binary and use it as the reexecFixed. It can be done automaticly (though not compatible with current build.py) or good old `-ldflags`.",
+      "parentUuid": "841c9074_f96dccf3",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60f5dd3b_7894adf1",
         "filename": "cipkg/internal/testutils/mock.go",
         "patchSetId": 15

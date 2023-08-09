@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f8d0d9_6a693f32",
+        "filename": "cipkg/base/actions/cipd.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f85838_2204825f",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d3e3d21_defb9319",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-08-07T04:59:30Z",
       "side": 1,
       "message": "Does this need to be an exported symbol? It seems a bit out of place vs the Action* symbols in this package.",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0d6785_361a7afd",
+        "filename": "cipkg/base/actions/cipd.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "vpython is relying on this but I think that dependency can be removed...Change it to be unexported.",
+      "parentUuid": "5d3e3d21_defb9319",
       "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +151,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2131f39a_427315fc",
+        "filename": "cipkg/base/actions/command.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d201daf8_57dbccfa",
+      "range": {
+        "startLine": 25,
+        "startChar": 59,
+        "endLine": 25,
+        "endChar": 73
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdc24db8_199554bb",
@@ -132,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cbd6c4f_88a3480c",
+        "filename": "cipkg/base/actions/command.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Add document on ActionCommand.",
+      "parentUuid": "bdc24db8_199554bb",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed1c698_261ca287",
@@ -145,6 +223,30 @@
       "writtenOn": "2023-08-07T04:59:30Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 35,
+        "startChar": 60,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac16e91_95725e44",
+        "filename": "cipkg/base/actions/copy.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ed1c698_261ca287",
       "range": {
         "startLine": 35,
         "startChar": 60,
@@ -178,6 +280,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b69e2c_29114aeb",
+        "filename": "cipkg/base/actions/copy.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Added validation: `^[a-z_]+[a-z0-9_\\.]*$`",
+      "parentUuid": "2f31f6b1_126184dd",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1b9a723_51a22558",
@@ -191,6 +317,24 @@
       "writtenOn": "2023-08-07T04:59:30Z",
       "side": 1,
       "message": "why does this need to be exported? It seems like it\u0027s an internal type?",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d79ae6_92985aa8",
+        "filename": "cipkg/base/actions/copy.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1b9a723_51a22558",
       "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +402,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72d534e_b869a438",
+        "filename": "cipkg/base/actions/doc.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f5234b0_2aea03e4",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d925833_aa7d13bd",
@@ -271,6 +433,24 @@
       "writtenOn": "2023-08-07T04:59:30Z",
       "side": 1,
       "message": "not sure if golangci-lint is out of date here, or if this is real?",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cac723_7d815f45",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "It feels like out of date but I can\u0027t find any attempt to improve it. Removing [M] is fine.",
+      "parentUuid": "1d925833_aa7d13bd",
       "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -321,6 +501,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bdfd14_4e6f9585",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Runtime dependencies are also available during build time. Updated.",
+      "parentUuid": "38f6b979_0d780384",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ffd025f_59197096",
@@ -334,6 +538,30 @@
       "writtenOn": "2023-08-07T04:59:30Z",
       "side": 1,
       "message": "globally? Or just within a package manager?",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd2673e_d00b9f2c",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Package id has been merged into DerivationID (The transformed derivation and its unique id). Removed.",
+      "parentUuid": "0ffd025f_59197096",
       "range": {
         "startLine": 35,
         "startChar": 7,
@@ -363,6 +591,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5fd821b_201483f2",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Every package will be a single tree and their nodes should be independent. \"Same (from derivation\u0027s perspective)\" package may appear multiple times as different nodes. Otherwise it will become a directed acyclic graph.",
+      "parentUuid": "bf14d733_284ddc43",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d24a6617_fd15bafb",
         "filename": "cipkg/base/actions/transformer.go",
         "patchSetId": 16
@@ -374,6 +620,24 @@
       "writtenOn": "2023-08-07T04:59:30Z",
       "side": 1,
       "message": "definitely needs docstring",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7e9833_d6c09d6d",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d24a6617_fd15bafb",
       "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -397,6 +661,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "619eca03_073397ba",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Yes. That\u0027s part of the reason.",
+      "parentUuid": "2ba1df74_435c8608",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "589ec2c9_024ea812",
         "filename": "cipkg/base/actions/url.go",
         "patchSetId": 16
@@ -408,6 +690,24 @@
       "writtenOn": "2023-08-07T04:59:30Z",
       "side": 1,
       "message": "I suspect that errors closing the body or writing the file should actually fail this action.",
+      "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea44813e_caecee8e",
+        "filename": "cipkg/base/actions/url.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-09T08:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "589ec2c9_024ea812",
       "revId": "1fcd60a0f744bc10c2910c9ce13125a2cb2733af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
