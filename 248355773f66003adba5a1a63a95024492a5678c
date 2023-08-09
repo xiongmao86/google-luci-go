@@ -16,6 +16,24 @@
       "message": "Change this to exclusive, because for deterministic failure, we populate this field with the end position of the previous segment which is the last expected position.",
       "revId": "248355773f66003adba5a1a63a95024492a5678c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47abb8cc_3b9ab752",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-09T05:53:06Z",
+      "side": 1,
+      "message": "Do you mean to change this for RegressionStartPosition instead of StartPositionFailureRate?",
+      "parentUuid": "c63bc3ed_ebbc2e6d",
+      "revId": "248355773f66003adba5a1a63a95024492a5678c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
