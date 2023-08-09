@@ -137,7 +137,7 @@ func TestRedundancyScore(t *testing.T) {
 
 func TestFailureDetection(t *testing.T) {
 	t.Parallel()
-	bisection.RegisterTaskClass()
+	bisection.RegisterTaskClassWithLUCIAnalysisClient(nil)
 
 	Convey("Have bisection task to send", t, func() {
 		ctx := memory.Use(context.Background())

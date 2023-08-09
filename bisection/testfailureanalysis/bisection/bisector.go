@@ -20,15 +20,18 @@ import (
 	"fmt"
 
 	"go.chromium.org/luci/bisection/internal/config"
+	"go.chromium.org/luci/bisection/internal/lucianalysis"
 	bisectionpb "go.chromium.org/luci/bisection/proto/v1"
 	tpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/bisection/testfailureanalysis"
+	"go.chromium.org/luci/bisection/testfailureanalysis/bisection/analysis"
 	"go.chromium.org/luci/bisection/testfailureanalysis/bisection/chromium"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 	"go.chromium.org/luci/bisection/util/loggingutil"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/tq"
 	"google.golang.org/protobuf/proto"
 
@@ -42,7 +45,20 @@ const (
 )
 
 // RegisterTaskClass registers the task class for tq dispatcher.
-func RegisterTaskClass() {
+func RegisterTaskClass(srv *server.Server, luciAnalysisProject string) error {
+	ctx := srv.Context
+	client, err := lucianalysis.NewClient(ctx, srv.Options.CloudProject, luciAnalysisProject)
+	if err != nil {
+		return err
+	}
+	srv.RegisterCleanup(func(context.Context) {
+		client.Close()
+	})
+	RegisterTaskClassWithLUCIAnalysisClient(client)
+	return nil
+}
+
+func RegisterTaskClassWithLUCIAnalysisClient(client *lucianalysis.Client) {
 	tq.RegisterTaskClass(tq.TaskClass{
 		ID:        taskClass,
 		Prototype: (*tpb.TestFailureBisectionTask)(nil),
@@ -53,7 +69,8 @@ func RegisterTaskClass() {
 			analysisID := task.GetAnalysisId()
 			loggingutil.SetAnalysisID(ctx, analysisID)
 			logging.Infof(ctx, "Processing test failure bisection task with id = %d", analysisID)
-			err := Run(ctx, analysisID)
+			bisector := &Bisector{LUCIAnalysis: client}
+			err := bisector.Run(ctx, analysisID)
 			if err != nil {
 				err = errors.Annotate(err, "run bisection").Err()
 				logging.Errorf(ctx, err.Error())
@@ -78,8 +95,12 @@ func Schedule(ctx context.Context, analysisID int64) error {
 	})
 }
 
+type Bisector struct {
+	LUCIAnalysis analysis.AnalysisClient
+}
+
 // Run runs bisection for the given analysisID.
-func Run(ctx context.Context, analysisID int64) (reterr error) {
+func (b *Bisector) Run(ctx context.Context, analysisID int64) (reterr error) {
 	// Retrieves analysis from datastore.
 	tfa, err := datastoreutil.GetTestFailureAnalysis(ctx, analysisID)
 	if err != nil {
@@ -126,7 +147,8 @@ func Run(ctx context.Context, analysisID int64) (reterr error) {
 	// Trigger specific project bisector.
 	switch primaryFailure.Project {
 	case "chromium":
-		err := chromium.Run(ctx, tfa)
+		chromiumBisector := chromium.Bisector{LUCIAnalysis: b.LUCIAnalysis}
+		err := chromiumBisector.Run(ctx, tfa)
 		if err != nil {
 			return errors.Annotate(err, "run chromium bisector").Err()
 		}
