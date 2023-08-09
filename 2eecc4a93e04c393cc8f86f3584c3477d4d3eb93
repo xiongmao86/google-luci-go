@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079bad7a_37885b9e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/swarming.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-09T23:24:56Z",
+      "side": 1,
+      "message": "please add a sentence of when this might be useful",
+      "range": {
+        "startLine": 145,
+        "startChar": 19,
+        "endLine": 145,
+        "endChar": 63
+      },
+      "revId": "2eecc4a93e04c393cc8f86f3584c3477d4d3eb93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30db5a9b_6e8b7fed",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/swarming.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-09T23:24:56Z",
+      "side": 1,
+      "message": "Looks like None can already be used to \"wipe\" dimensions. Can we use it instead of making `\u0027\u0027` magical as well? \n\nI understand that buildbucket wants `\u0027\u0027`, but we still can use None in Starlark and generate `\u0027\u0027` for buildbucket.\n\nIf you want to keep `\u0027\u0027` as magical, then please make None and `\u0027\u0027` equivalent (e.g. replace both `allow_none` and `allow_empty_value` with `allow_empty` and document that it treats both None and `\u0027\u0027` in the same way and why this is useful).",
+      "range": {
+        "startLine": 201,
+        "startChar": 46,
+        "endLine": 201,
+        "endChar": 80
+      },
+      "revId": "2eecc4a93e04c393cc8f86f3584c3477d4d3eb93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
