@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f574fb9_ecb4c5cb",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-09T06:51:37Z",
+      "side": 1,
+      "message": "I think it is low risk at the moment, since all of our data are from trusted sources (e.g. no user input).\n\nBut I think you are right, it doesn\u0027t harm to do protection now, before we support manual bisection, since it is easy to forget.",
+      "parentUuid": "9653be54_c94aa73b",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67504973_e42e353d",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-09T05:22:55Z",
       "side": 1,
       "message": "I think you need to do `test_id as TestID`, so value in this column get to inserted into `TestNameResult.TestID` with ` it.Next(row)`. \nOther column should be aliased similarly.",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c842f6be_eab1f1bd",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-09T06:51:37Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "67504973_e42e353d",
       "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcc8fe8_1d219df9",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-09T06:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd3d94f_b7e0cce5",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcf4884d_4dfb79a0",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-08-09T05:22:55Z",
       "side": 1,
       "message": "\"querying test names\"",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5144b61_43c7cdf4",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-09T06:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf4884d_4dfb79a0",
       "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e320dd3_45333dbf",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-09T06:51:37Z",
+      "side": 1,
+      "message": "It looks cleaner. Thanks.",
+      "parentUuid": "b1304b78_4a36d5c2",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b8c73f5_6ec26a52",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-08-09T05:22:55Z",
       "side": 1,
       "message": "nit: originally, I created a `detector` struct like this. But later I found the struct is a bit redundant as it only has one method. \nSo I just removed this struct and pass the AnalysisClient as a function parameter.",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e309b5_83a85ec6",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-09T06:51:37Z",
+      "side": 1,
+      "message": "I actually don\u0027t have a strong opinion on this. Although currently bisector only depends on LUCI Analysis, it may potentially depends on other services as well, so if we pass everything as params, it may make everything harder to read.\n\nI\u0027m happy to change to function param now and revisit it when we have other dependencies.",
+      "parentUuid": "7b8c73f5_6ec26a52",
       "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
