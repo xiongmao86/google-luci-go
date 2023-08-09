@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9653be54_c94aa73b",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-09T05:22:55Z",
+      "side": 1,
+      "message": "should we valid the TestID, VariantHash, RefHash again SQL-injection?",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67504973_e42e353d",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-09T05:22:55Z",
+      "side": 1,
+      "message": "I think you need to do `test_id as TestID`, so value in this column get to inserted into `TestNameResult.TestID` with ` it.Next(row)`. \nOther column should be aliased similarly.",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd3d94f_b7e0cce5",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-09T05:22:55Z",
+      "side": 1,
+      "message": "Detector use 3 day, maybe this should be 3 days as well?",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf4884d_4dfb79a0",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-09T05:22:55Z",
+      "side": 1,
+      "message": "\"querying test names\"",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1304b78_4a36d5c2",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-09T05:22:55Z",
+      "side": 1,
+      "message": "nit:\nMaybe this is more readable?  https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/services/resultingester/ingest_test_results.go;l\u003d128\n\nCall `tq.RegisterTaskClass` outside of the function, and attach the handler later.",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8c73f5_6ec26a52",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-09T05:22:55Z",
+      "side": 1,
+      "message": "nit: originally, I created a `detector` struct like this. But later I found the struct is a bit redundant as it only has one method. \nSo I just removed this struct and pass the AnalysisClient as a function parameter.",
+      "revId": "108206f9abaab6f32f99a7ec956a42543459bb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
