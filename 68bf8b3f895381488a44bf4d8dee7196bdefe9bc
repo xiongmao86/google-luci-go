@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b81b169_dbf20c98",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-09T00:04:27Z",
+      "side": 1,
+      "message": "\u003e S1039: unnecessary use of fmt.Sprintf\n\nPlease fix.",
+      "parentUuid": "94173d9e_5a51d858",
+      "range": {
+        "startLine": 525,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 0
+      },
+      "revId": "68bf8b3f895381488a44bf4d8dee7196bdefe9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
