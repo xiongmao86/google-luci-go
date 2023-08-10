@@ -22,6 +22,30 @@
       },
       "revId": "e99fb4f1d3ae943c2149025c5900222d0cb231cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb27183_dfa45525",
+        "filename": "logdog/appengine/cmd/coordinator/default/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-10T01:20:14Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "493c4448_2905b6fb",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "e99fb4f1d3ae943c2149025c5900222d0cb231cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
