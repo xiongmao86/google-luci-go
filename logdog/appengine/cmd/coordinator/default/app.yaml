@@ -31,11 +31,6 @@ handlers:
   secure: always
   login: admin
 
-- url: "/admin/*"
-  script: auto
-  secure: always
-  login: admin
-
 - url: "/.*"
   script: auto
   secure: always
