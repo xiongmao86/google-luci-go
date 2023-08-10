@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce1873ea_325cc8fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-10T02:05:16Z",
+      "side": 1,
+      "message": "I think we need to handle it on the server side. Looks like there is no `\t\tForceSendFields: []string{\"SizeBytes\"}` in the prpc proto `digest`. Since `digest.SizeBytes` is set to 0, it is dropping in the request. If I set the size to 99, launch will go through but [fails to find hash/99](https://chromium-swarm-dev.appspot.com/task?id\u003d63f5c2738d147510)",
+      "parentUuid": "d3ffb483_53929aaa",
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80294fd8_cf4dc5fc",
         "filename": "led/job/jobexport/swarming.go",
         "patchSetId": 5
