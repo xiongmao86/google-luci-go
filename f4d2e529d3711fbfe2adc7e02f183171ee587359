@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "034ab842_f0986cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-10T17:46:19Z",
+      "side": 1,
+      "message": "Please let me do it instead. \n\nThis needs to be done somewhat carefully since the BQ library had a bug which we hit last time we tried to update dependencies: https://chromium.googlesource.com/infra/luci/luci-go/+/d6b656cfa0b419e04d760521a731dbd09949890b I know what to look for when verifying the new version. Changes to gRPC library is also what is breaking tests.",
+      "revId": "f4d2e529d3711fbfe2adc7e02f183171ee587359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
