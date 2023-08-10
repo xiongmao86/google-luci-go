@@ -16,6 +16,24 @@
       "message": "Not for this CL as it is common code, but we should probably take advantage of markdown to make these bugs better in Buganizer.",
       "revId": "bf0942e6492f5dbe81a40c7e979e4860695d25d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ad3222_9f7faeb1",
+        "filename": "analysis/internal/bugs/commentary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-10T03:11:56Z",
+      "side": 1,
+      "message": "Agreed, this is planned for the policy-based bug filing work.",
+      "parentUuid": "6b177e42_748b521e",
+      "revId": "bf0942e6492f5dbe81a40c7e979e4860695d25d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
