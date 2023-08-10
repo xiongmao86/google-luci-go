@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4f73cf_de53bd8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-10T21:13:28Z",
+      "side": 1,
+      "message": "I\u0027ll add a unit test if possible after this CL but I\u0027ve tested this with the command:\n\n```\n./swarming collect --task-summary-json out.json -S chromium-swarm.appspot.com/ 63a75ec077e02910\n```",
+      "revId": "dc7a0613a0371c2a15d73522758c1c3a17863f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
