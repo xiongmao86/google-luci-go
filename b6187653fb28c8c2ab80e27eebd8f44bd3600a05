@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb68409e_98dc62b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-10T16:36:05Z",
+      "side": 1,
+      "message": "Added some better logging for `newtask` in prpc api. \n\nI think we need to be able to handle `0` size bytes which I didn\u0027t realize could happen. \n\nHopefully this will fix: https://chromium-review.googlesource.com/c/infra/luci/luci-py/+/4771294",
+      "parentUuid": "ce1873ea_325cc8fd",
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80294fd8_cf4dc5fc",
         "filename": "led/job/jobexport/swarming.go",
         "patchSetId": 5
