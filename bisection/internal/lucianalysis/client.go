@@ -161,14 +161,14 @@ func (c *Client) ReadTestFailures(ctx context.Context, task *tpb.TestFailureDete
 		build_id as BuildID,
 		(SELECT value FROM UNNEST(task_dimensions) WHERE KEY = "os" ) AS OS
 	FROM builder_regression_groups_with_latest_build
-	WHERE  (SELECT LOGICAL_AND((SELECT count(*) > 0 FROM UNNEST(task_dimensions) WHERE KEY = kv.key and value = kv.value)) FROM UNNEST(@dimensionContains) kv)
+	WHERE  NOT (SELECT LOGICAL_OR((SELECT count(*) > 0 FROM UNNEST(task_dimensions) WHERE KEY = kv.key and value = kv.value)) FROM UNNEST(@dimensionContains) kv)
 	ORDER BY regression_group.RegressionStartPosition DESC
 	LIMIT 5000
  `)
 	q.DefaultDatasetID = task.Project
 	q.DefaultProjectID = c.luciAnalysisProject
 	q.Parameters = []bigquery.QueryParameter{
-		{Name: "dimensionContains", Value: task.DimensionContains},
+		{Name: "dimensionExcludes", Value: task.DimensionExcludes},
 	}
 	job, err := q.Run(ctx)
 	if err != nil {
