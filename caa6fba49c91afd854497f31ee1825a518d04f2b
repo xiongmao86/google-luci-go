@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "281979b0_ff6276eb",
+        "filename": "cipkg/base/generators/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-10T08:06:43Z",
+      "side": 1,
+      "message": "I think having a cipd client daemon or sidecar and providing a grpc interface isn\u0027t a bad idea as you mentioned in crbug/132314. The reason we use cipd binary is exactly to avoid embedding the cipd library.",
+      "parentUuid": "f3f11ccc_69ffbc9c",
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2e2497f_e9bbec67",
         "filename": "cipkg/base/generators/cipd.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-07T05:26:15Z",
       "side": 1,
       "message": "probably should be a .Clone method of ensure.File instead",
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62363e66_dc28a976",
+        "filename": "cipkg/base/generators/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-10T08:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2e2497f_e9bbec67",
       "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5b7a802_400c9c8a",
+        "filename": "cipkg/base/generators/embed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-10T08:06:43Z",
+      "side": 1,
+      "message": "It should only be used in init or global? Added an example.",
+      "parentUuid": "42a35695_92309c70",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90d3f696_df8a2cd5",
         "filename": "cipkg/base/generators/embed.go",
         "patchSetId": 2
@@ -71,6 +131,24 @@
       "writtenOn": "2023-08-07T05:26:15Z",
       "side": 1,
       "message": "this can double register?",
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "633fb395_5cb2c173",
+        "filename": "cipkg/base/generators/embed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-10T08:06:43Z",
+      "side": 1,
+      "message": "It will panic (which is intended).",
+      "parentUuid": "90d3f696_df8a2cd5",
       "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09a7f3a_9c09b84d",
+        "filename": "cipkg/base/generators/import.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-10T08:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa605329_b19856a5",
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff9e9409_0baf4c13",
@@ -105,6 +201,30 @@
       "writtenOn": "2023-08-07T05:26:15Z",
       "side": 1,
       "message": "tbh I\u0027m still not entirely sure why we truncate this at all?",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7caba53a_c6f33fcb",
+        "filename": "cipkg/base/generators/url.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-10T08:06:43Z",
+      "side": 1,
+      "message": "To save some path real estate on windows. Name is part of the path. Updated the comment.",
+      "parentUuid": "ff9e9409_0baf4c13",
       "range": {
         "startLine": 51,
         "startChar": 1,
