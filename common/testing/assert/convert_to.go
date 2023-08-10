@@ -1,0 +1,114 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package assert
+
+import (
+	"fmt"
+	"reflect"
+
+	"go.chromium.org/luci/common/testing/assert/result"
+)
+
+func isIntKind(kind reflect.Kind) bool {
+	return kind >= reflect.Int && kind <= reflect.Int64
+}
+
+func isUintKind(kind reflect.Kind) bool {
+	return kind >= reflect.Uint && kind <= reflect.Uint64
+}
+
+func convertTo[T any](actualAny any) (ret T, failure *result.Failure) {
+	// need `to` to be assignable
+	to := reflect.ValueOf(&ret).Elem()
+
+	if actualAny == nil && to.Kind() == reflect.Interface {
+		// just keep `to` as the default, nil, interface value
+		return
+	}
+
+	from := reflect.ValueOf(actualAny)
+	fromT, toT := from.Type(), to.Type()
+	fromK, toK := fromT.Kind(), toT.Kind()
+
+	doConv := func() { to.Set(from.Convert(toT)) }
+
+	// We handle a couple conversion cases.
+	//
+	// We only want to perform conversions which are ALWAYS lossless automatically,
+	// which means:
+	//   * intX to intY where X <= Y
+	//   * uintX to uintY where X <= Y
+	//   * floatX to floatY where X <= Y
+	//   * complexX to complexY where X <= Y
+	//   * anything to string, but only if anything is also a string (Convert will
+	//     allow conversion of numbers and things to string, which is not what we
+	//     want).
+	//   * all other default conversions
+	//
+	// If you arrive here because Assert(t, something, Comparison[else]) worked in
+	// a surprising way, you probably need to add more conditions to this switch
+	// statement.
+	//
+	// Note the "ALWAYS lossless" condition is important - we do not want to allow
+	// int64(100) -> int8 even though this hasn't lost data. This is because if
+	// the values in the test change, an assertion which previously was checking
+	// the value would now fail with a type conversion error. We want this
+	// conversion to ALWAYS fail with a type conversion error, requiring the test
+	// author to change the Comparison type or the value type explicitly.
+	switch {
+	case isIntKind(fromK):
+		if isIntKind(toK) && fromT.Bits() <= toT.Bits() {
+			doConv()
+			return
+		}
+
+	case isUintKind(fromK):
+		if isUintKind(toK) && fromT.Bits() <= toT.Bits() {
+			doConv()
+			return
+		}
+
+	case fromK == reflect.Float32:
+		if toK == reflect.Float64 {
+			doConv()
+			return
+		}
+
+	case fromK == reflect.Complex64:
+		if toK == reflect.Complex128 {
+			doConv()
+			return
+		}
+
+	case toT.Kind() == reflect.String:
+		if fromT.Kind() == reflect.String {
+			doConv()
+			return
+		}
+
+	case fromT.ConvertibleTo(toT):
+		doConv()
+		return
+	}
+
+	failure = &result.Failure{
+		Comparison:      "builtin.ShouldHaveType",
+		ComparisonTypes: reflect.TypeOf(&ret).Elem().Name(),
+		SuppressActual:  true,
+		Because:         fmt.Sprintf("Unable to losslessly convert `actual` (type %T) to %T.", actualAny, ret),
+	}
+
+	return
+}
