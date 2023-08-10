@@ -33,6 +33,24 @@
       "message": "@tikuta@chromium.org I\u0027m not sure why the test is failing. It looks like my changes should not affect the failing test. Can you take a quick look and let me know how to fix it?",
       "revId": "f4d2e529d3711fbfe2adc7e02f183171ee587359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56cb0988_c594e614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551747
+      },
+      "writtenOn": "2023-08-10T18:27:24Z",
+      "side": 1,
+      "message": "Thanks! Please cc me on the CL.",
+      "parentUuid": "034ab842_f0986cbb",
+      "revId": "f4d2e529d3711fbfe2adc7e02f183171ee587359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
