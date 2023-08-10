@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6363833a_abaa0665",
+        "filename": "bisection/task/proto/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-10T06:39:00Z",
+      "side": 1,
+      "message": "I think it is probably OK for now, but there is a case that it may not work like expected (in theory).\n\nLike if we have pending reruns with OS \u003d \"Ubuntu 22\"and OS \u003d \"Ubuntu 20\", so we want to filter out the 2 OS.\n\nUbuntu 20 and Ubuntu 22 are the only 2 Ubuntu OS in the system.\n\nBut we will not filter out \"Ubuntu\" (although we only let at least 1 in - once it\u0027s pending, we will filter it out - which is probably still OK).\n\nI couldn\u0027t find the perfect way for this, unless we do integration with Swarming and read all the dimensions for the bots (I am unsure how much work it will take). I would consider it a possible improvement rather than something we need to do now.",
+      "revId": "8608ad9cd3393875a7a024a5b07fde5ba62f961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
