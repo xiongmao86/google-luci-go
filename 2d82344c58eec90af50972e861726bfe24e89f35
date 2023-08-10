@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde4133a_189b702c",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-10T05:58:45Z",
+      "side": 1,
+      "message": "Change to order by end position to stay consistent with the ranking here. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/testfailuredetection/rank.go;l\u003d48",
+      "revId": "2d82344c58eec90af50972e861726bfe24e89f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
