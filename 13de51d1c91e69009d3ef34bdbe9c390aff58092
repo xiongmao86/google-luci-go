@@ -46,6 +46,47 @@
       },
       "revId": "13de51d1c91e69009d3ef34bdbe9c390aff58092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c311624c_a1a939cb",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T06:32:35Z",
+      "side": 1,
+      "message": "Discussed offline. I think it\u0027s fine to save the task dimension.",
+      "parentUuid": "e7f4fdfc_8a27c256",
+      "range": {
+        "startLine": 188,
+        "startChar": 20,
+        "endLine": 188,
+        "endChar": 41
+      },
+      "revId": "13de51d1c91e69009d3ef34bdbe9c390aff58092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1723e609_f3978701",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T06:32:35Z",
+      "side": 1,
+      "message": "I think perhaps we should move this to the internal/buildbucket package, given that it will likely to be reused for test as well.",
+      "revId": "13de51d1c91e69009d3ef34bdbe9c390aff58092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
