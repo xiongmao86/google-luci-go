@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1daf8b90_f299a2c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-11T16:57:08Z",
+      "side": 1,
+      "message": "Tests lgtm!",
+      "parentUuid": "95f23140_65d486e6",
+      "revId": "bc1997a3e4ac665adc2cefee4d8816e99869d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9fa8aa7_932d2504",

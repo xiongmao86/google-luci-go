@@ -16,6 +16,29 @@
       "message": "Ah thank you!!!",
       "revId": "2ed73bffbce8115e11b0bd61a99d5eb0ec04f679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211fb2db_274be3a5",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-11T16:57:08Z",
+      "side": 1,
+      "message": "Should be BuilderConfig.ContactTeamEmail. Thats where the core info is.",
+      "range": {
+        "startLine": 279,
+        "startChar": 39,
+        "endLine": 279,
+        "endChar": 66
+      },
+      "revId": "2ed73bffbce8115e11b0bd61a99d5eb0ec04f679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
