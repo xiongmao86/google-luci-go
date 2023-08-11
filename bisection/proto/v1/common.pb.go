@@ -116,12 +116,25 @@ func (AnalysisStatus) EnumDescriptor() ([]byte, []int) {
 type RerunStatus int32
 
 const (
-	RerunStatus_RERUN_STATUS_UNSPECIFIED  RerunStatus = 0
-	RerunStatus_RERUN_STATUS_IN_PROGRESS  RerunStatus = 1
-	RerunStatus_RERUN_STATUS_PASSED       RerunStatus = 2
-	RerunStatus_RERUN_STATUS_FAILED       RerunStatus = 3
+	RerunStatus_RERUN_STATUS_UNSPECIFIED RerunStatus = 0
+	// The rerun is in progress.
+	// It may be scheduled or started, but not finished yet.
+	RerunStatus_RERUN_STATUS_IN_PROGRESS RerunStatus = 1
+	// For compile failure, it means the rerun succeeded.
+	// For deterministic test failure, it means that the primary test failure
+	// got expected result.
+	RerunStatus_RERUN_STATUS_PASSED RerunStatus = 2
+	// For compile failure, it means the compile was unsuccessful.
+	// For deterministic test failure, it means that the primary test failure
+	// got unexpected result.
+	RerunStatus_RERUN_STATUS_FAILED RerunStatus = 3
+	// The rerun ended with infra failure.
+	// It means we will not know which direction to continue the bisection.
+	// This case usually mean that the bisection will not be able to
+	// find culprit.
 	RerunStatus_RERUN_STATUS_INFRA_FAILED RerunStatus = 4
-	RerunStatus_RERUN_STATUS_CANCELED     RerunStatus = 5
+	// The rerun was canceled.
+	RerunStatus_RERUN_STATUS_CANCELED RerunStatus = 5
 )
 
 // Enum value maps for RerunStatus.
