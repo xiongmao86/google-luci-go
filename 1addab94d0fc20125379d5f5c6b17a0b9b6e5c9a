@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1439783e_d92209b1",
+        "filename": "lucicfg/doc/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-11T17:05:15Z",
+      "side": 1,
+      "message": "Also remember to re-generate this doc.",
+      "range": {
+        "startLine": 1556,
+        "startChar": 143,
+        "endLine": 1556,
+        "endChar": 153
+      },
+      "revId": "1addab94d0fc20125379d5f5c6b17a0b9b6e5c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66395b58_14556440",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-11T17:05:15Z",
+      "side": 1,
+      "message": "very sorry about this :/, but the l is missing in Email",
+      "range": {
+        "startLine": 279,
+        "startChar": 64,
+        "endLine": 279,
+        "endChar": 68
+      },
+      "revId": "1addab94d0fc20125379d5f5c6b17a0b9b6e5c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
