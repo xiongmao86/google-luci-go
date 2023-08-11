@@ -185,7 +185,10 @@ func CreateRerunBuildModel(c context.Context, build *buildbucketpb.Build, rerunT
 		logging.Errorf(c, "Error in creating CompileRerunBuild model for build %d", build.GetId())
 		return nil, err
 	}
-
+	dimensions, err := getBuildTaskDimension(c, build.GetId())
+	if err != nil {
+		return nil, errors.Annotate(err, "get build task dimension bbid %v", build.GetId()).Err()
+	}
 	// Create the first SingleRerun for CompileRerunBuild
 	// It will be updated when we receive updates from recipe
 	singleRerun := &model.SingleRerun{
@@ -201,6 +204,7 @@ func CreateRerunBuildModel(c context.Context, build *buildbucketpb.Build, rerunT
 		StartTime:  startTime,
 		Type:       rerunType,
 		Priority:   priority,
+		Dimensions: dimensions,
 	}
 
 	if rerunType == model.RerunBuildType_CulpritVerification {
@@ -219,6 +223,25 @@ func CreateRerunBuildModel(c context.Context, build *buildbucketpb.Build, rerunT
 	}
 
 	return rerunBuild, nil
+}
+
+func getBuildTaskDimension(ctx context.Context, bbid int64) (*pb.Dimensions, error) {
+	build, err := buildbucket.GetBuild(ctx, bbid, &buildbucketpb.BuildMask{
+		Fields: &fieldmaskpb.FieldMask{
+			Paths: []string{"infra.swarming.task_dimensions"},
+		},
+	})
+	if err != nil {
+		return nil, err
+	}
+	dims := []*pb.Dimension{}
+	for _, d := range build.GetInfra().GetSwarming().GetTaskDimensions() {
+		dims = append(dims, &pb.Dimension{
+			Key:   d.Key,
+			Value: d.Value,
+		})
+	}
+	return &pb.Dimensions{Dimensions: dims}, nil
 }
 
 // UpdateRerunStartTime updates the start time of rerun builds (when we received buildbucket pubsub messages)
