@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b840fa_1504eb17",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-11T00:23:33Z",
+      "side": 1,
+      "message": "nit: maybe `getProjectBisector`? This is more succinct.",
+      "revId": "fedc1365cca2630ffe9fc397e90b112ca231dcb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
