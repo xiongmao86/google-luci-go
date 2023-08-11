@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173cfbcd_61ec0ac7",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T05:59:44Z",
+      "side": 1,
+      "message": "Should we get the dimensions from here?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/rerun/rerun.go;l\u003d93\n\nThis will save us one buildbucket query.",
+      "range": {
+        "startLine": 188,
+        "startChar": 20,
+        "endLine": 188,
+        "endChar": 41
+      },
+      "revId": "13de51d1c91e69009d3ef34bdbe9c390aff58092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
