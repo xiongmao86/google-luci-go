@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c26a080_e7236cad",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T05:03:48Z",
+      "side": 1,
+      "message": "Added a comment to make it clearer.",
+      "parentUuid": "d142ba2f_0e2d7a0d",
+      "revId": "c3c7d98e216830880f420004c90a57ae89bbc842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecea13a6_9090a852",
