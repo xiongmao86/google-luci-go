@@ -87,6 +87,9 @@ var (
 		field.String("pool"),  // e.g "luci.infra.ci"
 		field.String("state"), // e.g. "RBE", "SWARMING", "HYBRID"
 	)
+	botsPerStatus         = metric.NewString("executors/status", "Status of a job executor.", nil)
+	botsPerDimensionsPool = metric.NewString("executors/pool", "Pool name for a given job executor.", nil)
+	botsPerRBEState       = metric.NewString("executors/rbe", "RBE instance of a job executor.", nil)
 )
 
 func reportRBEBots(ctx context.Context, state *tsmon.State) error {
@@ -110,17 +113,19 @@ func reportRBEBots(ctx context.Context, state *tsmon.State) error {
 	}
 
 	// Merge all shards into a single set of counters.
-	total := newShardState()
+	initial := newShardState()
 	for _, shard := range shards {
-		total.mergeFrom(shard)
+		initial.mergeFrom(shard)
 	}
-	logging.Infof(ctx, "Scan done in %s. Total visited bots: %d", clock.Since(ctx, startTS), total.total)
+
+	logging.Infof(ctx, "Scan done in %s. Total visited bots: %d", clock.Since(ctx, startTS), initial.total)
 
 	// Flush them to tsmon. Do not retain in memory after that.
 	flushTS := clock.Now(ctx)
 	mctx := tsmon.WithState(ctx, state)
 	defer state.Store().Reset(mctx, botsPerState)
-	for key, val := range total.counts {
+	defer state.Store().Reset(mctx, botsPerStatus)
+	for key, val := range initial.rbeCounter {
 		botsPerState.Set(mctx, val, key.pool, key.state)
 	}
 
@@ -133,19 +138,23 @@ func reportRBEBots(ctx context.Context, state *tsmon.State) error {
 	return nil
 }
 
-type shardState struct {
-	counts map[counterKey]int64
-	total  int64
-}
-
-type counterKey struct {
+type rbeCounterKey struct {
 	pool  string // e.g. "luci.infra.ci"
 	state string // e.g. "SWARMING"
 }
 
+// shardSate should have 1 field per metric.
+type shardState struct {
+	rbeCounter    map[rbeCounterKey]int64
+	statusCounter map[string]int64
+	total         int64
+}
+
 func newShardState() *shardState {
 	return &shardState{
-		counts: map[counterKey]int64{},
+		rbeCounter:    map[rbeCounterKey]int64{},
+		statusCounter: map[string]int64{},
+		total:         0,
 	}
 }
 
@@ -156,7 +165,11 @@ func (s *shardState) collect(ctx context.Context, bot *model.BotInfo) {
 	if bot.LastSeen.IsZero() || len(bot.State) == 0 {
 		return
 	}
+	s.collectRBEState(ctx, bot)
+	s.total += 1
+}
 
+func (s *shardState) collectRBEState(ctx context.Context, bot *model.BotInfo) {
 	migrationState := "UNKNOWN"
 
 	if bot.Quarantined {
@@ -193,14 +206,20 @@ func (s *shardState) collect(ctx context.Context, bot *model.BotInfo) {
 		pools = []string{"unknown"}
 	}
 	for _, pool := range pools {
-		s.counts[counterKey{pool, migrationState}] += 1
+		s.rbeCounter[rbeCounterKey{pool, migrationState}] += 1
 	}
-	s.total += 1
 }
 
 func (s *shardState) mergeFrom(another *shardState) {
-	for key, count := range another.counts {
-		s.counts[key] += count
+	// Merge rbeState
+	for key, count := range another.rbeCounter {
+		s.rbeCounter[key] += count
 	}
+
+	// Merge statusState
+	for key, count := range another.statusCounter {
+		s.statusCounter[key] += count
+	}
+
 	s.total += another.total
 }
