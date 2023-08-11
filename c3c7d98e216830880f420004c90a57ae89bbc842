@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb437fb1_e6bce0fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T04:59:33Z",
+      "side": 1,
+      "message": "This is how it get stored in datastore https://screenshot.googleplex.com/C96WrQYHngamgCY",
+      "revId": "c3c7d98e216830880f420004c90a57ae89bbc842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3464e40_c38c4b93",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-08-11T04:49:13Z",
       "side": 1,
       "message": "What do we need this field for? If we want to find the TestFailures for the rerun, we can query TestFailure kind by the AnalysisKey.",
+      "revId": "c3c7d98e216830880f420004c90a57ae89bbc842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d142ba2f_0e2d7a0d",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T04:59:33Z",
+      "side": 1,
+      "message": "This may not be always true.\n\nFor example, if there is a test failure that have diverged, we will not want to run it for subsequent reruns.",
+      "parentUuid": "e3464e40_c38c4b93",
       "revId": "c3c7d98e216830880f420004c90a57ae89bbc842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -35,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce825264_150664b3",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T04:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecea13a6_9090a852",
+      "revId": "c3c7d98e216830880f420004c90a57ae89bbc842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df50d5da_3f3f2e6b",
@@ -48,6 +101,24 @@
       "writtenOn": "2023-08-11T04:49:13Z",
       "side": 1,
       "message": "ditto",
+      "revId": "c3c7d98e216830880f420004c90a57ae89bbc842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992bca7c_e040b953",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T04:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df50d5da_3f3f2e6b",
       "revId": "c3c7d98e216830880f420004c90a57ae89bbc842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
