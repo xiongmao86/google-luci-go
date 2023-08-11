@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a64e41_6a4d3534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "Reviewed assert side, focusing mostly on API",
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c906bc5_d5980cf3",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "nitpick: godoc format doesn\u0027t support this syntax, so it looks ugly.  Looks like the stdlib convention is to leave identifiers/keywords unformatted where the square bracket reference syntax doesn\u0027t apply.  Can be a pain wording things in a way to be easily understandable without special formatting however.\n\nNot worth spending too much time, but if any instances could be easily rewritten without backquotes and be understandable, then that\u0027s preferred.",
+      "range": {
+        "startLine": 43,
+        "startChar": 36,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82caca49_7577b8a3",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "I think you can use square brackets for this (the new godoc reference syntax)",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a715fa5_9a5512d9",
+        "filename": "common/testing/assert/diff/diff.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "Can this be generic+typed?\n\nNamed \"Compare\" instead of \"Compute\"?",
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5bbcfa5_0122cee9",
+        "filename": "common/testing/assert/result/failure.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "GoString instead of Serialized?  I find \"Serialized\" unnatural to grok since it suggests binary/wire serialization.\n\nGoString parallels fmt.GoStringer\n\nAlso, perhaps this doesn\u0027t need to be exported (and can also implement above GoString method to return itself)",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7038a8ef_5dcca2bc",
+        "filename": "common/testing/assert/result/failure.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "s//method receiver is nil/\n\notherwise unclear if it\u0027s referring to actual",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 12
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e69a4e_ab74774a",
+        "filename": "common/testing/assert/result/failure.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "Is it intended to have this + Failure.Actual?",
+      "range": {
+        "startLine": 114,
+        "startChar": 25,
+        "endLine": 114,
+        "endChar": 31
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d6b84a_977f69ed",
+        "filename": "common/testing/assert/result/failure.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "Does Render need to be a method on Failure?  since the rendering/formatting could potentially be substituted with alt impl, my instinct is that it should be a function.",
+      "range": {
+        "startLine": 114,
+        "startChar": 18,
+        "endLine": 114,
+        "endChar": 24
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa45e49_241612b8",
+        "filename": "common/testing/assert/result/failure.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "can we avoid []string of lines? e.g. using io.Writer or returning a single string.\n\nlines []string is smelly as a public API (IMO)",
+      "range": {
+        "startLine": 114,
+        "startChar": 44,
+        "endLine": 114,
+        "endChar": 52
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b8b326_48aca13b",
+        "filename": "common/testing/assert/result/tb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "bikeshed thoughts:\n\nUsers of this package will almost certainly import testing, so we won\u0027t avoid a testing dep in practice.\n\nNot directly depending on upstream is nice in case of upstream breaking.  Although that\u0027s not likely due to Go backward compat.\n\nSlight downside to this interface is if we need to add methods to this interface, then it would break backward compat if someone provided an alt impl, although that\u0027s also not likely.\n\nPersonally I\u0027d use testing.TB but it\u0027s not worth arguing over.",
+      "range": {
+        "startLine": 17,
+        "startChar": 52,
+        "endLine": 17,
+        "endChar": 78
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb221a9_cd057401",
+        "filename": "common/testing/assert/result/tb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "I think you forgot to move this to assert package?",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0f2de4_c67f569d",
+        "filename": "common/testing/assert/should/equal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "unfinished?",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75652ede_7362679d",
+        "filename": "common/testing/assert/should/equal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-11T01:16:40Z",
+      "side": 1,
+      "message": "s//EqualWithDiff/\n\ns//Compare/\n\n?\n\nResemble feels ambiguous",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
