@@ -87,6 +87,40 @@
       "message": "I think perhaps we should move this to the internal/buildbucket package, given that it will likely to be reused for test as well.",
       "revId": "13de51d1c91e69009d3ef34bdbe9c390aff58092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71169711_9558c03c",
+        "filename": "bisection/rerun/rerun_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T06:35:49Z",
+      "side": 1,
+      "message": "Should we verify here that the dimension is set correctly?",
+      "revId": "13de51d1c91e69009d3ef34bdbe9c390aff58092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be996559_05a32c7e",
+        "filename": "bisection/rerun/rerun_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T06:35:49Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "13de51d1c91e69009d3ef34bdbe9c390aff58092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
