@@ -16,6 +16,24 @@
       "message": "what was the issue with Box?",
       "revId": "a6bc527ff11762992ff4f990834513dde6f5db3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b9b835_0974d3fb",
+        "filename": "milo/ui/src/build/components/build_table/gerrit_changes_column/gerrit_changes_column.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-11T04:37:18Z",
+      "side": 1,
+      "message": "I thought you mentioned that Box has some perf cost in a discussion.\nSo I thought I may as well just convert box to div when `sx` is not necessary.",
+      "parentUuid": "33b6bb0f_38b935f6",
+      "revId": "a6bc527ff11762992ff4f990834513dde6f5db3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
