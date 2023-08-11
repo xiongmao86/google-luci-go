@@ -32,10 +32,8 @@ import (
 	"github.com/maruel/subcommands"
 
 	"google.golang.org/api/googleapi"
-	"google.golang.org/api/option"
 
 	"go.chromium.org/luci/client/internal/common"
-	swarmingv1 "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/lhttp"
 	"go.chromium.org/luci/common/retry"
@@ -68,12 +66,34 @@ const (
 	Limit = 1000
 )
 
+// Create this shadow object so that we can parse and unparse json
+type TriggerResult struct {
+	Result  *swarmingv2.TaskRequestMetadataResponse
+	Options *protojson.MarshalOptions
+}
+
+func (triggerResult *TriggerResult) UnmarshalJSON(data []byte) error {
+	tr := swarmingv2.TaskRequestMetadataResponse{}
+	err := protojson.Unmarshal(data, &tr)
+	if err != nil {
+		return err
+	}
+	options := DefaultProtoMarshalOpts()
+	triggerResult.Result = &tr
+	triggerResult.Options = &options
+	return nil
+}
+
+func (tr *TriggerResult) MarshalJSON() ([]byte, error) {
+	return tr.Options.Marshal(tr.Result)
+}
+
 // TriggerResults is a set of results from using the trigger subcommand,
 // describing all of the tasks that were triggered successfully.
 type TriggerResults struct {
 	// Tasks is a list of successfully triggered tasks represented as
 	// TriggerResult values.
-	Tasks []*swarmingv1.SwarmingRpcsTaskRequestMetadata `json:"tasks"`
+	Tasks []*TriggerResult `json:"tasks"`
 }
 
 // The swarming server has an internal 60-second deadline for responding to
@@ -86,7 +106,7 @@ const swarmingAPISuffix = "/_ah/api/swarming/v1/"
 // swarmingService is an interface intended to stub out the swarming API
 // bindings for testing.
 type swarmingService interface {
-	NewTask(ctx context.Context, req *swarmingv1.SwarmingRpcsNewTaskRequest) (*swarmingv1.SwarmingRpcsTaskRequestMetadata, error)
+	NewTask(ctx context.Context, req *swarmingv2.NewTaskRequest) (*swarmingv2.TaskRequestMetadataResponse, error)
 	CountTasks(ctx context.Context, start float64, state swarmingv2.StateQuery, tags ...string) (*swarmingv2.TasksCount, error)
 	ListTasks(ctx context.Context, limit int32, start float64, state swarmingv2.StateQuery, tags []string) ([]*swarmingv2.TaskResultResponse, error)
 	CancelTask(ctx context.Context, taskID string, killRunning bool) (*swarmingv2.CancelResponse, error)
@@ -103,17 +123,12 @@ type swarmingService interface {
 
 type swarmingServiceImpl struct {
 	client      *http.Client
-	service     *swarmingv1.Service
 	botsClient  swarmingv2.BotsClient
 	tasksClient swarmingv2.TasksClient
 }
 
-func (s *swarmingServiceImpl) NewTask(ctx context.Context, req *swarmingv1.SwarmingRpcsNewTaskRequest) (res *swarmingv1.SwarmingRpcsTaskRequestMetadata, err error) {
-	err = retryGoogleRPC(ctx, "NewTask", func() (ierr error) {
-		res, ierr = s.service.Tasks.New(req).Context(ctx).Do()
-		return
-	})
-	return
+func (s *swarmingServiceImpl) NewTask(ctx context.Context, req *swarmingv2.NewTaskRequest) (res *swarmingv2.TaskRequestMetadataResponse, err error) {
+	return s.tasksClient.NewTask(ctx, req)
 }
 
 func (s *swarmingServiceImpl) CountTasks(ctx context.Context, start float64, state swarmingv2.StateQuery, tags ...string) (res *swarmingv2.TasksCount, err error) {
@@ -436,18 +451,6 @@ func (c *commonFlags) createSwarmingClient(ctx context.Context) (swarmingService
 	if err != nil {
 		return nil, err
 	}
-	// Create a copy of the client so that the timeout only applies to Swarming
-	// RPC requests, not to Isolate requests made by this service. A shallow
-	// copy is ok because only the timeout needs to be different.
-	rpcClient := *authcli
-	rpcClient.Timeout = swarmingRPCRequestTimeout
-	s, err := swarmingv1.NewService(ctx, option.WithHTTPClient(&rpcClient))
-	if err != nil {
-		return nil, err
-	}
-	s.BasePath = c.serverURL + swarmingAPISuffix
-	s.UserAgent = SwarmingUserAgent
-
 	prpcOpts := prpc.DefaultOptions()
 	prpcOpts.UserAgent = SwarmingUserAgent
 	prpcOpts.PerRPCTimeout = swarmingRPCRequestTimeout
@@ -470,7 +473,6 @@ func (c *commonFlags) createSwarmingClient(ctx context.Context) (swarmingService
 	prpcClient.Host = strings.TrimRight(prpcClient.Host, "/")
 	return &swarmingServiceImpl{
 		client:      authcli,
-		service:     s,
 		botsClient:  swarmingv2.NewBotsClient(&prpcClient),
 		tasksClient: swarmingv2.NewTasksClient(&prpcClient),
 	}, nil
