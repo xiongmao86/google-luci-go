@@ -16,6 +16,24 @@
       "message": "what about pre-populate the TestFailureKey in RerunSingleTestResult? In this way, we can get rid of this TestFailureKeys field.",
       "revId": "988dad91a173eb7f911106ee3615b19c281c41c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a68ae9b_47fba594",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-11T05:46:48Z",
+      "side": 1,
+      "message": "SGTM.\n\nWe are able to save space, and TestFailureKeys is somewhat redundant when the TestResults are populated.\n\nBut there is a caveat that we can only read test result when it is populated. Let\u0027s say if we have a TestResult with counts \u003d 0, we won\u0027t know if it has not been populated or all the runs have been skipped.\n\nOne solution is to look at the rerun status to see if it has a terminate status. However, I prefer introducing a flag to see if it has been populated or not.\n\nI also made a comment that we will exclude skipped result, as they do not provide value.",
+      "parentUuid": "88c50b06_27c9b218",
+      "revId": "988dad91a173eb7f911106ee3615b19c281c41c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
