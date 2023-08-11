@@ -22,6 +22,30 @@
       },
       "revId": "13de51d1c91e69009d3ef34bdbe9c390aff58092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f4fdfc_8a27c256",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-11T06:14:57Z",
+      "side": 1,
+      "message": "I\u0027ve thought about using the dimension from there. \n\nBut my take is that the SingleRerun.Dimension is the real `TaskDimension`, instead of the `RequestedDimension`. \nIf we want to save the `RequestDimension`, this field should be named explicitly as `SingleRerun.RequestedDimension` or move it to `LuciBuild` model if that make more sense.",
+      "parentUuid": "173cfbcd_61ec0ac7",
+      "range": {
+        "startLine": 188,
+        "startChar": 20,
+        "endLine": 188,
+        "endChar": 41
+      },
+      "revId": "13de51d1c91e69009d3ef34bdbe9c390aff58092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
