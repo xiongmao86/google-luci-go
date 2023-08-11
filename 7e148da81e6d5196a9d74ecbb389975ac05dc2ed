@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e66faa_155d253f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-11T04:46:55Z",
+      "side": 1,
+      "message": "Analytic: https://analytics.google.com/analytics/web/#/analysis/p391270477/edit/LfjB1wg8Q_6IjdYfnD6VTA\n\nThe only visited route was\nhttps://ci.chromium.org/swarming/task/308daa4ce7c9d910/\nsteps/git_cl_description__build_/0/stdout",
+      "revId": "7e148da81e6d5196a9d74ecbb389975ac05dc2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
