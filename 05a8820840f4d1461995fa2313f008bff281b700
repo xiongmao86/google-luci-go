@@ -382,6 +382,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6150e8_1091ea4f",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-11T07:12:13Z",
+      "side": 1,
+      "message": "Discussed offline. Remove reexec and use os.Executable directly to simplify the actions.",
+      "parentUuid": "19494e9e_7868fc60",
+      "revId": "05a8820840f4d1461995fa2313f008bff281b700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60f5dd3b_7894adf1",
