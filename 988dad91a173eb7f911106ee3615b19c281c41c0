@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c50b06_27c9b218",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-11T05:11:23Z",
+      "side": 1,
+      "message": "what about pre-populate the TestFailureKey in RerunSingleTestResult? In this way, we can get rid of this TestFailureKeys field.",
+      "revId": "988dad91a173eb7f911106ee3615b19c281c41c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
