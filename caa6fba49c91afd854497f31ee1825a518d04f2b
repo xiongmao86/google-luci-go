@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8e1a2c_8c1454df",
+        "filename": "cipkg/base/generators/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-11T07:32:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "281979b0_ff6276eb",
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2e2497f_e9bbec67",
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "It should only be used in init or global? Added an example.",
       "parentUuid": "42a35695_92309c70",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "caa6fba49c91afd854497f31ee1825a518d04f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d6906e_b80f7293",
+        "filename": "cipkg/base/generators/embed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-11T07:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5b7a802_400c9c8a",
       "range": {
         "startLine": 41,
         "startChar": 5,
