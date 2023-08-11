@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf15ad4_fa81d24b",
+        "filename": "bisection/model/model_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-11T04:49:13Z",
+      "side": 1,
+      "message": "\u003e Error return value of `datastore.GetAll` is not checked\n\nPlease fix.",
+      "parentUuid": "364b4750_ef70e65d",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 0
+      },
+      "revId": "e399c271f6cc9451f72f9b255f94512b072319e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

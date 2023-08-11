@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3464e40_c38c4b93",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-11T04:49:13Z",
+      "side": 1,
+      "message": "What do we need this field for? If we want to find the TestFailures for the rerun, we can query TestFailure kind by the AnalysisKey.",
+      "revId": "c3c7d98e216830880f420004c90a57ae89bbc842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecea13a6_9090a852",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-11T04:49:13Z",
+      "side": 1,
+      "message": "`gae:\"expected_count\"` ?",
+      "revId": "c3c7d98e216830880f420004c90a57ae89bbc842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df50d5da_3f3f2e6b",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-11T04:49:13Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c3c7d98e216830880f420004c90a57ae89bbc842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
