@@ -200,6 +200,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "440e444f_220e2727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-11T22:52:42Z",
+      "side": 1,
+      "message": "The existing led also has the same permission issue.`Message: \"user:adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com\" does not have permission \"buildbucket.builds.add\" in bucket \"infra/ci\"`  \n\n`./led get-builder -B  cr-buildbucket-dev.appspot.com  infra/ci/linux-relbuildbucket | ./led launch`\nhttps://chromium-swarm-dev.appspot.com/task?id\u003d63ff974a9753ae10\n\n\nBoth local and depot-tools led failed -real-build run.  Do I need to supply swarming host?\n```\n./led get-builder -B  cr-buildbucket-dev.appspot.com  -real-build infra/ci/linux-rel-buildbucket | ./led launch\n\n\n[I 2023-08-11 15:44:54] building swarming task\n[E 2023-08-11 15:44:54] original error: invalid swarming host in job definition\n\ngoroutine 1:\n#0 go.chromium.org/luci/led/job/util.go:80 - job.ToCasInstance()\n#1 go.chromium.org/luci/led/job/jobexport/swarming.go:131 - jobexport.ToSwarmingNewTask()\n#2 go.chromium.org/luci/led/ledcmd/launch.go:115 - ledcmd.LaunchSwarming()\n#3 go.chromium.org/luci/led/ledcli/launch.go:152 - ledcli.(*cmdLaunch).execute()\n#4 go.chromium.org/luci/led/ledcli/util.go:144 - ledcli.(*cmdBase).doContextExecute()\n#5 go.chromium.org/luci/led/ledcli/launch.go:186 - ledcli.(*cmdLaunch).Run()\n#6 github.com/maruel/subcommands@v1.1.1/subcommands.go:395 - subcommands.Run()\n#7 go.chromium.org/luci/led/ledcli/main.go:169 - ledcli.Main()\n#8 led/main.go:170 - main.main()\n#9 runtime/proc.go:250 - runtime.main()\n#10 runtime/asm_amd64.s:1598 - runtime.goexit()\n```",
+      "parentUuid": "b488b152_53e617a6",
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80294fd8_cf4dc5fc",
         "filename": "led/job/jobexport/swarming.go",
         "patchSetId": 5
