@@ -34,6 +34,24 @@
       "parentUuid": "9ef92866_6c329e7a",
       "revId": "ad12711d4f995ed19997c98dc8680a2921c2def7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c027e2_a6b73a11",
+        "filename": "lucicfg/testdata/full_example_no_legacy_acls.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-08-11T16:43:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef24e65_40050150",
+      "revId": "ad12711d4f995ed19997c98dc8680a2921c2def7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
