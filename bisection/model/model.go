@@ -451,7 +451,7 @@ type TestSingleRerun struct {
 	// Either culprit verification or nth section run.
 	Type RerunBuildType `gae:"rerun_type"`
 	// Key to the TestFailureAnalysis of this SingleRerun
-	AnalysisKey *datastore.Key `gae:"analysis"`
+	AnalysisKey *datastore.Key `gae:"analysis_key"`
 	// Time when the rerun was created in datastore.
 	// It may be (slightly) different from LuciBuild.create_time,
 	// which is when the build got created in buildbucket.
@@ -461,15 +461,41 @@ type TestSingleRerun struct {
 	// The dimensions of the rerun build.
 	Dimensions *pb.Dimensions `gae:"dimensions"`
 	// Key to the culprit (Suspect model), if this is for culprit verification
-	CulpritKey *datastore.Key `gae:"culprit"`
+	CulpritKey *datastore.Key `gae:"culprit_key"`
 	// Key to TestNthSectionAnalysis, if this is for nthsection.
-	NthSectionAnalysisKey *datastore.Key `gae:"nthsection_analysis"`
+	NthSectionAnalysisKey *datastore.Key `gae:"nthsection_analysis_key"`
 	// Priority of this run.
 	Priority int32 `gae:"priority"`
+	// Keys to TestFailures that this rerun tried to run.
+	TestFailureKeys []*datastore.Key `gae:"test_failure_keys"`
+	// Results of the test runs.
+	TestResults RerunTestResults `gae:"test_results"`
 	// Status of the rerun.
-	// TODO (nqmtuan): The status here should capture the result of
-	// all the tests, instead of just a single status like this.
 	Status pb.RerunStatus
+}
+
+// RerunTestResults captures test results of TestSingleRerun.
+type RerunTestResults struct {
+	Results []RerunSingleTestResult `gae:"results"`
+}
+
+type RerunSingleTestResult struct {
+	// Key to TestFailure model.
+	TestFailureKey *datastore.Key `gae:"test_failure_key"`
+	// Below is the details of the test result reruns for a TestFailure.
+	// We use number count instead of status to open for possibility
+	// to support flakiness bisection in the future (where a test may need
+	// to be rerun multiple times to get the flakiness level).
+
+	// TODO (nqmtuan): Consider breaking this to status level (e.g.
+	// unexpected pass count). But for now, keeping the total expected
+	// and unexpected count may be enough, as we only support bisection
+	// from unexpected to expected.
+
+	// The number of expected results.
+	ExpectedCount int64
+	// The number of unexpected results.
+	UnexpectedCount int64
 }
 
 func (cfa *CompileFailureAnalysis) HasEnded() bool {

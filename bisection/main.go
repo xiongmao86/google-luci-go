@@ -29,11 +29,13 @@ import (
 	"go.chromium.org/luci/bisection/frontend/handlers"
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/metrics"
+	"go.chromium.org/luci/bisection/model"
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/pubsub"
 	"go.chromium.org/luci/bisection/server"
 	"go.chromium.org/luci/bisection/testfailureanalysis/bisection"
 	"go.chromium.org/luci/bisection/testfailuredetection"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/prpc"
 
 	"github.com/golang/protobuf/proto"
@@ -159,6 +161,62 @@ func main() {
 			return errors.Annotate(err, "register test failure bisector").Err()
 		}
 
+		srv.Routes.GET("/testdatastore", router.NewMiddlewareChain(), func(ctx *router.Context) {
+			c := ctx.Request.Context()
+			tf1 := &model.TestFailure{
+				ID: 100,
+			}
+			tf2 := &model.TestFailure{
+				ID: 101,
+			}
+			err := datastore.Put(c, tf1)
+			if err != nil {
+				ctx.Writer.Write([]byte(err.Error()))
+				return
+			}
+			err = datastore.Put(c, tf2)
+			if err != nil {
+				ctx.Writer.Write([]byte(err.Error()))
+				return
+			}
+			singleRerun := &model.TestSingleRerun{
+				Type: model.RerunBuildType_NthSection,
+				TestFailureKeys: []*datastore.Key{
+					datastore.KeyForObj(c, tf1),
+					datastore.KeyForObj(c, tf2),
+				},
+				TestResults: model.RerunTestResults{
+					Results: []model.RerunSingleTestResult{
+						{
+							TestFailureKey: datastore.KeyForObj(c, tf1),
+							ExpectedCount:  1,
+						},
+						{
+							TestFailureKey:  datastore.KeyForObj(c, tf2),
+							UnexpectedCount: 1,
+						},
+					},
+				},
+				Status: pb.RerunStatus_RERUN_STATUS_PASSED,
+			}
+			err = datastore.Put(c, singleRerun)
+
+			singleRerun1 := &model.TestSingleRerun{
+				Type: model.RerunBuildType_NthSection,
+				TestFailureKeys: []*datastore.Key{
+					datastore.KeyForObj(c, tf1),
+					datastore.KeyForObj(c, tf2),
+				},
+				Status: pb.RerunStatus_RERUN_STATUS_PASSED,
+			}
+			err = datastore.Put(c, singleRerun1)
+
+			if err != nil {
+				ctx.Writer.Write([]byte(err.Error()))
+				return
+			}
+			ctx.Writer.Write([]byte("Done"))
+		})
 		return nil
 	})
 }
