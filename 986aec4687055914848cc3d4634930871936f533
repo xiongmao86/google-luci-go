@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e05eb76_38a5d465",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-12T17:22:17Z",
+      "side": 1,
+      "message": "TIL link syntax (https://tip.golang.org/doc/comment); I\u0027ll update appropriately.",
+      "parentUuid": "9c906bc5_d5980cf3",
+      "range": {
+        "startLine": 43,
+        "startChar": 36,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82caca49_7577b8a3",
         "filename": "common/testing/assert/assert.go",
         "patchSetId": 3
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "466160db_0408caeb",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-12T17:22:17Z",
+      "side": 1,
+      "message": "yep, will apply this everywhere I can",
+      "parentUuid": "82caca49_7577b8a3",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62ec6c77_b1128740",
         "filename": "common/testing/assert/assert.go",
         "patchSetId": 3
@@ -77,6 +125,30 @@
       "writtenOn": "2023-08-11T01:25:44Z",
       "side": 1,
       "message": "bikeshed: since Go naming assumes the package name is included, I think we can consider names like `assert.Stop`, `assert.Continue` (maybe `assert.Test`).  Unsure of those forms are better/worse than `assert.OrStop`, since the conjunction feels awkward even when the package name.\n\nPros:\n\nNo stutter\nBehavior is clearer without reading doc comments.",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38fb2a32_167979f7",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-12T17:22:17Z",
+      "side": 1,
+      "message": "In the latest flavor here I made a concerted effort to make sure that `assert` contains EXACTLY two symbols, Assert and Check. Additionally this would be the only package of the various ones in this CL which would be dot-imported.\n\nThe Assert/Check combo is present in some other sorts of assertion libraries, too e.g. https://pkg.go.dev/gotest.tools/assert#Assert\n\nI think this is probably an OK tradeoff? Currently we\u0027re doing `So(...` and this would be replaced with `Assert(t, ...` (+7) so I\u0027m trying to keep this in mind as well. `assert.Stop(t, ...` would be +12.\n\nIf we add a test to statically assert that this package only ever has 2 exported symbols, would making dot-importing it an acceptable state?",
+      "parentUuid": "62ec6c77_b1128740",
       "range": {
         "startLine": 148,
         "startChar": 5,
@@ -301,6 +373,30 @@
       "writtenOn": "2023-08-11T01:16:40Z",
       "side": 1,
       "message": "s//EqualWithDiff/\n\ns//Compare/\n\n?\n\nResemble feels ambiguous",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a761fc6a_b9a218fe",
+        "filename": "common/testing/assert/should/equal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-12T17:22:17Z",
+      "side": 1,
+      "message": "BeSimilarTo?\n\nThe difference between Resemble and Equal is that Equal is doing, literally, `a \u003d\u003d b` with all the caveats that apply. Resemble is trying to express \"does the left hand side have the same semantic value as the right hand side?\"\n\ne.g. `[]string{\"hi\"} !\u003d []string{\"hi\"}` but they do \u0027resemble\u0027 each other.\n\nSo that difference is why I don\u0027t like EqualWithDiff (Equal I would like to always mean `\u003d\u003d`).\n\nCompare... is maybe not quite enough because there are lots of ways to compare things which aren\u0027t \u0027semantically equivalency\u0027. e.g. \u0027greater than\u0027 is still a comparison.",
+      "parentUuid": "75652ede_7362679d",
       "range": {
         "startLine": 37,
         "startChar": 5,
