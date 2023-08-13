@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a9018d_2ee0fd63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-08-13T23:45:52Z",
+      "side": 1,
+      "message": "Better late than never. Realised I should remove myself from the OWNERS files for LUCI Test owned services.",
+      "revId": "876874428dfff2d160a4d85870a89d1e349eff5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
