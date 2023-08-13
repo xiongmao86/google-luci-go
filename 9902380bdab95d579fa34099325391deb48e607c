@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0283de_40e28d95",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-13T16:50:19Z",
+      "side": 1,
+      "message": "Super bikeshed comment, but the name `Assert` suggests, at least to me, an argument structure like one of the following\n\n```\nfunc (c bool)\n\nfunc (c bool, msg str)\n\nfunc (e err)\n```\n\nEven if it\u0027s not called `assert.Assert`, do you think it\u0027s a good idea to have simple dedicated functions that can consume a `bool` or `error`?",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 11
+      },
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d4c282_ea01a05d",
+        "filename": "common/testing/assert/assertions_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-13T16:50:19Z",
+      "side": 1,
+      "message": "Technically missing `t.Parallel`",
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8cb6ee8_b2193a2c",
+        "filename": "common/testing/assert/convert_to.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-13T16:50:19Z",
+      "side": 1,
+      "message": "Just out of curiosity, what\u0027s wrong with the simpler behavior of not allowing any conversions, even lossless integer conversions?",
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a8b76a_de16648a",
+        "filename": "common/testing/assert/result/diff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-13T16:50:19Z",
+      "side": 1,
+      "message": "When `diff`-ing, the biggest usability hurdle I run into in practice is needing to remember to pull in `protocmp.Transform` for proto values.\n\nCan we add a `DiffProto(...)` function or similar?",
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
