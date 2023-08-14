@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3149e8a1_d1917a82",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-08-14T19:34:12Z",
+      "side": 1,
+      "message": "is `Set` thread safe?",
+      "range": {
+        "startLine": 175,
+        "startChar": 12,
+        "endLine": 175,
+        "endChar": 15
+      },
+      "revId": "4e61d761fb94c863c243de38c04ece699e3fbc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

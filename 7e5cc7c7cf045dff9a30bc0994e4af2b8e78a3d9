@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e03d05_7a047318",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-08-14T19:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9905fa56_7ab82d56",
+      "revId": "7e5cc7c7cf045dff9a30bc0994e4af2b8e78a3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4786e869_40d50b6b",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-08-14T19:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "220d0ee6_342349d6",
+      "revId": "7e5cc7c7cf045dff9a30bc0994e4af2b8e78a3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430b3f2c_82389e8c",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-14T02:54:23Z",
       "side": 1,
       "message": "I think you are missing a collectExecutor(ctx, bot) where you collect the [targets with hostnames](https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/common/tsmon/metric/metric_test.go#273)\u003d[autogen:botid](https://chromium.googlesource.com/infra/luci/luci-py/+/main/appengine/swarming/ts_mon_metrics.py#179) and set the executor data. val \u003d {status, poolDimentions, rbeIntance}",
+      "revId": "7e5cc7c7cf045dff9a30bc0994e4af2b8e78a3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b277d4da_e46bfc1c",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-08-14T19:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430b3f2c_82389e8c",
       "revId": "7e5cc7c7cf045dff9a30bc0994e4af2b8e78a3d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
