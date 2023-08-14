@@ -15,10 +15,13 @@
 package triager
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"time"
 
+	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/logging"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
@@ -54,12 +57,12 @@ type triagedDeps struct {
 }
 
 // triageDeps triages deps of a PCL. See triagedDeps for documentation.
-func triageDeps(pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
+func triageDeps(ctx context.Context, pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
 	cg := pm.ConfigGroup(cgIndex).Content
 	res := &triagedDeps{}
 	for _, dep := range pcl.GetDeps() {
 		dPCL := pm.PCL(dep.GetClid())
-		res.categorize(pcl, cgIndex, cg, dPCL, dep)
+		res.categorize(ctx, pcl, cgIndex, cg, dPCL, dep)
 		cqTrigger := dPCL.GetTriggers().GetCqVoteTrigger()
 		if cqTrigger != nil {
 			if tPB := cqTrigger.GetTime(); tPB != nil {
@@ -98,7 +101,7 @@ func (t *triagedDeps) makePurgeReason() *changelist.CLError {
 //
 // pcl is dependent PCL, which must be triggered.
 // Its dep is represented by dPCL.
-func (t *triagedDeps) categorize(pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.ConfigGroup, dPCL *prjpb.PCL, dep *changelist.Dep) {
+func (t *triagedDeps) categorize(ctx context.Context, pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.ConfigGroup, dPCL *prjpb.PCL, dep *changelist.Dep) {
 	if dPCL == nil {
 		t.notYetLoaded = append(t.notYetLoaded, dep)
 		return
@@ -155,7 +158,7 @@ func (t *triagedDeps) categorize(pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.Config
 	tr := pcl.GetTriggers().GetCqVoteTrigger()
 	dtr := dPCL.GetTriggers().GetCqVoteTrigger()
 	if cg.GetCombineCls() == nil {
-		t.categorizeSingle(tr, dep, cg)
+		t.categorizeSingle(ctx, tr, dep, cg)
 	} else {
 		t.categorizeCombinable(tr, dtr, dep)
 	}
@@ -189,12 +192,30 @@ func (t *triagedDeps) categorizeCombinable(tr, dtr *run.Trigger, dep *changelist
 	}
 }
 
-func (t *triagedDeps) categorizeSingle(tr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
+func (t *triagedDeps) categorizeSingle(ctx context.Context, tr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
+	// TODO(crbug/1470341) once the dogfood process is done,
+	// enable chained cq votes by default, and remove all the unnecessary
+	// param "ctx".
+	var isMCEDogfooder bool
+
+	switch triggerer, err := identity.MakeIdentity(fmt.Sprintf("%s:%s", identity.User, tr.Email)); {
+	case err != nil:
+		// Log the error w/o handling it. Chained CQ votes will be turned on
+		// by default.
+		logging.Errorf(ctx, "categorizeSingle: MakeIdentity: %s", err)
+	default:
+		isMCEDogfooder = run.IsMCEDogfooder(ctx, triggerer)
+	}
 	// dependent is guaranteed non-nil.
 	switch mode := run.Mode(tr.GetMode()); mode {
 	case run.DryRun, run.QuickDryRun:
-		return // OK.
+		// OK.
 	case run.FullRun:
+		if isMCEDogfooder {
+			logging.Debugf(ctx, "crbug.com/1470341: categorizeSingle: the triggerer is a dogfooder.")
+			// If dogfooder, allow CV to submit the entire stack.
+			return
+		}
 		if cg.GetVerifiers().GetGerritCqAbility().GetAllowSubmitWithOpenDeps() && dep.GetKind() == changelist.DepKind_HARD {
 			// If configured, allow CV to submit the entire stack (HARD deps
 			// only) of changes.
@@ -202,7 +223,6 @@ func (t *triagedDeps) categorizeSingle(tr *run.Trigger, dep *changelist.Dep, cg 
 		}
 		t.ensureInvalidDeps()
 		t.invalidDeps.SingleFullDeps = append(t.invalidDeps.SingleFullDeps, dep)
-		return
 	default:
 		panic(fmt.Errorf("unknown dependent mode %v", tr))
 	}

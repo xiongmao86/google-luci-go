@@ -39,6 +39,10 @@ func TestDepsTriage(t *testing.T) {
 	t.Parallel()
 
 	Convey("Component's PCL deps triage", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp(t)
+		defer cancel()
+
 		// Truncate start time point s.t. easy to see diff in test failures.
 		epoch := testclock.TestRecentTimeUTC.Truncate(10000 * time.Second)
 		dryRun := func(t time.Time) *run.Triggers {
@@ -63,7 +67,7 @@ func TestDepsTriage(t *testing.T) {
 			proto.Merge(&backup, sup.pb)
 
 			// Actual component doesn't matter in this test.
-			td := triageDeps(pcl, cgIdx, pmState{sup})
+			td := triageDeps(ctx, pcl, cgIdx, pmState{sup})
 			So(sup.pb, ShouldResembleProto, &backup) // must not be modified
 			return td
 		}
@@ -274,6 +278,16 @@ func TestDepsTriage(t *testing.T) {
 						})
 						So(td.OK(), ShouldBeFalse)
 					})
+				})
+
+				Convey("unless the user is an MCE dogfooder", func() {
+					// TODO(crbug/1470341) remove this test if chained cq votes
+					// is enabled by default.
+					pcl32 := sup.PCL(32)
+					pcl32.Triggers.CqVoteTrigger.Email = "test@example.org"
+					ct.AddMember("test@example.org", run.MCEDogfooderGroup)
+					td := do(pcl32, singIdx)
+					So(td.OK(), ShouldBeTrue)
 				})
 			})
 		})
