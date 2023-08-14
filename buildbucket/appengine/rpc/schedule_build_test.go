@@ -7285,7 +7285,7 @@ func TestScheduleBuild(t *testing.T) {
 	})
 }
 
-func sortTasksByClassName (tasks tqtesting.TaskList) {
+func sortTasksByClassName(tasks tqtesting.TaskList) {
 	sort.Slice(tasks, func(i, j int) bool {
 		return tasks[i].Class < tasks[j].Class
 	})
