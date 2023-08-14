@@ -21,9 +21,10 @@ option go_package = "go.chromium.org/luci/cv/internal/run;run";
 import "google/protobuf/timestamp.proto";
 
 import "go.chromium.org/luci/cv/api/config/v2/config.proto";
+import "go.chromium.org/luci/cv/internal/changelist/storage.proto";
+import "go.chromium.org/luci/cv/internal/run/eventpb/submission.proto";
 import "go.chromium.org/luci/cv/internal/tryjob/storage.proto";
 import "go.chromium.org/luci/cv/internal/tryjob/task.proto";
-import "go.chromium.org/luci/cv/internal/run/eventpb/submission.proto";
 
 // Status describes the status of a CV Run.
 enum Status {
@@ -430,6 +431,25 @@ message OngoingLongOps {
       cv.config.ConfigGroup.PostAction action = 1;
     }
 
+    message TriggerCQVotes {
+      // Trigger of the Run that enqueued this op.
+      //
+      // CV will vote the CQ label on the given CLs on behalf of the user
+      // in this trigger.
+      Trigger origin = 1;
+      // CLs to trigger the CQ votes on.
+      //
+      // Note that these are the snapshot of the CLs at the time of the Op
+      // scheduled. If they are no longer the latest snapshot, then the vote
+      // will be cancelled.
+      //
+      // Even if it's still the latest snapshot, the vote may not be performed,
+      // if labels have been changed. Let's say that op.RunMode == "FULL_RUN".
+      // However, someone manually votes CQ+1 on the CL after this op is
+      // scheduled. Then, the vote process will be stopped.
+      repeated cv.internal.changelist.Snapshot cls_to_trigger = 2;
+    }
+
     oneof work {
       // If true, posts a start message.
       bool post_start_message = 3;
@@ -449,6 +469,31 @@ message OngoingLongOps {
       // of the long-op processing time, and skip the action, if the patchset
       // is no longer the latest.
       ExecutePostActionPayload execute_post_action = 7;
+
+      // TriggerCQVotes trigger the CQ votes in all the CLs on behalf of the
+      // users.
+      //
+      // This is used to trigger CQ votes on all the dependencies in case
+      // chained CQ vote is activated. Note that RM enqueues a single LongOp
+      // for all the deps to trigger for a given Run, instead of enqueueing
+      // separate ops for each dep.
+      //
+      // It's mainly to trigger CQ votes from the bottom to top to avoid
+      // unnecessary git API calls. If Gerrit APIs are failing or being served
+      // with high latency due to outages, then CV shouldn't attempt to
+      // vote the CQ label for all the deps individually in parallel.
+      //
+      // It's ok to start the 100th run several minutes after the first CQ vote.
+      // CV quota will unlikely allow 100 runs to start in parallel, anyways.
+      // Thus, w/ LUCI CV quota integrated, the UX should be good enough even
+      // if this operation triggers the CQ votes from the bottom to top one by
+      // one.
+      //
+      // If the op times out before voting the last CL, then RM will be
+      // notified, and then the top CL will either
+      // - stop further votes, e.g., permission denied
+      // - reevaluate all the deps and then enqueue a new long op.
+      TriggerCQVotes trigger_cq_votes = 8; 
     }
   }
   // Ops map operation ID to details.
