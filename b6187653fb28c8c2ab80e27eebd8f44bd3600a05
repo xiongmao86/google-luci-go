@@ -218,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "017795b8_bce12836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-14T17:43:22Z",
+      "side": 1,
+      "message": "Oh that\u0027s a separate issue: linux-rel-buildbucket triggers child builds, which is the permission issue occurs. It\u0027s not a led bug.",
+      "parentUuid": "440e444f_220e2727",
+      "revId": "b6187653fb28c8c2ab80e27eebd8f44bd3600a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80294fd8_cf4dc5fc",
         "filename": "led/job/jobexport/swarming.go",
         "patchSetId": 5
