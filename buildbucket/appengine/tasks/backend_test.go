@@ -16,7 +16,6 @@ package tasks
 
 import (
 	"context"
-	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -115,10 +114,15 @@ func (mc *MockedClient) FetchTasks(ctx context.Context, taskReq *pb.FetchTasksRe
 		if strings.HasSuffix(tID.Id, "ended") {
 			status = pb.Status_SUCCESS
 		}
+
+		updateID := 10
+		if strings.HasSuffix(tID.Id, "stale") {
+			updateID = 3
+		}
 		tasks = append(tasks, &pb.Task{
 			Id:       tID,
 			Status:   status,
-			UpdateId: 10,
+			UpdateId: int64(updateID),
 		})
 	}
 	return &pb.FetchTasksResponse{Tasks: tasks}, nil
@@ -669,47 +673,4 @@ func TestCreateBackendTask(t *testing.T) {
 			So(expectedBuild.Proto.SummaryMarkdown, ShouldContainSubstring, "Backend task creation failure.")
 		})
 	})
-}
-
-func prepEntities(ctx context.Context, bID int64, status pb.Status, tIDSuffix string, updateTime *timestamppb.Timestamp) {
-	tID := ""
-	if tIDSuffix != "no_task" {
-		tID = fmt.Sprintf("task%d%s", bID, tIDSuffix)
-	}
-	b := &model.Build{
-		ID: bID,
-		Proto: &pb.Build{
-			Id: bID,
-			Builder: &pb.BuilderID{
-				Project: "project",
-				Bucket:  "bucket",
-				Builder: "builder",
-			},
-			Status:     status,
-			UpdateTime: updateTime,
-		},
-		Status: status,
-	}
-	bk := datastore.KeyForObj(ctx, b)
-	inf := &model.BuildInfra{
-		Build: bk,
-		Proto: &pb.BuildInfra{
-			Backend: &pb.BuildInfra_Backend{
-				Task: &pb.Task{
-					Status: status,
-					Id: &pb.TaskID{
-						Id:     tID,
-						Target: "swarming",
-					},
-					Link:     "a link",
-					UpdateId: 5,
-				},
-			},
-		},
-	}
-	bs := &model.BuildStatus{
-		Build:  bk,
-		Status: status,
-	}
-	So(datastore.Put(ctx, b, inf, bs), ShouldBeNil)
 }
