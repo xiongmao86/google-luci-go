@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5a475d_13027903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-14T20:34:00Z",
+      "side": 1,
+      "message": "lgtm; comment can be skipped, though maybe worth considering",
+      "revId": "fa976b2a5cca2f3d1905954cc0c2e8f3e39f0f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c546989_5d28ea07",
+        "filename": "scripts/check_googleapis_in_sync.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-14T20:34:00Z",
+      "side": 1,
+      "message": "oooh I like this... though I think if this is a `go run \u003ccheck.go\u003e` it should be able to use `runtime` to directly understand what the go.mod version is?",
+      "revId": "fa976b2a5cca2f3d1905954cc0c2e8f3e39f0f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
