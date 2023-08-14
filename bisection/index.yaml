@@ -38,3 +38,15 @@ indexes:
   - name: builder
   - name: end_time
     direction: desc
+
+- kind: CompileRerunBuild
+  properties:
+  - name: project
+  - name: status
+  - name: create_time
+
+- kind: TestSingleRerun
+  properties:
+  - name: project
+  - name: status
+  - name: create_time
