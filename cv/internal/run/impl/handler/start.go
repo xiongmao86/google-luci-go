@@ -23,27 +23,34 @@ import (
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
+	"go.chromium.org/luci/cv/internal/run/impl/submit"
 	"go.chromium.org/luci/cv/internal/tryjob/requirement"
 )
 
 const (
 	// maxPostStartMessageDuration is the max time that a Run will be waiting for
 	// the starting message to be posted on every CL.
-	maxPostStartMessageDuration = 8 * time.Minute
-
+	maxPostStartMessageDuration   = 8 * time.Minute
+	maxTriggerCQVotesDuration     = 8 * time.Minute
 	logEntryLabelPostStartMessage = "Posting Starting Message"
+	logEntryLabelRunStart         = "Run Start"
+
+	depsWithIncompatibleCQVotes = "" +
+		"Run cannot start, because the following dependent CLs have different CQ vote values."
 )
 
 // Start implements Handler interface.
@@ -96,6 +103,16 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 		return nil, err
 	}
 	rs = rs.ShallowCopy()
+
+	// acls.CheckRunCreate performs creation check for each of the CLs included,
+	// For example, if run_mode == FullRun, it'd check if the triggerer is
+	// authorized to create a Full run for each of the CLs included.
+	// It also checks if all untrusted deps, which are SOFT deps of a given CL,
+	// are approved.
+	//
+	// If any of the CLs don't pass the checks, this will reject the Run
+	// creation. This works well with all of Single, Chained, and Combined
+	// CL runs.
 	switch ok, err := checkRunCreate(ctx, rs, cg, runCLs, cls); {
 	case err != nil:
 		return nil, err
@@ -146,6 +163,11 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 			},
 		})
 	}
+
+	if res, err := triageDeps(ctx, rs, runCLs, cg); res != nil || err != nil {
+		return res, errors.Annotate(err, "triageDeps").Err()
+	}
+
 	// Note that it is inevitable that duplicate pickup latency metric maybe
 	// emitted for the same Run if the state transition fails later that
 	// causes a retry.
@@ -234,4 +256,87 @@ func reportStartMetrics(ctx context.Context, rs *state.RunState, cg *prjcfg.Conf
 	if delay >= 1*time.Minute {
 		logging.Warningf(ctx, "Too large adjusted pickup delay: %s", delay)
 	}
+}
+
+// triageDeps triages the deps and schedule long ops, if necessary.
+//
+// Returns nil Result, if no action was taken.
+func triageDeps(ctx context.Context, rs *state.RunState, rcls []*run.RunCL, cg *prjcfg.ConfigGroup) (*Result, error) {
+	if cg.Content.GetCombineCls() != nil || rs.Mode != run.FullRun {
+		return nil, nil
+	}
+
+	// the top most CL in included CLs should be the Run that received the first
+	// CQ vote.
+	orderedRCLs, err := submit.ComputeOrder(rcls)
+	if err != nil {
+		// This is supposed to be impossible, HARD dependencies are
+		// relation chains in Gerrit.
+		panic(errors.Annotate(err, "run(%s).Start.triageDeps: ComputeOrder failed", rs.ID).Err())
+	}
+	topCL := rcls[len(rcls)-1]
+	if topCL.Trigger == nil {
+		// This must be a bug in CV.
+		panic(errors.Annotate(err, "run(%s).Start.triageDeps: CL %d has no trigger", rs.ID, topCL.ID).Err())
+	}
+	triggerer, err := identity.MakeIdentity(fmt.Sprintf("%s:%s", identity.User, topCL.Trigger.Email))
+	if err != nil {
+		return nil, err
+	}
+	if !run.IsMCEDogfooder(ctx, triggerer) {
+		return nil, nil
+	}
+
+	var depsWithDifferentModes []*run.RunCL
+	depsToTrigger := make([]*changelist.Snapshot, 0, len(orderedRCLs)-1)
+	for _, rcl := range orderedRCLs[:len(orderedRCLs)-1] {
+		switch rcl.Trigger.GetMode() {
+		case "":
+			// This CL has no trigger yet.
+			depsToTrigger = append(depsToTrigger, rcl.Detail)
+		case string(rs.Mode):
+			// good
+		default:
+			// This is the case where a dep already has a trigger but
+			// with a different mode. CV could wait until the CQ vote
+			// gets cleared, but let's reject it now.
+			depsWithDifferentModes = append(depsWithDifferentModes, rcl)
+		}
+	}
+	if len(depsWithDifferentModes) > 0 {
+		var sb strings.Builder
+		fmt.Fprintf(&sb, depsWithIncompatibleCQVotes)
+		for _, rcl := range depsWithDifferentModes {
+			fmt.Fprintf(&sb, "\n- %s (%s)", rcl.ExternalID.MustURL(), rcl.Trigger.GetMode())
+		}
+		rs.LogInfof(ctx, logEntryLabelRunStart, sb.String())
+		logging.Infof(ctx, "Cancelling the run because deps have incomaptible CQ votes.")
+
+		// Don't reset the vote on the parent CLs, but only on the top CL.
+		whoms := rs.Mode.GerritNotifyTargets()
+		metas := map[common.CLID]reviewInputMeta{
+			topCL.ID: reviewInputMeta{
+				message:        sb.String(),
+				notify:         whoms,
+				addToAttention: whoms,
+				reason:         "Failed to start the run",
+			},
+		}
+		scheduleTriggersReset(ctx, rs, metas, run.Status_FAILED)
+		return &Result{State: rs}, nil
+	}
+	if len(depsToTrigger) > 0 {
+		rs.EnqueueLongOp(&run.OngoingLongOps_Op{
+			Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxTriggerCQVotesDuration)),
+			Work: &run.OngoingLongOps_Op_TriggerCqVotes{
+				TriggerCqVotes: &run.OngoingLongOps_Op_TriggerCQVotes{
+					Trigger: topCL.Trigger,
+					Cls:     depsToTrigger,
+				},
+			},
+		})
+		rs.LogInfof(ctx, "Run Start", "Waiting until the dependent CLs are triggered.")
+		return &Result{State: rs}, nil
+	}
+	return nil, nil
 }

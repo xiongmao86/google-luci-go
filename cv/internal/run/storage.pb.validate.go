@@ -3612,6 +3612,47 @@ func (m *OngoingLongOps_Op) validate(all bool) error {
 			}
 		}
 
+	case *OngoingLongOps_Op_TriggerCqVotes:
+		if v == nil {
+			err := OngoingLongOps_OpValidationError{
+				field:  "Work",
+				reason: "oneof value cannot be a typed-nil",
+			}
+			if !all {
+				return err
+			}
+			errors = append(errors, err)
+		}
+
+		if all {
+			switch v := interface{}(m.GetTriggerCqVotes()).(type) {
+			case interface{ ValidateAll() error }:
+				if err := v.ValidateAll(); err != nil {
+					errors = append(errors, OngoingLongOps_OpValidationError{
+						field:  "TriggerCqVotes",
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			case interface{ Validate() error }:
+				if err := v.Validate(); err != nil {
+					errors = append(errors, OngoingLongOps_OpValidationError{
+						field:  "TriggerCqVotes",
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			}
+		} else if v, ok := interface{}(m.GetTriggerCqVotes()).(interface{ Validate() error }); ok {
+			if err := v.Validate(); err != nil {
+				return OngoingLongOps_OpValidationError{
+					field:  "TriggerCqVotes",
+					reason: "embedded message failed validation",
+					cause:  err,
+				}
+			}
+		}
+
 	default:
 		_ = v // ensures v is used
 	}
@@ -3969,6 +4010,174 @@ var _ interface {
 	Cause() error
 	ErrorName() string
 } = OngoingLongOps_Op_ExecutePostActionPayloadValidationError{}
+
+// Validate checks the field values on OngoingLongOps_Op_TriggerCQVotes with
+// the rules defined in the proto definition for this message. If any rules
+// are violated, the first error encountered is returned, or nil if there are
+// no violations.
+func (m *OngoingLongOps_Op_TriggerCQVotes) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on OngoingLongOps_Op_TriggerCQVotes with
+// the rules defined in the proto definition for this message. If any rules
+// are violated, the result is a list of violation errors wrapped in
+// OngoingLongOps_Op_TriggerCQVotesMultiError, or nil if none found.
+func (m *OngoingLongOps_Op_TriggerCQVotes) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *OngoingLongOps_Op_TriggerCQVotes) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if all {
+		switch v := interface{}(m.GetTrigger()).(type) {
+		case interface{ ValidateAll() error }:
+			if err := v.ValidateAll(); err != nil {
+				errors = append(errors, OngoingLongOps_Op_TriggerCQVotesValidationError{
+					field:  "Trigger",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		case interface{ Validate() error }:
+			if err := v.Validate(); err != nil {
+				errors = append(errors, OngoingLongOps_Op_TriggerCQVotesValidationError{
+					field:  "Trigger",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		}
+	} else if v, ok := interface{}(m.GetTrigger()).(interface{ Validate() error }); ok {
+		if err := v.Validate(); err != nil {
+			return OngoingLongOps_Op_TriggerCQVotesValidationError{
+				field:  "Trigger",
+				reason: "embedded message failed validation",
+				cause:  err,
+			}
+		}
+	}
+
+	for idx, item := range m.GetCls() {
+		_, _ = idx, item
+
+		if all {
+			switch v := interface{}(item).(type) {
+			case interface{ ValidateAll() error }:
+				if err := v.ValidateAll(); err != nil {
+					errors = append(errors, OngoingLongOps_Op_TriggerCQVotesValidationError{
+						field:  fmt.Sprintf("Cls[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			case interface{ Validate() error }:
+				if err := v.Validate(); err != nil {
+					errors = append(errors, OngoingLongOps_Op_TriggerCQVotesValidationError{
+						field:  fmt.Sprintf("Cls[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			}
+		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+			if err := v.Validate(); err != nil {
+				return OngoingLongOps_Op_TriggerCQVotesValidationError{
+					field:  fmt.Sprintf("Cls[%v]", idx),
+					reason: "embedded message failed validation",
+					cause:  err,
+				}
+			}
+		}
+
+	}
+
+	if len(errors) > 0 {
+		return OngoingLongOps_Op_TriggerCQVotesMultiError(errors)
+	}
+
+	return nil
+}
+
+// OngoingLongOps_Op_TriggerCQVotesMultiError is an error wrapping multiple
+// validation errors returned by
+// OngoingLongOps_Op_TriggerCQVotes.ValidateAll() if the designated
+// constraints aren't met.
+type OngoingLongOps_Op_TriggerCQVotesMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m OngoingLongOps_Op_TriggerCQVotesMultiError) Error() string {
+	var msgs []string
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m OngoingLongOps_Op_TriggerCQVotesMultiError) AllErrors() []error { return m }
+
+// OngoingLongOps_Op_TriggerCQVotesValidationError is the validation error
+// returned by OngoingLongOps_Op_TriggerCQVotes.Validate if the designated
+// constraints aren't met.
+type OngoingLongOps_Op_TriggerCQVotesValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e OngoingLongOps_Op_TriggerCQVotesValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e OngoingLongOps_Op_TriggerCQVotesValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e OngoingLongOps_Op_TriggerCQVotesValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e OngoingLongOps_Op_TriggerCQVotesValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e OngoingLongOps_Op_TriggerCQVotesValidationError) ErrorName() string {
+	return "OngoingLongOps_Op_TriggerCQVotesValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e OngoingLongOps_Op_TriggerCQVotesValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sOngoingLongOps_Op_TriggerCQVotes.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = OngoingLongOps_Op_TriggerCQVotesValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = OngoingLongOps_Op_TriggerCQVotesValidationError{}
 
 // Validate checks the field values on OngoingLongOps_Op_ResetTriggers_Request
 // with the rules defined in the proto definition for this message. If any
