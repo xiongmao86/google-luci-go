@@ -87,6 +87,24 @@
       "parentUuid": "91e214f9_96ff0085",
       "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c64d62_4e021136",
+        "filename": "bisection/pubsub/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-15T05:31:31Z",
+      "side": 1,
+      "message": "I think that part of code was used when the recipe informs LUCI Bisection about the result (at the end of the recipe run).\n\nIf there are errors (like NO_RESOURCES), I think the SingleRerun is still kept (incorrectly) in IN_PROGRESS state, so it makes sense to update the SingleRerun status as well.\n\nOr just to be sure, we can do something like:\n\n```\nif status\u0026buildbucketpb.Status_ENDED_MASK \u003d\u003d buildbucketpb.Status_ENDED_MASK {\n  // Only update if it is not ended\n  if singleRerun.notEnded() {\n    // Update status and end time\n  }\n}\n```",
+      "parentUuid": "dfa95c6c_fac94c82",
+      "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
