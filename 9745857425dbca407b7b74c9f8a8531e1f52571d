@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6999e21_2236cfce",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-15T19:42:57Z",
+      "side": 1,
+      "message": "Lots of this copy-pasta. Consider consolidating it in a single function that takes a callback:\n\n```\nfunc writeOutput(outfile string, quiet bool, cb func(io.Writer) error) error {\n ...\n}\n\nfunc main(...) {\n  ...\n  return writeOutput(b.outfile, b.defaultFlags.Quiet, func(out io.Writer) error {\n    return b.bots(ctx, service, out)\n  })\n}\n```",
+      "range": {
+        "startLine": 146,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 33
+      },
+      "revId": "9745857425dbca407b7b74c9f8a8531e1f52571d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
