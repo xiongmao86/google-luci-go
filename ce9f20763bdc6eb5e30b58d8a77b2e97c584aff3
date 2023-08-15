@@ -16,6 +16,132 @@
       "message": "LGTM!Would like to see final approval from Chan 😊",
       "revId": "ce9f20763bdc6eb5e30b58d8a77b2e97c584aff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e3dd720_2c50f1e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-15T20:48:35Z",
+      "side": 1,
+      "message": "I only have some minor comments",
+      "revId": "ce9f20763bdc6eb5e30b58d8a77b2e97c584aff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad37364f_845845a8",
+        "filename": "led/job/info_swarming.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-15T20:48:35Z",
+      "side": 1,
+      "message": "This can also be `time.Duration(slc.ExpirationSecs) * time.Second`",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 74
+      },
+      "revId": "ce9f20763bdc6eb5e30b58d8a77b2e97c584aff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43178ab_bdeb71e9",
+        "filename": "led/job/jobcreate/raw.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-15T20:48:35Z",
+      "side": 1,
+      "message": "looks like we could just directly copy r to sw.Task, with a change on priority?",
+      "revId": "ce9f20763bdc6eb5e30b58d8a77b2e97c584aff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a92674_866fd10e",
+        "filename": "led/job/jobcreate/util.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-15T20:48:35Z",
+      "side": 1,
+      "message": "nit: update this comment?",
+      "range": {
+        "startLine": 32,
+        "startChar": 64,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "revId": "ce9f20763bdc6eb5e30b58d8a77b2e97c584aff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2628e5d_25004835",
+        "filename": "led/job/kitchen_support.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-15T20:48:35Z",
+      "side": 1,
+      "message": "With https://crrev.com/c/4749455 landed, I think we could remove FromSwarming now?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 99
+      },
+      "revId": "ce9f20763bdc6eb5e30b58d8a77b2e97c584aff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db4623d_af9e1e3e",
+        "filename": "led/job/util.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-15T20:48:35Z",
+      "side": 1,
+      "message": "Is this change intentional?",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "ce9f20763bdc6eb5e30b58d8a77b2e97c584aff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
