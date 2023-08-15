@@ -22,6 +22,30 @@
       },
       "revId": "9745857425dbca407b7b74c9f8a8531e1f52571d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f89e79_fdd6d211",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-15T20:23:57Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, it makes the code way clearer!",
+      "parentUuid": "b6999e21_2236cfce",
+      "range": {
+        "startLine": 146,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 33
+      },
+      "revId": "9745857425dbca407b7b74c9f8a8531e1f52571d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
