@@ -218,22 +218,31 @@ func (h *Handler) actOnComponents(ctx context.Context, s *State, actions []*cAct
 	s.PB.Components = append(([]*prjpb.Component)(nil), s.PB.GetComponents()...)
 	runsCreated, componentsUpdated := 0, 0
 	var clsToPurge []*prjpb.PurgeCLTask
+	var clsToTrigger []*prjpb.TriggerCLTask
 	for _, action := range actions {
 		if action.runsFailed > 0 {
 			continue
 		}
 		runsCreated += len(action.RunsToCreate)
 		clsToPurge = append(clsToPurge, action.CLsToPurge...)
+		clsToTrigger = append(clsToTrigger, action.CLsToTrigger...)
 		if action.NewValue != nil {
 			s.PB.Components[action.componentIndex] = action.NewValue
 			componentsUpdated++
 		}
 	}
-	var sideEffect SideEffect
+	var purgeSE SideEffect
 	if len(clsToPurge) > 0 {
-		sideEffect = h.addCLsToPurge(ctx, s, clsToPurge)
+		purgeSE = h.addCLsToPurge(ctx, s, clsToPurge)
 	}
-	proceedMsg := fmt.Sprintf("proceeding to save %d components and purge %d CLs", componentsUpdated, len(clsToPurge))
+	var triggerSE SideEffect
+	if len(clsToTrigger) > 0 {
+		triggerSE = h.addCLsToTrigger(ctx, s, clsToTrigger)
+	}
+	sideEffect := NewSideEffects(purgeSE, triggerSE)
+	proceedMsg := fmt.Sprintf(
+		"proceeding to save %d components, purge %d CLs, and trigger %d CLs",
+		componentsUpdated, len(clsToPurge), len(clsToTrigger))
 
 	// Finally, decide the final result.
 	switch merrs, ok := runsErr.(errors.MultiError); {
@@ -335,6 +344,21 @@ func (h *Handler) addCLsToPurge(ctx context.Context, s *State, ts []*prjpb.Purge
 	return &TriggerPurgeCLTasks{payloads: ts, clPurger: h.CLPurger}
 }
 
+// addCLsTrigger updates PB.TriggerCLs and prepares TQ tasks for the CLs
+// to trigger.
+func (h *Handler) addCLsToTrigger(ctx context.Context, s *State, ts []*prjpb.TriggerCLTask) SideEffect {
+	if len(ts) == 0 {
+		return nil
+	}
+	s.populateTriggerCLTasks(ctx, ts)
+	tCLs := make([]*prjpb.TriggerCL, len(ts))
+	for i, t := range ts {
+		tCLs[i] = t.GetTriggerCl()
+	}
+	s.PB.TriggerCls, _ = s.PB.COWTriggerCLs(nil, tCLs)
+	return &ScheduleTriggerCLTasks{payloads: ts, clTriggerer: nil}
+}
+
 // maxPurgingCLDuration limits the time that a TQ task has to execute
 // PurgeCLTask.
 const maxPurgingCLDuration = 10 * time.Minute
@@ -361,6 +385,20 @@ func (s *State) populatePurgeCLTasks(ctx context.Context, ts []*prjpb.PurgeCLTas
 	}
 }
 
+const maxTriggerCLDuration = 10 * time.Minute
+
+// populateTriggerCLTasks prepares TriggerCLTasks for the CLS to trigger.
+func (s *State) populateTriggerCLTasks(ctx context.Context, ts []*prjpb.TriggerCLTask) {
+	deadline := timestamppb.New(clock.Now(ctx).Add(maxTriggerCLDuration))
+	opInt := deadline.AsTime().Unix()
+	for _, t := range ts {
+		id := t.GetTriggerCl().GetClid()
+		t.LuciProject = s.PB.GetLuciProject()
+		t.TriggerCl.Deadline = deadline
+		t.TriggerCl.OperationId = fmt.Sprintf("%d-%d", opInt, id)
+	}
+}
+
 func (s *State) makeTriageSupporter(ctx context.Context) (*triageSupporter, error) {
 	if s.configGroups == nil {
 		meta, err := prjcfg.GetHashMeta(ctx, s.PB.GetLuciProject(), s.PB.GetConfigHash())
@@ -376,10 +414,16 @@ func (s *State) makeTriageSupporter(ctx context.Context) (*triageSupporter, erro
 	for _, p := range s.PB.GetPurgingCls() {
 		purging[p.GetClid()] = p
 	}
+	tr := make(map[int64]*prjpb.TriggerCL, len(s.PB.GetTriggerCls()))
+	for _, t := range s.PB.GetTriggerCls() {
+		tr[t.GetClid()] = t
+	}
+
 	return &triageSupporter{
 		pcls:         s.PB.GetPcls(),
 		pclIndex:     s.pclIndex,
 		purging:      purging,
+		trigger:      tr,
 		configGroups: s.configGroups,
 	}, nil
 }
@@ -391,6 +435,7 @@ type triageSupporter struct {
 	pcls         []*prjpb.PCL
 	pclIndex     map[common.CLID]int
 	purging      map[int64]*prjpb.PurgingCL
+	trigger      map[int64]*prjpb.TriggerCL
 	configGroups []*prjcfg.ConfigGroup
 }
 
@@ -406,6 +451,10 @@ func (a *triageSupporter) PCL(clid int64) *prjpb.PCL {
 
 func (a *triageSupporter) PurgingCL(clid int64) *prjpb.PurgingCL {
 	return a.purging[clid]
+}
+
+func (a *triageSupporter) TriggerCL(clid int64) *prjpb.TriggerCL {
+	return a.trigger[clid]
 }
 
 func (a *triageSupporter) ConfigGroup(index int32) *prjcfg.ConfigGroup {

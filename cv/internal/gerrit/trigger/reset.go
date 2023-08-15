@@ -125,6 +125,8 @@ type ResetInput struct {
 	CLMutator *changelist.Mutator
 }
 
+type CQVoteInput ResetInput
+
 func (in *ResetInput) panicIfInvalid() {
 	// These are the conditions that shouldn't be met, and likely require code
 	// changes for fixes.

@@ -74,6 +74,9 @@ type Result struct {
 	//  * .PurgingCL.Clid
 	//  * .PurgeReasons
 	CLsToPurge []*prjpb.PurgeCLTask
+
+	// CLsToTrigger are TQ tasks to trigger CQ votes on a given CLs.
+	CLsToTrigger []*prjpb.TriggerCLTask
 }
 
 // PMState provides limited access to resources of Project Manager (PM) state for

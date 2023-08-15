@@ -23,7 +23,7 @@ import "google/protobuf/timestamp.proto";
 import "go.chromium.org/luci/cv/internal/prjmanager/prjpb/storage.proto";
 
 
-// ManageProjectTask sends a signal to ProjectManager to process events.
+// ManageProjectTask send6s a signal to ProjectManager to process events.
 //
 // Always used with de-duplication and thus can't be created from a transaction.
 //
@@ -60,4 +60,13 @@ message PurgeCLTask {
 
   // Applicable config groups of this CL within the given LUCI Project.
   repeated string config_groups = 6;
+}
+
+// TriggerCLTask starts a task to trigger a CL.
+//
+// Queue: "trigger-project-cl"
+message TriggerCLTask {
+  // LUCI project of the CL
+  string luci_project = 1;
+  TriggerCL trigger_cl = 2;
 }

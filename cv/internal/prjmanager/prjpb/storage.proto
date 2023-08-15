@@ -99,6 +99,8 @@ message PState {
   repeated PRun created_pruns = 22;
   // If set, establishes when components should be re-evaluated.
   google.protobuf.Timestamp next_eval_time = 23;
+  // CLs that are currently in the process of being triggered.
+  repeated TriggerCL trigger_cls = 24;
 }
 
 enum Status {
@@ -282,6 +284,34 @@ message PurgingCL {
     cv.internal.run.Triggers triggers = 4;
     bool all_active_triggers = 5;
   }
+}
+
+// TriggerCL represents CQ trigger of a CL.
+//
+// The triggering process is initiated to the deps of a given CL, if
+// - the given CL received a CQ vote,
+// - the dependencies do not have the CQ vote yet.
+//
+// These tasks are tracked in PM state to deduplicate TQ tasks for
+// the same dep. For example, given CL1 -> CL2 -> CL3, both CL2 and CL3
+// may enqueue tasks for triggering CL1.
+message TriggerCL {
+  // ID of the CL to trigger.
+  int64 clid = 1;
+  // Operation ID is a unique ID among the currently enqueued triage CL tasks
+  // in the Project.
+  string operation_id = 2;
+  // Deadline is obeyed by the triggering TQ task.
+  //
+  // TQ task SHOULD NOT modify the CL beyond this time.
+  // If PM doesn't receive TriggerCLCompleted event before this deadline +
+  // some grade period, PM will consider the operation expired and remove
+  // the task from PState.
+  google.protobuf.Timestamp deadline = 3;
+
+  // Vote value for the CQ label.
+  int64 cq_value = 4;
+
 }
 
 // PurgeReason represent a list of errors with the CL that would require that

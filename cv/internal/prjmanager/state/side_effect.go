@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
 	"go.chromium.org/luci/cv/internal/prjmanager/clpurger"
+	"go.chromium.org/luci/cv/internal/prjmanager/cltriggerer"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 )
 
@@ -68,7 +69,16 @@ func NewSideEffects(items ...SideEffect) SideEffect {
 	if len(items) < 2 {
 		panic("at least 2 required")
 	}
-	return SideEffects{items: items}
+	se := &SideEffects{}
+	for _, item := range items {
+		if item != nil {
+			se.items = append(se.items, item)
+		}
+	}
+	if len(se.items) == 0 {
+		return nil
+	}
+	return se
 }
 
 // concurrency is how many goroutines may an individual SideEffect run at the
@@ -85,6 +95,9 @@ type UpdateIncompleteRunsConfig struct {
 
 // Do implements SideEffect interface.
 func (u *UpdateIncompleteRunsConfig) Do(ctx context.Context) error {
+	if len(u.RunIDs) == 0 {
+		return nil
+	}
 	err := parallel.WorkPool(concurrency, func(work chan<- func() error) {
 		for _, id := range u.RunIDs {
 			id := id
@@ -104,6 +117,9 @@ type CancelIncompleteRuns struct {
 
 // Do implements SideEffect interface.
 func (c *CancelIncompleteRuns) Do(ctx context.Context) error {
+	if len(c.RunIDs) == 0 {
+		return nil
+	}
 	err := parallel.WorkPool(concurrency, func(work chan<- func() error) {
 		for _, id := range c.RunIDs {
 			id := id
@@ -128,6 +144,28 @@ func (t *TriggerPurgeCLTasks) Do(ctx context.Context) error {
 			p := p
 			work <- func() error {
 				return t.clPurger.Schedule(ctx, p)
+			}
+		}
+	})
+	return common.MostSevereError(err)
+}
+
+// ScheduleTriggerCLTasks schedules TriggerCLTasks via TQ.
+type ScheduleTriggerCLTasks struct {
+	payloads    []*prjpb.TriggerCLTask
+	clTriggerer *cltriggerer.Triggerer
+}
+
+// Do implements SideEffect interface.
+func (t *ScheduleTriggerCLTasks) Do(ctx context.Context) error {
+	if len(t.payloads) == 0 {
+		return nil
+	}
+	err := parallel.WorkPool(concurrency, func(work chan<- func() error) {
+		for _, p := range t.payloads {
+			p := p
+			work <- func() error {
+				return t.clTriggerer.Schedule(ctx, p)
 			}
 		}
 	})

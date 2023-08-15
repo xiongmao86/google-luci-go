@@ -15,11 +15,15 @@
 package triager
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"time"
 
+	"go.chromium.org/luci/common/logging"
+
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
@@ -50,16 +54,19 @@ type triagedDeps struct {
 	// notYetLoaded means that more specific category isn't yet known.
 	notYetLoaded []*changelist.Dep
 
+	// needToTrigger is a list of the deps that need to trigger the CQ vote on.
+	needToTrigger []*changelist.Dep
+
 	invalidDeps *changelist.CLError_InvalidDeps
 }
 
 // triageDeps triages deps of a PCL. See triagedDeps for documentation.
-func triageDeps(pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
+func triageDeps(ctx context.Context, pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
 	cg := pm.ConfigGroup(cgIndex).Content
 	res := &triagedDeps{}
 	for _, dep := range pcl.GetDeps() {
 		dPCL := pm.PCL(dep.GetClid())
-		res.categorize(pcl, cgIndex, cg, dPCL, dep)
+		res.categorize(ctx, pcl, cgIndex, cg, dPCL, dep)
 		cqTrigger := dPCL.GetTriggers().GetCqVoteTrigger()
 		if cqTrigger != nil {
 			if tPB := cqTrigger.GetTime(); tPB != nil {
@@ -98,7 +105,7 @@ func (t *triagedDeps) makePurgeReason() *changelist.CLError {
 //
 // pcl is dependent PCL, which must be triggered.
 // Its dep is represented by dPCL.
-func (t *triagedDeps) categorize(pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.ConfigGroup, dPCL *prjpb.PCL, dep *changelist.Dep) {
+func (t *triagedDeps) categorize(ctx context.Context, pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.ConfigGroup, dPCL *prjpb.PCL, dep *changelist.Dep) {
 	if dPCL == nil {
 		t.notYetLoaded = append(t.notYetLoaded, dep)
 		return
@@ -155,7 +162,7 @@ func (t *triagedDeps) categorize(pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.Config
 	tr := pcl.GetTriggers().GetCqVoteTrigger()
 	dtr := dPCL.GetTriggers().GetCqVoteTrigger()
 	if cg.GetCombineCls() == nil {
-		t.categorizeSingle(tr, dep, cg)
+		t.categorizeSingle(ctx, tr, dtr, dep, cg)
 	} else {
 		t.categorizeCombinable(tr, dtr, dep)
 	}
@@ -189,12 +196,41 @@ func (t *triagedDeps) categorizeCombinable(tr, dtr *run.Trigger, dep *changelist
 	}
 }
 
-func (t *triagedDeps) categorizeSingle(tr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
+func (t *triagedDeps) categorizeSingle(ctx context.Context, tr *run.Trigger, dtr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
+	isChainedTrigger, err := acls.IsMCEDogfooder(ctx)
+	if err != nil {
+		// Log error and consider it as a non-MCE-dogfooder.
+		// This check will be removed anyways.
+		logging.Errorf(ctx, "categorizeSingle: IsMCEDogfooder: %s", err)
+	}
+
 	// dependent is guaranteed non-nil.
 	switch mode := run.Mode(tr.GetMode()); mode {
 	case run.DryRun, run.QuickDryRun:
 		return // OK.
 	case run.FullRun:
+		if isChainedTrigger {
+			switch {
+			case dtr == nil:
+				// TODO(ddoman): what if the dep had CQ vote, but the CQ was
+				// removed? This should stop attempting to revote the CQ label
+				// on the child CL. handle the various scenarios.
+				t.needToTrigger = append(t.needToTrigger, dep)
+				return
+			case dtr.GetMode() == tr.GetMode():
+				// Happy path.
+				return
+			default:
+				// TODO(ddoman): this could wait util the CQ vote gets cleared
+				// by either run completion or manual unvote.
+				// Let's take the easy path only now.
+				t.ensureInvalidDeps()
+				t.invalidDeps.ChainedCqMismatchedMode = append(
+					t.invalidDeps.ChainedCqMismatchedMode, dep)
+			}
+			return
+		}
+
 		if cg.GetVerifiers().GetGerritCqAbility().GetAllowSubmitWithOpenDeps() && dep.GetKind() == changelist.DepKind_HARD {
 			// If configured, allow CV to submit the entire stack (HARD deps
 			// only) of changes.

@@ -355,6 +355,8 @@ message CLError {
     repeated Dep combinable_untriggered = 4;
     // CQ-ed deps of a different mode.
     repeated Dep combinable_mismatched_mode = 5;
+    // CQ-ed deps of a different mode in chained cq votes.
+    repeated Dep chained_cq_mismatched_mode = 7;
 
     message TooMany {
       int32 actual = 1;

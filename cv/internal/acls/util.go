@@ -15,9 +15,13 @@
 package acls
 
 import (
+	"context"
 	"fmt"
 	"sort"
 	"strings"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 )
@@ -93,4 +97,13 @@ var (
 
 func noWithReason(r string) evalResult {
 	return evalResult{reason: r}
+}
+
+const mceDogfooders = "luci-cv-mce-dogfooders"
+
+// IsMCEDogfooder returns true if the user is an MCE dogfooder.
+func IsMCEDogfooder(ctx context.Context) (bool, error) {
+	// TODO(crbug/1470351): remove this function after dogfood is done.
+	yes, err := auth.IsMember(ctx, mceDogfooders)
+	return yes, errors.Annotate(err, "failed to check ACL").Err()
 }
