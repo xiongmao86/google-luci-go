@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38d0f02_15af5ff4",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-15T21:42:45Z",
+      "side": 1,
+      "message": "As discussed in sync, I\u0027ll keep the top level status in this CL.",
+      "parentUuid": "3601fd87_f0fde275",
+      "range": {
+        "startLine": 313,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 36
+      },
+      "revId": "cafbe42d15552a3c02ac9363318779e86288ab1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "897bdd61_3ac25d4e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-26T20:20:04Z",
       "side": 1,
       "message": "so in UpdateBuild, are we using `build.output.SummaryHtml` to update `build.summaryMarkdown`? I see validation logic for `build.output.SummaryHtml` but don\u0027t see how it affects top level build summaryMarkdown. Unless it\u0027s not supposed to change the top level?",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 64
+      },
+      "revId": "cafbe42d15552a3c02ac9363318779e86288ab1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e2591d_a3ce6742",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-15T21:42:45Z",
+      "side": 1,
+      "message": "We\u0027ll merge the sub summaries into the top level summaryMarkdown in GetBuild/bq export: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/protoutil/build.go;l\u003d120",
+      "parentUuid": "897bdd61_3ac25d4e",
       "range": {
         "startLine": 396,
         "startChar": 4,
