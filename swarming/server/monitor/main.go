@@ -17,6 +17,8 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"fmt"
+	"strings"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -72,7 +74,7 @@ func main() {
 		}
 
 		cron.RegisterHandler("report-rbe-bots", func(ctx context.Context) error {
-			return reportRBEBots(ctx, state)
+			return reportBots(ctx, state)
 		})
 		return nil
 	})
@@ -87,9 +89,12 @@ var (
 		field.String("pool"),  // e.g "luci.infra.ci"
 		field.String("state"), // e.g. "RBE", "SWARMING", "HYBRID"
 	)
+	botsStatus         = metric.NewString("executors/status", "Status of a job executor.", nil)
+	botsDimensionsPool = metric.NewString("executors/pool", "Pool name for a given job executor.", nil)
+	// botsRBEState       = metric.NewString("executors/rbe", "RBE instance of a job executor.", nil)
 )
 
-func reportRBEBots(ctx context.Context, state *tsmon.State) error {
+func reportBots(ctx context.Context, state *tsmon.State) error {
 	const shardCount = 128
 
 	startTS := clock.Now(ctx)
@@ -99,9 +104,18 @@ func reportRBEBots(ctx context.Context, state *tsmon.State) error {
 		shards[i] = newShardState()
 	}
 
+	mctx := tsmon.WithState(ctx, state)
+
 	err := dsmapperlite.Map(ctx, model.BotInfoQuery(), shardCount, 1000,
 		func(ctx context.Context, shardIdx int, bot *model.BotInfo) error {
+			// These appear to be phantom GCE provider bots which are either being created
+			// or weren't fully deleted. They don't have `state` JSON dict populated, and
+			// they aren't really running.
+			if bot.LastSeen.IsZero() || len(bot.State) == 0 {
+				return nil
+			}
 			shards[shardIdx].collect(ctx, bot)
+			setExecutorMetrics(mctx, bot)
 			return nil
 		},
 	)
@@ -118,8 +132,7 @@ func reportRBEBots(ctx context.Context, state *tsmon.State) error {
 
 	// Flush them to tsmon. Do not retain in memory after that.
 	flushTS := clock.Now(ctx)
-	mctx := tsmon.WithState(ctx, state)
-	defer state.Store().Reset(mctx, botsPerState)
+	defer cleanUp(state, mctx)
 	for key, val := range total.counts {
 		botsPerState.Set(mctx, val, key.pool, key.state)
 	}
@@ -149,14 +162,21 @@ func newShardState() *shardState {
 	}
 }
 
-func (s *shardState) collect(ctx context.Context, bot *model.BotInfo) {
-	// These appear to be phantom GCE provider bots which are either being created
-	// or weren't fully deleted. They don't have `state` JSON dict populated, and
-	// they aren't really running.
-	if bot.LastSeen.IsZero() || len(bot.State) == 0 {
-		return
-	}
+// setExecutorMetrics sets the executors metrics.
+func setExecutorMetrics(mctx context.Context, bot *model.BotInfo) {
+	clonedTarget := target.Get(mctx, target.TaskType).Clone().(*target.Task)
+	// HostName needs to be set per bot. Cannot use global target.
+	clonedTarget.HostName = fmt.Sprintf("autogen:%s", bot.ID)
 
+	tctx := target.Set(mctx, clonedTarget)
+
+	status := bot.GetStatus()
+	botsStatus.Set(tctx, status)
+	dims := poolFromDimensions(bot.Dimensions)
+	botsDimensionsPool.Set(tctx, dims)
+}
+
+func (s *shardState) collect(ctx context.Context, bot *model.BotInfo) {
 	migrationState := "UNKNOWN"
 
 	if bot.Quarantined {
@@ -203,4 +223,39 @@ func (s *shardState) mergeFrom(another *shardState) {
 		s.counts[key] += count
 	}
 	s.total += another.total
+}
+
+// poolFromDimensions serializes the bot's dimensions and trims out redundant prefixes.
+// i.e. ["cpu:x86-64", "cpu:x86-64-Broadwell_GCE"] returns "cpu:x86-64-Broadwell_GCE".
+func poolFromDimensions(dimensions []string) string {
+	// Assuming dimensions are sorted.
+	var pairs []string
+	for i, d := range dimensions {
+		kv1 := strings.Split(d, ":")
+		k1 := kv1[0]
+		v1 := kv1[1]
+		longest := true
+		for j := i + 1; longest && j < len(dimensions); j++ {
+			kv2 := strings.Split(dimensions[j], ":")
+			k2 := kv2[0]
+			v2 := kv2[1]
+			if k1 != k2 {
+				continue
+			}
+			if strings.HasPrefix(v2, v1) {
+				longest = false
+				break
+			}
+		}
+		if longest {
+			pairs = append(pairs, d)
+		}
+	}
+	return strings.Join(pairs, "|")
+}
+
+func cleanUp(state *tsmon.State, mctx context.Context) {
+	state.Store().Reset(mctx, botsPerState)
+	state.Store().Reset(mctx, botsStatus)
+	state.Store().Reset(mctx, botsDimensionsPool)
 }
