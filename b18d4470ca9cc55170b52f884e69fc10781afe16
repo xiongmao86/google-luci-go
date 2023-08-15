@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7e28fa_aa6306d6",
+        "filename": "bisection/compilefailureanalysis/cancelanalysis/cancel_analysis.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-15T07:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0f35d48_243b8bde",
+      "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "387d0742_5967c1d1",
@@ -139,6 +157,24 @@
       "side": 1,
       "message": "Yes, RPC call is part of the recipe. So it should finish first before the build ends.",
       "parentUuid": "eda080cf_88dd6f61",
+      "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f39b8c_c65c4054",
+        "filename": "bisection/pubsub/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-15T07:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02406eff_5acf1e2f",
       "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
