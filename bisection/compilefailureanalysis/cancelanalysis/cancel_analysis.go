@@ -20,7 +20,6 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -154,20 +153,8 @@ func updateCancelStatusForRerun(c context.Context, rerun *model.SingleRerun) err
 			return err
 		}
 
-		// Update rerun build model
-		rerunBuild := &model.CompileRerunBuild{
-			Id: rerun.RerunBuild.IntID(),
-		}
-		err = datastore.Get(c, rerunBuild)
-		if err != nil {
-			return err
-		}
-		rerunBuild.EndTime = clock.Now(c)
-		rerunBuild.Status = bbpb.Status_CANCELED
-		err = datastore.Put(c, rerunBuild)
-		if err != nil {
-			return err
-		}
+		// We don't need to update the status of rerun build model here.
+		// Because the buildbucket pubsub will update it.
 
 		// Also if the rerun is for culprit verification, set the status of the suspect
 		if rerun.Suspect != nil {
