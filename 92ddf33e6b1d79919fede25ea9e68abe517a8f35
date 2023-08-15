@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b7335f_aea49545",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-15T08:12:10Z",
+      "side": 1,
+      "message": "Nits: buildEnded",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 284,
+        "endChar": 10
+      },
+      "revId": "92ddf33e6b1d79919fede25ea9e68abe517a8f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
