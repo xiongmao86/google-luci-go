@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080f92c8_00df8afc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-15T16:56:20Z",
+      "side": 1,
+      "message": "LGTM!Would like to see final approval from Chan 😊",
+      "revId": "ce9f20763bdc6eb5e30b58d8a77b2e97c584aff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
