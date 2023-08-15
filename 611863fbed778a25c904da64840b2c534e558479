@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe0e6eb0_cb7662d9",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-15T03:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f321489_490ec1e7",
+      "revId": "611863fbed778a25c904da64840b2c534e558479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "378a2038_d742cf96",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9737e8d_c85d979d",
+        "filename": "bisection/throttle/throttle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-15T03:33:03Z",
+      "side": 1,
+      "message": "Discussed offline. The cutoff time will be kept as 7 days to exclude reruns remain \"scheduled\" historically.  Also we should update the status of RerunBuild when we receive ANY status update from pubsub.",
+      "parentUuid": "378a2038_d742cf96",
+      "revId": "611863fbed778a25c904da64840b2c534e558479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fd035f6_2077802f",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-15T01:15:41Z",
       "side": 1,
       "message": "Nits: This is a bit shorter\n```\nif dim !\u003d nil {\n  dimensionExcludes \u003d append(dimensionExcludes, dim)\n}\n\n```",
+      "revId": "611863fbed778a25c904da64840b2c534e558479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ce2e90_cfd8b630",
+        "filename": "bisection/throttle/throttle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-15T03:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fd035f6_2077802f",
       "revId": "611863fbed778a25c904da64840b2c534e558479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
