@@ -39,6 +39,30 @@
       },
       "revId": "dc11c67bfec56936e8328ae382c1a4a4daba37ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7400fe98_d90a33a6",
+        "filename": "milo/frontend/static/buildbot/css/default.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-08-15T01:43:21Z",
+      "side": 1,
+      "message": "ok, but do we have to update all UI\u0027s at once ?  can we land this old stack first and then do the milo/ui/ in a follow up ?\n\ni\u0027ve never used MUI so i don\u0027t really know how to do that.",
+      "parentUuid": "47287e4e_2304dedd",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "dc11c67bfec56936e8328ae382c1a4a4daba37ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
