@@ -22,6 +22,30 @@
       },
       "revId": "96dc38f0be0ffc04a208413972d2e808613dc7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f97994_1cb23cc3",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-15T23:23:29Z",
+      "side": 1,
+      "message": "Usually the protos are backward compatible when being updated.\nSo most of the time we don\u0027t need to actively update the type definitions.\n\nOver the long run, this is indeed an issue. Unfortunately, we don\u0027t have a code generator for pRPC yet.",
+      "parentUuid": "1d2da119_335b53f7",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 1
+      },
+      "revId": "96dc38f0be0ffc04a208413972d2e808613dc7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
