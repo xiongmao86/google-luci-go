@@ -368,3 +368,41 @@ func TestUpdateRerunStartTime(t *testing.T) {
 		So(singleRerun.StartTime.Unix(), ShouldEqual, 100)
 	})
 }
+
+func TestUpdateRerunEndStatus(t *testing.T) {
+	t.Parallel()
+	c := memory.Use(context.Background())
+	testutil.UpdateIndices(c)
+
+	// Setup mock for buildbucket
+	ctl := gomock.NewController(t)
+	defer ctl.Finish()
+	mc := buildbucket.NewMockedClient(c, ctl)
+	c = mc.Ctx
+	res := &bbpb.Build{
+		Id: 1234,
+		Builder: &bbpb.BuilderID{
+			Project: "chromium",
+			Bucket:  "findit",
+			Builder: "luci-bisection-single-revision",
+		},
+		Status:  bbpb.Status_CANCELED,
+		EndTime: &timestamppb.Timestamp{Seconds: 100},
+	}
+	mc.Client.EXPECT().GetBuild(gomock.Any(), gomock.Any(), gomock.Any()).Return(res, nil).AnyTimes()
+
+	Convey("UpdateRerunEndStatus", t, func() {
+		rerunBuild := &model.CompileRerunBuild{
+			Id: 1234,
+		}
+		So(datastore.Put(c, rerunBuild), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+
+		So(UpdateRerunBuildEndStatus(c, 1234), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+		// Checking the end time and status.
+		So(datastore.Get(c, rerunBuild), ShouldBeNil)
+		So(rerunBuild.EndTime.Unix(), ShouldEqual, 100)
+		So(rerunBuild.Status, ShouldEqual, bbpb.Status_CANCELED)
+	})
+}

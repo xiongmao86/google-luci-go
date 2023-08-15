@@ -289,6 +289,41 @@ func UpdateRerunStartTime(c context.Context, bbid int64) error {
 	return nil
 }
 
+func UpdateRerunBuildEndStatus(c context.Context, bbid int64) error {
+	logging.Infof(c, "UpdateRerunBuildEndStatus for build %d status %s", bbid)
+	rerunModel := &model.CompileRerunBuild{
+		Id: bbid,
+	}
+	err := datastore.Get(c, rerunModel)
+	if err == datastore.ErrNoSuchEntity {
+		// There are cases where we cannot find datastore entries, like
+		// luci-bisection-dev receives pubsub message for a prod run
+		// In this case, just log and return nil
+		logging.Warningf(c, "Couldn't find rerun to UpdateRerunStartTime: %d", bbid)
+		return nil
+	}
+	if err != nil {
+		return errors.Annotate(err, "couldn't get rerun model %d", bbid).Err()
+	}
+	build, err := buildbucket.GetBuild(c, bbid, &buildbucketpb.BuildMask{
+		Fields: &fieldmaskpb.FieldMask{
+			Paths: []string{"id", "builder", "end_time", "status"},
+		},
+	})
+	if err != nil {
+		return errors.Annotate(err, "couldn't get build %d", bbid).Err()
+	}
+	return datastore.RunInTransaction(c, func(ctx context.Context) error {
+		e := datastore.Get(c, rerunModel)
+		if e != nil {
+			return e
+		}
+		rerunModel.Status = build.Status
+		rerunModel.EndTime = build.EndTime.AsTime()
+		return datastore.Put(c, rerunModel)
+	}, nil)
+}
+
 // TODO (nqmtuan): Move this into a helper class if it turns out we need to use
 // it for more than one place
 // toStructPB convert an any s to structpb.Struct, as long as s is marshallable.
