@@ -15,15 +15,24 @@
 package quota
 
 import (
+	"context"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/server/quota/quotapb"
 )
 
 func TestManager(t *testing.T) {
 	t.Parallel()
 
 	Convey("Manager", t, func() {
+		qapp = &mockSrvQuota{}
 		_ = NewManager()
 	})
+}
+
+type mockSrvQuota struct{}
+
+func (srvquota *mockSrvQuota) LoadPoliciesAuto(ctx context.Context, realm string, cfg *quotapb.PolicyConfig) (*quotapb.PolicyConfigID, error) {
+	return nil, nil
 }
