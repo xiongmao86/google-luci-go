@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d104f63_cea11c2c",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-15T06:50:40Z",
+      "side": 1,
+      "message": "nit: you can use the Regexp as %s (https://pkg.go.dev/regexp#Regexp.String)",
+      "range": {
+        "startLine": 125,
+        "startChar": 57,
+        "endLine": 125,
+        "endChar": 79
+      },
+      "revId": "5f725502b39db31ec01d09385b5de2eb4da229a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a0ea7a_c1c12cb1",
+        "filename": "cipkg/core/specs.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-15T06:50:40Z",
+      "side": 1,
+      "message": "nit: tbh... I think we could use a regexp for this instead of text/template 😊. Then if we actually want the full power of templates later, we could swap it in, since the syntax here matches.",
+      "revId": "5f725502b39db31ec01d09385b5de2eb4da229a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
