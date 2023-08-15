@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40763f47_67402e9f",
+        "filename": "bisection/nthsectionsnapshot/snapshot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-15T06:39:35Z",
+      "side": 1,
+      "message": "nit: some comments on \"NumTestSkipped\" would be helpful here.",
+      "revId": "2ba814eecd6ab0a02288437fa7b1c1559920a05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92770d43_483c4c08",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-15T06:39:35Z",
+      "side": 1,
+      "message": "(doesn\u0027t need to solve this now)\nI found it is difficult to understand this `GetId()` is referring to the commit ID, but not the id of the rerun. \nI can\u0027t come up a easy way to solve this given the `LuciBuild` model is already in use. \nI think the only way to distinguish them is to make \"buildbucketpb.GitilesCommit\" a named field in \"LuciBuild\", but this required migrate existing entities in datastore.",
+      "revId": "2ba814eecd6ab0a02288437fa7b1c1559920a05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
