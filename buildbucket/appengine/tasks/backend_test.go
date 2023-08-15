@@ -114,10 +114,15 @@ func (mc *MockedClient) FetchTasks(ctx context.Context, taskReq *pb.FetchTasksRe
 		if strings.HasSuffix(tID.Id, "ended") {
 			status = pb.Status_SUCCESS
 		}
+
+		updateID := 10
+		if strings.HasSuffix(tID.Id, "stale") {
+			updateID = 3
+		}
 		tasks = append(tasks, &pb.Task{
 			Id:       tID,
 			Status:   status,
-			UpdateId: 10,
+			UpdateId: int64(updateID),
 		})
 	}
 	return &pb.FetchTasksResponse{Tasks: tasks}, nil
