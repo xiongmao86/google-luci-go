@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eaebde9_1bfb9e44",
+        "filename": "cipd/client/cipd/ensure/file.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-15T07:04:19Z",
+      "side": 1,
+      "message": "docstring",
+      "revId": "85f30f35cf1c5e6999b8ee24e5957c4866b1e3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09cfa204_582b564c",
+        "filename": "cipd/client/cipd/ensure/file.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-15T07:04:19Z",
+      "side": 1,
+      "message": "Note that the only two fields that really need a deep copy are PackagesBySubdir and VerifyPlatforms which I think would be about the same number of lines of code.\n\nI would also add a test for this which constructs a File without tagging the fields (so it will break if new fields are added). I think that should be enough?",
+      "revId": "85f30f35cf1c5e6999b8ee24e5957c4866b1e3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
