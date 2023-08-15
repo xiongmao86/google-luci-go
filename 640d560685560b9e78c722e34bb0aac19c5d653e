@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f694e0_0368fc9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-15T08:02:54Z",
+      "side": 1,
+      "message": "Will need your +1 again, as the previous one got obsolete.",
+      "revId": "640d560685560b9e78c722e34bb0aac19c5d653e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
