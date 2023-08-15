@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1f1419_d9110f2a",
+        "filename": "cipkg/base/actions/transformer.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-15T11:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d104f63_cea11c2c",
+      "range": {
+        "startLine": 125,
+        "startChar": 57,
+        "endLine": 125,
+        "endChar": 79
+      },
+      "revId": "5f725502b39db31ec01d09385b5de2eb4da229a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83a0ea7a_c1c12cb1",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-08-15T06:50:40Z",
       "side": 1,
       "message": "nit: tbh... I think we could use a regexp for this instead of text/template 😊. Then if we actually want the full power of templates later, we could swap it in, since the syntax here matches.",
+      "revId": "5f725502b39db31ec01d09385b5de2eb4da229a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5082b9a2_98a85edd",
+        "filename": "cipkg/core/specs.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-15T11:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a0ea7a_c1c12cb1",
       "revId": "5f725502b39db31ec01d09385b5de2eb4da229a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
