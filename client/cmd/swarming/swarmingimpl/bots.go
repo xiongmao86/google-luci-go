@@ -147,15 +147,11 @@ func (b *botsRun) main(_ subcommands.Application) (err error) {
 	if err != nil {
 		return err
 	}
-	writers := make([]io.Writer, 0, 2)
-	if !b.defaultFlags.Quiet {
-		writers = append(writers, os.Stdout)
+	f, out, err := createMultiWriter(b.outfile, b.defaultFlags.Quiet)
+	if err != nil {
+		return err
 	}
-	if b.outfile != "" {
-		f, err := os.OpenFile(b.outfile, os.O_TRUNC|os.O_CREATE|os.O_WRONLY, 0644)
-		if err != nil {
-			return err
-		}
+	if f != nil {
 		defer func() {
 			if closeErr := f.Close(); closeErr != nil {
 				if err == nil {
@@ -165,9 +161,7 @@ func (b *botsRun) main(_ subcommands.Application) (err error) {
 				}
 			}
 		}()
-		writers = append(writers, f)
 	}
-	out := io.MultiWriter(writers...)
 	return b.bots(ctx, service, out)
 }
 
