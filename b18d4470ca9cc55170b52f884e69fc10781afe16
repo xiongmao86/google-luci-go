@@ -69,6 +69,24 @@
       "parentUuid": "a5542855_659b0b06",
       "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa95c6c_fac94c82",
+        "filename": "bisection/pubsub/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-15T05:21:19Z",
+      "side": 1,
+      "message": "I think because the singleRerun use a separate status system. The status is updated here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/server/bot_updates.go;l\u003d540?q\u003dbisection%2Fserver%2Fbot_updates\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "parentUuid": "91e214f9_96ff0085",
+      "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
