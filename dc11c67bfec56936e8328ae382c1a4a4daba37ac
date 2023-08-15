@@ -16,6 +16,29 @@
       "message": "I am no longer in the LUCI Test team, who owns this service. Added weiweilin@ to review instead.\n\n(I\u0027ve got a CL up to update the OWNERS files, sorry about that: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4777679)",
       "revId": "dc11c67bfec56936e8328ae382c1a4a4daba37ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47287e4e_2304dedd",
+        "filename": "milo/frontend/static/buildbot/css/default.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-15T01:31:10Z",
+      "side": 1,
+      "message": "thank you for contributing to milo.\nThis file is only used in some limited pages in milo though\n(e.g. project selection, console, console list, and old build pages).\nThe newer pages are located at `milo/ui`. and most of the components are implemented with React and have styles managed by MUI.\nYou may want to make changes there as well.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "dc11c67bfec56936e8328ae382c1a4a4daba37ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
