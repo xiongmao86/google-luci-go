@@ -18,12 +18,23 @@ import (
 	"context"
 	"sync"
 
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	srvquota "go.chromium.org/luci/server/quota"
 	"go.chromium.org/luci/server/quota/quotapb"
+	"google.golang.org/protobuf/types/known/durationpb"
 )
 
 var qinit sync.Once
 var qapp *srvquota.Application
+
+const (
+	// Resource types that the quota can use.
+	runResource    = "runs"
+	tryjobResource = "tryjobs"
+
+	// Default lifetime of a quota account.
+	accountLifeTimeSeconds = 60 * 60 * 24 * 2 // 2 days
+)
 
 // Manager manages the quota accounts for CV users.
 type Manager struct {
@@ -50,11 +61,64 @@ func (qm *Manager) CreditTryjobQuota(ctx context.Context) (*quotapb.OpResult, er
 	return nil, nil
 }
 
+// runPolicyKey is a helper to generate run quota policy key.
+func runPolicyKey(project, name string) *quotapb.PolicyKey {
+	return &quotapb.PolicyKey{
+		Namespace:    project,
+		Name:         name,
+		ResourceType: runResource,
+	}
+}
+
+// runPolicyEntry is a helper to generate a run quota policy entry.
+func runPolicyEntry(polkey *quotapb.PolicyKey, limit uint64) *quotapb.PolicyConfig_Entry {
+	return &quotapb.PolicyConfig_Entry{
+		Key: polkey,
+		Policy: &quotapb.Policy{
+			Default: 0,
+			Limit:   limit,
+			Lifetime: &durationpb.Duration{
+				Seconds: accountLifeTimeSeconds,
+			},
+		},
+	}
+}
+
+// WritePolicy writes lucicfg updates to the srvquota policies.
+func (qm *Manager) WritePolicy(ctx context.Context, project string) error {
+	// Get all config groups.
+	meta, err := prjcfg.GetLatestMeta(ctx, project)
+	if err != nil {
+		return err
+	}
+
+	configGroups, err := meta.GetConfigGroups(ctx)
+	if err != nil {
+		return err
+	}
+
+	// Format lucicfg into server/quota policies.
+	var policies []*quotapb.PolicyConfig_Entry
+	for _, configGroup := range configGroups {
+		for _, userLimit := range configGroup.Content.GetUserLimits() {
+			polkey := runPolicyKey(project, userLimit.Name)
+			policies = append(policies, runPolicyEntry(polkey, uint64(userLimit.GetRun().MaxActive.GetValue())))
+		}
+	}
+
+	// Load policies into server/quota.
+	qm.qapp.LoadPoliciesAuto(ctx, "realm", &quotapb.PolicyConfig{
+		Policies: policies,
+	})
+
+	return nil
+}
+
 // NewManager creates a new quota manager.
 func NewManager() *Manager {
 	qinit.Do(func() {
 		qapp = srvquota.Register("cv", &srvquota.ApplicationOptions{
-			ResourceTypes: []string{"runs", "tryjobs"},
+			ResourceTypes: []string{runResource, tryjobResource},
 		})
 	})
 	return &Manager{qapp: qapp}
