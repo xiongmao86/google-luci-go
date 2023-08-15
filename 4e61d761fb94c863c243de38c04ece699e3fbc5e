@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3002d3ae_054726e6",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-08-15T00:29:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b4f2e6b0_88cddd3b",
+      "revId": "4e61d761fb94c863c243de38c04ece699e3fbc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3149e8a1_d1917a82",
@@ -82,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6214d62_de6159f0",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-08-15T00:29:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "873e25ab_10642584",
+      "range": {
+        "startLine": 175,
+        "startChar": 12,
+        "endLine": 175,
+        "endChar": 15
+      },
+      "revId": "4e61d761fb94c863c243de38c04ece699e3fbc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc7f5cdd_19222d44",
@@ -95,6 +137,24 @@
       "writtenOn": "2023-08-14T21:13:55Z",
       "side": 1,
       "message": "Not sure if it\u0027s the case but we might need to sort the dimensions, if not already sorted",
+      "revId": "4e61d761fb94c863c243de38c04ece699e3fbc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c118295_d5abbd47",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-08-15T00:29:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bc7f5cdd_19222d44",
       "revId": "4e61d761fb94c863c243de38c04ece699e3fbc5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
