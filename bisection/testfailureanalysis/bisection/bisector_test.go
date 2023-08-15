@@ -39,6 +39,7 @@ import (
 func TestRunBisector(t *testing.T) {
 	t.Parallel()
 	ctx := memory.Use(context.Background())
+	testutil.UpdateIndices(ctx)
 	cl := testclock.New(testclock.TestTimeUTC)
 	cl.Set(time.Unix(10000, 0).UTC())
 	ctx = clock.Set(ctx, cl)
