@@ -25,10 +25,12 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/system/signals"
+	"google.golang.org/protobuf/encoding/protojson"
+
+	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // CmdSpawnTasks returns an object for the `spawn-tasks` subcommand.
@@ -116,7 +118,15 @@ func (c *spawnTasksRun) main(a subcommands.Application, args []string, env subco
 		output = os.Stdout
 	}
 
-	data := TriggerResults{Tasks: results}
+	trs := make([]*TriggerResult, len(results))
+	options := DefaultProtoMarshalOpts()
+	for i, res := range results {
+		trs[i] = &TriggerResult{
+			Options: &options,
+			Result:  res,
+		}
+	}
+	data := TriggerResults{Tasks: trs}
 	b, err := json.MarshalIndent(&data, "", "  ")
 	if err != nil {
 		return errors.Annotate(err, "marshalling trigger result").Err()
@@ -130,17 +140,32 @@ func (c *spawnTasksRun) main(a subcommands.Application, args []string, env subco
 	return merr
 }
 
+type newTaskRequest struct {
+	req     *swarmingv2.NewTaskRequest
+	options *protojson.MarshalOptions
+}
+
 type tasksInput struct {
-	Requests []*swarming.SwarmingRpcsNewTaskRequest `json:"requests"`
+	Requests []*newTaskRequest `json:"requests"`
 }
 
-func sendSizeBytes(p *swarming.SwarmingRpcsTaskProperties) {
-	if p != nil && p.CasInputRoot != nil && p.CasInputRoot.Digest != nil {
-		p.CasInputRoot.Digest.ForceSendFields = append(p.CasInputRoot.Digest.ForceSendFields, "SizeBytes")
+func (ntr *newTaskRequest) UnmarshalJSON(data []byte) error {
+	req := swarmingv2.NewTaskRequest{}
+	err := protojson.Unmarshal(data, &req)
+	if err != nil {
+		return err
 	}
+	options := DefaultProtoMarshalOpts()
+	ntr.req = &req
+	ntr.options = &options
+	return nil
 }
 
-func processTasksStream(tasks io.Reader) ([]*swarming.SwarmingRpcsNewTaskRequest, error) {
+func (ntr *newTaskRequest) MarshalJSON() ([]byte, error) {
+	return ntr.options.Marshal(ntr.req)
+}
+
+func processTasksStream(tasks io.Reader) ([]*swarmingv2.NewTaskRequest, error) {
 	dec := json.NewDecoder(tasks)
 	dec.DisallowUnknownFields()
 
@@ -153,29 +178,24 @@ func processTasksStream(tasks io.Reader) ([]*swarming.SwarmingRpcsNewTaskRequest
 	// if they're not already set.
 	currentUser := os.Getenv(UserEnvVar)
 	parentTaskID := os.Getenv(TaskIDEnvVar)
-	for _, request := range requests.Requests {
-		if request.User == "" {
-			request.User = currentUser
+	for _, ntr := range requests.Requests {
+		if ntr.req.User == "" {
+			ntr.req.User = currentUser
 		}
-		if request.ParentTaskId == "" {
-			request.ParentTaskId = parentTaskID
-		}
-	}
-
-	// Allow to send 0 size bytes for input digest.
-	for _, request := range requests.Requests {
-		sendSizeBytes(request.Properties)
-		for _, slice := range request.TaskSlices {
-			sendSizeBytes(slice.Properties)
+		if ntr.req.ParentTaskId == "" {
+			ntr.req.ParentTaskId = parentTaskID
 		}
 	}
-
-	return requests.Requests, nil
+	ntrs := make([]*swarmingv2.NewTaskRequest, len(requests.Requests))
+	for i, req := range requests.Requests {
+		ntrs[i] = req.req
+	}
+	return ntrs, nil
 }
 
-func createNewTasks(ctx context.Context, service swarmingService, requests []*swarming.SwarmingRpcsNewTaskRequest) ([]*swarming.SwarmingRpcsTaskRequestMetadata, error) {
+func createNewTasks(ctx context.Context, service swarmingService, requests []*swarmingv2.NewTaskRequest) ([]*swarmingv2.TaskRequestMetadataResponse, error) {
 	var mu sync.Mutex
-	results := make([]*swarming.SwarmingRpcsTaskRequestMetadata, 0, len(requests))
+	results := make([]*swarmingv2.TaskRequestMetadataResponse, 0, len(requests))
 	err := parallel.WorkPool(8, func(gen chan<- func() error) {
 		for _, request := range requests {
 			request := request
