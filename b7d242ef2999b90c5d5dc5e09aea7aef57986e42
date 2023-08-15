@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c886e604_cea68a34",
+        "filename": "client/cmd/swarming/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-15T18:09:29Z",
+      "side": 1,
+      "message": "It seems like this was never included as part of the tool...",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 32
+      },
+      "revId": "b7d242ef2999b90c5d5dc5e09aea7aef57986e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

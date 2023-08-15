@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27acb835_f40d67f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-15T18:09:29Z",
+      "side": 1,
+      "message": "Recreating the CL chain here bc I encountered an odd issue with gerrit - reported: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1472384",
+      "revId": "a4a9209b38de7dddfb796f8e73db363d11738737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec8a006_31af33d6",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-15T18:09:29Z",
+      "side": 1,
+      "message": "IMO this can be handled better. We should support a negative value for the limit if we want to return all possible results. But this CL is already pretty large.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 3
+      },
+      "revId": "a4a9209b38de7dddfb796f8e73db363d11738737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e22ab2_f3a9b88c",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-15T18:09:29Z",
+      "side": 1,
+      "message": "If `start \u003c\u003d 0` then we consider that to be \"start\u003dNone\" which means don\u0027t send start/end message. The server does not like an epoch time of less than `2010`.",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 14
+      },
+      "revId": "a4a9209b38de7dddfb796f8e73db363d11738737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
