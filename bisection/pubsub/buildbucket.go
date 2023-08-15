@@ -124,13 +124,16 @@ func buildbucketPubSubHandlerImpl(c context.Context, r *http.Request) error {
 		// Special handling for pubsub message for LUCI Bisection.
 		// This is only triggered for rerun builds.
 		if project == "chromium" && bucket == "findit" {
-			logging.Infof(c, "Received pubsub for luci bisection build %d", bbid)
+			logging.Infof(c, "Received pubsub for luci bisection build %d status %s", bbid, buildbucketpb.Status_name[int32(status)])
 			bbCounter.Add(c, 1, project, string(OutcomeTypeUpdateRerun))
 
 			// We only update the rerun counter after the build finished.
 			// Status_ENDED_MASK is a union of all terminal statuses.
 			if status&buildbucketpb.Status_ENDED_MASK == buildbucketpb.Status_ENDED_MASK {
 				rerunCounter.Add(c, 1, project, status.String())
+				if err := rerun.UpdateRerunBuildEndStatus(c, bbid); err != nil {
+					return errors.Annotate(err, "update rerunBuild end status").Err()
+				}
 			}
 
 			if bbmsg.Build.Status == buildbucketpb.Status_STARTED {

@@ -129,8 +129,6 @@ func TestCancelAnalysis(t *testing.T) {
 		So(nsa.RunStatus, ShouldEqual, pb.AnalysisRunStatus_CANCELED)
 		So(rr1.Status, ShouldEqual, pb.RerunStatus_RERUN_STATUS_CANCELED)
 		So(rr3.Status, ShouldEqual, pb.RerunStatus_RERUN_STATUS_CANCELED)
-		So(rb1.Status, ShouldEqual, bbpb.Status_CANCELED)
-		So(rb3.Status, ShouldEqual, bbpb.Status_CANCELED)
 		So(suspect.VerificationStatus, ShouldEqual, model.SuspectVerificationStatus_Canceled)
 	})
 }
