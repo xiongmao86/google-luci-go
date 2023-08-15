@@ -33,6 +33,24 @@
       "message": "I wonder if it is better if we merge this with UpdateRerunStartTime to reduce code duplication?\n\nWe can update the rerun build with whichever code pubsub give us, and if the status \u003d\u003d START, we update the start time, if it is ended mask, we update the end time?",
       "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5542855_659b0b06",
+        "filename": "bisection/pubsub/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-15T05:14:08Z",
+      "side": 1,
+      "message": "I have thought about it, but I found it difficult to come up with a proper name for the function which \n* update singleRerun and rerunBuild on STARTED status\n* update only rerunBuild on END status",
+      "parentUuid": "387d0742_5967c1d1",
+      "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
