@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d03855_f09626d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-15T23:09:40Z",
+      "side": 1,
+      "message": "ftt API side",
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d0283de_40e28d95",
@@ -71,6 +88,92 @@
       "writtenOn": "2023-08-13T16:50:19Z",
       "side": 1,
       "message": "When `diff`-ing, the biggest usability hurdle I run into in practice is needing to remember to pull in `protocmp.Transform` for proto values.\n\nCan we add a `DiffProto(...)` function or similar?",
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94061029_1d59b107",
+        "filename": "common/testing/ftt/root.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-15T23:09:40Z",
+      "side": 1,
+      "message": "Is it worth having a copy of the API for running parallel tests, given that (IIUC) users can still call t.Parallel in the callback?  Given that we expect ftt tests to coexist with native tests, perhaps using the same t.Parallel for ftt is good for consistency?  Also reduces API surface and code in ftt a tiny bit.",
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2abaaefb_044c05fb",
+        "filename": "common/testing/ftt/root.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-15T23:09:40Z",
+      "side": 1,
+      "message": "better to keep testing.T as the first param (as a pseudo method receiver)?  It\u0027s also more visually distinct, since having (conventionally) single letter var/param names sandwiched between long literal arguments makes it easy to overlook accidentally.",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 34
+      },
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474161a6_b041817d",
+        "filename": "common/testing/ftt/test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-15T23:09:40Z",
+      "side": 1,
+      "message": "bikeshed: the \"OrTest\" seems redundant since Test embeds testing.T, so the \"T\" implies the \"OrTest\" already.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1174b07_48dcaeea",
+        "filename": "common/testing/ftt/test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-15T23:09:40Z",
+      "side": 1,
+      "message": "Given that convey\u0027s \"fork\"/\"rerun\" behavior seems to be easy to overlook, we may want a better name, especially not Run as it\u0027s *very* different from the native `t.Run`\u0027s behavior.  In code `t.Run(\"blah\", ...)` is indistinguishable between ftt and testing which is pretty bad IMO (and doubly so since `Test` embeds `testing.T`, and a user may very well want to run a `testing` `t.Run` inside of a ftt `t.Run`, which can be useful to section off some setup or set of assertions for clearer reporting of failure yet should be run on every path, not create new paths.\n\nWhich other name to use is subject to bikeshed.  Brainstorming names that emphasize the \"forking\" behavior:\n\n- Split\n- Fork\n- Branch\n- Create{Split,Fork,Branch}\n- ForkTest\n- SpawnPath\n- NewPath\n- RegisterPath\n- ForkTimeline? (inspired by time travel/branching paths/many-worlds)",
+      "range": {
+        "startLine": 196,
+        "startChar": 15,
+        "endLine": 196,
+        "endChar": 18
+      },
       "revId": "9902380bdab95d579fa34099325391deb48e607c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
