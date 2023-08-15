@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f35d48_243b8bde",
+        "filename": "bisection/compilefailureanalysis/cancelanalysis/cancel_analysis.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-15T05:10:54Z",
+      "side": 1,
+      "message": "I think this may leave the data in inconsistency state (e.g. rerun is canceled, but the build is running) for a short while, depends on when we receive the pubsub. If the pubsub handler somehow failed (or pubsub message somehow didn\u0027t arrive) then the data may be inconsistent.\n\nGiven that an extra Put does not cost us much, I\u0027d prefer still setting it here. WDYT?",
+      "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387d0742_5967c1d1",
+        "filename": "bisection/pubsub/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-15T05:10:54Z",
+      "side": 1,
+      "message": "I wonder if it is better if we merge this with UpdateRerunStartTime to reduce code duplication?\n\nWe can update the rerun build with whichever code pubsub give us, and if the status \u003d\u003d START, we update the start time, if it is ended mask, we update the end time?",
+      "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
