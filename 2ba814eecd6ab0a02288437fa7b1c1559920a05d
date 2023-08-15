@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0a0cd7_a5184eb1",
+        "filename": "bisection/nthsectionsnapshot/snapshot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-15T08:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40763f47_67402e9f",
+      "revId": "2ba814eecd6ab0a02288437fa7b1c1559920a05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92770d43_483c4c08",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "WDYT?",
       "parentUuid": "92770d43_483c4c08",
+      "revId": "2ba814eecd6ab0a02288437fa7b1c1559920a05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168866aa_6e21c9bb",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-15T08:01:25Z",
+      "side": 1,
+      "message": "Yes, I agreed that it is confusing. I have changed it to `r.GitilesCommit.GetId()` to make it explicitly refer to the commit hash. Hopefully it can help with the readability.\n\nRegarding the migration, I am fine with it, but perhaps we should keep it as a TODO as it would involve making sure of backward-compatibility for the current entities.",
+      "parentUuid": "8baeb245_250a29b2",
       "revId": "2ba814eecd6ab0a02288437fa7b1c1559920a05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
