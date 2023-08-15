@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de18e95_eb1703c3",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-15T20:58:52Z",
+      "side": 1,
+      "message": "just \"report-bots\" now (and rename it in cron.yaml)",
+      "range": {
+        "startLine": 76,
+        "startChar": 24,
+        "endLine": 76,
+        "endChar": 39
+      },
+      "revId": "e7e571e75cb7c865e2c8375c498df39869956f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19904035_9e99d15e",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-15T20:58:52Z",
+      "side": 1,
+      "message": "need `defer cleanUp(...)` right after this line in case something panics after first setExecutorMetrics(...) call.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "e7e571e75cb7c865e2c8375c498df39869956f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de199de_839f6419",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-15T20:58:52Z",
+      "side": 1,
+      "message": "nit: `cleanUp(mctx, state)` (context.Context must be first)",
+      "range": {
+        "startLine": 135,
+        "startChar": 15,
+        "endLine": 135,
+        "endChar": 26
+      },
+      "revId": "e7e571e75cb7c865e2c8375c498df39869956f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ad4556_a376647a",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-15T20:58:52Z",
+      "side": 1,
+      "message": "it would be better to be explicit here:\n\n```\ntctx :\u003d target.Set(mctx, \u0026target.Task{\n  DataCenter:  \"appengine\",\n  ServiceName: serviceName,\n  HostName:    fmt.Sprintf(\"autogen:%s\", bot.ID),\n})\n```\n\n(and propagating serviceName from main(...) based on srv.Options.TsMonServiceName)\n(we can ignore job name, it makes no sense really for these per-bot metrics)\n\nAlso, to avoid conflicting with existing metrics during the initial experimentation, use `serviceName + \"-new\"` or something.",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 39
+      },
+      "revId": "e7e571e75cb7c865e2c8375c498df39869956f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901314e2_31efb93c",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-15T20:58:52Z",
+      "side": 1,
+      "message": "this needs a unit test\n\nalso we\u0027ll need to verify the produced values are *exactly* the same as from Python code, otherwise it may break some precomputations that do regexp matches",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 23
+      },
+      "revId": "e7e571e75cb7c865e2c8375c498df39869956f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
