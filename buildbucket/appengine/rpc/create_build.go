@@ -530,7 +530,8 @@ type buildCreator struct {
 	// RequestIDs of each request.
 	reqIDs []string
 	// errors when creating the builds.
-	merr errors.MultiError
+	merr      errors.MultiError
+	globalCfg *pb.SettingsCfg
 }
 
 // createBuilds saves the builds to datastore and triggers swarming task creation
@@ -658,6 +659,24 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 					inProp := b.Proto.Input.Properties
 					b.Proto.Infra = nil
 					b.Proto.Input.Properties = nil
+
+					// Save BackendTarget and NextBackendSyncTime for builds on backends.
+					if infra.GetBackend() != nil {
+						target := infra.Backend.GetTask().GetId().GetTarget()
+						for _, backendSetting := range bc.globalCfg.Backends {
+							if backendSetting.Target == target {
+								if backendSetting.GetBuildSyncSetting() != nil {
+									b.BackendTarget = target
+									interval := backendSetting.GetBuildSyncSetting().GetSyncIntervalSeconds()
+									if interval > 0 {
+										b.BackendSyncInterval = time.Duration(interval) * time.Second
+									}
+									b.GenerateNextBackendSyncTime(backendSetting.GetBuildSyncSetting().GetShards())
+								}
+								break
+							}
+						}
+					}
 					defer func() {
 						b.Proto.Infra = infra
 						b.Proto.Input.Properties = inProp
@@ -678,7 +697,7 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 					case infra.GetSwarming().GetHostname() == "":
 						logging.Debugf(ctx, "skipped creating swarming task for build %d", b.ID)
 						return nil
-					default :
+					default:
 						if stringset.NewFromSlice(b.Proto.Input.Experiments...).Has(bb.ExperimentBackendGo) {
 							if err := tasks.CreateSwarmingBuildTask(ctx, &taskdefs.CreateSwarmingBuildTask{
 								BuildId: b.ID,
@@ -839,6 +858,7 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 		idxMapBldToReq: []int{0},
 		reqIDs:         []string{req.RequestId},
 		merr:           make(errors.MultiError, 1),
+		globalCfg:      globalCfg,
 	}
 	blds, err := bc.createBuilds(ctx)
 	if err != nil {

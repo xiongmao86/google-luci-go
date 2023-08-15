@@ -1343,12 +1343,13 @@ func setInfraBackend(ctx context.Context, build *pb.Build, backend *pb.BuilderCo
 		config.Fields["priority"] = structpb.NewNumberValue(float64(priority))
 	}
 
+	target := backend.GetTarget()
 	build.Infra.Backend = &pb.BuildInfra_Backend{
 		Caches: taskCaches,
 		Config: config,
 		Task: &pb.Task{
 			Id: &pb.TaskID{
-				Target: backend.GetTarget(),
+				Target: target,
 			},
 			UpdateId: 0,
 		},
@@ -1488,6 +1489,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 		idxMapBldToReq: idxMapBlds,
 		reqIDs:         reqIDs,
 		merr:           merr,
+		globalCfg:      globalCfg,
 	}
 	return bc.createBuilds(ctx)
 }

@@ -18,7 +18,9 @@ import (
 	"context"
 	"fmt"
 	"math/rand"
+	"strings"
 	"testing"
+	"time"
 
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/durationpb"
@@ -790,6 +792,10 @@ func TestCreateBuild(t *testing.T) {
 				{
 					Target:   "swarming://chromium-swarm",
 					Hostname: "chromium-swarm.appspot.com",
+					BuildSyncSetting: &pb.BackendSetting_BuildSyncSetting{
+						Shards:              5,
+						SyncIntervalSeconds: 300,
+					},
 				},
 			},
 			Experiment: &pb.ExperimentSettings{
@@ -955,6 +961,9 @@ func TestCreateBuild(t *testing.T) {
 			// Check datastore.
 			bld := &model.Build{ID: b.Id}
 			So(datastore.Get(ctx, bld), ShouldBeNil)
+			So(bld.BackendTarget, ShouldEqual, "swarming://chromium-swarm")
+			So(bld.BackendSyncInterval, ShouldEqual, time.Duration(300)*time.Second)
+			So(strings.HasPrefix(bld.NextBackendSyncTime, bld.BackendTarget), ShouldBeTrue)
 		})
 
 		Convey("fails", func() {
