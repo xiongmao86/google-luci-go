@@ -123,6 +123,24 @@
       "parentUuid": "37c64d62_4e021136",
       "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02406eff_5acf1e2f",
+        "filename": "bisection/pubsub/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-15T05:49:38Z",
+      "side": 1,
+      "message": "Yes, RPC call is part of the recipe. So it should finish first before the build ends.",
+      "parentUuid": "eda080cf_88dd6f61",
+      "revId": "b18d4470ca9cc55170b52f884e69fc10781afe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
