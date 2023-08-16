@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76dc64b6_073ddfce",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T14:56:01Z",
+      "side": 1,
+      "message": "As mentioned in the other comment, this cl https://crrev.com/c/4778911/1 uses this format `\u003cbackend_target\u003e-\u003cshard index\u003e-\u003cupdate_time\u003e`, so this should be `-`?",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "1358d7d8ce09b68bf3bc3fc91899f393a7d75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "546b06ed_c9751e48",
         "filename": "buildbucket/appengine/model/build.go",
         "patchSetId": 2
@@ -36,6 +59,53 @@
         "startChar": 56,
         "endLine": 178,
         "endChar": 57
+      },
+      "revId": "1358d7d8ce09b68bf3bc3fc91899f393a7d75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d256b953_befd437a",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T14:56:01Z",
+      "side": 1,
+      "message": "In the proto CL it mentions `UpdateTimeSharded` to be of the format `\u003cbackend_target\u003e-\u003cshard index\u003e-\u003cupdate_time\u003e`, so we should probably keep NextBackendSyncTime as the sane format.",
+      "parentUuid": "546b06ed_c9751e48",
+      "range": {
+        "startLine": 178,
+        "startChar": 56,
+        "endLine": 178,
+        "endChar": 57
+      },
+      "revId": "1358d7d8ce09b68bf3bc3fc91899f393a7d75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e47096_480a361a",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T14:56:01Z",
+      "side": 1,
+      "message": "Should we be checking when the build was last updated, or when the task was last updated? or both? what if a backend doesn\u0027t use UpdateBuild for some reason, but does use UpdateBuildTask?",
+      "range": {
+        "startLine": 300,
+        "startChar": 35,
+        "endLine": 300,
+        "endChar": 53
       },
       "revId": "1358d7d8ce09b68bf3bc3fc91899f393a7d75829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -87,6 +157,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edbf07e3_303e0f87",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T14:56:01Z",
+      "side": 1,
+      "message": "not a real comment, but interesting that these other lines didn\u0027t auto format like `merr` and `globalCfg` did.",
+      "range": {
+        "startLine": 526,
+        "startChar": 1,
+        "endLine": 531,
+        "endChar": 16
+      },
+      "revId": "1358d7d8ce09b68bf3bc3fc91899f393a7d75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b403187a_08b87844",
@@ -105,6 +198,53 @@
         "startChar": 5,
         "endLine": 663,
         "endChar": 74
+      },
+      "revId": "1358d7d8ce09b68bf3bc3fc91899f393a7d75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267afb24_7e244416",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T14:56:01Z",
+      "side": 1,
+      "message": "This seems fine to me. If a backend task fails to create a task (could be because task queue is stuck or some other reason), then the build should be failed. The backend owners will be able to configure the interval via `BackendSettings.sync_interval_seconds`, so it should be a rare thing for a build to be failed due to being stuck in the queue. Also it should be marked as INFRA_FAILURE if this does happen.",
+      "parentUuid": "b403187a_08b87844",
+      "range": {
+        "startLine": 663,
+        "startChar": 5,
+        "endLine": 663,
+        "endChar": 74
+      },
+      "revId": "1358d7d8ce09b68bf3bc3fc91899f393a7d75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a9aedd_4170983e",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T14:56:01Z",
+      "side": 1,
+      "message": "is this change necessary?",
+      "range": {
+        "startLine": 1346,
+        "startChar": 1,
+        "endLine": 1346,
+        "endChar": 30
       },
       "revId": "1358d7d8ce09b68bf3bc3fc91899f393a7d75829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
