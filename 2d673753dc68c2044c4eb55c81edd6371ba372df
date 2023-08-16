@@ -16,6 +16,24 @@
       "message": "I think counting will be significantly faster via .Count() query, i.e. need a completely different code path for the dry run. But this depends on how many entities are there to delete.",
       "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703e9be3_1ab6c7f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-16T22:09:46Z",
+      "side": 1,
+      "message": "It counted more than 2 million rows in ~30 seconds, whereas the delete took ~2 hours.  I think it is fast enough for purpose - I\u0027m mostly done with it now, just checking in for posterity.\n\nI would prefer to not check it in vs spend any more time fixing it up, let me know your preference",
+      "parentUuid": "c0db6b8a_8de33335",
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
