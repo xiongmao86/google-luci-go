@@ -322,9 +322,11 @@ def gen_buildbucket_cfg(ctx):
     set_config(ctx, buildbucket.cfg_file, cfg)
     _buildbucket_check_connections()
 
+    backends = set()
     shadow_bucket_constraints = _buildbucket_shadow_bucket_constraints(buckets)
     for bucket in buckets:
-        swarming = _buildbucket_builders(bucket)
+        swarming, backends_in_bucket = _buildbucket_builders(bucket)
+        backends = backends.union(backends_in_bucket)
         dynamic_builder_template = {} if bucket.props.dynamic else None
         if dynamic_builder_template != None and swarming != None:
             error("dynamic bucket \"%s\" must not have pre-defined builders" % bucket.props.name, trace = bucket.trace)
@@ -361,9 +363,12 @@ def gen_buildbucket_cfg(ctx):
         )
         for t in get_bb_notification_topics()
     ]
-    if topics:
+
+    #    backends = _get_backends(buckets)
+    if topics or backends:
         cfg.common_config = buildbucket_pb.BuildbucketCfg.CommonConfig(
             builds_notification_topics = topics,
+            backend_targets = backends,
         )
 
 def _buildbucket_check_connections():
@@ -432,9 +437,10 @@ def _buildbucket_shadow_bucket_constraints(buckets):
     return shadow_bucket_constraints
 
 def _buildbucket_builders(bucket):
-    """luci.bucket(...) node => buildbucket_pb.Swarming or None."""
+    """luci.bucket(...) node => buildbucket_pb.Swarming or None, and a list of backend targets the builders run on."""
     def_swarming_host = None
     builders = []
+    backends = []
     for node in graph.children(bucket.key, kinds.BUILDER):
         exe, recipe, properties, experiments = _handle_executable(node)
         combined_experiments = dict(node.props.experiments)
@@ -470,12 +476,14 @@ def _buildbucket_builders(bucket):
                 target = backend.props.target,
                 config_json = backend.props.config,
             )
+            backends.append(backend.props.target)
         if node.props.backend_alt != None:
             backend_alt = graph.node(node.props.backend_alt)
             bldr_config.backend_alt = buildbucket_pb.BuilderConfig.Backend(
                 target = backend_alt.props.target,
                 config_json = backend_alt.props.config,
             )
+            backends.append(backend_alt.props.target)
 
         swarming_host = node.props.swarming_host
         if node.props.backend == None and node.props.backend_alt == None and not swarming_host:
@@ -494,7 +502,7 @@ def _buildbucket_builders(bucket):
                 dimensions = _buildbucket_dimensions(node.props.shadow_dimensions, allow_none = True),
             )
         builders.append(bldr_config)
-    return buildbucket_pb.Swarming(builders = builders) if builders else None
+    return buildbucket_pb.Swarming(builders = builders) if builders else None, set(backends)
 
 def _handle_executable(node):
     """Handle a builder node's executable node.

@@ -12,6 +12,13 @@ luci.task_backend(
     target = "swarming://chromium-swarm",
     config = {"key": "value"},
 )
+
+luci.task_backend(
+    name = "alt_backend",
+    target = "swarming://chromium-swarm-alt",
+    config = {"key": "value"},
+)
+
 luci.builder(
     name = "builder1",
     bucket = "ci",
@@ -21,6 +28,19 @@ luci.builder(
         cipd_version = "refs/version",
     ),
     backend = "my_task_backend",
+    backend_alt = "alt_backend",
+)
+
+luci.builder(
+    name = "builder2",
+    bucket = "ci",
+    executable = luci.recipe(
+        name = "recipe",
+        cipd_package = "cipd/package",
+        cipd_version = "refs/version",
+    ),
+    backend = "my_task_backend",
+    backend_alt = "alt_backend",
 )
 
 # Expect configs:
@@ -38,6 +58,35 @@ luci.builder(
 #           '  "key": "value"'
 #           '}'
 #       }
+#       backend_alt {
+#         target: "swarming://chromium-swarm-alt"
+#         config_json:
+#           '{'
+#           '  "key": "value"'
+#           '}'
+#       }
+#       recipe {
+#         name: "recipe"
+#         cipd_package: "cipd/package"
+#         cipd_version: "refs/version"
+#       }
+#     }
+#     builders {
+#       name: "builder2"
+#       backend {
+#         target: "swarming://chromium-swarm"
+#         config_json:
+#           '{'
+#           '  "key": "value"'
+#           '}'
+#       }
+#       backend_alt {
+#         target: "swarming://chromium-swarm-alt"
+#         config_json:
+#           '{'
+#           '  "key": "value"'
+#           '}'
+#       }
 #       recipe {
 #         name: "recipe"
 #         cipd_package: "cipd/package"
@@ -45,6 +94,10 @@ luci.builder(
 #       }
 #     }
 #   }
+# }
+# common_config {
+#   backend_targets: "swarming://chromium-swarm"
+#   backend_targets: "swarming://chromium-swarm-alt"
 # }
 # ===
 #
