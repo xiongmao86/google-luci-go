@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82922f2b_0bbb45c8",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-16T14:35:28Z",
+      "side": 1,
+      "message": "could there be more details about possible outcomes etc.?",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 2
+      },
+      "revId": "07ebcad632b0dd7351230f4f3243f98241f8a5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d03ddc2_d2f1a24b",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-16T14:35:28Z",
+      "side": 1,
+      "message": "if a parent has CQ+1 and is in the middle of dryruns, is it possible to just replace that with CQ+2?\n\nI think I\u0027d CQ+1 a parent if other CLs haven\u0027t been CR+1\u0027d yet. \nBut once they do have CR+1, I\u0027d just want to submit the stack even if existing dry runs haven\u0027t finished. I might feel inconvenient that we\u0027d still have to baby-sit all dry-runs anywhere in the stack to finish before doing a full run",
+      "range": {
+        "startLine": 303,
+        "startChar": 3,
+        "endLine": 303,
+        "endChar": 63
+      },
+      "revId": "07ebcad632b0dd7351230f4f3243f98241f8a5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
