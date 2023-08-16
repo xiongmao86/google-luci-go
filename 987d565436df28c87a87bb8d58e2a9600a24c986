@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f103c3_aa01f787",
+        "filename": "common/api/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2023-08-16T17:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a5a05bd_6f66e3fd",
+      "range": {
+        "startLine": 1140,
+        "startChar": 13,
+        "endLine": 1140,
+        "endChar": 16
+      },
+      "revId": "987d565436df28c87a87bb8d58e2a9600a24c986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "906b2652_c637e377",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-16T17:54:54Z",
       "side": 1,
       "message": "why?",
+      "range": {
+        "startLine": 1142,
+        "startChar": 0,
+        "endLine": 1144,
+        "endChar": 3
+      },
+      "revId": "987d565436df28c87a87bb8d58e2a9600a24c986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53b2daa_803ebcb9",
+        "filename": "common/api/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2023-08-16T17:56:07Z",
+      "side": 1,
+      "message": "Oops, added this temporarily but forgot to delete.",
+      "parentUuid": "906b2652_c637e377",
       "range": {
         "startLine": 1142,
         "startChar": 0,
