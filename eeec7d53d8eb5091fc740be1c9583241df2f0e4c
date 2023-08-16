@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b21622_15384b51",
+        "filename": "common/proto/googleapis/import.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T19:25:43Z",
+      "side": 0,
+      "message": "removed depth 1 because it was causing rebase issues. Since it is fetching into a temp dir that will get removed after, I see no harm in fetching without a depth limit.",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "eeec7d53d8eb5091fc740be1c9583241df2f0e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
