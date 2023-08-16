@@ -37,6 +37,116 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98a46aab_a4f8bad6",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T07:09:51Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/model/build.go;l\u003d49-51",
+      "parentUuid": "0ecab227_bd5d6cf8",
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008ee089_607060fd",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T07:09:51Z",
+      "side": 1,
+      "message": "AFAICT, this change is to make *srvquota.Application mockable. It\u0027s actually quite fast and easy to run a mockup Redis server.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/integration_test.go;l\u003d49-78\n\nIf I run `go test` it, it takes 0.094s to finish the test. I\u0027d suggest using the same code, and write tests such that the intended value of srvquotapb.Policy{} is stored in the Redis server, after getRunQuotaPolicies() transforms a given run-quota config into the srvquota.\n\nThen, this interface isn\u0027t necessary.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a198b9ae_7d170a4f",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T07:09:51Z",
+      "side": 1,
+      "message": "The default should be same as `limit`. In cv run quota model, we are using luci-quota to track # of available resources for a given user. For example, the current balance represents how many runs a given user can start more.\n\nFor example, googlers are allowed to run at most 10 runs in parallel. Then,\n- limit: 10\n- default: 10",
+      "range": {
+        "startLine": 86,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64884631_1e8a5d15",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T07:09:51Z",
+      "side": 1,
+      "message": "Although the maximum life duration is 2d, it is not necessarily the maximum life duration of a CV run.\n- Buildbucket could have an outage, which can linger the lifetime of a CV run longer, if it cannot receive notifications of tryjob completions.\n- CV could have an outage such that it cannot process run completion events.\nWe have had major CV outages such that it causes a huge backlog run and cl events accumulated in the queue.\n- Let\u0027s say that a build timed out when its age became 2 days old. It will still take time for the timeout event to be populated from BB to CV, and CV processes the event.\n\nI\u0027d double this duration to be safe.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f0bdb4_bf028f89",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T07:09:51Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/config.proto;l\u003d809-815\n\nIt\u0027s one-of relation, and the value should be \u003e 0 always.\nIn other words, `value` is either unspecified or \u003e 0.\nYou can simply assume that the input config is valid, and use `value` unconditionally.\n\ni.e.,\n```\ndefaultRunLimit \u003d defaultRunLimit.GetMaxActive().GetValue()\n```",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 4
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd09e178_d426edad",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 12
@@ -48,6 +158,47 @@
       "writtenOn": "2023-08-16T05:44:49Z",
       "side": 1,
       "message": "When `UserLimitDefault` is not set, should I assume it is unlimited?",
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc4b74a_8f34f0f0",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T07:09:51Z",
+      "side": 1,
+      "message": "Yes, kinda. Without policy, no quota limit will be enforced.\nHowever, `no quota policy` !\u003d `having an unlimited quota policy`\n\nIf there is no policy applicable for a given user,\n- no quota limit will be enforced\n- no quota usage will be tracked\n- no account entries will be created in Redis.\n\nIf an unlimited quota policy is applicable for a given user,\n- yes, an account entry will be created for the user in Redis\n- yes, the user\u0027s quota usage will be tracked in Redis\n- no, the quota limit won\u0027t be enforced, as there is no limit.\n\nQuota is not only to enforce limits, but also enable trackability. Even if there is no limit, tracking the usage can still create values. One day (the sooner the better), we will make it necessary to specify UserLimitDefault in CV\u0027s project config. If the default should be unlimited, project owners will have to set `UserLimitDefault` with a policy that has `unlimited \u003d\u003d true`, instead of not specifying `UserLimitDefault`.",
+      "parentUuid": "dd09e178_d426edad",
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada38aa2_db4b925b",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T07:09:51Z",
+      "side": 1,
+      "message": "This test isn\u0027t really testing much of the codes added in this CL. It basically checks if the mocked version of LoadPoliciesAuto() received the given input. It doesn\u0027t check any of the logic in getRunQuotaPolicies(), which seems to be the core business logic added in this CL.\n\nCan you rewrite this test to cover various cases? For example, the test input data between L38 and L125 do not even result in different business logic being executed. Hence, I wouldn\u0027t consider those various, different input values increase the test coverage.\n\nTo make the test data meaningful, there should be separate conveys() for each of the input combination and the expected output. However, this test simply checks if LoadPoliciesAuto() received the input data as original\n\nPlease write tests for validating the logic in getRunQuotaPolicies()",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 134,
+        "endChar": 61
+      },
       "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
