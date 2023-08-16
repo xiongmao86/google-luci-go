@@ -23,6 +23,30 @@
       },
       "revId": "8d1c221e990810c4a6b403bb2fb6650ba5942b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf81269_22e561f9",
+        "filename": "common/api/gerrit/gerrit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2023-08-16T16:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ba672a_cea3f155",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 0
+      },
+      "revId": "8d1c221e990810c4a6b403bb2fb6650ba5942b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
