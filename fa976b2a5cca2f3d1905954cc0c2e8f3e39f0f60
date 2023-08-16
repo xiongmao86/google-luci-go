@@ -33,6 +33,24 @@
       "message": "oooh I like this... though I think if this is a `go run \u003ccheck.go\u003e` it should be able to use `runtime` to directly understand what the go.mod version is?",
       "revId": "fa976b2a5cca2f3d1905954cc0c2e8f3e39f0f60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24eb427b_ddac48a5",
+        "filename": "scripts/check_googleapis_in_sync.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T15:43:48Z",
+      "side": 1,
+      "message": "I\u0027ll merge this so it \"works\" but you\u0027re right, a go version of this would be natural and would avoid this ugly parsing 😮\n\nWill iterate on this.",
+      "parentUuid": "4c546989_5d28ea07",
+      "revId": "fa976b2a5cca2f3d1905954cc0c2e8f3e39f0f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
