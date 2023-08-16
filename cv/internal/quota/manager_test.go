@@ -15,15 +15,236 @@
 package quota
 
 import (
+	"context"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
+	"go.chromium.org/luci/cv/internal/cvtesting"
+	"go.chromium.org/luci/server/quota/quotapb"
+	"google.golang.org/protobuf/types/known/durationpb"
 )
 
 func TestManager(t *testing.T) {
 	t.Parallel()
 
 	Convey("Manager", t, func() {
-		_ = NewManager()
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp(t)
+		defer cancel()
+
+		const lProject = "chromium"
+		prjcfgtest.Create(ctx, lProject, &cfgpb.Config{
+			ConfigGroups: []*cfgpb.ConfigGroup{
+				{
+					Name: "chromium",
+					UserLimits: []*cfgpb.UserLimit{
+						{
+							Name:       "chromies-limit",
+							Principals: []string{"chromies", "chrome-infra"},
+							Run: &cfgpb.UserLimit_Run{
+								MaxActive: &cfgpb.UserLimit_Limit{
+									Limit: &cfgpb.UserLimit_Limit_Value{
+										Value: 10,
+									},
+								},
+							},
+						},
+						{
+							Name:       "googlers-limit",
+							Principals: []string{"googlers"},
+							Run: &cfgpb.UserLimit_Run{
+								MaxActive: &cfgpb.UserLimit_Limit{
+									Limit: &cfgpb.UserLimit_Limit_Value{
+										Value: 5,
+									},
+								},
+							},
+						},
+						{
+							Name:       "partners-limit",
+							Principals: []string{"partners"},
+							Run: &cfgpb.UserLimit_Run{
+								MaxActive: &cfgpb.UserLimit_Limit{
+									Limit: &cfgpb.UserLimit_Limit_Value{
+										Value: 4,
+									},
+								},
+							},
+						},
+					},
+					UserLimitDefault: &cfgpb.UserLimit{
+						Run: &cfgpb.UserLimit_Run{
+							MaxActive: &cfgpb.UserLimit_Limit{
+								Limit: &cfgpb.UserLimit_Limit_Value{
+									Value: 2,
+								},
+							},
+						},
+					},
+				},
+				{
+					Name: "cros",
+					UserLimits: []*cfgpb.UserLimit{
+						{
+							Name:       "chromies-limit",
+							Principals: []string{"chromies", "chrome-infra"},
+							Run: &cfgpb.UserLimit_Run{
+								MaxActive: &cfgpb.UserLimit_Limit{
+									Limit: &cfgpb.UserLimit_Limit_Unlimited{
+										Unlimited: true,
+									},
+								},
+							},
+						},
+						{
+							Name:       "googlers-limit",
+							Principals: []string{"googlers"},
+							Run: &cfgpb.UserLimit_Run{
+								MaxActive: &cfgpb.UserLimit_Limit{
+									Limit: &cfgpb.UserLimit_Limit_Value{
+										Value: 12,
+									},
+								},
+							},
+						},
+						{
+							Name:       "partners-limit",
+							Principals: []string{"partners"},
+							Run: &cfgpb.UserLimit_Run{
+								MaxActive: &cfgpb.UserLimit_Limit{
+									Limit: &cfgpb.UserLimit_Limit_Value{
+										Value: 10,
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		})
+
+		mockQuota := &mockSrvQuota{}
+		qm := &Manager{qapp: mockQuota}
+
+		Convey("WritePolicy() writes all quota policies to luci/quota", func() {
+			err := qm.WritePolicy(ctx, lProject)
+			So(err, ShouldBeNil)
+			So(mockQuota.policies, ShouldEqual, &quotapb.PolicyConfig{
+				Policies: []*quotapb.PolicyConfig_Entry{
+					{
+						Key: &quotapb.PolicyKey{
+							Namespace:    "chromium",
+							Name:         "chromium|chromies-limit",
+							ResourceType: runResource,
+						},
+						Policy: &quotapb.Policy{
+							Default: 0,
+							Limit:   10,
+							Lifetime: &durationpb.Duration{
+								Seconds: accountLifeTimeSeconds,
+							},
+						},
+					},
+					{
+						Key: &quotapb.PolicyKey{
+							Namespace:    "chromium",
+							Name:         "chromium|googlers-limit",
+							ResourceType: runResource,
+						},
+						Policy: &quotapb.Policy{
+							Default: 0,
+							Limit:   5,
+							Lifetime: &durationpb.Duration{
+								Seconds: accountLifeTimeSeconds,
+							},
+						},
+					},
+					{
+						Key: &quotapb.PolicyKey{
+							Namespace:    "chromium",
+							Name:         "chromium|partners-limit",
+							ResourceType: runResource,
+						},
+						Policy: &quotapb.Policy{
+							Default: 0,
+							Limit:   4,
+							Lifetime: &durationpb.Duration{
+								Seconds: accountLifeTimeSeconds,
+							},
+						},
+					},
+					{
+						Key: &quotapb.PolicyKey{
+							Namespace:    "chromium",
+							Name:         "chromium|default",
+							ResourceType: runResource,
+						},
+						Policy: &quotapb.Policy{
+							Default: 0,
+							Limit:   2,
+							Lifetime: &durationpb.Duration{
+								Seconds: accountLifeTimeSeconds,
+							},
+						},
+					},
+					{
+						Key: &quotapb.PolicyKey{
+							Namespace:    "chromium",
+							Name:         "cros|chromies-limit",
+							ResourceType: runResource,
+						},
+						Policy: &quotapb.Policy{
+							Default: 0,
+							Limit:   0,
+							Lifetime: &durationpb.Duration{
+								Seconds: accountLifeTimeSeconds,
+							},
+						},
+					},
+					{
+						Key: &quotapb.PolicyKey{
+							Namespace:    "chromium",
+							Name:         "cros|googlers-limit",
+							ResourceType: runResource,
+						},
+						Policy: &quotapb.Policy{
+							Default: 0,
+							Limit:   12,
+							Lifetime: &durationpb.Duration{
+								Seconds: accountLifeTimeSeconds,
+							},
+						},
+					},
+					{
+						Key: &quotapb.PolicyKey{
+							Namespace:    "chromium",
+							Name:         "cros|partners-limit",
+							ResourceType: runResource,
+						},
+						Policy: &quotapb.Policy{
+							Default: 0,
+							Limit:   10,
+							Lifetime: &durationpb.Duration{
+								Seconds: accountLifeTimeSeconds,
+							},
+						},
+					},
+				},
+			})
+		})
+
 	})
+}
+
+type mockSrvQuota struct {
+	realm    string
+	policies *quotapb.PolicyConfig
+}
+
+func (srvquota *mockSrvQuota) LoadPoliciesAuto(ctx context.Context, realm string, cfg *quotapb.PolicyConfig) (*quotapb.PolicyConfigID, error) {
+	srvquota.realm = realm
+	srvquota.policies = cfg
+	return nil, nil
 }
