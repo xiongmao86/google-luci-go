@@ -34,6 +34,208 @@
       "parentUuid": "c0db6b8a_8de33335",
       "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1f7dde_6d4591cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T22:44:22Z",
+      "side": 1,
+      "message": "😊 \n\nOk then. Can I nitpick a bit at least?",
+      "parentUuid": "703e9be3_1ab6c7f4",
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad833fa8_0b9f0b8b",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T22:44:22Z",
+      "side": 1,
+      "message": "deleted",
+      "range": {
+        "startLine": 18,
+        "startChar": 64,
+        "endLine": 18,
+        "endChar": 71
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b6b0b3_9110f6f3",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T22:44:22Z",
+      "side": 1,
+      "message": "deletes",
+      "range": {
+        "startLine": 56,
+        "startChar": 69,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a29589_52c43f7e",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T22:44:22Z",
+      "side": 1,
+      "message": "deletion",
+      "range": {
+        "startLine": 167,
+        "startChar": 42,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a6e45d_7de27f9d",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T22:44:22Z",
+      "side": 1,
+      "message": "deleted",
+      "range": {
+        "startLine": 169,
+        "startChar": 45,
+        "endLine": 169,
+        "endChar": 52
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204015be_95b08b30",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T22:44:22Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 170,
+        "startChar": 32,
+        "endLine": 170,
+        "endChar": 38
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16a36aa_6b886c95",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T22:44:22Z",
+      "side": 1,
+      "message": "this is useless now",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 12
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d29af47_005853e5",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T22:44:22Z",
+      "side": 1,
+      "message": "one more \" \" to align %ds",
+      "range": {
+        "startLine": 244,
+        "startChar": 57,
+        "endLine": 244,
+        "endChar": 62
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0fd105_d630bd5b",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T22:44:22Z",
+      "side": 1,
+      "message": "Datastore supports batch deletion (up to 250 keys at once IIRC), which will probably speed this whole thing 10x. But this is a bigger change.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 1
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
