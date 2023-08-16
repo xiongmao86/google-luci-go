@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "834d4946_1f96e423",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T19:23:48Z",
+      "side": 1,
+      "message": "I see. Even in unit tests, we use testclasses for most GCP services and LUCI server modules that are delcared in luci-go/server/* and luci-go/common/*.\n- TQ\n- datastore\n- pubsub\n- metrics\n- etc.\n\nFor example, many of the existing CV unit tests run a business logic, and uses datastore API to fetch and check if the stored output matches with the expected outcome. If you are going to mock server/quota for Apply.Op() as well, then you would have to mock the business logic implemented in the server quota\u0027s Redis script.\n\nSo..I think it\u0027s reasonable to use the Redis testclass in unit tests to ensure that a given business logic resulted in the expected output produced in Redis backend, just like we do for datastore.",
+      "parentUuid": "dffaafc1_ad3fdf88",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a198b9ae_7d170a4f",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 12
@@ -196,6 +220,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1933b8d7_b90166ac",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T19:23:48Z",
+      "side": 1,
+      "message": "\u003e So there are cases where the lifetime can be \u003e 2days?\n\nDo you mean Build lifetime? Yes, it can be \u003e 2d. Buildbucket doesn\u0027t guarantee that it will terminate a build at the exact moment that a build age becomes 2d0h0m0s. It just that Buildbucket has a cron to periodically scans and terminates builds of which lifetime is \u003e\u003d 2d.\n\nAccount lifetime should be longer than the maximum build lifetime, so that the account would still persist when CV processes build completion events from timed out builds.",
+      "parentUuid": "0c37ae59_d37169d7",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2f0bdb4_bf028f89",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 12
@@ -231,6 +279,30 @@
       "side": 1,
       "message": "What would I get when the value is unspecified?",
       "parentUuid": "d2f0bdb4_bf028f89",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 4
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31af4f21_13cf0090",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T19:23:48Z",
+      "side": 1,
+      "message": "0 for numeric types - https://protobuf.dev/programming-guides/proto3/#default",
+      "parentUuid": "a8fad3d9_d8b0c53b",
       "range": {
         "startLine": 114,
         "startChar": 3,
@@ -331,6 +403,30 @@
       "side": 1,
       "message": "If you look at `WritePolicy()`\u0027s source, it uses `getRunQuotaPolicies()` to generate those structs. So, in a way, it is technically testing `getRunQuotaPolicies`. I didn\u0027t want to write direct test cases for unexposed APIs.\n\n\u003e It doesn\u0027t check any of the logic in getRunQuotaPolicies()\n\nWhy do you think that?\n\n\u003e To make the test data meaningful, there should be separate conveys() for each of the input combination\n\nThis test just ensures `WritePolicy()` can handle all these cases together. `WritePolicy()`, by design, is supposed to process multiple policies together.",
       "parentUuid": "ada38aa2_db4b925b",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 134,
+        "endChar": 61
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ca9db2_e343cbde",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-16T19:23:48Z",
+      "side": 1,
+      "message": "idateoops; sorry; I misread manager.go:L164 as a callback.\n\nIt looks to me that each of the sample policy configs cover different test cases. Maybe, it\u0027d be easier to follow the test codes if there are more conveys(). For example,\n\n```\nConvey(\"with no policy config\", func() {\n    // should be noop.\n})\n\nConvey(\"with policy configs\", func() {\n    Convey(\"no Run limits\", func() {\n        // should be noop\n    })\n    Convey(\"UserDefaultLimit and UserLimits\", func() {\n        // should produce the expected outcome.\n    })\n    \n    Convey(\"UserLimts only\", func() {\n        // same\n    })\n    \n    Convey(\"UserDefaultLimit only\", func() {\n        // same\n    })\n})\n```\n\nHowever, with the current code, I need to read the sample values and the expected output to understand what\u0027s the test case a given sample config aims to cover.",
+      "parentUuid": "b72f0456_75b65887",
       "range": {
         "startLine": 132,
         "startChar": 3,
