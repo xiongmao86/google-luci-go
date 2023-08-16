@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "756a72a865782d1b3e8deb8e42572129e166c96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d5a8a9_150fcea0",
+        "filename": "buildbucket/protoutil/build_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T17:32:35Z",
+      "side": 1,
+      "message": "is this mix of markdown + HTML ok?",
+      "range": {
+        "startLine": 163,
+        "startChar": 37,
+        "endLine": 163,
+        "endChar": 69
+      },
+      "revId": "756a72a865782d1b3e8deb8e42572129e166c96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
