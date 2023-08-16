@@ -22,6 +22,30 @@
       },
       "revId": "19be7743e3ffa338ed544b184f8f01c20caa95b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50583c4_253ecfe2",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T15:04:49Z",
+      "side": 1,
+      "message": "yeah but `opts` is a an input on the [go proto binding](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/backend.pb.go;l\u003d1362), so it needs to be included when defining `FetchTasks` on the `BackendClient`, but doesn\u0027t have to be used when calling the underlying client (but it can be sent to the underlying client).",
+      "parentUuid": "bf30fd85_88aa3602",
+      "range": {
+        "startLine": 152,
+        "startChar": 87,
+        "endLine": 152,
+        "endChar": 91
+      },
+      "revId": "19be7743e3ffa338ed544b184f8f01c20caa95b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
