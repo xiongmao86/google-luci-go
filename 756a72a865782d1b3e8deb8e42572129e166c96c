@@ -39,6 +39,30 @@
       },
       "revId": "756a72a865782d1b3e8deb8e42572129e166c96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d16379_c283aa7d",
+        "filename": "buildbucket/protoutil/build_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-16T17:34:01Z",
+      "side": 1,
+      "message": "I think it\u0027s ok (maybe a little ugly...).",
+      "parentUuid": "a8d5a8a9_150fcea0",
+      "range": {
+        "startLine": 163,
+        "startChar": 37,
+        "endLine": 163,
+        "endChar": 69
+      },
+      "revId": "756a72a865782d1b3e8deb8e42572129e166c96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
