@@ -21,8 +21,11 @@ import (
 
 	"go.chromium.org/luci/bisection/internal/lucianalysis"
 	"go.chromium.org/luci/bisection/model"
+	"go.chromium.org/luci/bisection/rerun"
 	"go.chromium.org/luci/bisection/testfailureanalysis/bisection/analysis"
+	"go.chromium.org/luci/bisection/util"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -50,6 +53,48 @@ func (b *Bisector) Prepare(ctx context.Context, tfa *model.TestFailureAnalysis) 
 	}
 
 	return nil
+}
+
+func (b *Bisector) TriggerRerun(ctx context.Context, tfa *model.TestFailureAnalysis, tfs []*model.TestFailure, gitilesCommit *bbpb.GitilesCommit) (*bbpb.Build, error) {
+	builder, err := util.GetTestRerunBuilder(tfa.Project)
+	if err != nil {
+		return nil, errors.Annotate(err, "get test rerun builder").Err()
+	}
+
+	extraProperties := getExtraProperties(tfs)
+	if err != nil {
+		return nil, errors.Annotate(err, "get extra properties").Err()
+	}
+
+	options := &rerun.Options{
+		Builder:         builder,
+		GitilesCommit:   gitilesCommit,
+		Priority:        tfa.Priority,
+		SampleBuildID:   tfa.FailedBuildID,
+		ExtraProperties: extraProperties,
+	}
+
+	build, err := rerun.TriggerRerun(ctx, options)
+	if err != nil {
+		return nil, errors.Annotate(err, "trigger rerun").Err()
+	}
+
+	return build, nil
+}
+
+func getExtraProperties(tfs []*model.TestFailure) map[string]any {
+	// This may change depending on what the recipe needs.
+	var tests_to_run []map[string]string
+	for _, tf := range tfs {
+		tests_to_run = append(tests_to_run, map[string]string{
+			"test_suite": tf.TestSuiteName,
+			"test_name":  tf.TestName,
+			"test_id":    tf.TestID,
+		})
+	}
+	return map[string]any{
+		"tests_to_run": tests_to_run,
+	}
 }
 
 // populateTestSuiteName set the correct TestSuiteName for TestFailures.

@@ -168,6 +168,7 @@ type TestFailureAnalysisCreationOption struct {
 	TestFailure     *model.TestFailure
 	StartCommitHash string
 	EndCommitHash   string
+	FailedBuildID   int64
 }
 
 func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisCreationOption) *model.TestFailureAnalysis {
@@ -176,6 +177,7 @@ func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisC
 	var tfKey *datastore.Key = nil
 	startCommitHash := ""
 	endCommitHash := ""
+	failedBuildID := int64(8000)
 
 	if option != nil {
 		if option.ID != 0 {
@@ -193,6 +195,9 @@ func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisC
 		if option.EndCommitHash != "" {
 			endCommitHash = option.EndCommitHash
 		}
+		if option.FailedBuildID != 0 {
+			failedBuildID = option.FailedBuildID
+		}
 	}
 
 	tfa := &model.TestFailureAnalysis{
@@ -201,6 +206,7 @@ func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisC
 		TestFailure:     tfKey,
 		StartCommitHash: startCommitHash,
 		EndCommitHash:   endCommitHash,
+		FailedBuildID:   failedBuildID,
 	}
 	So(datastore.Put(ctx, tfa), ShouldBeNil)
 	datastore.GetTestable(ctx).CatchupIndexes()
