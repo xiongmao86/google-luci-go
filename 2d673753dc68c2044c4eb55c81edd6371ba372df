@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0db6b8a_8de33335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T20:10:38Z",
+      "side": 1,
+      "message": "I think counting will be significantly faster via .Count() query, i.e. need a completely different code path for the dry run. But this depends on how many entities are there to delete.",
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
