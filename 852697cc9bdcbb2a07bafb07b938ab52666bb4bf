@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71556350_cee0578b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-16T17:28:45Z",
+      "side": 1,
+      "message": "Addressed Chan\u0027s minor comments. PTAL ;)",
+      "revId": "852697cc9bdcbb2a07bafb07b938ab52666bb4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

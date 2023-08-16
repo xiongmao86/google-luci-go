@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac49bce_ca753be2",
+        "filename": "led/job/kitchen_support.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-16T17:28:45Z",
+      "side": 1,
+      "message": "synced offline. Create new method FromSwarmingV2 instead of playing with dependencies.",
+      "parentUuid": "791042a4_57dc1732",
+      "revId": "18f1308b23c80f2d9eecb945603777c6f2ca4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c07b89fb_3b383d56",

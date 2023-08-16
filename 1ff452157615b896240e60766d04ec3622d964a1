@@ -16,6 +16,24 @@
       "message": "Is this deletion intentional?",
       "revId": "1ff452157615b896240e60766d04ec3622d964a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51317b91_2913b1b0",
+        "filename": "led/job/job_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-16T17:28:45Z",
+      "side": 0,
+      "message": "Yes. Close() is dropped because the new fixture is not a *file type. ReadFile() reads the whole file and return the its content in []byte. There is no Close() method for []byte  \n\nhttps://pkg.go.dev/os#ReadFile\nhttps://pkg.go.dev/os#Open",
+      "parentUuid": "6ccdbe00_b177113f",
+      "revId": "1ff452157615b896240e60766d04ec3622d964a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
