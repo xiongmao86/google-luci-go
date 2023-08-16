@@ -565,3 +565,17 @@ func (tfb *TestFailureBundle) All() []*TestFailure {
 	}
 	return append(tfb.otherTestFailures, tfb.primaryFailure)
 }
+
+// All return all non-diverged test failures for the bundle.
+func (tfb *TestFailureBundle) NonDiverged() []*TestFailure {
+	result := []*TestFailure{}
+	if tfb.primaryFailure != nil {
+		result = append(result, tfb.primaryFailure)
+	}
+	for _, other := range tfb.otherTestFailures {
+		if !other.IsDiverged {
+			result = append(result, other)
+		}
+	}
+	return result
+}

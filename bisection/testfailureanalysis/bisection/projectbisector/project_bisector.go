@@ -20,9 +20,12 @@ import (
 	"context"
 
 	"go.chromium.org/luci/bisection/model"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 )
 
 type ProjectBisector interface {
 	// Prepares data for bisection. This may involve populating models with data.
 	Prepare(ctx context.Context, tfa *model.TestFailureAnalysis) error
+	// TriggerRerun triggers a rerun build bucket build on a specific commit.
+	TriggerRerun(ctx context.Context, tfa *model.TestFailureAnalysis, commitHash string) (*bbpb.Build, error)
 }

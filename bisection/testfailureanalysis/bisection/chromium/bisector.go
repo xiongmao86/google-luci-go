@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/bisection/testfailureanalysis/bisection/analysis"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -50,6 +51,15 @@ func (b *Bisector) Prepare(ctx context.Context, tfa *model.TestFailureAnalysis) 
 	}
 
 	return nil
+}
+
+func (b *Bisector) TriggerRerun(ctx context.Context, tfa *model.TestFailureAnalysis, commitHash string) (*bbpb.Build, error) {
+	// tfs, err := datastoreutil.GetTestFailureBundle(ctx, tfa)
+	// if err != nil {
+	// 	return nil, errors.Annotate(err, "get test failure bundle").Err()
+	// }
+
+	return nil, nil
 }
 
 // populateTestSuiteName set the correct TestSuiteName for TestFailures.

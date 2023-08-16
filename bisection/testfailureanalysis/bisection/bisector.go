@@ -180,11 +180,14 @@ func Run(ctx context.Context, analysisID int64, luciAnalysis analysis.AnalysisCl
 	// For now, hard-code it to run bisection.
 	// TODO (nqmtuan): Tune it when we have information about bot availability.
 	maxRerun := 1 // bisection
-	_, err = snapshot.FindNextCommitsToRun(maxRerun)
+	commitHashes, err := snapshot.FindNextCommitsToRun(maxRerun)
 	if err != nil {
 		return errors.Annotate(err, "find next commits to run").Err()
 	}
 
+	for _, commitHash := range commitHashes {
+		projectBisector.TriggerRerun(ctx, tfa, commitHash)
+	}
 	return nil
 }
 
