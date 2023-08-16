@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ba672a_cea3f155",
+        "filename": "common/api/gerrit/gerrit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T16:22:02Z",
+      "side": 1,
+      "message": "\u003e ST1021: comment on exported type Replacement should be of the form \"Replacement ...\" (with optional leading article)\n\nPlease fix.",
+      "parentUuid": "c8d1523b_c95d5603",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 0
+      },
+      "revId": "8d1c221e990810c4a6b403bb2fb6650ba5942b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
