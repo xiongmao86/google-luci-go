@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6295cc_7d99f171",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T23:48:35Z",
+      "side": 1,
+      "message": "as I mentioned in the another CL, to smooth the process of renaming cron.yaml entry, need to have both \"report-bots\" and \"report-rbe-bots\" for now, both calling reportBots(...).",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 4
+      },
+      "revId": "c50405707c544ff5ff95894c5cb2cbdbc63c43d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c449309_a980cfdb",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T23:48:35Z",
+      "side": 1,
+      "message": "nit: luci-go repo generally uses \"//\" style of comments, even for multiple lines",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "c50405707c544ff5ff95894c5cb2cbdbc63c43d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a36d15_85202b59",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T23:48:35Z",
+      "side": 1,
+      "message": "nit: make multiline for better readbility. Can also make a set out of them to avoid scanning\n\n```\nvar ignoredDimensions \u003d stringset.NewFromSlice(\n  \"android_devices\",\n  \"caches\",\n  ...\n)\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 13
+      },
+      "revId": "c50405707c544ff5ff95894c5cb2cbdbc63c43d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872aa5e3_31616564",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T23:48:35Z",
+      "side": 1,
+      "message": "when using stringset: `ignoredDimensions.Has(k1)`",
+      "range": {
+        "startLine": 251,
+        "startChar": 5,
+        "endLine": 251,
+        "endChar": 17
+      },
+      "revId": "c50405707c544ff5ff95894c5cb2cbdbc63c43d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae1ead5_50e36543",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-16T23:48:35Z",
+      "side": 1,
+      "message": "This is hard to understand (at least to me) and I think it does a lot of unnecessary scanning, resulting in O(N^2) overall performance (which may matter when we are visiting 50K bots, with N\u003d20 dimensions each).\n\nConsider instead something like this:\n\n```\nstart :\u003d 0\nwhile start \u003c len(dimensions) {\n  // Find all dimensions with the same key.\n  key :\u003d strings.SplitN(dimensions[start], \":\")[0]\n  pfx :\u003d key + \":\"\n  end :\u003d start + 1\n  while end \u003c len(dimensions) \u0026\u0026 strings.HasPrefix(dimensions[end], pfx) {\n    end +\u003d 1\n  }\n  // At this point dimensions[start:end] all have the same key. \n  // Pick the longest dimension.\n  if !ignoredDimensions.Has(key) {\n    longest :\u003d \"\"\n    for i :\u003d start; i \u003c end; i++ {\n      if len(dimensions[i]) \u003e len(longest) {\n        longest :\u003d dimensions[i]\n      }\n    } \n    pairs \u003d append(pairs, longest)\n  }\n  start \u003d end\n}\n```",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 3
+      },
+      "revId": "c50405707c544ff5ff95894c5cb2cbdbc63c43d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
