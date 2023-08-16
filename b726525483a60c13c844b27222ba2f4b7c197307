@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dffaafc1_ad3fdf88",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-16T18:02:51Z",
+      "side": 1,
+      "message": "\u003e  It\u0027s actually quite fast and easy to run a mockup Redis server.\n\nIt\u0027s not about the eaze of testing why I decided to mock server/quota. This helps me isolate and unit test quota/manager\u0027s API without bothering to test server/quota again. If you feel we need integration tests and not unit test, I will update this.",
+      "parentUuid": "008ee089_607060fd",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a198b9ae_7d170a4f",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 12
@@ -89,6 +113,30 @@
       "writtenOn": "2023-08-16T07:09:51Z",
       "side": 1,
       "message": "The default should be same as `limit`. In cv run quota model, we are using luci-quota to track # of available resources for a given user. For example, the current balance represents how many runs a given user can start more.\n\nFor example, googlers are allowed to run at most 10 runs in parallel. Then,\n- limit: 10\n- default: 10",
+      "range": {
+        "startLine": 86,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601e0a58_46fa8af1",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-16T18:02:51Z",
+      "side": 1,
+      "message": "That makes sense. I misunderstood balance to move in the other direction and get added for every run. I will fix this.",
+      "parentUuid": "a198b9ae_7d170a4f",
       "range": {
         "startLine": 86,
         "startChar": 12,
@@ -124,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c37ae59_d37169d7",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-16T18:02:51Z",
+      "side": 1,
+      "message": "\u003e I\u0027d double this duration to be safe.\n\nSo there are cases where the lifetime can be \u003e 2days?",
+      "parentUuid": "64884631_1e8a5d15",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2f0bdb4_bf028f89",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 12
@@ -135,6 +207,30 @@
       "writtenOn": "2023-08-16T07:09:51Z",
       "side": 1,
       "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/config.proto;l\u003d809-815\n\nIt\u0027s one-of relation, and the value should be \u003e 0 always.\nIn other words, `value` is either unspecified or \u003e 0.\nYou can simply assume that the input config is valid, and use `value` unconditionally.\n\ni.e.,\n```\ndefaultRunLimit \u003d defaultRunLimit.GetMaxActive().GetValue()\n```",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 4
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8fad3d9_d8b0c53b",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-16T18:02:51Z",
+      "side": 1,
+      "message": "What would I get when the value is unspecified?",
+      "parentUuid": "d2f0bdb4_bf028f89",
       "range": {
         "startLine": 114,
         "startChar": 3,
@@ -180,6 +276,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e163f29_0c7b977a",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-16T18:02:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bfc4b74a_8f34f0f0",
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ada38aa2_db4b925b",
@@ -193,6 +307,30 @@
       "writtenOn": "2023-08-16T07:09:51Z",
       "side": 1,
       "message": "This test isn\u0027t really testing much of the codes added in this CL. It basically checks if the mocked version of LoadPoliciesAuto() received the given input. It doesn\u0027t check any of the logic in getRunQuotaPolicies(), which seems to be the core business logic added in this CL.\n\nCan you rewrite this test to cover various cases? For example, the test input data between L38 and L125 do not even result in different business logic being executed. Hence, I wouldn\u0027t consider those various, different input values increase the test coverage.\n\nTo make the test data meaningful, there should be separate conveys() for each of the input combination and the expected output. However, this test simply checks if LoadPoliciesAuto() received the input data as original\n\nPlease write tests for validating the logic in getRunQuotaPolicies()",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 134,
+        "endChar": 61
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72f0456_75b65887",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-16T18:02:51Z",
+      "side": 1,
+      "message": "If you look at `WritePolicy()`\u0027s source, it uses `getRunQuotaPolicies()` to generate those structs. So, in a way, it is technically testing `getRunQuotaPolicies`. I didn\u0027t want to write direct test cases for unexposed APIs.\n\n\u003e It doesn\u0027t check any of the logic in getRunQuotaPolicies()\n\nWhy do you think that?\n\n\u003e To make the test data meaningful, there should be separate conveys() for each of the input combination\n\nThis test just ensures `WritePolicy()` can handle all these cases together. `WritePolicy()`, by design, is supposed to process multiple policies together.",
+      "parentUuid": "ada38aa2_db4b925b",
       "range": {
         "startLine": 132,
         "startChar": 3,
