@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d61d38_a448a32e",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-16T05:44:49Z",
+      "side": 1,
+      "message": "Do we have any use for `realm`. From the [doc](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/doc.go;l\u003d56-60;drc\u003da4ec95eed0f474bc2a0d6bbe187a5f4ea694dfc8), I don\u0027t see how it could be useful to us. Maybe write configName here?",
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ecab227_bd5d6cf8",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-16T05:44:49Z",
+      "side": 1,
+      "message": "I vaguely remember Scott mentioning 2 days being the max lifetime of a run. If there is already a const for this, I can remove this entry.",
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd09e178_d426edad",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-16T05:44:49Z",
+      "side": 1,
+      "message": "When `UserLimitDefault` is not set, should I assume it is unlimited?",
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
