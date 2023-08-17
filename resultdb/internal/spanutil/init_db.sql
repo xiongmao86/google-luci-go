@@ -130,7 +130,7 @@ CREATE TABLE Invocations (
 -- configured in the parent table will also take effect on the interleaved child
 -- tables (Artifacts, IncludedInvocations, TestExonerations, TestResults,
 -- TestResultCounts).
-  ROW DELETION POLICY (OLDER_THAN(CreateTime, INTERVAL 540 DAY));
+  ROW DELETION POLICY (OLDER_THAN(CreateTime, INTERVAL 510 DAY));
 
 -- Index of invocations by expiration time.
 -- Used by a cron job that periodically removes expired invocations.
