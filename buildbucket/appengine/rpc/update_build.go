@@ -104,7 +104,7 @@ func validateUpdate(ctx context.Context, req *pb.UpdateBuildRequest, bs *model.B
 			buildStatus = req.Build.Output.Status
 		case "build.output.status_details":
 		case "build.output.summary_html":
-			if err := validateSummaryMarkdown(req.Build.Output.GetSummaryHtml()); err != nil {
+			if err := validateSummaryMarkdown(req.Build.Output.GetSummaryMarkdown()); err != nil {
 				return errors.Annotate(err, "build.output.summary_html").Err()
 			}
 		case "build.output.properties":

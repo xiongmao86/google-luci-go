@@ -187,7 +187,7 @@ func TestValidateUpdate(t *testing.T) {
 	Convey("validate output.summary_html", t, func() {
 		req := &pb.UpdateBuildRequest{Build: &pb.Build{Id: 1}}
 		req.UpdateMask = &field_mask.FieldMask{Paths: []string{"build.output.summary_html"}}
-		req.Build.Output = &pb.Build_Output{SummaryHtml: strings.Repeat("☕", protoutil.SummaryMarkdownMaxLength)}
+		req.Build.Output = &pb.Build_Output{SummaryMarkdown: strings.Repeat("☕", protoutil.SummaryMarkdownMaxLength)}
 		So(validateUpdate(ctx, req, nil), ShouldErrLike, "too big to accept")
 	})
 
