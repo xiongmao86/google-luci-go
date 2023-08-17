@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab23cff_0ab05ea8",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-17T23:38:08Z",
+      "side": 1,
+      "message": "nit: keep it grouped with third party dependencies",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "b23479086d90d1b4e85a8339a803428de975d9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2add49e6_a8cf2226",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-17T23:38:08Z",
+      "side": 1,
+      "message": "I have a feeling we can cut on copy-pasta here by:\n1. Using a global variable instead of calling DefaultProtoMarshalOpts() all the time and propagating it everywhere. What\u0027s the point if it is same options in the end everywhere.\n2. Having a single generic wrapper implementation `type ProtoJSONAdapter[T proto.Message] struct` (or something like that) that implements MarshalJSON and UnmarshalJSON via protojson.",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "b23479086d90d1b4e85a8339a803428de975d9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063ef751_c6ac7f8a",
+        "filename": "client/cmd/swarming/swarmingimpl/trigger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-17T23:38:08Z",
+      "side": 1,
+      "message": "this is a weird flag value, we should not leak \"not specified\" via flags. If callers don\u0027t want specify it, they should just omit the flag.",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 16
+      },
+      "revId": "b23479086d90d1b4e85a8339a803428de975d9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f945364_637aa5d7",
+        "filename": "client/cmd/swarming/swarmingimpl/trigger_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-17T23:38:08Z",
+      "side": 1,
+      "message": "I believe this should work as is for lists of protos, e.g.\n\n```\nSo(listToStringListPairArray(input), ShouldResembleProto, expected)\n```",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 30
+      },
+      "revId": "b23479086d90d1b4e85a8339a803428de975d9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
