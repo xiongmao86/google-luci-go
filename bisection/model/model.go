@@ -455,10 +455,6 @@ type TestSingleRerun struct {
 	Type RerunBuildType `gae:"rerun_type"`
 	// Key to the TestFailureAnalysis of this SingleRerun
 	AnalysisKey *datastore.Key `gae:"analysis_key"`
-	// Time when the rerun was created in datastore.
-	// It may be (slightly) different from LuciBuild.create_time,
-	// which is when the build got created in buildbucket.
-	CreateTime time.Time `gae:"rerun_create_time"`
 	// Time when the rerun send the result to bisection from recipe.
 	ReportTime time.Time `gae:"report_time"`
 	// The dimensions of the rerun build.
@@ -564,4 +560,18 @@ func (tfb *TestFailureBundle) All() []*TestFailure {
 		return tfb.Others()
 	}
 	return append(tfb.otherTestFailures, tfb.primaryFailure)
+}
+
+// NonDiverged returns all non-diverged test failures for the bundle.
+func (tfb *TestFailureBundle) NonDiverged() []*TestFailure {
+	result := []*TestFailure{}
+	if tfb.primaryFailure != nil {
+		result = append(result, tfb.primaryFailure)
+	}
+	for _, other := range tfb.otherTestFailures {
+		if !other.IsDiverged {
+			result = append(result, other)
+		}
+	}
+	return result
 }
