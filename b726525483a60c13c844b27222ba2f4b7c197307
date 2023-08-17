@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8c46df_f0a36c6f",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-17T05:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98a46aab_a4f8bad6",
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "008ee089_607060fd",
@@ -126,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20f17047_b5c7dfec",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-17T05:54:20Z",
+      "side": 1,
+      "message": "\u003e mock the business logic implemented in the server quota\u0027s Redis script\n\nNot really, I just have to mock the behavior of `Apply.Op()`, i.e., what ti would return for some expected scenarios.\n\nThere are a couple advantages to mocking here over running an integrating redis:\n1. server/quota does not have an API to get all policies. Their integration tests rely on reading them [directly from redis](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/integration_test.go;l\u003d91;drc\u003da4ec95eed0f474bc2a0d6bbe187a5f4ea694dfc8). Us doing this would tightly couple our test cases to server/quota\u0027s internal implement, which I don\u0027t think is ideal. IMO, the difference between mocking datastore and server/quota is that datastore is a service, whereas server/quota is a library with its internal flows.\n\n2. With mocks, I get to check if these external library calls are done with the expected params. And it\u0027s less confusing to understand. Us checking how the policykey is formatted or how the data is written in redis is just unnecessary.\n\nI will update the test case anyway given I don\u0027t have a strong opinion and I\u0027m not familiar with CV testing standards.",
+      "parentUuid": "834d4946_1f96e423",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a198b9ae_7d170a4f",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 12
@@ -161,6 +203,30 @@
       "side": 1,
       "message": "That makes sense. I misunderstood balance to move in the other direction and get added for every run. I will fix this.",
       "parentUuid": "a198b9ae_7d170a4f",
+      "range": {
+        "startLine": 86,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeeeb346_81fc9e06",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-17T05:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "601e0a58_46fa8af1",
       "range": {
         "startLine": 86,
         "startChar": 12,
@@ -242,6 +308,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca6b113_7ed8c75b",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-17T05:54:20Z",
+      "side": 1,
+      "message": "Updated to 3 days. fwiw, the lifetime parameter removes the account from redis if its inactive for the timeline (iirc, it\u0027s implemented as redis\u0027s ttl). So, as long as we ping the account, we keep it (assuming nothing else goes wrong).",
+      "parentUuid": "1933b8d7_b90166ac",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f0bdb4_bf028f89",
@@ -303,6 +393,30 @@
       "side": 1,
       "message": "0 for numeric types - https://protobuf.dev/programming-guides/proto3/#default",
       "parentUuid": "a8fad3d9_d8b0c53b",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 4
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86819002_27b5c898",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-17T05:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31af4f21_13cf0090",
       "range": {
         "startLine": 114,
         "startChar": 3,
