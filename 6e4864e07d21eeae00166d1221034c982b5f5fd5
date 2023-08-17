@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6e4864e07d21eeae00166d1221034c982b5f5fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff525533_04bdda43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-17T14:49:03Z",
+      "side": 1,
+      "message": "we should also switch the summary in task too? https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/task.proto;l\u003d42",
+      "revId": "6e4864e07d21eeae00166d1221034c982b5f5fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
