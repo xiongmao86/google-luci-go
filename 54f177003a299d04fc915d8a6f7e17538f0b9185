@@ -39,6 +39,30 @@
       },
       "revId": "54f177003a299d04fc915d8a6f7e17538f0b9185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee70fca4_d5a5f06b",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-17T19:20:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb577011_f3e9c7e7",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "54f177003a299d04fc915d8a6f7e17538f0b9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
