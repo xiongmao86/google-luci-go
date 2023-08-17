@@ -201,7 +201,7 @@ func (c *collectRun) Parse(args *[]string) error {
 		}
 		// Modify args to contain all the task IDs.
 		for _, task := range input.Tasks {
-			*args = append(*args, task.TaskId)
+			*args = append(*args, task.Result.TaskId)
 		}
 	}
 	for _, arg := range *args {
