@@ -15,12 +15,16 @@
 package run
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"sort"
 	"strconv"
 
+	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
 )
 
 // runHeapKey facilitates heap-based merge of multiple consistently sorted
@@ -101,4 +105,20 @@ func min(i, j int) int {
 		return i
 	}
 	return j
+}
+
+// MCEDogfooderGroup is a CrIA group who signed up for dogfooding MCE.
+const MCEDogfooderGroup = "luci-cv-mice-dogfooders"
+
+// IsMCEDogfooder returns true if the user is an MCE dogfooder.
+//
+// TODO(ddoman): remove this function, once MCE dogfood is done.
+func IsMCEDogfooder(ctx context.Context, id identity.Identity) bool {
+	// if it fails to retrieve the authDB, then log the error and return false.
+	// this function will be removed, anyways.
+	ret, err := auth.GetState(ctx).DB().IsMember(ctx, id, []string{MCEDogfooderGroup})
+	if err != nil {
+		logging.Errorf(ctx, "IsMCEDogfooder: auth.IsMember: %s", err)
+	}
+	return ret
 }
