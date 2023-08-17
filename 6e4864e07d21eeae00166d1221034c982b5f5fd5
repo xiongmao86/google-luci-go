@@ -33,6 +33,52 @@
       "message": "we should also switch the summary in task too? https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/task.proto;l\u003d42",
       "revId": "6e4864e07d21eeae00166d1221034c982b5f5fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4763190a_3fcfe12b",
+        "filename": "buildbucket/appengine/rpc/update_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-17T14:50:43Z",
+      "side": 1,
+      "message": "summary_markdown",
+      "range": {
+        "startLine": 187,
+        "startChar": 25,
+        "endLine": 187,
+        "endChar": 37
+      },
+      "revId": "6e4864e07d21eeae00166d1221034c982b5f5fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ebd833_5baf91cd",
+        "filename": "buildbucket/appengine/rpc/update_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-17T14:50:43Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 189,
+        "startChar": 71,
+        "endLine": 189,
+        "endChar": 83
+      },
+      "revId": "6e4864e07d21eeae00166d1221034c982b5f5fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
