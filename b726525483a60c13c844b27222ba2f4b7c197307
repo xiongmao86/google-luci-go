@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8c920f_bdf2321d",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-17T06:38:44Z",
+      "side": 1,
+      "message": "I have updated the tests to use miniredis instead of a mock. I still think from `Patchset 14 -\u003e 15`, the amount of what we are testing have gone down. The policy id includes a hash of all the policies I guess so technically we are testing everything but test failures aren\u0027t intuitive in `Patchset 15` compared to `Patchset 14`. The only way I could think of working around this is reading the miniredis directly, which would mean our tests would be heavily coupled with a library that\u0027s not the part of this project as I mentioned above.",
+      "parentUuid": "20f17047_b5c7dfec",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a198b9ae_7d170a4f",
