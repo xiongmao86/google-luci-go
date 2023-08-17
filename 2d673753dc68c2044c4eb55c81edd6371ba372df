@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3313a60e_e1528ee9",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-17T02:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad833fa8_0b9f0b8b",
+      "range": {
+        "startLine": 18,
+        "startChar": 64,
+        "endLine": 18,
+        "endChar": 71
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b6b0b3_9110f6f3",
@@ -90,6 +114,30 @@
       "writtenOn": "2023-08-16T22:44:22Z",
       "side": 1,
       "message": "deletes",
+      "range": {
+        "startLine": 56,
+        "startChar": 69,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f11aa61_bbcd70f6",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-17T02:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2b6b0b3_9110f6f3",
       "range": {
         "startLine": 56,
         "startChar": 69,
@@ -123,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08bf4a1f_3af3ab8a",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-17T02:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a29589_52c43f7e",
+      "range": {
+        "startLine": 167,
+        "startChar": 42,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07a6e45d_7de27f9d",
@@ -136,6 +208,30 @@
       "writtenOn": "2023-08-16T22:44:22Z",
       "side": 1,
       "message": "deleted",
+      "range": {
+        "startLine": 169,
+        "startChar": 45,
+        "endLine": 169,
+        "endChar": 52
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d011eb_d3ad4cdd",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-17T02:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a6e45d_7de27f9d",
       "range": {
         "startLine": 169,
         "startChar": 45,
@@ -169,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3096390e_d075f26f",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-17T02:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "204015be_95b08b30",
+      "range": {
+        "startLine": 170,
+        "startChar": 32,
+        "endLine": 170,
+        "endChar": 38
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d16a36aa_6b886c95",
@@ -192,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2611e996_b1c19d13",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-17T02:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d16a36aa_6b886c95",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 12
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d29af47_005853e5",
@@ -205,6 +349,30 @@
       "writtenOn": "2023-08-16T22:44:22Z",
       "side": 1,
       "message": "one more \" \" to align %ds",
+      "range": {
+        "startLine": 244,
+        "startChar": 57,
+        "endLine": 244,
+        "endChar": 62
+      },
+      "revId": "2d673753dc68c2044c4eb55c81edd6371ba372df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "318a2669_9347470b",
+        "filename": "server/cmd/datastore-delete/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-17T02:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d29af47_005853e5",
       "range": {
         "startLine": 244,
         "startChar": 57,
