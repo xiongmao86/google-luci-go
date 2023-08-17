@@ -42,7 +42,7 @@ indexes:
 - kind: TestSingleRerun
   properties:
   - name: nthsection_analysis_key
-  - name: rerun_create_time
+  - name: create_time
 
 - kind: TestSingleRerun
   properties:
