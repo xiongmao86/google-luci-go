@@ -162,6 +162,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "708aa81a_64cf55b1",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:50:45Z",
+      "side": 1,
+      "message": "Closing, as I stated in another comment.",
+      "parentUuid": "8ff19b40_280c603a",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddba55a8_5d7eaa6b",
@@ -175,6 +199,30 @@
       "writtenOn": "2023-08-18T20:16:50Z",
       "side": 1,
       "message": "Same. Although the name of this Convey() is \"WritePolicy() with run limit defaults\", this So() only checks if there was any error, and if the generated Policy ID has the appId and realm. This should validate the generated outcome with the expected input. Just checking whether there was any error, given Configs wth user-limit-default, won\u0027t add much of values to testing, as it cannot validate the behaviour and outcome, but only if there was any error or not.",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 5
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88c4ff2_9a1bf891",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:50:45Z",
+      "side": 1,
+      "message": "As I think about this more and more, I\u0027m now leaning towards your initial patchset that mocks the Redis server with an interface. Ideally, if srvquota provides a function to retrieve PolicyConfig, the test code could look like below.\n\n\n```\nConvey(\"WritePolicy() with a, b, and c\", func() {\n    cg.UserLimits \u003d append(cg.UserLimit,\n        genUserLimit(...),\n        genUserLimit(...),\n        genUserLimit(...),\n    })\n    prjcfgtest.Update(...)\n    pid, err :\u003d qm.WritePolicy(ctx, lProject)\n    So(err, ShouldBeNil)\n    \n    // check if the stored policies match with the limits configured\n    // in the config groups.\n    storedPolicy, err :\u003d qm.GetPolicy(ctx, pid)\n    So(err, ShouldBeNil)\n    So(storedPolicy.Entries, ShouldHaveLength, len(cg.UserLimits))\n    for i, _ :\u003d range cg.UserLimits {\n        So(storedPolicy.Entries[i].Limit, ShouldEqual, cg.UserLimits[i].Run.Limit)\n        ...\n    }\n})\n```\n\nHowever, srvquota doesn\u0027t provide an API for fetching the stored configs. I believe that it\u0027s be useful to provide the API, anyways. I will add the policy fetch API into srvquota. Then, we can update the test codes, but the test codes in the current patchset lgtm in this cl.",
+      "parentUuid": "ddba55a8_5d7eaa6b",
       "range": {
         "startLine": 190,
         "startChar": 4,
