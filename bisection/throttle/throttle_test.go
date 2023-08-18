@@ -113,7 +113,7 @@ func TestCronHandler(t *testing.T) {
 func createTestSingleRerun(ctx context.Context, status buildbucketpb.Status, createdTime time.Time, os string) *model.TestSingleRerun {
 	tsr := &model.TestSingleRerun{
 		ID: 0,
-		LuciBuild: model.LuciBuild{
+		LUCIBuild: model.LUCIBuild{
 			BuildId:    0,
 			Project:    "chromium",
 			CreateTime: createdTime,
