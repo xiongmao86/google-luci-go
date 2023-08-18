@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e67a866_28dab579",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-18T05:53:13Z",
+      "side": 1,
+      "message": "Given that this is in the rerun package, I changed the name to `TriggerOptions` instead.",
+      "parentUuid": "e6b3c829_b0e51f23",
+      "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e83c429_33eb3147",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-08-18T04:28:23Z",
       "side": 1,
       "message": "Do we need this? Since this is the first rerun we will create for this analysis, there should be no diverged test.",
+      "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db833de_6eab28c3",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-18T05:53:13Z",
+      "side": 1,
+      "message": "You are correct. We don\u0027t need this for the first run.",
+      "parentUuid": "6e83c429_33eb3147",
       "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35aa9a84_01a5a1dc",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-18T05:53:13Z",
+      "side": 1,
+      "message": "It is mainly to deal with INFRA_FAILURE status, where we may want to retry the rerun for the same revision.\n\nSorting by create time will make sure we use the latest result (i.e. line 267) for the commit position (e.g. if an INFRA_FAILURE got retried and PASSED, we will use the PASSED status).\n\nAdded a comment.",
+      "parentUuid": "b9a4b05b_0661ad24",
+      "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59154a74_e6ac8427",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39d4719_4adfad9c",
+        "filename": "bisection/testfailureanalysis/bisection/bisector_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-18T05:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59154a74_e6ac8427",
+      "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65fb234a_5b356163",
@@ -116,6 +188,24 @@
       "writtenOn": "2023-08-18T04:28:23Z",
       "side": 1,
       "message": "no need to check error here. no error returned from this previous function call.",
+      "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f1e045_5d469382",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-18T05:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65fb234a_5b356163",
       "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
