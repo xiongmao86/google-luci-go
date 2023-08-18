@@ -259,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a76c018_0b7d8ae2",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-18T21:32:41Z",
+      "side": 1,
+      "message": "I still think the amount of logic being tested has significantly gone down since patchset 14. Now with no checks for the input parameters passed to the server/quota module and no check for the hashed version, the tests have very few cases where they break. Ideally, for a project with good coverage, every change should break some test case. With the current set, I don\u0027t think that will happen.",
+      "parentUuid": "6458114e_e0d5e64a",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 108,
+        "endChar": 9
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ff19b40_280c603a",
