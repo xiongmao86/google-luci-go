@@ -22,6 +22,30 @@
       },
       "revId": "2d14752f649f3d9ed3cdf1d83995b287f98faff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a12dbf_77525bca",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-18T00:41:00Z",
+      "side": 1,
+      "message": "oh, the above suggestion is wrong. Golang doesn\u0027t have fallthrough like this.",
+      "parentUuid": "0e934184_8db1bb66",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 29
+      },
+      "revId": "2d14752f649f3d9ed3cdf1d83995b287f98faff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
