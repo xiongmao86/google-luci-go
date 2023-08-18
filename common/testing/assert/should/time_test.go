@@ -26,6 +26,21 @@ import (
 	"go.chromium.org/luci/common/testing/assert/should"
 )
 
+func mustErrPanicLike(t *testing.T, substr string, toCheck func()) {
+	t.Helper()
+	caught := func() (caught any) {
+		defer func() { caught = recover() }()
+		toCheck()
+		return nil
+	}()
+	if caught == nil {
+		t.Fatal("didn't panic")
+	}
+	if errS := caught.(error).Error(); !strings.Contains(errS, substr) {
+		t.Fatalf("caught error did not contain %q: %q", substr, errS)
+	}
+}
+
 func TestHappenBefore(t *testing.T) {
 	ftb := assertimpl.NewFakeTB(t)
 
@@ -109,17 +124,9 @@ func TestHappenOnOrBetween(t *testing.T) {
 
 	now := testclock.TestRecentTimeLocal
 
-	caught := func() (caught any) {
-		defer func() { caught = recover() }()
+	mustErrPanicLike(t, "should.HappenOnOrBetween", func() {
 		should.HappenOnOrBetween(now.Add(time.Second), now)
-		return nil
-	}()
-	if caught == nil {
-		t.Fatal("lower > now didn't panic")
-	}
-	if errS, sub := caught.(error).Error(), "should.HappenOnOrBetween"; !strings.Contains(errS, sub) {
-		t.Fatalf("caught error did not contain %q: %q", sub, errS)
-	}
+	})
 
 	Assert(ftb, now, should.HappenOnOrBetween(now.Add(-time.Second), now.Add(time.Second)))
 	ftb.MustPass()
@@ -141,17 +148,9 @@ func TestHappenWithin(t *testing.T) {
 
 	now := testclock.TestRecentTimeLocal
 
-	caught := func() (caught any) {
-		defer func() { caught = recover() }()
+	mustErrPanicLike(t, "should.HappenWithin", func() {
 		should.HappenWithin(now, -time.Second)
-		return nil
-	}()
-	if caught == nil {
-		t.Fatal("delta < 0 didn't panic")
-	}
-	if errS, sub := caught.(error).Error(), "should.HappenWithin"; !strings.Contains(errS, sub) {
-		t.Fatalf("caught error did not contain %q: %q", sub, errS)
-	}
+	})
 
 	Assert(ftb, now, should.HappenWithin(now.Add(-time.Second), time.Second))
 	ftb.MustPass()
