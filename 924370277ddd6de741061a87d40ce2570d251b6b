@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f562eba0_12dd3406",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:16:50Z",
+      "side": 1,
+      "message": "LUCI project is already used in the realm, and that\u0027s where this Policy belongs.\n\nLet\u0027s use\n- the configName as the namespace, and\n- name as the name.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/ids.proto;l\u003d97\n\nFor example, the PolicyKey\u0027d be sha256 of `myConfiGroup~chromies~run`.",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 40
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b4f7cd9_56ed48f6",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:16:50Z",
+      "side": 1,
+      "message": "Maybe, I\u0027d consider renaming this function.\n1. I believe that this will always be wrapped by quotapb.PolicyConfig{}, like L156.\nThen, it could be simpler if this function just returns quotapb.PolicyConfig{}. It\u0027d be easier to add more logic this function to encapsulate the field population of PolicyConfig{} inside this function, if a new field is added into quotapb.PolicyConfig{} \n\n2. getSomething() tends to refer to a getter function.\nHowever, I\u0027d consider this as a generator function, not a getter function.\n\nHow about `makeRunQuotaPolicy` or `newRunQuotaPolicy`?",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d255e1_1ad9ab8c",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:16:50Z",
+      "side": 1,
+      "message": "nit; this could be just one block.\n\nIn the proto generated codes, GetX() returns nil, if the receiver object is nil.\n\n```\ndefaultRunLimit :\u003d config.GetUserLimitDefault().GetRun()\nif defaultRunLimit \u003d\u003d nil {\n    continue\n}\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 3
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa9e65b_1475e995",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:16:50Z",
+      "side": 1,
+      "message": "Can this function return nil, instead of an empty PolicyConfig{}, if there is no PolicyConfig{} configured in any of the ConfigGroups in the project?\n\n\nIt sounds more reasonable that WritePolicy() returns nil, if it didn\u0027t write any Policy.",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 3
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5619c881_2f7b3580",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:16:50Z",
+      "side": 1,
+      "message": "nit; I\u0027d just set this as `pid.Version`. Here, we don\u0027t really care about and validate the generated version value. If we hard-code the observed version here, then we\u0027d have to change this version, each time we change the input values in the code.\n\ni.e.,\n```\nSo(pid, ShouldResembleProto, \u0026quotapb.PolicyConfigID{\n    AppId: \"cv\",\n    ...,\n    Version: pid.Version,\n})\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6458114e_e0d5e64a",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:16:50Z",
+      "side": 1,
+      "message": "nit; some opinions about code readability.\n\n1) all the tests use a single ConfigGroup.\nIt\u0027d generate a shorter code to define a single ConfigGroup in the top Convey(), and modify values.\n\ne.g.,\n\n```\nConvey(\"...\", t, func(...) {\n    cg :\u003d \u0026cfgpb.ConfigGroup{Name: \"my-config-group\"}\n    cfg :\u003d \u0026cfgpb.Config{ConfigGroups: []*cfgpb.ConfigGroup{cg}}\n    \n    Convey(\"WritePolicy() with run limit values\", func() {\n        // modify the props of cg, as intended.\n        cg.UserLimits :\u003d ....\n        // update the config and validate the outcome.\n        prjcfgtest.Update(ctx, lProject, cfg)\n        So(...)\n    })\n     \n    Convey(\"WritePolicy() with no limits\", func() {\n        prjcfgtest.Update(ctx, lProject, cfg)\n    })\n    \n    ....\n})\n```\n\n2) helper function to generate UserLimits.\n\nIt\u0027d be easier to follow the test codes, if a helper function is used.\n\ne.g.,\n```\n\nConvey(\"...\", t, func(...) {\n    cg :\u003d \u0026cfgpb.ConfigGroup{Name: \"my-config-group\"}\n    cfg :\u003d \u0026cfgpb.Config{ConfigGroups: []*cfgpb.ConfigGroup{cg}}\n    genUserLimit :\u003d func(name string, limit int64, principals ... string) *cfgpb.UserLimit {\n        return \u0026cfgpb.UserLimit{\n            Name: name,\n            Principals: principals,\n            Run: ...,\n    }\n \n    Convey(\"WritePolicy() with run limit values\", func() {\n        // modify the props of cg, as intended.\n        cg.UserLimits \u003d append(cg.UserLimits,\n            genUserLimit(\"only_1_at_a_time\", 1, \"chromies\"),\n            genUserLimit(\"at_most_5\", 5, \"googlers\", \"sheriffs\"),\n            genUserLimit(\"unlimited\", 0, \"troopers\"),\n        )\n        // update the config and validate the outcome.\n        prjcfgtest.Update(ctx, lProject, cfg)\n        So(....)\n    })\n     \n    Convey(\"WritePolicy() with no limits\", func() {\n        prjcfgtest.Update(ctx, lProject, cfg)\n    })\n    \n    ....\n})\n```",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 108,
+        "endChar": 9
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff19b40_280c603a",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:16:50Z",
+      "side": 1,
+      "message": "so...this test basically checks if WritePolicy() wrote a Policy with the AppId and realm. It doesn\u0027t check the converted Policy entries. That\u0027s fine, if the purpose of this test is just to ensure that it generates a policy with the expected appid and realm.\n\nThen, there is no reason to make 3 different input configs like above.\nwhatever limits and principles they have, the result of this So(..) won\u0027t be different. (except for `Version`, but it\u0027s not really being tested here. It\u0027s just used an arbitrary blob, as we don\u0027t validate the content of the version).\n\ni.e., please remove the input configs above, but leave only one. Or, this test needs to validate if the generated quotapb.Policy()s match with the expected output, based on each of the sample input configs.",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddba55a8_5d7eaa6b",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:16:50Z",
+      "side": 1,
+      "message": "Same. Although the name of this Convey() is \"WritePolicy() with run limit defaults\", this So() only checks if there was any error, and if the generated Policy ID has the appId and realm. This should validate the generated outcome with the expected input. Just checking whether there was any error, given Configs wth user-limit-default, won\u0027t add much of values to testing, as it cannot validate the behaviour and outcome, but only if there was any error or not.",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 5
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

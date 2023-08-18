@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a9ec73_959b11f6",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-18T20:16:50Z",
+      "side": 1,
+      "message": "👍 resolving",
+      "parentUuid": "23d61d38_a448a32e",
+      "revId": "b726525483a60c13c844b27222ba2f4b7c197307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ecab227_bd5d6cf8",
