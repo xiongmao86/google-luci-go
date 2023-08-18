@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb307e15_b00ae1b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-18T04:28:23Z",
+      "side": 1,
+      "message": "First pass, not reviewed test files yet.",
+      "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b3c829_b0e51f23",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-18T04:28:23Z",
+      "side": 1,
+      "message": "nit:TriggerRerunOptions?",
+      "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e83c429_33eb3147",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-18T04:28:23Z",
+      "side": 1,
+      "message": "Do we need this? Since this is the first rerun we will create for this analysis, there should be no diverged test.",
+      "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a4b05b_0661ad24",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-18T04:28:23Z",
+      "side": 1,
+      "message": "Q: why do we want to order reruns by its create_time?",
+      "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fb234a_5b356163",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-18T04:28:23Z",
+      "side": 1,
+      "message": "no need to check error here. no error returned from this previous function call.",
+      "revId": "f46e944fce14df91e00832ddf6a6c7d77db431c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
