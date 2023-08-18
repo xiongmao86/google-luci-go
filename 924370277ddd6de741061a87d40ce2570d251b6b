@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe9def4_31d3435e",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-18T21:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f562eba0_12dd3406",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 40
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b4f7cd9_56ed48f6",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-18T20:16:50Z",
       "side": 1,
       "message": "Maybe, I\u0027d consider renaming this function.\n1. I believe that this will always be wrapped by quotapb.PolicyConfig{}, like L156.\nThen, it could be simpler if this function just returns quotapb.PolicyConfig{}. It\u0027d be easier to add more logic this function to encapsulate the field population of PolicyConfig{} inside this function, if a new field is added into quotapb.PolicyConfig{} \n\n2. getSomething() tends to refer to a getter function.\nHowever, I\u0027d consider this as a generator function, not a getter function.\n\nHow about `makeRunQuotaPolicy` or `newRunQuotaPolicy`?",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b7b5be_caa6bd76",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-18T21:07:18Z",
+      "side": 1,
+      "message": "\u003e I believe that this will always be wrapped by quotapb.PolicyConfig{}\n\nWhen we implement try job quota, that would be combined with this and be made into a single `quotapb.PolicyConfig{}` and that\u0027s why I kept this separate.\n\n\u003e How about makeRunQuotaPolicy or newRunQuotaPolicy?\nUpdated.",
+      "parentUuid": "2b4f7cd9_56ed48f6",
       "range": {
         "startLine": 95,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a758e8ff_97cea65b",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-18T21:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5d255e1_1ad9ab8c",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 3
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fa9e65b_1475e995",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b52c7e_f9c94ab1",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-18T21:07:18Z",
+      "side": 1,
+      "message": "Technically `getRunQuotaPolicies` would return null. But yeah, it makes sense to return nil from `WritePolicy` too. I\u0027ve updated the code.",
+      "parentUuid": "0fa9e65b_1475e995",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 3
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5619c881_2f7b3580",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-08-18T20:16:50Z",
       "side": 1,
       "message": "nit; I\u0027d just set this as `pid.Version`. Here, we don\u0027t really care about and validate the generated version value. If we hard-code the observed version here, then we\u0027d have to change this version, each time we change the input values in the code.\n\ni.e.,\n```\nSo(pid, ShouldResembleProto, \u0026quotapb.PolicyConfigID{\n    AppId: \"cv\",\n    ...,\n    Version: pid.Version,\n})\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "revId": "924370277ddd6de741061a87d40ce2570d251b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb05fe8_9d69741e",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-08-18T21:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5619c881_2f7b3580",
       "range": {
         "startLine": 70,
         "startChar": 19,
