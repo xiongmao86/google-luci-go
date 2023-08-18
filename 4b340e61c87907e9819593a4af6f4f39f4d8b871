@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ac540e_0fb0af71",
+        "filename": "common/testing/assert/should/equal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-18T16:32:25Z",
+      "side": 1,
+      "message": "compare to https://github.com/smarty/assertions/blob/master/equality.go#L25",
+      "revId": "4b340e61c87907e9819593a4af6f4f39f4d8b871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44cb620a_356c5957",
+        "filename": "common/testing/assert/should/equal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-18T16:32:25Z",
+      "side": 1,
+      "message": "AFAICT, this has no direct analog in convey; all the equality forms are squishy on types.",
+      "revId": "4b340e61c87907e9819593a4af6f4f39f4d8b871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
