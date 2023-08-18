@@ -16,14 +16,215 @@ package quota
 
 import (
 	"testing"
+	"time"
 
+	"github.com/alicebob/miniredis/v2"
+	"github.com/gomodule/redigo/redis"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
+	. "go.chromium.org/luci/common/testing/assertions"
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
+	"go.chromium.org/luci/cv/internal/cvtesting"
+	"go.chromium.org/luci/server/quota/quotapb"
+	"go.chromium.org/luci/server/redisconn"
 )
 
 func TestManager(t *testing.T) {
 	t.Parallel()
 
 	Convey("Manager", t, func() {
-		_ = NewManager()
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp(t)
+		defer cancel()
+
+		s, err := miniredis.Run()
+		So(err, ShouldBeNil)
+		defer s.Close()
+
+		tc := testclock.New(testclock.TestRecentTimeUTC.Round(time.Microsecond))
+		ctx = clock.Set(ctx, tc)
+
+		s.SetTime(clock.Now(ctx))
+
+		ctx = redisconn.UsePool(ctx, &redis.Pool{
+			Dial: func() (redis.Conn, error) {
+				return redis.Dial("tcp", s.Addr())
+			},
+		})
+
+		const lProject = "chromium"
+		prjcfgtest.Create(ctx, lProject, &cfgpb.Config{})
+
+		qm := NewManager()
+
+		Convey("WritePolicy() without any config group", func() {
+			prjcfgtest.Update(ctx, lProject, &cfgpb.Config{})
+			pid, err := qm.WritePolicy(ctx, lProject)
+			So(err, ShouldBeNil)
+			So(pid, ShouldBeNil)
+		})
+
+		Convey("WritePolicy() with config groups but no run limit", func() {
+			prjcfgtest.Update(ctx, lProject, &cfgpb.Config{
+				ConfigGroups: []*cfgpb.ConfigGroup{
+					{Name: "chromium"},
+					{Name: "infra"},
+				},
+			})
+
+			pid, err := qm.WritePolicy(ctx, lProject)
+			So(err, ShouldBeNil)
+			So(pid, ShouldBeNil)
+		})
+
+		Convey("WritePolicy() with run limit values", func() {
+			prjcfgtest.Update(ctx, lProject, &cfgpb.Config{
+				ConfigGroups: []*cfgpb.ConfigGroup{
+					{
+						Name: "chromium",
+						UserLimits: []*cfgpb.UserLimit{
+							{
+								Name:       "chromies-limit",
+								Principals: []string{"chromies", "chrome-infra"},
+								Run: &cfgpb.UserLimit_Run{
+									MaxActive: &cfgpb.UserLimit_Limit{
+										Limit: &cfgpb.UserLimit_Limit_Value{
+											Value: 10,
+										},
+									},
+								},
+							},
+							{
+								Name:       "googlers-limit",
+								Principals: []string{"googlers"},
+								Run: &cfgpb.UserLimit_Run{
+									MaxActive: &cfgpb.UserLimit_Limit{
+										Limit: &cfgpb.UserLimit_Limit_Value{
+											Value: 5,
+										},
+									},
+								},
+							},
+							{
+								Name:       "partners-limit",
+								Principals: []string{"partners"},
+								Run: &cfgpb.UserLimit_Run{
+									MaxActive: &cfgpb.UserLimit_Limit{
+										Limit: &cfgpb.UserLimit_Limit_Value{
+											Value: 4,
+										},
+									},
+								},
+							},
+						},
+						UserLimitDefault: &cfgpb.UserLimit{
+							Run: &cfgpb.UserLimit_Run{
+								MaxActive: &cfgpb.UserLimit_Limit{
+									Limit: &cfgpb.UserLimit_Limit_Value{
+										Value: 2,
+									},
+								},
+							},
+						},
+					},
+					{Name: "infra"},
+				},
+			})
+
+			pid, err := qm.WritePolicy(ctx, lProject)
+			So(err, ShouldBeNil)
+			So(pid, ShouldResembleProto, &quotapb.PolicyConfigID{
+				AppId:         "cv",
+				Realm:         "chromium",
+				VersionScheme: 1,
+				Version:       pid.Version,
+			})
+		})
+
+		Convey("WritePolicy() with run limit defaults", func() {
+			prjcfgtest.Update(ctx, lProject, &cfgpb.Config{
+				ConfigGroups: []*cfgpb.ConfigGroup{
+					{
+						Name: "chromium",
+						UserLimits: []*cfgpb.UserLimit{
+							{
+								Name:       "chromies-limit",
+								Principals: []string{"chromies", "chrome-infra"},
+								Run: &cfgpb.UserLimit_Run{
+									MaxActive: &cfgpb.UserLimit_Limit{
+										Limit: &cfgpb.UserLimit_Limit_Value{
+											Value: 10,
+										},
+									},
+								},
+							},
+						},
+						UserLimitDefault: &cfgpb.UserLimit{
+							Run: &cfgpb.UserLimit_Run{
+								MaxActive: &cfgpb.UserLimit_Limit{
+									Limit: &cfgpb.UserLimit_Limit_Value{
+										Value: 2,
+									},
+								},
+							},
+						},
+					},
+					{Name: "infra"},
+				},
+			})
+
+			pid, err := qm.WritePolicy(ctx, lProject)
+			So(err, ShouldBeNil)
+			So(pid, ShouldResembleProto, &quotapb.PolicyConfigID{
+				AppId:         "cv",
+				Realm:         "chromium",
+				VersionScheme: 1,
+				Version:       pid.Version,
+			})
+		})
+
+		Convey("WritePolicy() with run limit set to unlimited", func() {
+			prjcfgtest.Update(ctx, lProject, &cfgpb.Config{
+				ConfigGroups: []*cfgpb.ConfigGroup{
+					{
+						Name: "chromium",
+						UserLimits: []*cfgpb.UserLimit{
+							{
+								Name:       "chromies-limit",
+								Principals: []string{"chromies", "chrome-infra"},
+								Run: &cfgpb.UserLimit_Run{
+									MaxActive: &cfgpb.UserLimit_Limit{
+										Limit: &cfgpb.UserLimit_Limit_Unlimited{
+											Unlimited: true,
+										},
+									},
+								},
+							},
+						},
+						UserLimitDefault: &cfgpb.UserLimit{
+							Run: &cfgpb.UserLimit_Run{
+								MaxActive: &cfgpb.UserLimit_Limit{
+									Limit: &cfgpb.UserLimit_Limit_Value{
+										Value: 2,
+									},
+								},
+							},
+						},
+					},
+					{Name: "infra"},
+				},
+			})
+
+			pid, err := qm.WritePolicy(ctx, lProject)
+			So(err, ShouldBeNil)
+			So(pid, ShouldResembleProto, &quotapb.PolicyConfigID{
+				AppId:         "cv",
+				Realm:         "chromium",
+				VersionScheme: 1,
+				Version:       pid.Version,
+			})
+		})
 	})
 }
