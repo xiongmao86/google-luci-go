@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5bc74cf_95d4b3fe",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-08-18T21:45:56Z",
+      "side": 1,
+      "message": "this is to track how many instances we ever created since the very beginning for a particular config? what is it used for?",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "af30180fa47ca14beb45e4e7c94397b1d698a5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
