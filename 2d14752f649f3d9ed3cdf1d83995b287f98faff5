@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e934184_8db1bb66",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-18T00:38:53Z",
+      "side": 1,
+      "message": "nit for some simplicity: if put \"build.output\" on the necessary `case` branches, we don\u0027t need into introduce the extra code for `hasOutputMask`,  `outputSubMasks` and the `func validateOutput()`.\n```suggestion\n\t\tcase \"build.output.status\", \"build.output\":\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 29
+      },
+      "revId": "2d14752f649f3d9ed3cdf1d83995b287f98faff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
