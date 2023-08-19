@@ -395,6 +395,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07e031c_6cd4246f",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-19T00:31:20Z",
+      "side": 1,
+      "message": "I see. SG.",
+      "parentUuid": "af495f55_a45713e5",
+      "range": {
+        "startLine": 663,
+        "startChar": 5,
+        "endLine": 663,
+        "endChar": 74
+      },
+      "revId": "1358d7d8ce09b68bf3bc3fc91899f393a7d75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0a9aedd_4170983e",
