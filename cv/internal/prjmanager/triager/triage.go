@@ -41,12 +41,13 @@ func Triage(ctx context.Context, c *prjpb.Component, s itriager.PMState) (itriag
 		return res, err
 	}
 	res.CLsToPurge, nextPurge = stagePurges(ctx, cls, pm)
+	res.CLsToTrigger = stageTriggerDeps(ctx, cls, pm)
 
-	if len(res.RunsToCreate) > 0 || len(res.CLsToPurge) > 0 {
+	if len(res.RunsToCreate) > 0 || len(res.CLsToPurge) > 0 || len(res.CLsToTrigger) > 0 {
 		res.NewValue = c.CloneShallow()
 		res.NewValue.TriageRequired = false
-		// Wait for the Run Creation or the CL Purging to finish, which will result
-		// in an event sent to the PM, which will result in a re-Triage.
+		// Wait for any of Run creation, CL purging, or CL triggering tp finish,
+		// which will result in a re-Triage.
 		res.NewValue.DecisionTime = nil
 		return res, nil
 	}
