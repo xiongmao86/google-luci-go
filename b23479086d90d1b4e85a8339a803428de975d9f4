@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e65480_00d125c2",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-21T18:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab23cff_0ab05ea8",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "b23479086d90d1b4e85a8339a803428de975d9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2add49e6_a8cf2226",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-17T23:38:08Z",
       "side": 1,
       "message": "I have a feeling we can cut on copy-pasta here by:\n1. Using a global variable instead of calling DefaultProtoMarshalOpts() all the time and propagating it everywhere. What\u0027s the point if it is same options in the end everywhere.\n2. Having a single generic wrapper implementation `type ProtoJSONAdapter[T proto.Message] struct` (or something like that) that implements MarshalJSON and UnmarshalJSON via protojson.",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "b23479086d90d1b4e85a8339a803428de975d9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57d0fba_03fb5665",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-21T18:53:11Z",
+      "side": 1,
+      "message": "1. Is done. \n2. Please see other comment.",
+      "parentUuid": "2add49e6_a8cf2226",
       "range": {
         "startLine": 124,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea1da1d_830186b8",
+        "filename": "client/cmd/swarming/swarmingimpl/trigger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-21T18:53:11Z",
+      "side": 1,
+      "message": "Agree that it is weird. I assumed that there was a difference between `not_specified` and `none` when creating the `api`. But it seems like the default here is `none` ? I\u0027m also unsure of what `containment_type` is actually for.\n\nI checked bigquery and it seems all forms of `containment_type` are used so I think it would be unwise to change a default value.",
+      "parentUuid": "063ef751_c6ac7f8a",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 16
+      },
+      "revId": "b23479086d90d1b4e85a8339a803428de975d9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f945364_637aa5d7",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-08-17T23:38:08Z",
       "side": 1,
       "message": "I believe this should work as is for lists of protos, e.g.\n\n```\nSo(listToStringListPairArray(input), ShouldResembleProto, expected)\n```",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 30
+      },
+      "revId": "b23479086d90d1b4e85a8339a803428de975d9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23e0fa1_f6a857b4",
+        "filename": "client/cmd/swarming/swarmingimpl/trigger_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-21T18:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f945364_637aa5d7",
       "range": {
         "startLine": 152,
         "startChar": 11,

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce7e260_933cd218",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-21T18:53:11Z",
+      "side": 1,
+      "message": "I am unsure about whether its possible to do this without relection (also my first time writing golang generic code).\n\nThe unmarshal code will start with `pja` object which has been initialized and `zerod`. Since the `protoreflect.Message` type is implemented on `*ProtoType` we need to instantiate the with a concrete type consisting of a pointer to a protobuf type `ProtoJsonAdapter[*ProtoType]` . Hence, a newly allocated `ProtoJsonAdapter[*ProtoType]` will start off with `Proto\u003dnil`. \n\nIf we sent that `nil` ptr to `protojson.Unmarshal(data, pja.Proto)` then the code will panic. \n\nSo we need to somehow allocate `pja.Proto` to be the empty proto. \n\nAt first I tried:\n\n```\nt :\u003d new(T)\n```\n\nBut this will mean t has the type `**T` which doesn\u0027t implement `protoreflect.Message`. \n\nFurther, using:\n\n```\nvar t T\n```\n\nJust allocates a `nil` pointer. I think the main issue is that `ProtoJSONAdapter[T]` will almost always contain a type which is a pointer.\n\nAnother trick I attempted was to use a `type constraint` (which I noticed in some of the `botsrv.go` code :P )\n\nThe technique is described in this example here - https://go.dev/play/p/iszar8XfeqH\n\n```\ntype AdapterConstraint[T] interface {\n  *T\n  protoreflect.Message\n}\n\n\n// compiles\nfunc MarshalFn[T any, AC AdapterConstraint [T]] (pja *ProtoJSONAdapter [TI) ([lbyte, error) {\n\treturn DefaultProtoMarshal0pts. Marshal (pja.Proto)\n}\n\n// does not compile\nfunc (pja *ProtoJSONAdapter [T, AC AdapterConstraint [T]]) MarshalJSON( ([Ibyte, error) {\n\treturn DefaultProtoMarshal0pts. Marshal (pja.Proto)\n}\n```\n\nBut that seems to only work on functions and not receivers with methods. \n\nIt seems like the limitation is that `golang` does not have an operator at a type level to do the following two things:\n1. constrain `T` to being a pointer to some value\n2. at the type level, have an operator that allows us to refer to the type of the memory address associated with the pointer. Tbf this might be semantically incoherent bc pointers can be `nil` while other types cannot. \n\nHence I ended up with this workaround which uses reflection. It will work for all protos.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 66
+      },
+      "revId": "abb50bab21e6198ca3cbe97cdc3e37d800b848fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
