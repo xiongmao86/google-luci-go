@@ -51,6 +51,7 @@ message LongOpCompleted {
     ResetTriggers reset_triggers = 6;
     cv.internal.tryjob.ExecuteTryjobsResult execute_tryjobs = 5;
     ExecutePostActionResult execute_post_action = 7;
+    TriggerCQVotesResult trigger_cq_votes = 8;
   }
 
   message PostStartMessage {
@@ -94,5 +95,27 @@ message LongOpCompleted {
 
   message ExecutePostActionResult {
     string summary = 1;
+  }
+
+  message TriggerCQVotesResult {
+    message Result {
+      // ID of the CL that this long op is trying to reset its trigger.
+      int64 id = 1;
+      // The external id of the CL.
+      string external_id = 2;
+
+      message Success {
+        // The timestamp when the CQ vote was successfully triggered.
+        google.protobuf.Timestamp triggered_at = 1;
+      }
+      message Failure {
+        string failure_message = 1;
+      }
+      oneof detail {
+        Success success_info = 3;
+        Failure failure_info = 4;
+      }
+    }
+    repeated Result results = 1;
   }
 }

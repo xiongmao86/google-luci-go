@@ -31,6 +31,7 @@ import (
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
@@ -266,6 +267,152 @@ func TestStart(t *testing.T) {
 				So(res.PreserveEvents, ShouldBeFalse)
 			})
 		}
+	})
+}
+
+func TestOnTriageDeps(t *testing.T) {
+	t.Parallel()
+
+	const (
+		lProject        = "chromium"
+		triggerer       = "tr-1@example.org"
+		configGroupName = "cg-0"
+		opID            = "1-1"
+	)
+	Convey("triageDeps", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp(t)
+		defer cancel()
+
+		prjcfgtest.Create(ctx, lProject, &cfgpb.Config{
+			ConfigGroups: []*cfgpb.ConfigGroup{
+				&cfgpb.ConfigGroup{
+					Name: configGroupName,
+					Verifiers: &cfgpb.Verifiers{
+						GerritCqAbility: &cfgpb.Verifiers_GerritCQAbility{},
+					},
+				},
+			},
+		})
+		rs := &state.RunState{
+			Run: run.Run{
+				ID:            lProject + "/12323123213-deadbeef",
+				Status:        run.Status_PENDING,
+				CreateTime:    clock.Now(ctx).UTC(),
+				ConfigGroupID: prjcfgtest.MustExist(ctx, lProject).ConfigGroupIDs[0],
+				Mode:          run.FullRun,
+			},
+		}
+		cg, err := prjcfg.GetConfigGroup(ctx, lProject, rs.ConfigGroupID)
+		So(err, ShouldBeNil)
+
+		rCLs := []*run.RunCL{
+			// grand-parent
+			{
+				ID:         common.CLID(1),
+				ExternalID: changelist.ExternalID("gerrit/a.example.com/1"),
+				Run:        datastore.MakeKey(ctx, common.RunKind, string(rs.ID)),
+			},
+			// parent
+			{
+				ID:         common.CLID(2),
+				ExternalID: changelist.ExternalID("gerrit/a.example.com/2"),
+				Run:        datastore.MakeKey(ctx, common.RunKind, string(rs.ID)),
+				Detail: &changelist.Snapshot{
+					Deps: []*changelist.Dep{
+						{Clid: 1, Kind: changelist.DepKind_HARD},
+					},
+				},
+			},
+			// child
+			{
+				ID:         common.CLID(3),
+				ExternalID: changelist.ExternalID("gerrit/a.example.com/3"),
+				Run:        datastore.MakeKey(ctx, common.RunKind, string(rs.ID)),
+				Detail: &changelist.Snapshot{
+					Deps: []*changelist.Dep{
+						{Clid: 1, Kind: changelist.DepKind_HARD},
+						{Clid: 2, Kind: changelist.DepKind_HARD},
+					},
+				},
+				Trigger: &run.Trigger{
+					Email: triggerer,
+					Time:  timestamppb.New(rs.CreateTime),
+					Mode:  string(rs.Mode),
+				},
+			},
+		}
+		ct.AddMember(triggerer, run.MCEDogfooderGroup)
+
+		Convey("Enqueue a task with deps that don't have CQ trigger", func() {
+			res, err := triageDeps(ctx, rs, rCLs, cg)
+			So(err, ShouldBeNil)
+
+			// the result should be clean and stay in pending, except for
+			// long ops.
+			So(res, ShouldNotBeNil)
+			So(res.State.Status, ShouldEqual, run.Status_PENDING)
+			So(res.SideEffectFn, ShouldBeNil)
+
+			ops := res.State.OngoingLongOps.GetOps()
+			So(ops, ShouldHaveLength, 1)
+			expected := &run.OngoingLongOps_Op_TriggerCQVotes{
+				Trigger: rCLs[2].Trigger,
+				Cls:     []*changelist.Snapshot{rCLs[0].Detail, rCLs[1].Detail},
+			}
+			So(ops[opID].GetTriggerCqVotes(), ShouldResembleProto, expected)
+		})
+
+		Convey("Enqueue a task for ResetTrigger, if a dep has incomaptible trigger.", func() {
+			rCLs[0].Trigger = &run.Trigger{
+				Email: triggerer,
+				Time:  timestamppb.New(rs.CreateTime.Add(-time.Hour)),
+				Mode:  string(run.DryRun),
+			}
+			res, err := triageDeps(ctx, rs, rCLs, cg)
+			So(err, ShouldBeNil)
+			So(res, ShouldNotBeNil)
+			So(res.State.Status, ShouldEqual, run.Status_PENDING)
+			So(res.SideEffectFn, ShouldBeNil)
+
+			// It should result in a reset trigger task enqueued with
+			// Status_FAILED.
+			ops := res.State.OngoingLongOps.GetOps()
+			So(ops, ShouldHaveLength, 1)
+			resetOp := ops[opID].GetResetTriggers()
+			So(resetOp.GetRunStatusIfSucceeded(), ShouldEqual, run.Status_FAILED)
+			// This SHOULD only contain a request for CL3.
+			So(resetOp.GetRequests(), ShouldHaveLength, 1)
+			So(resetOp.GetRequests()[0].GetClid(), ShouldEqual, rCLs[2].ID)
+			So(resetOp.GetRequests()[0].GetMessage(), ShouldContainSubstring,
+				"dependent CLs have different CQ vote values.\n"+
+					"- https://a.example.com/c/1 (DRY_RUN)",
+			)
+
+			Convey("Unless the triggerer is not a dogfooder", func() {
+				rCLs[2].Trigger.Email = "123" + triggerer
+				res, err := triageDeps(ctx, rs, rCLs, cg)
+				// no error, no status change, no long-ops.
+				So(err, ShouldBeNil)
+				So(res, ShouldBeNil)
+			})
+		})
+		Convey("Start normally if all the deps have same CQ triggers", func() {
+			rCLs[0].Trigger = &run.Trigger{
+				Email: triggerer,
+				Time:  rCLs[2].Trigger.Time,
+				Mode:  string(run.FullRun),
+			}
+			rCLs[1].Trigger = &run.Trigger{
+				Email: triggerer,
+				Time:  rCLs[2].Trigger.Time,
+				Mode:  string(run.FullRun),
+			}
+			res, err := triageDeps(ctx, rs, rCLs, cg)
+			// no error, no status change, no long-ops.
+			So(err, ShouldBeNil)
+			So(res, ShouldBeNil)
+		})
 	})
 }
 
