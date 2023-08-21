@@ -16,7 +16,6 @@ import { Box, Button, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
 import { DateTime } from 'luxon';
 import { useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 
 import { usePrpcQuery } from '@/common/hooks/use_prpc_query';
 import {
@@ -25,10 +24,11 @@ import {
   BuildStatusMask,
 } from '@/common/services/buildbucket';
 import { SHORT_TIME_FORMAT } from '@/common/tools/time_utils';
+import { HrefLink } from '@/generic_libs/components/href_link';
 
+import { serializeSearchState, useSearchState } from './common';
 import { EndedBuildTable } from './ended_build_table';
 
-const DEFAULT_PAGE_SIZE = 25;
 const FIELD_MASK =
   'builds.*.status,builds.*.id,builds.*.number,builds.*.createTime,builds.*.endTime,builds.*.startTime,' +
   'builds.*.output.gitilesCommit,builds.*.input.gitilesCommit,builds.*.input.gerritChanges,builds.*.summaryMarkdown';
@@ -38,46 +38,13 @@ export interface EndedBuildsSectionProps {
 }
 
 export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
-  const [searchParam, setSearchParams] = useSearchParams();
-
-  const pageSize = Number(searchParam.get('limit')) || DEFAULT_PAGE_SIZE;
-  const setPageSize = (newPageSize: number) => {
-    if (newPageSize === DEFAULT_PAGE_SIZE) {
-      searchParam.delete('limit');
-    } else {
-      searchParam.set('limit', String(newPageSize));
-    }
-    setSearchParams(searchParam);
-  };
-
-  const currentPageToken = searchParam.get('cursor') || '';
-  const setCurrentPageToken = (newPageToken: string) => {
-    if (!newPageToken) {
-      searchParam.delete('cursor');
-    } else {
-      searchParam.set('cursor', newPageToken);
-    }
-    setSearchParams(searchParam);
-  };
-
-  const createdBeforeTs = searchParam.get('createdBefore');
-  const createdBefore = createdBeforeTs
-    ? DateTime.fromSeconds(Number(createdBeforeTs))
-    : null;
-  const setCreatedBefore = (newCreatedBefore: DateTime | null) => {
-    if (!newCreatedBefore) {
-      searchParam.delete('createdBefore');
-    } else {
-      searchParam.set('createdBefore', String(newCreatedBefore.toSeconds()));
-    }
-    setSearchParams(searchParam);
-  };
+  const [searchState, setSearchState] = useSearchState();
 
   // There could be a lot of prev pages. Do not keep those tokens in the URL.
   const [prevPageTokens, setPrevPageTokens] = useState(() => {
     // If there's a page token when the component is FIRST INITIALIZED, allow
     // users to go back to the first page by inserting a blank page token.
-    return currentPageToken ? [''] : [];
+    return searchState.pageToken ? [''] : [];
   });
 
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -92,11 +59,11 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
         includeExperimental: true,
         status: BuildStatusMask.EndedMask,
         createTime: {
-          endTime: createdBefore?.toISO(),
+          endTime: searchState.createdBefore?.toISO(),
         },
       },
-      pageSize,
-      pageToken: currentPageToken,
+      pageSize: searchState.pageSize,
+      pageToken: searchState.pageToken,
       fields: FIELD_MASK,
     },
     options: { keepPreviousData: true },
@@ -106,6 +73,12 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
     throw error;
   }
 
+  const prevPageToken = prevPageTokens.length
+    ? prevPageTokens[prevPageTokens.length - 1]
+    : null;
+  const nextPageToken =
+    !isPreviousData && data?.nextPageToken ? data?.nextPageToken : null;
+
   return (
     <>
       <h3 ref={headingRef}>Ended Builds</h3>
@@ -113,7 +86,7 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
         <DateTimePicker
           label="Created Before"
           format={SHORT_TIME_FORMAT}
-          value={createdBefore}
+          value={searchState.createdBefore}
           // Buildbucket only retain builds for ~1.5 years. No point going
           // further than that.
           minDate={DateTime.now().minus({ year: 1, months: 6 })}
@@ -128,8 +101,11 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
           }}
           onAccept={(t) => {
             setPrevPageTokens([]);
-            setCurrentPageToken('');
-            setCreatedBefore(t);
+            setSearchState({
+              ...searchState,
+              pageToken: '',
+              createdBefore: t,
+            });
             headingRef.current?.scrollIntoView();
           }}
         />
@@ -140,37 +116,52 @@ export function EndedBuildsSection({ builderId }: EndedBuildsSectionProps) {
       />
       <Box sx={{ mt: '5px' }}>
         Page Size:{' '}
-        <ToggleButtonGroup
-          exclusive
-          value={pageSize}
-          onChange={(_e, newValue: number) => setPageSize(newValue)}
-          size="small"
-        >
-          <ToggleButton value={25}>25</ToggleButton>
-          <ToggleButton value={50}>50</ToggleButton>
-          <ToggleButton value={100}>100</ToggleButton>
-          <ToggleButton value={200}>200</ToggleButton>
+        <ToggleButtonGroup exclusive value={searchState.pageSize} size="small">
+          {[25, 50, 100, 200].map((s) => (
+            <ToggleButton
+              key={s}
+              LinkComponent={HrefLink}
+              href={`?${serializeSearchState({
+                ...searchState,
+                pageSize: s,
+              })}`}
+              value={s}
+            >
+              {s}
+            </ToggleButton>
+          ))}
         </ToggleButtonGroup>{' '}
         <Button
-          disabled={!prevPageTokens.length}
-          onClick={() => {
-            const newPrevPageTokens = prevPageTokens.slice();
-            // The button is disabled when `newPrevPageTokens` is empty.
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-            setCurrentPageToken(newPrevPageTokens.pop()!);
-            setPrevPageTokens(newPrevPageTokens);
+          disabled={prevPageToken === null}
+          LinkComponent={HrefLink}
+          href={`?${serializeSearchState({
+            ...searchState,
+            pageToken: prevPageToken || '',
+          })}`}
+          onClick={(e) => {
+            if (e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) {
+              return;
+            }
+
+            setPrevPageTokens(prevPageTokens.slice(0, -1));
             headingRef.current?.scrollIntoView();
           }}
         >
           Previous Page
         </Button>
         <Button
-          disabled={isPreviousData || !data?.nextPageToken}
-          onClick={() => {
-            // The button is disabled when `nextPageToken` is empty.
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-            setCurrentPageToken(data!.nextPageToken!);
-            setPrevPageTokens([...prevPageTokens, currentPageToken]);
+          disabled={nextPageToken === null}
+          LinkComponent={HrefLink}
+          href={`?${serializeSearchState({
+            ...searchState,
+            pageToken: nextPageToken || '',
+          })}`}
+          onClick={(e) => {
+            if (e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) {
+              return;
+            }
+
+            setPrevPageTokens([...prevPageTokens, searchState.pageToken]);
             headingRef.current?.scrollIntoView();
           }}
         >
