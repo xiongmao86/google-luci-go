@@ -101,6 +101,12 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 			switch executionStatus := es.GetStatus(); {
 			case executionStatus == tryjob.ExecutionState_SUCCEEDED && rs.Mode == run.FullRun:
 				rs.Status = run.Status_WAITING_FOR_SUBMISSION
+				if rs.Parent {
+					rs.Parent = datastore.get(ctx, rs.Parent.ID)
+					if rs.Parent.Status != run.Status_SUBMITTING {
+						return &Result{State: rs}
+					}
+				}
 				return impl.OnReadyForSubmission(ctx, rs)
 			case executionStatus == tryjob.ExecutionState_SUCCEEDED:
 				runStatus = run.Status_SUCCEEDED
