@@ -108,6 +108,11 @@ module.exports = {
             importNames: ['default'],
             message: '`chain` from `lodash-es` does not work with tree-shaking',
           },
+          {
+            group: ['react-router-dom'],
+            importNames: ['useSearchParams'],
+            message: 'use `useSyncedSearchParams` instead',
+          },
         ],
       },
     ],
