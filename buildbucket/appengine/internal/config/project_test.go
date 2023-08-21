@@ -813,6 +813,192 @@ func TestValidateProject(t *testing.T) {
 		})
 	})
 
+	Convey("validate project common config", t, func() {
+		vctx := &validation.Context{
+			Context: memory.Use(context.Background()),
+		}
+		configSet := "projects/test"
+		path := "cr-buildbucket.cfg"
+		backendSettings := []*pb.BackendSetting{
+			{
+				Target:   "swarming://chromium-swarm",
+				Hostname: "swarming_hostname",
+			},
+			{
+				Target:   "swarming://chromium-swarm-alt",
+				Hostname: "swarming_hostname-alt",
+			},
+		}
+		settingsCfg := &pb.SettingsCfg{Backends: backendSettings}
+		_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+
+		Convey("ok", func() {
+			var okCfg = `
+				buckets {
+					name: "ci"
+					swarming {
+						builders {
+							name: "b1"
+							exe {
+								cipd_package: "infra/executable/bar"
+								cipd_version: "refs/heads/main"
+							}
+							properties: "{}"
+							backend: {
+								target: "swarming://chromium-swarm"
+							}
+							backend_alt: {
+								target: "swarming://chromium-swarm-alt"
+							}
+						}
+					}
+				}
+				common_config {
+					backend_targets: "swarming://chromium-swarm"
+					backend_targets: "swarming://chromium-swarm-alt"
+				}
+			`
+			So(validateProjectCfg(vctx, configSet, path, []byte(okCfg)), ShouldBeNil)
+			So(vctx.Finalize(), ShouldBeNil)
+		})
+
+		Convey("no backends in common config, and that's allowed", func() {
+			var okCfg = `
+				buckets {
+					name: "ci"
+					swarming {
+						builders {
+							name: "b1"
+							exe {
+								cipd_package: "infra/executable/bar"
+								cipd_version: "refs/heads/main"
+							}
+							properties: "{}"
+							backend: {
+								target: "swarming://chromium-swarm"
+							}
+							backend_alt: {
+								target: "swarming://chromium-swarm-alt"
+							}
+						}
+					}
+				}
+			`
+			So(validateProjectCfg(vctx, configSet, path, []byte(okCfg)), ShouldBeNil)
+			So(vctx.Finalize(), ShouldBeNil)
+		})
+
+		Convey("project common backends missing backend targets", func() {
+			var okCfg = `
+				buckets {
+					name: "ci"
+					swarming {
+						builders {
+							name: "b1"
+							exe {
+								cipd_package: "infra/executable/bar"
+								cipd_version: "refs/heads/main"
+							}
+							properties: "{}"
+							backend: {
+								target: "swarming://chromium-swarm"
+							}
+							backend_alt: {
+								target: "swarming://chromium-swarm-alt"
+							}
+						}
+					}
+				}
+				common_config {
+					backend_targets: "swarming://chromium-swarm"
+				}
+			`
+			So(validateProjectCfg(vctx, configSet, path, []byte(okCfg)), ShouldBeNil)
+			ve, ok := vctx.Finalize().(*validation.Error)
+			So(ok, ShouldEqual, true)
+			So(len(ve.Errors), ShouldEqual, 1)
+			So(ve.Errors[0].Error(), ShouldContainSubstring, `value ["swarming://chromium-swarm"] is different from backend targets from builders ["swarming://chromium-swarm" "swarming://chromium-swarm-alt"]`)
+		})
+
+		Convey("project common backends mismatch backend targets", func() {
+			var okCfg = `
+				buckets {
+					name: "ci"
+					swarming {
+						builders {
+							name: "b1"
+							exe {
+								cipd_package: "infra/executable/bar"
+								cipd_version: "refs/heads/main"
+							}
+							properties: "{}"
+							backend: {
+								target: "swarming://chromium-swarm"
+							}
+							backend_alt: {
+								target: "swarming://chromium-swarm-alt"
+							}
+						}
+					}
+				}
+				common_config {
+					backend_targets: "swarming://chromium-swarm"
+					backend_targets: "swarming://chromium-swarm-wrong"
+				}
+			`
+			So(validateProjectCfg(vctx, configSet, path, []byte(okCfg)), ShouldBeNil)
+			ve, ok := vctx.Finalize().(*validation.Error)
+			So(ok, ShouldEqual, true)
+			So(len(ve.Errors), ShouldEqual, 1)
+			So(ve.Errors[0].Error(), ShouldContainSubstring, `value ["swarming://chromium-swarm" "swarming://chromium-swarm-wrong"] is different from backend targets from builders ["swarming://chromium-swarm" "swarming://chromium-swarm-alt"]`)
+		})
+
+		Convey("project common backends extra backend targets", func() {
+			var okCfg = `
+				buckets {
+					name: "ci"
+					swarming {
+						builders {
+							name: "b1"
+							exe {
+								cipd_package: "infra/executable/bar"
+								cipd_version: "refs/heads/main"
+							}
+							properties: "{}"
+							backend: {
+								target: "swarming://chromium-swarm"
+							}
+						}
+					}
+				}
+				buckets {
+					name: "try"
+					swarming {
+						builders {
+							name: "b2"
+							exe {
+								cipd_package: "infra/executable/bar"
+								cipd_version: "refs/heads/main"
+							}
+							properties: "{}"
+							backend: {
+								target: "swarming://chromium-swarm"
+							}
+						}
+					}
+				}
+				common_config {
+					backend_targets: "swarming://chromium-swarm"
+					backend_targets: "swarming://chromium-swarm-alt"
+				}
+			`
+			So(validateProjectCfg(vctx, configSet, path, []byte(okCfg)), ShouldBeNil)
+			ve, ok := vctx.Finalize().(*validation.Error)
+			So(ok, ShouldEqual, true)
+			So(len(ve.Errors), ShouldEqual, 1)
+			So(ve.Errors[0].Error(), ShouldContainSubstring, `value ["swarming://chromium-swarm" "swarming://chromium-swarm-alt"] is different from backend targets from builders ["swarming://chromium-swarm"]`)
+		})
+	})
 }
 
 func TestUpdateProject(t *testing.T) {
@@ -953,8 +1139,8 @@ func TestUpdateProject(t *testing.T) {
 				Cmd:         []string{"luciexe"},
 			},
 		}
-		expectedBldrHash1, _, _ := computeBuilderHash(expectedBuilder1)
-		expectedBldrHash2, _, _ := computeBuilderHash(expectedBuilder2)
+		expectedBldrHash1, _, _ := computeProtoHash(expectedBuilder1)
+		expectedBldrHash2, _, _ := computeProtoHash(expectedBuilder2)
 		So(stripBuilderProtos(actualBuilders), ShouldResembleProto, []*pb.BuilderConfig{expectedBuilder1, expectedBuilder2})
 		So(actualBuilders, ShouldResemble, []*model.Builder{
 			{
@@ -1102,8 +1288,8 @@ func TestUpdateProject(t *testing.T) {
 					Cmd:         []string{"luciexe"},
 				},
 			}
-			expectedBldrHash1, _, _ := computeBuilderHash(expectedBuilder1)
-			expectedBldrHash2, _, _ := computeBuilderHash(expectedBuilder2)
+			expectedBldrHash1, _, _ := computeProtoHash(expectedBuilder1)
+			expectedBldrHash2, _, _ := computeProtoHash(expectedBuilder2)
 			So(stripBuilderProtos(actualBuilders), ShouldResembleProto, []*pb.BuilderConfig{expectedBuilder1, expectedBuilder2})
 			So(actualBuilders, ShouldResemble, []*model.Builder{
 				{
@@ -1294,7 +1480,7 @@ func TestUpdateProject(t *testing.T) {
 					Cmd:         []string{"luciexe"},
 				},
 			}
-			dartBuilderHash, _, _ := computeBuilderHash(dartBuilder)
+			dartBuilderHash, _, _ := computeProtoHash(dartBuilder)
 			So(stripBuilderProtos(actualBuilders), ShouldResembleProto, []*pb.BuilderConfig{dartBuilder})
 			So(actualBuilders, ShouldResemble, []*model.Builder{
 				{
@@ -1352,7 +1538,7 @@ func TestUpdateProject(t *testing.T) {
 					Cmd:         []string{"luciexe"},
 				},
 			}
-			dartBuilderHash, _, _ := computeBuilderHash(dartBuilder)
+			dartBuilderHash, _, _ := computeProtoHash(dartBuilder)
 			So(stripBuilderProtos(actualBuilders), ShouldResembleProto, []*pb.BuilderConfig{dartBuilder})
 			So(actualBuilders, ShouldResemble, []*model.Builder{
 				{
@@ -1633,6 +1819,44 @@ func TestUpdateProject(t *testing.T) {
 				dartBuilders := []*model.Builder{}
 				So(datastore.GetAll(ctx, datastore.NewQuery(model.BucketKind).Ancestor(model.BucketKey(ctx, "dart", "try")), &dartBuilders), ShouldBeNil)
 				So(dartBuilders, ShouldBeEmpty)
+			})
+		})
+
+		Convey("backend_targets", func() {
+			defer restoreCfgVars()
+			dartBuildbucketCfg = origDartCfg + `
+	common_config {
+		backend_targets: "target1"
+		backend_targets: "target2"
+	}`
+			dartRevision = "dart_add_common_targets"
+
+			// before UpdateProjectCfg, no project entity.
+			So(datastore.Get(ctx, &model.Project{ID: "dart"}), ShouldEqual, datastore.ErrNoSuchEntity)
+			So(UpdateProjectCfg(ctx), ShouldBeNil)
+			actualProj := &model.Project{ID: "dart"}
+			So(datastore.Get(ctx, actualProj), ShouldBeNil)
+			sort.Strings(actualProj.CommonConfig.BackendTargets)
+			So(actualProj.CommonConfig.BackendTargets, ShouldEqual, []string{
+				"target1",
+				"target2",
+			})
+
+			Convey("modify", func() {
+				dartBuildbucketCfg = origDartCfg + `
+			common_config {
+				backend_targets: "target1"
+				backend_targets: "target3"
+			}`
+				dartRevision = "dart_modify_common_targets"
+				So(UpdateProjectCfg(ctx), ShouldBeNil)
+				actualProj := &model.Project{ID: "dart"}
+				So(datastore.Get(ctx, actualProj), ShouldBeNil)
+				sort.Strings(actualProj.CommonConfig.BackendTargets)
+				So(actualProj.CommonConfig.BackendTargets, ShouldEqual, []string{
+					"target1",
+					"target3",
+				})
 			})
 		})
 	})
