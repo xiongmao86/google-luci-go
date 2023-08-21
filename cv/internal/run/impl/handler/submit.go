@@ -233,9 +233,25 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 				return impl.RdbNotifier.Schedule(ctx, rs.ID)
 			},
 		)
+		pp := func() {
+			childRuns, err := run.LoadPendingChildRuns(ctx, rs.ID)
+			if err != nil {
+				return err
+			}
+			for _, child := range childRuns {
+				if child.status == run.Status_WAITING_FOR_SUBMISSION {
+					if err := impl.RM.NotifyReadyForSubmissions(ctx, childRunID, eta); err != nil {
+						return err
+					}
+				}
+			}
+			return nil
+
+		}
 		return &Result{
-			State:        rs,
-			SideEffectFn: se,
+			State:         rs,
+			SideEffectFn:  se,
+			PostProcessFn: pp,
 		}, nil
 	case eventpb.SubmissionResult_FAILED_TRANSIENT:
 		rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
@@ -622,6 +638,16 @@ func makeSubmissionMsgSuffix(submitted, failed, pending []*run.RunCL) string {
 		)
 	}
 	return fmt.Sprintf(noneSubmittedMsgSuffixFmt, strings.Join(notSubmittedURLs, "\n* "))
+}
+
+func startChildSubmit(ctx context.Context, rs state.RunState) error {
+	// get child,
+	// if child.stats == WAITING_FOR_SUBMISSION
+	// wake childRun up to submit.
+	if err := rm.NotifyReadyForSubmissions(ctx, childRunID, eta); err != nil {
+		return err
+	}
+	return nil
 }
 
 ////////////////////////////////////////////////////////////////////////////////
