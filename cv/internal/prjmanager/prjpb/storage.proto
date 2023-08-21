@@ -83,6 +83,14 @@ message PState {
   // Sorted by CL ID.
   repeated PurgingCL purging_cls = 13;
 
+  // TriggeringCLs are CLs currently being triggered.
+  //
+  // They are tracked in PState to avoid creating duplicate triggering tasks.
+  // A TriggeringCL is kept in PState until the triggering process stops.
+  //
+  // Sorted by CL ID.
+  repeated TriggeringCL triggering_cls = 14;
+
   // If true, components partition must be redone as soon as possible.
   bool repartition_required = 21;
   // PRuns which can't yet be added to any component but should be. Sorted by
@@ -282,6 +290,25 @@ message PurgingCL {
     cv.internal.run.Triggers triggers = 4;
     bool all_active_triggers = 5;
   }
+}
+
+// TriggeringCL represents CQ trigger of a CL.
+//
+// The triggering process is initiated to the deps of a given CL, if
+// - the given CL received a CQ vote,
+// - the dependencies do not have the CQ vote yet.
+//
+// These tasks are tracked in PM state to deduplicate TQ tasks for
+// the same dep. For example, given CL1 -> CL2 -> CL3, both CL2 and CL3
+// may enqueue tasks for triggering CL1.
+message TriggeringCL {
+  // ID of the CL to trigger.
+  int64 clid = 1;
+  // trigger is the trigger to be made on the CL.
+  // e.g., mode and email.
+  cv.internal.run.Trigger trigger = 2;
+  // Reason of the trigger.
+  string reason = 3;
 }
 
 // PurgeReason represent a list of errors with the CL that would require that
