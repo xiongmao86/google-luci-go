@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d12841d_5b2cae92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-21T23:57:27Z",
+      "side": 1,
+      "message": "Scott, Yiwei, can you take a look at this general direction for serializing submits, before I write tests or clean things up with comments/docstrings.",
+      "revId": "c30196ba84163963a232648881b9bcb8892106f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70376a7_98722e75",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-21T23:57:27Z",
+      "side": 1,
+      "message": "Is this fine to reuse WAITING_FOR_SUBMISSION and NotifyReadyForSubmission?\n\nI would also create a new WAITING_FOR_DEPS_SUBMISSION and NotifyParentSubmitted\n\nbut NotifyReadyForSubmission seems to take it where I want it to go: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/manager.go;l\u003d459?q\u003d%22.ReadyForSubmission%22\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fcv%2F",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 243,
+        "endChar": 64
+      },
+      "revId": "c30196ba84163963a232648881b9bcb8892106f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
