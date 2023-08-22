@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e38aac_48672903",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-22T15:03:15Z",
+      "side": 1,
+      "message": "can we remove this html now that it is back to markdown?",
+      "range": {
+        "startLine": 149,
+        "startChar": 36,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "741c3e181f15b5f87d6bf63cdfd7f2cab4f6ad1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0574a5f2_ea1ae5da",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-22T15:03:15Z",
+      "side": 1,
+      "message": "SummaryMarkdown",
+      "range": {
+        "startLine": 395,
+        "startChar": 15,
+        "endLine": 395,
+        "endChar": 26
+      },
+      "revId": "741c3e181f15b5f87d6bf63cdfd7f2cab4f6ad1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64227790_9a0fe536",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-22T15:03:15Z",
+      "side": 1,
+      "message": "same here?",
+      "range": {
+        "startLine": 399,
+        "startChar": 21,
+        "endLine": 399,
+        "endChar": 26
+      },
+      "revId": "741c3e181f15b5f87d6bf63cdfd7f2cab4f6ad1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
