@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ed394a_8d6fb925",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-22T22:59:41Z",
+      "side": 1,
+      "message": "```suggestion\n\t// TODO: crbug/1470341 - once the dogfood process is done,\n```\n\nLet\u0027s follow the new TODO format go/todo-style ?",
+      "revId": "12c66bb3693e2bf7b2b5b3f662253ac3a1264778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b870404_5efb6966",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-22T22:59:41Z",
+      "side": 1,
+      "message": "I\u0027m fine with leaving the `ctx` as it may be useful in the future.",
+      "range": {
+        "startLine": 201,
+        "startChar": 40,
+        "endLine": 202,
+        "endChar": 16
+      },
+      "revId": "12c66bb3693e2bf7b2b5b3f662253ac3a1264778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6edfa04_21bfe975",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-22T22:59:41Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about this. I think if a CL has CQ+1, it\u0027s okay to override it with CQ+2 vote. It should save some work from you for [CL purging](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/usertext/cl_error.go;l\u003d91;drc\u003d0961ad2e9d39015ab7a16ca654db51b3dc563c70). But if you feel like this is necessary. Feel free to continue the implementation.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 47
+      },
+      "revId": "12c66bb3693e2bf7b2b5b3f662253ac3a1264778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a5e303_1bf41c49",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-22T22:59:41Z",
+      "side": 1,
+      "message": "mce 😄 unless it\u0027s intentional",
+      "range": {
+        "startLine": 111,
+        "startChar": 35,
+        "endLine": 111,
+        "endChar": 39
+      },
+      "revId": "12c66bb3693e2bf7b2b5b3f662253ac3a1264778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc067b5_5993611b",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-22T22:59:41Z",
+      "side": 1,
+      "message": "Should we put it in common package since it is used by both rm and pm?",
+      "revId": "12c66bb3693e2bf7b2b5b3f662253ac3a1264778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
