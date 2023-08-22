@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c4fd0c_c4c87238",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-22T21:15:24Z",
+      "side": 1,
+      "message": "i don\u0027t think or know if it matters. but since it exists i thought we should use it?",
+      "range": {
+        "startLine": 128,
+        "startChar": 21,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "03552c72801666e81062c9f7cec64c7c089b7eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
