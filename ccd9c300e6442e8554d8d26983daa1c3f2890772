@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab0e50a_5dc3eb09",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-22T21:19:28Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "ccd9c300e6442e8554d8d26983daa1c3f2890772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
