@@ -38,6 +38,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/tq"
@@ -45,6 +47,16 @@ import (
 
 	// Add support for datastore transactions in TQ.
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
+)
+
+var (
+	taskCounter = metric.NewCounter(
+		"bisection/test_failure/bisection/task_triggered",
+		"The number of test failure bisection task triggered, by LUCI project.",
+		nil,
+		// The LUCI Project.
+		field.String("project"),
+	)
 )
 
 const (
@@ -107,6 +119,7 @@ func Run(ctx context.Context, analysisID int64, luciAnalysis analysis.AnalysisCl
 	if err != nil {
 		return errors.Annotate(err, "get test failure analysis").Err()
 	}
+	taskCounter.Add(ctx, 1, tfa.Project)
 
 	defer func() {
 		if reterr != nil {

@@ -19,6 +19,7 @@ package testfailuredetection
 import (
 	"context"
 	"math"
+	"time"
 
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/lucianalysis"
@@ -33,10 +34,33 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/tq"
 	"google.golang.org/protobuf/proto"
+)
+
+var (
+	durationGauge = metric.NewFloat(
+		"bisection/test_failure/detection/duration",
+		"How long it is taking to detect a test failure, by LUCI Project.",
+		&types.MetricMetadata{
+			Units: types.Seconds,
+		},
+		// The LUCI project.
+		field.String("project"),
+	)
+
+	taskCounter = metric.NewCounter(
+		"bisection/test_failure/detection/task_triggered",
+		"The number of test failure detection task triggered, by LUCI project.",
+		nil,
+		// The LUCI Project.
+		field.String("project"),
+	)
 )
 
 const (
@@ -64,7 +88,11 @@ func RegisterTaskClass(srv *server.Server, luciAnalysisProject string) error {
 	handler := func(c context.Context, payload proto.Message) error {
 		task := payload.(*tpb.TestFailureDetectionTask)
 		logging.Infof(c, "Processing test failure detection task %v", task)
+		taskCounter.Add(ctx, 1, task.Project)
+		start := time.Now()
 		err := Run(ctx, ac, task)
+		elapsed := time.Since(start)
+		durationGauge.Set(ctx, elapsed.Seconds(), task.Project)
 		if err != nil {
 			err = errors.Annotate(err, "run detection").Err()
 			logging.Errorf(ctx, err.Error())
