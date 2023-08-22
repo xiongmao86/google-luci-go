@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1f21ca_a58ea558",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-22T19:32:37Z",
+      "side": 1,
+      "message": "I think 1.39.15 is more appropriate per https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/README.md;l\u003d93-97;bpv\u003d0",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "82bd33bf56611ad5753e2123f0639cad6d9a02c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
