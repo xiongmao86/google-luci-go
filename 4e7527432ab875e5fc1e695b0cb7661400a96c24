@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7616241_b65adb4d",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-22T01:42:02Z",
+      "side": 1,
+      "message": "nit; it might be safer to use `len(rs.DepRuns) \u003e 0`. It produces the same evaluation result whether DepRuns is an empty slice or nil.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6b64ac_7f7bd1c2",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-22T01:42:02Z",
+      "side": 1,
+      "message": "I\u0027d consider panic() here.\n\nWe never remove Run entities. (Maybe we should for a retention policy) If a parent run entity doesn\u0027t exist, it must be a bug, and I don\u0027t think retrying the TQ will ever succeed.\n\nGenerally speaking, I consider panic(), if retrying a given task won\u0027t fix the error, and a code change is required to fix the error. If this error could happen during a normal operation or somehow it\u0027s ok to let the task fail repeatedly until the TQ message gets retried (max-age-1h in the current configuration), then I\u0027d simply return nil to ignore the error, but log it with logging.Errorf().\n\nWDYT? yiwzhang@?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 92
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081be778_3dc90056",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-22T01:42:02Z",
+      "side": 1,
+      "message": "This is another failure status. This should never happen, and panic() if happen.",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e168e92f_3c5518c2",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-22T01:42:02Z",
+      "side": 1,
+      "message": "This should reject the run and revoke the CQ label. For example, L78 checks the run options, and schedules a task to reset the trigger at L106, if the check fails.\n\nIf the parent run has already failed or cancelled, there is no reason to start this Run, as the submission requirements cannot be met and the tryjobs will likely fail, too.",
+      "range": {
+        "startLine": 71,
+        "startChar": 60,
+        "endLine": 71,
+        "endChar": 99
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
