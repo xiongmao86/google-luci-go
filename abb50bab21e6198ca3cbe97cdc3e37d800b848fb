@@ -46,6 +46,30 @@
       },
       "revId": "abb50bab21e6198ca3cbe97cdc3e37d800b848fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72613858_8c226069",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-22T21:39:08Z",
+      "side": 1,
+      "message": "Added specific unit tests. Also added an additional error check to ensure that `T` is a pointer type.",
+      "parentUuid": "7f367ec5_2ded267e",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 66
+      },
+      "revId": "abb50bab21e6198ca3cbe97cdc3e37d800b848fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
