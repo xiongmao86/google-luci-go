@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab7849c9_04f776b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-22T01:29:19Z",
+      "side": 1,
+      "message": "overall direction lgtm.",
+      "parentUuid": "1d12841d_5b2cae92",
+      "revId": "c30196ba84163963a232648881b9bcb8892106f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f70376a7_98722e75",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 6
