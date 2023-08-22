@@ -18,6 +18,7 @@ import (
 	"context"
 	"fmt"
 
+	"google.golang.org/api/run/v1"
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/common/errors"
@@ -296,6 +297,15 @@ func LoadRunLogEntries(ctx context.Context, runID common.RunID) ([]*LogEntry, er
 		out = append(out, e.Entries.GetEntries()...)
 	}
 	return out, nil
+}
+
+func LoadChildRuns(ctx context.Context, runID common.RunID, status run.Status) ([]*Run, error) {
+	q := datastore.NewQuery(common.RunKind).FilterField(runID, "IN", "DepRuns").FilterField("Status", "=", status)
+	var runs []*Run
+	if err := datastore.GetAll(ctx, q, runs); err != nil {
+		return nil, errors.Annotate(err, "failed to fetch dependency Run entities").Tag(transient.Tag).Err
+	}
+	return runs, nil
 }
 
 type nullRunChecker struct{}

@@ -26,6 +26,8 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run"
@@ -101,6 +103,21 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 			switch executionStatus := es.GetStatus(); {
 			case executionStatus == tryjob.ExecutionState_SUCCEEDED && rs.Mode == run.FullRun:
 				rs.Status = run.Status_WAITING_FOR_SUBMISSION
+				// Check DepRuns to see if we can start submitting this run.
+				if rs.DepRuns {
+					runs, errs := run.LoadRunsFromIDs(rs.DepRuns).Do(ctx)
+					for i, r := range runs {
+						switch err := errs[i]; {
+						case err == datastore.ErrNoSuchEntity:
+							return nil, errors.Reason("Run %s has a non-existent DepRuns Run %s", rs.ID, r.ID).Err()
+						case err != nil:
+							return nil, errors.Annotate(err, "failed to load run %s", r.ID).Tag(transient.Tag).Err()
+						case r.status != run.Status_SUCCEEDED:
+							// We cannot start submitting this CL.
+							return &Result{State: rs}, nil
+						}
+					}
+				}
 				return impl.OnReadyForSubmission(ctx, rs)
 			case executionStatus == tryjob.ExecutionState_SUCCEEDED:
 				runStatus = run.Status_SUCCEEDED
