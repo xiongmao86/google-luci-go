@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26546ba_632b94eb",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-22T23:31:20Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "38e38aac_48672903",
+      "range": {
+        "startLine": 149,
+        "startChar": 36,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "741c3e181f15b5f87d6bf63cdfd7f2cab4f6ad1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0574a5f2_ea1ae5da",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8791cf35_4d6902a4",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-22T23:31:20Z",
+      "side": 1,
+      "message": "This is https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d523;drc\u003d130a677804cefdc5a714cf0d84422ed466ea0329 which I didn\u0027t change.\n\nBut change the value back to  `err.Error()`",
+      "parentUuid": "0574a5f2_ea1ae5da",
+      "range": {
+        "startLine": 395,
+        "startChar": 15,
+        "endLine": 395,
+        "endChar": 26
+      },
+      "revId": "741c3e181f15b5f87d6bf63cdfd7f2cab4f6ad1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64227790_9a0fe536",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-22T15:03:15Z",
       "side": 1,
       "message": "same here?",
+      "range": {
+        "startLine": 399,
+        "startChar": 21,
+        "endLine": 399,
+        "endChar": 26
+      },
+      "revId": "741c3e181f15b5f87d6bf63cdfd7f2cab4f6ad1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8109fc_ff16f063",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-22T23:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64227790_9a0fe536",
       "range": {
         "startLine": 399,
         "startChar": 21,
