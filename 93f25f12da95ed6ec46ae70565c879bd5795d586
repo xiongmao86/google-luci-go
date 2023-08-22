@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703cfad8_abfbe53a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-22T16:41:16Z",
+      "side": 1,
+      "message": "My only concern is that if a subpackage appears, it will change meaning of these links. In that sense a real redirect might be better. But I can also see how it can be confusing. Considering this situation is rare, let\u0027s keep this CL as is and add clearer UI for packages that also have subpackages later, if necessary.",
+      "revId": "93f25f12da95ed6ec46ae70565c879bd5795d586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
