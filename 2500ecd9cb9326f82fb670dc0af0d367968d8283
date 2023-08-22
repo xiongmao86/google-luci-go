@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d57e66_5bdda138",
+        "filename": "analysis/frontend/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-22T23:32:23Z",
+      "side": 1,
+      "message": "Thank you. I didn\u0027t realized removing the \"synchronized\" will change it from start-time to end-time. Updated.",
+      "parentUuid": "70e14eea_ec7fc306",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "2500ecd9cb9326f82fb670dc0af0d367968d8283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c66d4799_1b25fe03",
@@ -61,6 +85,24 @@
       "writtenOn": "2023-08-22T07:41:12Z",
       "side": 1,
       "message": "ditto here, I would recommend `every 10 minutes from 0:07 to 23:59`, which will offset the schedule but keep it running every 10 minutes.",
+      "revId": "2500ecd9cb9326f82fb670dc0af0d367968d8283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f055970_bb62e49e",
+        "filename": "analysis/frontend/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-22T23:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c66d4799_1b25fe03",
       "revId": "2500ecd9cb9326f82fb670dc0af0d367968d8283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
