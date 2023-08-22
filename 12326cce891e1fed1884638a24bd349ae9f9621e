@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afc029c_0aada1ca",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-22T00:54:12Z",
+      "side": 1,
+      "message": "`if len(rs.DepRuns) \u003e 0`",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 107,
+        "endChar": 17
+      },
+      "revId": "12326cce891e1fed1884638a24bd349ae9f9621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a49229_0c6076b9",
+        "filename": "cv/internal/run/load.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-22T00:54:12Z",
+      "side": 1,
+      "message": "I haven\u0027t figured out how, but I believe that you can use `Eq(\"DepRuns\", runID)`. \nAt least, that\u0027s how the below logic works.\n\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/metrics/builder.go;l\u003d174\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/model/build.go;l\u003d144\n\nJust for clarification, I copied the comment for `tags`.\n```\n// Tags is a slice of \"\u003ckey\u003e:\u003cvalue\u003e\" strings taken from Proto.Tags.\n// Stored separately in order to index.\n```\n\nBuild stores all the properties in Build.Proto, and `tags` is already stored in Build.Proto. That said, the tags are copied and stored in a separate field, `tags`, in `Build` to make the tags searchable and indexed. That\u0027s what `Stored separately in order to index` means in the context.",
+      "range": {
+        "startLine": 303,
+        "startChar": 61,
+        "endLine": 303,
+        "endChar": 63
+      },
+      "revId": "12326cce891e1fed1884638a24bd349ae9f9621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
