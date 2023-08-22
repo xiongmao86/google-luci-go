@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af8308e0_2035ab3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-22T00:44:13Z",
+      "side": 1,
+      "message": "Same as https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4793403\nPTAL at general direction before I add tests etc.",
+      "revId": "4ce9efab41da302f01283745306ca9275402514f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
