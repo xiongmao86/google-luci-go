@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd1f0ce0_be8e4128",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-22T18:33:08Z",
+      "side": 1,
+      "message": "no strong reason. It just a vague sense that starting the child run should be a separate thing from anything in the parent run, including ending the parent run. would it be better to do this in the sideeffect?",
+      "parentUuid": "115606e9_e62dd64f",
+      "range": {
+        "startLine": 253,
+        "startChar": 3,
+        "endLine": 253,
+        "endChar": 16
+      },
+      "revId": "7d0b1d0280551846286d7252304c990999307976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ea1f243_37cba9ab",
         "filename": "cv/internal/run/impl/handler/tryjobs.go",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-22T01:29:19Z",
       "side": 1,
       "message": "I feel that it might be safer to move this logic to OnReadyForSubmission(). It already handles a case for postponing due to tree-closure, or unexpected status, which could be caused by transaction failures.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/submit.go;l\u003d78\n\nIt might be better to have this block to OnReadyForSubmission() so that it cover all the various cases for postponing.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 5
+      },
+      "revId": "7d0b1d0280551846286d7252304c990999307976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc0c7c2_4ae32585",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-22T18:33:08Z",
+      "side": 1,
+      "message": "moved",
+      "parentUuid": "5ea1f243_37cba9ab",
       "range": {
         "startLine": 107,
         "startChar": 4,
