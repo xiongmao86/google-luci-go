@@ -91,6 +91,30 @@
       },
       "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac426361_2b6752de",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-22T17:27:35Z",
+      "side": 1,
+      "message": "just checking we will also have a separate \"pipeline\" that would schedule Run cancellations whenever the parent run was cancelled/failed?\n\nalso seems like it would make sense to move this logic into validateRunOptions? i\u0027ll move it",
+      "parentUuid": "e168e92f_3c5518c2",
+      "range": {
+        "startLine": 71,
+        "startChar": 60,
+        "endLine": 71,
+        "endChar": 99
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
