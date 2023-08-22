@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7198c5b7_7eae503a",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-22T07:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43d5babb_2ea5097d",
+      "range": {
+        "startLine": 55,
+        "startChar": 40,
+        "endLine": 55,
+        "endChar": 44
+      },
+      "revId": "caf64d8137dfc55a850194cd72e3de411b2f3232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2f00a7e_f9918ecd",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c2cefb_cddcd122",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-22T07:44:30Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "c2f00a7e_f9918ecd",
+      "revId": "caf64d8137dfc55a850194cd72e3de411b2f3232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80361723_87001f2f",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-08-22T06:32:03Z",
       "side": 1,
       "message": "Nits: tasks?",
+      "range": {
+        "startLine": 59,
+        "startChar": 40,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "caf64d8137dfc55a850194cd72e3de411b2f3232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ff31eb_9aa495b4",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-22T07:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80361723_87001f2f",
       "range": {
         "startLine": 59,
         "startChar": 40,
