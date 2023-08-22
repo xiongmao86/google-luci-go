@@ -79,6 +79,22 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 	case status != run.Status_WAITING_FOR_SUBMISSION:
 		panic(fmt.Errorf("impossible status %s", status))
 	}
+	// Check DepRuns to see if we can start submitting this run.
+	if len(rs.DepRuns) > 0 {
+		runs, errs := run.LoadRunsFromIDs(rs.DepRuns).Do(ctx)
+		for i, r := range runs {
+			switch err := errs[i]; {
+			case err == datastore.ErrNoSuchEntity:
+				panic(fmt.Errorf("Run %s has a non-existent DepRuns Run %s", rs.ID, r.ID))
+			case err != nil:
+				return nil, errors.Annotate(err, "failed to load run %s", r.ID).Tag(transient.Tag).
+					Err()
+			case r.status != run.Status_SUCCEEDED:
+				// We cannot start submitting this CL.
+				return &Result{State: rs}, nil
+			}
+		}
+	}
 
 	if rs.Mode != run.FullRun {
 		panic(fmt.Errorf("impossible, %s runs cannot submit CLs", rs.Mode))
@@ -233,9 +249,24 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 				return impl.RdbNotifier.Schedule(ctx, rs.ID)
 			},
 		)
+		pp := func(ctx context.Context) error {
+			childRuns, err := run.LoadChildRuns(ctx, rs.ID, run.Status_WAITING_FOR_SUBMISSION)
+			if err != nil {
+				return err
+			}
+
+			for _, child := range childRuns {
+				if err := impl.RM.NotifyReadyForSubmission(ctx, child.ID, clock.Now(ctx).UTC()); err != nil {
+					return err
+				}
+			}
+			return nil
+
+		}
 		return &Result{
-			State:        rs,
-			SideEffectFn: se,
+			State:         rs,
+			SideEffectFn:  se,
+			PostProcessFn: pp,
 		}, nil
 	case eventpb.SubmissionResult_FAILED_TRANSIENT:
 		rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
