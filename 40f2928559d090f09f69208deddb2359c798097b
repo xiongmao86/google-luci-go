@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57196410_a1965312",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-22T20:07:18Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 84,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "40f2928559d090f09f69208deddb2359c798097b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62374180_0ade604c",
+        "filename": "client/cmd/swarming/swarmingimpl/bots.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-22T20:07:18Z",
+      "side": 1,
+      "message": "when not using pointers, `botInfos[i].Proto \u003d bot`",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "40f2928559d090f09f69208deddb2359c798097b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674512bb_befbc7d5",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-22T20:07:18Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 107,
+        "startChar": 9,
+        "endLine": 107,
+        "endChar": 10
+      },
+      "revId": "40f2928559d090f09f69208deddb2359c798097b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f639bb86_ee82e912",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-22T20:07:18Z",
+      "side": 1,
+      "message": "Note you can inline struct definitions. This is useful if they are used exactly once and you don\u0027t need to name them.\n\n```\nrequests :\u003d struct {\n  Requests []*newTaskRequest `json:\"requests\"`\n}{}\n```\n\nThis avoid clutter associated with lots of types.\n\nAnother option is to define the type locally inside the function.",
+      "range": {
+        "startLine": 149,
+        "startChar": 13,
+        "endLine": 149,
+        "endChar": 23
+      },
+      "revId": "40f2928559d090f09f69208deddb2359c798097b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309f82f5_358d5d52",
+        "filename": "client/cmd/swarming/swarmingimpl/trigger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-22T20:07:18Z",
+      "side": 1,
+      "message": "`var secretBytes []byte`\n\na nil []byte is a valid zero byte slice",
+      "range": {
+        "startLine": 376,
+        "startChar": 1,
+        "endLine": 376,
+        "endChar": 26
+      },
+      "revId": "40f2928559d090f09f69208deddb2359c798097b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
