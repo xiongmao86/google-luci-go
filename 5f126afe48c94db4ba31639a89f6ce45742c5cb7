@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eeb0cdc_9abdb7af",
+        "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/synced_search_params.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-22T06:01:48Z",
+      "side": 1,
+      "message": "I think this is Ok.\nreact-router-dom is an installed module.\nAdding another external link has a slight chance of it getting outdated.",
+      "parentUuid": "409b85ba_36d54e0a",
+      "revId": "5f126afe48c94db4ba31639a89f6ce45742c5cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c8e19e6_936cfeb0",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5294e68e_a8367033",
+        "filename": "milo/ui/src/pages/build_page/build_page_short_link.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-22T06:01:48Z",
+      "side": 1,
+      "message": "it does.",
+      "parentUuid": "2c8e19e6_936cfeb0",
+      "range": {
+        "startLine": 39,
+        "startChar": 70,
+        "endLine": 39,
+        "endChar": 74
+      },
+      "revId": "5f126afe48c94db4ba31639a89f6ce45742c5cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca6d377_29769710",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-08-22T05:14:09Z",
       "side": 1,
       "message": "Remove this?",
+      "revId": "5f126afe48c94db4ba31639a89f6ce45742c5cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1211bc06_1c52a7ef",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-22T06:01:48Z",
+      "side": 1,
+      "message": "Oops. Removed.",
+      "parentUuid": "9ca6d377_29769710",
       "revId": "5f126afe48c94db4ba31639a89f6ce45742c5cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
