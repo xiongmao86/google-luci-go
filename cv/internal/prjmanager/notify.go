@@ -97,6 +97,14 @@ func (n *Notifier) NotifyPurgeCompleted(ctx context.Context, luciProject string,
 	})
 }
 
+// NotifyTriggerCLsCompleted tells Project Manager the completion of
+// a TriggeringCLsTask
+func (n *Notifier) NotifyTriggerCLsCompleted(ctx context.Context, luciProject string, operationID string) error {
+	return n.SendNow(ctx, &prjpb.Event_TriggerCLCompleted{
+		OperationId: operationID,
+	})
+}
+
 // NotifyRunCreated is sent by Project Manager to itself within a Run creation
 // transaction.
 //

@@ -265,6 +265,16 @@ func (h *Handler) OnCLsUpdated(ctx context.Context, s *State, clEVersions map[in
 	return s, nil, nil
 }
 
+// OnTriggerCompleted updates state as a result of completed trigger operations.
+func (h *Handler) OnTriggerCompleted(ctx context.Context, s *State, events []*prjpb.TriggerCompleted) (*State, SideEffect, error) {
+	s.ensureNotYetCloned()
+
+	//
+	// If a vote is succeeded, CV already or will create a run for the CL, when
+	// it processes the vote via OnCLsUpdated.
+	// or
+}
+
 // OnPurgesCompleted updates state as a result of completed purge operations.
 func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prjpb.PurgeCompleted) (_ *State, __ SideEffect, err error) {
 	s.ensureNotYetCloned()
