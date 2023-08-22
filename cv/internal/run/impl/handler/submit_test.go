@@ -177,6 +177,28 @@ func TestOnReadyForSubmission(t *testing.T) {
 			So(res.PostProcessFn, ShouldBeNil)
 		})
 
+		Convey("Do not submit unless/until parent Run is successful", func() {
+			const parentRun = common.RunID("parent/1-cow")
+			childRun := run.Run{
+				ID:      common.RunID("child/1-calf"),
+				DepRuns: common.RunIDs{parentRun},
+				Status:  run.Status_WAITING_FOR_SUBMISSION,
+			}
+			So(datastore.Put(ctx,
+				&run.Run{
+					ID:     parentRun,
+					Status: run.Status_CANCELLED,
+				},
+			), ShouldBeNil)
+			childRs := &state.RunState{Run: childRun}
+			_, err := h.OnReadyForSubmission(ctx, childRs)
+			So(err, ShouldBeNil)
+			So(res.State, ShouldEqual, rs)
+			So(res.SideEffectFn, ShouldBeNil)
+			So(res.PreserveEvents, ShouldBeFalse)
+			So(res.PostProcessFn, ShouldBeNil)
+		})
+
 		for _, status := range []run.Status{run.Status_RUNNING, run.Status_WAITING_FOR_SUBMISSION} {
 			now := ct.Clock.Now().UTC()
 			ctx = context.WithValue(ctx, &fakeTaskIDKey, "task-foo")
