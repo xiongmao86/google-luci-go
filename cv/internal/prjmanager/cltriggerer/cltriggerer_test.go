@@ -44,7 +44,7 @@ func TestTriggerer(t *testing.T) {
 		defer cancel()
 
 		pmNotifier := prjmanager.NewNotifier(ct.TQDispatcher)
-		triggerer := New(pmNotifier)
+		triggerer := New(pmNotifier, ct.GFactory())
 		task := &prjpb.TriggeringCLsTask{LuciProject: project}
 		schedule := func() error {
 			return datastore.RunInTransaction(ctx, func(tctx context.Context) error {
