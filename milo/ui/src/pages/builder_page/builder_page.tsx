@@ -43,6 +43,8 @@ export function BuilderPage() {
     );
   }
 
+  console.log('rendering builder');
+
   const builderId = {
     project,
     // If the bucket ID is a legacy ID, convert it to the new format.
