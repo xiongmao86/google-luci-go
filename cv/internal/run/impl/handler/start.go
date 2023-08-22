@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/service/datastore"
 
@@ -56,6 +57,22 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 	case status != run.Status_PENDING:
 		logging.Debugf(ctx, "Skip starting Run because this Run is %s", status)
 		return &Result{State: rs}, nil
+	}
+	if rs.DepRuns != nil {
+		runs, errs := run.LoadRunsFromIDs(rs.DepRuns).Do(ctx)
+		for i, r := range runs {
+			switch err := errs[i]; {
+			case err == datastore.ErrNoSuchEntity:
+				return nil, errors.Reason("Run %s has a non-existent DepRuns Run %s", rs.ID, r.ID).Err()
+			case err != nil:
+				return nil, errors.Annotate(err, "failed to load run %s", r.ID).Tag(transient.Tag).Err()
+			default:
+				switch r.Status {
+				case run.Status_STATUS_UNSPECIFIED, run.Status_PENDING, run.Status_FAILED, run.Status_CANCELLED:
+					return &Result{State: rs}, nil
+				}
+			}
+		}
 	}
 
 	if reasons, isValid := validateRunOptions(rs); !isValid {
@@ -157,6 +174,14 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 			Started: &run.LogEntry_Started{},
 		},
 	})
+
+	childRuns, err := run.LoadChildRuns(ctx, rs.ID, run.Status_PENDING)
+	if err != nil {
+		return nil, err
+	}
+	for _, child := range childRuns {
+		impl.RM.Start(ctx, child.ID)
+	}
 
 	return &Result{
 		State: rs,
