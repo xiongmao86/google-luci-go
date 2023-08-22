@@ -300,7 +300,7 @@ func LoadRunLogEntries(ctx context.Context, runID common.RunID) ([]*LogEntry, er
 }
 
 func LoadChildRuns(ctx context.Context, runID common.RunID, status run.Status) ([]*Run, error) {
-	q := datastore.NewQuery(common.RunKind).FilterField(runID, "IN", "DepRuns").FilterField("Status", "=", status)
+	q := datastore.NewQuery(common.RunKind).Eq("dep_runs", runID).Eq("status", status)
 	var runs []*Run
 	if err := datastore.GetAll(ctx, q, runs); err != nil {
 		return nil, errors.Annotate(err, "failed to fetch dependency Run entities").Tag(transient.Tag).Err
