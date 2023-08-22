@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4e895a_fb7f41a0",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-22T18:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7616241_b65adb4d",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef6b64ac_7f7bd1c2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-22T01:42:02Z",
       "side": 1,
       "message": "I\u0027d consider panic() here.\n\nWe never remove Run entities. (Maybe we should for a retention policy) If a parent run entity doesn\u0027t exist, it must be a bug, and I don\u0027t think retrying the TQ will ever succeed.\n\nGenerally speaking, I consider panic(), if retrying a given task won\u0027t fix the error, and a code change is required to fix the error. If this error could happen during a normal operation or somehow it\u0027s ok to let the task fail repeatedly until the TQ message gets retried (max-age-1h in the current configuration), then I\u0027d simply return nil to ignore the error, but log it with logging.Errorf().\n\nWDYT? yiwzhang@?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 92
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be57e82b_3b1d8304",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-22T18:10:34Z",
+      "side": 1,
+      "message": "panicking",
+      "parentUuid": "ef6b64ac_7f7bd1c2",
       "range": {
         "startLine": 66,
         "startChar": 4,
@@ -136,6 +184,30 @@
         "startChar": 60,
         "endLine": 71,
         "endChar": 99
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d865ed5_16c8faa1",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-22T18:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081be778_3dc90056",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 71,
+        "endChar": 38
       },
       "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
