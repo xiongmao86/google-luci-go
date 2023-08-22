@@ -34,6 +34,46 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
+func TestLoadChildRuns(t *testing.T) {
+	Convey("LoadChildRuns works", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp(t)
+		defer cancel()
+
+		put := func(runID common.RunID, status Status, depRuns common.RunIDs) {
+			run := &Run{
+				ID:     runID,
+				Status: status}
+			//if len(depRuns) > 0 {
+			//	run.DepRuns = depRuns
+			//}
+			So(datastore.Put(ctx, run), ShouldBeNil)
+		}
+
+		const parentRun1 = common.RunID("parent/1-cow")
+
+		const orphanRun = common.RunID("orphan/1-chicken")
+		put(orphanRun, Status_PENDING)
+		out1, err := LoadChildRuns(ctx, parentRun1, Status_PENDING)
+		So(err, ShouldBeNil)
+		So(out1, ShouldResemble, []*Run{
+			&Run{ID: "hey"}})
+		So(out1, ShouldHaveLength, 0)
+
+		const pendingRun = common.RunID("child/1-pending")
+		put(pendingRun, Status_PENDING, parentRun1)
+		const runningRun = common.RunID("child/1-running")
+		put(runningRun, Status_RUNNING, parentRun1)
+
+		out2, err := LoadChildRuns(ctx, parentRun1, Status_PENDING)
+		So(err, ShouldBeNil)
+		//So(out1, ShouldResemble, []*Run{
+		//      &Run{ID: "hey"}})
+		So(out2, ShouldHaveLength, 1)
+
+	})
+}
+
 func TestLoadRunLogEntries(t *testing.T) {
 	t.Parallel()
 
