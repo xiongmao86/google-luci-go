@@ -170,6 +170,23 @@ func (n *Notifier) NotifyReadyForSubmission(ctx context.Context, runID common.Ru
 	return n.Send(ctx, runID, evt, eta)
 }
 
+// NotifyChildrenReadyForSubmission informs RunManager that the children of
+// the provided Run can be submitted.
+func (n *Notifier) NotifyReadyForSubmission(ctx context.Context, runID common.RunID) error {
+	childRuns, err := run.LoadChildRuns(ctx, runID)
+	if err != nil {
+		return err
+	}
+	for _, child := range childRuns {
+		if child.Status == run.Status_WAITING_FOR_SUBMISSION {
+			if err := impl.RM.NotifyReadyForSubmission(ctx, child.ID, clock.Now(ctx).UTC()); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
 // NotifyCLsSubmitted informs RunManager that the provided CLs are submitted.
 //
 // Unlike other event-sending funcs, this function only delivers the event
