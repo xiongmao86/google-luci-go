@@ -69,6 +69,24 @@
       "parentUuid": "56cb0988_c594e614",
       "revId": "f4d2e529d3711fbfe2adc7e02f183171ee587359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6933ea24_d505aea1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-22T19:09:30Z",
+      "side": 1,
+      "message": "Yes, long time ago and you were CCed https://chromium.googlesource.com/infra/luci/luci-go/+/c0aa758805bdda18cb42870ea46108873f5380b8",
+      "parentUuid": "94a1e3bb_4be4b771",
+      "revId": "f4d2e529d3711fbfe2adc7e02f183171ee587359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
