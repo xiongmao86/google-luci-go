@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744b1d32_d38a815f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-23T03:04:34Z",
+      "side": 1,
+      "message": "I think",
+      "revId": "e0f2bdd06e833b92a8888ea3c2816cc1334f68a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757d83bc_44ab7232",
+        "filename": "cipd/appengine/ui/prefix.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-23T03:04:34Z",
+      "side": 1,
+      "message": "After checking this on chrome-infra-package-dev.appspot.com (it is auto deployed on changes) I realized this will never work: `pl` is derivative of `listing.Packages`, it has the same number of elements. If it is empty, this for loop will do nothing.\n\nDo I understand correctly that you want https://chrome-infra-packages-dev.appspot.com/p/infra/tools/cipd/linux-amd64 to look as https://chrome-infra-packages-dev.appspot.com/p/infra/tools/cipd/linux-amd64/+/? \n\nI can make this change later. Or if you want to try, you might find useful to run CIPD server code (including UI) locally:\n\n```\ncd go.chromium.org/luci/cipd/appengine/frontend\ngo run main.go -cloud-project chrome-infra-packages-dev -cipd-storage-gs-path /dummy/dummy -cipd-temp-gs-path /dummy/dummy\n\n# hit http://127.0.0.1:8800/p/infra/tools/cipd/linux-amd64/+/\n```\n\nIt will use staging datastore for actual data.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "e0f2bdd06e833b92a8888ea3c2816cc1334f68a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
