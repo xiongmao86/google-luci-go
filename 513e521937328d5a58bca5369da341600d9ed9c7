@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72dc5ee3_5ee24afe",
+        "filename": "bisection/proto/v1/botupdates.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-23T00:21:38Z",
+      "side": 1,
+      "message": "Added a comment.\n\nThis is for not found tests. Unexpected skipped tests should be in unexpected_results with SKIPPED status.",
+      "parentUuid": "39e13c2b_92223f81",
+      "revId": "513e521937328d5a58bca5369da341600d9ed9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ca8b1f0_56d3f32b",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-23T00:13:15Z",
       "side": 1,
       "message": "What about have the test_id and variant_hash directly inside this proto? It is easier to read with less nesting.",
+      "revId": "513e521937328d5a58bca5369da341600d9ed9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65536f6c_32a941ce",
+        "filename": "bisection/proto/v1/botupdates.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-23T00:21:38Z",
+      "side": 1,
+      "message": "I changed the not_run_tests to contain only the test variant, not the test results. \n\nSo we still need the TestVariant field.",
+      "parentUuid": "6ca8b1f0_56d3f32b",
       "revId": "513e521937328d5a58bca5369da341600d9ed9c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
