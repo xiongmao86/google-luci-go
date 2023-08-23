@@ -33,6 +33,29 @@
       "message": "I added backend as a field of Buildbucket because I think we only need the context for starting/updating buildbucket build. But making it a separate section like swarming also makes sense to me.\n\nWDYT?",
       "revId": "9ad62eb4241ce316476b8268094ea73538898da3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2052cf97_5f88d861",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-23T17:36:19Z",
+      "side": 1,
+      "message": "do we need all of the task or just the TaskId?",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 37
+      },
+      "revId": "9ad62eb4241ce316476b8268094ea73538898da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
