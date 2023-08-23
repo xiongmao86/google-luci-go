@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3eb2d98_31d3e4c3",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T04:39:23Z",
+      "side": 1,
+      "message": "I\u0027m curious why it is sorted by CLID, not the order of triggering.",
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6106895a_0de299de",
+        "filename": "cv/internal/prjmanager/triager/triage.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T04:39:23Z",
+      "side": 1,
+      "message": "to",
+      "range": {
+        "startLine": 54,
+        "startChar": 64,
+        "endLine": 54,
+        "endChar": 66
+      },
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3b4067_654e60b8",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T04:39:23Z",
+      "side": 1,
+      "message": "nit: separate block",
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2abc6503_828f083c",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T04:39:23Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit too much for loading CL entity just for recording the external url. I\u0027d consider either storing the external ID in PCL or passing as part of the task and load it there since I think you may anyway need to do that for unhappy case (failed to vote on parent CLs removes the trigger on the child CL).",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 67
+      },
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e7a2c9_0b947baf",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T04:39:23Z",
+      "side": 1,
+      "message": "but would it be added to depsToTrigger twice or multiple times?",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
