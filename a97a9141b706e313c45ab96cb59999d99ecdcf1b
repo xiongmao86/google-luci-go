@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "616c1917_837b1f8d",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-23T16:11:50Z",
+      "side": 1,
+      "message": "(1) the main purpose of this property is to track inflight TQ tasks per CL such that it can deduplicate TQ tasks by Clid. Once an inflight TQ task is created, it will be registered in this per-project property, and the project manager will skip creating a new TQ task for the same (tq-class, clid).\n\n(2) PM manages the inflight (kinda-long-op) tasks per CL with COW, which merges two slices. For the merge operations, PM stores them in sorted. (same for project.pcls, project.purging_cls). For the purpose of the deduplication, which is (1), the slices need to be sorted by Clid, as the dedup is performed per cl.\n\n(3) I guess you are wondering how the TQ task will know the order of the triggering that should happen.\ntriage/deps.go populates the deps to trigger in order, and they get copied to triageResult.CLsToTrigger. If you look at the next CL, https://crrev.com/c/4797008, you will find the following logic.\n\n```\n// state/components.go: L222 - L270\nfor _, action :\u003d range actions {\n    ...\n    if len(action.CLsToTrigger) \u003e 0 {\n        // -----------------------------\n        // This creates a TQ task for each of ClsToTrigger, which is\n        // sorted by the order of trigger, determined by traige/deps.go.\n        // -----------------------------\n        clsToTrigger \u003d append(clsToTrigger, \u0026prjpb.TriggeringCLsTask{\n            TriggeringCls: action.CLsToTrigger,\n        })\n    }\n    ...\n}\n\n...\nif len(clsToPurger) \u003e 0 {\n    // Via COW, this copies the CLs to project.PurgingCLs for the deduplication.\n    // Once it\u0027\u0027s registered, PM will actively manage the validity of the task\n    // by ETA, triagers will skip creating further TQ tasks for the CL.\n    // It\u0027s the exact same flow, how IncompleteRuns, RunsCreate, and other events\n    // are managed as per-CL-basis.\n    purgerSE \u003d h.addCLStoPurger()\n}\n\nif len(clsToTrigger) \u003e 0 {\n    // Same. This uses COW to merge clsToTrigger into the project-level list.\n    // Note that this doesn\u0027t have to be ordered by the triggering order, as\n    // the triggering order will stay inside the TQ task payload, as shown\n    // in the above loop.\n    triggerSE \u003d h.addCLsToTrigger(ctx, s, clsToTrigger)\n}\n```",
+      "parentUuid": "e3eb2d98_31d3e4c3",
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6106895a_0de299de",
         "filename": "cv/internal/prjmanager/triager/triage.go",
         "patchSetId": 10
