@@ -128,6 +128,24 @@
       "parentUuid": "9b421e4b_4341e4b3",
       "revId": "b5c94613a65a615df311f704ba1293dc34727425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492c8865_827d2b8d",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T16:51:35Z",
+      "side": 1,
+      "message": "I don\u0027t think the triggerer matters here. I think only the value of the CQ vote matters. Yes the Run will end but RM won\u0027t remove all the active triggers. It will notify PM Run has ended then PM will start to triage the CQ vote on the CL.\n\nWe can experiment it on a test CL, if you vote CQ+1 and later I vote CQ+2, I think a new Full Run will be created.",
+      "parentUuid": "9d99a42b_962d294e",
+      "revId": "b5c94613a65a615df311f704ba1293dc34727425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
