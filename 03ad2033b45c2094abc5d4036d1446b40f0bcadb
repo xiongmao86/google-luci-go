@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e561b9_ab86c406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-23T08:16:43Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "03ad2033b45c2094abc5d4036d1446b40f0bcadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0adc487c_2b0f0782",
+        "filename": "cipkg/core/derivations.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-23T08:16:43Z",
+      "side": 1,
+      "message": "$ in the filename makes copying path from error message in the terminal quite annoying.",
+      "revId": "03ad2033b45c2094abc5d4036d1446b40f0bcadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
