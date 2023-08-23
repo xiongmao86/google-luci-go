@@ -179,6 +179,335 @@ func (x *UpdateAnalysisProgressResponse) GetNextRevisionToRun() *proto.GitilesCo
 	return nil
 }
 
+type UpdateTestAnalysisProgressRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The TestFailureAnalysis ID that the bot is running.
+	AnalysisId int64 `protobuf:"varint,1,opt,name=analysis_id,json=analysisId,proto3" json:"analysis_id,omitempty"`
+	// Bot ID.
+	BotId string `protobuf:"bytes,2,opt,name=bot_id,json=botId,proto3" json:"bot_id,omitempty"`
+	// BuildbucketID of the rerun build.
+	Bbid int64 `protobuf:"varint,3,opt,name=bbid,proto3" json:"bbid,omitempty"`
+	// Result of the rerun.
+	RerunResults *TestRerunResults `protobuf:"bytes,4,opt,name=rerun_results,json=rerunResults,proto3" json:"rerun_results,omitempty"`
+}
+
+func (x *UpdateTestAnalysisProgressRequest) Reset() {
+	*x = UpdateTestAnalysisProgressRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[2]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateTestAnalysisProgressRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateTestAnalysisProgressRequest) ProtoMessage() {}
+
+func (x *UpdateTestAnalysisProgressRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[2]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateTestAnalysisProgressRequest.ProtoReflect.Descriptor instead.
+func (*UpdateTestAnalysisProgressRequest) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *UpdateTestAnalysisProgressRequest) GetAnalysisId() int64 {
+	if x != nil {
+		return x.AnalysisId
+	}
+	return 0
+}
+
+func (x *UpdateTestAnalysisProgressRequest) GetBotId() string {
+	if x != nil {
+		return x.BotId
+	}
+	return ""
+}
+
+func (x *UpdateTestAnalysisProgressRequest) GetBbid() int64 {
+	if x != nil {
+		return x.Bbid
+	}
+	return 0
+}
+
+func (x *UpdateTestAnalysisProgressRequest) GetRerunResults() *TestRerunResults {
+	if x != nil {
+		return x.RerunResults
+	}
+	return nil
+}
+
+type TestRerunResults struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Contains the tests with unexpected results (including unexpected skipped).
+	UnexpectedResults *TestResults `protobuf:"bytes,1,opt,name=unexpected_results,json=unexpectedResults,proto3" json:"unexpected_results,omitempty"`
+	// Contains the tests that were not found in the builder.
+	NotRunTests []*TestVariant `protobuf:"bytes,2,rep,name=not_run_tests,json=notRunTests,proto3" json:"not_run_tests,omitempty"` // TODO (nqmtuan): Add expected results when we have a way to get them.
+}
+
+func (x *TestRerunResults) Reset() {
+	*x = TestRerunResults{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[3]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *TestRerunResults) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestRerunResults) ProtoMessage() {}
+
+func (x *TestRerunResults) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[3]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestRerunResults.ProtoReflect.Descriptor instead.
+func (*TestRerunResults) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *TestRerunResults) GetUnexpectedResults() *TestResults {
+	if x != nil {
+		return x.UnexpectedResults
+	}
+	return nil
+}
+
+func (x *TestRerunResults) GetNotRunTests() []*TestVariant {
+	if x != nil {
+		return x.NotRunTests
+	}
+	return nil
+}
+
+type TestResults struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Results []*SingleTestResult `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
+}
+
+func (x *TestResults) Reset() {
+	*x = TestResults{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[4]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *TestResults) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestResults) ProtoMessage() {}
+
+func (x *TestResults) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[4]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestResults.ProtoReflect.Descriptor instead.
+func (*TestResults) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *TestResults) GetResults() []*SingleTestResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+type SingleTestResult struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Test variant to uniquely identify a test.
+	TestVariant *TestVariant `protobuf:"bytes,1,opt,name=test_variant,json=testVariant,proto3" json:"test_variant,omitempty"`
+	// ResultDB status, e.g. PASSED, FAILED...
+	Status TestResultStatus `protobuf:"varint,2,opt,name=status,proto3,enum=luci.bisection.v1.TestResultStatus" json:"status,omitempty"`
+}
+
+func (x *SingleTestResult) Reset() {
+	*x = SingleTestResult{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[5]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *SingleTestResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SingleTestResult) ProtoMessage() {}
+
+func (x *SingleTestResult) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[5]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SingleTestResult.ProtoReflect.Descriptor instead.
+func (*SingleTestResult) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *SingleTestResult) GetTestVariant() *TestVariant {
+	if x != nil {
+		return x.TestVariant
+	}
+	return nil
+}
+
+func (x *SingleTestResult) GetStatus() TestResultStatus {
+	if x != nil {
+		return x.Status
+	}
+	return TestResultStatus_TEST_RESULT_STATUS_UNSPECIFIED
+}
+
+type TestVariant struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	TestId      string `protobuf:"bytes,1,opt,name=test_id,json=testId,proto3" json:"test_id,omitempty"`
+	VariantHash string `protobuf:"bytes,2,opt,name=variant_hash,json=variantHash,proto3" json:"variant_hash,omitempty"`
+}
+
+func (x *TestVariant) Reset() {
+	*x = TestVariant{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[6]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *TestVariant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestVariant) ProtoMessage() {}
+
+func (x *TestVariant) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[6]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestVariant.ProtoReflect.Descriptor instead.
+func (*TestVariant) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *TestVariant) GetTestId() string {
+	if x != nil {
+		return x.TestId
+	}
+	return ""
+}
+
+func (x *TestVariant) GetVariantHash() string {
+	if x != nil {
+		return x.VariantHash
+	}
+	return ""
+}
+
+type UpdateTestAnalysisProgressResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *UpdateTestAnalysisProgressResponse) Reset() {
+	*x = UpdateTestAnalysisProgressResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[7]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateTestAnalysisProgressResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateTestAnalysisProgressResponse) ProtoMessage() {}
+
+func (x *UpdateTestAnalysisProgressResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[7]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateTestAnalysisProgressResponse.ProtoReflect.Descriptor instead.
+func (*UpdateTestAnalysisProgressResponse) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDescGZIP(), []int{7}
+}
+
 var File_go_chromium_org_luci_bisection_proto_v1_botupdates_proto protoreflect.FileDescriptor
 
 var file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDesc = []byte{
@@ -216,19 +545,72 @@ var file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDesc = []by
 	0x1d, 0x2e, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x2e, 0x76, 0x32,
 	0x2e, 0x47, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x43, 0x6f, 0x6d, 0x6d, 0x69, 0x74, 0x52, 0x11,
 	0x6e, 0x65, 0x78, 0x74, 0x52, 0x65, 0x76, 0x69, 0x73, 0x69, 0x6f, 0x6e, 0x54, 0x6f, 0x52, 0x75,
-	0x6e, 0x32, 0x8b, 0x01, 0x0a, 0x0a, 0x42, 0x6f, 0x74, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x73,
-	0x12, 0x7d, 0x0a, 0x16, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x41, 0x6e, 0x61, 0x6c, 0x79, 0x73,
-	0x69, 0x73, 0x50, 0x72, 0x6f, 0x67, 0x72, 0x65, 0x73, 0x73, 0x12, 0x30, 0x2e, 0x6c, 0x75, 0x63,
-	0x69, 0x2e, 0x62, 0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x76, 0x31, 0x2e, 0x55,
-	0x70, 0x64, 0x61, 0x74, 0x65, 0x41, 0x6e, 0x61, 0x6c, 0x79, 0x73, 0x69, 0x73, 0x50, 0x72, 0x6f,
-	0x67, 0x72, 0x65, 0x73, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x31, 0x2e, 0x6c,
+	0x6e, 0x22, 0xb9, 0x01, 0x0a, 0x21, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x54, 0x65, 0x73, 0x74,
+	0x41, 0x6e, 0x61, 0x6c, 0x79, 0x73, 0x69, 0x73, 0x50, 0x72, 0x6f, 0x67, 0x72, 0x65, 0x73, 0x73,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x1f, 0x0a, 0x0b, 0x61, 0x6e, 0x61, 0x6c, 0x79,
+	0x73, 0x69, 0x73, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x0a, 0x61, 0x6e,
+	0x61, 0x6c, 0x79, 0x73, 0x69, 0x73, 0x49, 0x64, 0x12, 0x15, 0x0a, 0x06, 0x62, 0x6f, 0x74, 0x5f,
+	0x69, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x62, 0x6f, 0x74, 0x49, 0x64, 0x12,
+	0x12, 0x0a, 0x04, 0x62, 0x62, 0x69, 0x64, 0x18, 0x03, 0x20, 0x01, 0x28, 0x03, 0x52, 0x04, 0x62,
+	0x62, 0x69, 0x64, 0x12, 0x48, 0x0a, 0x0d, 0x72, 0x65, 0x72, 0x75, 0x6e, 0x5f, 0x72, 0x65, 0x73,
+	0x75, 0x6c, 0x74, 0x73, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x23, 0x2e, 0x6c, 0x75, 0x63,
+	0x69, 0x2e, 0x62, 0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x76, 0x31, 0x2e, 0x54,
+	0x65, 0x73, 0x74, 0x52, 0x65, 0x72, 0x75, 0x6e, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x52,
+	0x0c, 0x72, 0x65, 0x72, 0x75, 0x6e, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x22, 0xa5, 0x01,
+	0x0a, 0x10, 0x54, 0x65, 0x73, 0x74, 0x52, 0x65, 0x72, 0x75, 0x6e, 0x52, 0x65, 0x73, 0x75, 0x6c,
+	0x74, 0x73, 0x12, 0x4d, 0x0a, 0x12, 0x75, 0x6e, 0x65, 0x78, 0x70, 0x65, 0x63, 0x74, 0x65, 0x64,
+	0x5f, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1e,
+	0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x62, 0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2e,
+	0x76, 0x31, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x52, 0x11,
+	0x75, 0x6e, 0x65, 0x78, 0x70, 0x65, 0x63, 0x74, 0x65, 0x64, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74,
+	0x73, 0x12, 0x42, 0x0a, 0x0d, 0x6e, 0x6f, 0x74, 0x5f, 0x72, 0x75, 0x6e, 0x5f, 0x74, 0x65, 0x73,
+	0x74, 0x73, 0x18, 0x02, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x1e, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e,
+	0x62, 0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x65, 0x73,
+	0x74, 0x56, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x52, 0x0b, 0x6e, 0x6f, 0x74, 0x52, 0x75, 0x6e,
+	0x54, 0x65, 0x73, 0x74, 0x73, 0x22, 0x4c, 0x0a, 0x0b, 0x54, 0x65, 0x73, 0x74, 0x52, 0x65, 0x73,
+	0x75, 0x6c, 0x74, 0x73, 0x12, 0x3d, 0x0a, 0x07, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x18,
+	0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x23, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x62, 0x69, 0x73,
+	0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x69, 0x6e, 0x67, 0x6c, 0x65,
+	0x54, 0x65, 0x73, 0x74, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x52, 0x07, 0x72, 0x65, 0x73, 0x75,
+	0x6c, 0x74, 0x73, 0x22, 0x92, 0x01, 0x0a, 0x10, 0x53, 0x69, 0x6e, 0x67, 0x6c, 0x65, 0x54, 0x65,
+	0x73, 0x74, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x41, 0x0a, 0x0c, 0x74, 0x65, 0x73, 0x74,
+	0x5f, 0x76, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1e,
+	0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x62, 0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2e,
+	0x76, 0x31, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x56, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x52, 0x0b,
+	0x74, 0x65, 0x73, 0x74, 0x56, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x12, 0x3b, 0x0a, 0x06, 0x73,
+	0x74, 0x61, 0x74, 0x75, 0x73, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x23, 0x2e, 0x6c, 0x75,
+	0x63, 0x69, 0x2e, 0x62, 0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x76, 0x31, 0x2e,
+	0x54, 0x65, 0x73, 0x74, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73,
+	0x52, 0x06, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x22, 0x49, 0x0a, 0x0b, 0x54, 0x65, 0x73, 0x74,
+	0x56, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x12, 0x17, 0x0a, 0x07, 0x74, 0x65, 0x73, 0x74, 0x5f,
+	0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x74, 0x65, 0x73, 0x74, 0x49, 0x64,
+	0x12, 0x21, 0x0a, 0x0c, 0x76, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x5f, 0x68, 0x61, 0x73, 0x68,
+	0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0b, 0x76, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x48,
+	0x61, 0x73, 0x68, 0x22, 0x24, 0x0a, 0x22, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x54, 0x65, 0x73,
+	0x74, 0x41, 0x6e, 0x61, 0x6c, 0x79, 0x73, 0x69, 0x73, 0x50, 0x72, 0x6f, 0x67, 0x72, 0x65, 0x73,
+	0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x32, 0x97, 0x02, 0x0a, 0x0a, 0x42, 0x6f,
+	0x74, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x73, 0x12, 0x7d, 0x0a, 0x16, 0x55, 0x70, 0x64, 0x61,
+	0x74, 0x65, 0x41, 0x6e, 0x61, 0x6c, 0x79, 0x73, 0x69, 0x73, 0x50, 0x72, 0x6f, 0x67, 0x72, 0x65,
+	0x73, 0x73, 0x12, 0x30, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x62, 0x69, 0x73, 0x65, 0x63, 0x74,
+	0x69, 0x6f, 0x6e, 0x2e, 0x76, 0x31, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x41, 0x6e, 0x61,
+	0x6c, 0x79, 0x73, 0x69, 0x73, 0x50, 0x72, 0x6f, 0x67, 0x72, 0x65, 0x73, 0x73, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x31, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x62, 0x69, 0x73, 0x65,
+	0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x76, 0x31, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x41,
+	0x6e, 0x61, 0x6c, 0x79, 0x73, 0x69, 0x73, 0x50, 0x72, 0x6f, 0x67, 0x72, 0x65, 0x73, 0x73, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x89, 0x01, 0x0a, 0x1a, 0x55, 0x70, 0x64, 0x61,
+	0x74, 0x65, 0x54, 0x65, 0x73, 0x74, 0x41, 0x6e, 0x61, 0x6c, 0x79, 0x73, 0x69, 0x73, 0x50, 0x72,
+	0x6f, 0x67, 0x72, 0x65, 0x73, 0x73, 0x12, 0x34, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x62, 0x69,
+	0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x76, 0x31, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74,
+	0x65, 0x54, 0x65, 0x73, 0x74, 0x41, 0x6e, 0x61, 0x6c, 0x79, 0x73, 0x69, 0x73, 0x50, 0x72, 0x6f,
+	0x67, 0x72, 0x65, 0x73, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x35, 0x2e, 0x6c,
 	0x75, 0x63, 0x69, 0x2e, 0x62, 0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x76, 0x31,
-	0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x41, 0x6e, 0x61, 0x6c, 0x79, 0x73, 0x69, 0x73, 0x50,
-	0x72, 0x6f, 0x67, 0x72, 0x65, 0x73, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42,
-	0x35, 0x5a, 0x33, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f,
-	0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x62, 0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f,
-	0x6e, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x76, 0x31, 0x3b, 0x62, 0x69, 0x73, 0x65, 0x63,
-	0x74, 0x69, 0x6f, 0x6e, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x54, 0x65, 0x73, 0x74, 0x41, 0x6e, 0x61, 0x6c, 0x79,
+	0x73, 0x69, 0x73, 0x50, 0x72, 0x6f, 0x67, 0x72, 0x65, 0x73, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x42, 0x35, 0x5a, 0x33, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69,
+	0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x62, 0x69, 0x73, 0x65,
+	0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x76, 0x31, 0x3b, 0x62,
+	0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74,
+	0x6f, 0x33,
 }
 
 var (
@@ -243,24 +625,39 @@ func file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDescGZIP()
 	return file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_goTypes = []interface{}{
-	(*UpdateAnalysisProgressRequest)(nil),  // 0: luci.bisection.v1.UpdateAnalysisProgressRequest
-	(*UpdateAnalysisProgressResponse)(nil), // 1: luci.bisection.v1.UpdateAnalysisProgressResponse
-	(*proto.GitilesCommit)(nil),            // 2: buildbucket.v2.GitilesCommit
-	(*RerunResult)(nil),                    // 3: luci.bisection.v1.RerunResult
+	(*UpdateAnalysisProgressRequest)(nil),      // 0: luci.bisection.v1.UpdateAnalysisProgressRequest
+	(*UpdateAnalysisProgressResponse)(nil),     // 1: luci.bisection.v1.UpdateAnalysisProgressResponse
+	(*UpdateTestAnalysisProgressRequest)(nil),  // 2: luci.bisection.v1.UpdateTestAnalysisProgressRequest
+	(*TestRerunResults)(nil),                   // 3: luci.bisection.v1.TestRerunResults
+	(*TestResults)(nil),                        // 4: luci.bisection.v1.TestResults
+	(*SingleTestResult)(nil),                   // 5: luci.bisection.v1.SingleTestResult
+	(*TestVariant)(nil),                        // 6: luci.bisection.v1.TestVariant
+	(*UpdateTestAnalysisProgressResponse)(nil), // 7: luci.bisection.v1.UpdateTestAnalysisProgressResponse
+	(*proto.GitilesCommit)(nil),                // 8: buildbucket.v2.GitilesCommit
+	(*RerunResult)(nil),                        // 9: luci.bisection.v1.RerunResult
+	(TestResultStatus)(0),                      // 10: luci.bisection.v1.TestResultStatus
 }
 var file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_depIdxs = []int32{
-	2, // 0: luci.bisection.v1.UpdateAnalysisProgressRequest.gitiles_commit:type_name -> buildbucket.v2.GitilesCommit
-	3, // 1: luci.bisection.v1.UpdateAnalysisProgressRequest.rerun_result:type_name -> luci.bisection.v1.RerunResult
-	2, // 2: luci.bisection.v1.UpdateAnalysisProgressResponse.next_revision_to_run:type_name -> buildbucket.v2.GitilesCommit
-	0, // 3: luci.bisection.v1.BotUpdates.UpdateAnalysisProgress:input_type -> luci.bisection.v1.UpdateAnalysisProgressRequest
-	1, // 4: luci.bisection.v1.BotUpdates.UpdateAnalysisProgress:output_type -> luci.bisection.v1.UpdateAnalysisProgressResponse
-	4, // [4:5] is the sub-list for method output_type
-	3, // [3:4] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	8,  // 0: luci.bisection.v1.UpdateAnalysisProgressRequest.gitiles_commit:type_name -> buildbucket.v2.GitilesCommit
+	9,  // 1: luci.bisection.v1.UpdateAnalysisProgressRequest.rerun_result:type_name -> luci.bisection.v1.RerunResult
+	8,  // 2: luci.bisection.v1.UpdateAnalysisProgressResponse.next_revision_to_run:type_name -> buildbucket.v2.GitilesCommit
+	3,  // 3: luci.bisection.v1.UpdateTestAnalysisProgressRequest.rerun_results:type_name -> luci.bisection.v1.TestRerunResults
+	4,  // 4: luci.bisection.v1.TestRerunResults.unexpected_results:type_name -> luci.bisection.v1.TestResults
+	6,  // 5: luci.bisection.v1.TestRerunResults.not_run_tests:type_name -> luci.bisection.v1.TestVariant
+	5,  // 6: luci.bisection.v1.TestResults.results:type_name -> luci.bisection.v1.SingleTestResult
+	6,  // 7: luci.bisection.v1.SingleTestResult.test_variant:type_name -> luci.bisection.v1.TestVariant
+	10, // 8: luci.bisection.v1.SingleTestResult.status:type_name -> luci.bisection.v1.TestResultStatus
+	0,  // 9: luci.bisection.v1.BotUpdates.UpdateAnalysisProgress:input_type -> luci.bisection.v1.UpdateAnalysisProgressRequest
+	2,  // 10: luci.bisection.v1.BotUpdates.UpdateTestAnalysisProgress:input_type -> luci.bisection.v1.UpdateTestAnalysisProgressRequest
+	1,  // 11: luci.bisection.v1.BotUpdates.UpdateAnalysisProgress:output_type -> luci.bisection.v1.UpdateAnalysisProgressResponse
+	7,  // 12: luci.bisection.v1.BotUpdates.UpdateTestAnalysisProgress:output_type -> luci.bisection.v1.UpdateTestAnalysisProgressResponse
+	11, // [11:13] is the sub-list for method output_type
+	9,  // [9:11] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_init() }
@@ -294,6 +691,78 @@ func file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_init() {
 				return nil
 			}
 		}
+		file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*UpdateTestAnalysisProgressRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TestRerunResults); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TestResults); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*SingleTestResult); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TestVariant); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*UpdateTestAnalysisProgressResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -301,7 +770,7 @@ func file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_bisection_proto_v1_botupdates_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
@@ -327,8 +796,10 @@ const _ = grpc.SupportPackageIsVersion6
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type BotUpdatesClient interface {
-	// RPC called from bots to update the analysis progress.
+	// RPC called from bots to update the compile analysis progress.
 	UpdateAnalysisProgress(ctx context.Context, in *UpdateAnalysisProgressRequest, opts ...grpc.CallOption) (*UpdateAnalysisProgressResponse, error)
+	// RPC called from bots to update test analysis progress.
+	UpdateTestAnalysisProgress(ctx context.Context, in *UpdateTestAnalysisProgressRequest, opts ...grpc.CallOption) (*UpdateTestAnalysisProgressResponse, error)
 }
 type botUpdatesPRPCClient struct {
 	client *prpc.Client
@@ -341,6 +812,15 @@ func NewBotUpdatesPRPCClient(client *prpc.Client) BotUpdatesClient {
 func (c *botUpdatesPRPCClient) UpdateAnalysisProgress(ctx context.Context, in *UpdateAnalysisProgressRequest, opts ...grpc.CallOption) (*UpdateAnalysisProgressResponse, error) {
 	out := new(UpdateAnalysisProgressResponse)
 	err := c.client.Call(ctx, "luci.bisection.v1.BotUpdates", "UpdateAnalysisProgress", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *botUpdatesPRPCClient) UpdateTestAnalysisProgress(ctx context.Context, in *UpdateTestAnalysisProgressRequest, opts ...grpc.CallOption) (*UpdateTestAnalysisProgressResponse, error) {
+	out := new(UpdateTestAnalysisProgressResponse)
+	err := c.client.Call(ctx, "luci.bisection.v1.BotUpdates", "UpdateTestAnalysisProgress", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -364,10 +844,21 @@ func (c *botUpdatesClient) UpdateAnalysisProgress(ctx context.Context, in *Updat
 	return out, nil
 }
 
+func (c *botUpdatesClient) UpdateTestAnalysisProgress(ctx context.Context, in *UpdateTestAnalysisProgressRequest, opts ...grpc.CallOption) (*UpdateTestAnalysisProgressResponse, error) {
+	out := new(UpdateTestAnalysisProgressResponse)
+	err := c.cc.Invoke(ctx, "/luci.bisection.v1.BotUpdates/UpdateTestAnalysisProgress", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // BotUpdatesServer is the server API for BotUpdates service.
 type BotUpdatesServer interface {
-	// RPC called from bots to update the analysis progress.
+	// RPC called from bots to update the compile analysis progress.
 	UpdateAnalysisProgress(context.Context, *UpdateAnalysisProgressRequest) (*UpdateAnalysisProgressResponse, error)
+	// RPC called from bots to update test analysis progress.
+	UpdateTestAnalysisProgress(context.Context, *UpdateTestAnalysisProgressRequest) (*UpdateTestAnalysisProgressResponse, error)
 }
 
 // UnimplementedBotUpdatesServer can be embedded to have forward compatible implementations.
@@ -376,6 +867,9 @@ type UnimplementedBotUpdatesServer struct {
 
 func (*UnimplementedBotUpdatesServer) UpdateAnalysisProgress(context.Context, *UpdateAnalysisProgressRequest) (*UpdateAnalysisProgressResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateAnalysisProgress not implemented")
+}
+func (*UnimplementedBotUpdatesServer) UpdateTestAnalysisProgress(context.Context, *UpdateTestAnalysisProgressRequest) (*UpdateTestAnalysisProgressResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateTestAnalysisProgress not implemented")
 }
 
 func RegisterBotUpdatesServer(s prpc.Registrar, srv BotUpdatesServer) {
@@ -400,6 +894,24 @@ func _BotUpdates_UpdateAnalysisProgress_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BotUpdates_UpdateTestAnalysisProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateTestAnalysisProgressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BotUpdatesServer).UpdateTestAnalysisProgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/luci.bisection.v1.BotUpdates/UpdateTestAnalysisProgress",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BotUpdatesServer).UpdateTestAnalysisProgress(ctx, req.(*UpdateTestAnalysisProgressRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _BotUpdates_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "luci.bisection.v1.BotUpdates",
 	HandlerType: (*BotUpdatesServer)(nil),
@@ -407,6 +919,10 @@ var _BotUpdates_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateAnalysisProgress",
 			Handler:    _BotUpdates_UpdateAnalysisProgress_Handler,
+		},
+		{
+			MethodName: "UpdateTestAnalysisProgress",
+			Handler:    _BotUpdates_UpdateTestAnalysisProgress_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
