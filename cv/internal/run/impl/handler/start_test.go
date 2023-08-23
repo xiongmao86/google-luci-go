@@ -179,6 +179,40 @@ func TestStart(t *testing.T) {
 				ShouldAlmostEqual, (startLatency - stabilizationDelay).Seconds())
 		})
 
+		Convey("Does not proceed if any parent RUN is still PENDING", func() {
+			const parentRun = common.RunID("parent/1-cow")
+			So(datastore.Put(ctx,
+				&run.Run{
+					ID:     parentRun,
+					Status: run.Status_PENDING,
+				},
+			), ShouldBeNil)
+			rs.DepRuns = common.RunIDs{parentRun}
+			res, err := h.Start(ctx, rs)
+			So(err, ShouldBeNil)
+			So(res.SideEffectFn, ShouldBeNil)
+			So(res.State.Status, ShouldEqual, run.Status_PENDING)
+			ops := res.State.OngoingLongOps.GetOps()
+			So(len(ops), ShouldEqual, 0)
+		})
+
+		Convey("Does not proceed and schedules reset triggers if parent  RUN is still CANCELLED/FAILED", func() {
+			const parentRun = common.RunID("parent/1-cow")
+			So(datastore.Put(ctx,
+				&run.Run{
+					ID:     parentRun,
+					Status: run.Status_CANCELLED,
+				},
+			), ShouldBeNil)
+			rs.DepRuns = common.RunIDs{parentRun}
+			res, err := h.Start(ctx, rs)
+			So(err, ShouldBeNil)
+			So(res.SideEffectFn, ShouldBeNil)
+			So(res.State.Status, ShouldEqual, run.Status_PENDING)
+			op := res.State.OngoingLongOps.GetOps()[res.State.NewLongOpIDs[0]]
+			So(op.GetResetTriggers(), ShouldNotBeNil)
+		})
+
 		Convey("Fail the Run if tryjob computation fails", func() {
 			if rs.Options == nil {
 				rs.Options = &run.Options{}
