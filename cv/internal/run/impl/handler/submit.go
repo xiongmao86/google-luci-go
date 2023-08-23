@@ -79,6 +79,38 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 	case status != run.Status_WAITING_FOR_SUBMISSION:
 		panic(fmt.Errorf("impossible status %s", status))
 	}
+	// Check DepRuns to see if we can start submitting this run.
+	if len(rs.DepRuns) > 0 {
+		runs, errs := run.LoadRunsFromIDs(rs.DepRuns...).Do(ctx)
+		for i, depr := range runs {
+			switch err := errs[i]; {
+			case err == datastore.ErrNoSuchEntity:
+				panic(fmt.Errorf("run %s has a non-existent DepRuns Run %s", rs.ID, depr.ID))
+			case err != nil:
+				return nil, errors.Annotate(err, "failed to load run %s", depr.ID).Tag(transient.Tag).Err()
+			case !run.IsEnded(depr.Status):
+				// We cannot start submitting this CL until all dep runs have ended.
+				return &Result{State: rs}, nil
+			case depr.Status != run.Status_SUCCEEDED:
+				// If the parent run is done but did not succeed, this run should be cancelled.
+				if err := releaseSubmitQueue(ctx, rs, impl.RM); err != nil {
+					return nil, err
+				}
+				rims := make(map[common.CLID]reviewInputMeta, len(rs.CLs))
+				whoms := rs.Mode.GerritNotifyTargets()
+				for _, id := range rs.CLs {
+					rims[id] = reviewInputMeta{
+						notify:         whoms,
+						addToAttention: whoms,
+						reason:         parentRunDidNotSucceedReason,
+						message:        parentRunDidNotSucceedReason,
+					}
+				}
+				scheduleTriggersReset(ctx, rs, rims, run.Status_CANCELLED)
+				return &Result{State: rs}, nil
+			}
+		}
+	}
 
 	if rs.Mode != run.FullRun {
 		panic(fmt.Errorf("impossible, %s runs cannot submit CLs", rs.Mode))
@@ -226,11 +258,25 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 	switch sc.GetResult() {
 	case eventpb.SubmissionResult_SUCCEEDED:
 		se := impl.endRun(ctx, rs, run.Status_SUCCEEDED, cg)
+		childRuns, err := run.LoadChildRuns(ctx, rs.ID)
+		if err != nil {
+			return nil, err
+		}
 		// Only mark run submitted to ResultDB when submission run is successful.
 		se = eventbox.Chain(
 			se,
 			func(ctx context.Context) error {
 				return impl.RdbNotifier.Schedule(ctx, rs.ID)
+			},
+			func(ctx context.Context) error {
+				for _, child := range childRuns {
+					if child.Status == run.Status_WAITING_FOR_SUBMISSION {
+						if err := impl.RM.NotifyReadyForSubmission(ctx, child.ID, time.Time{}); err != nil {
+							return err
+						}
+					}
+				}
+				return nil
 			},
 		)
 		return &Result{
@@ -722,6 +768,7 @@ const (
 		"because the tree status app at %s repeatedly returned failures. "
 	treeStatusCheckFailedReason      = "Tree status check failed."
 	submissionFailureAttentionReason = "Submission failed."
+	parentRunDidNotSucceedReason     = "Submission was cancelled because a parent CL could not be submitted."
 )
 
 // postMsgForDependentFailures posts a review message to
