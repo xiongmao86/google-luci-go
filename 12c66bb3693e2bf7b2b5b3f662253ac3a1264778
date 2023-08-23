@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e3adebe_82fe2410",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T04:20:19Z",
+      "side": 1,
+      "message": "I think we should be defensive here by appending only when dep is a hard Dep.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 49
+      },
+      "revId": "12c66bb3693e2bf7b2b5b3f662253ac3a1264778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6edfa04_21bfe975",
         "filename": "cv/internal/prjmanager/triager/deps.go",
         "patchSetId": 8
