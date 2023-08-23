@@ -34,6 +34,24 @@
       "parentUuid": "a2927f4f_f92fd149",
       "revId": "eddee8c66e44777df416c34abaef4a2f60390a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de0162b_9c0247e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-23T05:22:27Z",
+      "side": 1,
+      "message": "No worries 😊\n\nDeleting refs in the downstream repo would have been fine as well (either one would unblock the roller)",
+      "parentUuid": "f88341ba_656553a4",
+      "revId": "eddee8c66e44777df416c34abaef4a2f60390a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
