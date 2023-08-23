@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0bd358_18e0c12e",
+        "filename": "bisection/proto/v1/botupdates.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-23T01:43:59Z",
+      "side": 1,
+      "message": "I think (might be wrong) it\u0027s very rare to have not found tests. It\u0027s probably not worth to have a field devote to this. We can check in the app-side if a test exists in the `results` list to determine if it ran.",
+      "revId": "6131ce3ae8558388c4beaa814d71de561499c379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
