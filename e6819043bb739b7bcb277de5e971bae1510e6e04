@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba6f8cf_5f8ff78c",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-23T02:32:48Z",
+      "side": 1,
+      "message": "I had a closer look at https://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/ts_mon.md#non_cumulative-distribution-metric. Perhaps the NonCumulativeDistribution is not what we want to use here. It is more like a snapshot of the distribution of data.\n\nI think your previous attempt to use a NewFloat https://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/ts_mon.md#gauge-float-boolean-metrics makes more sense, as we only have 1 detector task running at a time.\n\nSorry for pointing at the wrong direction.",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "e6819043bb739b7bcb277de5e971bae1510e6e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
