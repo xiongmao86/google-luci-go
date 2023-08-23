@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e13c2b_92223f81",
+        "filename": "bisection/proto/v1/botupdates.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-23T00:13:15Z",
+      "side": 1,
+      "message": "what does `not_run_results` mean here? Tests that are not found, or skipped?",
+      "revId": "513e521937328d5a58bca5369da341600d9ed9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca8b1f0_56d3f32b",
+        "filename": "bisection/proto/v1/botupdates.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-23T00:13:15Z",
+      "side": 1,
+      "message": "What about have the test_id and variant_hash directly inside this proto? It is easier to read with less nesting.",
+      "revId": "513e521937328d5a58bca5369da341600d9ed9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
