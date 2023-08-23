@@ -16,6 +16,24 @@
       "message": "This has broken the autoroller: https://autoroll.skia.org/r/luci-go-infra-autoroll\n\nhttps://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8771999599404291041/+/u/go_tests/stdout\n\n monitoring/messages/alerts.go:16:2: cannot find module providing package go.chromium.org/luci/bisection/proto: import lookup disabled by -mod\u003dreadonly\n\nPlease revert this, or delete the code which references it, thanks 😊",
       "revId": "eddee8c66e44777df416c34abaef4a2f60390a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88341ba_656553a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-23T05:19:39Z",
+      "side": 1,
+      "message": "Sorry. I have reverted the CL.",
+      "parentUuid": "a2927f4f_f92fd149",
+      "revId": "eddee8c66e44777df416c34abaef4a2f60390a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
