@@ -16,6 +16,24 @@
       "message": "Q: How do we know if this is a nthsection analysis or culprit verification analysis?",
       "revId": "382cbb782a72d4bac9b0b2599f7aba98c5cdb490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c27d94d_f506d48d",
+        "filename": "bisection/proto/v1/botupdates.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-23T02:01:43Z",
+      "side": 1,
+      "message": "We can based it on the rerun BBID (which is also the ID of the Test in datastore). The TestSingleRerun will have the fields to determine if it is for Nthsection or culprit verification.",
+      "parentUuid": "e0024d20_3b77a768",
+      "revId": "382cbb782a72d4bac9b0b2599f7aba98c5cdb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
