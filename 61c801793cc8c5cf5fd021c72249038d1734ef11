@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0905138b_61d47097",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T04:55:28Z",
+      "side": 1,
+      "message": "I think the condition here should be `!run.isEnded(depr.Status)` and let the submission continue if `run.isEnded(depr.Status) \u0026\u0026 depr.Status \u003d\u003d run.Status_SUCCEEDED`. However, I believe we should fail the Run if the Dep Run has not succeeded. Otherewise, the Run may stuck here forever.",
+      "revId": "61c801793cc8c5cf5fd021c72249038d1734ef11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f5636a_552a9cdb",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T04:55:28Z",
+      "side": 1,
+      "message": "Can we move it inside the function of L254?",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 3
+      },
+      "revId": "61c801793cc8c5cf5fd021c72249038d1734ef11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c823769_9b7353ce",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T04:55:28Z",
+      "side": 1,
+      "message": "you can provide a zero time here to indicate sending the task immediately.",
+      "range": {
+        "startLine": 257,
+        "startChar": 64,
+        "endLine": 257,
+        "endChar": 84
+      },
+      "revId": "61c801793cc8c5cf5fd021c72249038d1734ef11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0623056_c3ee0698",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-23T04:55:28Z",
+      "side": 1,
+      "message": "This is not deep copy. modifying DepRuns of the returned value would modify the DepRuns of rs. You will need to do the similar thing as L112-L114.\n\nCan you also update the ShallowCopy function for the same thing?",
+      "revId": "61c801793cc8c5cf5fd021c72249038d1734ef11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
