@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0024d20_3b77a768",
+        "filename": "bisection/proto/v1/botupdates.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-23T01:59:05Z",
+      "side": 1,
+      "message": "Q: How do we know if this is a nthsection analysis or culprit verification analysis?",
+      "revId": "382cbb782a72d4bac9b0b2599f7aba98c5cdb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
