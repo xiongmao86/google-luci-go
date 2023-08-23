@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da954520_9d154f31",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-23T00:50:32Z",
+      "side": 1,
+      "message": "With the LoadChildRuns in the transaction\n\nin e2e tests this fails with\n```\nfailed to fetch dependency Run entities: queries within a transaction to datastore must include an Ancestor filter \n```\n\nhttps://cloud.google.com/appengine/docs/legacy/standard/python/datastore/query-restrictions#queries_inside_transactions_must_include_ancestor_filters\n\ntricium has a rootKey() it can use as Ancestor\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tricium/appengine/common/config/storage.go;l\u003d34?q\u003drootKey\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:go%2F\n\nafaict, this does not exist for Run and it would not be simple to add an ancestor for all Runs now",
+      "parentUuid": "4727ac60_4e460569",
+      "range": {
+        "startLine": 253,
+        "startChar": 3,
+        "endLine": 253,
+        "endChar": 16
+      },
+      "revId": "7d0b1d0280551846286d7252304c990999307976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ea1f243_37cba9ab",
         "filename": "cv/internal/run/impl/handler/tryjobs.go",
         "patchSetId": 8
