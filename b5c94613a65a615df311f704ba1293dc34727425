@@ -146,6 +146,24 @@
       "parentUuid": "9d99a42b_962d294e",
       "revId": "b5c94613a65a615df311f704ba1293dc34727425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6c3f7f_b9fb1eb8",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-23T17:20:05Z",
+      "side": 1,
+      "message": "Experimented and you are right, Yiwei. thanks.\nMade the change",
+      "parentUuid": "492c8865_827d2b8d",
+      "revId": "b5c94613a65a615df311f704ba1293dc34727425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
