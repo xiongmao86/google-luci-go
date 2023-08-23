@@ -194,4 +194,19 @@ message Buildbucket {
 
   // Token to use to schedule child builds for this build.
   string schedule_build_token = 2 [json_name = "schedule_build_token"];
+
+  Backend backend = 3 [json_name = "backend"];
+}
+
+// BuildbucketBackend is a struct that contains the necessary info to update a
+// buildbucket build that runs on a task backend.
+message Backend {
+  // The user-supplied secret bytes specified for the task, if any. This can be
+  // used to pass application or task-specific secret keys, JSON, etc. from the
+  // task triggerer directly to the task. The bytes will not appear on any
+  // UI, or be visible to any users of the backend service.
+  bytes secret_bytes = 1 [json_name = "secret_bytes"];
+
+  // Information of the backend task.
+  Task task = 2 [json_name = "task"];
 }
