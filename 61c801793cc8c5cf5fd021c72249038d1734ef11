@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a6361df_db639af2",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-24T21:36:40Z",
+      "side": 1,
+      "message": "based one:https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4807326\n\nI\u0027m removing this code anyways. the OnParentCompleted() can handle run submissions after their parent run is done.\n\nHowever, I also do this pattern in the endRun() if this pattern is a concern.\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4807326/4/cv/internal/run/impl/handler/common.go",
+      "parentUuid": "44b4acbb_11b1ea6d",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 3
+      },
+      "revId": "61c801793cc8c5cf5fd021c72249038d1734ef11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c823769_9b7353ce",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 26
