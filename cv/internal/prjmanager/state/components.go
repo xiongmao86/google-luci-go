@@ -218,22 +218,56 @@ func (h *Handler) actOnComponents(ctx context.Context, s *State, actions []*cAct
 	s.PB.Components = append(([]*prjpb.Component)(nil), s.PB.GetComponents()...)
 	runsCreated, componentsUpdated := 0, 0
 	var clsToPurge []*prjpb.PurgeCLTask
+	var clsToTrigger []*prjpb.TriggeringCLsTask
 	for _, action := range actions {
 		if action.runsFailed > 0 {
 			continue
 		}
 		runsCreated += len(action.RunsToCreate)
 		clsToPurge = append(clsToPurge, action.CLsToPurge...)
+		// CLsToTrigger in each action is a series of the deps are chained
+		// together, and the TQ handler will vote them sequentially.
+		//
+		// A separate task should be triggered for each action. Otherwise,
+		// The deps of unrelated CLs will be handled by a single task, and
+		// the CQ vote processes will be blocked by unrelated chains.
+		//
+		// Note that there can be more than one inflight TriggeringCLsTask
+		// for the same component.
+		//
+		// Let's say that
+		// - there are CL1,2,3,4,5 and CL1 is the bottommost CL.
+		// - CQ+2 is triggered on CL3.
+		// - CV processed the vote and enqueued a TriggeringCLsTask for CL1/2.
+		// - Before or while the TriggeringCLsTask is being processed,
+		//   * CQ+2 is triggered on CL5
+		//   * CV processed the CQ vote on CL5 and
+		//     enqueued another TriggeringCLsTask for CL4
+		//
+		// There is a very small chance that CL4 may get voted earlier than
+		// CL1/2/3. However, it's not a big deal, even if it happens.
+		if len(action.CLsToTrigger) > 0 {
+			clsToTrigger = append(clsToTrigger, &prjpb.TriggeringCLsTask{
+				TriggeringCls: action.CLsToTrigger,
+			})
+		}
 		if action.NewValue != nil {
 			s.PB.Components[action.componentIndex] = action.NewValue
 			componentsUpdated++
 		}
 	}
-	var sideEffect SideEffect
+	var purgeSE SideEffect
 	if len(clsToPurge) > 0 {
-		sideEffect = h.addCLsToPurge(ctx, s, clsToPurge)
+		purgeSE = h.addCLsToPurge(ctx, s, clsToPurge)
 	}
-	proceedMsg := fmt.Sprintf("proceeding to save %d components and purge %d CLs", componentsUpdated, len(clsToPurge))
+	var triggerSE SideEffect
+	if len(clsToTrigger) > 0 {
+		triggerSE = h.addCLsToTrigger(ctx, s, clsToTrigger)
+	}
+	sideEffect := NewSideEffects(purgeSE, triggerSE)
+	proceedMsg := fmt.Sprintf(
+		"proceeding to save %d components, purge %d CLs, and trigger %d CLs",
+		componentsUpdated, len(clsToPurge), len(clsToTrigger))
 
 	// Finally, decide the final result.
 	switch merrs, ok := runsErr.(errors.MultiError); {
@@ -335,6 +369,28 @@ func (h *Handler) addCLsToPurge(ctx context.Context, s *State, ts []*prjpb.Purge
 	return &TriggerPurgeCLTasks{payloads: ts, clPurger: h.CLPurger}
 }
 
+// addCLsTrigger updates PB.TriggerCLs and prepares TQ tasks for the CLs
+// to trigger.
+func (h *Handler) addCLsToTrigger(ctx context.Context, s *State, ts []*prjpb.TriggeringCLsTask) SideEffect {
+	if len(ts) == 0 {
+		return nil
+	}
+	deadline := timestamppb.New(clock.Now(ctx).Add(prjpb.MaxTriggeringCLDuration))
+	opInt := deadline.AsTime().Unix()
+	tCLs := make([]*prjpb.TriggeringCL, 0, len(ts)*8)
+	for _, t := range ts {
+		cls := t.GetTriggeringCls()
+		for _, tcl := range t.GetTriggeringCls() {
+			tcl.OperationId = fmt.Sprintf("%d-%d", opInt, tcl.GetClid())
+			tcl.Deadline = deadline
+		}
+		t.LuciProject = s.PB.GetLuciProject()
+		tCLs = append(tCLs, cls...)
+	}
+	s.PB.TriggeringCls, _ = s.PB.COWTriggeringCLs(nil, tCLs)
+	return &ScheduleTriggeringCLsTasks{payloads: ts, clTriggerer: h.CLTriggerer}
+}
+
 // maxPurgingCLDuration limits the time that a TQ task has to execute
 // PurgeCLTask.
 const maxPurgingCLDuration = 10 * time.Minute
@@ -377,6 +433,10 @@ func (s *State) makeTriageSupporter(ctx context.Context) (*triageSupporter, erro
 		purging[p.GetClid()] = p
 	}
 	triggering := make(map[int64]*prjpb.TriggeringCL, len(s.PB.GetTriggeringCls()))
+	for _, t := range s.PB.GetTriggeringCls() {
+		triggering[t.GetClid()] = t
+	}
+
 	return &triageSupporter{
 		pcls:         s.PB.GetPcls(),
 		pclIndex:     s.pclIndex,
