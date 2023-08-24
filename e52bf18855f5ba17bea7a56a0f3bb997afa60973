@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ff1e7c_56320c23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-24T16:34:23Z",
+      "side": 1,
+      "message": "PTAL at overall direction.\nRepeating a question i have here: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4793403\n\nin the serialize start CL we do: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4799030/9\n1) starts itself if it finds all parent runs have started\n2) cancels itself if it finds the parent run was cancelled\n3) starts its children after it starts itself\n\nin the serialize submissions CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4793403/26\n1) submit itself if it finds all parent runs are submitted\n2) cancels itself if it finds any parents cancelled\n3) schedule child submissions \n\n(2) and (3) in both of the above would also be covered by this parentsubmitted handler. and afaik this parentsubmitted handler is needed anyways to catch all cases. what do we get from also having (2) and (3) for the CLs above?",
+      "revId": "e52bf18855f5ba17bea7a56a0f3bb997afa60973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
