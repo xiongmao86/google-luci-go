@@ -16,6 +16,24 @@
       "message": "PTAL at overall direction.\nRepeating a question i have here: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4793403\n\nin the serialize start CL we do: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4799030/9\n1) starts itself if it finds all parent runs have started\n2) cancels itself if it finds the parent run was cancelled\n3) starts its children after it starts itself\n\nin the serialize submissions CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4793403/26\n1) submit itself if it finds all parent runs are submitted\n2) cancels itself if it finds any parents cancelled\n3) schedule child submissions \n\n(2) and (3) in both of the above would also be covered by this parentsubmitted handler. and afaik this parentsubmitted handler is needed anyways to catch all cases. what do we get from also having (2) and (3) for the CLs above?",
       "revId": "e52bf18855f5ba17bea7a56a0f3bb997afa60973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c1d913_2c949f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T18:01:54Z",
+      "side": 1,
+      "message": "No, the parent Run should NOT cancel the child runs directly. The event handlers, e.g., OnSubmissionCompleted() and OnReadyForSubmission(), should just emit this new event, to let the child Runs decide what they have to do. It will be a lot easier to handle race conditions as well. (there are many dynamics, coming from transient failures and retries)\n\nFirst of all, the parent run and child run(s) are different entity group. Updating the status of a child run within a transaction that updates the parent Run entity will likely increase the chance of data contention.\n\nSecondly, long-op was designed to offload heavy workload for the current Run itself. This is also related to the Entity group, as well. ResetTrigger is a long op.\ni.e., ParentRun cannot simply schedule a long-op for its child CL.",
+      "parentUuid": "79ff1e7c_56320c23",
+      "revId": "e52bf18855f5ba17bea7a56a0f3bb997afa60973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
