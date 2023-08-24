@@ -41,6 +41,8 @@ import (
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 )
 
+const parentFailedReason = "Parent run failed or was cancelled."
+
 // endRun sets Run to the provided status and populates `EndTime`.
 //
 // Returns the side effect when Run is ended.
@@ -74,6 +76,12 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status,
 		}
 	}
 	enqueueExecutePostActionTask(ctx, rs, cg)
+
+	var childRuns []run.Run
+	if st != run.Status_SUCCEEDED {
+		childRuns, err := run.LoadChildRuns(ctx, rs.ID)
+
+	}
 
 	return eventbox.Chain(
 		func(ctx context.Context) error {
@@ -121,6 +129,16 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status,
 				}
 				metrics.Public.RunTotalDuration.Add(ctx, rs.EndTime.Sub(rs.CreateTime).Seconds(), startAwareFields...)
 			})
+			return nil
+		},
+		func(ctx context.Context) error {
+			for i, child := range childRuns {
+				if !run.IsEnded(child.Status) {
+					if err := impl.RM.NotifyParentRunCompleted(ctx, child.ID); err != nil {
+						return err
+					}
+				}
+			}
 			return nil
 		},
 	)
