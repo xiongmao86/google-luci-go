@@ -52,6 +52,24 @@
       "parentUuid": "45c1d913_2c949f96",
       "revId": "e52bf18855f5ba17bea7a56a0f3bb997afa60973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4bf60e_637aa0ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-24T18:25:59Z",
+      "side": 1,
+      "message": "IOW can my other two CLs just serialize submit and serialize starts as in \"don\u0027t start/submit itself unless it checks and confirms that all parent runs have started/submitted\" and do nothing else. And just have endRun emit the ParentRunCompleted event instead of adding code in OnSubmissionCompleted() and OnReadyForSubmission() to emit this event?",
+      "parentUuid": "40831fee_dc40f9d4",
+      "revId": "e52bf18855f5ba17bea7a56a0f3bb997afa60973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
