@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "4c7571719103d89e94ca77c26b6688319b8fb7c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0b8595_a765f485",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T21:29:24Z",
+      "side": 1,
+      "message": "It may be useful to emit a log with the decision here.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/state/state.go;l\u003d265\n\ne.g.,\n```\nrs.LogInfof(ctx, \"Postpone submission, waiting for https://crrev.com/c/123 to be submitted\")\n````\n\nThis log appears in the console, like https://luci-change-verifier.appspot.com/ui/run/infra/8930157638854-1-2f6909d8f598fd62.\n\nCV relies on the response of get-related-changes Gerrit API, but it\u0027s known that the API returns stale information, such as missing a CL at the middle. Such a log may be helpful for diagnosing issues from a wrong submission order.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "4c7571719103d89e94ca77c26b6688319b8fb7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

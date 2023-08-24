@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ac70531_415a63cd",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T21:29:24Z",
+      "side": 1,
+      "message": "\u003e\u003e Do we gain anything by also cancelling and submitting child runs in\nOnSubmissionCompleted and OnReadyForSubmission? i know it\u0027s faster. Just want to double check it\u0027s worth it and this matches what is generally done in CV.\n\nYeah, it could mark the status as \"FAILED\" or \"CANCELLED\" quicker. However, due to data contention, it would be better to have one transaction deal with a single Run entity. It would also reduce the chance of race conditions. Also, a parent shouldn\u0027t change the update status w/o scheduling a task for reset-trigger.\n\nIf a run is marked as failed, CQ vote still stays in the CL, and the Run has no inflight reset trigger task, then CV may falsely believe that it may have to create a new Run for the CL. Thus, in order to end a Run correctly, it has to submit a TQ task transactionally, but as I said, reset-trigger is a long-op, and it\u0027s all coupled with the deduplication of event processing with various conditions.\n\nIn short, I don\u0027t see benefit much from updating the status of the child Run entities within an execution of a Parent run entity event handler. (and it shouldn\u0027t, as it would bring more problems)",
+      "parentUuid": "0d54117f_4bc7a14a",
+      "revId": "61c801793cc8c5cf5fd021c72249038d1734ef11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4f5636a_552a9cdb",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 26
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "With the LoadChildRuns in the eventbox.Chain it\u0027s in a transaction\n\nand e2e tests fails with this\n```\nfailed to fetch dependency Run entities: queries within a transaction to datastore must include an Ancestor filter \n```\nhttps://cloud.google.com/appengine/docs/legacy/standard/python/datastore/query-restrictions#queries_inside_transactions_must_include_ancestor_filters\n\ntricium has a rootKey() it can use as Ancestor\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tricium/appengine/common/config/storage.go;l\u003d34?q\u003drootKey\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:go%2F\n\nafaict, this does not exist for Run and it would not be simple to add an ancestor for all Runs now",
       "parentUuid": "c4f5636a_552a9cdb",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 3
+      },
+      "revId": "61c801793cc8c5cf5fd021c72249038d1734ef11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b4acbb_11b1ea6d",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T21:29:24Z",
+      "side": 1,
+      "message": "ah.....let me think about the solution, and then I will update this comment.",
+      "parentUuid": "6869e6cb_ef710a85",
       "range": {
         "startLine": 244,
         "startChar": 0,
