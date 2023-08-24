@@ -45,6 +45,30 @@
       },
       "revId": "856dc78823d10be6ebd85c3d3e70a798886664ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d54d4a0_2f4aa756",
+        "filename": "analysis/internal/services/reclustering/reclustering.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-24T00:01:21Z",
+      "side": 1,
+      "message": "I tend to default with the proper RNG unless I really need determinism or the performance, as lack of randomness when your algorithm needs it can bite you and be hard to debug. Anyway, I looked into this case...\n\nThe time taken for this call is:\n```\nBenchmarkRandomKey-96    \t  696490\t      1699 ns/op\t      80 B/op\t       3 allocs/op\n```\n\nThe task scheduling the most tasks is the reclustering orchestrator, which schedules 500 tasks. At 2 microseconds per op, this amounts to around 1 millisecond for the orchestrator. We also have reclustering workers, which schedule one continuation task each (i.e. cost here is 2 microseconds per 2 seconds).\n\nThe math/rand implementation takes 146ns/op. However, it has only 2^31-1 different seed states [1] so the effective entropy in generated keys may be only be 2^31-1 (I assume here we just take the first key after seeding and don\u0027t consume an arbitrary amount as part of the seeding process).\n\nWorst case, in an hour (the deduplication window), we might generate 500 workers * (3600 seconds / (2 sec / task)) \u003d 900,000 tasks. If only 2^31-1 keys are possible, keys collision is expected, many times over. In practice we may be saved if we keep a per-instance RNG around and the internal state of the RNG is larger than 2^31-1 (Mersenne twisters are often common implementations) but the math/rand docs don\u0027t guarantee this.\n\nAnyway, I\u0027d suggest sticking with crypto.Rand as the performance cost is small and it guarantees collisions are very unlikely especially in distributed algorithms like this where we are pulling from different RNGs and seeding is important.\n\n[1] https://pkg.go.dev/math/rand#Seed",
+      "parentUuid": "40cdca1c_7e254a66",
+      "range": {
+        "startLine": 132,
+        "startChar": 11,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "856dc78823d10be6ebd85c3d3e70a798886664ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
