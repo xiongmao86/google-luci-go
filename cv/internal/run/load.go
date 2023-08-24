@@ -298,8 +298,11 @@ func LoadRunLogEntries(ctx context.Context, runID common.RunID) ([]*LogEntry, er
 	return out, nil
 }
 
-// LoadChildRuns loads all Runs with the given Run in their dep_runs.
-func LoadChildRuns(ctx context.Context, runID common.RunID) ([]*Run, error) {
+// LoadChildRuns loads all Runs with given status and given Run in their dep_runs.
+func LoadChildRuns(ctx context.Context, runID common.RunID, status Status) ([]*Run, error) {
+	//q := datastore.NewQuery(common.RunKind).Eq("Status", status).Eq("DepRuns", runID)
+	//q := datastore.NewQuery(common.RunKind).Eq("Status", status).Eq("CancellationReasons", "blah")
+	//q := datastore.NewQuery(common.RunKind).Eq("Status", status).Eq("kind", common.RunKind)
 	q := datastore.NewQuery(common.RunKind).Eq("DepRuns", runID)
 	var runs []*Run
 	if err := datastore.GetAll(ctx, q, &runs); err != nil {

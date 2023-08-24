@@ -36,35 +36,39 @@ import (
 
 func TestLoadChildRuns(t *testing.T) {
 	t.Parallel()
-
 	Convey("LoadChildRuns works", t, func() {
 		ct := cvtesting.Test{}
 		ctx, cancel := ct.SetUp(t)
 		defer cancel()
 
-		put := func(runID common.RunID, depRuns common.RunIDs) {
-			So(datastore.Put(ctx, &Run{
+		put := func(runID common.RunID, status Status, depRuns ...common.RunID) {
+			run := &Run{
 				ID:      runID,
+				Status:  status,
 				DepRuns: depRuns,
-			}), ShouldBeNil)
+			}
+			So(datastore.Put(ctx, run), ShouldBeNil)
 		}
 
 		const parentRun1 = common.RunID("parent/1-cow")
 
 		const orphanRun = common.RunID("orphan/1-chicken")
-		put(orphanRun, common.RunIDs{})
-		out1, err := LoadChildRuns(ctx, parentRun1)
+		put(orphanRun, Status_PENDING)
+		out1, err := LoadChildRuns(ctx, parentRun1, Status_PENDING)
 		So(err, ShouldBeNil)
+		So(out1, ShouldResemble, []*Run{
+			&Run{ID: "hey"}})
 		So(out1, ShouldHaveLength, 0)
 
 		const pendingRun = common.RunID("child/1-pending")
-		put(pendingRun, common.RunIDs{parentRun1})
+		put(pendingRun, Status_PENDING, parentRun1)
 		const runningRun = common.RunID("child/1-running")
-		put(runningRun, common.RunIDs{parentRun1})
+		put(runningRun, Status_RUNNING, parentRun1)
 
-		out2, err := LoadChildRuns(ctx, parentRun1)
+		out2, err := LoadChildRuns(ctx, parentRun1, Status_PENDING)
 		So(err, ShouldBeNil)
-		So(out2, ShouldHaveLength, 2)
+		So(out2, ShouldHaveLength, 1)
+
 	})
 }
 
