@@ -15,34 +15,63 @@
 import { createContext, useContext } from 'react';
 
 import { Build } from '@/common/services/buildbucket';
-import { ExpandableEntriesStateInstance } from '@/common/store/expandable_entries_state';
 
-const TableStateContext = createContext<ExpandableEntriesStateInstance | null>(
-  null
-);
+const DefaultExpandedContext = createContext<boolean | null>(null);
 
-export const TableStateProvider = TableStateContext.Provider;
+export const DefaultExpandedProvider = DefaultExpandedContext.Provider;
 
-export function useTableState() {
-  const state = useContext(TableStateContext);
+export function useDefaultExpanded() {
+  const ctx = useContext(DefaultExpandedContext);
 
-  if (!state) {
-    throw new Error('useTableState must be used within TableStateProvider');
+  if (ctx === null) {
+    throw new Error('useDefaultExpanded must be used within BuildTable');
   }
 
-  return state;
+  return ctx;
 }
 
-const RowStateContext = createContext<Build | null>(null);
+const SetDefaultExpandedContext = createContext<
+  ((expanded: boolean) => void) | null
+>(null);
 
-export const RowStateProvider = RowStateContext.Provider;
+export const SetDefaultExpandedProvider = SetDefaultExpandedContext.Provider;
 
-export function useRowState() {
-  const state = useContext(RowStateContext);
+export function useSetDefaultExpanded() {
+  const ctx = useContext(SetDefaultExpandedContext);
 
-  if (!state) {
-    throw new Error('useRowState must be used within RowStateProvider');
+  if (!ctx) {
+    throw new Error('useSetDefaultExpanded must be used within BuildTable');
   }
 
-  return state;
+  return ctx;
+}
+
+const BuildContext = createContext<Build | null>(null);
+
+export const BuildProvider = BuildContext.Provider;
+
+export function useBuild() {
+  const ctx = useContext(BuildContext);
+
+  if (!ctx) {
+    throw new Error('useBuild must be used within BuildTableRow');
+  }
+
+  return ctx;
+}
+
+const RowExpandedStateContext = createContext<
+  readonly [boolean, (expanded: boolean) => void] | null
+>(null);
+
+export const RowExpandedStateProvider = RowExpandedStateContext.Provider;
+
+export function useRowExpandedState() {
+  const ctx = useContext(RowExpandedStateContext);
+
+  if (!ctx) {
+    throw new Error('useRowExpandedState must be used within BuildTableRow');
+  }
+
+  return ctx;
 }
