@@ -663,3 +663,20 @@ func TestGetTestFailureBundle(t *testing.T) {
 		So(others[0].ID, ShouldEqual, 100)
 	})
 }
+
+func TestGetTestSingleRerun(t *testing.T) {
+	t.Parallel()
+	ctx := memory.Use(context.Background())
+	testutil.UpdateIndices(ctx)
+
+	Convey("Get test single rerun", t, func() {
+		_, err := GetTestSingleRerun(ctx, 123)
+		So(err, ShouldNotBeNil)
+		testutil.CreateTestSingleRerun(ctx, &testutil.TestSingleRerunCreationOption{
+			ID: 123,
+		})
+		rerun, err := GetTestSingleRerun(ctx, 123)
+		So(err, ShouldBeNil)
+		So(rerun.ID, ShouldEqual, 123)
+	})
+}

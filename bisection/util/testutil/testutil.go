@@ -217,6 +217,25 @@ func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisC
 	return tfa
 }
 
+type TestSingleRerunCreationOption struct {
+	ID int64
+}
+
+func CreateTestSingleRerun(ctx context.Context, option *TestSingleRerunCreationOption) *model.TestSingleRerun {
+	id := int64(1000)
+	if option != nil {
+		if option.ID != 0 {
+			id = option.ID
+		}
+	}
+	rerun := &model.TestSingleRerun{
+		ID: id,
+	}
+	So(datastore.Put(ctx, rerun), ShouldBeNil)
+	datastore.GetTestable(ctx).CatchupIndexes()
+	return rerun
+}
+
 func UpdateIndices(c context.Context) {
 	datastore.GetTestable(c).AddIndexes(
 		&datastore.IndexDefinition{

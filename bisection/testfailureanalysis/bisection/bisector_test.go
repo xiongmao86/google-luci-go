@@ -292,6 +292,14 @@ func TestRunBisector(t *testing.T) {
 				},
 				Status: bbpb.Status_SCHEDULED,
 			},
+			TestResults: model.RerunTestResults{
+				IsFinalized: false,
+				Results: []model.RerunSingleTestResult{
+					{
+						TestFailureKey: datastore.KeyForObj(ctx, tf),
+					},
+				},
+			},
 		})
 	})
 }
