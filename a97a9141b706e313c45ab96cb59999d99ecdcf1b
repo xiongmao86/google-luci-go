@@ -228,6 +228,30 @@
       },
       "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e9a9a8_ac462a45",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-24T16:23:18Z",
+      "side": 1,
+      "message": "Thank for the detailed explanation. I think the imaginary case in my mind is like your case#2 but t1\u003d\u003dt2. In other word, if LUCI CV process the CQ+2 vote for CL-3 and CL-5, then CL-1 and CL-2 will be both present in the `needToTrigger` of CL-3 and CL-5. I think that will result in CL-1 and CL-2 getting added to depsToTrigger twice.\n\nI think this should be relatively rare use case. But I feel like making depsToTrigger a map should easily fix the issue. A TODO or follow up would just be fine as well.",
+      "parentUuid": "9f407ebd_404c0624",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
