@@ -54,7 +54,7 @@ service Configs {
   //    step 2, the Server would only ask client to upload files that it has
   //    not seen their hashes in any previous validation session (for up to 1
   //    day).
-  rpc ValidateConfigs(ValidateConfigsRequest) returns (config.ValidationResult) {};
+  rpc ValidateConfigs(ValidateConfigsRequest) returns (luci.config.ValidationResult) {};
 }
 
 // A request message for GetConfig rpc.

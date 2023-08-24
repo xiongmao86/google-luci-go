@@ -11,7 +11,7 @@
 
 syntax = "proto3";
 
-package config;
+package luci.config;
 
 import "google/protobuf/empty.proto";
 
