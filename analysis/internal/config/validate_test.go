@@ -650,4 +650,7 @@ func TestProjectConfigValidator(t *testing.T) {
 			})
 		})
 	})
+	Convey("bug management", t, func() {
+		// TODO(meiring): Fill in.
+	})
 }
