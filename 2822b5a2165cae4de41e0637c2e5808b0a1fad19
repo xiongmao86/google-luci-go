@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb96fc5_fb651f65",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T01:42:19Z",
+      "side": 1,
+      "message": "good idea. done",
+      "parentUuid": "0004b020_7fea2bb6",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "978b5793_bdd729f1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-24T00:41:07Z",
       "side": 1,
       "message": "2",
+      "range": {
+        "startLine": 72,
+        "startChar": 41,
+        "endLine": 72,
+        "endChar": 42
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22340cc4_274fcd62",
+        "filename": "cv/internal/prjmanager/prjpb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T01:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "978b5793_bdd729f1",
       "range": {
         "startLine": 72,
         "startChar": 41,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55571d86_e7256498",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T01:42:19Z",
+      "side": 1,
+      "message": "The text is\n\"processing **to** save x, (**to**) purge x cls, and (**to**) trigger x CLs\".\n`clsToTrigger` is a slice of CLs(deps in chained-cq-vote context) to trigger.\n\nSo....I think this is correct?",
+      "parentUuid": "461f8380_f2efc584",
+      "range": {
+        "startLine": 270,
+        "startChar": 38,
+        "endLine": 270,
+        "endChar": 55
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce82d675_c4ad12bb",
         "filename": "cv/internal/prjmanager/state/components.go",
         "patchSetId": 6
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7289a75_cebecee7",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T01:42:19Z",
+      "side": 1,
+      "message": "That\u0027s a good question! I had the exact same feeling, and declared these in the TQ task level, until I understood how the PM manages inflight (kinda-long-op) tasks.\n\nAs you know, the presence of a CL in `project.PM.TriggeringCLs` implies that there is an inflight task for the given CL.\n\nHow would PM ensure that it will get notified for the completion of the CQ-vote-task either succeeded or failed? It\u0027s possible that\n- the TQ task gets lost. It could fail repeatedly due to transient errors, and the TQ task gets lost.\n- the TQ task succeeded but failed to deliver the task completion notification to PM. Or, the TQ task executor has a bug (maybe a race condition) so that it never notifies the task completion to PM.\n\nPM needs to ensure that the TQ task processor will execute all the tracked in-flight workloads. To achieve that, it defines `operation_id` and `deadline` in the workload-message level, not in the TQ-task level message.\n\nPM has no access to the payload of enqueued TQ messages. Thus, it\u0027s necessary to define the deadline and opID in the workload level, so that it can evaluate and delete expired workload individually.\n\nIt may not look weird that the workload message has the operation_id and deadlin, as the TQ task message holds only a single PurgingCL.\n- TQ task message: tasks.proto:PurgeCLTask\n- workload message: storage.proto:PurgingCL\n\nMaybe, I should rename the task for CQ votes?\nfrom tasks.proto:TriggeringCL**s**Task to BatchTriggeringCLTask\n\n\n-----------------\nIn case you are curious how often PM manages the validity of the inflight workloads, PM validates all the inflight workloads. each time it processes any events.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/manager/manager.go;l\u003d462\n\nNote that OnPurgesCompleted() is called, even when there is no incoming events for the purge TQ completion. It\u0027s because OnPurgesCompleted() sweeps `project.PB.PurgingCLs` to find all the expired tasks.",
+      "parentUuid": "ce82d675_c4ad12bb",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 26
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d4eec0f_5f3c0c6c",
         "filename": "cv/internal/prjmanager/state/components.go",
         "patchSetId": 6
@@ -106,6 +202,30 @@
       "writtenOn": "2023-08-24T00:41:07Z",
       "side": 1,
       "message": "```suggestion\n\tfor _, t :\u003d range s.PB.GetTriggeringCls() {\n\t\ttriggering[t.GetClid()] \u003d t\n\t}\n```\n\nI think this is what you meant.",
+      "range": {
+        "startLine": 436,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 2
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e4012f_2d89ed4d",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T01:42:19Z",
+      "side": 1,
+      "message": "oops; fixed.",
+      "parentUuid": "6d4eec0f_5f3c0c6c",
       "range": {
         "startLine": 436,
         "startChar": 0,
