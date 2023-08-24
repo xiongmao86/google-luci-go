@@ -16,6 +16,23 @@
       "message": "There is also an infra usage. I\u0027ll make a manual roll after this lands",
       "revId": "143289d1a1d46e7aeac700699b81ee1f31ceeddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99bf6f75_6aee2c0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-24T17:18:38Z",
+      "side": 1,
+      "message": "Our proto package naming is all over the place 😞\n\nHere\u0027s how other packages with LUCI configs are named (the second argument in loads): https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/starlark/stdlib/internal/luci/proto.star#26\n\n:-/",
+      "revId": "143289d1a1d46e7aeac700699b81ee1f31ceeddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
