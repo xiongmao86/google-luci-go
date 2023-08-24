@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0004b020_7fea2bb6",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-24T00:41:07Z",
+      "side": 1,
+      "message": "I would just do `project/operation_id/3-cls` indead. Having one CLID doesn\u0027t actually help much. I would probably just log all CLIDs at the beginning of the tasks instead.",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978b5793_bdd729f1",
+        "filename": "cv/internal/prjmanager/prjpb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-24T00:41:07Z",
+      "side": 1,
+      "message": "2",
+      "range": {
+        "startLine": 72,
+        "startChar": 41,
+        "endLine": 72,
+        "endChar": 42
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461f8380_f2efc584",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-24T00:41:07Z",
+      "side": 1,
+      "message": "nit: this is just counting the task, not the actual # of CL triggered.",
+      "range": {
+        "startLine": 270,
+        "startChar": 38,
+        "endLine": 270,
+        "endChar": 55
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce82d675_c4ad12bb",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-24T00:41:07Z",
+      "side": 1,
+      "message": "These all sounds like task level attribute. Would it be reasonable to move it there?",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 26
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4eec0f_5f3c0c6c",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-24T00:41:07Z",
+      "side": 1,
+      "message": "```suggestion\n\tfor _, t :\u003d range s.PB.GetTriggeringCls() {\n\t\ttriggering[t.GetClid()] \u003d t\n\t}\n```\n\nI think this is what you meant.",
+      "range": {
+        "startLine": 436,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 2
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
