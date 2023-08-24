@@ -70,6 +70,24 @@
       "parentUuid": "40831fee_dc40f9d4",
       "revId": "e52bf18855f5ba17bea7a56a0f3bb997afa60973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15916b99_ef9caa6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T21:06:34Z",
+      "side": 1,
+      "message": "\u003e serialize submit and serialize starts as in \"don\u0027t start/submit itself unless it checks and confirms that all parent runs have started/submitted\" and do nothing else.\n\nYes.\n\n\u003e just have endRun emit the ParentRunCompleted event instead of adding code in OnSubmissionCompleted() and OnReadyForSubmission() to emit this event?\n\nYep; sgtm, except that `OnReadyForSubmission()` doesn\u0027t have any condition to end the run. i.e., it doesn\u0027t have to emit the ParentRunCompleted event, but it will check the parent status, like `Start()` would do.",
+      "parentUuid": "3c4bf60e_637aa0ff",
+      "revId": "e52bf18855f5ba17bea7a56a0f3bb997afa60973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
