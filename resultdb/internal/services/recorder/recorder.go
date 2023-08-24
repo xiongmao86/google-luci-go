@@ -16,21 +16,24 @@ package recorder
 
 import (
 	"context"
+	"net/http"
 	"time"
 
 	sppb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	"cloud.google.com/go/storage"
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+	"google.golang.org/api/option"
 	"google.golang.org/genproto/googleapis/bytestream"
 	"google.golang.org/grpc"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-	"go.chromium.org/luci/server"
-
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
 )
 
 // recorderServer implements pb.RecorderServer.
@@ -43,6 +46,8 @@ type recorderServer struct {
 	// casClient is an instance of ContentAddressableStorageClient which is used for
 	// artifact batch operations.
 	casClient repb.ContentAddressableStorageClient
+
+	storageClient *storage.Client
 }
 
 // Options is recorder server configuration.
@@ -66,10 +71,19 @@ func InitServer(srv *server.Server, opt Options) error {
 	if err != nil {
 		return err
 	}
+
+	tr, err := auth.GetRPCTransport(srv.Context, auth.AsCredentialsForwarder)
+	if err != nil {
+		return errors.Annotate(err, "getting rpc transport").Err()
+	}
+	httpClient := &http.Client{Transport: tr}
+	storageClient, err := storage.NewClient(srv.Context, option.WithHTTPClient(httpClient))
+
 	pb.RegisterRecorderServer(srv, &pb.DecoratedRecorder{
 		Service: &recorderServer{
-			Options:   &opt,
-			casClient: repb.NewContentAddressableStorageClient(conn),
+			Options:       &opt,
+			casClient:     repb.NewContentAddressableStorageClient(conn),
+			storageClient: storageClient,
 		},
 		Postlude: internal.CommonPostlude,
 	})

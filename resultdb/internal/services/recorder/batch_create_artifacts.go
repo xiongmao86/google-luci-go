@@ -18,6 +18,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"mime"
 
 	"cloud.google.com/go/spanner"
@@ -29,13 +30,14 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/resultdb/internal/artifacts"
+	"go.chromium.org/luci/resultdb/internal/gsutil"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/span"
 )
 
 // TODO(crbug.com/1177213) - make this configurable.
@@ -299,6 +301,15 @@ func uploadArtifactBlobs(ctx context.Context, rbeIns string, casClient repb.Cont
 	return nil
 }
 
+// isAllowedBucket returns true if the requested object in bucket is able to be written to by the user calling the RPC.
+func (s *recorderServer) isAllowedBucketPrefix(ctx context.Context, bucket string) (isAllowed bool, err error) {
+	perms, err := s.storageClient.Bucket(bucket).IAM().TestPermissions(ctx, []string{"storage.buckets.get"})
+	if err != nil {
+		return false, errors.Annotate(err, "testing bucket permissions on bucket %s", bucket).Err()
+	}
+	return len(perms) > 0, nil
+}
+
 // BatchCreateArtifacts implements pb.RecorderServer.
 func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchCreateArtifactsRequest) (*pb.BatchCreateArtifactsResponse, error) {
 	token, err := extractUpdateToken(ctx)
@@ -333,10 +344,27 @@ func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchC
 	}
 
 	artsToUpload := make([]*artifactCreationRequest, 0, len(artsToCreate))
+	// Only check permissions to each bucket once per RPC.
+	// If this is too slow in production, cache it for a short time in Redis.
+	allowedBuckets := map[string]bool{}
 	for _, a := range artsToCreate {
 		// Only upload to RBE CAS the ones that are not in GCS
 		if a.gcsURI == "" {
 			artsToUpload = append(artsToUpload, a)
+		} else {
+			bucket, _ := gsutil.Split(a.gcsURI)
+			allowed, checked := allowedBuckets[bucket]
+			if !checked {
+				allowed, err = s.isAllowedBucketPrefix(ctx, bucket)
+				if err != nil {
+					return nil, errors.Annotate(err, "checking allowed GCS bucket").Err()
+				}
+			}
+			if allowed {
+				artsToUpload = append(artsToUpload, a)
+			} else {
+				return nil, errors.New(fmt.Sprintf("You do not have permission to reference GCS objects in this bucket, account %s requires storage.buckets.get permission to bucket %s", auth.CurrentUser(ctx).Email, bucket))
+			}
 		}
 	}
 
