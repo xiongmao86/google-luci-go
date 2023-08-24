@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d54117f_4bc7a14a",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-24T01:19:16Z",
+      "side": 1,
+      "message": "If i add a function in run.EndRun() \n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d49?q\u003d%22endRun%22\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fcv%2F\n\nto send some ParentRunCompleted event to each child run, then the child run could wake up and look at the parent run to see if it should cancel itself or submit itself. we need something in run.endRun() anyways a parent run can fail/cancel in more ways than failing a submit.\n\nDo we gain anything by also cancelling and submitting child runs in\nOnSubmissionCompleted and OnReadyForSubmission? i know it\u0027s faster. Just want to double check it\u0027s worth it and this matches what is generally done in CV.",
+      "parentUuid": "8be4c9d7_0c635905",
+      "revId": "61c801793cc8c5cf5fd021c72249038d1734ef11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4f5636a_552a9cdb",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 26
