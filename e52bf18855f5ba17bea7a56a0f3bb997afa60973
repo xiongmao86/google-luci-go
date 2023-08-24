@@ -34,6 +34,24 @@
       "parentUuid": "79ff1e7c_56320c23",
       "revId": "e52bf18855f5ba17bea7a56a0f3bb997afa60973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40831fee_dc40f9d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-24T18:10:27Z",
+      "side": 1,
+      "message": "i may be doing things incorrectly in OnSubmissionCompleted() and OnReadyForSubmission() in the other two CLs right now.\n\nbut my main question is still what\u0027s the benefit of doing these cancellations in other places when we want to (i assume) have endRun emit a parentruncompleted event?",
+      "parentUuid": "45c1d913_2c949f96",
+      "revId": "e52bf18855f5ba17bea7a56a0f3bb997afa60973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
