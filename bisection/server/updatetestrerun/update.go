@@ -1,0 +1,228 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package updatetestrerun updates test failure analysis when we
+// got test results from recipes.
+package updatetestrerun
+
+import (
+	"context"
+
+	"go.chromium.org/luci/bisection/model"
+	pb "go.chromium.org/luci/bisection/proto/v1"
+	"go.chromium.org/luci/bisection/util/datastoreutil"
+	"go.chromium.org/luci/bisection/util/loggingutil"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+// Update is for updating test failure analysis given the request from recipe.
+func Update(ctx context.Context, req *pb.UpdateTestAnalysisProgressRequest) error {
+	err := validateRequest(req)
+	if err != nil {
+		return status.Errorf(codes.InvalidArgument, errors.Annotate(err, "validate request").Err().Error())
+	}
+	ctx = loggingutil.SetRerunBBID(ctx, req.Bbid)
+
+	// Fetch rerun.
+	rerun, err := datastoreutil.GetTestSingleRerun(ctx, req.Bbid)
+	if err != nil {
+		return status.Errorf(codes.NotFound, errors.Annotate(err, "get test single rerun").Err().Error())
+	}
+
+	// Something is wrong here. We should not receive an update for ended rerun.
+	if rerun.HasEnded() {
+		return status.Errorf(codes.Internal, "rerun has ended")
+	}
+
+	// Fetch analysis
+	tfa, err := datastoreutil.GetTestFailureAnalysis(ctx, rerun.AnalysisKey.IntID())
+	if err != nil {
+		// Do not return a NOTFOUND here since the rerun was found.
+		// If the analysis is not found, there is likely something wrong.
+		return status.Errorf(codes.Internal, errors.Annotate(err, "get test failure analysis").Err().Error())
+	}
+	ctx = loggingutil.SetAnalysisID(ctx, tfa.ID)
+
+	// Safeguard, we don't really expect any other type.
+	if rerun.Type != model.RerunBuildType_CulpritVerification && rerun.Type != model.RerunBuildType_NthSection {
+		return status.Errorf(codes.Internal, "Invalid rerun type %v", rerun.Type)
+	}
+
+	err = updateRerun(ctx, rerun, tfa, req)
+	if err != nil {
+		return status.Errorf(codes.Internal, errors.Annotate(err, "update rerun").Err().Error())
+	}
+
+	// TODO (nqmtuan): schedule new rerun.
+	return nil
+}
+
+// updateRerun updates TestSingleRerun with the results from recipe.
+func updateRerun(ctx context.Context, rerun *model.TestSingleRerun, tfa *model.TestFailureAnalysis, req *pb.UpdateTestAnalysisProgressRequest) (reterr error) {
+	defer func() {
+		// If there is any error, consider the rerun having infra failure.
+		if reterr != nil {
+			rerun.Status = pb.RerunStatus_RERUN_STATUS_INFRA_FAILED
+			err := saveRerun(ctx, rerun)
+			if err != nil {
+				// Nothing we can do now, just log the error.
+				logging.Errorf(ctx, "Error when saving rerun")
+			}
+		}
+	}()
+	rerun.ReportTime = clock.Now(ctx)
+
+	if req.DidRunTests == false {
+		rerun.Status = pb.RerunStatus_RERUN_STATUS_INFRA_FAILED
+		err := saveRerun(ctx, rerun)
+		if err != nil {
+			return errors.Annotate(err, "save rerun").Err()
+		}
+		// Return nil here because the request is valid and INFRA_FAILED is expected.
+		return nil
+	}
+
+	rerunTestResults := rerun.TestResults
+	rerunTestResults.IsFinalized = true
+
+	bundle, err := datastoreutil.GetTestFailureBundle(ctx, tfa)
+	if err != nil {
+		return errors.Annotate(err, "get test failure bundle").Err()
+	}
+
+	// Handle primary test failure.
+	// The result of the primary test failure will determine the status of the rerun.
+	primary := bundle.Primary()
+	recipeResults := req.Results
+	// We expect primary failure to have result.
+	primaryResult := findTestResult(recipeResults, primary.TestID, primary.VariantHash)
+	if primaryResult == nil {
+		return errors.New("results does not contain primary results")
+	}
+
+	// We are bisecting from expected -> unexpected, so we consider
+	// expected as "PASSED" and unexpected as "FAILED".
+	// Skipped should be treated separately.
+	if primaryResult.IsExpected {
+		rerun.Status = pb.RerunStatus_RERUN_STATUS_PASSED
+	} else {
+		rerun.Status = pb.RerunStatus_RERUN_STATUS_FAILED
+	}
+	if primaryResult.Status == pb.TestResultStatus_SKIP {
+		rerun.Status = pb.RerunStatus_RERUN_STATUS_TEST_SKIPPED
+	}
+
+	testFailuresToUpdate := []*model.TestFailure{}
+	// rerunTestResults.Results should be pre-populate with test failure keys.
+	for _, rerunSingleTestResult := range rerunTestResults.Results {
+		tf, err := datastoreutil.GetTestFailure(ctx, rerunSingleTestResult.TestFailureKey.IntID())
+		if err != nil {
+			return errors.Reason("could not find test failure %d", tf.ID).Err()
+		}
+		testResult := findTestResult(recipeResults, tf.TestID, tf.VariantHash)
+		if divergedFromPrimary(testResult, primaryResult) {
+			tf.IsDiverged = true
+			testFailuresToUpdate = append(testFailuresToUpdate, tf)
+		}
+		if testResult != nil && testResult.Status != pb.TestResultStatus_SKIP {
+			if testResult.IsExpected {
+				rerunSingleTestResult.ExpectedCount = 1
+			} else {
+				rerunSingleTestResult.UnexpectedCount = 1
+			}
+		}
+	}
+
+	rerun.TestResults = rerunTestResults
+	return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		// Get rerun to avoid race condition if something also update the rerun.
+		err := datastore.Get(ctx, rerun)
+		if err != nil {
+			return errors.Annotate(err, "get rerun").Err()
+		}
+
+		// Save the rerun.
+		err = datastore.Put(ctx, rerun)
+		if err != nil {
+			return errors.Annotate(err, "save rerun").Err()
+		}
+
+		// It should be safe to just save the test failures here because we don't expect
+		// any update to other fields of test failures.
+		err = datastore.Put(ctx, testFailuresToUpdate)
+		if err != nil {
+			return errors.Annotate(err, "save test failures to update").Err()
+		}
+		return nil
+	}, nil)
+}
+
+func saveRerun(ctx context.Context, rerun *model.TestSingleRerun) error {
+	return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		// Get rerun to avoid race condition if something also update the rerun.
+		err := datastore.Get(ctx, rerun)
+		if err != nil {
+			return errors.Annotate(err, "get rerun").Err()
+		}
+		// Save the rerun.
+		err = datastore.Put(ctx, rerun)
+		if err != nil {
+			return errors.Annotate(err, "save rerun").Err()
+		}
+		return nil
+	}, nil)
+}
+
+// divergedFromPrimary returns true if testResult diverged from primary result.
+// Assuming primaryResult is not nil.
+func divergedFromPrimary(testResult *pb.TestResult, primaryResult *pb.TestResult) bool {
+	if testResult == nil {
+		return true
+	}
+	// If the primary test is skipped, we will not know if test result is diverged.
+	// But perhaps it should not matter, since we will not be able to continue anyway.
+	if primaryResult.Status == pb.TestResultStatus_SKIP {
+		return false
+	}
+	// Primary not skip and test skip -> diverge.
+	if testResult.Status == pb.TestResultStatus_SKIP {
+		return true
+	}
+	return testResult.IsExpected != primaryResult.IsExpected
+}
+
+// findTestResult returns TestResult given testID and variantHash.
+func findTestResult(results []*pb.TestResult, testID string, variantHash string) *pb.TestResult {
+	for _, result := range results {
+		if result.TestId == testID && result.VariantHash == variantHash {
+			return result
+		}
+	}
+	return nil
+}
+
+func validateRequest(req *pb.UpdateTestAnalysisProgressRequest) error {
+	if req.Bbid == 0 {
+		return errors.New("no rerun bbid specified")
+	}
+	if req.BotId == "" {
+		return errors.New("no bot id specified")
+	}
+	return nil
+}
