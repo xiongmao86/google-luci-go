@@ -16,6 +16,161 @@
       "message": "gentle ping",
       "revId": "f0dcd1ab0e547831b670171ef78fcf9bce4c49b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d712cc9_3f1c2833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-24T06:49:23Z",
+      "side": 1,
+      "message": "nit: It would be nice if the CL can be splitted into some sub CLs. It added \u003e700 lines of new code(excluding the generated proto go file). It really takes a long time to read (\u003e1.5h) and easy to get lost.",
+      "revId": "f0dcd1ab0e547831b670171ef78fcf9bce4c49b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c616c512_7d488329",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-24T06:49:23Z",
+      "side": 1,
+      "message": "ah, this calls `model.GenerateNextBackendSyncTime`  instead of `(b *Build).GenerateNextBackendSyncTime`.  It took me a while to understand. The function bound on Build object will generate a random shardID. Because they have the same name, it misled me to think it also generates a random shardID here.\n\nCan we rename these two function to be different names?",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "f0dcd1ab0e547831b670171ef78fcf9bce4c49b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f4b3ddb_02652038",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-24T06:49:23Z",
+      "side": 1,
+      "message": "It doesn\u0027t sounds like the comment for `type buildEntities struct`?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 7
+      },
+      "revId": "f0dcd1ab0e547831b670171ef78fcf9bce4c49b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157932eb_f05290cd",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-24T06:49:23Z",
+      "side": 1,
+      "message": "nit: the name is confusing, since it only contains one build entity. how about renaming it to `buildEntity` or `buildTuple`?",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "f0dcd1ab0e547831b670171ef78fcf9bce4c49b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815c3608_df4dea96",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-24T06:49:23Z",
+      "side": 1,
+      "message": "nit: `errors.Annotate(err, \"when fetching tasks\").Err()`",
+      "range": {
+        "startLine": 215,
+        "startChar": 9,
+        "endLine": 215,
+        "endChar": 12
+      },
+      "revId": "f0dcd1ab0e547831b670171ef78fcf9bce4c49b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b4fea6_7c1102f3",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-24T06:49:23Z",
+      "side": 1,
+      "message": "unnecessary `if` condition, The `for _, b :\u003d range endedBld` can handle it.",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 23
+      },
+      "revId": "f0dcd1ab0e547831b670171ef78fcf9bce4c49b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f369f43f_37844e72",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-24T06:49:23Z",
+      "side": 1,
+      "message": "typo -\u003e `not`",
+      "range": {
+        "startLine": 137,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 15
+      },
+      "revId": "f0dcd1ab0e547831b670171ef78fcf9bce4c49b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
