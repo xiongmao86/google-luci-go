@@ -13,11 +13,15 @@
 // limitations under the License.
 
 import { TableRow } from '@mui/material';
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useMemo, useState } from 'react';
 
 import { Build } from '@/common/services/buildbucket';
 
-import { RowStateProvider } from './context';
+import {
+  BuildProvider,
+  RowExpandedStateProvider,
+  useDefaultExpanded,
+} from './context';
 
 export interface BuildTableRowProps {
   readonly build: Build;
@@ -25,6 +29,13 @@ export interface BuildTableRowProps {
 }
 
 export function BuildTableRow({ build, children }: BuildTableRowProps) {
+  const defaultExpanded = useDefaultExpanded();
+  const [expanded, setExpanded] = useState(() => defaultExpanded);
+  useEffect(() => {
+    setExpanded(defaultExpanded);
+  }, [defaultExpanded]);
+  const rowState = useMemo(() => [expanded, setExpanded] as const, [expanded]);
+
   return (
     <TableRow
       sx={{
@@ -39,7 +50,9 @@ export function BuildTableRow({ build, children }: BuildTableRowProps) {
     >
       {/* Pass build to cells via context so composing a row require
        ** less boilerplate. */}
-      <RowStateProvider value={build}>{children}</RowStateProvider>
+      <RowExpandedStateProvider value={rowState}>
+        <BuildProvider value={build}>{children}</BuildProvider>
+      </RowExpandedStateProvider>
     </TableRow>
   );
 }

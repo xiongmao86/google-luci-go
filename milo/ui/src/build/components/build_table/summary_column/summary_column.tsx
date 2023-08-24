@@ -14,17 +14,21 @@
 
 import { ChevronRight, ExpandMore } from '@mui/icons-material';
 import { Box, IconButton, TableCell, styled } from '@mui/material';
-import { computed } from 'mobx';
-import { observer } from 'mobx-react-lite';
 import { useMemo } from 'react';
 
 import { BUILD_STATUS_CLASS_MAP } from '@/common/constants';
 import { renderMarkdown } from '@/common/tools/markdown/utils';
 
-import { useRowState, useTableState } from '../context';
+import {
+  useBuild,
+  useDefaultExpanded,
+  useRowExpandedState,
+  useSetDefaultExpanded,
+} from '../context';
 
-export const SummaryHeadCell = observer(() => {
-  const tableState = useTableState();
+export function SummaryHeadCell() {
+  const defaultExpanded = useDefaultExpanded();
+  const setDefaultExpanded = useSetDefaultExpanded();
 
   return (
     <TableCell>
@@ -37,15 +41,15 @@ export const SummaryHeadCell = observer(() => {
         <IconButton
           aria-label="toggle-all-rows"
           size="small"
-          onClick={() => tableState.toggleAll(!tableState.defaultExpanded)}
+          onClick={() => setDefaultExpanded(!defaultExpanded)}
         >
-          {tableState.defaultExpanded ? <ExpandMore /> : <ChevronRight />}
+          {defaultExpanded ? <ExpandMore /> : <ChevronRight />}
         </IconButton>
         <div css={{ lineHeight: '34px' }}>Summary</div>
       </div>
     </TableCell>
   );
-});
+}
 
 const MarkdownContainer = styled(Box)({
   padding: '0 10px',
@@ -71,21 +75,9 @@ const MarkdownContainer = styled(Box)({
   },
 });
 
-export const SummaryContentCell = observer(() => {
-  const tableState = useTableState();
-  const build = useRowState();
-
-  const expandedObservable = useMemo(
-    () =>
-      computed(() => {
-        // When there's no summary, always treat the cell as expanded so the
-        // component doesn't need to be updated when the default expansion state
-        // is updated.
-        return !build.summaryMarkdown || tableState.isExpanded(build.id);
-      }),
-    [build, tableState]
-  );
-  const expanded = expandedObservable.get();
+export function SummaryContentCell() {
+  const [expanded, setExpanded] = useRowExpandedState();
+  const build = useBuild();
 
   const summaryHtml = useMemo(
     () =>
@@ -107,7 +99,7 @@ export const SummaryContentCell = observer(() => {
           <IconButton
             aria-label="toggle-row"
             size="small"
-            onClick={() => tableState.toggle(build.id, !expanded)}
+            onClick={() => setExpanded(!expanded)}
             // Always render the button to DOM so we have a stable layout.
             // Hide it from users so it won't mislead users to think there
             // are more summary.
@@ -140,4 +132,4 @@ export const SummaryContentCell = observer(() => {
       </div>
     </TableCell>
   );
-});
+}
