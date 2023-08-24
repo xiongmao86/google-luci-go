@@ -1,0 +1,457 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9273a5d_088732b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "fully reviewed",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1873481_ff9541f2",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "s//SetDiff/\n\n?\n\nI expect verbs for mutating methods and nouns for getters",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1f22c5_63cf626d",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "I think you can assign directly to `diff`? i.e., the `diff \u003d difflines` below is redundant",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 10
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1242c921_00a90e49",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "why is operator variadic?",
+      "range": {
+        "startLine": 137,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 27
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4723a26_9804bf83",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "bikeshed: shouldn\u0027t this package be \"comparison\" then? (or \"compare\"?)  It technically can be used separate from `assert`",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69fca685_101fa74f",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "s//you really need to make a/\n\nmove \"really\"",
+      "range": {
+        "startLine": 53,
+        "startChar": 55,
+        "endLine": 53,
+        "endChar": 80
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1391e2a_ca199863",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "s//its/",
+      "range": {
+        "startLine": 73,
+        "startChar": 33,
+        "endLine": 73,
+        "endChar": 37
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a145bf_e18c05da",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "s///\n\nDelete, fluff language",
+      "range": {
+        "startLine": 76,
+        "startChar": 39,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd15992_7847ad87",
+        "filename": "common/testing/assert/assertimpl/failure_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "uh....\n\nI\u0027d prefer not testing output that is actively resisting testing.  If we have to, can we stub out the cmp.diff part in tests?",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 29
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d11ff8_5619cfb7",
+        "filename": "common/testing/assert/assertimpl/failure_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "named fields for readability? esp. since the cases spans 100 lines",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 4
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2295ec_17c8c4cb",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "consistency of capitalization of doc comment of internal fields",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884d82d8_b1a0eb81",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "IIUC this is only used in panic and not as an error.  Should it implement error then (possibility for misunderstanding)?\n\nIf users are not expected to handle it, could it be an internal string constant?  Its only purpose is to explain what\u0027s wrong when it is panicked.",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5049fa4a_762a1e1d",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "s//its/",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 42
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e3b8e9_ef66106e",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "This seems sketchy.  I\u0027m not sure why we should check and panic in ResetName(), rather than in later methods or when comparisonName is actually used.\n\ne.g., I don\u0027t see why you shouldn\u0027t do\n\n    r :\u003d \u0026Result{}\n    r.ResetName(...)\n    // other r setting methods\n  \nor\n\n    r :\u003d \u0026Result{}\n    // other r setting methods\n    r.ResetName(...) // dynamic\n  \nI think there\u0027s a chance some user will do something like\n\n    r :\u003d NewResult(\"placeholder name\")\n    // stuff\n    r.ResetName(\"real name\")\n \nThe need for the placeholder name is a smell.\n\n(although I lean toward New Jersey than MIT https://en.wikipedia.org/wiki/Worse_is_better)",
+      "range": {
+        "startLine": 109,
+        "startChar": 32,
+        "endLine": 109,
+        "endChar": 68
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5e968b_41f9036d",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "not needed?",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74357daf_65f6a010",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "nit: s//AddValue/",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 22
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6cee5f_299e83d7",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "Can\u0027t this just be implemented as Valuef(name, \"%#v\", val)?\n\nI suppose there\u0027s an argument for preserving the original value, but I think that could be implemented by saving the format and args in Valuef().  Valuef doesn\u0027t save its arg values currently, and that would be useful for the same reason.\n\ne.g., add an `origValues` to Result, rename `values` to `formattedValues`, `origValues` contains `(format, args..)`\n\nor you could delay the formatting",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "950fa8ea_42c2054c",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "should have some tests for this, for documentation purposes.  Otherwise it takes time to grok this",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31342307_854cd897",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "if `lines` has zero lines, returns nil.?",
+      "range": {
+        "startLine": 243,
+        "startChar": 3,
+        "endLine": 243,
+        "endChar": 21
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67bf5cd0_a417854f",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "I haven\u0027t gotten to where this is used yet, but I\u0027m -0.5 on returning line string slices vis a vis API design.",
+      "range": {
+        "startLine": 277,
+        "startChar": 33,
+        "endLine": 277,
+        "endChar": 41
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006fee16_e02bfae3",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-24T22:26:53Z",
+      "side": 1,
+      "message": "IMO this is the only place that should sanity check the result",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
