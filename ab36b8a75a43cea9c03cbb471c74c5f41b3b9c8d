@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e6c83f_f4b79d72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-24T22:49:04Z",
+      "side": 1,
+      "message": "Thanks for taking a look!\n\n(comments I didn\u0027t reply to I agree with and will fix in the next patchset 😊)",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1873481_ff9541f2",
@@ -66,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c14f8863_a4451432",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-24T22:49:04Z",
+      "side": 1,
+      "message": "I did this so that diff wouldn\u0027t be set to `[]string{}` (i.e. it would be nil)",
+      "parentUuid": "8f1f22c5_63cf626d",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 10
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1242c921_00a90e49",
         "filename": "common/testing/assert/assertimpl/diff.go",
         "patchSetId": 1
@@ -89,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18699e01_e4102daf",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-24T22:49:04Z",
+      "side": 1,
+      "message": "Because it\u0027s optional; I\u0027m not sure I love this diff/hint names interface though, in general.",
+      "parentUuid": "1242c921_00a90e49",
+      "range": {
+        "startLine": 137,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 27
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4723a26_9804bf83",
         "filename": "common/testing/assert/assertimpl/doc.go",
         "patchSetId": 1
@@ -100,6 +165,30 @@
       "writtenOn": "2023-08-24T22:26:53Z",
       "side": 1,
       "message": "bikeshed: shouldn\u0027t this package be \"comparison\" then? (or \"compare\"?)  It technically can be used separate from `assert`",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3734a6af_74843ee3",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-24T22:49:04Z",
+      "side": 1,
+      "message": "I need to update this; It is actually multiple pieces for implementing things related to assert. I\u0027m not sure why you would want to use it separately though?",
+      "parentUuid": "f4723a26_9804bf83",
       "range": {
         "startLine": 15,
         "startChar": 3,
@@ -204,6 +293,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f104844_6cf0780b",
+        "filename": "common/testing/assert/assertimpl/failure_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-24T22:49:04Z",
+      "side": 1,
+      "message": "Do you have something in mind (which wouldn\u0027t make the tests useless?)",
+      "parentUuid": "7fd15992_7847ad87",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 29
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7d11ff8_5619cfb7",
         "filename": "common/testing/assert/assertimpl/failure_test.go",
         "patchSetId": 1
@@ -250,6 +363,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b40f41a_12c44565",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-24T22:49:04Z",
+      "side": 1,
+      "message": "ack (this is leftover from a refactor)",
+      "parentUuid": "bb2295ec_17c8c4cb",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "884d82d8_b1a0eb81",
         "filename": "common/testing/assert/assertimpl/result.go",
         "patchSetId": 1
@@ -261,6 +398,30 @@
       "writtenOn": "2023-08-24T22:26:53Z",
       "side": 1,
       "message": "IIUC this is only used in panic and not as an error.  Should it implement error then (possibility for misunderstanding)?\n\nIf users are not expected to handle it, could it be an internal string constant?  Its only purpose is to explain what\u0027s wrong when it is panicked.",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8547dcb_18cc82d1",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-24T22:49:04Z",
+      "side": 1,
+      "message": "Ah, I think I can make this internal, but I\u0027m not sure about panic\u0027ing w/ a string - I\u0027ve found that to be more annoying than helpful?",
+      "parentUuid": "884d82d8_b1a0eb81",
       "range": {
         "startLine": 84,
         "startChar": 4,
@@ -307,6 +468,30 @@
       "writtenOn": "2023-08-24T22:26:53Z",
       "side": 1,
       "message": "This seems sketchy.  I\u0027m not sure why we should check and panic in ResetName(), rather than in later methods or when comparisonName is actually used.\n\ne.g., I don\u0027t see why you shouldn\u0027t do\n\n    r :\u003d \u0026Result{}\n    r.ResetName(...)\n    // other r setting methods\n  \nor\n\n    r :\u003d \u0026Result{}\n    // other r setting methods\n    r.ResetName(...) // dynamic\n  \nI think there\u0027s a chance some user will do something like\n\n    r :\u003d NewResult(\"placeholder name\")\n    // stuff\n    r.ResetName(\"real name\")\n \nThe need for the placeholder name is a smell.\n\n(although I lean toward New Jersey than MIT https://en.wikipedia.org/wiki/Worse_is_better)",
+      "range": {
+        "startLine": 109,
+        "startChar": 32,
+        "endLine": 109,
+        "endChar": 68
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aac3fb9_b88815b4",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-24T22:49:04Z",
+      "side": 1,
+      "message": "It was because I refactored the guts of NewResult into ResetName. \n\nI can\u0027t think of a reason why a user SHOULD use `\u0026Result{}` rather than `NewResult` - this api is constructed to prevent that from happening. It would always be an error to have a Result without a comparison name, and the API right now will prevent such a construction at the earliest possible time.\n\nHave a look at the derivative CLs in this chain for how this interface is used (if you haven\u0027t already 😊)",
+      "parentUuid": "c0e3b8e9_ef66106e",
       "range": {
         "startLine": 109,
         "startChar": 32,
@@ -370,6 +555,24 @@
       "writtenOn": "2023-08-24T22:26:53Z",
       "side": 1,
       "message": "Can\u0027t this just be implemented as Valuef(name, \"%#v\", val)?\n\nI suppose there\u0027s an argument for preserving the original value, but I think that could be implemented by saving the format and args in Valuef().  Valuef doesn\u0027t save its arg values currently, and that would be useful for the same reason.\n\ne.g., add an `origValues` to Result, rename `values` to `formattedValues`, `origValues` contains `(format, args..)`\n\nor you could delay the formatting",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd32652a_4319ee08",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-24T22:49:04Z",
+      "side": 1,
+      "message": "Right now it does delay the formatting 😊\n\n(though you\u0027re right it currently doesn\u0027t do anything with these values; I could format them all right away).",
+      "parentUuid": "9b6cee5f_299e83d7",
       "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -450,6 +653,24 @@
       "writtenOn": "2023-08-24T22:26:53Z",
       "side": 1,
       "message": "IMO this is the only place that should sanity check the result",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3f0d14_8ee5b932",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-24T22:49:04Z",
+      "side": 1,
+      "message": "The problem is that Render() can be called far away from the API violation; I want to panic ASAP so the stack trace makes sense.\n\nTo that point, this would be called in .../assert, the other checks would be called in .../assert/should (or whatever implemented the Comparison... where the error is actually present).",
+      "parentUuid": "006fee16_e02bfae3",
       "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
