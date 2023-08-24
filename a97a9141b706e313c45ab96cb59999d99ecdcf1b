@@ -252,6 +252,30 @@
       },
       "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41cdaf74_9b1a1d7a",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T17:16:09Z",
+      "side": 1,
+      "message": "That makes sense. I made a change to remove duplicates.",
+      "parentUuid": "69e9a9a8_ac462a45",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
