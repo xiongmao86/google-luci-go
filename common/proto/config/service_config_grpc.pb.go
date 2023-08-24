@@ -31,8 +31,8 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Consumer_GetMetadata_FullMethodName     = "/config.Consumer/GetMetadata"
-	Consumer_ValidateConfigs_FullMethodName = "/config.Consumer/ValidateConfigs"
+	Consumer_GetMetadata_FullMethodName     = "/luci.config.Consumer/GetMetadata"
+	Consumer_ValidateConfigs_FullMethodName = "/luci.config.Consumer/ValidateConfigs"
 )
 
 // ConsumerClient is the client API for Consumer service.
@@ -145,7 +145,7 @@ func _Consumer_ValidateConfigs_Handler(srv interface{}, ctx context.Context, dec
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Consumer_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "config.Consumer",
+	ServiceName: "luci.config.Consumer",
 	HandlerType: (*ConsumerServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
