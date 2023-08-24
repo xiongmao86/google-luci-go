@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbedcf9e_9fc427c9",
+        "filename": "cv/internal/prjmanager/triager/triage.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T00:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6106895a_0de299de",
+      "range": {
+        "startLine": 54,
+        "startChar": 64,
+        "endLine": 54,
+        "endChar": 66
+      },
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a3b4067_654e60b8",
@@ -90,6 +114,24 @@
       "writtenOn": "2023-08-23T04:39:23Z",
       "side": 1,
       "message": "nit: separate block",
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b6e85f_6acac319",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T00:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a3b4067_654e60b8",
       "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b97c209f_1afd7853",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T00:45:11Z",
+      "side": 1,
+      "message": "sg; passed it to the payload.",
+      "parentUuid": "2abc6503_828f083c",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 67
+      },
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86e7a2c9_0b947baf",
@@ -130,6 +196,30 @@
       "writtenOn": "2023-08-23T04:39:23Z",
       "side": 1,
       "message": "but would it be added to depsToTrigger twice or multiple times?",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "a97a9141b706e313c45ab96cb59999d99ecdcf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f407ebd_404c0624",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-24T00:45:11Z",
+      "side": 1,
+      "message": "No.\n\ntriageCLs() calls triageDeps() only for the CLs that has been triggered, and triageDeps() is written with the assumption.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/triager/deps.go;l\u003d108\n\n\u003d\u003d\u003d\u003d Case #1. Only a single child CL has CQ vote at the time of triage \u003d\u003d\u003d\u003d\nLet\u0027s  say that there are CL-1/2/3, and CL-3 was triggered with CQ+2.\nThe CL triageer will not call triageDeps() for CL-1 and CL-2, as they don\u0027t have CQ votes. Therefore, `depsToTrigger` will only have the deps of CL-3, which has CL-1 and CL-2. \n\n\u003d\u003d\u003d\u003d Case #2. there are multiple CQ votes at the time of triage \u003d\u003d\u003d\u003d\nThis is the case where CQ votes are made to different children CLs at different imes. Let\u0027s say that we have CL-1/2/3/4/5.\n\nAt t1, CL-3 was triggered with CQ+2. PM will triage the deps of CL3 only, so `needToTrigger` will not have CL-1 and CL-2 multiple times.\nAt t2, CL-5 was triggered with CQ+2 while PM succeeded after cltriggerer succesfully voted all or either of CL-1 and CL-2. This time, L35 skip triaging the deps of CL-1/2/3, because they are already being tracked in `project.PM.TriggeringCls`.\n\nActually, trigger_test.go validate the exact cases aboth.\n- L222\n- L258\n\nThe returned `depsToTrigger` will be stored in `result.CLsToTrigger`, and the tests validate that they contain entries only for the expected deps.\ni.e., no duplicates. none of the CLs that are currently tracked in `project.PB.TriggeringCls`",
+      "parentUuid": "86e7a2c9_0b947baf",
       "range": {
         "startLine": 59,
         "startChar": 35,
