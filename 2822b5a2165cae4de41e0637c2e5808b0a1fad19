@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7019769e_f68ea1e4",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-24T17:08:05Z",
+      "side": 1,
+      "message": "iiuc, clsToTrigger is a list of `TriggeringCLsTask` and I think each task may contain more than 1 cl to trigger (i.e. `action.CLsToTrigger` from L249-L252). But here we are just counting the tasks not the actual number of cls. This is different from clsToPurge as a purge task only contains exactly 1 CL iirc.",
+      "parentUuid": "55571d86_e7256498",
+      "range": {
+        "startLine": 270,
+        "startChar": 38,
+        "endLine": 270,
+        "endChar": 55
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce82d675_c4ad12bb",
         "filename": "cv/internal/prjmanager/state/components.go",
         "patchSetId": 6
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "That\u0027s a good question! I had the exact same feeling, and declared these in the TQ task level, until I understood how the PM manages inflight (kinda-long-op) tasks.\n\nAs you know, the presence of a CL in `project.PM.TriggeringCLs` implies that there is an inflight task for the given CL.\n\nHow would PM ensure that it will get notified for the completion of the CQ-vote-task either succeeded or failed? It\u0027s possible that\n- the TQ task gets lost. It could fail repeatedly due to transient errors, and the TQ task gets lost.\n- the TQ task succeeded but failed to deliver the task completion notification to PM. Or, the TQ task executor has a bug (maybe a race condition) so that it never notifies the task completion to PM.\n\nPM needs to ensure that the TQ task processor will execute all the tracked in-flight workloads. To achieve that, it defines `operation_id` and `deadline` in the workload-message level, not in the TQ-task level message.\n\nPM has no access to the payload of enqueued TQ messages. Thus, it\u0027s necessary to define the deadline and opID in the workload level, so that it can evaluate and delete expired workload individually.\n\nIt may not look weird that the workload message has the operation_id and deadlin, as the TQ task message holds only a single PurgingCL.\n- TQ task message: tasks.proto:PurgeCLTask\n- workload message: storage.proto:PurgingCL\n\nMaybe, I should rename the task for CQ votes?\nfrom tasks.proto:TriggeringCL**s**Task to BatchTriggeringCLTask\n\n\n-----------------\nIn case you are curious how often PM manages the validity of the inflight workloads, PM validates all the inflight workloads. each time it processes any events.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/manager/manager.go;l\u003d462\n\nNote that OnPurgesCompleted() is called, even when there is no incoming events for the purge TQ completion. It\u0027s because OnPurgesCompleted() sweeps `project.PB.PurgingCLs` to find all the expired tasks.",
       "parentUuid": "ce82d675_c4ad12bb",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 26
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb6dd71_d95e5862",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-24T17:08:05Z",
+      "side": 1,
+      "message": "I see. I think the fact that TriggeringCLsTask may contain more than 1 CL makes reusing the existing PurgingCL a bit tricker, even though I think it\u0027s still doable. To me, ideally, each originating CL should have its own op and the op could contain several CLs to trigger and one operation ID and one deadline. A task will be filed for each op and the op is tracked in PState instead of individual triggering CL. though that would make adding those op to the state a bit complicated because we need to avoid overlapping triggering CL. I would consider document it as a TODO to refactor it later.",
+      "parentUuid": "f7289a75_cebecee7",
       "range": {
         "startLine": 384,
         "startChar": 0,
