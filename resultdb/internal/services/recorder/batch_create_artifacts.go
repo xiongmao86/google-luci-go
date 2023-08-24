@@ -19,6 +19,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"mime"
+	"strings"
 
 	"cloud.google.com/go/spanner"
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
@@ -29,13 +30,15 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/resultdb/internal/artifacts"
+	"go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/pbutil"
+	configpb "go.chromium.org/luci/resultdb/proto/config"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/auth/realms"
+	"go.chromium.org/luci/server/span"
 )
 
 // TODO(crbug.com/1177213) - make this configurable.
@@ -299,6 +302,64 @@ func uploadArtifactBlobs(ctx context.Context, rbeIns string, casClient repb.Cont
 	return nil
 }
 
+// isAllowedBucketPrefix returns true if the requested object in bucket is allowed to be accessed by all the given
+// globalRealms.
+func isAllowedBucketPrefix(ctx context.Context, bucket string, object string, globalRealms []string) (isAllowed bool, err error) {
+
+	// A single realm is passed in most cases (e.g. GetArtifact and
+	// ListArtifacts). When multiple realms are passed (e.g. QueryArtifacts),
+	// check that the access is allowed in all realms.
+	for _, globalRealm := range globalRealms {
+		project, realm := realms.Split(globalRealm)
+		cfg, err := config.Project(ctx, project)
+		if err != nil {
+			if errors.Is(err, config.ErrNotFoundProjectConfig) {
+				return false, nil
+			}
+			return false, err
+		}
+
+		var allowList *configpb.RealmGcsAllowList
+		for _, list := range cfg.RealmGcsAllowlist {
+			if list.Realm == realm {
+				allowList = list
+				break
+			}
+		}
+		if allowList == nil {
+			return false, nil
+		}
+
+		var allowedPrefixes *configpb.GcsBucketPrefixes
+		for _, prefixes := range allowList.GcsBucketPrefixes {
+			if prefixes.Bucket == bucket {
+				allowedPrefixes = prefixes
+				break
+			}
+		}
+		if allowedPrefixes == nil {
+			return false, nil
+		}
+
+		var isAllowed bool
+		for _, prefix := range allowedPrefixes.AllowedPrefixes {
+			if prefix == "*" {
+				isAllowed = true
+				break
+			}
+			if ok := strings.HasPrefix(object, prefix); ok {
+				isAllowed = true
+				break
+			}
+		}
+
+		if !isAllowed {
+			return false, nil
+		}
+	}
+	return true, nil
+}
+
 // BatchCreateArtifacts implements pb.RecorderServer.
 func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchCreateArtifactsRequest) (*pb.BatchCreateArtifactsResponse, error) {
 	token, err := extractUpdateToken(ctx)
@@ -337,6 +398,15 @@ func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchC
 		// Only upload to RBE CAS the ones that are not in GCS
 		if a.gcsURI == "" {
 			artsToUpload = append(artsToUpload, a)
+		} else {
+			// Parse the GCS URL.
+			// Check the realm/bucket/prefix against the project config.
+			isAllowed, err := isAllowedBucketPrefix(ctx, bucket, object, []string{realm})
+			if err != nil {
+				// TODO.
+			} else if !isAllowed {
+				// TODO.
+			}
 		}
 	}
 
