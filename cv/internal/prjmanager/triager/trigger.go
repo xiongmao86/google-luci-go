@@ -16,6 +16,7 @@ package triager
 
 import (
 	"context"
+	"sort"
 
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 )
@@ -23,10 +24,27 @@ import (
 // stageTriggerDeps creates TriggeringCLsTasks(s) for the deps that should be
 // triggered.
 func stageTriggerDeps(ctx context.Context, cls map[int64]*clInfo, pm pmState) ([]*prjpb.TriggeringCL, error) {
+	if len(cls) == 0 {
+		return nil, nil
+	}
 	var depsToTrigger []*prjpb.TriggeringCL
 	depsAdded := make(map[int64]struct{})
 
-	for _, info := range cls {
+	// sort cls by clid in descending order to produce a consistent decision
+	// for OriginClid.
+	type item struct {
+		clid int64
+		info *clInfo
+	}
+	clinfos := make([]item, 0, len(cls))
+	for clid, info := range cls {
+		clinfos = append(clinfos, item{clid: clid, info: info})
+	}
+	sort.Slice(clinfos, func(i, j int) bool {
+		return clinfos[i].clid > clinfos[j].clid
+	})
+	for _, item := range clinfos {
+		info := item.info
 		if info.deps == nil {
 			continue
 		}
