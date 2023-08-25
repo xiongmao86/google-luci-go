@@ -307,6 +307,30 @@
       },
       "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526290f8_893e37e8",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-25T01:14:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure how my question is related to what you\u0027re talking about.\n\nI am asking if start can just do the following to things:\n1) check if all parents have started, and if so, start itself\n2) once it\u0027s started itself, emit start events for all its children.\n\nand NOT:\ncancel itself if it finds out a parent has been cancelled or failed. just return early and do nothing in this case because the parent\u0027s endRUn() will have emitted a parentruncompleted event for the child runs to handle.",
+      "parentUuid": "a4dcc8cc_8dd62c12",
+      "range": {
+        "startLine": 71,
+        "startChar": 60,
+        "endLine": 71,
+        "endChar": 99
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
