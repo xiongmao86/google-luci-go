@@ -16,6 +16,75 @@
       "message": "PTAL :)",
       "revId": "d77503cb0c9d7d0179bd67a4cdfdf2c1e329a471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e4fbbbd_197e376c",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-25T21:28:15Z",
+      "side": 1,
+      "message": "`error` are for expected runtime errors (i.e. errors that are impossible to avoid at the coding time)\n\ncoding errors (and passing wrong type to a generic is a code error) can and usually should result panic(...). This removes the burden from the caller to handle the error (this error should never happen after all)",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 65
+      },
+      "revId": "d77503cb0c9d7d0179bd67a4cdfdf2c1e329a471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0a2756_068434e6",
+        "filename": "client/cmd/swarming/swarmingimpl/common_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-25T21:28:15Z",
+      "side": 1,
+      "message": "Why not test the JSON part as well? E.g. round-trip some proto though JSON and compare it to the original.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "d77503cb0c9d7d0179bd67a4cdfdf2c1e329a471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d39705_9471357b",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-25T21:28:15Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 144,
+        "startChar": 13,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "d77503cb0c9d7d0179bd67a4cdfdf2c1e329a471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
