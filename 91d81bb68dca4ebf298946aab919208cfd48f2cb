@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "497f8cf9_a8ee9d0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-25T19:05:23Z",
+      "side": 1,
+      "message": "I assume you will add the logic in a separate CL to:\n* do not save the task returned by run task later if its update_id is smaller than what\u0027s saved\n* reject the task returned by run task later if the id is different\n\nIs that right?",
+      "revId": "91d81bb68dca4ebf298946aab919208cfd48f2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c99b730_e55d9bee",
+        "filename": "buildbucket/appengine/tasks/update_build_task_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-25T19:05:23Z",
+      "side": 1,
+      "message": "Could you also add a test case to confirm that in this case the task will be saved with the build?",
+      "revId": "91d81bb68dca4ebf298946aab919208cfd48f2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
