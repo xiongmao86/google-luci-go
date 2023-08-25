@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f919294_3f8e5033",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T02:18:15Z",
+      "side": 1,
+      "message": "This is JFYI for sharing context. I think the current code is good.\n\n-----------\nIn another comment, I claimed that the child-parent relation never changes, but I realized that it\u0027s not completely true, and there is a very small chance that this will miss a child.\n\nLet\u0027s say that\n1. There are CL-1 and CL-2, and CL-2 depends on CL-1.\n2. CQ+2 was triggered on CL-1, but the tryjob failed,\n3, CV processed various events via multiple TQ events, and then it just ran `LoadChildRuns()` at L80.\n4. Before RM saves the eventbox with the emitted events from L126, CL-2 got CQ+2, and PM creates a Run for CL-2, which depends on Run-1.\n\nIn that case, L92 will miss the Run-2. The chance won\u0027t be that high, but it\u0027s a possible scenario. The child will realize that its parent terminated in the next Poke(). Or, it may find that its tryjobs also fail. At the unluckiest case, it will find that its parent run failed when it executes `OnReadyForSubmission()`, which implies that the child run\u0027s tryjobs succeeded, although the parent\u0027s run failed.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "887c6497f96178d7f07e800d2531410c0307689a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8a5811_cd1bda0e",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T02:18:15Z",
+      "side": 1,
+      "message": "\u003e i declared and not used\n\nPlease fix.",
+      "parentUuid": "53a11698_70ed4b10",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "887c6497f96178d7f07e800d2531410c0307689a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0e8134_7e5e7397",
+        "filename": "cv/internal/run/impl/handler/parentsubmitted.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T02:18:15Z",
+      "side": 1,
+      "message": "Or, a Child run could fail and end earlier than the parent Run did.",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 78
+      },
+      "revId": "887c6497f96178d7f07e800d2531410c0307689a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e1964b_90656c4d",
+        "filename": "cv/internal/run/impl/handler/parentsubmitted.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T02:18:15Z",
+      "side": 1,
+      "message": "Let\u0027s be a bit defensive here. L62 assumes that the only possible terminal condition that is not FAILED or CANCELLED is SUCCESS. I cannot think of other new terminal statuses, but let\u0027s be a little bit defensive to prevent future bugs. It doesn\u0027t cost any. Make the intention clearer.\n\n```\nswitch r.Status {\n    case run.Status_STATUS_UNSPECIFIED:\n        ...\n    case !run.IsEnded(r.Status):\n        ...\n    case run.Status_FAILED, Run.Status_CANCELLED:\n        ...\n    case run.Status_STATUS_SUCCESS:\n        // Happy path.\n    default:\n        // a new terminal status? This must be a bug.\n        panic(fmt.Sprintf(\"unknown status %q\", r.Status))\n}\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 51
+      },
+      "revId": "887c6497f96178d7f07e800d2531410c0307689a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b1599f_e33c3311",
+        "filename": "cv/internal/run/impl/handler/parentsubmitted.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T02:18:15Z",
+      "side": 1,
+      "message": "With the switch suggestion above, this could simply state `it means all parent runs succeeded.`",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 98
+      },
+      "revId": "887c6497f96178d7f07e800d2531410c0307689a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a204693_1964e6a9",
+        "filename": "cv/internal/run/impl/handler/parentsubmitted.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T02:18:15Z",
+      "side": 1,
+      "message": "Please pass as an error to panic(). It\u0027s more panic-catcher friendly. If it\u0027s an error, then the panic catcher could annotate the error. Also, I\u0027d also put more info, such as why this should not have been submitted.\n\ne.g.,\n```\npanic(fmt.Errorf(\"onParentRunUnsuccessful: run status is %q, but the parent run of run failed\", rs.State, rs.ID))\n```",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "887c6497f96178d7f07e800d2531410c0307689a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5c8307_dc4d630e",
+        "filename": "cv/internal/run/impl/handler/parentsubmitted.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T02:18:15Z",
+      "side": 1,
+      "message": "This will be read by engineers, and maybe, we could make this message more specific. If L56 passes the failed/cancelled depr, then this function can generate either of the messages, instead of the current message.\n- \"Cancelled this run, because the parent run failed\"\n- \"Cancelled this run, because the parent run cancelled\"",
+      "range": {
+        "startLine": 90,
+        "startChar": 19,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "887c6497f96178d7f07e800d2531410c0307689a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

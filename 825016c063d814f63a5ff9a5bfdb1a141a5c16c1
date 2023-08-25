@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d1d61a_5b5680b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T02:18:15Z",
+      "side": 1,
+      "message": "Left comments for cosmetic and minor changes. LGTM overall.\n\nPlease don\u0027t forget to update RM\u0027s event triage process to dispatch the new event to the handler.\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/manager.go;l\u003d389\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/manager.go;l\u003d322\n\nYou may make the change in this CL or a separate CL.\n(also, please add tests)",
+      "revId": "825016c063d814f63a5ff9a5bfdb1a141a5c16c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
