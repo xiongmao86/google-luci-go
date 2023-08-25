@@ -355,6 +355,30 @@
       },
       "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd336fe3_58d947c3",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T02:45:17Z",
+      "side": 1,
+      "message": "ah, my bad. You are right, and the current handler looks good.",
+      "parentUuid": "b5d4cbdf_48c4c175",
+      "range": {
+        "startLine": 71,
+        "startChar": 60,
+        "endLine": 71,
+        "endChar": 99
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
