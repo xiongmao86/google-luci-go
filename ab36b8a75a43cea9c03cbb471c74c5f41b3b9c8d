@@ -107,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29803760_4bce244c",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-25T23:10:24Z",
+      "side": 1,
+      "message": "Is that a problem?  IMO nil slices should always be treated the same as empty slices (i.e., checked with `len(x) \u003d\u003d 0`\n\nor stated differently, IMO code that treats nil slices differently from empty slices are bugs waiting to happen.",
+      "parentUuid": "c14f8863_a4451432",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 10
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1242c921_00a90e49",
         "filename": "common/testing/assert/assertimpl/diff.go",
         "patchSetId": 1
@@ -154,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca7ef4dd_73e85528",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-25T23:10:24Z",
+      "side": 1,
+      "message": "Since this is an advanced API, I\u0027d favor making it a mandatory/regular param.  I\u0027m not fond of (ab)using variadic params like this for multiple minor reasons (e.g., the func signature is harder to understand at a glance, can be called improperly requiring runtime checks, you can no longer extend it with variadic options backward compatibly).\n\nOn the \"I\u0027m not sure I love this diff/hint names interface\" point, do you have use cases for this right now?  If not, I\u0027d say remove it (and possibly add it later, which can be done backward compatibly)",
+      "parentUuid": "18699e01_e4102daf",
+      "range": {
+        "startLine": 137,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 27
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4723a26_9804bf83",
         "filename": "common/testing/assert/assertimpl/doc.go",
         "patchSetId": 1
@@ -189,6 +237,30 @@
       "side": 1,
       "message": "I need to update this; It is actually multiple pieces for implementing things related to assert. I\u0027m not sure why you would want to use it separately though?",
       "parentUuid": "f4723a26_9804bf83",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a7ed58_3a165b3e",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-25T23:10:24Z",
+      "side": 1,
+      "message": "it\u0027s just about using the semantics to guide naming.  I find that naming things correctly based on what it actually is as opposed to how it\u0027s intended to be used currently tends to work out better in the long term (as well as designing things to be generic and narrowly scoped, within reason).  Because it\u0027s easy to not realize there\u0027s a use case for something, vs actually needing to change the thing.\n\nThis is just bikeshed, and I don\u0027t claim to be able to design things that will definitely not be mistakes either (like all SWEs).  Just my 2c and defer to your choice.  assertimpl is acceptable.",
+      "parentUuid": "3734a6af_74843ee3",
       "range": {
         "startLine": 15,
         "startChar": 3,
@@ -305,6 +377,30 @@
       "side": 1,
       "message": "Do you have something in mind (which wouldn\u0027t make the tests useless?)",
       "parentUuid": "7fd15992_7847ad87",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 29
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7307146c_bc08a54b",
+        "filename": "common/testing/assert/assertimpl/failure_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-25T23:10:24Z",
+      "side": 1,
+      "message": "I can take a shot; based on my experience it shouldn\u0027t be too hacky but dunno until you actually do it",
+      "parentUuid": "9f104844_6cf0780b",
       "range": {
         "startLine": 52,
         "startChar": 37,
@@ -434,6 +530,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "951d998d_1fbcf0f3",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-25T23:10:24Z",
+      "side": 1,
+      "message": "WDYM?  Ultimately this will only get printed in the panic stacktrace right?  is there a formatting difference or something else?",
+      "parentUuid": "f8547dcb_18cc82d1",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5049fa4a_762a1e1d",
         "filename": "common/testing/assert/assertimpl/result.go",
         "patchSetId": 1
@@ -492,6 +612,30 @@
       "side": 1,
       "message": "It was because I refactored the guts of NewResult into ResetName. \n\nI can\u0027t think of a reason why a user SHOULD use `\u0026Result{}` rather than `NewResult` - this api is constructed to prevent that from happening. It would always be an error to have a Result without a comparison name, and the API right now will prevent such a construction at the earliest possible time.\n\nHave a look at the derivative CLs in this chain for how this interface is used (if you haven\u0027t already 😊)",
       "parentUuid": "c0e3b8e9_ef66106e",
+      "range": {
+        "startLine": 109,
+        "startChar": 32,
+        "endLine": 109,
+        "endChar": 68
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c509e6d_2671657a",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-25T23:10:24Z",
+      "side": 1,
+      "message": "I understand the rationale, I guess the implementation is just bugging me, because you have to do two adhoc \"sidesteps\" (one here with the placeholder name, one in Render to pre-empt the nil check).\n\nThis might seem petty, but perhaps a `correctlyInitialized bool` field that is set to true in NewResult might be better than checking the name field?  It\u0027s just my intuition that having these \"not immediately obvious\" assumptions about how fields are used can cause WTF moments down the line.\n\nHowever, the public API is fine, and not worth debating the internal impl alternatives here too much.",
+      "parentUuid": "0aac3fb9_b88815b4",
       "range": {
         "startLine": 109,
         "startChar": 32,
@@ -579,6 +723,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c19526a5_2c1663ae",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-25T23:10:24Z",
+      "side": 1,
+      "message": "I meant Valuef doesn\u0027t delay the formatting, or rather, Value and Valuef handle formatting differently even though they could be merged and eliminate the \"already formatted\" flag.\n\nI don\u0027t strongly prefer immediate formatting or delayed formatting, but I think Value and Valuef should be merged (e.g., Value being implemented simply as `Valuef(name, \"%#v\", val)`).  Whether Valuef then delays or immediately formats is less important (although I\u0027d choose delayed formatting just in principle of preserving structured data and delaying computation (e.g. Result isn\u0027t Rendered for some reason)).",
+      "parentUuid": "dd32652a_4319ee08",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "950fa8ea_42c2054c",
         "filename": "common/testing/assert/assertimpl/result.go",
         "patchSetId": 1
@@ -642,6 +804,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5e9bffb_7d16bdf6",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-25T23:10:24Z",
+      "side": 1,
+      "message": "I see how this is used with t.Log.  I can LGTM it, but I do wish `testing` had a more structured approach to test logging.  WIth \"print line\" you can\u0027t distinguish multi-line messages.\n\nI have seen t.Log used with multiline strings and I don\u0027t know how I feel about it.  FWIW IIRC it\u0027s handled sanely so there\u0027s nothing wrong if you were to return a multiline string here and feed it directly to t.Log in Assert.",
+      "parentUuid": "67bf5cd0_a417854f",
+      "range": {
+        "startLine": 277,
+        "startChar": 33,
+        "endLine": 277,
+        "endChar": 41
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a1e0ba_18139b20",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-25T23:10:24Z",
+      "side": 1,
+      "message": "Breaking this out from the discussion on `checkOK` and Result initialization, the fact that this is crucial to sidestep the check in `checkOK` sucks for readability.  That\u0027s a smell that I\u0027d use to explore alternate approaches, but I think it\u0027s reasonable to continue to `checkOK` everywhere.\n\nThus, I\u0027d just ask, do you really need to allow nil Rendering?\n\nEdit: upon further deliberation, what really bugs me here is that certain methods tolerate a nil receiver and others don\u0027t.  That API inconsistency/complexity kind of sucks; \"must have a non-nil receiver\" or \"all methods are safe on nil\" is much easier to reason about.\n\nI can LGTM it, but I\u0027d suggest treating all nil Result as invalid, and having callers check for nil (or error in any case where `(Result, error)` may be returned).",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "006fee16_e02bfae3",
         "filename": "common/testing/assert/assertimpl/result.go",
         "patchSetId": 1
@@ -671,6 +874,24 @@
       "side": 1,
       "message": "The problem is that Render() can be called far away from the API violation; I want to panic ASAP so the stack trace makes sense.\n\nTo that point, this would be called in .../assert, the other checks would be called in .../assert/should (or whatever implemented the Comparison... where the error is actually present).",
       "parentUuid": "006fee16_e02bfae3",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b030502_b6ec6821",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-08-25T23:10:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd3f0d14_8ee5b932",
       "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
