@@ -131,6 +131,34 @@ func TestValidateBuildTask(t *testing.T) {
 			err := validateBuildTask(ctx, req, infra)
 			So(err, ShouldBeError)
 		})
+		Convey("Run task did not return yet", func() {
+			infra := &model.BuildInfra{
+				Build: bk,
+				Proto: &pb.BuildInfra{
+					Backend: &pb.BuildInfra_Backend{
+						Task: &pb.Task{
+							Status: pb.Status_SCHEDULED,
+							Id: &pb.TaskID{
+								Id:     "",
+								Target: "swarming",
+							},
+						},
+					},
+				},
+			}
+			So(datastore.Put(ctx, infra), ShouldBeNil)
+			req := &pb.BuildTaskUpdate{
+				BuildId: "1",
+				Task: &pb.Task{
+					Id: &pb.TaskID{
+						Id:     "1",
+						Target: "swarming",
+					},
+				},
+			}
+			err := validateBuildTask(ctx, req, infra)
+			So(err, ShouldBeNil)
+		})
 		Convey("task is complete and success", func() {
 			infra := &model.BuildInfra{
 				Build: bk,
