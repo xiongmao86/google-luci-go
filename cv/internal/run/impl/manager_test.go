@@ -573,3 +573,12 @@ func (fh *fakeHandler) UpdateConfig(ctx context.Context, rs *state.RunState, has
 func (fh *fakeHandler) addInvocation(method string) {
 	fh.invocations = append(fh.invocations, method)
 }
+
+func (fh *fakeHandler) OnParentCompleted(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
+	fh.addInvocation("OnParentCompleted")
+	return &handler.Result{
+		State:          rs.ShallowCopy(),
+		PreserveEvents: fh.preserveEvents,
+		PostProcessFn:  fh.postProcessFn,
+	}, nil
+}
