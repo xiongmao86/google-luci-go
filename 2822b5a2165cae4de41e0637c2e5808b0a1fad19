@@ -285,6 +285,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76eaf7c2_5f623637",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-25T21:17:03Z",
+      "side": 1,
+      "message": "lgtm. Thank you for the detailed TODO",
+      "parentUuid": "82a1d480_a7ec8f3c",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 26
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d4eec0f_5f3c0c6c",
