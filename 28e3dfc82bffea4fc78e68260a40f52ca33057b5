@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88abe93_4d384bec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-25T20:39:48Z",
+      "side": 1,
+      "message": "lgtm; +weiwei for FYI, even though CIPD UI is currently separate from other UIs - I think this is a good (backwards compatible) improvement, regardless.",
+      "revId": "28e3dfc82bffea4fc78e68260a40f52ca33057b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
