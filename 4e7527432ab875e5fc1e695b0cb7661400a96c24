@@ -283,6 +283,30 @@
       },
       "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4dcc8cc_8dd62c12",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T00:57:57Z",
+      "side": 1,
+      "message": "The reason why we want to start a Run only after the parent started is due to the resource utilization.\n\nLet\u0027s say that\n- chained-vote is triggered with a stack of 100 CLs.\n- PM created Runs for the 100 CLs.\n- RM started all the Runs\n- There aren\u0027t enough bots to start tryjobs for all the 100 runs.\n- 100 Runs started racing each other to grab the limited, available tryjobs.\n\nIf the start orders are random, it may take too long for the bottommost Run to start its tryjobs. Starting Runs one by one sequentially can possibly make some time gap between the Run starts, and lower the contention to the race of grabbing available tryjob bots.\n\nEspecially, when LUCI quota is required, we will have to ensure that Runs start sequentially to avoid quota-deadlock.",
+      "parentUuid": "532482ad_083060a0",
+      "range": {
+        "startLine": 71,
+        "startChar": 60,
+        "endLine": 71,
+        "endChar": 99
+      },
+      "revId": "4e7527432ab875e5fc1e695b0cb7661400a96c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
