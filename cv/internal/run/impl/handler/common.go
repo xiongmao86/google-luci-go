@@ -75,6 +75,8 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status,
 	}
 	enqueueExecutePostActionTask(ctx, rs, cg)
 
+	childRuns, loadChildErr := run.LoadChildRuns(ctx, rs.ID)
+
 	return eventbox.Chain(
 		func(ctx context.Context) error {
 			return impl.removeRunFromCLs(ctx, rs.ID, rs.CLs)
@@ -121,6 +123,19 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status,
 				}
 				metrics.Public.RunTotalDuration.Add(ctx, rs.EndTime.Sub(rs.CreateTime).Seconds(), startAwareFields...)
 			})
+			return nil
+		},
+		func(ctx context.Context) error {
+			if loadChildErr != nil {
+				return loadChildErr
+			}
+			for _, child := range childRuns {
+				if !run.IsEnded(child.Status) {
+					if err := impl.RM.NotifyParentRunCompleted(ctx, child.ID); err != nil {
+						return err
+					}
+				}
+			}
 			return nil
 		},
 	)
