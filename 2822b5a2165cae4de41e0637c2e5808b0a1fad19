@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6828e2_829fcf24",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T17:56:19Z",
+      "side": 1,
+      "message": "😄 you are right; fixed.",
+      "parentUuid": "7019769e_f68ea1e4",
+      "range": {
+        "startLine": 270,
+        "startChar": 38,
+        "endLine": 270,
+        "endChar": 55
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce82d675_c4ad12bb",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "I see. I think the fact that TriggeringCLsTask may contain more than 1 CL makes reusing the existing PurgingCL a bit tricker, even though I think it\u0027s still doable. To me, ideally, each originating CL should have its own op and the op could contain several CLs to trigger and one operation ID and one deadline. A task will be filed for each op and the op is tracked in PState instead of individual triggering CL. though that would make adding those op to the state a bit complicated because we need to avoid overlapping triggering CL. I would consider document it as a TODO to refactor it later.",
       "parentUuid": "f7289a75_cebecee7",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 26
+      },
+      "revId": "2822b5a2165cae4de41e0637c2e5808b0a1fad19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a1d480_a7ec8f3c",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-25T17:56:19Z",
+      "side": 1,
+      "message": "yeah, that\u0027s right.\n\nI added a TODO with a length description. I think understanding the pros and cons of the two approaches requires context about the implementation details, which may not be easy to remember later. PTAL and let me know if you\u0027d like add more.",
+      "parentUuid": "8bb6dd71_d95e5862",
       "range": {
         "startLine": 384,
         "startChar": 0,
