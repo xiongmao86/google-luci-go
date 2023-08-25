@@ -16,6 +16,24 @@
       "message": "What about rename it to `run_succeeded`? \nBecause we also want to set this field to `false` if there is any error when fetching the result. At that point, tests already ran.",
       "revId": "e68513a5851a9001e7bd241e3948645a1d4c555b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0042b99f_99bd4e5f",
+        "filename": "bisection/proto/v1/botupdates.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-25T06:27:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb382d70_24c03d15",
+      "revId": "e68513a5851a9001e7bd241e3948645a1d4c555b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
