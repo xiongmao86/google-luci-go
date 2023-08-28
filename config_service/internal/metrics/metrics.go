@@ -1,0 +1,33 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package metrics defines metrics to report in luci-config.
+package metrics
+
+import (
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
+)
+
+var (
+	RejectedConfigsCounter = metric.NewCounter(
+		"luci-config/v2/configs/rejected",
+		"Number of failed config import attempt due to invalid configs",
+		nil,
+		field.String("config_set"),
+		field.String("revision"),
+		field.String("author"), // It's only populated when `found_author_ldap` is true.
+		field.Bool("found_author_ldap"),
+	)
+)
