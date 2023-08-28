@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80c18e5_16eee4e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-28T18:14:15Z",
+      "side": 1,
+      "message": "Yes in next CL I am adding this.",
+      "parentUuid": "497f8cf9_a8ee9d0c",
+      "revId": "91d81bb68dca4ebf298946aab919208cfd48f2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c99b730_e55d9bee",
