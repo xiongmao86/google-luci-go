@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28de340_bb8ec4d5",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-28T16:53:46Z",
+      "side": 1,
+      "message": "If L78 returns a transient error, then this will get into an infiinite retry loop, because the ds op will never be retried. can each handler fetch the child run IDs and pass them as a param to `endRun()`?",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 4
+      },
+      "revId": "baf9e2c222e26b7fc97b68a69ce297373d830312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
