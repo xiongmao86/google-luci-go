@@ -167,6 +167,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 		// Ignore builds without an associated commit ID. We can't order them,
 		// and otherwise we'll end up making invalid gitiles requests and
 		// returning errors. These are usually manually-created builds.
+		logging.Infof(c, "No gitiles commit found for this build, ignoring...")
 		return nil
 	}
 
@@ -176,6 +177,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 	case err != nil:
 		return err
 	case !ex.All():
+		logging.Infof(c, "Build project not tracked by LUCI Notify, ignoring...")
 		return nil // This project is not tracked by luci-notify
 	}
 
