@@ -16,6 +16,52 @@
       "message": "ready , ptal",
       "revId": "6cce97dad750b14344f1c2b7daaf102a27c2229d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21d24bc_c79a0276",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-28T16:46:22Z",
+      "side": 1,
+      "message": "In luci-go, we aim to keep the length of comment lines \u003c\u003d 80.\n\nhttps://google.github.io/styleguide/go/decisions.html#comment-line-length\n\n```\nWhen possible, aim for comments that will read well on an 80-column wide terminal,\nhowever this is not a hard cut-off; there is no fixed line length limit for \ncomments in Go. \n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "6cce97dad750b14344f1c2b7daaf102a27c2229d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6cd639_eca8c841",
+        "filename": "cv/internal/run/impl/handler/start_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-08-28T16:46:22Z",
+      "side": 1,
+      "message": "L231 seems unnecessary; please remove",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 4
+      },
+      "revId": "6cce97dad750b14344f1c2b7daaf102a27c2229d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
