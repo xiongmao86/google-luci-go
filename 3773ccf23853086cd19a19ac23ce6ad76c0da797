@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b8a131_e95fe6d1",
+        "filename": "bisection/proto/v1/botupdates.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-28T04:04:42Z",
+      "side": 1,
+      "message": "nit: indicate whether the recipe has finished running tests and sending back test results. \nMaybe this is clearer?",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87b4c20_63964f47",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-28T04:04:42Z",
+      "side": 1,
+      "message": "Should we only return a NOTFOUND, when the err is `datastore.ErrNoSuchEntity`?",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5112b38b_04e13db0",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-28T04:04:42Z",
+      "side": 1,
+      "message": "nit: updateRerun updates TestSingleRerun and TestFailure with the results from recipe",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2e3747_a884b491",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-28T04:04:42Z",
+      "side": 1,
+      "message": "Looks like we fetch the entire TestFailureBundle here to just get the primary test failure. \nWhat about do this to get just the primary test failure.  \n```\ntf, err :\u003d datastoreutil.GetTestFailure(ctx, tfa.TestFailure.IntID())\n```",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0857cf9e_f921f6df",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-28T04:04:42Z",
+      "side": 1,
+      "message": "nit: is it better to use `switch` statements here?",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd727b81_71363e7b",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-28T04:04:42Z",
+      "side": 1,
+      "message": "nit: what about rename to `divergedTestFailure` ?",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e7128f_4d0d59fe",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-28T04:04:42Z",
+      "side": 1,
+      "message": "nit: some comment here to explain why `testResult` is nil would be helpful.",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6fd91fd_8538fdf2",
+        "filename": "bisection/server/updatetestrerun/update_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-28T04:04:42Z",
+      "side": 1,
+      "message": "This tests and tests below has lots of setting-up code, the only thing changes is the `UpdateTestAnalysisProgressRequest.Results`, can we extract the test failures and testSingleRerun set up outside of each test cases?",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
