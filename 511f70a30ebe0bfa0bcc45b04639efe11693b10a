@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7409c7d6_8252fc11",
+        "filename": "logdog/appengine/coordinator/logStream.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-28T07:42:54Z",
+      "side": 1,
+      "message": "Can we make this a const?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "511f70a30ebe0bfa0bcc45b04639efe11693b10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d67a4a_55aee306",
+        "filename": "logdog/appengine/coordinator/logStreamState.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-28T07:42:54Z",
+      "side": 1,
+      "message": "Can we make this a const?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 3
+      },
+      "revId": "511f70a30ebe0bfa0bcc45b04639efe11693b10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
