@@ -16,6 +16,24 @@
       "message": "should this document that if ALL the groups are invalid, this returns an empty list with no error?",
       "revId": "6ca5754be51227e88665df89f38d02b266f7dcb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0c3962_eb78a0b4",
+        "filename": "server/auth/authdb/db.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-28T18:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "553da2b3_03e93cc1",
+      "revId": "6ca5754be51227e88665df89f38d02b266f7dcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
