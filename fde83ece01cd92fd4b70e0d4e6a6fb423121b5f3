@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e07d7b4_2138bc33",
+        "filename": "config_service/internal/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-28T23:30:35Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\"luci/config/configset/import/rejected\",\n```\n\nReasons:\n1. Lots of our services follows the convention `luci/serviceName` instead of `luci-serviceName`. See: https://screenshot.googleplex.com/A9k5iF2gyP9cXTz\n2. I think it\u0027s okay to omit v2 as there is not existing luci/config metric or luci-config metric in monitoring portal.\n3. I added `import` because I want to add some context on what has been rejected.\n\nWDYT?",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "fde83ece01cd92fd4b70e0d4e6a6fb423121b5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bfda50bb_f93315a2",
@@ -14,6 +37,30 @@
       "writtenOn": "2023-08-28T22:46:10Z",
       "side": 1,
       "message": "will set up two alerts based on this field",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "fde83ece01cd92fd4b70e0d4e6a6fb423121b5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8078265_0e72451a",
+        "filename": "config_service/internal/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-28T23:30:35Z",
+      "side": 1,
+      "message": "Can we just base the alert on the value of author? like one alert on author is not empty and the other one on author is empty so that we can save one extra field.",
+      "parentUuid": "bfda50bb_f93315a2",
       "range": {
         "startLine": 31,
         "startChar": 14,
