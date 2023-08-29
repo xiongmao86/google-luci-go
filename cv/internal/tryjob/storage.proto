@@ -133,6 +133,16 @@ enum Status {
   UNTRIGGERED = 5;
 }
 
+// FailureReasonPlaceholder is a string format placeholder for a given
+// execution state FailureReason.
+enum FailureReasonPlaceholder {
+  // FAILURE_REASON_PLACEHOLDER_UNSPECIFIED is never used.
+  FAILURE_REASON_PLACEHOLDER_UNSPECIFIED = 0;
+  // TRYJOB_RESULTS_URL represents a string format placeholder for providing a
+  // link to test / build failure results in Gerrit.
+  TRYJOB_RESULTS_URL = 1;
+}
+
 // Result of a Tryjob.
 //
 // It's interpreted by the Run Manager.
@@ -233,7 +243,7 @@ message ExecutionState {
     // Tryjob.
     int32 used_quota = 3;
   }
-   // Status describes the summarized status of the overall Tryjob execution.
+  // Status describes the summarized status of the overall Tryjob execution.
   enum Status {
     // Unspecified is never used.
     STATUS_UNSPECIFIED = 0;
@@ -260,6 +270,9 @@ message ExecutionState {
   // FailureReason provides a user-readable explanation of the
   // failure.
   string failure_reason = 4;
+  // FailureReasonPlaceholders provides the string format placeholders present
+  // in the FailureReason.
+  repeated FailureReasonPlaceholder failureReasonPlaceholders = 7;
   // The time when the executions end with a terminal status
   google.protobuf.Timestamp end_time = 6;
 }
