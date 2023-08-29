@@ -259,6 +259,26 @@ func CreateTestSingleRerun(ctx context.Context, option *TestSingleRerunCreationO
 	return rerun
 }
 
+type TestNthSectionAnalysisCreationOption struct {
+	ID int64
+}
+
+func CreateTestNthSectionAnalysis(ctx context.Context, option *TestNthSectionAnalysisCreationOption) *model.TestNthSectionAnalysis {
+	id := int64(1000)
+
+	if option != nil {
+		if option.ID != 0 {
+			id = option.ID
+		}
+	}
+	nsa := &model.TestNthSectionAnalysis{
+		ID: id,
+	}
+	So(datastore.Put(ctx, nsa), ShouldBeNil)
+	datastore.GetTestable(ctx).CatchupIndexes()
+	return nsa
+}
+
 func UpdateIndices(c context.Context) {
 	datastore.GetTestable(c).AddIndexes(
 		&datastore.IndexDefinition{
