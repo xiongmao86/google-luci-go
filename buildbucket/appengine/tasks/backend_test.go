@@ -670,6 +670,37 @@ func TestCreateBackendTask(t *testing.T) {
 			})
 		})
 
+		Convey("RunTask returns and task.id.id is set with different id", func() {
+			infra.Proto.Backend.Task.Id.Id = "id_returned_by_update_build_task"
+			So(datastore.Put(ctx, infra), ShouldBeNil)
+			err = CreateBackendTask(ctx, 1, "request_id")
+			So(err, ShouldErrLike, "Task already exists for this build")
+			// eb := &model.Build{ID: build.ID}
+			// expectedBuildInfra := &model.BuildInfra{Build: key}
+			// So(datastore.Get(ctx, eb, expectedBuildInfra), ShouldBeNil)
+			// updateTime := eb.Proto.UpdateTime.AsTime()
+			// So(updateTime, ShouldEqual, now)
+			// So(eb.BackendTarget, ShouldEqual, "swarming://chromium-swarm")
+			// So(eb.BackendSyncInterval, ShouldEqual, time.Duration(300)*time.Second)
+			// parts := strings.Split(eb.NextBackendSyncTime, "--")
+			// So(parts, ShouldHaveLength, 4)
+			// So(parts[0], ShouldEqual, eb.BackendTarget)
+			// So(parts[1], ShouldEqual, "project")
+			// shardID, err := strconv.Atoi(parts[2])
+			// So(err, ShouldBeNil)
+			// So(shardID >= 0, ShouldBeTrue)
+			// So(shardID < 5, ShouldBeTrue)
+			// So(parts[3], ShouldEqual, fmt.Sprint(updateTime.Round(time.Minute).Add(eb.BackendSyncInterval).Unix()))
+			// So(expectedBuildInfra.Proto.Backend.Task, ShouldResembleProto, &pb.Task{
+			// 	Id: &pb.TaskID{
+			// 		Id:     "abc123",
+			// 		Target: "swarming://chromium-swarm",
+			// 	},
+			// 	Link:     "this_is_a_url_link",
+			// 	UpdateId: 1,
+			// })
+		})
+
 		Convey("fail", func() {
 			infra.Proto.Backend.Task.Id.Target = "fail_me"
 			So(datastore.Put(ctx, infra), ShouldBeNil)
