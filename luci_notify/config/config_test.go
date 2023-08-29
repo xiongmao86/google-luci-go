@@ -121,7 +121,7 @@ func TestConfigIngestion(t *testing.T) {
 		So(b.ProjectKey, ShouldResemble, datastore.MakeKey(c, "Project", "chromium"))
 		So(b.ID, ShouldEqual, "ci/linux")
 		So(b.Repository, ShouldEqual, "https://chromium.googlesource.com/chromium/src")
-		So(&b.Notifications, ShouldResembleProto, &notifypb.Notifications{
+		So(b.Notifications, ShouldResembleProto, &notifypb.Notifications{
 			Notifications: []*notifypb.Notification{
 				{
 					OnOccurrence: []buildbucketpb.Status{
@@ -137,7 +137,7 @@ func TestConfigIngestion(t *testing.T) {
 		b = builders[1]
 		So(b.ProjectKey, ShouldResemble, datastore.MakeKey(c, "Project", "v8"))
 		So(b.ID, ShouldEqual, "ci/win")
-		So(&b.Notifications, ShouldResembleProto, &notifypb.Notifications{
+		So(b.Notifications, ShouldResembleProto, &notifypb.Notifications{
 			Notifications: []*notifypb.Notification{
 				{
 					OnNewStatus: []buildbucketpb.Status{
@@ -194,7 +194,7 @@ func TestConfigIngestion(t *testing.T) {
 		So(t.BuilderKey, ShouldResemble, datastore.MakeKey(c, "Project", "chromium", "Builder", "ci/linux"))
 		So(t.TreeStatusHost, ShouldEqual, "chromium-status.appspot.com")
 		So(t.Status, ShouldEqual, Open)
-		So(&t.TreeCloser, ShouldResembleProto, &notifypb.TreeCloser{
+		So(t.TreeCloser, ShouldResembleProto, &notifypb.TreeCloser{
 			TreeStatusHost:          "chromium-status.appspot.com",
 			FailedStepRegexp:        "test",
 			FailedStepRegexpExclude: "experimental_test",
@@ -233,7 +233,7 @@ func TestConfigIngestion(t *testing.T) {
 			chromiumBuilder := builders[0]
 			chromiumBuilder.Status = buildbucketpb.Status_FAILURE
 			chromiumBuilder.Revision = "abc123"
-			chromiumBuilder.GitilesCommits = notifypb.GitilesCommits{
+			chromiumBuilder.GitilesCommits = &notifypb.GitilesCommits{
 				Commits: []*buildbucketpb.GitilesCommit{
 					{
 						Host:    "chromium.googlesource.com",
@@ -268,7 +268,7 @@ func TestConfigIngestion(t *testing.T) {
 			// size caches which are updated.
 			So(newBuilders[0].Status, ShouldEqual, chromiumBuilder.Status)
 			So(newBuilders[0].Revision, ShouldResemble, chromiumBuilder.Revision)
-			So(&newBuilders[0].GitilesCommits, ShouldResembleProto, &chromiumBuilder.GitilesCommits)
+			So(newBuilders[0].GitilesCommits, ShouldResembleProto, chromiumBuilder.GitilesCommits)
 
 			var newTreeClosers []*TreeCloser
 			So(datastore.GetAll(c, datastore.NewQuery("TreeCloser").Ancestor(chromiumKey), &newTreeClosers), ShouldBeNil)
