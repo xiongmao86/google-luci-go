@@ -48,6 +48,9 @@ luci.builder(
 #     }
 #   }
 # }
+# common_config {
+#   backend_targets: "swarming://chromium-swarm-default"
+# }
 # ===
 #
 # === project.cfg
