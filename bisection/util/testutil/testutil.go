@@ -376,3 +376,105 @@ func UpdateIndices(c context.Context) {
 	)
 	datastore.GetTestable(c).CatchupIndexes()
 }
+
+func CleanDatastore(ctx context.Context) error {
+	q := datastore.NewQuery("TestFailureAnalysis")
+	tfas := []*model.TestFailureAnalysis{}
+	if err := datastore.GetAll(ctx, q, &tfas); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, tfas); err != nil {
+		return err
+	}
+
+	q = datastore.NewQuery("TestNthSectionAnalysis")
+	nsas := []*model.TestNthSectionAnalysis{}
+	if err := datastore.GetAll(ctx, q, &nsas); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, nsas); err != nil {
+		return err
+	}
+
+	q = datastore.NewQuery("TestSingleRerun")
+	testReruns := []*model.TestSingleRerun{}
+	if err := datastore.GetAll(ctx, q, &testReruns); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, testReruns); err != nil {
+		return err
+	}
+
+	q = datastore.NewQuery("TestFailure")
+	tfs := []*model.TestFailure{}
+	if err := datastore.GetAll(ctx, q, &tfs); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, tfs); err != nil {
+		return err
+	}
+
+	q = datastore.NewQuery("CompileNthSectionAnalysis")
+	cnsas := []*model.CompileNthSectionAnalysis{}
+	if err := datastore.GetAll(ctx, q, &cnsas); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, cnsas); err != nil {
+		return err
+	}
+
+	q = datastore.NewQuery("CompileHeuristicAnalysis")
+	has := []*model.CompileHeuristicAnalysis{}
+	if err := datastore.GetAll(ctx, q, &has); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, has); err != nil {
+		return err
+	}
+
+	q = datastore.NewQuery("Suspect")
+	suspects := []*model.Suspect{}
+	if err := datastore.GetAll(ctx, q, &suspects); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, suspects); err != nil {
+		return err
+	}
+
+	q = datastore.NewQuery("SingleRerun")
+	compileReruns := []*model.SingleRerun{}
+	if err := datastore.GetAll(ctx, q, &compileReruns); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, compileReruns); err != nil {
+		return err
+	}
+
+	q = datastore.NewQuery("CompileFailureAnalysis")
+	cfas := []*model.CompileFailureAnalysis{}
+	if err := datastore.GetAll(ctx, q, &cfas); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, cfas); err != nil {
+		return err
+	}
+
+	q = datastore.NewQuery("CompileFailure")
+	cfs := []*model.CompileFailure{}
+	if err := datastore.GetAll(ctx, q, &cfs); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, cfs); err != nil {
+		return err
+	}
+
+	q = datastore.NewQuery("LuciFailedBuild")
+	builds := []*model.LuciFailedBuild{}
+	if err := datastore.GetAll(ctx, q, &builds); err != nil {
+		return err
+	}
+	if err := datastore.Delete(ctx, builds); err != nil {
+		return err
+	}
+	return nil
+}
