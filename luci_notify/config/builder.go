@@ -17,6 +17,8 @@ package config
 import (
 	"time"
 
+	"google.golang.org/protobuf/proto"
+
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/gae/service/datastore"
 
@@ -40,7 +42,7 @@ type Builder struct {
 	// Notifications is Notifications proto message, containing Notification messages
 	// associated with this builder. Each notification contains information about who
 	// to notify, and different settings on how to notify them.
-	Notifications notifypb.Notifications
+	Notifications *notifypb.Notifications
 
 	// Status is current status of the builder.
 	// It is updated every time a new build has a new status and either
@@ -61,8 +63,25 @@ type Builder struct {
 	// GitilesCommits are the gitiles commits checked out by the most recent build
 	// encountered that had a non-empty checkout. It can also be used to compute a
 	// blamelist.
-	GitilesCommits notifypb.GitilesCommits
+	GitilesCommits *notifypb.GitilesCommits
 
 	// Extra and unrecognized fields will be loaded without issue but not saved.
 	_ datastore.PropertyMap `gae:"-,extra"`
+}
+
+// Clone creates a copy of the Builder, excluding extra fields.
+func (b *Builder) Clone() *Builder {
+	notificationsCopy := proto.Clone(b.Notifications).(*notifypb.Notifications)
+	commitsCopy := proto.Clone(b.GitilesCommits).(*notifypb.GitilesCommits)
+	return &Builder{
+		ProjectKey:     b.ProjectKey, // immutable
+		ID:             b.ID,
+		Repository:     b.Repository,
+		Notifications:  notificationsCopy,
+		Status:         b.Status,
+		BuildTime:      b.BuildTime,
+		Revision:       b.Revision,
+		GitilesCommits: commitsCopy,
+		// Drop extra fields.
+	}
 }
