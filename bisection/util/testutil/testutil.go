@@ -376,3 +376,60 @@ func UpdateIndices(c context.Context) {
 	)
 	datastore.GetTestable(c).CatchupIndexes()
 }
+
+func CleanDatastore(ctx context.Context) {
+	q := datastore.NewQuery("TestFailureAnalysis")
+	tfas := []*model.TestFailureAnalysis{}
+	datastore.GetAll(ctx, q, &tfas)
+	datastore.Delete(ctx, tfas)
+
+	q = datastore.NewQuery("TestNthSectionAnalysis")
+	nsas := []*model.TestNthSectionAnalysis{}
+	datastore.GetAll(ctx, q, &nsas)
+	datastore.Delete(ctx, nsas)
+
+	q = datastore.NewQuery("TestSingleRerun")
+	testReruns := []*model.TestSingleRerun{}
+	datastore.GetAll(ctx, q, &testReruns)
+	datastore.Delete(ctx, testReruns)
+
+	q = datastore.NewQuery("TestFailure")
+	tfs := []*model.TestFailure{}
+	datastore.GetAll(ctx, q, &tfs)
+	datastore.Delete(ctx, tfs)
+
+	q = datastore.NewQuery("CompileNthSectionAnalysis")
+	cnsas := []*model.CompileNthSectionAnalysis{}
+	datastore.GetAll(ctx, q, &cnsas)
+	datastore.Delete(ctx, cnsas)
+
+	q = datastore.NewQuery("CompileHeuristicAnalysis")
+	has := []*model.CompileHeuristicAnalysis{}
+	datastore.GetAll(ctx, q, &has)
+	datastore.Delete(ctx, has)
+
+	q = datastore.NewQuery("Suspect")
+	suspects := []*model.Suspect{}
+	datastore.GetAll(ctx, q, &suspects)
+	datastore.Delete(ctx, suspects)
+
+	q = datastore.NewQuery("SingleRerun")
+	compileReruns := []*model.SingleRerun{}
+	datastore.GetAll(ctx, q, &compileReruns)
+	datastore.Delete(ctx, compileReruns)
+
+	q = datastore.NewQuery("CompileFailureAnalysis")
+	cfas := []*model.CompileFailureAnalysis{}
+	datastore.GetAll(ctx, q, &cfas)
+	datastore.Delete(ctx, cfas)
+
+	q = datastore.NewQuery("CompileFailure")
+	cfs := []*model.CompileFailure{}
+	datastore.GetAll(ctx, q, &cfs)
+	datastore.Delete(ctx, cfs)
+
+	q = datastore.NewQuery("LuciFailedBuild")
+	builds := []*model.LuciFailedBuild{}
+	datastore.GetAll(ctx, q, &builds)
+	datastore.Delete(ctx, builds)
+}

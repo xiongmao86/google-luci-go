@@ -216,10 +216,11 @@ func TestUpdate(t *testing.T) {
 		})
 
 		Convey("Primary test failure skipped", func() {
-			_, tfs, rerun := setupTestAnalysisForTesting(ctx, 107, 1071, 807, 2)
+			testutil.CleanDatastore(ctx)
+			_, tfs, rerun := setupTestAnalysisForTesting(ctx, 2)
 
 			req := &pb.UpdateTestAnalysisProgressRequest{
-				Bbid:         807,
+				Bbid:         8000,
 				BotId:        "bot",
 				RunSucceeded: true,
 				Results: []*pb.TestResult{
@@ -262,10 +263,11 @@ func TestUpdate(t *testing.T) {
 		})
 
 		Convey("Primary test failure expected", func() {
-			_, tfs, rerun := setupTestAnalysisForTesting(ctx, 108, 1081, 808, 4)
+			testutil.CleanDatastore(ctx)
+			_, tfs, rerun := setupTestAnalysisForTesting(ctx, 4)
 
 			req := &pb.UpdateTestAnalysisProgressRequest{
-				Bbid:         808,
+				Bbid:         8000,
 				BotId:        "bot",
 				RunSucceeded: true,
 				Results: []*pb.TestResult{
@@ -335,10 +337,11 @@ func TestUpdate(t *testing.T) {
 		})
 
 		Convey("Primary test failure unexpected", func() {
-			_, tfs, rerun := setupTestAnalysisForTesting(ctx, 109, 1091, 809, 4)
+			testutil.CleanDatastore(ctx)
+			_, tfs, rerun := setupTestAnalysisForTesting(ctx, 4)
 
 			req := &pb.UpdateTestAnalysisProgressRequest{
-				Bbid:         809,
+				Bbid:         8000,
 				BotId:        "bot",
 				RunSucceeded: true,
 				Results: []*pb.TestResult{
@@ -409,10 +412,10 @@ func TestUpdate(t *testing.T) {
 	})
 }
 
-func setupTestAnalysisForTesting(ctx context.Context, analysisID int64, startTestFailureID int64, rerunID int64, numTest int) (*model.TestFailureAnalysis, []*model.TestFailure, *model.TestSingleRerun) {
+func setupTestAnalysisForTesting(ctx context.Context, numTest int) (*model.TestFailureAnalysis, []*model.TestFailure, *model.TestSingleRerun) {
 	tfa := testutil.CreateTestFailureAnalysis(ctx, &testutil.TestFailureAnalysisCreationOption{
-		ID:             analysisID,
-		TestFailureKey: datastore.MakeKey(ctx, "TestFailure", startTestFailureID),
+		ID:             100,
+		TestFailureKey: datastore.MakeKey(ctx, "TestFailure", 1000),
 	})
 
 	// Set up test failures
@@ -421,7 +424,7 @@ func setupTestAnalysisForTesting(ctx context.Context, analysisID int64, startTes
 	for i := 0; i < numTest; i++ {
 		isPrimary := (i == 0)
 		tfs[i] = testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
-			ID:          startTestFailureID + int64(i),
+			ID:          1000 + int64(i),
 			IsPrimary:   isPrimary,
 			TestID:      fmt.Sprintf("test%d", i),
 			VariantHash: fmt.Sprintf("hash%d", i),
@@ -432,7 +435,7 @@ func setupTestAnalysisForTesting(ctx context.Context, analysisID int64, startTes
 		}
 	}
 	rerun := testutil.CreateTestSingleRerun(ctx, &testutil.TestSingleRerunCreationOption{
-		ID:          rerunID,
+		ID:          8000,
 		Status:      pb.RerunStatus_RERUN_STATUS_IN_PROGRESS,
 		AnalysisKey: datastore.KeyForObj(ctx, tfa),
 		Type:        model.RerunBuildType_NthSection,
