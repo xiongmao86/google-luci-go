@@ -21,8 +21,8 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 )
 
-func TestCheckURL(t *testing.T) {
-	Convey(`Verifies that CheckURL properly checks a URL.`, t, func() {
+func TestParseURL(t *testing.T) {
+	Convey(`Verifies that ParseURL properly checks a URL.`, t, func() {
 		data := []struct {
 			in       string
 			expected string
@@ -30,12 +30,15 @@ func TestCheckURL(t *testing.T) {
 		}{
 			{"foo", "https://foo", nil},
 			{"https://foo", "https://foo", nil},
-			{"http://foo.example.com", "http://foo.example.com", nil},
-			{"http://foo.appspot.com", "", errors.New("only https:// scheme is accepted for appspot hosts, it can be omitted")},
+			{"http://localhost:1111", "http://localhost:1111", nil},
+			{"http://foo.appspot.com", "", errors.New("http:// can only be used with localhost servers")},
 		}
 		for _, line := range data {
-			out, err := CheckURL(line.in)
-			So(out, ShouldResemble, line.expected)
+			out, err := ParseURL(line.in)
+			if line.expected != "" {
+				So(out, ShouldNotBeNil)
+				So(out.String(), ShouldResemble, line.expected)
+			}
 			So(err, ShouldResemble, line.err)
 		}
 	})

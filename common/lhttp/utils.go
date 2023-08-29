@@ -26,29 +26,25 @@ func hostRequiresSSL(host string) bool {
 	return strings.HasSuffix(host, ".appspot.com")
 }
 
-// CheckURL ensures that the URL has a valid scheme, and that, if it is an
-// appspot server, that it uses HTTPS.
+// ParseURL ensures that the URL has a valid scheme and that is uses `http://`
+// only when the host is a localhost server.
 //
-// If no protocol is specified, the protocol defaults to https://.
-func CheckURL(s string) (string, error) {
+// If no scheme is specified, the scheme defaults to `https://`.
+func ParseURL(s string) (*url.URL, error) {
 	u, err := url.Parse(s)
 	if err != nil {
-		return "", err
+		return nil, err
 	}
 	if u.Scheme == "" {
-		s = "https://" + s
 		u.Scheme = "https"
 	}
 	if u.Scheme != "https" && u.Scheme != "http" {
-		return "", errors.New("only http:// or https:// scheme is accepted")
+		return nil, errors.New("only http:// or https:// scheme is accepted")
 	}
-	if u.Scheme != "https" && hostRequiresSSL(u.Host) {
-		return "", errors.New("only https:// scheme is accepted for appspot hosts, it can be omitted")
+	if u.Scheme == "http" && !IsLocalHost(u.Host) {
+		return nil, errors.New("http:// can only be used with localhost servers")
 	}
-	if _, err = url.Parse(s); err != nil {
-		return "", err
-	}
-	return s, nil
+	return u, nil
 }
 
 // IsLocalHost returns true if hostport is local.
