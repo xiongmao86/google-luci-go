@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec4bb31_1f931a55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-29T02:30:43Z",
+      "side": 1,
+      "message": "Feel free to merge this CL once these comments are addressed.",
+      "revId": "ecd6fa14c85a7bc1344ee600970dd186a424bd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c8129a3_2922c5ff",
