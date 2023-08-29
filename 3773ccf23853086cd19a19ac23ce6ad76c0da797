@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ba3a3c_4c34bc52",
+        "filename": "bisection/proto/v1/botupdates.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-29T01:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b8a131_e95fe6d1",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a87b4c20_63964f47",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-28T04:04:42Z",
       "side": 1,
       "message": "Should we only return a NOTFOUND, when the err is `datastore.ErrNoSuchEntity`?",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58679cc_aec421de",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-29T01:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a87b4c20_63964f47",
       "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb125d5_484003f0",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-29T01:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5112b38b_04e13db0",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f2e3747_a884b491",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-08-28T04:04:42Z",
       "side": 1,
       "message": "Looks like we fetch the entire TestFailureBundle here to just get the primary test failure. \nWhat about do this to get just the primary test failure.  \n```\ntf, err :\u003d datastoreutil.GetTestFailure(ctx, tfa.TestFailure.IntID())\n```",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98523372_1302781d",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-29T01:19:19Z",
+      "side": 1,
+      "message": "Thanks. I changed it to use the existing function.",
+      "parentUuid": "1f2e3747_a884b491",
       "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dca95b5_6d110f9e",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-29T01:19:19Z",
+      "side": 1,
+      "message": "I think it\u0027s personal preference. In the case of 2 branches, I found an if-else easier to read than a switch.",
+      "parentUuid": "0857cf9e_f921f6df",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd727b81_71363e7b",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-08-28T04:04:42Z",
       "side": 1,
       "message": "nit: what about rename to `divergedTestFailure` ?",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23b0105_aa661903",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-29T01:19:19Z",
+      "side": 1,
+      "message": "Renamed to divergedTestFailures",
+      "parentUuid": "bd727b81_71363e7b",
       "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b242fba5_f760bda9",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-29T01:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62e7128f_4d0d59fe",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6fd91fd_8538fdf2",
@@ -133,6 +259,24 @@
       "writtenOn": "2023-08-28T04:04:42Z",
       "side": 1,
       "message": "This tests and tests below has lots of setting-up code, the only thing changes is the `UpdateTestAnalysisProgressRequest.Results`, can we extract the test failures and testSingleRerun set up outside of each test cases?",
+      "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc447a33_fcb4ef8a",
+        "filename": "bisection/server/updatetestrerun/update_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-29T01:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6fd91fd_8538fdf2",
       "revId": "3773ccf23853086cd19a19ac23ce6ad76c0da797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
