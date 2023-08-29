@@ -240,7 +240,7 @@ func UpdateProjectCfg(ctx context.Context) error {
 				}
 
 				cfgBldrName := fmt.Sprintf("%s.%s.%s", project, cfgBktName, cfgBuilder.Name)
-				cfgBuilderHash, bldrSize, err := computeBuilderHash(cfgBuilder)
+				cfgBuilderHash, bldrSize, err := computeProtoHash(cfgBuilder)
 				if err != nil {
 					return errors.Annotate(err, "while computing hash for builder:%s", cfgBldrName).Err()
 				}
@@ -399,7 +399,7 @@ func isCommonConfigChanged(ctx context.Context, newCfg *pb.BuildbucketCfg_Common
 	storedPrj := &model.Project{ID: project}
 	switch err := datastore.Get(ctx, storedPrj); {
 	case err == datastore.ErrNoSuchEntity:
-		if len(newCfg.GetBuildsNotificationTopics()) != 0 {
+		if len(newCfg.GetBuildsNotificationTopics()) != 0 || len(newCfg.GetBackendTargets()) != 0 {
 			return true, nil
 		} else {
 			return false, nil
@@ -408,21 +408,30 @@ func isCommonConfigChanged(ctx context.Context, newCfg *pb.BuildbucketCfg_Common
 		return false, errors.Annotate(err, "error fetching project entity - %s", project).Err()
 	}
 
-	storedTopics := storedPrj.CommonConfig.GetBuildsNotificationTopics()
-	if len(newCfg.GetBuildsNotificationTopics()) != len(storedTopics) {
+	newCfgHash, _, err := computeProtoHash(newCfg)
+	if err != nil {
+		return false, err
+	}
+	storedCfgHash, _, err := computeProtoHash(storedPrj.CommonConfig)
+	if err != nil {
+		return false, err
+	}
+	if storedCfgHash != newCfgHash {
 		return true, nil
 	}
 
-	storedTopicsSet := stringset.New(len(storedTopics))
-	for _, t := range storedTopics {
-		storedTopicsSet.Add(t.Name + "|" + t.Compression.String())
-	}
-	for _, t := range newCfg.GetBuildsNotificationTopics() {
-		if !storedTopicsSet.Has(t.Name + "|" + t.Compression.String()) {
-			return true, nil
-		}
-	}
 	return false, nil
+}
+
+// computeProtoHash computes hash for a proto message.
+// It returns the computed hash, message size or the error.
+func computeProtoHash(cfg proto.Message) (string, int, error) {
+	cfgB, err := proto.MarshalOptions{Deterministic: true}.Marshal(cfg)
+	if err != nil {
+		return "", 0, err
+	}
+	sha256Bldr := sha256.Sum256(cfgB)
+	return hex.EncodeToString(sha256Bldr[:]), len(cfgB), nil
 }
 
 // transacUpdate updates the given bucket, its builders or delete its builders transactionally.
@@ -493,17 +502,6 @@ func shortBucketName(name string) string {
 	return name
 }
 
-// computeBuilderHash computes BuilderConfig hash.
-// It returns the computed hash, BuilderConfig size or the error.
-func computeBuilderHash(cfg *pb.BuilderConfig) (string, int, error) {
-	bCfg, err := proto.MarshalOptions{Deterministic: true}.Marshal(cfg)
-	if err != nil {
-		return "", 0, err
-	}
-	sha256Bldr := sha256.Sum256(bCfg)
-	return hex.EncodeToString(sha256Bldr[:]), len(bCfg), nil
-}
-
 // validateProjectCfg implements validation.Func and validates the content of
 // Buildbucket project config file.
 //
@@ -549,6 +547,7 @@ func validateProjectCfg(ctx *validation.Context, configSet, path string, content
 
 	if cfg.CommonConfig != nil {
 		validateBuildNotifyTopics(ctx, cfg.CommonConfig.BuildsNotificationTopics, project)
+		validateCommonBackendTargets(ctx, cfg.CommonConfig.BackendTargets, cfg.Buckets)
 	}
 	return nil
 }
@@ -594,6 +593,35 @@ func validateBuildNotifyTopics(ctx *validation.Context, topics []*pb.Buildbucket
 		if err != nil {
 			ctx.Errorf("builds_notification_topics: %s", err)
 		}
+	}
+}
+
+func validateCommonBackendTargets(ctx *validation.Context, commonTargets []string, buckets []*pb.Bucket) {
+	if len(commonTargets) == 0 {
+		return
+	}
+
+	ctx.Enter("backend_targets")
+	defer ctx.Exit()
+
+	// commonTargets should be the collection of backend targets from builders.
+	// No need to check commonTargets against global config, since we've
+	// done that for builders.
+	targetsFromBuilders := make(stringset.Set)
+	for _, bkt := range buckets {
+		for _, bldr := range bkt.GetSwarming().GetBuilders() {
+			if bldr.GetBackend() != nil {
+				targetsFromBuilders.Add(bldr.Backend.Target)
+			}
+			if bldr.GetBackendAlt() != nil {
+				targetsFromBuilders.Add(bldr.BackendAlt.Target)
+			}
+		}
+	}
+
+	commentSet := stringset.NewFromSlice(commonTargets...)
+	if len(commentSet.Difference(targetsFromBuilders)) != 0 || len(targetsFromBuilders.Difference(commentSet)) != 0 {
+		ctx.Errorf("value %q is different from backend targets from builders %q", commonTargets, targetsFromBuilders.ToSortedSlice())
 	}
 }
 
