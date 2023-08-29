@@ -388,6 +388,14 @@ func CreateBackendTask(ctx context.Context, buildID int64, requestID string) err
 		}
 		bld = entities[0].(*model.Build)
 		infra = entities[1].(*model.BuildInfra)
+		if infra.Proto.Backend.Task.Id.Id != "" && infra.Proto.Backend.Task.Id.Id != taskResp.Task.Id.Id {
+			// Applying tq.Fatal to not retry the task.
+			return tq.Fatal.Apply(errors.New(fmt.Sprintf("Task already exists for this build with id: %v", infra.Proto.Backend.Task.Id)))
+		}
+		if infra.Proto.Backend.Task.UpdateId > taskResp.Task.UpdateId {
+			// Applying tq.Fatal to not retry the task.
+			return tq.Fatal.Apply(errors.New(fmt.Sprintf("Task %v has already been updated", infra.Proto.Backend.Task.Id)))
+		}
 
 		infra.Proto.Backend.Task = taskResp.Task
 
@@ -412,6 +420,9 @@ func CreateBackendTask(ctx context.Context, buildID int64, requestID string) err
 	}, nil)
 	if txErr != nil {
 		logging.Errorf(ctx, "Task failed to save in BuildInfra: %s", taskResp.String())
+		if tq.Fatal.In(txErr) {
+			return txErr
+		}
 		return transient.Tag.Apply(errors.Annotate(err, "failed to save the backend task in BuildInfra").Err())
 	}
 	return nil
