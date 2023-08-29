@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9af2620_229f8cb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-29T17:23:00Z",
+      "side": 1,
+      "message": "This broke `make release` on bots: https://ci.chromium.org/ui/p/infra-internal/builders/prod/luci-go-gae-tarballs-continuous/3224/overview",
+      "revId": "36adca589f36148bd406bda35c3959616a38ec30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
