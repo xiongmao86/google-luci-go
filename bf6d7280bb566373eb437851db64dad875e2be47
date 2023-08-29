@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fd217a_c2098c82",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-29T17:03:18Z",
+      "side": 1,
+      "message": "os.ModePerm is a bit mask, I believe it is conceptually wrong to use it as a bit set. It is supposed to be used like `perms \u003d info.Mode() \u0026 os.ModePerm`.",
+      "parentUuid": "7596b61b_e54a644c",
+      "range": {
+        "startLine": 316,
+        "startChar": 28,
+        "endLine": 316,
+        "endChar": 32
+      },
+      "revId": "bf6d7280bb566373eb437851db64dad875e2be47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31871ca4_8e1f6796",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c9936f_b801a3f0",
+        "filename": "client/cmd/swarming/swarmingimpl/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-29T17:03:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31871ca4_8e1f6796",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "bf6d7280bb566373eb437851db64dad875e2be47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e4ef96d_bc7ad81d",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-08-29T16:27:29Z",
       "side": 1,
       "message": "We should add the test case for:\n\n```\nhttps://foo.appspot.com/\n```\n\nThere was a bug earlier which was bc a slash was after the `host`.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "bf6d7280bb566373eb437851db64dad875e2be47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933d5fbe_1bec8046",
+        "filename": "common/lhttp/utils_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-29T17:03:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e4ef96d_bc7ad81d",
       "range": {
         "startLine": 35,
         "startChar": 4,
