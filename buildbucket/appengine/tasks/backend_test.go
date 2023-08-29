@@ -670,6 +670,21 @@ func TestCreateBackendTask(t *testing.T) {
 			})
 		})
 
+		Convey("RunTask returns and task.id.id is set with different id", func() {
+			infra.Proto.Backend.Task.Id.Id = "id_returned_by_update_build_task"
+			So(datastore.Put(ctx, infra), ShouldBeNil)
+			err = CreateBackendTask(ctx, 1, "request_id")
+			So(err, ShouldErrLike, "Task already exists for this build")
+		})
+
+		Convey("RunTask returns and task.update_id is stale", func() {
+			infra.Proto.Backend.Task.Id.Id = "abc123"
+			infra.Proto.Backend.Task.UpdateId = 100
+			So(datastore.Put(ctx, infra), ShouldBeNil)
+			err = CreateBackendTask(ctx, 1, "request_id")
+			So(err, ShouldErrLike, "Task target:\"swarming://chromium-swarm\" id:\"abc123\" has already been updated")
+		})
+
 		Convey("fail", func() {
 			infra.Proto.Backend.Task.Id.Target = "fail_me"
 			So(datastore.Put(ctx, infra), ShouldBeNil)
