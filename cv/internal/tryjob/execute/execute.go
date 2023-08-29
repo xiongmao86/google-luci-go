@@ -314,6 +314,9 @@ func (e *Executor) handleUpdatedTryjobs(ctx context.Context, tryjobs []int64, ex
 		if ok := e.canRetryAll(ctx, execState, failedIndices); !ok {
 			execState.Status = tryjob.ExecutionState_FAILED
 			execState.FailureReason = composeReason(failedTryjobs)
+			// Single placeholder for providing CL specific Gerrit links to view full
+			// test result details.
+			execState.FailureReasonPlaceholders = []tryjob.FailureReasonPlaceholder{tryjob.FailureReasonPlaceholder_TRYJOB_RESULTS_URL}
 			return execState, nil, nil
 		}
 		for _, idx := range failedIndices {
