@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8129a3_2922c5ff",
+        "filename": "bisection/server/updatetestrerun/update_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-29T02:30:22Z",
+      "side": 1,
+      "message": "The `analysisID` and `startTestFailureID` are not used outside of this function, can we hardcode them inside this function. With less parameters, this function can be easier to read.",
+      "revId": "ecd6fa14c85a7bc1344ee600970dd186a424bd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3a2aec_1a40733e",
+        "filename": "bisection/server/updatetestrerun/update_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-29T02:30:22Z",
+      "side": 1,
+      "message": "\u003e func `setupRequestAndTestDataStoreData` is unused\n\nPlease fix.",
+      "parentUuid": "0c8a0a27_82d3454f",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 0
+      },
+      "revId": "ecd6fa14c85a7bc1344ee600970dd186a424bd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
