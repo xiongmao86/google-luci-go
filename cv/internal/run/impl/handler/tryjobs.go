@@ -18,6 +18,7 @@ import (
 	"context"
 	"fmt"
 	"sort"
+	"strings"
 	"time"
 
 	"google.golang.org/protobuf/proto"
@@ -32,12 +33,17 @@ import (
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/tryjob"
+	"go.chromium.org/luci/cv/internal/tryjob/execute"
 )
 
 const (
 	// maxTryjobExecutorDuration is the max time that the tryjob executor
 	// can process.
 	maxTryjobExecutorDuration = 8 * time.Minute
+)
+
+var (
+	LoadCLs = run.LoadRunCLs
 )
 
 // OnTryjobsUpdated implements Handler interface.
@@ -75,6 +81,8 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 		msg             string
 		attentionReason string
 	)
+	clMgs := make([]string, len(rs.CLs))
+	es, _, err := tryjob.LoadExecutionState(ctx, rs.ID)
 	switch opCompleted.GetStatus() {
 	case eventpb.LongOpCompleted_EXPIRED:
 		// Tryjob executor timeout.
@@ -86,10 +94,12 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 		msg = "Unexpected error when processing Tryjobs. Please retry. If retry continues to fail, please contact LUCI team.\n\n" + cvBugLink
 		attentionReason = "Run failed"
 	case eventpb.LongOpCompleted_SUCCEEDED:
-		switch es, _, err := tryjob.LoadExecutionState(ctx, rs.ID); {
-		case err != nil:
+		if err != nil {
 			return nil, err
-		case es == nil:
+		}
+
+		switch es {
+		case nil:
 			panic(fmt.Errorf("impossible; Execute Tryjobs task succeeded but ExecutionState was missing"))
 		default:
 			if rs.Tryjobs == nil {
@@ -128,21 +138,47 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 		panic(fmt.Errorf("unknown LongOpCompleted status: %s", opCompleted.GetStatus()))
 	}
 
-	if run.IsEnded(runStatus) {
-		var meta reviewInputMeta
-		if msg != "" && attentionReason != "" {
-			whoms := rs.Mode.GerritNotifyTargets()
-			meta = reviewInputMeta{
-				message:        msg,
-				notify:         whoms,
-				addToAttention: whoms,
-				reason:         attentionReason,
+	switch failureReasonPlaceholders := es.GetFailureReasonPlaceholders(); {
+	case failureReasonPlaceholders == nil:
+		for i := range clMgs {
+			clMgs[i] = msg
+		}
+	case len(failureReasonPlaceholders) == 1 && failureReasonPlaceholders[0] == tryjob.FailureReasonPlaceholder_TRYJOB_RESULTS_URL:
+		runCLs, err := LoadCLs(ctx, rs.ID, rs.CLs)
+		for i := range clMgs {
+			if err != nil {
+				msg = fmt.Sprintf(msg, "")
+				clMgs[i] = msg
+			} else {
+				runCL := runCLs[i]
+				patchset := runCL.Detail.Patchset
+				gerritURL := runCL.ExternalID.MustURL()
+				testResultDetailsTxt := writeGerritChecksTabMDLink(gerritURL, patchset)
+				clMgs[i] = fmt.Sprintf(msg, testResultDetailsTxt)
 			}
 		}
+	default:
+		panic(fmt.Errorf("unexpected failure reason placeholders: %v", failureReasonPlaceholders))
+	}
+
+	if run.IsEnded(runStatus) {
 		metas := make(map[common.CLID]reviewInputMeta, len(rs.CLs))
-		for _, cl := range rs.CLs {
-			metas[cl] = meta
+		if msg != "" && attentionReason != "" {
+			whoms := rs.Mode.GerritNotifyTargets()
+			for i, cl := range rs.CLs {
+				metas[cl] = reviewInputMeta{
+					message:        clMgs[i],
+					notify:         whoms,
+					addToAttention: whoms,
+					reason:         attentionReason,
+				}
+			}
+		} else {
+			for _, cl := range rs.CLs {
+				metas[cl] = reviewInputMeta{}
+			}
 		}
+
 		scheduleTriggersReset(ctx, rs, metas, runStatus)
 	}
 
@@ -180,4 +216,13 @@ func enqueueRequirementChangedTask(ctx context.Context, rs *state.RunState) {
 			},
 		},
 	})
+}
+
+func writeGerritChecksTabMDLink(gerritURL string, patchset int32) string {
+	url := fmt.Sprintf("%s?checksPatchset=%d&tab=checks", gerritURL, patchset)
+	var sb strings.Builder
+	sb.WriteString(" ")
+	execute.WriteMDLink(&sb, "(view all results)", url)
+
+	return sb.String()
 }

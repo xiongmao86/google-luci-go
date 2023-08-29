@@ -242,6 +242,7 @@ func TestPrepExecutionPlan(t *testing.T) {
 						})
 						So(execState.Status, ShouldEqual, tryjob.ExecutionState_FAILED)
 						So(execState.FailureReason, ShouldContainSubstring, "Tryjob [test/bucket/foo](https://buildbucket.example.com/build/9223372036854775706) has failed")
+						So(execState.FailureReasonPlaceholders, ShouldResemble, []tryjob.FailureReasonPlaceholder{tryjob.FailureReasonPlaceholder_TRYJOB_RESULTS_URL})
 						So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 							{
 								Time: timestamppb.New(ct.Clock.Now().UTC()),
@@ -356,6 +357,7 @@ func TestPrepExecutionPlan(t *testing.T) {
 					plan := prepPlan(execState, 101, 301)
 					So(plan.isEmpty(), ShouldBeTrue)
 					So(execState.Status, ShouldEqual, tryjob.ExecutionState_FAILED)
+					So(execState.FailureReasonPlaceholders, ShouldResemble, []tryjob.FailureReasonPlaceholder{tryjob.FailureReasonPlaceholder_TRYJOB_RESULTS_URL})
 					So(execState.FailureReason, ShouldContainSubstring, "Tryjob [test/bucket/builder1](https://buildbucket.example.com/build/9223372036854775706) has failed")
 				})
 				Convey("Can retry multiple", func() {
