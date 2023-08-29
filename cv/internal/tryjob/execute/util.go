@@ -43,14 +43,14 @@ func composeReason(tryjobs []*tryjob.Tryjob) string {
 		restricted := tj.Definition.GetResultVisibility() == cfgpb.CommentLevel_COMMENT_LEVEL_RESTRICTED
 		var sb strings.Builder
 		if restricted {
-			writeMDLink(&sb, "Tryjob", tj.ExternalID.MustURL())
+			WriteMDLink(&sb, "Tryjob", tj.ExternalID.MustURL())
 			sb.WriteString(" has failed")
 		} else {
 			sb.WriteString("Tryjob ")
-			writeMDLink(&sb, getBuilderName(tj.Definition, tj.Result), tj.ExternalID.MustURL())
+			WriteMDLink(&sb, getBuilderName(tj.Definition, tj.Result), tj.ExternalID.MustURL())
 			sb.WriteString(" has failed")
 			if sm := tj.Result.GetBuildbucket().GetSummaryMarkdown(); sm != "" {
-				sb.WriteString(" with summary:\n\n")
+				sb.WriteString(" with summary%s:\n\n")
 				sb.WriteString("---\n")
 				sb.WriteString(sm)
 			}
@@ -73,9 +73,9 @@ func composeReason(tryjobs []*tryjob.Tryjob) string {
 			if restricted {
 				sb.WriteString(tj.ExternalID.MustURL())
 			} else {
-				writeMDLink(&sb, getBuilderName(tj.Definition, tj.Result), tj.ExternalID.MustURL())
+				WriteMDLink(&sb, getBuilderName(tj.Definition, tj.Result), tj.ExternalID.MustURL())
 				if sm := tj.Result.GetBuildbucket().GetSummaryMarkdown(); sm != "" {
-					sb.WriteString(". Summary:\n\n")
+					sb.WriteString(". Summary%s:\n\n")
 					sb.WriteString("---\n")
 					sb.WriteString(sm)
 					sb.WriteString("\n\n---")
@@ -171,7 +171,7 @@ func getBuilderName(def *tryjob.Definition, result *tryjob.Result) string {
 	panic(fmt.Errorf("impossible; can't get builder name from definition and result. Definition: %s; Result: %s", def, result))
 }
 
-func writeMDLink(sb *strings.Builder, text, url string) {
+func WriteMDLink(sb *strings.Builder, text, url string) {
 	sb.WriteString("[")
 	sb.WriteString(text)
 	sb.WriteString("](")
