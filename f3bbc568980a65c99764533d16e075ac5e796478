@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82caed8d_b934764f",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1290511
+      },
+      "writtenOn": "2023-08-29T22:12:12Z",
+      "side": 1,
+      "message": "nit: Missing the `b.ExecutionTimeoutSecs \u003d\u003d 0 \u0026\u0026 b.ExpirationSecs \u003d\u003d 0` case",
+      "range": {
+        "startLine": 713,
+        "startChar": 3,
+        "endLine": 713,
+        "endChar": 11
+      },
+      "revId": "f3bbc568980a65c99764533d16e075ac5e796478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
