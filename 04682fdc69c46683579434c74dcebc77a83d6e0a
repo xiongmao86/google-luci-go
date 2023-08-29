@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696b838a_2a286437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-29T01:31:06Z",
+      "side": 1,
+      "message": "The code is relative complicated and lengthy. Not 100% sure it\u0027s bug-free in it (e.g channels communications). But so far LGTM. And I suppose we would have thorough testings in Dev which should suffice to catch any potential issues.",
+      "revId": "04682fdc69c46683579434c74dcebc77a83d6e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
