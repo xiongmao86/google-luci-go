@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1ba499_9e2f0399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-29T16:27:29Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "bf6d7280bb566373eb437851db64dad875e2be47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7596b61b_e54a644c",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-29T16:27:29Z",
+      "side": 1,
+      "message": "IIUC `os.ModePerm \u003d 0777`. If that is the case should we not have this change?",
+      "range": {
+        "startLine": 316,
+        "startChar": 28,
+        "endLine": 316,
+        "endChar": 32
+      },
+      "revId": "bf6d7280bb566373eb437851db64dad875e2be47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31871ca4_8e1f6796",
+        "filename": "client/cmd/swarming/swarmingimpl/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-29T16:27:29Z",
+      "side": 1,
+      "message": "In the comment we should specify that it\u0027s being kept around bc we are going to add fieldmasks to `prpc` in this bug - https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1467263",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "bf6d7280bb566373eb437851db64dad875e2be47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4ef96d_bc7ad81d",
+        "filename": "common/lhttp/utils_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-29T16:27:29Z",
+      "side": 1,
+      "message": "We should add the test case for:\n\n```\nhttps://foo.appspot.com/\n```\n\nThere was a bug earlier which was bc a slash was after the `host`.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "bf6d7280bb566373eb437851db64dad875e2be47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
