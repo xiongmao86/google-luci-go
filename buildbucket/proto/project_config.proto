@@ -603,6 +603,10 @@ message BuildbucketCfg {
     // corresponding luci-project-scoped accounts in the cloud project(s) hosting
     // the topics.
     repeated Topic builds_notification_topics = 1;
+
+    // A list of backend targets that builds in this project runs on.
+    // Should be automatically populated by builder configs.
+    repeated string backend_targets = 2;
   }
 
   // Global configs are shared among all buckets and builders defined inside
