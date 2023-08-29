@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f915e3_e17e4229",
+        "filename": "luci_notify/config/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-29T07:57:36Z",
+      "side": 1,
+      "message": "Ditto here",
+      "revId": "6d8e6ca2a7d7e2288532ba88de8373f553c22b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a2341f_c573fe49",
+        "filename": "luci_notify/config/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-29T07:57:36Z",
+      "side": 1,
+      "message": "@vadimsh@chromium.org do you know if this maintains compatibility with data already stored in datastore?\n\nI gather it may not, as this representation introduces the possibility of a \u0027nil\u0027 value which is not possible with the old.",
+      "revId": "9f3d1f77397afa7eb5c4a158b36611e4dfb20e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
