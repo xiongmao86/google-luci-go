@@ -196,13 +196,13 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 	copy(recipients, build.EmailNotify)
 
 	// Helper functions for notifying and updating tree closer status.
-	notifyNoBlame := func(c context.Context, b config.Builder, oldStatus buildbucketpb.Status) error {
-		notifications := Filter(c, &b.Notifications, oldStatus, &build.Build)
+	notifyNoBlame := func(c context.Context, b *config.Builder, oldStatus buildbucketpb.Status) error {
+		notifications := Filter(c, b.Notifications, oldStatus, &build.Build)
 		recipients = append(recipients, ComputeRecipients(c, notifications, nil, nil)...)
 		templateInput.OldStatus = oldStatus
 		return Notify(c, recipients, templateInput)
 	}
-	notifyAndUpdateTrees := func(c context.Context, b config.Builder, oldStatus buildbucketpb.Status) error {
+	notifyAndUpdateTrees := func(c context.Context, b *config.Builder, oldStatus buildbucketpb.Status) error {
 		return parallel.FanOutIn(func(ch chan<- func() error) {
 			ch <- func() error { return notifyNoBlame(c, b, oldStatus) }
 			ch <- func() error { return UpdateTreeClosers(c, build, oldStatus) }
@@ -213,17 +213,17 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 	buildCreateTime := build.CreateTime.AsTime()
 
 	var keepGoing bool
-	var builder config.Builder
+	var builder *config.Builder
 	err = datastore.RunInTransaction(c, func(c context.Context) error {
 		// Reset these values everytime the transaction is retried, to avoid
 		// leaking state from a previous attempt to this attempt.
 		keepGoing = false
-		builder = config.Builder{
+		builder = &config.Builder{
 			ProjectKey: datastore.KeyForObj(c, project),
 			ID:         builderID,
 		}
 
-		switch err := datastore.Get(c, &builder); {
+		switch err := datastore.Get(c, builder); {
 		case err == datastore.ErrNoSuchEntity:
 			// Even if the builder isn't found, we may still want to notify if the build
 			// specifies email addresses to notify.
@@ -234,7 +234,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 		}
 
 		// Create a new builder as a copy of the old, updated with build information.
-		updatedBuilder := builder
+		updatedBuilder := builder.Clone()
 		updatedBuilder.Status = build.Status
 		updatedBuilder.BuildTime = buildCreateTime
 		if len(checkout) > 0 {
@@ -248,7 +248,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 				if err := notifyAndUpdateTrees(c, builder, builder.Status); err != nil {
 					return err
 				}
-				return putWithRetry(c, &updatedBuilder)
+				return putWithRetry(c, updatedBuilder)
 			}
 			logging.Infof(c, "Found build with old time")
 
@@ -284,7 +284,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 			if err := notifyAndUpdateTrees(c, builder, 0); err != nil {
 				return err
 			}
-			return putWithRetry(c, &updatedBuilder)
+			return putWithRetry(c, updatedBuilder)
 		}
 		keepGoing = true
 		return nil
@@ -323,7 +323,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 	// Update `builder`, and check if we need to store a newer version, then store it.
 	oldRepository := builder.Repository
 	err = datastore.RunInTransaction(c, func(c context.Context) error {
-		switch err := datastore.Get(c, &builder); {
+		switch err := datastore.Get(c, builder); {
 		case err == datastore.ErrNoSuchEntity:
 			return errors.New("builder deleted between datastore.Get calls")
 		case err != nil:
@@ -337,7 +337,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 		}
 
 		// Create a new builder as a copy of the old, updated with build information.
-		updatedBuilder := builder
+		updatedBuilder := builder.Clone()
 		updatedBuilder.Status = build.Status
 		updatedBuilder.BuildTime = buildCreateTime
 		updatedBuilder.Revision = gCommit.Id
@@ -369,13 +369,13 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 		}
 
 		// Notify, and include the blamelist.
-		n := Filter(c, &builder.Notifications, builder.Status, &build.Build)
+		n := Filter(c, builder.Notifications, builder.Status, &build.Build)
 		recipients = append(recipients, ComputeRecipients(c, n, commits[:index], aggregateLogs)...)
 		templateInput.OldStatus = builder.Status
 
 		return parallel.FanOutIn(func(ch chan<- func() error) {
 			ch <- func() error { return Notify(c, recipients, templateInput) }
-			ch <- func() error { return putWithRetry(c, &updatedBuilder) }
+			ch <- func() error { return putWithRetry(c, updatedBuilder) }
 			ch <- func() error { return UpdateTreeClosers(c, build, 0) }
 		})
 	}, nil)

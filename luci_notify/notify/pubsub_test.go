@@ -286,15 +286,19 @@ func TestHandleBuild(t *testing.T) {
 		verifyBuilder := func(build *Build, revision string, checkout Checkout) {
 			datastore.GetTestable(c).CatchupIndexes()
 			id := getBuilderID(&build.Build)
-			builder := config.Builder{
+			builder := &config.Builder{
 				ProjectKey: datastore.KeyForObj(c, project),
 				ID:         id,
 			}
-			So(datastore.Get(c, &builder), ShouldBeNil)
+			So(datastore.Get(c, builder), ShouldBeNil)
 			So(builder.Revision, ShouldResemble, revision)
 			So(builder.Status, ShouldEqual, build.Status)
-			expectCommits := checkout.ToGitilesCommits()
-			So(&builder.GitilesCommits, ShouldResembleProto, &expectCommits)
+			if len(checkout) > 0 {
+				expectCommits := checkout.ToGitilesCommits()
+				So(builder.GitilesCommits, ShouldResembleProto, expectCommits)
+			} else {
+				So(builder.GitilesCommits, ShouldBeNil)
+			}
 		}
 
 		propEmail := EmailNotify{
@@ -547,7 +551,7 @@ func TestHandleBuild(t *testing.T) {
 			tc := &config.TreeCloser{
 				BuilderKey:     builderKey,
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser: apicfg.TreeCloser{
+				TreeCloser: &apicfg.TreeCloser{
 					FailedStepRegexp:        "include",
 					FailedStepRegexpExclude: "exclude",
 					Template:                "template",
@@ -633,7 +637,7 @@ func TestHandleBuild(t *testing.T) {
 			tc := &config.TreeCloser{
 				BuilderKey:     builderKey,
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     apicfg.TreeCloser{Template: "template"},
+				TreeCloser:     &apicfg.TreeCloser{Template: "template"},
 				Status:         config.Open,
 				Timestamp:      initialTimestamp,
 			}
@@ -661,7 +665,7 @@ func makeBuilders(c context.Context, projectID string, cfg *apicfg.ProjectConfig
 				ProjectKey: parentKey,
 				ID:         fmt.Sprintf("%s/%s", cfgBuilder.Bucket, cfgBuilder.Name),
 				Repository: cfgBuilder.Repository,
-				Notifications: apicfg.Notifications{
+				Notifications: &apicfg.Notifications{
 					Notifications: cfgNotifier.Notifications,
 				},
 			})
