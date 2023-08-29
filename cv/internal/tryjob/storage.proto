@@ -133,6 +133,16 @@ enum Status {
   UNTRIGGERED = 5;
 }
 
+// FailureReasonPlaceholder is a string format placeholder for a given
+// execution state FailureReason.
+enum FailureReasonPlaceholder {
+  // FAILURE_REASON_PLACEHOLDER_UNSPECIFIED is never used.
+  FAILURE_REASON_PLACEHOLDER_UNSPECIFIED = 0;
+  // TRYJOB_RESULTS_URL represents a string format placeholder for providing a
+  // link to test / build failure results in Gerrit.
+  TRYJOB_RESULTS_URL = 1;
+}
+
 // Result of a Tryjob.
 //
 // It's interpreted by the Run Manager.
