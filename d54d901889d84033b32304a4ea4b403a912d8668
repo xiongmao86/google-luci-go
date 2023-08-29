@@ -33,6 +33,24 @@
       "message": "Maybe I misread the CL, but where does `BuildbucketCfg. CommonConfig.BackendTargets` get populated? I don\u0027t see it in project.go, but I do see it being validated.",
       "revId": "d54d901889d84033b32304a4ea4b403a912d8668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e45c2d_2ebf1937",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-29T22:26:58Z",
+      "side": 1,
+      "message": "It\u0027s populated in https://crrev.com/c/4824606. Just uploaded that change",
+      "parentUuid": "20c7a108_14b33d13",
+      "revId": "d54d901889d84033b32304a4ea4b403a912d8668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
