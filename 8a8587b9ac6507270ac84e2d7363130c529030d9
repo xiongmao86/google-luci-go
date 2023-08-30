@@ -34,6 +34,29 @@
       "parentUuid": "a77751d5_222af3cb",
       "revId": "8a8587b9ac6507270ac84e2d7363130c529030d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ef998f_ac3d98c1",
+        "filename": "analysis/proto/v1/rules.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-30T04:15:24Z",
+      "side": 1,
+      "message": "N.B. This column is not depended upon by our UI, so no corresponding UI change required...",
+      "range": {
+        "startLine": 99,
+        "startChar": 28,
+        "endLine": 99,
+        "endChar": 69
+      },
+      "revId": "8a8587b9ac6507270ac84e2d7363130c529030d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
