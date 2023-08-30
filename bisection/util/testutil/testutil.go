@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/luci/bisection/model"
 	pb "go.chromium.org/luci/bisection/proto/v1"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
@@ -289,6 +290,20 @@ func CreateTestNthSectionAnalysis(ctx context.Context, option *TestNthSectionAna
 	So(datastore.Put(ctx, nsa), ShouldBeNil)
 	datastore.GetTestable(ctx).CatchupIndexes()
 	return nsa
+}
+
+func CreateSuspect(ctx context.Context, nsaKey *datastore.Key, commitID string) *model.Suspect {
+	suspect := &model.Suspect{
+		ParentAnalysis: nsaKey,
+		GitilesCommit: bbpb.GitilesCommit{
+			Host:    "chromium.googlesource.com",
+			Project: "chromium/src",
+			Id:      commitID,
+		},
+	}
+	So(datastore.Put(ctx, suspect), ShouldBeNil)
+	datastore.GetTestable(ctx).CatchupIndexes()
+	return suspect
 }
 
 func UpdateIndices(c context.Context) {
