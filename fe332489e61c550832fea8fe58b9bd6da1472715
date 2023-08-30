@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66679015_7f1cb69f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-30T00:26:48Z",
+      "side": 1,
+      "message": "Yes, I need to clarify some details for that still. I want to avoid blocking the rest of the work on it in the meantime.",
+      "parentUuid": "53f69e28_f2c26349",
+      "revId": "fe332489e61c550832fea8fe58b9bd6da1472715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b607753_2b2cc6cf",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-08-29T07:43:26Z",
       "side": 1,
       "message": "rather than commenting bytes on all of these, should it just be bucketMaxLengthBytes or bucketMaxBytes?",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "fe332489e61c550832fea8fe58b9bd6da1472715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c714cefd_6bda143e",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-30T00:26:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b607753_2b2cc6cf",
       "range": {
         "startLine": 38,
         "startChar": 26,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e82a2b2_b2e1ffe7",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-30T00:26:48Z",
+      "side": 1,
+      "message": "We will both increase and decrease the priority?",
+      "parentUuid": "f1b31d7f_4c914681",
+      "range": {
+        "startLine": 185,
+        "startChar": 7,
+        "endLine": 185,
+        "endChar": 14
+      },
+      "revId": "fe332489e61c550832fea8fe58b9bd6da1472715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c1ece81_8ec4b068",
         "filename": "analysis/proto/config/project_config.proto",
         "patchSetId": 7
@@ -77,6 +143,30 @@
       "writtenOn": "2023-08-29T07:43:26Z",
       "side": 1,
       "message": "I don\u0027t think this is common, \"methods with no arguments\" is probably clearer.",
+      "range": {
+        "startLine": 280,
+        "startChar": 31,
+        "endLine": 280,
+        "endChar": 38
+      },
+      "revId": "fe332489e61c550832fea8fe58b9bd6da1472715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86fbdf00_30c6d8a7",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-30T00:26:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c1ece81_8ec4b068",
       "range": {
         "startLine": 280,
         "startChar": 31,
@@ -100,6 +190,30 @@
       "writtenOn": "2023-08-29T07:43:26Z",
       "side": 1,
       "message": "```suggestion\n    // As for methods, only the standard global functions are available, see:\n```",
+      "range": {
+        "startLine": 290,
+        "startChar": 32,
+        "endLine": 290,
+        "endChar": 40
+      },
+      "revId": "fe332489e61c550832fea8fe58b9bd6da1472715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f09e1f_7d587d97",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-30T00:26:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26357c59_85923dc2",
       "range": {
         "startLine": 290,
         "startChar": 32,
