@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58702906_5f6514d3",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-30T23:39:03Z",
+      "side": 1,
+      "message": "nit: also mention the build id and the id returned by RunTask?\n\nE.g. \n\nfmt.Sprintf(\"Build %d has associated with task %v, different from RunTask response %v\", bld.ID, infra.Proto.Backend.Task.Id, taskResp.Task.Id.Id)",
+      "range": {
+        "startLine": 393,
+        "startChar": 49,
+        "endLine": 393,
+        "endChar": 125
+      },
+      "revId": "703cdbd16fa1d0efe15bc9638b0544e3a4203a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804ea5ba_4302eca9",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-30T23:39:03Z",
+      "side": 1,
+      "message": "This is an acceptable case, so just return nil?",
+      "range": {
+        "startLine": 397,
+        "startChar": 3,
+        "endLine": 397,
+        "endChar": 114
+      },
+      "revId": "703cdbd16fa1d0efe15bc9638b0544e3a4203a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
