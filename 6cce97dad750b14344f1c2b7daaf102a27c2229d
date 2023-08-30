@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de19c935_7f02db22",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-30T19:53:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a21d24bc_c79a0276",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "6cce97dad750b14344f1c2b7daaf102a27c2229d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb6cd639_eca8c841",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-28T16:46:22Z",
       "side": 1,
       "message": "L231 seems unnecessary; please remove",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 4
+      },
+      "revId": "6cce97dad750b14344f1c2b7daaf102a27c2229d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b03a5c_1c59694d",
+        "filename": "cv/internal/run/impl/handler/start_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-30T19:53:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb6cd639_eca8c841",
       "range": {
         "startLine": 230,
         "startChar": 0,
