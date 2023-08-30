@@ -16,6 +16,24 @@
       "message": "Can we delete this function? Is this function still used anywhere?",
       "revId": "171284d45e834e05833a5944763fba696903a70a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ccf246_d84d2e55",
+        "filename": "bisection/server/bot_updates.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-30T04:16:09Z",
+      "side": 0,
+      "message": "Good spot. Done.",
+      "parentUuid": "269763b9_2b979a72",
+      "revId": "171284d45e834e05833a5944763fba696903a70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
