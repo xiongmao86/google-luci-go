@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5c8d82_4d6cad39",
+        "filename": "cv/internal/run/impl/handler/parentruncompleted_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-30T22:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09f7c2f3_df2ef5f2",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 53
+      },
+      "revId": "5618ead534812d6f6e7bbfc162de4113c20ccac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9876325e_a674bdca",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-30T22:04:25Z",
       "side": 1,
       "message": "Unnecessary empty line (L166)",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 36
+      },
+      "revId": "5618ead534812d6f6e7bbfc162de4113c20ccac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628e9988_0a7e8b24",
+        "filename": "cv/internal/run/impl/handler/parentruncompleted_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-30T22:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9876325e_a674bdca",
       "range": {
         "startLine": 165,
         "startChar": 0,
