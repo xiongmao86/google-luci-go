@@ -57,6 +57,24 @@
       "parentUuid": "500db0b1_61370fe1",
       "revId": "5f747fff02228d31895cb697f443cf4984050928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ed7c5e_057a94ef",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-30T18:23:33Z",
+      "side": 1,
+      "message": "For the swarming migration: I could populate the corresponding backend target based on swarming host and add that to this list, and also modify the validation logic. So again that could happen in background without user actions. I don\u0027t see how would this affect our original plan.\n\nFor the backend switch, I\u0027ve thought about the use case you mentioned. But in practice, I think it\u0027s highly unlikely that a project decides to switch the backend in one-off, intead it should be a experiment controlled transition. And even when they actually decide to do one off switch, it\u0027ll only affect the cron job, so I think the impact should be minimal.",
+      "parentUuid": "8157b396_c131d576",
+      "revId": "5f747fff02228d31895cb697f443cf4984050928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
