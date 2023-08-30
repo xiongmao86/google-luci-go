@@ -284,12 +284,12 @@ func processNthSectionUpdate(c context.Context, req *pb.UpdateAnalysisProgressRe
 		return nsa, nil
 	}
 
-	shouldRun, commit, err := findNextNthSectionCommitToRun(c, snapshot)
+	commit, err := snapshot.FindNextSingleCommitToRun()
 	if err != nil {
 		// Perhaps not found here?
 		return nsa, errors.Annotate(err, "findNextNthSectionCommitToRun").Err()
 	}
-	if !shouldRun {
+	if commit == "" {
 		// We don't have more run to wait -> we've failed to find the suspect
 		if snapshot.NumInProgress == 0 {
 			return nsa, updateNthSectionModelNotFound(c, nsa)
