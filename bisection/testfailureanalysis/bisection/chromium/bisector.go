@@ -62,7 +62,7 @@ func (b *Bisector) TriggerRerun(ctx context.Context, tfa *model.TestFailureAnaly
 		return nil, errors.Annotate(err, "get test rerun builder").Err()
 	}
 
-	extraProperties := getExtraProperties(ctx, tfa, tfs)
+	extraProperties := GetExtraProperties(ctx, tfa, tfs)
 
 	options := &rerun.TriggerOptions{
 		Builder:         builder,
@@ -80,15 +80,14 @@ func (b *Bisector) TriggerRerun(ctx context.Context, tfa *model.TestFailureAnaly
 	return build, nil
 }
 
-func getExtraProperties(ctx context.Context, tfa *model.TestFailureAnalysis, tfs []*model.TestFailure) map[string]any {
+func GetExtraProperties(ctx context.Context, tfa *model.TestFailureAnalysis, tfs []*model.TestFailure) map[string]any {
 	// This may change depending on what the recipe needs.
 	var testsToRun []map[string]string
 	for _, tf := range tfs {
 		testsToRun = append(testsToRun, map[string]string{
-			"test_suite":   tf.TestSuiteName,
-			"test_name":    tf.TestName,
-			"test_id":      tf.TestID,
-			"variant_hash": tf.VariantHash,
+			"test_suite": tf.TestSuiteName,
+			"test_name":  tf.TestName,
+			"test_id":    tf.TestID,
 		})
 	}
 	return map[string]any{
