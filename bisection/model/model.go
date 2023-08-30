@@ -265,7 +265,7 @@ type Suspect struct {
 	Type SuspectType `gae:"type"`
 
 	// Key to the CompileFailureHeuristicAnalysis or CompileFailureNthSectionAnalysis
-	// that results in this suspect
+	// or TestNthSectionAnalysis that results in this suspect
 	ParentAnalysis *datastore.Key `gae:"$parent"`
 
 	// The commit of the suspect

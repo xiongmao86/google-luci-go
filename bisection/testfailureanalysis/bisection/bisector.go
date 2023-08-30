@@ -203,7 +203,7 @@ func Run(ctx context.Context, analysisID int64, luciAnalysis analysis.AnalysisCl
 		if err != nil {
 			return errors.Annotate(err, "trigger rerun for commit %s", commitHash).Err()
 		}
-		err = createTestRerunModel(ctx, tfa, nsa, tfs, build)
+		_, err = CreateTestRerunModel(ctx, tfa, datastore.KeyForObj(ctx, nsa), tfs, build)
 		if err != nil {
 			return errors.Annotate(err, "create test rerun model for build %d", build.GetId()).Err()
 		}
@@ -211,10 +211,10 @@ func Run(ctx context.Context, analysisID int64, luciAnalysis analysis.AnalysisCl
 	return nil
 }
 
-func createTestRerunModel(ctx context.Context, tfa *model.TestFailureAnalysis, nsa *model.TestNthSectionAnalysis, tfs []*model.TestFailure, build *bbpb.Build) error {
+func CreateTestRerunModel(ctx context.Context, tfa *model.TestFailureAnalysis, nthSectionKey *datastore.Key, tfs []*model.TestFailure, build *bbpb.Build) (*model.TestSingleRerun, error) {
 	dimensions, err := buildbucket.GetBuildTaskDimension(ctx, build.GetId())
 	if err != nil {
-		return errors.Annotate(err, "get build task dimension bbid %v", build.GetId()).Err()
+		return nil, errors.Annotate(err, "get build task dimension bbid %v", build.GetId()).Err()
 	}
 
 	rerun := &model.TestSingleRerun{
@@ -238,12 +238,15 @@ func createTestRerunModel(ctx context.Context, tfa *model.TestFailureAnalysis, n
 		},
 		Type:                  model.RerunBuildType_NthSection,
 		AnalysisKey:           datastore.KeyForObj(ctx, tfa),
-		NthSectionAnalysisKey: datastore.KeyForObj(ctx, nsa),
+		NthSectionAnalysisKey: nthSectionKey,
 		Status:                pb.RerunStatus_RERUN_STATUS_IN_PROGRESS,
 		Dimensions:            dimensions,
 		Priority:              tfa.Priority,
 	}
-	return datastore.Put(ctx, rerun)
+	if err := datastore.Put(ctx, rerun); err != nil {
+		return nil, err
+	}
+	return rerun, nil
 }
 
 func CreateSnapshot(ctx context.Context, nsa *model.TestNthSectionAnalysis) (*nthsectionsnapshot.Snapshot, error) {
