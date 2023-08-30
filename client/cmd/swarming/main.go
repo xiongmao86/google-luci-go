@@ -16,15 +16,11 @@
 // +build !copybara
 
 // Package main is a client to a Swarming server.
-//
-// The reference server python implementation documentation can be found at
-// https://github.com/luci/luci-py/tree/master/appengine/swarming/doc
 package main
 
 import (
 	"context"
 	"flag"
-	"log"
 	"net/http"
 	"os"
 
@@ -34,9 +30,13 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/client/casclient"
-	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl"
 	"go.chromium.org/luci/client/versioncli"
+	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging/gologger"
+
+	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl"
+	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl/swarming"
 
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
@@ -74,13 +74,20 @@ func (af *authFlags) NewRBEClient(ctx context.Context, addr string, instance str
 	return casclient.NewLegacy(ctx, addr, instance, *af.parsedOpts, true)
 }
 
-func getApplication() *subcommands.DefaultApplication {
+func getApplication() *cli.Application {
 	authOpts := chromeinfra.DefaultAuthOptions()
 	af := &authFlags{defaultOpts: authOpts}
 
-	return &subcommands.DefaultApplication{
+	return &cli.Application{
 		Name:  "swarming",
 		Title: "Client tool to access a swarming server.",
+
+		// Note: this decouples logging implementation from subcommands
+		// implementation. Useful when reusing subcommands in g3.
+		Context: func(ctx context.Context) context.Context {
+			return gologger.StdConfig.Use(ctx)
+		},
+
 		// Keep in alphabetical order of their name.
 		Commands: []*subcommands.Command{
 			subcommands.Section("task related commands\n"),
@@ -105,16 +112,21 @@ func getApplication() *subcommands.DefaultApplication {
 		},
 
 		EnvVars: map[string]subcommands.EnvVarDefinition{
-			swarmingimpl.TaskIDEnvVar: {
+			swarming.ServerEnvVar: {
+				ShortDesc: "Swarming server to use by default.",
+			},
+			swarming.TaskIDEnvVar: {
 				Advanced: true,
-				ShortDesc: ("Used when processing new triggered tasks. Is used as the " +
-					"parent task ID for the newly triggered tasks."),
+				ShortDesc: "Populated when running withing a task with ID of that task. " +
+					"Will be used as `parent_task_id` field in spawned Swarming tasks.",
+			},
+			swarming.UserEnvVar: {
+				ShortDesc: "Will be used as `user` field in spawned Swarming tasks.",
 			},
 		},
 	}
 }
 
 func main() {
-	log.SetFlags(log.Lmicroseconds | log.Lshortfile)
 	os.Exit(subcommands.Run(getApplication(), nil))
 }
