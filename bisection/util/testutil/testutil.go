@@ -264,9 +264,9 @@ func CreateTestSingleRerun(ctx context.Context, option *TestSingleRerunCreationO
 }
 
 type TestNthSectionAnalysisCreationOption struct {
-	ID             int64
-	ParentAnalysis *datastore.Key
-	BlameList      *pb.BlameList
+	ID                int64
+	ParentAnalysisKey *datastore.Key
+	BlameList         *pb.BlameList
 }
 
 func CreateTestNthSectionAnalysis(ctx context.Context, option *TestNthSectionAnalysisCreationOption) *model.TestNthSectionAnalysis {
@@ -278,7 +278,7 @@ func CreateTestNthSectionAnalysis(ctx context.Context, option *TestNthSectionAna
 		if option.ID != 0 {
 			id = option.ID
 		}
-		parentAnalysis = option.ParentAnalysis
+		parentAnalysis = option.ParentAnalysisKey
 		blameList = option.BlameList
 	}
 	nsa := &model.TestNthSectionAnalysis{
