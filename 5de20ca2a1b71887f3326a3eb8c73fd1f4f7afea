@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "5de20ca2a1b71887f3326a3eb8c73fd1f4f7afea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e619ac_79ed90f2",
+        "filename": "led/job/edit_buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-30T14:31:13Z",
+      "side": 1,
+      "message": "I guess this is a golang question, but by setting this to `\u003d er`, does that mean if `er` is altered after assignment (like you have below) then the value of `bbe.bb.BbagentArgs.Build.Infra.Buildbucket.ExperimentReasons` changes as well? Or should it be `bbe.bb.BbagentArgs.Build.Infra.Buildbucket.ExperimentReasons \u003d \u0026er`?\n\nI see the test case expects this behavior, but just confirming.",
+      "range": {
+        "startLine": 468,
+        "startChar": 3,
+        "endLine": 468,
+        "endChar": 68
+      },
+      "revId": "5de20ca2a1b71887f3326a3eb8c73fd1f4f7afea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
