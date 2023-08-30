@@ -68,6 +68,13 @@ func testBBJob(v2Build bool) *Definition {
 						buildbucket.ExperimentBBAgentDownloadCipd,
 					},
 				},
+				Infra: &bbpb.BuildInfra{
+					Buildbucket: &bbpb.BuildInfra_Buildbucket{
+						ExperimentReasons: map[string]bbpb.BuildInfra_Buildbucket_ExperimentReason{
+							buildbucket.ExperimentBBAgentDownloadCipd: bbpb.BuildInfra_Buildbucket_EXPERIMENT_REASON_GLOBAL_DEFAULT,
+						},
+					},
+				},
 			},
 		}
 		jd.GetBuildbucket().LegacyKitchen = false

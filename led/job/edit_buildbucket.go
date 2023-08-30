@@ -457,12 +457,23 @@ func (bbe *buildbucketEditor) Experimental(isExperimental bool) {
 
 func (bbe *buildbucketEditor) Experiments(exps map[string]bool) {
 	bbe.tweak(func() error {
+		if len(exps) == 0 {
+			return nil
+		}
+
+		er := bbe.bb.BbagentArgs.Build.Infra.Buildbucket.ExperimentReasons
+		if er == nil {
+			er = make(map[string]bbpb.BuildInfra_Buildbucket_ExperimentReason)
+			bbe.bb.BbagentArgs.Build.Infra.Buildbucket.ExperimentReasons = er
+		}
 		enabled := stringset.NewFromSlice(bbe.bb.BbagentArgs.Build.Input.Experiments...)
 		for k, v := range exps {
 			if v {
 				enabled.Add(k)
+				er[k] = bbpb.BuildInfra_Buildbucket_EXPERIMENT_REASON_REQUESTED
 			} else {
 				enabled.Del(k)
+				delete(er, k)
 			}
 		}
 		bbe.bb.BbagentArgs.Build.Input.Experiments = enabled.ToSortedSlice()
