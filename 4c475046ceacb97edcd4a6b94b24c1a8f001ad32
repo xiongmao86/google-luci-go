@@ -46,6 +46,30 @@
       },
       "revId": "4c475046ceacb97edcd4a6b94b24c1a8f001ad32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8dae0d_7ad811a1",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-08-30T06:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78fa985c_3c4c0d32",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "4c475046ceacb97edcd4a6b94b24c1a8f001ad32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
