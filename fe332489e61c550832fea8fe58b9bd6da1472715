@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdf8d4c_eeaa9462",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-30T00:42:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0e82a2b2_b2e1ffe7",
+      "range": {
+        "startLine": 185,
+        "startChar": 7,
+        "endLine": 185,
+        "endChar": 14
+      },
+      "revId": "fe332489e61c550832fea8fe58b9bd6da1472715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c1ece81_8ec4b068",
