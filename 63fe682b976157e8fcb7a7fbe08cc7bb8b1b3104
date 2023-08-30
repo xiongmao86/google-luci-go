@@ -22,6 +22,30 @@
       },
       "revId": "63fe682b976157e8fcb7a7fbe08cc7bb8b1b3104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c96c730_f53dd2ef",
+        "filename": "cv/internal/tryjob/execute/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1527232
+      },
+      "writtenOn": "2023-08-30T20:52:14Z",
+      "side": 1,
+      "message": "That makes sense to me as well. I initially took a look at the \"text/template\" package but was unsure if we\u0027d be okay replacing the failureReason field. I\u0027ll go ahead and modify this CL with the new proposed approach and will resolve this comment once done.",
+      "parentUuid": "b19c8ceb_e6370cce",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 39
+      },
+      "revId": "63fe682b976157e8fcb7a7fbe08cc7bb8b1b3104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
