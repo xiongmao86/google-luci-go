@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae209a5_11bb729c",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-30T01:56:16Z",
+      "side": 1,
+      "message": "nit: can be changed to something like `when generating builder configs by lucicfg` to make it more clear.",
+      "range": {
+        "startLine": 608,
+        "startChar": 41,
+        "endLine": 608,
+        "endChar": 59
+      },
+      "revId": "5f747fff02228d31895cb697f443cf4984050928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500db0b1_61370fe1",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-30T01:56:16Z",
+      "side": 1,
+      "message": "I remember the migration plan to taskbackend was discussed before. One approach was mentioned is that BB will make some hacks to send to taskbackend, so that we don\u0027t need to explicitly changes **ALL** users\u0027 configs one by one to add `backend_alt` or `backend`, before we can test taskbackend for them. The purpose is to **minimize** the times we need to change users configs during migration. I forgot what\u0027s the conclusion. \n\nBut after this CL, it seems it will not help to save one less change.",
+      "revId": "5f747fff02228d31895cb697f443cf4984050928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
