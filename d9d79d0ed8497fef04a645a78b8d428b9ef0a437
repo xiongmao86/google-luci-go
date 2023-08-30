@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d492b491_d3a62256",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-30T08:15:58Z",
+      "side": 1,
+      "message": "Can we just pass in `rerun.NthSectionAnalysisKey` here, so that we can get NthSectionAnalysis by key instead of query it by testFailureAnalysis.id,",
+      "revId": "d9d79d0ed8497fef04a645a78b8d428b9ef0a437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c91a07f_b19917f5",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-30T08:15:58Z",
+      "side": 1,
+      "message": "nits: remove this comment",
+      "revId": "d9d79d0ed8497fef04a645a78b8d428b9ef0a437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304acf77_0f517bad",
+        "filename": "bisection/testfailureanalysis/status_updater.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-30T08:15:58Z",
+      "side": 1,
+      "message": "I am not sure I understand the second case here. What do you mean by \"we failed to verify\" and \"that culprit was verified before\"?\n\nI am also not sure about the checks below on `hasUnfinishedReruns` and `hasUnderVerificationSuspect`. \nMy understanding is that we can just update the status to pb.AnalysisStatus_SUSPECTFOUND and pb.AnalysisRunStatus_STARTED here without checking them. \nBecause if we have no suspect under verification, we want to update to status to `AnalysisStatus_FOUND` when we receive the rerun result from the culprit verification rerun.",
+      "revId": "d9d79d0ed8497fef04a645a78b8d428b9ef0a437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563d759c_c27216d1",
+        "filename": "bisection/testfailureanalysis/status_updater.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-30T08:15:58Z",
+      "side": 1,
+      "message": "should this be: ` (...|| suspect.VerificationStatus \u003d\u003d model.SuspectVerificationStatus_UnderVerification)`?",
+      "revId": "d9d79d0ed8497fef04a645a78b8d428b9ef0a437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

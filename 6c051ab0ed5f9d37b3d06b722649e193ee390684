@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358ba938_a9bf8e80",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-30T08:15:58Z",
+      "side": 1,
+      "message": "nits: `gae:\"verified_culprit_key\"`",
+      "revId": "6c051ab0ed5f9d37b3d06b722649e193ee390684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
