@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "269763b9_2b979a72",
+        "filename": "bisection/server/bot_updates.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-30T03:51:14Z",
+      "side": 0,
+      "message": "Can we delete this function? Is this function still used anywhere?",
+      "revId": "171284d45e834e05833a5944763fba696903a70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

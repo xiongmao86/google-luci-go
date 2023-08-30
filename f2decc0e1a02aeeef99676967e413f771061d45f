@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8d9d90_a578a892",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-30T03:51:14Z",
+      "side": 1,
+      "message": "nits: maybe `gae:\"parent_analysis_key\"`?",
+      "revId": "f2decc0e1a02aeeef99676967e413f771061d45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05802d69_e4e85f39",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-30T03:51:14Z",
+      "side": 1,
+      "message": "This is a bit weird. What about make the `analysisClient` an argument of the  `bisector.Prepare`?\nIn this way, we don\u0027t need to pass in the `analysisClient` here.",
+      "revId": "f2decc0e1a02aeeef99676967e413f771061d45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3019d9b6_9393b34d",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-30T03:51:14Z",
+      "side": 1,
+      "message": "I think `saveSuspectAndUpdateNthSection` better describes the behavior of the function.",
+      "revId": "f2decc0e1a02aeeef99676967e413f771061d45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7000ca_75a34edb",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-30T03:51:14Z",
+      "side": 1,
+      "message": "Where will this `analysisType` be used?",
+      "revId": "f2decc0e1a02aeeef99676967e413f771061d45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
