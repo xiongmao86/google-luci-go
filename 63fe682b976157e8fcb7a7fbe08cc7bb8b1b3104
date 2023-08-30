@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19c8ceb_e6370cce",
+        "filename": "cv/internal/tryjob/execute/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-30T19:35:11Z",
+      "side": 1,
+      "message": "I\u0027m wondering if using golang [template package](https://pkg.go.dev/text/template) would save us from having to pass an addition enum. To illustrate:\n\nHere, we will write the template text. I\u0027d also recommend we create a new field like `failureReasonTmpl` to replace the existing `failureReason` field\n```\n  sb.WriteString(\". Summary{{if .IsGerritCL}} {{.GerritChecksTabMDLink}}{{end}}:\")\n```\n\nIn `cv/internal/run/impl/handler/tryjobs.go`, you can define something like \n\n```\nif run.IsEnded(runStatus) {\n  runCLs, err :\u003d LoadCLs(ctx, rs.ID, rs.CLs)\n  if err !\u003d nil {\n    return nil, err\n  }\n  for _, cl :\u003d range cls {\n    var meta reviewInputMeta\n    if msg !\u003d \"\" \u0026\u0026 attentionReason !\u003d \"\" {\n      whoms :\u003d rs.Mode.GerritNotifyTargets()\n      var msgBuilder strings.Builder\n      template.New(\"blahblah\").Parse(msgTml).Execute(msgBuilder,tmplInfo{cl:cl})\n      metas[cl.ID] \u003d reviewInputMeta{\n       message:       msgBuilder.String()\n       notify:         whoms,\n       addToAttention: whoms,\n       reason:         attentionReason,\n      }\n    }\n    scheduleTriggersReset(ctx, rs, metas, runStatus)\n\n}\n\n\ntype tmplInfo{\n  cl *run.RunCL\n}\n\nfunc (ti tmplInfo) IsGerritCL() bool {\n  return cl.Detail.GetGerrit() !\u003d nil \n}\n\nfunc (ti tmplInfo) GerritChecksTabMDLink() bool {\n  return fmt.Sprintf(\"([view all results](%s?checksPatchset\u003d%d\u0026tab\u003dchecks))\", gerritURL, patchset)\n}\n```\n\nWDYT? using %s (i.e your current approach) would defintely work, but I\u0027m also afraid it may break when ppl accidentally added another %s, or introduced another %s so we need to be extra careful on formatting order. Using template package would be far more deterministic.",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 39
+      },
+      "revId": "63fe682b976157e8fcb7a7fbe08cc7bb8b1b3104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
