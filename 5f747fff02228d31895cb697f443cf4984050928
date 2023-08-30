@@ -75,6 +75,24 @@
       "parentUuid": "8157b396_c131d576",
       "revId": "5f747fff02228d31895cb697f443cf4984050928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dffd5db_30c84e19",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-30T18:25:15Z",
+      "side": 1,
+      "message": "With that being said, I like the distinct query solution. So I\u0027ll switch to that. Thanks!",
+      "parentUuid": "24ed7c5e_057a94ef",
+      "revId": "5f747fff02228d31895cb697f443cf4984050928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
