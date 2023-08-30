@@ -39,6 +39,24 @@
       "message": "I remember the migration plan to taskbackend was discussed before. One approach was mentioned is that BB will make some hacks to send to taskbackend, so that we don\u0027t need to explicitly changes **ALL** users\u0027 configs one by one to add `backend_alt` or `backend`, before we can test taskbackend for them. The purpose is to **minimize** the times we need to change users configs during migration. I forgot what\u0027s the conclusion. \n\nBut after this CL, it seems it will not help to save one less change.",
       "revId": "5f747fff02228d31895cb697f443cf4984050928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8157b396_c131d576",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-30T02:58:18Z",
+      "side": 1,
+      "message": "It just came to my mind. There is another potential issue for this CL. Let\u0027s say if the backend in a builder config is changed to another target or the entire builder is deleted (and the deleted builder use a unique backend target), then that backend_target will be removed from the `backend_targets` list. If there are still some remaining builds running on the previous backend_target, BB BatchSync flow won\u0027t be able to detect them. These cases are rare but still possible. \n\nI\u0027d suggest instead of populating them in proto, an alternative solution is to make an extra Datastore query by using `Distinct` on `Build.BackendTarget` for a given project to get the unique backend_targets values. That will be more accurate.",
+      "parentUuid": "500db0b1_61370fe1",
+      "revId": "5f747fff02228d31895cb697f443cf4984050928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
