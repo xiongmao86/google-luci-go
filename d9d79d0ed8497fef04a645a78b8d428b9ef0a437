@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42984793_0e0e8a40",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:30:20Z",
+      "side": 1,
+      "message": "I think I overthought too much when I wrote RecomputeAnalysisStatus function.\n\nIt took the idea from compile failure, when we have both heuristic and nthsection analysis so the exact status of the main analysis is sometimes hard to know.\n\nFor test failure, we don\u0027t have heuristic analysis, so we can just save the exact status.\n\nWill update.",
+      "parentUuid": "d492b491_d3a62256",
+      "revId": "d9d79d0ed8497fef04a645a78b8d428b9ef0a437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c91a07f_b19917f5",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-30T08:15:58Z",
       "side": 1,
       "message": "nits: remove this comment",
+      "revId": "d9d79d0ed8497fef04a645a78b8d428b9ef0a437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4e3220_275b8144",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c91a07f_b19917f5",
       "revId": "d9d79d0ed8497fef04a645a78b8d428b9ef0a437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f872e9c4_a280aa4e",
+        "filename": "bisection/testfailureanalysis/status_updater.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:30:20Z",
+      "side": 1,
+      "message": "I was intending to use this function elsewhere too, hence the complicated logic.\n\nBut I think it\u0027s clearer to set the status directly instead of using this function.",
+      "parentUuid": "304acf77_0f517bad",
+      "revId": "d9d79d0ed8497fef04a645a78b8d428b9ef0a437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "563d759c_c27216d1",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-08-30T08:15:58Z",
       "side": 1,
       "message": "should this be: ` (...|| suspect.VerificationStatus \u003d\u003d model.SuspectVerificationStatus_UnderVerification)`?",
+      "revId": "d9d79d0ed8497fef04a645a78b8d428b9ef0a437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be89737_31b488a2",
+        "filename": "bisection/testfailureanalysis/status_updater.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:30:20Z",
+      "side": 1,
+      "message": "Removed this. I think it\u0027s clearer to update by the exact status.",
+      "parentUuid": "563d759c_c27216d1",
       "revId": "d9d79d0ed8497fef04a645a78b8d428b9ef0a437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

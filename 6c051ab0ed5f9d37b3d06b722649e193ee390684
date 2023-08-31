@@ -16,6 +16,24 @@
       "message": "nits: `gae:\"verified_culprit_key\"`",
       "revId": "6c051ab0ed5f9d37b3d06b722649e193ee390684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2d68bf_4d93f85d",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "358ba938_a9bf8e80",
+      "revId": "6c051ab0ed5f9d37b3d06b722649e193ee390684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
