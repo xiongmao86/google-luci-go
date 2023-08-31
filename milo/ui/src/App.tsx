@@ -66,6 +66,7 @@ import { LoginPage } from './pages/login_page';
 import { NotFoundPage } from './pages/not_found_page';
 import { searchRedirectionLoader } from './pages/search';
 import { BuilderSearch } from './pages/search/builder_search';
+import { ProjectSearch } from './pages/search/project_search';
 import { TestSearch } from './pages/search/test_search/test_search';
 import { ServerPage } from './pages/server_page';
 import { TestHistoryPage } from './pages/test_history_page/test_history_page';
@@ -197,6 +198,7 @@ export function App({ initOpts }: AppProps) {
             { path: 'login', element: <LoginPage /> },
             { path: 'search', loader: searchRedirectionLoader },
             { path: 'builder-search', element: <BuilderSearch /> },
+            { path: '', element: <ProjectSearch /> },
             {
               path: 'p/:project/test-search',
               element: <TestSearch />,

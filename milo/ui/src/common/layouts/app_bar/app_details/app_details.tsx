@@ -18,6 +18,7 @@ import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+import { Link as RouterLink } from 'react-router-dom';
 
 import {
   useSelectedPage,
@@ -64,7 +65,8 @@ export const AppDetails = ({ open, handleSidebarChanged }: Props) => {
         <Link
           underline="none"
           variant="h6"
-          href="/"
+          href="/ui/"
+          component={RouterLink}
           sx={{ pr: 2, color: 'inherit' }}
         >
           LUCI
