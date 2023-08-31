@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db70e876_bba4d755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-31T01:12:07Z",
+      "side": 1,
+      "message": "FYI - this is schema incompatible with what is in dev, so I will delete the tables after this CL lands.",
+      "revId": "b8381ff8d4aa9ff60a2c32a4a3c58e1ac5430c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
