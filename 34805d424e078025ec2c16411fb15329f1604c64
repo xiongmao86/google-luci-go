@@ -16,6 +16,24 @@
       "message": "I think we still want the variant_hash, no?\n\nI am not sure if test_id alone is enough for identifying the tests (may be it is).\nWill there be a scenario when 2 tests with the same test id but different variant_hash being run?",
       "revId": "34805d424e078025ec2c16411fb15329f1604c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44781e6d_96ec6f2b",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-31T04:23:26Z",
+      "side": 0,
+      "message": "We only need `test_suite` and `test_name` to run the test, and for fetching the result the `test_id` is used to query test results in each test suite\u0027s invocations. \n\nI agree it is possible that 2 tests with the same test id and test suite but different variant_hash being run, and with the current recipe we will return test results for both of them. I prefer to filter the unwanted test variant in the app side after receiving the results. \nI am also not sure how to only run selected test variant in a test suite.",
+      "parentUuid": "5a0a762c_162f2cb7",
+      "revId": "34805d424e078025ec2c16411fb15329f1604c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
