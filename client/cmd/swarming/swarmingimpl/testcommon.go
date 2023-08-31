@@ -21,6 +21,7 @@ import (
 
 	rbeclient "github.com/bazelbuild/remote-apis-sdks/go/pkg/client"
 
+	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl/base"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
@@ -98,7 +99,7 @@ func (s testService) ListBotTasks(ctx context.Context, botID string, limit int32
 	return s.listBotTasks(ctx, botID, limit, start, state)
 }
 
-var _ AuthFlags = (*testAuthFlags)(nil)
+var _ base.AuthFlags = (*testAuthFlags)(nil)
 
 type testAuthFlags struct{}
 
