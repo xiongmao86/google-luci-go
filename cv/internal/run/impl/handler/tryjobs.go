@@ -15,9 +15,11 @@
 package handler
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"sort"
+	"text/template"
 	"time"
 
 	"google.golang.org/protobuf/proto"
@@ -39,6 +41,24 @@ const (
 	// can process.
 	maxTryjobExecutorDuration = 8 * time.Minute
 )
+
+var (
+	LoadCLs = run.LoadRunCLs
+)
+
+type tmplInfo struct {
+	cl *run.RunCL
+}
+
+func (ti tmplInfo) IsGerritCL() bool {
+	return ti.cl.Detail.GetGerrit() != nil
+}
+
+func (ti tmplInfo) GerritChecksTabMDLink() string {
+	patchset := ti.cl.Detail.Patchset
+	gerritURL := ti.cl.ExternalID.MustURL()
+	return fmt.Sprintf("[(view all results)](%s?checksPatchset=%d&tab=checks)", gerritURL, patchset)
+}
 
 // OnTryjobsUpdated implements Handler interface.
 func (impl *Impl) OnTryjobsUpdated(ctx context.Context, rs *state.RunState, tryjobs common.TryjobIDs) (*Result, error) {
@@ -114,7 +134,7 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 				}
 			case executionStatus == tryjob.ExecutionState_FAILED:
 				runStatus = run.Status_FAILED
-				msg = "This CL has failed the run. Reason:\n\n" + es.FailureReason
+				msg = "This CL has failed the run. Reason:\n\n" + es.FailureReasonTmpl
 				attentionReason = "Tryjobs failed"
 			case executionStatus == tryjob.ExecutionState_RUNNING:
 				// Tryjobs are still running. No change to run status.
@@ -129,19 +149,35 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 	}
 
 	if run.IsEnded(runStatus) {
-		var meta reviewInputMeta
-		if msg != "" && attentionReason != "" {
-			whoms := rs.Mode.GerritNotifyTargets()
-			meta = reviewInputMeta{
-				message:        msg,
-				notify:         whoms,
-				addToAttention: whoms,
-				reason:         attentionReason,
-			}
+		cls, err := LoadCLs(ctx, rs.ID, rs.CLs)
+		if err != nil {
+			return nil, err
 		}
+
 		metas := make(map[common.CLID]reviewInputMeta, len(rs.CLs))
-		for _, cl := range rs.CLs {
-			metas[cl] = meta
+		var meta reviewInputMeta
+		for _, cl := range cls {
+			if msg != "" && attentionReason != "" {
+				whoms := rs.Mode.GerritNotifyTargets()
+				t, err := template.New("FailureReason").Parse(msg)
+				if err != nil {
+					metas[cl.ID] = reviewInputMeta{}
+				}
+
+				msgTmpl := bytes.Buffer{}
+				err = t.Execute(&msgTmpl, tmplInfo{cl: cl})
+				if err != nil {
+					metas[cl.ID] = reviewInputMeta{}
+				}
+
+				meta = reviewInputMeta{
+					message:        msgTmpl.String(),
+					notify:         whoms,
+					addToAttention: whoms,
+					reason:         attentionReason,
+				}
+			}
+			metas[cl.ID] = meta
 		}
 		scheduleTriggersReset(ctx, rs, metas, runStatus)
 	}
