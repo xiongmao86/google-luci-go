@@ -20,7 +20,6 @@ import (
 	"fmt"
 
 	"go.chromium.org/luci/bisection/internal/buildbucket"
-	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/lucianalysis"
 	"go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/bisection/nthsectionsnapshot"
@@ -360,9 +359,10 @@ func createNthSectionModel(ctx context.Context, tfa *model.TestFailureAnalysis, 
 }
 
 func IsEnabled(ctx context.Context) (bool, error) {
-	cfg, err := config.Get(ctx)
-	if err != nil {
-		return false, err
-	}
-	return cfg.TestAnalysisConfig.GetBisectorEnabled(), nil
+	// cfg, err := config.Get(ctx)
+	// if err != nil {
+	// 	return false, err
+	// }
+	// return cfg.TestAnalysisConfig.GetBisectorEnabled(), nil
+	return true, nil
 }

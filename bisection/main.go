@@ -21,6 +21,7 @@ import (
 	"flag"
 	"fmt"
 	"net/http"
+	"strconv"
 
 	"github.com/golang/protobuf/proto"
 	// Store auth sessions in the datastore.
@@ -34,6 +35,7 @@ import (
 	"go.chromium.org/luci/bisection/culpritverification"
 	"go.chromium.org/luci/bisection/frontend/handlers"
 	"go.chromium.org/luci/bisection/internal/config"
+	"go.chromium.org/luci/bisection/internal/lucianalysis"
 	"go.chromium.org/luci/bisection/metrics"
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/pubsub"
@@ -156,6 +158,24 @@ func main() {
 			return errors.Annotate(err, "register test failure bisector").Err()
 		}
 
+		srv.Routes.GET("/testfailurebisector/:analysisid", router.NewMiddlewareChain(), func(c *router.Context) {
+			analysisID, _ := strconv.Atoi(c.Params.ByName("analysisid"))
+			ac, err := lucianalysis.NewClient(c.Request.Context(), "luci-bisection-dev", "luci-analysis-dev")
+			defer ac.Close()
+			if err != nil {
+				logging.Errorf(c.Request.Context(), "New client", err)
+				c.Writer.Write([]byte(err.Error()))
+				return
+			}
+
+			err = bisection.Run(c.Request.Context(), int64(analysisID), ac)
+			if err != nil {
+				logging.Errorf(c.Request.Context(), "Got error when running bisector: %v", err)
+				c.Writer.Write([]byte(err.Error()))
+				return
+			}
+			c.Writer.Write([]byte("Done"))
+		})
 		return nil
 	})
 }
