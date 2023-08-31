@@ -304,6 +304,12 @@ type triageResult struct {
 		events eventbox.Events
 		purges []*prjpb.PurgeCompleted
 	}
+	triggersCompleted struct {
+		events    eventbox.Events
+		succeeded []*prjpb.TriggersCompleted_OpResult
+		failed    []*prjpb.TriggersCompleted_OpResult
+		skipped   []*prjpb.TriggersCompleted_OpResult
+	}
 }
 
 func (tr *triageResult) triage(ctx context.Context, item eventbox.Event) {
@@ -335,6 +341,14 @@ func (tr *triageResult) triage(ctx context.Context, item eventbox.Event) {
 	case *prjpb.Event_PurgeCompleted:
 		tr.purgesCompleted.events = append(tr.purgesCompleted.events, item)
 		tr.purgesCompleted.purges = append(tr.purgesCompleted.purges, v.PurgeCompleted)
+	case *prjpb.Event_TriggersCompleted:
+		tr.triggersCompleted.events = append(tr.triggersCompleted.events, item)
+		tr.triggersCompleted.succeeded = append(
+			tr.triggersCompleted.succeeded, v.TriggersCompleted.GetSucceeded()...)
+		tr.triggersCompleted.failed = append(
+			tr.triggersCompleted.succeeded, v.TriggersCompleted.GetFailed()...)
+		tr.triggersCompleted.skipped = append(
+			tr.triggersCompleted.succeeded, v.TriggersCompleted.GetSkipped()...)
 	default:
 		panic(fmt.Errorf("unknown event: %T [id=%q]", e.GetEvent(), item.ID))
 	}
@@ -471,16 +485,17 @@ func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.
 		TransitionTo: s,
 	})
 
-	// Always call OnSome CLs have received CQ triggers, and should be removed from
-	// state.PB.TriggeringCLs, so that it unblocks processing further events,
-	// either it will result in a run created or enqueue another TriggerinCLs
-	// task if it still has deps without CQ votes that are not listed in
-	// state.PB.TriggeringCLs.
-	if s, se, err = proc.handler.OnPurgesCompleted(ctx, s, tr.purgesCompleted.purges); err != nil {
+	// OnTriggersCompleted may expire triggers even without incoming event.
+	s, se, err = proc.handler.OnTriggersCompleted(ctx, s,
+		tr.triggersCompleted.succeeded,
+		tr.triggersCompleted.failed,
+		tr.triggersCompleted.skipped,
+	)
+	if err != nil {
 		return nil, err
 	}
 	ret = append(ret, eventbox.Transition{
-		Events:       tr.purgesCompleted.events,
+		Events:       tr.triggersCompleted.events,
 		SideEffectFn: state.SideEffectFn(se),
 		TransitionTo: s,
 	})
