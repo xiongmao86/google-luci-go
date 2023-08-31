@@ -22,6 +22,30 @@
       },
       "revId": "0472972a605aaa1c12ba0743d9ec3a70a1bb545d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1f0b99_85e9b5d1",
+        "filename": "milo/rpc/list_projects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-31T03:40:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fd38d6c_948ff3aa",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "0472972a605aaa1c12ba0743d9ec3a70a1bb545d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
