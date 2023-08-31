@@ -42,37 +42,48 @@ import (
 	"go.chromium.org/luci/gae/service/info"
 )
 
-const (
-	taskClass = "culprit-verification"
-	queue     = "culprit-verification"
-)
+// CompileFailureTasks describes how to route compile failure culprit verification tasks.
+var CompileFailureTasks = tq.RegisterTaskClass(tq.TaskClass{
+	ID:        "culprit-verification",
+	Prototype: (*taskpb.CulpritVerificationTask)(nil),
+	Queue:     "culprit-verification",
+	Kind:      tq.NonTransactional,
+})
+
+// TestFailureTasks describes how to route test failure culprit verification tasks.
+var TestFailureTasks = tq.RegisterTaskClass(tq.TaskClass{
+	ID:        "test-failure-culprit-verification",
+	Prototype: (*taskpb.TestFailureCulpritVerificationTask)(nil),
+	Queue:     "test-failure-culprit-verification",
+	Kind:      tq.NonTransactional,
+})
 
 // RegisterTaskClass registers the task class for tq dispatcher
 func RegisterTaskClass() {
-	tq.RegisterTaskClass(tq.TaskClass{
-		ID:        taskClass,
-		Prototype: (*taskpb.CulpritVerificationTask)(nil),
-		Queue:     queue,
-		Kind:      tq.NonTransactional,
-		Handler: func(c context.Context, payload proto.Message) error {
-			task := payload.(*taskpb.CulpritVerificationTask)
-			analysisID := task.GetAnalysisId()
-			suspectID := task.GetSuspectId()
-			parentKey := task.GetParentKey()
-			logging.Infof(c, "Process CulpritVerificationTask with analysisID = %d suspectID = %d", analysisID, suspectID)
-			err := processCulpritVerificationTask(c, analysisID, suspectID, parentKey)
-			if err != nil {
-				err := errors.Annotate(err, "processCulpritVerificationTask analysisID=%d suspectID=%d", analysisID, suspectID).Err()
-				logging.Errorf(c, err.Error())
-				// If the error is transient, return err to retry
-				if transient.Tag.In(err) {
-					return err
-				}
-				return nil
-			}
-			return nil
-		},
+	CompileFailureTasks.AttachHandler(func(ctx context.Context, payload proto.Message) error {
+		task := payload.(*taskpb.CulpritVerificationTask)
+		analysisID := task.GetAnalysisId()
+		suspectID := task.GetSuspectId()
+		parentKey := task.GetParentKey()
+		return handleTQError(ctx, processCulpritVerificationTask(ctx, analysisID, suspectID, parentKey))
 	})
+	TestFailureTasks.AttachHandler(func(ctx context.Context, payload proto.Message) error {
+		task := payload.(*taskpb.TestFailureCulpritVerificationTask)
+		return handleTQError(ctx, processTestFailureTask(ctx, task))
+	})
+}
+
+func handleTQError(ctx context.Context, err error) error {
+	if err != nil {
+		err := errors.Annotate(err, "run culprit verification").Err()
+		logging.Errorf(ctx, err.Error())
+		// If the error is transient, return err to retry
+		if transient.Tag.In(err) {
+			return err
+		}
+		return nil
+	}
+	return nil
 }
 
 func processCulpritVerificationTask(c context.Context, analysisID int64, suspectID int64, parentKeyStr string) error {
@@ -171,7 +182,12 @@ func VerifySuspect(c context.Context, suspect *model.Suspect, failedBuildID int6
 
 	// TODO(nqmtuan): Pass in the project.
 	// For now, hardcode to "chromium", since we only support chromium for compile failure.
-	suspectBuild, parentBuild, err := VerifySuspectCommit(c, "chromium", suspect, failedBuildID, props, priority)
+	builder, err := util.GetCompileRerunBuilder("chromium")
+	if err != nil {
+		return errors.Annotate(err, "get compile rerun builder").Err()
+	}
+
+	suspectBuild, parentBuild, err := VerifySuspectCommit(c, builder, suspect, failedBuildID, props, priority)
 	if err != nil {
 		logging.Errorf(c, "Error triggering rerun for build %d: %s", failedBuildID, err)
 		return err
@@ -238,25 +254,13 @@ func hasNewTarget(c context.Context, failedFiles []string, changelog *model.Chan
 // Returns 2 builds:
 // - The 1st build is the rerun build for the commit
 // - The 2nd build is the rerun build for the parent commit
-func VerifySuspectCommit(c context.Context, project string, suspect *model.Suspect, failedBuildID int64, props map[string]any, priority int32) (*buildbucketpb.Build, *buildbucketpb.Build, error) {
+func VerifySuspectCommit(c context.Context, builder *buildbucketpb.BuilderID, suspect *model.Suspect, failedBuildID int64, props map[string]any, priority int32) (*buildbucketpb.Build, *buildbucketpb.Build, error) {
 	commit := &suspect.GitilesCommit
 
 	// Query Gitiles to get parent commit
-	repoUrl := gitiles.GetRepoUrl(c, commit)
-	p, err := gitiles.GetParentCommit(c, repoUrl, commit.Id)
+	parentCommit, err := getParentCommit(c, commit)
 	if err != nil {
-		return nil, nil, err
-	}
-	parentCommit := &buildbucketpb.GitilesCommit{
-		Host:    commit.Host,
-		Project: commit.Project,
-		Ref:     commit.Ref,
-		Id:      p,
-	}
-
-	builder, err := util.GetCompileRerunBuilder(project)
-	if err != nil {
-		return nil, nil, errors.Annotate(err, "get compile rerun builder").Err()
+		return nil, nil, errors.Annotate(err, "get parent commit for commit %s", commit.Id).Err()
 	}
 
 	options := &rerun.TriggerOptions{
@@ -362,4 +366,18 @@ func ShouldRunCulpritVerification(c context.Context) (bool, error) {
 		return false, err
 	}
 	return cfg.AnalysisConfig.CulpritVerificationEnabled, nil
+}
+
+func getParentCommit(ctx context.Context, commit *buildbucketpb.GitilesCommit) (*buildbucketpb.GitilesCommit, error) {
+	repoUrl := gitiles.GetRepoUrl(ctx, commit)
+	p, err := gitiles.GetParentCommit(ctx, repoUrl, commit.Id)
+	if err != nil {
+		return nil, err
+	}
+	return &buildbucketpb.GitilesCommit{
+		Host:    commit.Host,
+		Project: commit.Project,
+		Ref:     commit.Ref,
+		Id:      p,
+	}, nil
 }
