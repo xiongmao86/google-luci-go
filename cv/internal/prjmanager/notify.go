@@ -152,3 +152,12 @@ func (n *Notifier) sendWithoutDispatch(ctx context.Context, luciProject string, 
 	}
 	return eventbox.Emit(ctx, value, EventboxRecipient(ctx, luciProject))
 }
+
+// NotifyTriggersCompleted tells Project Manager CL trigger completion.
+func (n *Notifier) NotifyTriggersCompleted(ctx context.Context, luciProject string, completed *prjpb.TriggersCompleted) error {
+	return n.SendNow(ctx, luciProject, &prjpb.Event{
+		Event: &prjpb.Event_TriggersCompleted{
+			TriggersCompleted: completed,
+		},
+	})
+}

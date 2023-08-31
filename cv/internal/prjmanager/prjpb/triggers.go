@@ -26,7 +26,7 @@ import (
 // Once the deadline is exceeded, PM will will remove the task from PStat
 // to retriage the CL and see if it has to reschedule another TriggeringCL
 // for the CL (or its deps).
-const MaxTriggeringCLDuration = 10 * time.Minute
+const MaxTriggeringCLDuration = 8 * time.Minute
 
 // COWTriggeringCLs copy-on-write modifies TriggeringCLs.
 func (p *PState) COWTriggeringCLs(m func(*TriggeringCL) *TriggeringCL, toAdd []*TriggeringCL) ([]*TriggeringCL, bool) {
