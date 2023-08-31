@@ -64,7 +64,6 @@ func TestFormatCLError(t *testing.T) {
 				So(s, ShouldNotContainSubstring, "<no value>")
 				return s
 			}
-
 			Convey("Lacks owner email", func() {
 				reason.Kind = &changelist.CLError_OwnerLacksEmail{
 					OwnerLacksEmail: true,
@@ -199,6 +198,18 @@ func TestFormatCLError(t *testing.T) {
 				}
 				So(mustFormat(), ShouldContainSubstring, `previously completed a Run ("some/123-1-run") triggered by the same vote(s)`)
 			})
+			Convey("Votting deps failed", func() {
+				reason.Kind = &changelist.CLError_DepVotesFailed_{
+					DepVotesFailed: &changelist.CLError_DepVotesFailed{
+						Reasons: []string{"https://x-review.googlesource.com/c/101 - CV doesn't have a permission to vote on behalf of voter@example.org"},
+					},
+				}
+				So(mustFormat(), ShouldContainSubstring, text.Doc(`
+					failed to vote the CQ label in the following dependencies.
+					  * https://x-review.googlesource.com/c/101 - CV doesn't have a permission to vote on behalf of voter@example.org
+				`))
+			})
+
 		})
 	})
 }
