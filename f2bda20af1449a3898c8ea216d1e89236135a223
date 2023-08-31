@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ebe543b_b1c74867",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-31T01:28:26Z",
+      "side": 1,
+      "message": "Should we set the status of NthSectionAnalysis and testFailureAnalysis to AnalysisStatus_ERROR when this function returns error and no other unfinished reruns? This can be a separate CL,",
+      "revId": "f2bda20af1449a3898c8ea216d1e89236135a223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16b1954_80ab4b69",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-31T01:28:26Z",
+      "side": 1,
+      "message": "nits: errors.Annotate(err, \"update test failure analysis status\").Err()",
+      "revId": "f2bda20af1449a3898c8ea216d1e89236135a223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc91c01f_c62f9e0c",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-31T01:28:26Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "f2bda20af1449a3898c8ea216d1e89236135a223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b7bd9d3_974ba03c",
         "filename": "bisection/util/datastoreutil/suspect_queries.go",
         "patchSetId": 7
@@ -14,6 +65,24 @@
       "writtenOn": "2023-08-31T00:32:59Z",
       "side": 1,
       "message": "I\u0027ll leave it there because it may be useful for your culprit verification CL.",
+      "revId": "f2bda20af1449a3898c8ea216d1e89236135a223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20406154_af0e288b",
+        "filename": "bisection/util/datastoreutil/suspect_queries.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-08-31T01:28:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b7bd9d3_974ba03c",
       "revId": "f2bda20af1449a3898c8ea216d1e89236135a223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
