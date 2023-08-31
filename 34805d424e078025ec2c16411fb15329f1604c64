@@ -34,6 +34,24 @@
       "parentUuid": "5a0a762c_162f2cb7",
       "revId": "34805d424e078025ec2c16411fb15329f1604c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0adcb4_d8e9a8cc",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T06:38:45Z",
+      "side": 0,
+      "message": "As discussed, we probably need this",
+      "parentUuid": "44781e6d_96ec6f2b",
+      "revId": "34805d424e078025ec2c16411fb15329f1604c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
