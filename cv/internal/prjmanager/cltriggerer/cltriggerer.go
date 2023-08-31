@@ -18,27 +18,44 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/common/retry"
+	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/gerrit"
+	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/run"
 )
+
+var errOriginVote = errors.New("The origin CL no longer has CQ+2")
 
 // Triggerer triggers given CLs.
 type Triggerer struct {
 	pmNotifier *prjmanager.Notifier
+	gFactory   gerrit.Factory
 }
 
 // New creates a Triggerer.
-func New(n *prjmanager.Notifier) *Triggerer {
+func New(n *prjmanager.Notifier, gf gerrit.Factory) *Triggerer {
 	v := &Triggerer{
 		pmNotifier: n,
+		gFactory:   gf,
 	}
 	n.TasksBinding.TriggerProjectCL.AttachHandler(
 		func(ctx context.Context, payload proto.Message) error {
@@ -75,6 +92,188 @@ func (tr *Triggerer) Schedule(ctx context.Context, t *prjpb.TriggeringCLsTask) e
 
 // trigger triggers the CLs.
 func (tr *Triggerer) trigger(ctx context.Context, task *prjpb.TriggeringCLsTask) error {
-	// TODO: implement me
-	return nil
+	luciPrj := task.GetLuciProject()
+	tcls := task.GetTriggeringCls()
+	var err error
+	var nSuccess int
+	// This procesor retries on transient failures as many times as possible
+	// until the task deadline gets exceeded.
+	//
+	// After that, it will send a summary of the operation results to PM, and
+	// then return nil to clear the TQ message. The deadline should be long
+	// enough for this to process at least tens of triggering requests,
+	// during normal operations.
+	//
+	// If any request exceeds the deadline before this loop votes all the CLs,
+	// it's likely that this has 100 CLs, or there are huge backlogs, due to
+	// outages in Gerrit or CV. In any cases, it's a better option to
+	// 1. return nil to clear the TQ message.
+	// 2. notify PM with a list of the succeeded/failed/skipped requets so that
+	// 3. it can retriage the deps based on the up-to-date components.
+	for _, tcl := range tcls {
+		if err = tr.triggerCL(ctx, luciPrj, tcl); err != nil {
+			switch errors.Unwrap(err) {
+			case errOriginVote, context.DeadlineExceeded:
+				// Consider these as cancellation event, not failure event.
+				err = nil
+			}
+			break
+		}
+		nSuccess++
+	}
+
+	completed := &prjpb.TriggersCompleted{}
+	if nSuccess > 0 {
+		completed.Succeeded = make([]*prjpb.TriggersCompleted_OpResult, nSuccess)
+		for i := 0; i < nSuccess; i++ {
+			completed.Succeeded[i] = &prjpb.TriggersCompleted_OpResult{
+				OperationId: tcls[i].GetOperationId(),
+				OriginClid:  tcls[i].GetOriginClid(),
+			}
+		}
+	}
+	skippedAt := nSuccess
+	if err != nil {
+		skippedAt++
+		failedAt := nSuccess
+		reason := "CV failed to vote the CQ label"
+		if grpcutil.Code(err) == codes.PermissionDenied {
+			reason = fmt.Sprintf(
+				"CV doesn't have a permission to vote on behalf of %s",
+				tcls[nSuccess].GetTrigger().GetEmail(),
+			)
+		}
+		completed.Failed = append(completed.Failed, &prjpb.TriggersCompleted_OpResult{
+			OperationId: tcls[failedAt].GetOperationId(),
+			OriginClid:  tcls[failedAt].GetOriginClid(),
+			Reason:      reason,
+		})
+	}
+	if skippedAt < len(tcls) {
+		completed.Skipped = make([]*prjpb.TriggersCompleted_OpResult, 0, len(tcls)-skippedAt)
+		for i := skippedAt; i < len(tcls); i++ {
+			completed.Skipped = append(completed.Skipped, &prjpb.TriggersCompleted_OpResult{
+				OperationId: tcls[i].GetOperationId(),
+				OriginClid:  tcls[i].GetOriginClid(),
+			})
+		}
+	}
+	return tr.pmNotifier.NotifyTriggersCompleted(ctx, luciPrj, completed)
+}
+
+func (tr *Triggerer) triggerCL(ctx context.Context, luciPrj string, tcl *prjpb.TriggeringCL) error {
+	ctx = logging.SetFields(ctx, logging.Fields{"cl": tcl.GetClid()})
+	ctx, cancel := clock.WithDeadline(ctx, tcl.GetDeadline().AsTime())
+	defer cancel()
+
+	return retry.Retry(ctx, makeDSFetchRetryFactory(), func() error {
+		cl, orig, err := loadCLs(ctx, tcl)
+		if err != nil {
+			return err
+		}
+		// CL may have already have a CQ vote. For example, it could be voted
+		// manually before this task triggers the CL.
+		switch mode := findCQVote(cl); mode {
+		case "":
+		case string(run.FullRun):
+			logging.Debugf(ctx, "the CL is voted already; skip triggering")
+			return nil
+		default:
+			logging.Infof(ctx, "the CL is voted for %q; overriding", mode)
+		}
+		// Check the originating CL. Maybe, it's unvoted to stop the vote chain.
+		switch mode := findCQVote(orig); mode {
+		case string(run.FullRun):
+			// Happy path
+		case "":
+			logging.Infof(ctx, "the origin CL %d no longer has a CQ vote; stop voting", orig.ID)
+			return errOriginVote
+		default:
+			// The vote changed to Dry-run? This is considered as the vote
+			// cancellation.
+			logging.Infof(ctx, "the origin CL %d now has a CQ vote for %q; stop voting", mode)
+			return errOriginVote
+		}
+		gc, err := tr.gFactory.MakeClient(ctx, cl.Snapshot.GetGerrit().GetHost(), luciPrj)
+		if err != nil {
+			return errors.Annotate(err, "gFactory.MakeClient").Err()
+		}
+		req := makeSetReviewRequest(tcl, cl, orig)
+		return tr.gFactory.MakeMirrorIterator(ctx).RetryIfStale(func(opt grpc.CallOption) error {
+			_, err = gc.SetReview(ctx, req, opt)
+			switch grpcutil.Code(err) {
+			case codes.OK:
+				return nil
+			case codes.PermissionDenied:
+				// This is a permanent error which shouldn't be retried.
+				return err
+			case codes.NotFound:
+				// This is known to happen on new CLs or on recently created
+				// revisions.
+				return gerrit.ErrStaleData
+			default:
+				err = gerrit.UnhandledError(ctx, err, "Gerrit.SetReview")
+				return err
+			}
+		})
+	}, nil)
+}
+
+func findCQVote(cl *changelist.CL) string {
+	trs := trigger.Find(&trigger.FindInput{
+		ChangeInfo: cl.Snapshot.GetGerrit().GetInfo(),
+	})
+	if trs == nil {
+		return ""
+	}
+	return trs.CqVoteTrigger.GetMode()
+}
+
+func makeSetReviewRequest(tcl *prjpb.TriggeringCL, cl, orig *changelist.CL) *gerritpb.SetReviewRequest {
+	var msg string
+	if orig != nil {
+		msg = fmt.Sprintf("Triggered by %s", orig.ExternalID.MustURL())
+	}
+	return &gerritpb.SetReviewRequest{
+		Project:    cl.Snapshot.GetGerrit().GetInfo().GetProject(),
+		Number:     cl.Snapshot.GetGerrit().GetInfo().GetNumber(),
+		OnBehalfOf: tcl.GetTrigger().GetGerritAccountId(),
+		RevisionId: "current",
+		// The author will be notified by the run start message, anyways.
+		Notify: gerritpb.Notify_NOTIFY_NONE,
+		Labels: map[string]int32{
+			trigger.CQLabelName: trigger.CQVoteByMode(run.Mode(tcl.GetTrigger().GetMode())),
+		},
+		Message: msg,
+	}
+}
+func makeDSFetchRetryFactory() retry.Factory {
+	return transient.Only(func() retry.Iterator {
+		return &retry.ExponentialBackoff{
+			Limited: retry.Limited{
+				Delay:   100 * time.Millisecond,
+				Retries: -1, // unlimited
+			},
+			Multiplier: 2,
+			MaxDelay:   8 * time.Second,
+		}
+	})
+}
+
+func loadCLs(ctx context.Context, tcl *prjpb.TriggeringCL) (cl, orig *changelist.CL, err error) {
+	cls := []*changelist.CL{
+		{ID: common.CLID(tcl.GetClid())},
+		{ID: common.CLID(tcl.GetOriginClid())},
+	}
+	if tcl.GetOriginClid() == 0 {
+		cls = cls[0:1]
+	}
+	if err := datastore.Get(ctx, cls); err != nil {
+		return nil, nil, err
+	}
+	cl = cls[0]
+	if len(cls) > 1 {
+		orig = cls[1]
+	}
+	return
 }

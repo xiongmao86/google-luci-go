@@ -78,7 +78,7 @@ func New(n *prjmanager.Notifier, rn state.RunNotifier, c *changelist.Mutator, g 
 			PMNotifier:      n,
 			RunNotifier:     rn,
 			CLPurger:        clpurger.New(n, g, u, c),
-			CLTriggerer:     cltriggerer.New(n),
+			CLTriggerer:     cltriggerer.New(n, g),
 			CLPoller:        poller.New(n.TasksBinding.TQDispatcher, g, u, n),
 			ComponentTriage: triager.Triage,
 		},
@@ -462,6 +462,20 @@ func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.
 	}
 
 	// OnPurgesCompleted may expire purges even without incoming event.
+	if s, se, err = proc.handler.OnPurgesCompleted(ctx, s, tr.purgesCompleted.purges); err != nil {
+		return nil, err
+	}
+	ret = append(ret, eventbox.Transition{
+		Events:       tr.purgesCompleted.events,
+		SideEffectFn: state.SideEffectFn(se),
+		TransitionTo: s,
+	})
+
+	// Always call OnSome CLs have received CQ triggers, and should be removed from
+	// state.PB.TriggeringCLs, so that it unblocks processing further events,
+	// either it will result in a run created or enqueue another TriggerinCLs
+	// task if it still has deps without CQ votes that are not listed in
+	// state.PB.TriggeringCLs.
 	if s, se, err = proc.handler.OnPurgesCompleted(ctx, s, tr.purgesCompleted.purges); err != nil {
 		return nil, err
 	}
