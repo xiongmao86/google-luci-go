@@ -16,6 +16,24 @@
       "message": "@vadimsh@chromium.org do you know if this maintains compatibility with data already stored in datastore?\n\nI gather it may not, as this representation introduces the possibility of a \u0027nil\u0027 value which is not possible with the old.",
       "revId": "9f3d1f77397afa7eb5c4a158b36611e4dfb20e3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60209e7e_5bc85122",
+        "filename": "luci_notify/config/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-31T02:08:28Z",
+      "side": 1,
+      "message": "I don\u0027t remember, I think so. You can conduct an experiment in a test using memory.Use(...) mock: it behaves identica to the production implementation in this regard.",
+      "parentUuid": "29a2341f_c573fe49",
+      "revId": "9f3d1f77397afa7eb5c4a158b36611e4dfb20e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
