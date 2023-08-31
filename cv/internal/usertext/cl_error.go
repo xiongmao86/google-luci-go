@@ -132,6 +132,13 @@ func FormatCLError(ctx context.Context, reason *changelist.CLError, cl *changeli
 	case *changelist.CLError_CommitBlocked:
 		return tmplCommitBlocked.Execute(sb, nil)
 
+	case *changelist.CLError_DepVotesFailed_:
+		if v.DepVotesFailed == nil {
+			return errors.New("dep_votes_failed must be set")
+		}
+		args := map[string]any{"reasons": v.DepVotesFailed.GetReasons()}
+		return tmpDepVotesFailed.Execute(sb, args)
+
 	default:
 		return errors.Reason("unsupported purge reason %t: %s", v, reason).Err()
 	}
@@ -249,4 +256,10 @@ var tmplCommitBlocked = tmplMust(`
 {{CQ_OR_CV}} won't start a full run for the CL because it has a "Commit: false" footer.
 
 The "Commit: false" footer is used to prevent accidental submission of a CL. You may try a dry run; if you want to submit the CL, you must first remove the "Commit: false" footer from the CL description.
+`)
+
+var tmpDepVotesFailed = tmplMust(`
+{{CQ_OR_CV}} failed to vote the CQ label in the following dependencies.
+{{range $r := .reasons}}  * {{$r}}
+{{end}}
 `)

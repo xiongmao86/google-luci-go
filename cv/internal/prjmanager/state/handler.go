@@ -17,6 +17,7 @@ package state
 import (
 	"context"
 	"fmt"
+	"sort"
 	"time"
 
 	"google.golang.org/protobuf/proto"
@@ -36,6 +37,7 @@ import (
 	"go.chromium.org/luci/cv/internal/prjmanager/cltriggerer"
 	"go.chromium.org/luci/cv/internal/prjmanager/itriager"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tracing"
 )
 
@@ -387,4 +389,184 @@ func (h *Handler) ExecDeferred(ctx context.Context, s *State) (_ *State, __ Side
 		}
 	}
 	return s, sideEffect, nil
+}
+
+// OnTriggersCompleted manages the tracked TriggeringCL ops with the op completion results.
+func (h *Handler) OnTriggersCompleted(ctx context.Context, s *State, succeeded, failed, skipped []*prjpb.TriggersCompleted_OpResult) (_ *State, __ SideEffect, err error) {
+	s.ensureNotYetCloned()
+
+	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/prjmanager/impl/state/OnTriggersCompleted")
+	defer func() { tracing.End(span, err) }()
+
+	// This function handles the following cases.
+	//
+	// 1. The op succedded and the PCL has the CQ vote.
+	// The happiest path. Remove it.
+	//
+	// 2. The op succceeded but the PCL hasn't had the CQ vote yet.
+	// Keep it in the state. This has to wait until PCL gets updated with
+	// the vote. For some reasons, if PCL doesn't get updated before
+	// the deadline gets exceeded, this function needs to remove it as an
+	// expired op. Then, the same op will be enqueued via the component
+	// triage process. cltriggerer will skip SetReview() as long as the CL
+	// has the CQ vote, but PM will have to keep the Op in the state until
+	// PM receives and process CLUpdated event to update the PCL with the vote.
+	//
+	// 3. The Op was expired or skipped.
+	// Remove it from the state, and then let the component triager decides
+	// what to do next.
+	//
+	// 4. The op failed.
+	// This can happen only if the op failed due to a permanent failure before
+	// the op gets expired. If so, remove it from the state, but add PurgeReason into the originating PCL,
+	// so that the component traiger
+	// - will not schedule TriggeringCL for the originating CL, but
+	// - will ask clpurger to revoke the CQ+2 vote from the originating CL.
+	opsToRemove := stringset.New(len(failed) + len(skipped))
+	for _, e := range failed {
+		opsToRemove.Add(e.GetOperationId())
+	}
+	for _, e := range skipped {
+		opsToRemove.Add(e.GetOperationId())
+	}
+	successfulOps := stringset.New(len(succeeded))
+	for _, e := range succeeded {
+		successfulOps.Add(e.GetOperationId())
+	}
+	// Give 1 minute grace before expiring tasks. This doesn't change
+	// correctness, but decreases probability of starting another triggering
+	// task before PM observes and processes CLUpdated event from the prior
+	// operation.
+	expireCutOff := clock.Now(ctx).Add(-time.Minute)
+
+	deleted := map[int64]struct{}{}
+	out, mutated := s.PB.COWTriggeringCLs(func(tcl *prjpb.TriggeringCL) *prjpb.TriggeringCL {
+		if opsToRemove.Has(tcl.GetOperationId()) {
+			deleted[tcl.GetClid()] = struct{}{}
+			return nil // delete
+		}
+		if tcl.GetDeadline().AsTime().Before(expireCutOff) {
+			logging.Debugf(ctx, "TriggeringCL %d %q expired", tcl.GetClid(), tcl.GetOperationId())
+			deleted[tcl.GetClid()] = struct{}{}
+			return nil // delete
+		}
+		if successfulOps.Has(tcl.GetOperationId()) {
+			// Check the PCL status
+			if pcl := searchPCL(s, tcl.GetClid()); shouldRemoveSuccessfulOp(tcl, pcl) {
+				deleted[tcl.GetClid()] = struct{}{}
+				return nil // delete
+			}
+		}
+		return tcl // keep as is
+	}, nil)
+	if !mutated {
+		return s, nil, nil
+	}
+	s = s.cloneShallow()
+	s.PB.TriggeringCls = out
+
+	// Must mark affected components for re-evaluation.
+	if s.PB.GetRepartitionRequired() {
+		return s, nil, nil
+	}
+	cs, mutatedComponents := s.PB.COWComponents(func(c *prjpb.Component) *prjpb.Component {
+		if c.GetTriageRequired() {
+			return c
+		}
+		for _, id := range c.GetClids() {
+			if _, yes := deleted[id]; yes {
+				c = c.CloneShallow()
+				c.TriageRequired = true
+				return c
+			}
+		}
+		return c
+	}, nil)
+	if mutatedComponents {
+		s.PB.Components = cs
+	}
+	// If there are failed ops, add a PurgeReason to the originating PCL.
+	voteFailedByOrigin := make(map[int64]*changelist.CLError_DepVotesFailed)
+	for _, f := range failed {
+		// check the originating PCL status
+		origin := f.GetOriginClid()
+		opcl := searchPCL(s, origin)
+		if opcl == nil {
+			// It's rare, but it's possible that the origin CL is no longer
+			// tracked. e.g., abandoned. Maybe, that's why the vote failed.
+			logging.Infof(ctx, "originating PCL %d is no longer tracked in the component", f.GetOriginClid())
+			continue
+		}
+		vf, ok := voteFailedByOrigin[origin]
+		if ok {
+			vf.Reasons = append(vf.Reasons, f.GetReason())
+		} else {
+			vf := &changelist.CLError_DepVotesFailed{
+				Reasons: []string{f.GetReason()},
+			}
+			voteFailedByOrigin[origin] = vf
+			opcl.PurgeReasons = append(opcl.PurgeReasons, &prjpb.PurgeReason{
+				ClError: &changelist.CLError{
+					Kind: &changelist.CLError_DepVotesFailed_{
+						DepVotesFailed: vf,
+					},
+				},
+				ApplyTo: &prjpb.PurgeReason_AllActiveTriggers{AllActiveTriggers: true},
+			})
+		}
+	}
+	return s, nil, nil
+}
+
+func shouldRemoveSuccessfulOp(tcl *prjpb.TriggeringCL, pcl *prjpb.PCL) bool {
+	if pcl == nil {
+		// Delete the Op if the PCL is no longer tracked.
+		return true
+	}
+	opCreationTime := tcl.GetDeadline().AsTime().Add(-prjpb.MaxTriggeringCLDuration)
+	tr := pcl.GetTriggers().GetCqVoteTrigger()
+	if tr.GetMode() == string(run.FullRun) {
+		// Happy path
+		return true
+	}
+	if tr.GetMode() == "" {
+		// The PCL hasn't been updated yet. Keep the Op in state.
+		return false
+	}
+	if tr.GetTime().AsTime().Before(opCreationTime) {
+		// The CL had CQ+1 at the time of the Op creation, and
+		// the PCL hasn't been updated with CQ+2 yet. Let's keep the Op.
+		// It will be removed once the PCL gets updated.
+		return false
+	}
+	// The PCL has CQ+1, and there are two possible scenarios.
+	// (1) CQ+1 is voted after the Op creation but before
+	// the SetReview() call.
+	// (2) CQ+1 is voted after the SetReview() call.
+	//
+	// It's hard to distinguish (1) from (2), because it requires
+	// the vote time to be compared with the time of SetReview()
+	// call, but it'd likely cause racy issues.
+	//
+	// Note that this is the case where someone voted CQ+1 on a dep
+	// only
+	// - after CQ+2 is triggered on the originating CL, AND
+	// - before a Run is created on the dep.
+	//
+	// Either (1) or (2), let's remove the Op, so that the component triager
+	// will schedule a new Op to override it. If someone wants to stop
+	// the chained vote process *before Run creation*, they should revoke
+	// the CQ+2 vote from the originating CL.
+	return true
+}
+
+func searchPCL(s *State, clid int64) *prjpb.PCL {
+	pcls := s.PB.GetPcls()
+	idx := sort.Search(len(pcls), func(i int) bool {
+		return pcls[i].GetClid() >= clid
+	})
+	if idx > len(pcls) || pcls[idx].GetClid() != clid {
+		return nil
+	}
+	return pcls[idx]
 }
