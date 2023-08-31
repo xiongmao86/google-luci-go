@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7019007_f9995b57",
+        "filename": "bisection/culpritverification/test_failure_verify_culprit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:03:29Z",
+      "side": 1,
+      "message": "Should we move this one to `verifyTestFailureSuspect` below to make the function signature shorter?",
+      "revId": "fcde70e99d7ad1dd4846dae7b7605a1034bfb93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892f0d5b_4631e6e4",
+        "filename": "bisection/culpritverification/test_failure_verify_culprit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:03:29Z",
+      "side": 1,
+      "message": "Should we only pass in NonDiverged() instead of All()? We don\u0027t want to verify for test failures that have diverged from the primary one.",
+      "range": {
+        "startLine": 61,
+        "startChar": 59,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "fcde70e99d7ad1dd4846dae7b7605a1034bfb93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbea2915_532ac883",
+        "filename": "bisection/culpritverification/test_failure_verify_culprit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:03:29Z",
+      "side": 1,
+      "message": "I am a bit concerned here since this is specific to chromium and this flow here is supposed to be generic. Should we use the \"TriggerRerun\" function from project bisector instead?",
+      "revId": "fcde70e99d7ad1dd4846dae7b7605a1034bfb93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035c1436_34e05467",
+        "filename": "bisection/culpritverification/test_failure_verify_culprit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:03:29Z",
+      "side": 1,
+      "message": "Perhaps just pass the tfa.Project here?",
+      "range": {
+        "startLine": 72,
+        "startChar": 42,
+        "endLine": 72,
+        "endChar": 52
+      },
+      "revId": "fcde70e99d7ad1dd4846dae7b7605a1034bfb93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9b896b_ea023b64",
+        "filename": "bisection/culpritverification/test_failure_verify_culprit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:03:29Z",
+      "side": 1,
+      "message": "I think unlike compile failure, where we can have many suspects (because of heuristic analysis), in test failure, we can have at most 1 suspect (for nth section), so I think analysisID is enough to identify it.",
+      "revId": "fcde70e99d7ad1dd4846dae7b7605a1034bfb93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

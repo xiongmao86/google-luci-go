@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0a762c_162f2cb7",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-08-31T00:03:29Z",
+      "side": 0,
+      "message": "I think we still want the variant_hash, no?\n\nI am not sure if test_id alone is enough for identifying the tests (may be it is).\nWill there be a scenario when 2 tests with the same test id but different variant_hash being run?",
+      "revId": "34805d424e078025ec2c16411fb15329f1604c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
