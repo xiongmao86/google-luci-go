@@ -20,7 +20,6 @@ package base
 
 import (
 	"context"
-	"encoding/json"
 	"flag"
 	"fmt"
 	"io"
@@ -346,7 +345,7 @@ func (cr *CommandRun) execute(ctx context.Context) error {
 		return err
 	}
 
-	asJSON, err := json.MarshalIndent(out, "", " ")
+	asJSON, err := EncodeJSON(out)
 	if err != nil {
 		return errors.Annotate(err, "the command succeeded but the result is not JSON-serializable").Err()
 	}
