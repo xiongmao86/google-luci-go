@@ -16,6 +16,167 @@
       "message": "Demo at: https://14035-dce7658-tainted-mwarton-milo-ui-dot-luci-milo-dev.appspot.com",
       "revId": "a5c437ad6a4e68f54ebdca6a6dab71c816d6e0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422ebc03_a82252c2",
+        "filename": "milo/ui/src/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-01T00:05:13Z",
+      "side": 1,
+      "message": "nit: `index: true`",
+      "range": {
+        "startLine": 201,
+        "startChar": 14,
+        "endLine": 201,
+        "endChar": 22
+      },
+      "revId": "a5c437ad6a4e68f54ebdca6a6dab71c816d6e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a98b244_d74c6842",
+        "filename": "milo/ui/src/pages/search/project_search/project_list.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-01T00:05:13Z",
+      "side": 1,
+      "message": "do we need this?",
+      "range": {
+        "startLine": 73,
+        "startChar": 45,
+        "endLine": 73,
+        "endChar": 63
+      },
+      "revId": "a5c437ad6a4e68f54ebdca6a6dab71c816d6e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b14efa1_312a5408",
+        "filename": "milo/ui/src/pages/search/project_search/project_list_display.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-01T00:05:13Z",
+      "side": 1,
+      "message": "The component itself is quite simple but due to the amount of embedded CSS, it\u0027s a bit hard to read.\nConsider extracting some of the styles out of the component.\ne.g.\n\n```\nconst ProjectContainer \u003d styled.div`\n  display: flex;\n  gap: 10px;\n  flex-wrap: wrap;\n  justify-content: center;\n  margin: 0 auto;\n`;\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "a5c437ad6a4e68f54ebdca6a6dab71c816d6e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3906557_cd276741",
+        "filename": "milo/ui/src/pages/search/project_search/project_list_display.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-01T00:05:13Z",
+      "side": 1,
+      "message": "remove this?",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 32
+      },
+      "revId": "a5c437ad6a4e68f54ebdca6a6dab71c816d6e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a3eea1_9a708e53",
+        "filename": "milo/ui/src/pages/search/project_search/project_search.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-01T00:05:13Z",
+      "side": 1,
+      "message": "where is this class used?",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "a5c437ad6a4e68f54ebdca6a6dab71c816d6e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c108e28_32aa4da7",
+        "filename": "milo/ui/src/pages/search/project_search/project_search.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-01T00:05:13Z",
+      "side": 1,
+      "message": "nit: simplify `autoFocus` should be enough",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "a5c437ad6a4e68f54ebdca6a6dab71c816d6e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ddcce3_5de8aa7c",
+        "filename": "milo/ui/src/pages/search/project_search/project_search.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-01T00:05:13Z",
+      "side": 1,
+      "message": "I\u0027m seeing the following error in -dev mode\n```\nWarning: validateDOMNesting(...): \u003cp\u003e cannot appear as a descendant of \u003cp\u003e.\n```\nThat seems to be caused by this line.",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "a5c437ad6a4e68f54ebdca6a6dab71c816d6e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
