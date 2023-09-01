@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4056a3f7_326b30b2",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "I\u0027d consider rename it to lastCLErr for clarity.",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 8
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae00606c_6b1ed7ad",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t_, err :\u003d gc.SetReview(ctx, req, opt)\n```\nWe should avoid modifying the err from outer scope if possible.",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc41de1_4f7b7561",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "Since error is scoped to the CL, do we really need the CL external ID show up in the reason message? I\u0027m assuming the reason message would be relayed to Gerrit CL page eventually. Ditto on all following error",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 29
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37de94f8_fc6666be",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "Should we also include the message message in the user text ?",
+      "range": {
+        "startLine": 241,
+        "startChar": 12,
+        "endLine": 241,
+        "endChar": 63
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761ce4ab_038e5a73",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "The method is actually finding mode instead of CQVote. Can you switch to a more accurate name like `findCQTriggerMode`? Would be better if we can return run.Mode type.",
+      "range": {
+        "startLine": 247,
+        "startChar": 5,
+        "endLine": 247,
+        "endChar": 15
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4e9828_cad6796b",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "I hope we can be a bit more descriptive than this to better help user (especially first time). For example: \"Triggering a FULL_RUN on this CL because a FULL_RUN is triggered on %s that depends on this CL.\" % origin.ExternalID.MustURL()",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b21b002_8d250491",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "I think ideally the message itself should be posted by LUCI CV instead of onbehalf of the user. This is consistent with the behavior that when Run completes, LUCI CV unvote CQ label on behalf of the user and post the message with its own identity.",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 15
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40d73c7_c755d22f",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "what is DSFetch?",
+      "range": {
+        "startLine": 275,
+        "startChar": 9,
+        "endLine": 275,
+        "endChar": 16
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81b77c2_a3a98f9e",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "nit-nit: 8 seconds still sound too frequent in a service outage. I\u0027d consider make it to at least 30 sec.",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fb98e2_4185d1e0",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "would this ever happen?",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9ecb78_ea89e73f",
+        "filename": "cv/internal/prjmanager/prjpb/events.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "nit: let\u0027s be more specific? i.e. TriggeringCLsCompleted.",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74ba24b_892a3fd8",
+        "filename": "cv/internal/prjmanager/prjpb/triggers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T20:30:26Z",
+      "side": 1,
+      "message": "CLs",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
