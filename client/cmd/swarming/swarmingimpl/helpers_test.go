@@ -39,15 +39,14 @@ type testService struct {
 	taskRequest  func(context.Context, string) (*swarmingv2.TaskRequestResponse, error)
 	taskOutput   func(context.Context, string) (*swarmingv2.TaskOutputResponse, error)
 	taskResult   func(context.Context, string, bool) (*swarmingv2.TaskResultResponse, error)
-	filesFromCAS func(context.Context, string, *rbeclient.Client, *swarmingv2.CASReference) ([]string, error)
+	filesFromCAS func(context.Context, string, *swarmingv2.CASReference) ([]string, error)
 	listBots     func(context.Context, []*swarmingv2.StringPair) ([]*swarmingv2.BotInfo, error)
 	deleteBot    func(context.Context, string) (*swarmingv2.DeleteResponse, error)
 	terminateBot func(context.Context, string, string) (*swarmingv2.TerminateResponse, error)
 	listBotTasks func(context.Context, string, int32, float64, swarmingv2.StateQuery) ([]*swarmingv2.TaskResultResponse, error)
 }
 
-func (testService) Client() *http.Client {
-	return nil
+func (s testService) Close(ctx context.Context) {
 }
 
 func (s testService) NewTask(ctx context.Context, req *swarmingv2.NewTaskRequest) (*swarmingv2.TaskRequestMetadataResponse, error) {
@@ -78,8 +77,8 @@ func (s testService) TaskOutput(ctx context.Context, taskID string) (*swarmingv2
 	return s.taskOutput(ctx, taskID)
 }
 
-func (s testService) FilesFromCAS(ctx context.Context, outdir string, cascli *rbeclient.Client, casRef *swarmingv2.CASReference) ([]string, error) {
-	return s.filesFromCAS(ctx, outdir, cascli, casRef)
+func (s testService) FilesFromCAS(ctx context.Context, outdir string, casRef *swarmingv2.CASReference) ([]string, error) {
+	return s.filesFromCAS(ctx, outdir, casRef)
 }
 
 func (s testService) CountBots(ctx context.Context, dimensions []*swarmingv2.StringPair) (*swarmingv2.BotsCount, error) {
