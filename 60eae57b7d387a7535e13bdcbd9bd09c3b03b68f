@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6e9154d_149463a9",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-01T21:03:40Z",
+      "side": 1,
+      "message": "A message, like below, would be posted to originating CL, not the dep CL where CV failed to vote.\n\n```\nCQ\u003d0\nCV cannot vote the CQ label in the following dependencies.\n- https://crrev.com/c/123 CV doesn\u0027t have permission to on behalf of someone@abc.com\n```\n\nIf the message doesn\u0027t include the external ID of the dep with the vote failure, it\u0027d be hard for the trigger to find where the failure happened?",
+      "parentUuid": "6cc41de1_4f7b7561",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 29
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37de94f8_fc6666be",
         "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
         "patchSetId": 9
@@ -77,6 +101,30 @@
       "writtenOn": "2023-09-01T20:30:26Z",
       "side": 1,
       "message": "Should we also include the message message in the user text ?",
+      "range": {
+        "startLine": 241,
+        "startChar": 12,
+        "endLine": 241,
+        "endChar": 63
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d26e75_ccd9bedd",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-01T21:03:40Z",
+      "side": 1,
+      "message": "I don\u0027t know what helpful message can be there from this. AFAICT, all the errors that can be caught here would be 500\n\nIf cltriggerer fails a vote with an error code, other than Codes.{InternalError,PermissionDenied,NotFound}, frequently enough, we can add another case with an appropriate usertext above. WDYT?",
+      "parentUuid": "37de94f8_fc6666be",
       "range": {
         "startLine": 241,
         "startChar": 12,
@@ -152,6 +200,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d8ea812_a02a38c9",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-01T21:03:40Z",
+      "side": 1,
+      "message": "Then, it could bypass the ACL restrictions, such as committer. dry-runner, etc? PM can run the checks with the voter credential, but the memberships can change after the Run creation, and RM.Poke() should be able to run the ACL checks against the first voter?",
+      "parentUuid": "2b21b002_8d250491",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 15
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d40d73c7_c755d22f",
         "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
         "patchSetId": 9
@@ -163,6 +235,30 @@
       "writtenOn": "2023-09-01T20:30:26Z",
       "side": 1,
       "message": "what is DSFetch?",
+      "range": {
+        "startLine": 275,
+        "startChar": 9,
+        "endLine": 275,
+        "endChar": 16
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70f8176_8f9ca669",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-01T21:03:40Z",
+      "side": 1,
+      "message": "Ah....I actually made it to retry DS fetches initially. 😂 will fix the name.",
+      "parentUuid": "d40d73c7_c755d22f",
       "range": {
         "startLine": 275,
         "startChar": 9,
@@ -203,6 +299,24 @@
       "writtenOn": "2023-09-01T20:30:26Z",
       "side": 1,
       "message": "would this ever happen?",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d053cb_cfcf1863",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-01T21:03:40Z",
+      "side": 1,
+      "message": "Not in the current flow, but I pretend that cltriggerer could receive a task for voting not only a dep CL of another CL, but also a CL without dep. To remove this check, cltriggerer has to require the field to be set always, and probably panic() if GetRoginClid() \u003d\u003d 0, when it validates an incoming task?\n\nAs of this moment, I think it\u0027s not a big deal to have field `OriginClid` to be optional? WDYT?",
+      "parentUuid": "d8fb98e2_4185d1e0",
       "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
