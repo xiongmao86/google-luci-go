@@ -80,22 +80,8 @@ func (cmd *botsImpl) Execute(ctx context.Context, svc swarming.Swarming, extra b
 			Value: v,
 		})
 	}
-
 	if cmd.count {
-		count, err := svc.CountBots(ctx, dims)
-		if err != nil {
-			return nil, err
-		}
-		return &ProtoJSONAdapter[*swarmingv2.BotsCount]{Proto: count}, nil
+		return svc.CountBots(ctx, dims)
 	}
-
-	bots, err := svc.ListBots(ctx, dims)
-	if err != nil {
-		return nil, err
-	}
-	botInfos := make([]ProtoJSONAdapter[*swarmingv2.BotInfo], len(bots))
-	for i, bot := range bots {
-		botInfos[i].Proto = bot
-	}
-	return botInfos, nil
+	return svc.ListBots(ctx, dims)
 }
