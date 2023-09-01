@@ -33,6 +33,24 @@
       "message": "Will the new validation flow take effect immediately after releasing the new version of lucicfg?\n \n I\u0027m thinking do we need to dogfood one customer first e.g chromium? Or do we need to add a cmd flag like `--disableV2`, so that if any users find errors, they can disable it by themself?",
       "revId": "fdd2bb903ee71893a94a0f8d794eb9eb30922130",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84665852_0842e2e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-01T17:47:19Z",
+      "side": 1,
+      "message": "\u003e Will the new validation flow take effect immediately after releasing the new version of lucicfg?\n\nNo. It won\u0027t take effect until we explicitly change the default config host to the new one (See [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/cli/base/validate.go;l\u003d172-189;drc\u003d5da0898da8fbe8cf23d17ea6e65a454b3dfaad40)). I will have a follow up change next week to change the default and start to canary new lucicfg and see if we hit any error..",
+      "parentUuid": "e204ddb7_d278b97f",
+      "revId": "fdd2bb903ee71893a94a0f8d794eb9eb30922130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
