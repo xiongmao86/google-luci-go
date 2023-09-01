@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "fdd2bb903ee71893a94a0f8d794eb9eb30922130",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e204ddb7_d278b97f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-01T01:06:41Z",
+      "side": 1,
+      "message": "Will the new validation flow take effect immediately after releasing the new version of lucicfg?\n \n I\u0027m thinking do we need to dogfood one customer first e.g chromium? Or do we need to add a cmd flag like `--disableV2`, so that if any users find errors, they can disable it by themself?",
+      "revId": "fdd2bb903ee71893a94a0f8d794eb9eb30922130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
