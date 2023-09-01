@@ -35,15 +35,18 @@ import (
 	"go.chromium.org/luci/bisection/frontend/handlers"
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/metrics"
+	"go.chromium.org/luci/bisection/model"
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/pubsub"
 	"go.chromium.org/luci/bisection/server"
 	"go.chromium.org/luci/bisection/testfailureanalysis/bisection"
 	"go.chromium.org/luci/bisection/testfailuredetection"
 	"go.chromium.org/luci/bisection/throttle"
+	"go.chromium.org/luci/bisection/util/datastoreutil"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/prpc"
 	luciserver "go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
@@ -156,6 +159,35 @@ func main() {
 			return errors.Annotate(err, "register test failure bisector").Err()
 		}
 
+		srv.Routes.GET("/checksametestid", router.NewMiddlewareChain(), func(c *router.Context) {
+			ctx := c.Request.Context()
+			logging.Infof(ctx, "check same test id")
+			q := datastore.NewQuery("TestFailureAnalysis")
+			analyses := []*model.TestFailureAnalysis{}
+			err := datastore.GetAll(ctx, q, &analyses)
+			if err != nil {
+				logging.Errorf(ctx, err.Error())
+				c.Writer.Write([]byte(err.Error()))
+				return
+			}
+			logging.Infof(ctx, "Processing %d analyses", len(analyses))
+			sameCount := 0
+			primaryCount := 0
+			for _, tfa := range analyses {
+				same, primary, err := datastoreutil.HasSameTestID(ctx, tfa)
+				if err != nil {
+					logging.Errorf(ctx, err.Error())
+				}
+				if same {
+					sameCount++
+				}
+				if primary {
+					primaryCount++
+				}
+			}
+			logging.Infof(ctx, "same count = %d primary count = %d", sameCount, primaryCount)
+			c.Writer.Write([]byte("Done"))
+		})
 		return nil
 	})
 }

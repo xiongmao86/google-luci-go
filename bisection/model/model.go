@@ -429,6 +429,10 @@ type TestFailureAnalysis struct {
 	EndCommitHash string `gae:"end_commit_hash"`
 	// An example Buildbucket ID in which the test failed.
 	FailedBuildID int64 `gae:"failed_build_id"`
+
+	// For backward compatibility due to removed fields.
+	// See https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/pls.go;l=100
+	_ datastore.PropertyMap `gae:"-,extra"`
 }
 
 // TestNthSectionAnalysis is nth-section analysis for test failures.

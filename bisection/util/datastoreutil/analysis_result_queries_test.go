@@ -734,3 +734,53 @@ func TestGetTestNthSectionForAnalysis(t *testing.T) {
 		So(nsa.ID, ShouldEqual, 123)
 	})
 }
+
+func TestHasSameTestID(t *testing.T) {
+	t.Parallel()
+	ctx := memory.Use(context.Background())
+	testutil.UpdateIndices(ctx)
+
+	Convey("Get test nthsection analysis", t, func() {
+		tfa := testutil.CreateTestFailureAnalysis(ctx, &testutil.TestFailureAnalysisCreationOption{})
+		testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
+			ID:        700,
+			TestID:    "id1",
+			Analysis:  tfa,
+			IsPrimary: true,
+		})
+		same, isPrimary, err := HasSameTestID(ctx, tfa)
+		So(err, ShouldBeNil)
+		So(same, ShouldBeFalse)
+		So(isPrimary, ShouldBeFalse)
+
+		testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
+			ID:       701,
+			TestID:   "id2",
+			Analysis: tfa,
+		})
+		same, isPrimary, err = HasSameTestID(ctx, tfa)
+		So(err, ShouldBeNil)
+		So(same, ShouldBeFalse)
+		So(isPrimary, ShouldBeFalse)
+
+		testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
+			ID:       702,
+			TestID:   "id2",
+			Analysis: tfa,
+		})
+		same, isPrimary, err = HasSameTestID(ctx, tfa)
+		So(err, ShouldBeNil)
+		So(same, ShouldBeTrue)
+		So(isPrimary, ShouldBeFalse)
+
+		testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
+			ID:       703,
+			TestID:   "id1",
+			Analysis: tfa,
+		})
+		same, isPrimary, err = HasSameTestID(ctx, tfa)
+		So(err, ShouldBeNil)
+		So(same, ShouldBeTrue)
+		So(isPrimary, ShouldBeTrue)
+	})
+}

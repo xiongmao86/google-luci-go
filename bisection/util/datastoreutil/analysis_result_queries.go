@@ -18,6 +18,7 @@ package datastoreutil
 import (
 	"context"
 	"fmt"
+	"sort"
 
 	"go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/common/errors"
@@ -400,4 +401,32 @@ func GetTestNthSectionForAnalysis(ctx context.Context, tfa *model.TestFailureAna
 		return nil, errors.Annotate(err, "found more than 1 nthsection analysis: %d", len(analyses)).Err()
 	}
 	return analyses[0], nil
+}
+
+func HasSameTestID(ctx context.Context, tfa *model.TestFailureAnalysis) (bool, bool, error) {
+	bundle, err := GetTestFailureBundle(ctx, tfa)
+	if err != nil {
+		return false, false, err
+	}
+	tfs := bundle.All()
+	sort.Slice(tfs, func(i, j int) bool {
+		return tfs[i].TestID > tfs[j].TestID
+	})
+	isPrimary := false
+	hasSame := false
+	for i := 0; i < len(tfs)-1; i++ {
+		if tfs[i].TestID == tfs[i+1].TestID {
+			hasSame = true
+			if tfs[i].IsPrimary || tfs[i+1].IsPrimary {
+				isPrimary = true
+			}
+		}
+	}
+	if hasSame {
+		if isPrimary {
+			logging.Infof(ctx, "found same primary test IDfor analysis %d", tfa.ID)
+		}
+		logging.Infof(ctx, "found same test ID for analysis %d", tfa.ID)
+	}
+	return hasSame, isPrimary, nil
 }
