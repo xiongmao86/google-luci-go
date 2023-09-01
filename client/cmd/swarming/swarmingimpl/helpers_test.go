@@ -24,11 +24,11 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl/base"
-	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl/swarming"
+	"go.chromium.org/luci/swarming/client/swarming"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
-var _ swarming.Swarming = (*testService)(nil)
+var _ swarming.Client = (*testService)(nil)
 
 type testService struct {
 	newTask      func(context.Context, *swarmingv2.NewTaskRequest) (*swarmingv2.TaskRequestMetadataResponse, error)
@@ -122,7 +122,7 @@ func (af *testAuthFlags) NewRBEClient(_ context.Context, _ string, _ string) (*r
 //
 // Returns its result (whatever Execute returns), an error, exit code, and
 // captured stdout and stderr.
-func SubcommandTest(ctx context.Context, cmd func(base.AuthFlags) *subcommands.Command, args []string, env subcommands.Env, svc swarming.Swarming) (res any, err error, code int, stdout, stderr string) {
+func SubcommandTest(ctx context.Context, cmd func(base.AuthFlags) *subcommands.Command, args []string, env subcommands.Env, svc swarming.Client) (res any, err error, code int, stdout, stderr string) {
 	var stdoutBuf bytes.Buffer
 	var stderrBuf bytes.Buffer
 
