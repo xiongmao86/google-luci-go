@@ -52,6 +52,24 @@
       "parentUuid": "44781e6d_96ec6f2b",
       "revId": "34805d424e078025ec2c16411fb15329f1604c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f522c8c_9a1e9f69",
+        "filename": "bisection/testfailureanalysis/bisection/chromium/bisector.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-01T02:41:16Z",
+      "side": 0,
+      "message": "Add this back. According the the latest discussion, we don\u0027t need this, but this can be removed by another CL.",
+      "parentUuid": "1b0adcb4_d8e9a8cc",
+      "revId": "34805d424e078025ec2c16411fb15329f1604c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
