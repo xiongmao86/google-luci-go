@@ -221,6 +221,8 @@ func batchTestResults(inv *testresults.IngestedInvocation, tvs []*rdbpb.TestVari
 			exonerationReasons = append(exonerationReasons, pbutil.ExonerationReasonFromResultDB(ex.Reason))
 		}
 
+		fromBisection := fromLuciBisection(tv)
+
 		// Group results into test runs and order them by start time.
 		resultsByRun := resultdb.GroupAndOrderTestResults(tv.Results)
 		for runIndex, run := range resultsByRun {
@@ -242,6 +244,7 @@ func batchTestResults(inv *testresults.IngestedInvocation, tvs []*rdbpb.TestVari
 					GitReferenceHash:     inv.GitReferenceHash,
 					CommitPosition:       inv.CommitPosition,
 					Changelists:          inv.Changelists,
+					FromBisection:        fromBisection,
 				}
 				if inputTR.Result.Duration != nil {
 					d := new(time.Duration)
@@ -310,4 +313,18 @@ func recordTestResults(ctx context.Context, inv *testresults.IngestedInvocation,
 			}
 		}
 	})
+}
+
+// fromLuciBisection checks if the test variant was from LUCI Bisection.
+// LUCI Bisection test results will have the tag "is_luci_bisection" = "true".
+func fromLuciBisection(tv *rdbpb.TestVariant) bool {
+	if len(tv.Results) == 0 {
+		return false
+	}
+	for _, tag := range tv.Results[0].Result.Tags {
+		if tag.Key == "is_luci_bisection" && tag.Value == "true" {
+			return true
+		}
+	}
+	return false
 }

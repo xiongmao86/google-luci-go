@@ -252,6 +252,7 @@ type TestResult struct {
 	GitReferenceHash []byte
 	CommitPosition   int64
 	Changelists      []Changelist
+	FromBisection    bool
 }
 
 // ReadTestResults reads test results from the TestResults table.
@@ -267,6 +268,7 @@ func ReadTestResults(ctx context.Context, keys spanner.KeySet, fn func(tr *TestR
 		"PresubmitRunMode",
 		"GitReferenceHash", "CommitPosition",
 		"ChangelistHosts", "ChangelistChanges", "ChangelistPatchsets", "ChangelistOwnerKinds",
+		"FromBisection",
 	}
 	return span.Read(ctx, "TestResults", keys, fields).Do(
 		func(row *spanner.Row) error {
@@ -290,6 +292,7 @@ func ReadTestResults(ctx context.Context, keys spanner.KeySet, fn func(tr *TestR
 				&presubmitRunMode,
 				&gitReferenceHash, &commitPosition,
 				&changelistHosts, &changelistChanges, &changelistPatchsets, &changelistOwnerKinds,
+				&tr.FromBisection,
 			)
 			if err != nil {
 				return err
@@ -354,7 +357,7 @@ var TestResultSaveCols = []string{
 	"PresubmitRunMode",
 	"GitReferenceHash", "CommitPosition",
 	"ChangelistHosts", "ChangelistChanges", "ChangelistPatchsets",
-	"ChangelistOwnerKinds",
+	"ChangelistOwnerKinds", "FromBisection",
 }
 
 // SaveUnverified prepare a mutation to insert the test result into the
@@ -414,6 +417,7 @@ func (tr *TestResult) SaveUnverified() *spanner.Mutation {
 		presubmitRunMode,
 		gitReferenceHash, commitPosition,
 		changelistHosts, changelistChanges, changelistPatchsets, changelistOwnerKinds,
+		tr.FromBisection,
 	}
 	return spanner.InsertOrUpdate("TestResults", TestResultSaveCols, vals)
 }
