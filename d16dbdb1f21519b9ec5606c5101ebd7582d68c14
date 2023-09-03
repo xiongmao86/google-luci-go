@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d7f231_e441837c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-03T23:40:11Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d16dbdb1f21519b9ec5606c5101ebd7582d68c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b7794a_2c4b8b52",
+        "filename": "analysis/internal/services/resultingester/test_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-03T23:40:11Z",
+      "side": 1,
+      "message": "I suggest panic(...) here, as this case should be impossible. This will give future readers of the code confidence that this case is never hit in production.",
+      "revId": "d16dbdb1f21519b9ec5606c5101ebd7582d68c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be074bbf_db1d3d81",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-03T23:40:11Z",
+      "side": 1,
+      "message": "optional: Boolean columns usually start with Is or Has, e.g. IsFromBisection.\ngo/sqlstyle#column-names",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 576,
+        "endChar": 15
+      },
+      "revId": "d16dbdb1f21519b9ec5606c5101ebd7582d68c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a5222e_0b23c4e0",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-03T23:40:11Z",
+      "side": 1,
+      "message": "This column is nullable, so you cannot directly read it into a value of type `bool`. Read into `spanner.NullBool` first. See how isUnexpected is handled.",
+      "range": {
+        "startLine": 295,
+        "startChar": 4,
+        "endLine": 295,
+        "endChar": 22
+      },
+      "revId": "d16dbdb1f21519b9ec5606c5101ebd7582d68c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d185f985_9a57a96f",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-03T23:40:11Z",
+      "side": 1,
+      "message": "optional: Use the convention to store True as True, False as NULL (e.g. as was done for IsUnexpected) and document this in init_db.sql. NULLs incur no storage cost in Spanner.",
+      "range": {
+        "startLine": 420,
+        "startChar": 2,
+        "endLine": 420,
+        "endChar": 18
+      },
+      "revId": "d16dbdb1f21519b9ec5606c5101ebd7582d68c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
