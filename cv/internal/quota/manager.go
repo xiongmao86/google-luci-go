@@ -19,6 +19,7 @@ import (
 	"sync"
 
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
+	"go.chromium.org/luci/cv/internal/quota"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/server/auth"
 	srvquota "go.chromium.org/luci/server/quota"
@@ -51,7 +52,23 @@ type SrvQuota interface {
 }
 
 // DebitRunQuota debits the run quota from a given user's account.
-func (qm *Manager) DebitRunQuota(ctx context.Context) (*quotapb.OpResult, error) {
+func (qm *Manager) DebitRunQuota(ctx context.Context, rs *state.RunState) (*quotapb.OpResult, error) {
+	policyKey, err := qm.findRunPolicy(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+
+	quota.ApplyOps(ctx, "", []*quotapb.Op{
+		{
+			AccountId: nil,
+			PolicyId: &quotapb.PolicyID{
+				Key: policyKey,
+			},
+			RelativeTo: quotapb.Op_CURRENT_BALANCE,
+			Delta:      -1,
+		},
+	})
+
 	return nil, nil
 }
 
