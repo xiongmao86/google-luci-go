@@ -19,6 +19,8 @@ import (
 	"sync"
 
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
+	"go.chromium.org/luci/cv/internal/run/impl/state"
+	"go.chromium.org/luci/server/auth"
 	srvquota "go.chromium.org/luci/server/quota"
 	"go.chromium.org/luci/server/quota/quotapb"
 	"google.golang.org/protobuf/types/known/durationpb"
@@ -68,8 +70,42 @@ func (qm *Manager) CreditTryjobQuota(ctx context.Context) (*quotapb.OpResult, er
 	return nil, nil
 }
 
+// findRunPolicy returns the PolicyKey for the given run state.
+func (qm *Manager) findRunPolicy(ctx context.Context, rs *state.RunState) (*quotapb.PolicyKey, error) {
+	user := rs.Run.Owner
+	configGroupId := rs.Run.ConfigGroupID
+	cfgGroup, err := prjcfg.GetConfigGroup(ctx, rs.Run.ID.LUCIProject(), configGroupId)
+	if err != nil {
+		return nil, err
+	}
+
+	config := cfgGroup.Content
+	if config == nil {
+		return nil, nil // TODO: throw err maybe?
+	}
+
+	for _, userLimit := range config.GetUserLimits() {
+		runLimit := userLimit.GetRun()
+		if runLimit == nil {
+			continue
+		}
+
+		switch result, err := auth.GetState(ctx).DB().IsMember(ctx, user, userLimit.GetPrincipals()); {
+		case err != nil:
+			return nil, err
+		case result:
+			return runPolicyKey(configGroupId.Name(), userLimit.GetName()), nil
+		}
+	}
+
+	// TODO: check default limit.
+
+	// No limits configured for this user.
+	return nil, nil
+}
+
 // runPolicyKey is a helper to generate run quota policy key.
-func runPolicyKey(project, configName, name string) *quotapb.PolicyKey {
+func runPolicyKey(configName, name string) *quotapb.PolicyKey {
 	return &quotapb.PolicyKey{
 		Namespace:    configName,
 		Name:         name,
@@ -111,7 +147,7 @@ func makeRunQuotaPolicies(project string, configGroups []*prjcfg.ConfigGroup) []
 			// will be handled by setting `IGNORE_POLICY_BOUNDS` for each
 			// quota op.
 			runLimitVal := uint64(runLimit.GetMaxActive().GetValue())
-			polkey := runPolicyKey(project, config.GetName(), userLimit.Name)
+			polkey := runPolicyKey(config.GetName(), userLimit.GetName())
 
 			policies = append(policies, runPolicyEntry(polkey, runLimitVal))
 		}
@@ -126,7 +162,7 @@ func makeRunQuotaPolicies(project string, configGroups []*prjcfg.ConfigGroup) []
 		// Accounts using this policy will set `IGNORE_POLICY_BOUNDS` for each
 		// quota op.
 		defaultRunLimitVal := uint64(defaultRunLimit.GetMaxActive().GetValue())
-		defaultkey := runPolicyKey(project, config.GetName(), defaultPolicy)
+		defaultkey := runPolicyKey(config.GetName(), defaultPolicy)
 
 		policies = append(policies, runPolicyEntry(defaultkey, defaultRunLimitVal))
 	}
