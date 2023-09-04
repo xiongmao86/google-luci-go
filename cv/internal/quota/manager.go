@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/quota"
 	srvquota "go.chromium.org/luci/server/quota"
 	"go.chromium.org/luci/server/quota/quotapb"
 	"google.golang.org/protobuf/types/known/durationpb"
@@ -48,16 +49,59 @@ type Manager struct {
 // SrvQuota manages quota
 type SrvQuota interface {
 	LoadPoliciesAuto(ctx context.Context, realm string, cfg *quotapb.PolicyConfig) (*quotapb.PolicyConfigID, error)
+	AccountID(realm, namespace, name, resourceType string) *quotapb.AccountID
 }
 
 // DebitRunQuota debits the run quota from a given user's account.
-func (qm *Manager) DebitRunQuota(ctx context.Context) (*quotapb.OpResult, error) {
-	return nil, nil
+func (qm *Manager) DebitRunQuota(ctx context.Context, rs *state.RunState) (*quotapb.OpResult, error) {
+	policyKey, err := qm.findRunPolicy(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+
+	res, err := quota.ApplyOps(ctx, "", []*quotapb.Op{
+		{
+			AccountId: qm.qapp.AccountID(rs.Run.ID.LUCIProject(), "", "", runResource),
+			PolicyId: &quotapb.PolicyID{
+				Key: policyKey,
+			},
+			RelativeTo: quotapb.Op_CURRENT_BALANCE,
+			Delta:      -1,
+			Options:    uint32(quotapb.Op_IGNORE_POLICY_BOUNDS),
+		},
+	})
+
+	if err != nil {
+		return nil, err
+	}
+
+	return res.Results[0], nil
 }
 
 // CreditRunQuota credits the run quota into a given user's account.
-func (qm *Manager) CreditRunQuota(ctx context.Context) (*quotapb.OpResult, error) {
-	return nil, nil
+func (qm *Manager) CreditRunQuota(ctx context.Context, rs *state.RunState) (*quotapb.OpResult, error) {
+	policyKey, err := qm.findRunPolicy(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+
+	res, err := quota.ApplyOps(ctx, "", []*quotapb.Op{
+		{
+			AccountId: qm.qapp.AccountID(rs.Run.ID.LUCIProject(), "", "", runResource),
+			PolicyId: &quotapb.PolicyID{
+				Key: policyKey,
+			},
+			RelativeTo: quotapb.Op_CURRENT_BALANCE,
+			Delta:      1,
+			Options:    uint32(quotapb.Op_IGNORE_POLICY_BOUNDS),
+		},
+	})
+
+	if err != nil {
+		return nil, err
+	}
+
+	return res.Results[0], nil
 }
 
 // DebitTryjobQuota debits the tryjob quota from a given user's account.
