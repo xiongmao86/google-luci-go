@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9340a1_ea638b88",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-04T23:51:16Z",
+      "side": 1,
+      "message": "Should we move this function to the util package? Currently all functions in the model is for struct functions.",
+      "revId": "ab10f7ddc955d82d6155d5f0447eca79e89fcffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a43e94e_2e769712",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-04T23:51:16Z",
+      "side": 1,
+      "message": "I think SuspectVerificationStatus_Unverified is used when we initially create the suspect.\n\nIf we already trigger the rerun and got the test skipped back, I don\u0027t think this status correctly represents what happened. I think in this case, SuspectVerificationStatus_VerificationError may be more appropriate.",
+      "revId": "ab10f7ddc955d82d6155d5f0447eca79e89fcffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0871311c_dae344a5",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-04T23:51:16Z",
+      "side": 1,
+      "message": "In line 45, we already set the logging context, so I don\u0027t think we need to record them here.\n\nSame for the below 😊",
+      "range": {
+        "startLine": 101,
+        "startChar": 54,
+        "endLine": 101,
+        "endChar": 56
+      },
+      "revId": "ab10f7ddc955d82d6155d5f0447eca79e89fcffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
