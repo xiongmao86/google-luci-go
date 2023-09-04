@@ -40,8 +40,11 @@ import { theme } from '@/common/themes/base';
 import { createStaticTrustedURL } from '@/generic_libs/tools/utils';
 
 import { AuthStateInitializer } from './common/components/auth_state_provider';
+import {
+  RecoverableErrorBoundary,
+  RouteErrorDisplay,
+} from './common/components/error_handling';
 import { PageMetaProvider } from './common/components/page_meta/page_meta_provider';
-import { RouteErrorBoundary } from './common/components/route_error_boundary';
 import { NON_TRANSIENT_ERROR_CODES } from './common/constants';
 import { SyncedSearchParamsProvider } from './generic_libs/hooks/synced_search_params';
 import { ArtifactPageLayout } from './pages/artifact/artifact_page_layout';
@@ -184,16 +187,26 @@ export function App({ initOpts }: AppProps) {
       element: (
         <SyncedSearchParamsProvider>
           <AuthStateInitializer>
-            <BaseLayout />
+            <RecoverableErrorBoundary>
+              <BaseLayout />
+            </RecoverableErrorBoundary>
           </AuthStateInitializer>
         </SyncedSearchParamsProvider>
       ),
-      errorElement: <RouteErrorBoundary />,
+      // Catch the errors that may happen in various providers.
+      // Cannot use `<RecoverableErrorBoundary />` here because it requires the
+      // auth state provider.
+      errorElement: <RouteErrorDisplay />,
       children: [
         {
           path: '*',
-          element: <Outlet />,
-          errorElement: <RouteErrorBoundary />,
+          // We cannot use `errorElement` because it doesn't support error
+          // recovery.
+          element: (
+            <RecoverableErrorBoundary>
+              <Outlet />
+            </RecoverableErrorBoundary>
+          ),
           children: [
             { path: 'login', element: <LoginPage /> },
             { path: 'search', loader: searchRedirectionLoader },
@@ -215,8 +228,11 @@ export function App({ initOpts }: AppProps) {
               children: [
                 {
                   path: '*',
-                  element: <Outlet />,
-                  errorElement: <RouteErrorBoundary />,
+                  element: (
+                    <RecoverableErrorBoundary>
+                      <Outlet />
+                    </RecoverableErrorBoundary>
+                  ),
                   children: [
                     { index: true, element: <BuildDefaultTab /> },
                     { path: BuildPageTab.Overview, element: <OverviewTab /> },
@@ -250,8 +266,11 @@ export function App({ initOpts }: AppProps) {
               children: [
                 {
                   path: '*',
-                  element: <Outlet />,
-                  errorElement: <RouteErrorBoundary />,
+                  element: (
+                    <RecoverableErrorBoundary>
+                      <Outlet />
+                    </RecoverableErrorBoundary>
+                  ),
                   children: [
                     { index: true, element: <InvocationDefaultTab /> },
                     { path: 'test-results', element: <TestResultsTab /> },
@@ -331,6 +350,9 @@ export function App({ initOpts }: AppProps) {
       // to capture those routes and make the server handles it.
       path: '*',
       element: <ServerPage />,
+      // Cannot use `<RecoverableErrorBoundary />` here because it requires the
+      // auth state provider.
+      errorElement: <RouteErrorDisplay />,
     },
   ]);
 
