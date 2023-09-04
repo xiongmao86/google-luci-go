@@ -181,6 +181,7 @@ type TestFailureAnalysisCreationOption struct {
 	FailedBuildID   int64
 	Priority        int32
 	Status          pb.AnalysisStatus
+	RunStatus       pb.AnalysisRunStatus
 	CreateTime      time.Time
 }
 
@@ -193,6 +194,7 @@ func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisC
 	failedBuildID := int64(8000)
 	var priority int32
 	var status pb.AnalysisStatus
+	var runStatus pb.AnalysisRunStatus
 	var createTime time.Time
 
 	if option != nil {
@@ -214,6 +216,7 @@ func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisC
 		priority = option.Priority
 		tfKey = option.TestFailureKey
 		status = option.Status
+		runStatus = option.RunStatus
 		createTime = option.CreateTime
 	}
 
@@ -226,6 +229,7 @@ func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisC
 		FailedBuildID:   failedBuildID,
 		Priority:        int32(priority),
 		Status:          status,
+		RunStatus:       runStatus,
 		CreateTime:      createTime,
 	}
 	So(datastore.Put(ctx, tfa), ShouldBeNil)
@@ -442,6 +446,17 @@ func UpdateIndices(c context.Context) {
 				},
 				{
 					Property: "luci_build.status",
+				},
+				{
+					Property: "luci_build.create_time",
+				},
+			},
+		},
+		&datastore.IndexDefinition{
+			Kind: "TestSingleRerun",
+			SortBy: []datastore.IndexColumn{
+				{
+					Property: "status",
 				},
 				{
 					Property: "luci_build.create_time",
