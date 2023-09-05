@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6b550b_6298c96c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-05T03:30:43Z",
+      "side": 1,
+      "message": "Demo: https://14042-072965e-weiweilin-lazy-loading-prefetch-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/win11-rel-dev\n\nOnce the service worker is installed,\nSearchBuilds RPC request is sent ~200ms earlier than\nhttps://luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/win11-rel-dev",
+      "revId": "8b2d73552cf60b64b0b6fc592ba705cb1fc5604d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
