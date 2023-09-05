@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed953e2_67186e03",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-05T23:24:10Z",
+      "side": 1,
+      "message": "The initial implementation defaults to unlimited quota as discussed already.",
+      "revId": "b2bf979168159836fe5f2340e27b891d0e459f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
