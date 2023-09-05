@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfdaad9d_974dc891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-05T04:16:12Z",
+      "side": 1,
+      "message": "s",
+      "revId": "21de549e8cccada3cb69ad19313aadde2669fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c42a99b_e43b425d",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-05T04:16:12Z",
+      "side": 1,
+      "message": "I see in https://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/ts_mon.md#important-rules there was a point about making change to a metric being used in prod.\n\nThere is a point about\n\n\"You can add fields to metrics.\nThis will be picked up automatically from code changes to the metric.\"\n\nSo I guess it is OK? But I guess the old and the new metric fighting each other for a while?",
+      "revId": "21de549e8cccada3cb69ad19313aadde2669fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcafe148_237afe39",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-05T04:16:12Z",
+      "side": 1,
+      "message": "Looking at this again, may be we should separate this into another metric, because the metric name is \"bisection/compile/analysis/running_count\", or we can use the same metric, with different name, for compile and test failures.",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "21de549e8cccada3cb69ad19313aadde2669fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a3be29a_383eba9c",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-05T04:16:12Z",
+      "side": 1,
+      "message": "Note that the \"os\" dimension here may contain quite detailed value like \"Ubuntu 22.1.2\", do we want to track up to that level (it may be hard to group things later).\n\nOr perhaps tracking the main OS (i.e. Windows, Mac, Ubuntu) is good enough?",
+      "range": {
+        "startLine": 284,
+        "startChar": 51,
+        "endLine": 284,
+        "endChar": 55
+      },
+      "revId": "21de549e8cccada3cb69ad19313aadde2669fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
