@@ -16,6 +16,24 @@
       "message": "I think we should also check if bisection is enabled before scheduling culprit verification.\n\nThere is also one check on line 179, but it is not for this flow.\n\nAlternatively, we can do the check in the culprit verification component itself, I don\u0027t think it will have any difference (except that we need to create an extra task).",
       "revId": "b328fc96456c4a88899167c4dd996932cb7952dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92989ea2_edde2cab",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-05T03:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44eab8e1_dfa26820",
+      "revId": "b328fc96456c4a88899167c4dd996932cb7952dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
