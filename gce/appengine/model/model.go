@@ -256,25 +256,30 @@ func (vm *VM) getLabels() map[string]string {
 // scheduling options.
 func (vm *VM) getScheduling() *compute.Scheduling {
 	opts := vm.Attributes.GetScheduling()
-	if len(opts.GetNodeAffinity()) == 0 {
+	if len(opts.GetNodeAffinity()) == 0 && !vm.Attributes.EnableConfidentialCompute {
 		return nil
 	}
-	affinities := make([]*compute.SchedulingNodeAffinity, len(opts.NodeAffinity))
-	for i, na := range opts.NodeAffinity {
-		affinities[i] = &compute.SchedulingNodeAffinity{
-			Key:      na.Key,
-			Operator: na.Operator.String(),
-		}
-		if len(na.Values) > 0 {
-			affinities[i].Values = make([]string, len(na.Values))
-			for j, v := range na.Values {
-				affinities[i].Values[j] = v
+	scheduling := &compute.Scheduling{}
+	if len(opts.GetNodeAffinity()) > 0 {
+		affinities := make([]*compute.SchedulingNodeAffinity, len(opts.NodeAffinity))
+		for i, na := range opts.NodeAffinity {
+			affinities[i] = &compute.SchedulingNodeAffinity{
+				Key:      na.Key,
+				Operator: na.Operator.String(),
+			}
+			if len(na.Values) > 0 {
+				affinities[i].Values = make([]string, len(na.Values))
+				for j, v := range na.Values {
+					affinities[i].Values[j] = v
+				}
 			}
 		}
+		scheduling.NodeAffinities = affinities
 	}
-	return &compute.Scheduling{
-		NodeAffinities: affinities,
+	if vm.Attributes.EnableConfidentialCompute {
+		scheduling.OnHostMaintenance = "TERMINATE"
 	}
+	return scheduling
 }
 
 // getShieldedInstanceConfig returns a *compute.ShieldedInstanceConfig
