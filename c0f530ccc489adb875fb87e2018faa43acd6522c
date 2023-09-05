@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73fd84b6_19f8832e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-05T21:27:37Z",
+      "side": 1,
+      "message": "First pass looks great 👍 But I think I need to do another pass tomorrow",
+      "revId": "c0f530ccc489adb875fb87e2018faa43acd6522c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e37547_49a5a9a8",
+        "filename": "client/cmd/swarming/swarmingimpl/base/base.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-05T21:27:37Z",
+      "side": 1,
+      "message": "This appears to be new behaviour in the tool. Today, for some of the subcommands, the default seems to be to output to stdout unless a `json-file` is provided (I think this is true for `bots` command). \nWhile I think this behaviour makes more sense - it could break a lot of default behaviours.",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 357,
+        "endChar": 9
+      },
+      "revId": "c0f530ccc489adb875fb87e2018faa43acd6522c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f576b121_f2417fc8",
+        "filename": "client/cmd/swarming/swarmingimpl/bot_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-05T21:27:37Z",
+      "side": 1,
+      "message": "I wonder if we should even validate this beyond it being an integer. There is a validation for it in the `api` already and we are using it implicitly for values `\u003e 1000`.\n\nThe `api` will send a `400` back which will be communicated to the user.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 2
+      },
+      "revId": "c0f530ccc489adb875fb87e2018faa43acd6522c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
