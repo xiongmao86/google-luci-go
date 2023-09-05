@@ -48,16 +48,17 @@ type Manager struct {
 // SrvQuota manages quota
 type SrvQuota interface {
 	LoadPoliciesAuto(ctx context.Context, realm string, cfg *quotapb.PolicyConfig) (*quotapb.PolicyConfigID, error)
+	AccountID(realm, namespace, name, resourceType string) *quotapb.AccountID
 }
 
 // DebitRunQuota debits the run quota from a given user's account.
-func (qm *Manager) DebitRunQuota(ctx context.Context) (*quotapb.OpResult, error) {
-	return nil, nil
+func (qm *Manager) DebitRunQuota(ctx context.Context, rs *state.RunState) (*quotapb.OpResult, error) {
+	return qm.runQuotaOp(ctx, rs, requestId(string(rs.Run.ID), "debit"), -1)
 }
 
 // CreditRunQuota credits the run quota into a given user's account.
-func (qm *Manager) CreditRunQuota(ctx context.Context) (*quotapb.OpResult, error) {
-	return nil, nil
+func (qm *Manager) CreditRunQuota(ctx context.Context, rs *state.RunState) (*quotapb.OpResult, error) {
+	return qm.runQuotaOp(ctx, rs, requestId(string(rs.Run.ID), "credit"), 1)
 }
 
 // DebitTryjobQuota debits the tryjob quota from a given user's account.
@@ -68,6 +69,37 @@ func (qm *Manager) DebitTryjobQuota(ctx context.Context) (*quotapb.OpResult, err
 // CreditTryjobQuota credits the tryjob quota into a given user's account.
 func (qm *Manager) CreditTryjobQuota(ctx context.Context) (*quotapb.OpResult, error) {
 	return nil, nil
+}
+
+// runQuotaOp updates the run quota for the given run state by the given delta.
+func (qm *Manager) runQuotaOp(ctx context.Context, rs *state.RunState, requestId string, delta int64) (*quotapb.OpResult, error) {
+	policyKey, err := findRunPolicy(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+
+	res, err := srvquota.ApplyOps(ctx, requestId, []*quotapb.Op{
+		{
+			AccountId: qm.qapp.AccountID(rs.Run.ID.LUCIProject(), rs.Run.ConfigGroupID.Name(), rs.Run.Owner.Value(), runResource),
+			PolicyId: &quotapb.PolicyID{
+				Key: policyKey,
+			},
+			RelativeTo: quotapb.Op_CURRENT_BALANCE,
+			Delta:      delta,
+			Options:    uint32(quotapb.Op_IGNORE_POLICY_BOUNDS),
+		},
+	})
+
+	if err != nil {
+		return nil, err
+	}
+
+	return res.Results[0], nil
+}
+
+// requestId contructs the idempotent requestId for the quota operation.
+func requestId(RunID, op string) string {
+	return RunID + "/" + op
 }
 
 // findRunPolicy returns the PolicyKey for the given run state.

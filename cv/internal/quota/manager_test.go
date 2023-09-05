@@ -240,5 +240,28 @@ func TestManager(t *testing.T) {
 
 			cg.UserLimits = nil
 		})
+
+		Convey("DebitRunQuota() debits quota for a given run state", func() {
+			cg.UserLimits = append(cg.UserLimits,
+				genUserLimit("chromies-limit", 10, []string{"chromies", "chrome-infra"}),
+				genUserLimit("googlers-limit", 5, []string{"googlers"}),
+				genUserLimit("partners-limit", 10, []string{"partners"}),
+			)
+			prjcfgtest.Update(ctx, lProject, cfg)
+
+			rs := &state.RunState{
+				Run: run.Run{
+					ID:            common.MakeRunID(lProject, time.Now(), 1, []byte{}),
+					ConfigGroupID: prjcfg.MakeConfigGroupID(prjcfg.ComputeHash(cfg), "infra"),
+					Owner:         makeIdentity(tEmail),
+				},
+			}
+
+			res, err := qm.DebitRunQuota(ctx, rs)
+			So(err, ShouldBeNil)
+			So(res, ShouldBeNil)
+
+			cg.UserLimits = nil
+		})
 	})
 }
