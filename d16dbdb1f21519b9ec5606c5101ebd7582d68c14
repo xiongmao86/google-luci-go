@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bb2d3a_2de4d441",
+        "filename": "analysis/internal/services/resultingester/test_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-05T00:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91b7794a_2c4b8b52",
+      "revId": "d16dbdb1f21519b9ec5606c5101ebd7582d68c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be074bbf_db1d3d81",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-09-03T23:40:11Z",
       "side": 1,
       "message": "optional: Boolean columns usually start with Is or Has, e.g. IsFromBisection.\ngo/sqlstyle#column-names",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 576,
+        "endChar": 15
+      },
+      "revId": "d16dbdb1f21519b9ec5606c5101ebd7582d68c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3488adb5_bd23fe90",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-05T00:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be074bbf_db1d3d81",
       "range": {
         "startLine": 576,
         "startChar": 2,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "244f514d_17489323",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-05T00:31:34Z",
+      "side": 1,
+      "message": "Thank you. Done.",
+      "parentUuid": "58a5222e_0b23c4e0",
+      "range": {
+        "startLine": 295,
+        "startChar": 4,
+        "endLine": 295,
+        "endChar": 22
+      },
+      "revId": "d16dbdb1f21519b9ec5606c5101ebd7582d68c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d185f985_9a57a96f",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-09-03T23:40:11Z",
       "side": 1,
       "message": "optional: Use the convention to store True as True, False as NULL (e.g. as was done for IsUnexpected) and document this in init_db.sql. NULLs incur no storage cost in Spanner.",
+      "range": {
+        "startLine": 420,
+        "startChar": 2,
+        "endLine": 420,
+        "endChar": 18
+      },
+      "revId": "d16dbdb1f21519b9ec5606c5101ebd7582d68c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44981ae_f71d13bd",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-05T00:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d185f985_9a57a96f",
       "range": {
         "startLine": 420,
         "startChar": 2,
