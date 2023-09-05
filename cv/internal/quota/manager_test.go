@@ -15,18 +15,26 @@
 package quota
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
 	"github.com/alicebob/miniredis/v2"
 	"github.com/gomodule/redigo/redis"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
+	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/run/impl/state"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/quota/quotapb"
 	"go.chromium.org/luci/server/redisconn"
 )
@@ -53,6 +61,21 @@ func TestManager(t *testing.T) {
 				return redis.Dial("tcp", s.Addr())
 			},
 		})
+
+		authState := &authtest.FakeState{FakeDB: authtest.NewFakeDB()}
+		ctx = auth.WithState(ctx, authState)
+		makeIdentity := func(email string) identity.Identity {
+			id, err := identity.MakeIdentity(fmt.Sprintf("%s:%s", identity.User, email))
+			So(err, ShouldBeNil)
+			return id
+		}
+		addMember := func(email, grp string) {
+			authState.FakeDB.(*authtest.FakeDB).AddMocks(authtest.MockMembership(makeIdentity(email), grp))
+		}
+
+		const tEmail = "t@example.org"
+		addMember(tEmail, "googlers")
+		addMember(tEmail, "partners")
 
 		const lProject = "chromium"
 		cg := &cfgpb.ConfigGroup{Name: "infra"}
@@ -144,6 +167,76 @@ func TestManager(t *testing.T) {
 				VersionScheme: 1,
 				Version:       pid.Version,
 			})
+
+			cg.UserLimits = nil
+		})
+
+		Convey("findRunPolicy() returns first valid run policy", func() {
+			cg.UserLimits = append(cg.UserLimits,
+				genUserLimit("chromies-limit", 10, []string{"chromies", "chrome-infra"}),
+				genUserLimit("googlers-limit", 5, []string{"googlers"}),
+				genUserLimit("partners-limit", 10, []string{"partners"}),
+			)
+			prjcfgtest.Update(ctx, lProject, cfg)
+
+			rs := &state.RunState{
+				Run: run.Run{
+					ID:            common.MakeRunID(lProject, time.Now(), 1, []byte{}),
+					ConfigGroupID: prjcfg.MakeConfigGroupID(prjcfg.ComputeHash(cfg), "infra"),
+					Owner:         makeIdentity(tEmail),
+				},
+			}
+
+			res, err := findRunPolicy(ctx, rs)
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, runPolicyKey("infra", "googlers-limit"))
+
+			cg.UserLimits = nil
+		})
+
+		Convey("findRunPolicy() returns default policy if no valid policy is found", func() {
+			cg.UserLimits = append(cg.UserLimits,
+				genUserLimit("chromies-limit", 10, []string{"chromies", "chrome-infra"}),
+				genUserLimit("googlers-limit", 5, []string{"invalid"}),
+				genUserLimit("partners-limit", 10, []string{"invalid"}),
+			)
+			cg.UserLimitDefault = genUserLimit("", 5, nil)
+			prjcfgtest.Update(ctx, lProject, cfg)
+
+			rs := &state.RunState{
+				Run: run.Run{
+					ID:            common.MakeRunID(lProject, time.Now(), 1, []byte{}),
+					ConfigGroupID: prjcfg.MakeConfigGroupID(prjcfg.ComputeHash(cfg), "infra"),
+					Owner:         makeIdentity(tEmail),
+				},
+			}
+
+			res, err := findRunPolicy(ctx, rs)
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, runPolicyKey("infra", "default"))
+
+			cg.UserLimits = nil
+		})
+
+		Convey("findRunPolicy() returns nil when no valid policy is found", func() {
+			cg.UserLimits = append(cg.UserLimits,
+				genUserLimit("chromies-limit", 10, []string{"chromies", "chrome-infra"}),
+				genUserLimit("googlers-limit", 5, []string{"invalid"}),
+				genUserLimit("partners-limit", 10, []string{"invalid"}),
+			)
+			prjcfgtest.Update(ctx, lProject, cfg)
+
+			rs := &state.RunState{
+				Run: run.Run{
+					ID:            common.MakeRunID(lProject, time.Now(), 1, []byte{}),
+					ConfigGroupID: prjcfg.MakeConfigGroupID(prjcfg.ComputeHash(cfg), "infra"),
+					Owner:         makeIdentity(tEmail),
+				},
+			}
+
+			res, err := findRunPolicy(ctx, rs)
+			So(err, ShouldBeNil)
+			So(res, ShouldBeNil)
 
 			cg.UserLimits = nil
 		})
