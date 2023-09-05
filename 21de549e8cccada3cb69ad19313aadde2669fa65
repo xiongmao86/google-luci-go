@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c9eacde_ac518098",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-05T04:53:06Z",
+      "side": 1,
+      "message": "Oops, I didn\u0027t see the metrics name. \nThe reason why I want to have test/compile failure analysis combined is to better monitor the machine usage by reruns for each platform (linux,Mac, window). We can see the total number of running rerun on each platform. I think it tells how good we utilize your machine availability.\n\nWhat about make the `reunningAnalysesGauge` and `RerunAgeMetric` separate for test and compile failure, and make a new combined `runningRerunGauge. \n\nWDYT?",
+      "parentUuid": "dcafe148_237afe39",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "21de549e8cccada3cb69ad19313aadde2669fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a3be29a_383eba9c",
         "filename": "bisection/metrics/metrics.go",
         "patchSetId": 2
