@@ -16,6 +16,24 @@
       "message": "I actually prefer calling this function again in line 173.\n\nSo if err !\u003d nil for some reason, then `saveSuspectAndUpdateNthSection` still being called. If we put it here, it will not come to `saveSuspectAndUpdateNthSection`. The checking is cheap, so I think we can call it twice.",
       "revId": "c194c484063785899174e764eaa08ef8f381001f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0c273d_920a329f",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-05T04:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce1f671d_aa49e8ee",
+      "revId": "c194c484063785899174e764eaa08ef8f381001f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
