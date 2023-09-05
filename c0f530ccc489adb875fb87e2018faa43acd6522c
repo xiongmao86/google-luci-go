@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "886f7b51_03c65c01",
+        "filename": "client/cmd/swarming/swarmingimpl/base/base.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-05T21:39:24Z",
+      "side": 1,
+      "message": "The only behavior change is decoupling \"-json-output\" from logging level.\n\nThe existing behavior is \n\n```\n\tif b.defaultFlags.Quiet \u0026\u0026 b.outfile \u003d\u003d \"\" {\n\t\treturn errors.Reason(\"specify -json when using -quiet\").Err()\n\t}\n\tif b.outfile !\u003d \"\" {\n\t\tb.defaultFlags.Quiet \u003d true\n\t}\n\t\n\t...\n\t\n\tif b.outfile !\u003d \"\" {\n\t  // Implies Quiet.\n\t  writeToFile(...)\n\t} else {\n\t  // Implies !Quiet.\n\t  writeToStdout(...)\n\t}\n```\n\nwhich means either we log at Warning level and write JSON to a file, or we log at Info or higher level and write to stdout.\n\nWhy can\u0027t I log at whatever level I want and also write (or not write) JSON wherever I want? Why enforce this?\n\nNote that all logging (before and after the refactoring) goes to stderr and doesn\u0027t affect JSON output to stdout.\n\nRegarding default of outputting to stdout, there\u0027s `feats.OutputJSON.DefaultToStdout` that control this. All subcommands that current emit JSON to stdout by default have it set to True (and all other commands keep it False). It looks random and I\u0027d rather settle on a single default (being \"do not write to stdout unless asked to\"), but I added this for backward compatibility to not break existing callers.",
+      "parentUuid": "15e37547_49a5a9a8",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 357,
+        "endChar": 9
+      },
+      "revId": "c0f530ccc489adb875fb87e2018faa43acd6522c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f576b121_f2417fc8",
         "filename": "client/cmd/swarming/swarmingimpl/bot_tasks.go",
         "patchSetId": 5
