@@ -70,6 +70,30 @@
       },
       "revId": "ae4930145c92a56f1ea8f150fdcf07bd3cd9a118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745757b8_f864c69e",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2023-09-05T16:45:33Z",
+      "side": 1,
+      "message": "Done.  Note that this required the addition of the empty-but-not-nil slice in the test.  Personally I prefer the if-statement.",
+      "parentUuid": "a5835e6d_13552e06",
+      "range": {
+        "startLine": 263,
+        "startChar": 1,
+        "endLine": 263,
+        "endChar": 37
+      },
+      "revId": "ae4930145c92a56f1ea8f150fdcf07bd3cd9a118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
