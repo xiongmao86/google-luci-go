@@ -46,6 +46,30 @@
       },
       "revId": "ae4930145c92a56f1ea8f150fdcf07bd3cd9a118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5835e6d_13552e06",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-09-05T16:29:22Z",
+      "side": 1,
+      "message": "I think the problem is that opts is nil in unittest. So opts.GetNodeAffinity() works, but opts.NodeAffinity doesn\u0027t work. Change it to\n\n\"affinities :\u003d make([]*compute.SchedulingNodeAffinity, len(opts.GetNodeAffinity()))\"\n\nshould work. Similar for na.GetValues() instead of na.Values.",
+      "parentUuid": "32cc0da0_84309514",
+      "range": {
+        "startLine": 263,
+        "startChar": 1,
+        "endLine": 263,
+        "endChar": 37
+      },
+      "revId": "ae4930145c92a56f1ea8f150fdcf07bd3cd9a118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
