@@ -15,71 +15,67 @@
 package swarmingimpl
 
 import (
-	"bytes"
 	"context"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
-func botTasksExpectErr(argv []string, errLike string) {
-	b := botTasksRun{}
-	b.Init(&testAuthFlags{})
-	fullArgv := append([]string{"-server", "http://localhost:9050"}, argv...)
-	err := b.GetFlags().Parse(fullArgv)
-	So(err, ShouldBeNil)
-	So(b.Parse(), ShouldErrLike, errLike)
-}
-
 func TestBotTasksParse(t *testing.T) {
-	Convey(`Make sure that Parse fails with invalid -id.`, t, func() {
-		botTasksExpectErr([]string{"-id", ""}, "non-empty -id")
-	})
+	t.Parallel()
 
-	Convey(`Make sure that Parse fails with -quiet without -json.`, t, func() {
-		botTasksExpectErr([]string{"-id", "device_id", "-quiet"}, "specify -json")
+	expectErr := func(argv []string, errLike string) {
+		_, _, code, _, stderr := SubcommandTest(
+			context.Background(),
+			CmdBotTasks,
+			append([]string{"-server", "example.com"}, argv...),
+			nil, nil,
+		)
+		So(code, ShouldEqual, 1)
+		So(stderr, ShouldContainSubstring, errLike)
+	}
+
+	Convey(`Make sure that Parse fails with invalid -id.`, t, func() {
+		expectErr([]string{"-id", ""}, "non-empty -id")
 	})
 
 	Convey(`Make sure that Parse fails with negative -limit.`, t, func() {
-		botTasksExpectErr([]string{"-id", "device_id", "-limit", "-1"}, "invalid -limit")
+		expectErr([]string{"-id", "device_id", "-limit", "-1"}, "invalid -limit")
 	})
 
 	Convey(`Make sure that Parse fails with invalid -state.`, t, func() {
-		botTasksExpectErr([]string{"-id", "device_id", "-state", "invalid_state"}, "Invalid state invalid_state")
+		expectErr([]string{"-id", "device_id", "-state", "invalid_state"}, "Invalid state invalid_state")
 	})
 }
 
 func TestListBotTasksOutput(t *testing.T) {
+	t.Parallel()
+
 	botID := "bot1"
-	b := botTasksRun{
-		state: "",
-		botID: botID,
-		limit: defaultLimit,
-	}
+
 	expectedTasks := []*swarmingv2.TaskResultResponse{
-		&swarmingv2.TaskResultResponse{
-			TaskId: "task1",
-		},
-		&swarmingv2.TaskResultResponse{
-			TaskId: "task2",
-		},
+		{TaskId: "task1"},
+		{TaskId: "task2"},
 	}
+
 	service := &testService{
 		listBotTasks: func(ctx context.Context, s string, i int32, f float64, sq swarmingv2.StateQuery) ([]*swarmingv2.TaskResultResponse, error) {
 			So(s, ShouldEqual, botID)
 			return expectedTasks, nil
 		},
 	}
-	ctx := context.Background()
-	Convey(`Expected tasks are outputted to the filewriter`, t, func() {
-		out := new(bytes.Buffer)
-		err := b.botTasks(ctx, service, out)
-		So(err, ShouldBeNil)
-		actual := out.Bytes()
-		expected := `[
+
+	Convey(`Expected tasks are outputted`, t, func() {
+		_, _, code, stdout, _ := SubcommandTest(
+			context.Background(),
+			CmdBotTasks,
+			[]string{"-server", "example.com", "-id", botID},
+			nil, service,
+		)
+		So(code, ShouldEqual, 0)
+		So(stdout, ShouldEqual, `[
  {
   "task_id": "task1"
  },
@@ -87,7 +83,6 @@ func TestListBotTasksOutput(t *testing.T) {
   "task_id": "task2"
  }
 ]
-`
-		So(string(actual), ShouldEqual, expected)
+`)
 	})
 }
