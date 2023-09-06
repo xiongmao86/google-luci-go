@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2af2cf6_1295e468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-06T19:45:18Z",
+      "side": 1,
+      "message": "LGTM! Big fan of having `cli` specific protos.",
+      "revId": "2594849af6a622f20941035907d8c930261b50f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a575e7_d6ff3037",
+        "filename": "client/cmd/swarming/swarmingimpl/base/json.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-06T19:45:18Z",
+      "side": 1,
+      "message": "By default the previous version of the tool used `multiline: true`. \nWhile most people will install `jq` or use `python -m json` trick to pretty print the json, I think we should have the option to have more human readable output by default or make it configurable to save ppl some time. \nFor example, having a `--pretty` flag in the `commonFlags` struct.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 60
+      },
+      "revId": "2594849af6a622f20941035907d8c930261b50f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2649e5c0_e7fdf803",
+        "filename": "client/cmd/swarming/swarmingimpl/base/json.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-06T19:45:18Z",
+      "side": 1,
+      "message": "IUUC, this will panic if the cast fails?",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 50
+      },
+      "revId": "2594849af6a622f20941035907d8c930261b50f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
