@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5baba95_039d4738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-06T08:01:50Z",
+      "side": 1,
+      "message": "Demo: https://14062-b6d01a8-weiweilin-react-blamelist-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/linux-rel-dev/3523/blamelist",
+      "revId": "09405117024feba42eff07c496561f13d5392e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
