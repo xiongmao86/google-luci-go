@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecc0fd7_70e0f2d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-09-06T23:37:42Z",
+      "side": 1,
+      "message": "Yes please, I would like to enable batching in the chromium recipe, but that can\u0027t be done until we can actually correctly correlate the triggered tasks with the batched requests.",
+      "parentUuid": "eaccfe25_f72933c4",
+      "revId": "647ebf99566b93c49651fc25bc35c9fd4e43d358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da2cc42c_53538a42",
