@@ -107,20 +107,24 @@ func TestTerminateBots(t *testing.T) {
 				if taskID == stillRunningTaskID && countLoop < 2 {
 					countLoop += 1
 					return &swarmingv2.TaskResultResponse{
+						TaskId: taskID,
 						State: swarmingv2.TaskState_RUNNING,
 					}, nil
 				}
 				if taskID == failTaskID {
 					return &swarmingv2.TaskResultResponse{
+						TaskId: taskID,
 						State: swarmingv2.TaskState_TIMED_OUT,
 					}, errors.New("failed to call GetTaskResult")
 				}
 				if taskID == statusNotCompletedTaskID {
 					return &swarmingv2.TaskResultResponse{
+						TaskId: taskID,
 						State: swarmingv2.TaskState_BOT_DIED,
 					}, nil
 				}
 				return &swarmingv2.TaskResultResponse{
+					TaskId: taskID,
 					State: swarmingv2.TaskState_COMPLETED,
 				}, nil
 			},
