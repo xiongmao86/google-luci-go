@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc06ed41_79c5d74f",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-06T07:11:44Z",
+      "side": 1,
+      "message": "I\u0027d add an annotation. It\u0027d be helpful for finding the call stack quicker.\ni.e.,\n```\nreturn nil, errors.Annotate(err, \"loadPolicies\").Err()\n```",
+      "range": {
+        "startLine": 92,
+        "startChar": 14,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5647650d_f47f99cd",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-06T07:11:44Z",
+      "side": 1,
+      "message": "Please iterate this list in the reverse order. The latter position takes the higher precedence.",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e6e936_2a331127",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-06T07:11:44Z",
+      "side": 1,
+      "message": "Please find the value format.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/config.proto;l\u003d805-806",
+      "range": {
+        "startLine": 102,
+        "startChar": 68,
+        "endLine": 102,
+        "endChar": 93
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
