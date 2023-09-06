@@ -17,12 +17,15 @@ package build
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"io"
 	"strings"
 	"sync"
 
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/logdog/client/butlerlib/streamclient"
+	"go.chromium.org/luci/logdog/common/types"
 )
 
 // Loggable is the common interface for build entities which have log data
@@ -37,7 +40,7 @@ import (
 // The log name "log" is reserved, and will automatically capture all logging
 // outputs generated with the "go.chromium.org/luci/common/logging" API.
 type Loggable interface {
-	// Log creates a new log stream (by default, line-oriented text) with the
+	// NewLog creates a new log stream (by default, line-oriented text) with the
 	// given name.
 	//
 	// To uphold the requirements of the Build proto message, duplicate log names
@@ -48,9 +51,16 @@ type Loggable interface {
 	// options.
 	//
 	// The stream will close when the associated object (step or build) is End'd.
+	NewLog(name string, opts ...streamclient.Option) *Log
+
+	// Log is identical to NewLog but provides only an io.Writer. The io.Writer
+	// is guaranteed to be a *Log.
+	//
+	// This exists as part of the interface only for backwards-compatibility.
+	// Callers should prefer NewLog, which can be used interchangeably.
 	Log(name string, opts ...streamclient.Option) io.Writer
 
-	// Log creates a new datagram-oriented log stream with the given name.
+	// LogDatagram creates a new datagram-oriented log stream with the given name.
 	//
 	// To uphold the requirements of the Build proto message, duplicate log names
 	// will be deduplicated with the same algorithm used for deduplicating step
@@ -142,3 +152,24 @@ var _ streamclient.DatagramStream = nopDatagramStream{}
 
 func (n nopDatagramStream) WriteDatagram(dg []byte) error { return nil }
 func (n nopDatagramStream) Close() error                  { return nil }
+
+// Log represents a step or build log. It can be written to directly,
+// and also provides additional information about the log itself.
+type Log struct {
+	w     io.Writer
+	ref   *bbpb.Log
+	state *State
+}
+
+// Write implements the io.Writer interface for *Log.
+func (l *Log) Write(buf []byte) (int, error) {
+	return l.w.Write(buf)
+}
+
+// UILink returns a URL to this log fit for surfacing in the LUCI UI.
+func (l *Log) UILink() string {
+	namespace := l.state.logNamespace
+	stream := types.StreamName(l.ref.Url)
+	ld := l.state.Build().GetInfra().GetLogdog()
+	return fmt.Sprintf("https://%s/logs/%s/%s/+/%s%s", ld.Hostname, ld.Project, ld.Prefix, namespace, stream)
+}

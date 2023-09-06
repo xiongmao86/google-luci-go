@@ -262,26 +262,39 @@ func (s *Step) End(err error) {
 //   - `dedupedName` - the deduplicated version of `name`
 //   - `relLdName` - The logdog stream name, relative to this process'
 //     LOGDOG_NAMESPACE, suitable for use with s.state.logsink.
-func (s *Step) addLog(name string, openStream func(dedupedName string, relLdName ldTypes.StreamName) func() error) {
-	relLdName := ""
+func (s *Step) addLog(name string, openStream func(dedupedName string, relLdName ldTypes.StreamName) func() error) *bbpb.Log {
+	var logRef *bbpb.Log
 	s.mutate(func() bool {
 		name = s.logNames.resolveName(name)
-		relLdName = fmt.Sprintf("%s/log/%d", s.relLogPrefix, len(s.stepPb.Logs))
-		s.stepPb.Logs = append(s.stepPb.Logs, &bbpb.Log{
+		relLdName := fmt.Sprintf("%s/log/%d", s.relLogPrefix, len(s.stepPb.Logs))
+		logRef = &bbpb.Log{
 			Name: name,
 			Url:  relLdName,
-		})
+		}
+		s.stepPb.Logs = append(s.stepPb.Logs, logRef)
 		if closer := openStream(name, ldTypes.StreamName(relLdName)); closer != nil {
 			s.logClosers[relLdName] = closer
 		}
 		return true
 	})
+	return logRef
 }
 
-// Log creates a new step-level line-oriented text log stream with the given name.
+// Log creates a new step-level line-oriented text log stream with the given name and
+// returns a writer to it. If additional information about the newly-created log would
+// be useful, use NewLog.
 //
 // The stream will close when the step is End'd.
 func (s *Step) Log(name string, opts ...streamclient.Option) io.Writer {
+	return s.NewLog(name, opts...)
+}
+
+// NewLog creates a new step-level line-oriented text log stream with the given name.
+// Returns a Log value which can be written to directly, but also provides additional
+// information about the log itself.
+//
+// The stream will close when the step is End'd.
+func (s *Step) NewLog(name string, opts ...streamclient.Option) *Log {
 	ls := s.logsink()
 	var ret io.WriteCloser
 	var openStream func(string, ldTypes.StreamName) func() error
@@ -308,9 +321,11 @@ func (s *Step) Log(name string, opts ...streamclient.Option) io.Writer {
 			return ret.Close
 		}
 	}
-
-	s.addLog(name, openStream)
-	return ret
+	return &Log{
+		w:     ret,
+		ref:   s.addLog(name, openStream),
+		state: s.state,
+	}
 }
 
 // LogDatagram creates a new step-level datagram log stream with the given name.
