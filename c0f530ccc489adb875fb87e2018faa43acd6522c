@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "249e14ee_65a56b41",
+        "filename": "client/cmd/swarming/swarmingimpl/base/base.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-06T19:26:57Z",
+      "side": 1,
+      "message": "Ah okay! I missed the `feats.OutputsJSON.DefaultToStdout` - this seems fine to me!",
+      "parentUuid": "886f7b51_03c65c01",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 357,
+        "endChar": 9
+      },
+      "revId": "c0f530ccc489adb875fb87e2018faa43acd6522c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f576b121_f2417fc8",

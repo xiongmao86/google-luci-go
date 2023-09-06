@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6eedc22_bf9d5923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-06T19:26:57Z",
+      "side": 1,
+      "message": "LGTM! This is a solid refactoring 😊",
+      "revId": "f4e43212e36842838a8ade8d48a9847d88c2b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70b32cd_82b0112b",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-06T19:26:57Z",
+      "side": 1,
+      "message": "Should this be returned as part of output rather than `printed` to stdout?",
+      "range": {
+        "startLine": 468,
+        "startChar": 3,
+        "endLine": 468,
+        "endChar": 26
+      },
+      "revId": "f4e43212e36842838a8ade8d48a9847d88c2b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598f7b6e_50243e07",
+        "filename": "client/cmd/swarming/swarmingimpl/reproduce.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-06T19:26:57Z",
+      "side": 1,
+      "message": "I think we should eventually add a flag `--clear` and turn this off by default. It seems like a few users deleted their home directories. Wdyt?",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "f4e43212e36842838a8ade8d48a9847d88c2b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb2f00d4_9ad4f27b",
+        "filename": "client/cmd/swarming/swarmingimpl/reproduce.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-06T19:26:57Z",
+      "side": 1,
+      "message": "I\u0027m assuming the `tricium` check ran here is a red herring since `err !\u003d nil` means that the `defer exported.Close()` will not be run.",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 24
+      },
+      "revId": "f4e43212e36842838a8ade8d48a9847d88c2b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
