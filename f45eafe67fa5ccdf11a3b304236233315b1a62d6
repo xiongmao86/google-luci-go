@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f45eafe67fa5ccdf11a3b304236233315b1a62d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1452f4d6_40ae9e44",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-06T22:41:15Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about this. Theoretically we could just keep a hardcoded map in Buildbucket (not in config), since this is temporary anyway.",
+      "range": {
+        "startLine": 992,
+        "startChar": 1,
+        "endLine": 992,
+        "endChar": 54
+      },
+      "revId": "f45eafe67fa5ccdf11a3b304236233315b1a62d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
