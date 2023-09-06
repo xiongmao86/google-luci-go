@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69ffcdc_fd4cb3d5",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-09-06T05:44:18Z",
+      "side": 1,
+      "message": "will become available in storage. Updated.\n\nThe build order shouldn\u0027t be relied on and packages may be executed in parallel.\n\nComment added.",
+      "parentUuid": "180b0e99_f29d8547",
+      "range": {
+        "startLine": 70,
+        "startChar": 65,
+        "endLine": 70,
+        "endChar": 68
+      },
+      "revId": "19a63f0a85e64478c9be20a7a3740f853dc297a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd9ffaf_c842c18f",
@@ -176,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb74a20_eeee01d4",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-09-06T05:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c1e5129_666c9c40",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 17
+      },
+      "revId": "19a63f0a85e64478c9be20a7a3740f853dc297a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f806418f_98ce9b27",
@@ -236,6 +284,30 @@
       "writtenOn": "2023-09-06T02:44:22Z",
       "side": 1,
       "message": "Can you add an example or something of when/why this would be used?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "19a63f0a85e64478c9be20a7a3740f853dc297a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90728b3_e933e8b8",
+        "filename": "cipkg/base/workflow/generator.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-09-06T05:44:18Z",
+      "side": 1,
+      "message": "Updated comments. This is preferred to avoid manually handling dependencies.",
+      "parentUuid": "854c3431_f0b12764",
       "range": {
         "startLine": 30,
         "startChar": 0,
