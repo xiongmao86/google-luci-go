@@ -17,6 +17,7 @@ package build
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -25,6 +26,8 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/logdog/common/types"
+	"go.chromium.org/luci/luciexe"
 )
 
 // Start is the 'inner' entrypoint to this library.
@@ -64,6 +67,9 @@ func Start(ctx context.Context, initial *bbpb.Build, opts ...StartOption) (*Stat
 	logClosers := map[string]func() error{}
 	outputProps := make(map[string]*outputPropertyState, len(outputReservationKeys))
 	ret := newState(initial, logClosers, outputProps)
+
+	// Get the LOGDOG_NAMESPACE for this build.
+	ret.logNamespace = types.StreamName(os.Getenv(luciexe.LogdogNamespaceEnv)).AsNamespace()
 
 	for ns := range outputReservationKeys {
 		ret.outputProperties[ns] = &outputPropertyState{}

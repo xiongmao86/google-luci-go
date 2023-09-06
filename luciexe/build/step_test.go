@@ -210,7 +210,16 @@ func TestStepLog(t *testing.T) {
 	Convey(`Step logging`, t, func() {
 		scFake, lc := streamclient.NewUnregisteredFake("fakeNS")
 		ctx, _ := testclock.UseTime(context.Background(), testclock.TestRecentTimeUTC)
-		buildState, ctx, err := Start(ctx, &bbpb.Build{}, OptLogsink(lc))
+		build := &bbpb.Build{
+			Infra: &bbpb.BuildInfra{
+				Logdog: &bbpb.BuildInfra_LogDog{
+					Hostname: "logs.chromium.org",
+					Project:  "example",
+					Prefix:   "builds/8888888888",
+				},
+			},
+		}
+		buildState, ctx, err := Start(ctx, build, OptLogsink(lc))
 		So(err, ShouldBeNil)
 		defer func() { buildState.End(nil) }()
 		So(buildState, ShouldNotBeNil)
@@ -236,6 +245,7 @@ func TestStepLog(t *testing.T) {
 		Convey(`can open logs`, func() {
 			step, _ := StartStep(ctx, "some step")
 			log := step.Log("some log")
+			So(log.UILink(), ShouldEqual, "https://logs.chromium.org/logs/example/builds/8888888888/+/step/0/log/1")
 			fmt.Fprintln(log, "here's some stuff")
 			step.End(nil)
 
