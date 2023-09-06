@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c009151_58c6194d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-06T23:48:20Z",
+      "side": 1,
+      "message": "Sorry for delay, we ended up doing a lot of refactoring and other work on the cli tool. I\u0027m planning to revisit this after https://crrev.com/c/4845269 lands.\n\nIdeally I\u0027d like to do the following:\n\n```\n{\n  results: [\n    {\n      task: {...task metadata...}\n      error: \"if there is an issue, it will be in this string\"\n    }\n  ],\n  \n}\n```\n\nThis will be behind a feature flag to not break other users.",
+      "parentUuid": "fecc0fd7_70e0f2d8",
+      "revId": "647ebf99566b93c49651fc25bc35c9fd4e43d358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da2cc42c_53538a42",
