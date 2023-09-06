@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c705aa31_eb5d68f7",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-06T01:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7f98086_d306011d",
+      "range": {
+        "startLine": 436,
+        "startChar": 1,
+        "endLine": 436,
+        "endChar": 30
+      },
+      "revId": "aa3e008e3db37cda1e621629b441c154f82569a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6733a1e8_8fdbac53",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "613929c3_bd653621",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-06T01:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6733a1e8_8fdbac53",
+      "revId": "aa3e008e3db37cda1e621629b441c154f82569a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de883f31_1cfc314b",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-09-05T07:31:27Z",
       "side": 1,
       "message": "optional: include_bisection_results (less wordy)",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "aa3e008e3db37cda1e621629b441c154f82569a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50d4899_6fab827f",
+        "filename": "analysis/proto/v1/predicate.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-06T01:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de883f31_1cfc314b",
       "range": {
         "startLine": 65,
         "startChar": 7,
