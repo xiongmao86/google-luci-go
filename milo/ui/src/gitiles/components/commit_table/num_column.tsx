@@ -24,7 +24,7 @@ export interface NumContentCellProps {
 
 export function NumContentCell({ num }: NumContentCellProps) {
   return (
-    <TableCell>
+    <TableCell data-testid="commit-num">
       <b>{num}.</b>
     </TableCell>
   );
