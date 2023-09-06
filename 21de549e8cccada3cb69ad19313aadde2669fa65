@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61d787cd_74b05f5d",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-06T04:39:29Z",
+      "side": 1,
+      "message": "Second thought about this, \nit\u0027s probably more intuitive to have test and compile metrics to always separate or always combined. \nWhat about deleting these 3 metrics, and create 3 new one with test and compile metrics combined. eg `bisection/rerun/running_count`",
+      "parentUuid": "40c49aba_9b97f3f3",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "21de549e8cccada3cb69ad19313aadde2669fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a3be29a_383eba9c",
         "filename": "bisection/metrics/metrics.go",
         "patchSetId": 2
