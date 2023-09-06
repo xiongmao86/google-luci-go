@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663b2f0c_9ed33bf0",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-06T18:05:18Z",
+      "side": 1,
+      "message": "need to reset it here as well",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 1
+      },
+      "revId": "7f63c191e79d8e0618e34a7802109a2052d8903c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
