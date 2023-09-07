@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3caf580_74004051",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-07T00:25:49Z",
+      "side": 1,
+      "message": "I actually don\u0027t mind if we keep them separate or combine, even we keep them separate, I think there is a way to join them in the dashboard.\n\nBut perhaps combining may make it easier.",
+      "parentUuid": "61d787cd_74b05f5d",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "21de549e8cccada3cb69ad19313aadde2669fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a3be29a_383eba9c",
         "filename": "bisection/metrics/metrics.go",
         "patchSetId": 2
