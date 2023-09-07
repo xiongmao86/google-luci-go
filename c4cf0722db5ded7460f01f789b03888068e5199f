@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4a6b23_66721707",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-07T20:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc06ed41_79c5d74f",
+      "range": {
+        "startLine": 92,
+        "startChar": 14,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5647650d_f47f99cd",
@@ -229,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e81340_b2092027",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-07T20:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9df9463_7a677c81",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19b79ad4_56f938c1",
@@ -242,6 +290,30 @@
       "writtenOn": "2023-09-07T03:12:15Z",
       "side": 1,
       "message": "cvtesting should already provide this hook for you. See: https://pkg.go.dev/go.chromium.org/luci/cv/internal/cvtesting#Test.AddMember",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066549b2_e49724d4",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-07T20:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19b79ad4_56f938c1",
       "range": {
         "startLine": 72,
         "startChar": 0,
@@ -283,6 +355,24 @@
       "side": 1,
       "message": "Not sure if I understand correctly, all of the tests have different values for this. Each test case tries a different set of user limits for the case.",
       "parentUuid": "11698a08_3cbf4d4a",
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "631efa8e_ff45a5f0",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-07T20:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0e3379_865e4e0a",
       "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
