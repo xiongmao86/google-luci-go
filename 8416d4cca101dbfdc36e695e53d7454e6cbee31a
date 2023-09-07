@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf632703_8bc12ee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-09-07T21:39:50Z",
+      "side": 1,
+      "message": "Revert reason: \n\"tl;dr is this change was never released in luci-scheduler. When I made a new release to luci-scheduler yesterday, it looks like this change gets released as well and is making excessive calls to fetch non-existent .gitmodules.\"\n\nSince the original CL (https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4598030) the files changed directories, so a simple revert did not work.",
+      "revId": "8416d4cca101dbfdc36e695e53d7454e6cbee31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
