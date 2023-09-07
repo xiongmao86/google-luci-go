@@ -559,6 +559,13 @@ def _validate_tryjob_experiment(attr, val, *, default = None, required = False):
 #     timeout failure immediately exhausts all retry quota for the CQ attempt).
 #     This is to avoid adding more requests to an already overloaded system.
 #
+# `cq.TRYJOB_ATTENTION_*` constants define possible values for `tryjob_attention`
+# field of luci.cq_group(...):
+#   * **cq.TRYJOB_ATTENTION_UNSET**: Adds the CL owner and CQ votes or patchset
+#     uploader (new patchset runs only) to the attention set on CV pass or fail.
+#   * **cq.TRYJOB_ATTENTION_NONE**: Does not add anyone to the attention set on
+#     CV pass or fail.
+#
 # `cq.COMMENT_LEVEL_*` constants define possible values for `result_visibility`
 # field of luci.cq_tryjob_verifier(...):
 #   * **cq.COMMENT_LEVEL_UNSET**: Equivalent to cq.COMMENT_LEVEL_FULL for now.
@@ -631,6 +638,8 @@ cq = struct(
         transient_failure_weight = 1,
         timeout_weight = 2,
     ),
+    TRYJOB_ATTENTION_UNSET = cq_pb.ConfigGroup.TRYJOB_ATTENTION_UNSET,
+    TRYJOB_ATTENTION_NONE = cq_pb.ConfigGroup.TRYJOB_ATTENTION_NONE,
     COMMENT_LEVEL_UNSET = cq_pb.COMMENT_LEVEL_UNSET,
     COMMENT_LEVEL_FULL = cq_pb.COMMENT_LEVEL_FULL,
     COMMENT_LEVEL_RESTRICTED = cq_pb.COMMENT_LEVEL_RESTRICTED,

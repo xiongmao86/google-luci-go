@@ -38,6 +38,7 @@ def _cq_group(
         user_limits = None,
         user_limit_default = None,
         post_actions = None,
+        tryjob_attention = None,
         tryjob_experiments = None):
     """Defines a set of refs to watch and a set of verifier to run.
 
@@ -116,6 +117,9 @@ def _cq_group(
       post_actions: a list of post actions or None.
         Please refer to cq.post_action_* for all the available post actions.
         e.g., cq.post_action_gerrit_label_votes(...)
+      tryjob_attention: one of the `cq.TRYJOB_ATTENTION_*` constants that
+        define who should be added to the attention set on tryjob pass or fail.
+        Default is `cq.TRYJOB_ATTENTION_UNSET`.
       tryjob_experiments: a list of cq.tryjob_experiment(...) or None. The
         experiments will be enabled when launching Tryjobs if condition is met.
     """
@@ -167,6 +171,9 @@ def _cq_group(
             fail("post_action[%d]: duplicate post_action name '%s'" % (i, pa.name))
         known_action_names[pa.name] = i
 
+    if tryjob_attention == None:
+        tryjob_attention = cq.TRYJOB_ATTENTION_UNSET
+
     validate.list("tryjob_experiments", tryjob_experiments, required = False)
     known_exp_names = dict()
     for i, te in enumerate(tryjob_experiments or []):
@@ -208,6 +215,7 @@ def _cq_group(
         "user_limits": user_limits,
         "user_limit_default": user_limit_default,
         "post_actions": post_actions,
+        "tryjob_attention": tryjob_attention,
         "tryjob_experiments": tryjob_experiments,
     })
     graph.add_edge(keys.project(), key)

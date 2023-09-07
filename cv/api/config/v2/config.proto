@@ -75,7 +75,7 @@ message Config {
 // ConfigGroup allows one to share single verifiers config across a set of
 // Gerrit repositories, which may be in different Gerrit installations.
 message ConfigGroup {
-  // Next field number: 10.
+  // Next field number: 13.
 
   reserved 3; // allow_cq_depend.
 
@@ -249,6 +249,18 @@ message ConfigGroup {
         items: {message: {required: true}}
       }
   ];
+
+  enum TryJobAttentionMode {
+      // TRYJOB_ATTENTION_UNSET adds the CL owner and CQ votes or patchset
+      // uploader (new patchset runs only) to the attention set on CV pass or
+      // fail.
+      TRYJOB_ATTENTION_UNSET = 0;
+
+      // TRYJOB_ATTENTION_NONE does not add anyone to the attention set on CV
+      // pass or fail.
+      TRYJOB_ATTENTION_NONE = 1;
+  };
+  TryJobAttentionMode tryjob_attention = 12;
 
   // TryjobExperiment is experiment (e.g. Buildbucket Build experiment) that
   // will be enabled on the Tryjobs of CLs that meet the condition.

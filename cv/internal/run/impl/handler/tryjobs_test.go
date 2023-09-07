@@ -349,3 +349,184 @@ func TestOnCompletedExecuteTryjobs(t *testing.T) {
 		})
 	})
 }
+
+// Equivalent to TestOnCompletedExecuteTryjobs except that with
+// TRYJOB_ATTENTION_NONE no one should be added to the attention sets.
+func TestOnCompletedExecuteTryjobsTryJobAttentionNone(t *testing.T) {
+	t.Parallel()
+
+	Convey("OnCompletedExecuteTryjobs works with TRYJOBS_ATTENTION_NONE", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp(t)
+		defer cancel()
+
+		const (
+			lProject = "chromium"
+			gHost    = "example-review.googlesource.com"
+			opID     = "1-1"
+		)
+		now := ct.Clock.Now().UTC()
+
+		prjcfgtest.Create(ctx, lProject, &cfgpb.Config{ConfigGroups: []*cfgpb.ConfigGroup{{
+			Name: "single",
+			TryjobAttention: cfgpb.ConfigGroup_TRYJOB_ATTENTION_NONE,
+		}}})
+		rs := &state.RunState{
+			Run: run.Run{
+				ID:            common.MakeRunID(lProject, now, 1, []byte("deadbeef")),
+				Status:        run.Status_RUNNING,
+				CreateTime:    now.Add(-2 * time.Minute),
+				StartTime:     now.Add(-1 * time.Minute),
+				Mode:          run.DryRun,
+				ConfigGroupID: prjcfgtest.MustExist(ctx, lProject).ConfigGroupIDs[0],
+				CLs:           common.CLIDs{1},
+				OngoingLongOps: &run.OngoingLongOps{
+					Ops: map[string]*run.OngoingLongOps_Op{
+						opID: {
+							Work: &run.OngoingLongOps_Op_ExecuteTryjobs{
+								ExecuteTryjobs: &tryjob.ExecuteTryjobsPayload{
+									TryjobsUpdated: []int64{123},
+								},
+							},
+						},
+					},
+				},
+			},
+		}
+
+		for _, clid := range rs.CLs {
+			ci := gf.CI(100 + int(clid))
+			So(datastore.Put(ctx,
+				&run.RunCL{
+					ID:         clid,
+					Run:        datastore.MakeKey(ctx, common.RunKind, string(rs.ID)),
+					ExternalID: changelist.MustGobID(gHost, ci.GetNumber()),
+					Detail: &changelist.Snapshot{
+						LuciProject: lProject,
+						Kind: &changelist.Snapshot_Gerrit{
+							Gerrit: &changelist.Gerrit{
+								Host: gHost,
+								Info: proto.Clone(ci).(*gerritpb.ChangeInfo),
+							},
+						},
+					},
+				},
+			), ShouldBeNil)
+		}
+
+		result := &eventpb.LongOpCompleted{
+			OperationId: opID,
+		}
+		h, _ := makeTestHandler(&ct)
+
+		Convey("on long op success", func() {
+			result.Status = eventpb.LongOpCompleted_SUCCEEDED
+
+			Convey("Tryjob execution succeeds", func() {
+				err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+					return tryjob.SaveExecutionState(ctx, rs.ID, &tryjob.ExecutionState{
+						Status: tryjob.ExecutionState_SUCCEEDED,
+					}, 0, nil)
+				}, nil)
+				So(err, ShouldBeNil)
+				Convey("Dry Run", func() {
+					rs.Mode = run.DryRun
+					res, err := h.OnLongOpCompleted(ctx, rs, result)
+					So(err, ShouldBeNil)
+					So(res.State.Status, ShouldEqual, run.Status_RUNNING)
+					So(res.State.Tryjobs, ShouldResembleProto, &run.Tryjobs{
+						State: &tryjob.ExecutionState{
+							Status: tryjob.ExecutionState_SUCCEEDED,
+						},
+					})
+					So(res.State.OngoingLongOps.GetOps(), ShouldHaveLength, 1)
+					for _, op := range res.State.OngoingLongOps.GetOps() {
+						So(op.GetResetTriggers(), ShouldNotBeNil)
+						So(op.GetResetTriggers().GetRequests(), ShouldResembleProto, []*run.OngoingLongOps_Op_ResetTriggers_Request{
+							{
+								Clid:    int64(rs.CLs[0]),
+								Message: "This CL has passed the run",
+								Notify: []run.OngoingLongOps_Op_ResetTriggers_Whom{
+									run.OngoingLongOps_Op_ResetTriggers_OWNER,
+									run.OngoingLongOps_Op_ResetTriggers_CQ_VOTERS,
+								},
+							},
+						})
+						So(op.GetResetTriggers().GetRunStatusIfSucceeded(), ShouldEqual, run.Status_SUCCEEDED)
+					}
+					So(res.SideEffectFn, ShouldBeNil)
+					So(res.PreserveEvents, ShouldBeFalse)
+				})
+				Convey("New Patchset Run, no message is posted", func() {
+					rs.Mode = run.NewPatchsetRun
+					res, err := h.OnLongOpCompleted(ctx, rs, result)
+					So(err, ShouldBeNil)
+					So(res.State.Status, ShouldEqual, run.Status_RUNNING)
+					So(res.State.Tryjobs, ShouldResembleProto, &run.Tryjobs{
+						State: &tryjob.ExecutionState{
+							Status: tryjob.ExecutionState_SUCCEEDED,
+						},
+					})
+					So(res.State.OngoingLongOps.GetOps(), ShouldHaveLength, 1)
+					for _, op := range res.State.OngoingLongOps.GetOps() {
+						So(op.GetResetTriggers(), ShouldNotBeNil)
+						So(op.GetResetTriggers().GetRequests(), ShouldResembleProto, []*run.OngoingLongOps_Op_ResetTriggers_Request{
+							{Clid: int64(rs.CLs[0])},
+						})
+						So(op.GetResetTriggers().GetRunStatusIfSucceeded(), ShouldEqual, run.Status_SUCCEEDED)
+					}
+					So(res.SideEffectFn, ShouldBeNil)
+					So(res.PreserveEvents, ShouldBeFalse)
+				})
+			})
+
+			Convey("Tryjob execution failed", func() {
+				var whoms []run.OngoingLongOps_Op_ResetTriggers_Whom
+				Convey("On CQ Vote Run", func() {
+					rs.Mode = run.DryRun
+					whoms = []run.OngoingLongOps_Op_ResetTriggers_Whom{
+						run.OngoingLongOps_Op_ResetTriggers_OWNER,
+						run.OngoingLongOps_Op_ResetTriggers_CQ_VOTERS,
+					}
+				})
+				Convey("On New Patchset Run", func() {
+					rs.Mode = run.NewPatchsetRun
+					whoms = []run.OngoingLongOps_Op_ResetTriggers_Whom{
+						run.OngoingLongOps_Op_ResetTriggers_OWNER,
+						run.OngoingLongOps_Op_ResetTriggers_PS_UPLOADER,
+					}
+				})
+				err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+					return tryjob.SaveExecutionState(ctx, rs.ID, &tryjob.ExecutionState{
+						Status:        tryjob.ExecutionState_FAILED,
+						FailureReason: "build 12345 failed",
+					}, 0, nil)
+				}, nil)
+				So(err, ShouldBeNil)
+				res, err := h.OnLongOpCompleted(ctx, rs, result)
+				So(err, ShouldBeNil)
+				So(res.State.Status, ShouldEqual, run.Status_RUNNING)
+				So(res.State.Tryjobs, ShouldResembleProto, &run.Tryjobs{
+					State: &tryjob.ExecutionState{
+						Status:        tryjob.ExecutionState_FAILED,
+						FailureReason: "build 12345 failed",
+					},
+				})
+				So(res.State.OngoingLongOps.GetOps(), ShouldHaveLength, 1)
+				for _, op := range res.State.OngoingLongOps.GetOps() {
+					So(op.GetResetTriggers(), ShouldNotBeNil)
+					So(op.GetResetTriggers().GetRequests(), ShouldResembleProto, []*run.OngoingLongOps_Op_ResetTriggers_Request{
+						{
+							Clid:                 int64(rs.CLs[0]),
+							Message:              "This CL has failed the run. Reason:\n\nbuild 12345 failed",
+							Notify:               whoms,
+						},
+					})
+					So(op.GetResetTriggers().GetRunStatusIfSucceeded(), ShouldEqual, run.Status_FAILED)
+				}
+				So(res.SideEffectFn, ShouldBeNil)
+				So(res.PreserveEvents, ShouldBeFalse)
+			})
+		})
+	})
+}

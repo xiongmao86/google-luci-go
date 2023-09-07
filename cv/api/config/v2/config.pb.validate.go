@@ -466,6 +466,8 @@ func (m *ConfigGroup) validate(all bool) error {
 
 	}
 
+	// no validation rules for TryjobAttention
+
 	for idx, item := range m.GetTryjobExperiments() {
 		_, _ = idx, item
 

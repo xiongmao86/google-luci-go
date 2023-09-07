@@ -1173,6 +1173,7 @@ def _cq_config_group(cq_group, project):
         user_limits = user_limits,
         user_limit_default = user_limit_default,
         post_actions = post_actions,
+        tryjob_attention = cq_group.props.tryjob_attention,
         tryjob_experiments = tryjob_experiments,
     )
 

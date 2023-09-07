@@ -27,7 +27,10 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
@@ -70,6 +73,12 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 		logging.Warningf(ctx, "long operation to execute Tryjobs has completed but Run is %s.", rs.Status)
 		return &Result{State: rs}, nil
 	}
+
+	cg, err := prjcfg.GetConfigGroup(ctx, rs.ID.LUCIProject(), rs.ConfigGroupID)
+	if err != nil {
+		return nil, errors.Annotate(err, "prjcfg.GetConfigGroup").Err()
+	}
+
 	var (
 		runStatus       run.Status
 		msg             string
@@ -130,13 +139,15 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 
 	if run.IsEnded(runStatus) {
 		var meta reviewInputMeta
-		if msg != "" && attentionReason != "" {
+		if msg != "" {
 			whoms := rs.Mode.GerritNotifyTargets()
 			meta = reviewInputMeta{
 				message:        msg,
 				notify:         whoms,
-				addToAttention: whoms,
-				reason:         attentionReason,
+			}
+			if cg.Content.GetTryjobAttention() != cfgpb.ConfigGroup_TRYJOB_ATTENTION_NONE && attentionReason != "" {
+				meta.addToAttention = whoms
+				meta.reason = attentionReason
 			}
 		}
 		metas := make(map[common.CLID]reviewInputMeta, len(rs.CLs))

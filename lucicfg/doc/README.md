@@ -2312,6 +2312,7 @@ luci.cq_group(
     user_limits = None,
     user_limit_default = None,
     post_actions = None,
+    tryjob_attention = None,
     tryjob_experiments = None,
 )
 ```
@@ -2346,6 +2347,7 @@ pub/sub integration is enabled for the Gerrit host.
 * **user_limits**: a list of [cq.user_limit(...)](#cq.user-limit) or None. **WARNING**: Please contact luci-eng@ before setting this param. They specify per-user limits/quotas for given principals. At the time of a Run start, CV looks up and applies the first matching [cq.user_limit(...)](#cq.user-limit) to the Run, and postpones the start if limits were reached already. If none of the user_limit(s) were applicable, `user_limit_default` will be applied instead. Each [cq.user_limit(...)](#cq.user-limit) must specify at least one user or group.
 * **user_limit_default**: [cq.user_limit(...)](#cq.user-limit) or None. **WARNING*:: Please contact luci-eng@ before setting this param. If none of limits in `user_limits` are applicable and `user_limit_default` is not specified, the user is granted unlimited runs and tryjobs. `user_limit_default` must not specify users and groups.
 * **post_actions**: a list of post actions or None. Please refer to cq.post_action_* for all the available post actions. e.g., [cq.post_action_gerrit_label_votes(...)](#cq.post-action-gerrit-label-votes)
+* **tryjob_attention**: one of the `cq.TRYJOB_ATTENTION_*` constants that define who should be added to the attention set on tryjob pass or fail. Default is `cq.TRYJOB_ATTENTION_UNSET`.
 * **tryjob_experiments**: a list of [cq.tryjob_experiment(...)](#cq.tryjob-experiment) or None. The experiments will be enabled when launching Tryjobs if condition is met.
 
 
@@ -3330,6 +3332,13 @@ field of [luci.cq_group(...)](#luci.cq-group):
     considered "twice as heavy" as non-timeout failures (e.g. one retried
     timeout failure immediately exhausts all retry quota for the CQ attempt).
     This is to avoid adding more requests to an already overloaded system.
+
+`cq.TRYJOB_ATTENTION_*` constants define possible values for `tryjob_attention`
+field of [luci.cq_group(...)](#luci.cq-group):
+  * **cq.TRYJOB_ATTENTION_UNSET**: Adds the CL owner and CQ votes or patchset
+    uploader (new patchset runs only) to the attention set on CV pass or fail.
+  * **cq.TRYJOB_ATTENTION_NONE**: Does not add anyone to the attention set on
+    CV pass or fail.
 
 `cq.COMMENT_LEVEL_*` constants define possible values for `result_visibility`
 field of [luci.cq_tryjob_verifier(...)](#luci.cq-tryjob-verifier):

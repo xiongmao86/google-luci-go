@@ -536,6 +536,7 @@ luci.cq_group(
         run = cq.run_limits(max_active = 1),
         tryjob = cq.tryjob_limits(max_active = 40),
     ),
+    tryjob_attention = cq.TRYJOB_ATTENTION_NONE,
     tryjob_experiments = [
         cq.tryjob_experiment(
             name = "infra.experiment.internal",
@@ -746,6 +747,7 @@ lucicfg.emit(
 #       }
 #     }
 #   }
+#   tryjob_attention: TRYJOB_ATTENTION_NONE
 #   tryjob_experiments {
 #     name: "infra.experiment.internal"
 #     condition {
