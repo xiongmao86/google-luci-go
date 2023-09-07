@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f74b69d_dc64baec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2023-09-07T21:07:28Z",
+      "side": 1,
+      "message": "This is the first time I\u0027ve gone into the depths of the starlark code, so please let me know if this approach looks wrong or I\u0027m missing something important.",
+      "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77df53c_1ddc057d",
+        "filename": "cv/internal/run/impl/handler/tryjobs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2023-09-07T21:07:28Z",
+      "side": 1,
+      "message": "This is mostly a copy of the test above, as I couldn\u0027t figure out how else to make a variant with a different ConfigGroup. I\u0027m very open to suggestions of better ways of doing this.",
+      "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
