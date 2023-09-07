@@ -91,6 +91,30 @@
       },
       "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c2533a_3031dd3b",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-07T17:44:53Z",
+      "side": 1,
+      "message": "For the initial implementation, we have removed the quota limited. This option will be removed once the integration part with stacked changes is done.",
+      "parentUuid": "f2c7b112_a383d140",
+      "range": {
+        "startLine": 290,
+        "startChar": 19,
+        "endLine": 290,
+        "endChar": 20
+      },
+      "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
