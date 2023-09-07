@@ -75,7 +75,7 @@ type File struct {
 	// Revision is a key for parent Revision.
 	Revision *datastore.Key `gae:"$parent"`
 	// CreateTime is the timestamp when this File entity is imported.
-	CreateTime time.Time `gae:"create_time,noindex"`
+	CreateTime time.Time `gae:"create_time"`
 	// Content is the gzipped raw content of the small config file.
 	Content []byte `gae:"content,noindex"`
 	// GcsURI is a Google Cloud Storage URI where it stores large gzipped file.
