@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547df94d_6dc4e970",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T16:23:36Z",
+      "side": 1,
+      "message": "nit: my take on index is that we should create it only if it is necessary because that will slow down the speed of write. In this particular case, given that the cron job is running every 5 hours or daily. I think it\u0027s okay for us to load all the File Entities and delete those stale File entities(We shouldn\u0027t gain a lot of entities over the 5 hr or 1 day period). Also, create_time is not a great index key because File entity is written at the same time. All File entities for the same revision will be the same or very close. Therefore, it will create hotspot in the index table. WDYT?",
+      "range": {
+        "startLine": 78,
+        "startChar": 39,
+        "endLine": 78,
+        "endChar": 41
+      },
+      "revId": "81dfd0c7392f76bd8d3cc491eee046b4947569a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30076c38_37c9659e",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T16:23:36Z",
+      "side": 1,
+      "message": "should we also clean up GCS data?",
+      "revId": "81dfd0c7392f76bd8d3cc491eee046b4947569a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
