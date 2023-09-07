@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d643bc_bb4c3d4e",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T16:29:14Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "f3e9cba7119cf4af977cb5b56aa4bad6a33012a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
