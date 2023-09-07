@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c960f454_a2b0a989",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-07T01:11:14Z",
+      "side": 0,
+      "message": "This log is inaccurate and redundant. At L471 in importRevision func, for the validation error, it will directly save the attempt and error will not be thrown to here.",
+      "range": {
+        "startLine": 351,
+        "startChar": 9,
+        "endLine": 351,
+        "endChar": 14
+      },
+      "revId": "c66d1d8003fc1c131ce411dcb55460f5670722a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
