@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3c1e3f6_a627b6c4",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T03:12:15Z",
+      "side": 1,
+      "message": "This seems to contradict what the [documentation](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/config.proto;l\u003d181-182;drc\u003d67b787417c9b7af78872bdaf19013ec2fb419a9a) says. Also, I personally think it\u0027s more intuitive if limits at the beginning of the list takes precedence.",
+      "parentUuid": "5647650d_f47f99cd",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4e6e936_2a331127",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 8
@@ -66,6 +90,92 @@
         "endLine": 102,
         "endChar": 93
       },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e215df_3a6fdddf",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T03:12:15Z",
+      "side": 1,
+      "message": "It looks like the namespace is just the config_group name, if different Projects have same config name, would they override each other. For example, if \"chromium\" project and \"chromeos\" project both have config group \"cq\" and they both have one user limit named \"googler\" but with different limit. Would a chromium user gets accidentally enforced by a chromeos policy?",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989719e1_82a6dfa3",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T03:12:15Z",
+      "side": 1,
+      "message": "nit: I\u0027m curious why is this needed? `ct.SetUp` should already setup a testclock.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b79ad4_56f938c1",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T03:12:15Z",
+      "side": 1,
+      "message": "cvtesting should already provide this hook for you. See: https://pkg.go.dev/go.chromium.org/luci/cv/internal/cvtesting#Test.AddMember",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11698a08_3cbf4d4a",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T03:12:15Z",
+      "side": 1,
+      "message": "This should not be necessary. cg should be reinitialized when the inner Convey Runs. Or you can just do \n\n```\ncg.UserLimits \u003d []*UserLimit{\n  genUserLimit(\"chromies-limit\", 10, []string{\"chromies\", \"chrome-infra\"}),\n  genUserLimit(\"googlers-limit\", 5, []string{\"googlers\"}),\n  genUserLimit(\"partners-limit\", 10, []string{\"partners\"}),\n}\n```\n\t\t\t\nat the beginning to avoid any carry over from other Convey.",
       "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
