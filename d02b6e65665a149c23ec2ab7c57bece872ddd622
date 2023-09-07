@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312920c6_50a621bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-07T23:30:01Z",
+      "side": 1,
+      "message": "Nits: Queries",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "d02b6e65665a149c23ec2ab7c57bece872ddd622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14341a4_a1db2031",
+        "filename": "milo/ui/src/common/hooks/prpc_query/use_prpc_queries.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-07T23:30:01Z",
+      "side": 1,
+      "message": "I find it hard to understand with short acronyms, can we use the full words instead (e.g. \"Service\" instead of \"S\"), it may help with readability.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "d02b6e65665a149c23ec2ab7c57bece872ddd622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
