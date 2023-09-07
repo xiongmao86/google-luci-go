@@ -150,12 +150,6 @@ func (r *Refresher) refreshProject(ctx context.Context, project string, disable 
 		action, actionFn = "disable", DisableProject
 	}
 	err := actionFn(ctx, project, func(ctx context.Context) error {
-		// Refresh quota policies along with project config.
-		_, err := r.qm.WritePolicy(ctx, project)
-		if err != nil {
-			return err
-		}
-
 		return r.pm.UpdateConfig(ctx, project)
 	})
 	if err != nil {
