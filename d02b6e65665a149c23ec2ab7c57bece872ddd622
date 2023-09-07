@@ -45,6 +45,30 @@
       },
       "revId": "d02b6e65665a149c23ec2ab7c57bece872ddd622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f69db7e_6197ccd4",
+        "filename": "milo/ui/src/common/hooks/prpc_query/use_prpc_queries.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-07T23:37:18Z",
+      "side": 1,
+      "message": "The same pattern is used elsewhere. Let\u0027s address this in a follow up CL.",
+      "parentUuid": "c14341a4_a1db2031",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "d02b6e65665a149c23ec2ab7c57bece872ddd622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
