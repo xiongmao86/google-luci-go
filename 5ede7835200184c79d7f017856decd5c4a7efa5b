@@ -22,6 +22,30 @@
       },
       "revId": "5ede7835200184c79d7f017856decd5c4a7efa5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d6669a_96a1d3dc",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-07T00:40:40Z",
+      "side": 1,
+      "message": "This is now populated and returned by buildbucket.\nOlder builds may not have this field populated, but newer builds will always have it.\nThe intent is to \"freeze\" the builder description when the build is created.",
+      "parentUuid": "0fe2a9d0_ea45ab75",
+      "range": {
+        "startLine": 95,
+        "startChar": 54,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "5ede7835200184c79d7f017856decd5c4a7efa5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
