@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8adfd900_ee984ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-07T17:42:47Z",
+      "side": 1,
+      "message": "`",
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc06ed41_79c5d74f",
@@ -73,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff0f0354_103d1b8a",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-07T17:42:47Z",
+      "side": 1,
+      "message": "+1, unless userLimits are read in the reverse order within the code for some reason.",
+      "parentUuid": "b3c1e3f6_a627b6c4",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4e6e936_2a331127",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 8
@@ -119,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1629aa17_b4ce7a8f",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-07T17:42:47Z",
+      "side": 1,
+      "message": "We use the project name for realm. realm is a part of all keys[1][2] within server/quota so that should handle this case.\n\n[1] https://crsrc.org/i/go/src/go.chromium.org/luci/server/quota/doc.go;l\u003d72\n[2] https://crsrc.org/i/go/src/go.chromium.org/luci/server/quota/doc.go;l\u003d135",
+      "parentUuid": "f2e215df_3a6fdddf",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "989719e1_82a6dfa3",
         "filename": "cv/internal/quota/manager_test.go",
         "patchSetId": 8
@@ -130,6 +195,30 @@
       "writtenOn": "2023-09-07T03:12:15Z",
       "side": 1,
       "message": "nit: I\u0027m curious why is this needed? `ct.SetUp` should already setup a testclock.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9df9463_7a677c81",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-07T17:42:47Z",
+      "side": 1,
+      "message": "I got this snippet for setting up miniredis from server/quota\u0027s integration test. I added this to see if this breaks my test and forgot to remove it. I will clean it up.",
+      "parentUuid": "989719e1_82a6dfa3",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -176,6 +265,24 @@
       "writtenOn": "2023-09-07T03:12:15Z",
       "side": 1,
       "message": "This should not be necessary. cg should be reinitialized when the inner Convey Runs. Or you can just do \n\n```\ncg.UserLimits \u003d []*UserLimit{\n  genUserLimit(\"chromies-limit\", 10, []string{\"chromies\", \"chrome-infra\"}),\n  genUserLimit(\"googlers-limit\", 5, []string{\"googlers\"}),\n  genUserLimit(\"partners-limit\", 10, []string{\"partners\"}),\n}\n```\n\t\t\t\nat the beginning to avoid any carry over from other Convey.",
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0e3379_865e4e0a",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-07T17:42:47Z",
+      "side": 1,
+      "message": "Not sure if I understand correctly, all of the tests have different values for this. Each test case tries a different set of user limits for the case.",
+      "parentUuid": "11698a08_3cbf4d4a",
       "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
