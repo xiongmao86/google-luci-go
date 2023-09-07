@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3776f53e_7b07cc40",
+        "filename": "milo/ui/src/gitiles/components/commit_table/context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-07T00:10:24Z",
+      "side": 1,
+      "message": "This is using \u003d\u003d\u003d null while line 57 you use !ctx. Should we make them consistent?",
+      "revId": "14388a3449caabf8751420df64632cc164d821f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
