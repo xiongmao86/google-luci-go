@@ -16,6 +16,24 @@
       "message": "This is using \u003d\u003d\u003d null while line 57 you use !ctx. Should we make them consistent?",
       "revId": "14388a3449caabf8751420df64632cc164d821f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce24bed4_a9c99c9f",
+        "filename": "milo/ui/src/gitiles/components/commit_table/context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-07T00:17:31Z",
+      "side": 1,
+      "message": "`\u003d\u003d\u003d null` is useful when the ctx is a boolean.\nUpdated all checks to `\u003d\u003d\u003d null` to be consistent.",
+      "parentUuid": "3776f53e_7b07cc40",
+      "revId": "14388a3449caabf8751420df64632cc164d821f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
