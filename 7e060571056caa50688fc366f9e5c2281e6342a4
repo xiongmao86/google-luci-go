@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b005578_947cbaeb",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T16:47:40Z",
+      "side": 1,
+      "message": "I\u0027d take in *run.Run instead unless you plan to modify any property in Run.",
+      "range": {
+        "startLine": 56,
+        "startChar": 54,
+        "endLine": 56,
+        "endChar": 72
+      },
+      "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5217d16e_a56a0b02",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T16:47:40Z",
+      "side": 1,
+      "message": "Maybe `Email()` since we are certain the owner is user identity.",
+      "range": {
+        "startLine": 84,
+        "startChar": 100,
+        "endLine": 84,
+        "endChar": 105
+      },
+      "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa81ecb_73747d99",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T16:47:40Z",
+      "side": 1,
+      "message": "```suggestion\n// requestID constructs the idempotent requestID for the quota operation.\nfunc requestID(runID, op string) string {\n\treturn runID + \"/\" + op\n}\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 1
+      },
+      "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c7b112_a383d140",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-07T16:47:40Z",
+      "side": 1,
+      "message": "oh. will we go beyond the limit?",
+      "range": {
+        "startLine": 290,
+        "startChar": 19,
+        "endLine": 290,
+        "endChar": 20
+      },
+      "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
