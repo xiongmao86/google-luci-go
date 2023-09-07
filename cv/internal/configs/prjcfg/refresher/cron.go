@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/server/quota/quotapb"
 	"go.chromium.org/luci/server/tq"
 
@@ -150,17 +151,17 @@ func (r *Refresher) refreshProject(ctx context.Context, project string, disable 
 		action, actionFn = "disable", DisableProject
 	}
 	err := actionFn(ctx, project, func(ctx context.Context) error {
-		// Refresh quota policies along with project config.
-		_, err := r.qm.WritePolicy(ctx, project)
-		if err != nil {
-			return err
-		}
+		// Refresh quota policies when there is a config update, after the config is updated.
+		txndefer.Defer(ctx, func(ctx context.Context) {
+			r.qm.WritePolicy(ctx, project)
+		})
 
 		return r.pm.UpdateConfig(ctx, project)
 	})
 	if err != nil {
 		return errors.Annotate(err, "failed to %s project %q", action, project).Err()
 	}
+
 	if !disable {
 		return r.maybePokePM(ctx, project)
 	}
