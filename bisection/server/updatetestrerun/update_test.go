@@ -110,30 +110,13 @@ func TestUpdate(t *testing.T) {
 			So(err.Error(), ShouldContainSubstring, "rerun has ended")
 		})
 
-		Convey("No analysis", func() {
+		Convey("Invalid rerun type", func() {
 			req := &pb.UpdateTestAnalysisProgressRequest{
 				Bbid:  802,
 				BotId: "bot",
 			}
 			testutil.CreateTestSingleRerun(ctx, &testutil.TestSingleRerunCreationOption{
 				ID:          802,
-				Status:      pb.RerunStatus_RERUN_STATUS_IN_PROGRESS,
-				AnalysisKey: datastore.MakeKey(ctx, "TestFailureAnalysis", 1),
-			})
-
-			err := Update(ctx, req)
-			So(err, ShouldNotBeNil)
-			So(status.Convert(err).Code(), ShouldEqual, codes.Internal)
-			So(err.Error(), ShouldContainSubstring, "get test failure analysis")
-		})
-
-		Convey("Invalid rerun type", func() {
-			req := &pb.UpdateTestAnalysisProgressRequest{
-				Bbid:  803,
-				BotId: "bot",
-			}
-			testutil.CreateTestSingleRerun(ctx, &testutil.TestSingleRerunCreationOption{
-				ID:          803,
 				Status:      pb.RerunStatus_RERUN_STATUS_IN_PROGRESS,
 				AnalysisKey: datastore.KeyForObj(ctx, tfa),
 			})
@@ -142,6 +125,24 @@ func TestUpdate(t *testing.T) {
 			So(err, ShouldNotBeNil)
 			So(status.Convert(err).Code(), ShouldEqual, codes.Internal)
 			So(err.Error(), ShouldContainSubstring, "invalid rerun type")
+		})
+
+		Convey("No analysis", func() {
+			req := &pb.UpdateTestAnalysisProgressRequest{
+				Bbid:  803,
+				BotId: "bot",
+			}
+			testutil.CreateTestSingleRerun(ctx, &testutil.TestSingleRerunCreationOption{
+				ID:          803,
+				Status:      pb.RerunStatus_RERUN_STATUS_IN_PROGRESS,
+				AnalysisKey: datastore.MakeKey(ctx, "TestFailureAnalysis", 1),
+				Type:        model.RerunBuildType_CulpritVerification,
+			})
+
+			err := Update(ctx, req)
+			So(err, ShouldNotBeNil)
+			So(status.Convert(err).Code(), ShouldEqual, codes.Internal)
+			So(err.Error(), ShouldContainSubstring, "get test failure analysis")
 		})
 
 		Convey("Tests did not run", func() {
@@ -168,6 +169,9 @@ func TestUpdate(t *testing.T) {
 				BotId:        "bot",
 				RunSucceeded: true,
 			}
+			nsa := testutil.CreateTestNthSectionAnalysis(ctx, &testutil.TestNthSectionAnalysisCreationOption{
+				ParentAnalysisKey: datastore.KeyForObj(ctx, tfa),
+			})
 			rerun := testutil.CreateTestSingleRerun(ctx, &testutil.TestSingleRerunCreationOption{
 				ID:          805,
 				Status:      pb.RerunStatus_RERUN_STATUS_IN_PROGRESS,
@@ -184,6 +188,16 @@ func TestUpdate(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(rerun.ReportTime, ShouldEqual, time.Unix(10000, 0).UTC())
 			So(rerun.Status, ShouldEqual, pb.RerunStatus_RERUN_STATUS_INFRA_FAILED)
+
+			So(datastore.Get(ctx, nsa), ShouldBeNil)
+			So(nsa.Status, ShouldEqual, pb.AnalysisStatus_ERROR)
+			So(nsa.RunStatus, ShouldEqual, pb.AnalysisRunStatus_ENDED)
+			So(nsa.EndTime, ShouldEqual, time.Unix(10000, 0).UTC())
+
+			So(datastore.Get(ctx, tfa), ShouldBeNil)
+			So(tfa.Status, ShouldEqual, pb.AnalysisStatus_ERROR)
+			So(tfa.RunStatus, ShouldEqual, pb.AnalysisRunStatus_ENDED)
+			So(tfa.EndTime, ShouldEqual, time.Unix(10000, 0).UTC())
 		})
 
 		Convey("No result for primary failure", func() {
