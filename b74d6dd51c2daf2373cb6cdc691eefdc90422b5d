@@ -16,6 +16,23 @@
       "message": "can you lgtm again, i had to change a few more files",
       "revId": "b74d6dd51c2daf2373cb6cdc691eefdc90422b5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc828720_da0660ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-09-08T20:08:22Z",
+      "side": 1,
+      "message": "whoops, should not be autosubmit",
+      "revId": "b74d6dd51c2daf2373cb6cdc691eefdc90422b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
