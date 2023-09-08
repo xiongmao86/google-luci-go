@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75e7241_fb94ce17",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-08T23:36:09Z",
+      "side": 1,
+      "message": "make sense. changed to fetch all entities.",
+      "parentUuid": "547df94d_6dc4e970",
+      "range": {
+        "startLine": 78,
+        "startChar": 39,
+        "endLine": 78,
+        "endChar": 41
+      },
+      "revId": "81dfd0c7392f76bd8d3cc491eee046b4947569a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30076c38_37c9659e",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-09-07T16:23:36Z",
       "side": 1,
       "message": "should we also clean up GCS data?",
+      "revId": "81dfd0c7392f76bd8d3cc491eee046b4947569a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813a069f_2dcf1c5e",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-08T23:36:09Z",
+      "side": 1,
+      "message": "Added code to delete them as well. I was under the impression most file entities don\u0027t have a gcs file, so it\u0027s fine to not delete them.",
+      "parentUuid": "30076c38_37c9659e",
       "revId": "81dfd0c7392f76bd8d3cc491eee046b4947569a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
