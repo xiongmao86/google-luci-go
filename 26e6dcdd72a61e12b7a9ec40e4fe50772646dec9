@@ -95,6 +95,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e7a83f5_5956c921",
+        "filename": "milo/ui/src/pages/search/project_search/project_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-08T05:36:09Z",
+      "side": 1,
+      "message": "do we need to show a loading spinner for recent projects?",
+      "range": {
+        "startLine": 100,
+        "startChar": 16,
+        "endLine": 100,
+        "endChar": 37
+      },
+      "revId": "26e6dcdd72a61e12b7a9ec40e4fe50772646dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95c7009a_43dee5c7",
         "filename": "milo/ui/src/pages/search/project_search/project_list.tsx",
         "patchSetId": 2
@@ -106,6 +129,30 @@
       "writtenOn": "2023-09-08T05:29:52Z",
       "side": 1,
       "message": "currently there\u0027s no loading spinner when loading the first query. It will show \"no projects\" instead",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "26e6dcdd72a61e12b7a9ec40e4fe50772646dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2533dce_895ba960",
+        "filename": "milo/ui/src/pages/search/project_search/project_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-08T05:36:09Z",
+      "side": 1,
+      "message": "This only happens when the filter is set. (otherwise filter has its own loading spinner).",
+      "parentUuid": "95c7009a_43dee5c7",
       "range": {
         "startLine": 116,
         "startChar": 10,
