@@ -46,6 +46,30 @@
       },
       "revId": "964e37b99e7aede01381ddf36992da71084a61cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f268fd_1d6c214d",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-08T20:47:00Z",
+      "side": 0,
+      "message": "got it. Thanks for the explanation.",
+      "parentUuid": "e06c58bd_8b083546",
+      "range": {
+        "startLine": 1419,
+        "startChar": 0,
+        "endLine": 1421,
+        "endChar": 31
+      },
+      "revId": "964e37b99e7aede01381ddf36992da71084a61cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
