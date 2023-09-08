@@ -37,6 +37,7 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
+	"go.chromium.org/luci/server/tq/tqtesting"
 )
 
 func TestRedundancyScore(t *testing.T) {
@@ -138,17 +139,7 @@ func TestFailureDetection(t *testing.T) {
 	t.Parallel()
 
 	Convey("Have bisection task to send", t, func() {
-		ctx := memory.Use(context.Background())
-		testCfg := &configpb.Config{
-			TestAnalysisConfig: &configpb.TestAnalysisConfig{
-				DetectorEnabled: true,
-			},
-		}
-		So(config.SetTestConfig(ctx, testCfg), ShouldBeNil)
-		cl := testclock.New(testclock.TestTimeUTC)
-		cl.Set(time.Unix(10000, 0).UTC())
-		ctx = clock.Set(ctx, cl)
-		ctx, skdr := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+		ctx, skdr := setupTestingContext()
 		analysisClient := &fakeLUCIAnalysisClient{
 			testFailuresByProject: map[string][]*lucianalysis.BuilderRegressionGroup{},
 			buildInfoByProject: map[string]lucianalysis.BuildInfo{
@@ -206,11 +197,11 @@ func TestFailureDetection(t *testing.T) {
 			So(analysis, ShouldResemble, expected)
 		}
 		Convey("send the least redundant test failure group", func() {
-			selectedGroup := fakeBuilderRegressionGroup("testID", "varianthash3", 200, 201)
+			selectedGroup := fakeBuilderRegressionGroup("testID", "varianthash3", 200, 201, "bucket")
 			analysisClient.testFailuresByProject["testProject"] = []*lucianalysis.BuilderRegressionGroup{
-				fakeBuilderRegressionGroup("testID", "varianthash", 100, 101),
+				fakeBuilderRegressionGroup("testID", "varianthash", 100, 101, "bucket"),
 				selectedGroup,
-				fakeBuilderRegressionGroup("testID", "varianthash2", 99, 101),
+				fakeBuilderRegressionGroup("testID", "varianthash2", 99, 101, "bucket"),
 			}
 			// Existing test failure.
 			failureInDB := fakeTestFailure(101, "testID", "varianthash")
@@ -223,11 +214,11 @@ func TestFailureDetection(t *testing.T) {
 		})
 
 		Convey("send the most recent test failure group when redundancy score are the same", func() {
-			selectedGroup := fakeBuilderRegressionGroup("testID", "variantHash3", 200, 201)
+			selectedGroup := fakeBuilderRegressionGroup("testID", "variantHash3", 200, 201, "bucket")
 			analysisClient.testFailuresByProject["testProject"] = []*lucianalysis.BuilderRegressionGroup{
-				fakeBuilderRegressionGroup("testID", "variantHash", 100, 101),
+				fakeBuilderRegressionGroup("testID", "variantHash", 100, 101, "bucket"),
 				selectedGroup,
-				fakeBuilderRegressionGroup("testID", "variantHash2", 99, 101),
+				fakeBuilderRegressionGroup("testID", "variantHash2", 99, 101, "bucket"),
 			}
 
 			verify(selectedGroup, 0)
@@ -235,17 +226,7 @@ func TestFailureDetection(t *testing.T) {
 	})
 
 	Convey("No bisection task to send", t, func() {
-		ctx := memory.Use(context.Background())
-		testCfg := &configpb.Config{
-			TestAnalysisConfig: &configpb.TestAnalysisConfig{
-				DetectorEnabled: true,
-			},
-		}
-		So(config.SetTestConfig(ctx, testCfg), ShouldBeNil)
-		cl := testclock.New(testclock.TestTimeUTC)
-		cl.Set(time.Unix(10000, 0).UTC())
-		ctx = clock.Set(ctx, cl)
-		ctx, skdr := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+		ctx, skdr := setupTestingContext()
 		analysisClient := &fakeLUCIAnalysisClient{
 			testFailuresByProject: map[string][]*lucianalysis.BuilderRegressionGroup{},
 			buildInfoByProject: map[string]lucianalysis.BuildInfo{
@@ -269,7 +250,7 @@ func TestFailureDetection(t *testing.T) {
 
 		Convey("all groups are redundant", func() {
 			analysisClient.testFailuresByProject["testProject"] = []*lucianalysis.BuilderRegressionGroup{
-				fakeBuilderRegressionGroup("testID", "varianthash", 99, 100),
+				fakeBuilderRegressionGroup("testID", "varianthash", 99, 100, "bucket"),
 			}
 			// Existing test failure.
 			failureInDB := fakeTestFailure(101, "testID", "varianthash")
@@ -282,6 +263,19 @@ func TestFailureDetection(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
 		})
+
+		Convey("all groups belong to excluded builder", func() {
+			analysisClient.testFailuresByProject["testProject"] = []*lucianalysis.BuilderRegressionGroup{
+				fakeBuilderRegressionGroup("testID", "varianthash", 99, 100, "findit"),
+				fakeBuilderRegressionGroup("testID", "varianthash1", 99, 100, "try"),
+				fakeBuilderRegressionGroup("testID", "varianthash2", 99, 100, "reviver"),
+			}
+
+			err := Run(ctx, analysisClient, task)
+			So(err, ShouldBeNil)
+			So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
+		})
+
 	})
 }
 
@@ -298,7 +292,7 @@ func (f *fakeLUCIAnalysisClient) ReadBuildInfo(ctx context.Context, tf *model.Te
 	return f.buildInfoByProject[tf.Project], nil
 }
 
-func fakeBuilderRegressionGroup(primaryTestID, primaryVariantHash string, start, end int64) *lucianalysis.BuilderRegressionGroup {
+func fakeBuilderRegressionGroup(primaryTestID, primaryVariantHash string, start, end int64, bucket string) *lucianalysis.BuilderRegressionGroup {
 	return &lucianalysis.BuilderRegressionGroup{
 		RefHash: bqString("testRefHash"),
 		Ref: &lucianalysis.Ref{
@@ -318,6 +312,7 @@ func fakeBuilderRegressionGroup(primaryTestID, primaryVariantHash string, start,
 			{TestID: bqString(primaryTestID + "2"), VariantHash: bqString(primaryVariantHash), Variant: bigquery.NullJSON{JSONVal: `{"builder":"testbuilder"}`, Valid: true}},
 		},
 		StartHour: bigquery.NullTimestamp{Timestamp: time.Unix(1689343797, 0), Valid: true},
+		Bucket:    bqString(bucket),
 	}
 }
 
@@ -341,4 +336,19 @@ func fakeTestFailure(ID int64, testID, variantHash string) *model.TestFailure {
 		RedundancyScore:          0,
 		StartHour:                time.Unix(1689343797, 0).UTC(),
 	}
+}
+
+func setupTestingContext() (context.Context, *tqtesting.Scheduler) {
+	ctx := memory.Use(context.Background())
+	cl := testclock.New(testclock.TestTimeUTC)
+	cl.Set(time.Unix(10000, 0).UTC())
+	ctx = clock.Set(ctx, cl)
+	testCfg := &configpb.Config{
+		TestAnalysisConfig: &configpb.TestAnalysisConfig{
+			DetectorEnabled: true,
+			ExcludedBuckets: []string{"try", "findit", "reviver"},
+		},
+	}
+	So(config.SetTestConfig(ctx, testCfg), ShouldBeNil)
+	return tq.TestingContext(txndefer.FilterRDS(ctx), nil)
 }

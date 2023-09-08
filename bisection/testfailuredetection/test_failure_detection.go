@@ -105,6 +105,11 @@ func Run(ctx context.Context, client analysisClient, task *tpb.TestFailureDetect
 	if err != nil {
 		return errors.Annotate(err, "read test failures").Err()
 	}
+	excludedBuckets, err := getExcludedBuckets(ctx)
+	if err != nil {
+		return errors.Annotate(err, "get excluded buckets").Err()
+	}
+	groups = filterExcludedBuckets(groups, excludedBuckets)
 	if len(groups) == 0 {
 		logging.Infof(ctx, "No test failure is found for %s", task.Project)
 		return nil
@@ -144,6 +149,23 @@ func Run(ctx context.Context, client analysisClient, task *tpb.TestFailureDetect
 		return errors.Annotate(err, "save test failure and analysis").Err()
 	}
 	return nil
+}
+
+func filterExcludedBuckets(groups []*lucianalysis.BuilderRegressionGroup, excludedBuckets []string) []*lucianalysis.BuilderRegressionGroup {
+	result := []*lucianalysis.BuilderRegressionGroup{}
+	for _, group := range groups {
+		found := false
+		for _, bucket := range excludedBuckets {
+			if group.Bucket.String() == bucket {
+				found = true
+				break
+			}
+		}
+		if !found {
+			result = append(result, group)
+		}
+	}
+	return result
 }
 
 func newTestFailureBundle(project string, group *lucianalysis.BuilderRegressionGroup) (*model.TestFailureBundle, error) {
@@ -275,4 +297,12 @@ func isEnabled(ctx context.Context) (bool, error) {
 		return false, err
 	}
 	return cfg.TestAnalysisConfig.GetDetectorEnabled(), nil
+}
+
+func getExcludedBuckets(ctx context.Context) ([]string, error) {
+	cfg, err := config.Get(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return cfg.TestAnalysisConfig.GetExcludedBuckets(), nil
 }
