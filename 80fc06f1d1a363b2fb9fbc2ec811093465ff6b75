@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fab0359_20f8b94e",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1527232
+      },
+      "writtenOn": "2023-09-08T21:45:27Z",
+      "side": 1,
+      "message": "This was aliased in order to stub and test a case when the method throws an error",
+      "parentUuid": "e4f105d8_b650002c",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "80fc06f1d1a363b2fb9fbc2ec811093465ff6b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8893aab4_97d92fd8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffdeb39f_4159591a",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1527232
+      },
+      "writtenOn": "2023-09-08T21:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8893aab4_97d92fd8",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 37
+      },
+      "revId": "80fc06f1d1a363b2fb9fbc2ec811093465ff6b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ece16503_abacac67",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-09-07T05:27:35Z",
       "side": 1,
       "message": "```suggestion\n\t\t\t\t\n\t\t\t\tif err :\u003d t.Execute(\u0026msg, tmplInfo{cl: cl}); err !\u003d nil {\n\t\t\t\t\treturn nil, errors.Annotate(err, \"failed to execute FailureReason template\").Err()\n\t\t\t\t}\n\n```\nditto. I think it\u0027s better to fail loudly here.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "80fc06f1d1a363b2fb9fbc2ec811093465ff6b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d49ec9c_08c1b1eb",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1527232
+      },
+      "writtenOn": "2023-09-08T21:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ece16503_abacac67",
       "range": {
         "startLine": 168,
         "startChar": 0,
