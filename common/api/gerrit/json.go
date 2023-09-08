@@ -657,7 +657,6 @@ type projectInfo struct {
 	Parent      string                  `json:"parent,omitempty"`
 	Description string                  `json:"description,omitempty"`
 	State       string                  `json:"state,omitempty"`
-	Branches    map[string]string       `json:"branches,omitempty"`
 	WebLinks    []*gerritpb.WebLinkInfo `json:"web_links,omitempty"`
 }
 
@@ -671,16 +670,11 @@ func (pi *projectInfo) ToProto() (*gerritpb.ProjectInfo, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "decoding name").Err()
 	}
-	absoluteRefs := make(map[string]string, len(pi.Branches))
-	for ref, sha1 := range pi.Branches {
-		absoluteRefs[branchToRef(ref)] = sha1
-	}
 	return &gerritpb.ProjectInfo{
 		Name:        projectName,
 		Parent:      pi.Parent,
 		Description: pi.Description,
 		State:       gerritpb.ProjectInfo_State(stateEnumNum),
-		Refs:        absoluteRefs,
 		WebLinks:    pi.WebLinks,
 	}, nil
 }

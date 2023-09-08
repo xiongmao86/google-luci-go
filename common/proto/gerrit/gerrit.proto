@@ -1372,10 +1372,7 @@ message GetRelatedChangesResponse {
 // Source of truth:
 // https://gerrit-review.googlesource.com/Documentation/cmd-ls-projects.html
 message ListProjectsRequest {
-  // Limit results to projects with any of the specified refs, e.g.: refs/heads/main.
-  // Ref SHA1 will be included in the results.
-  repeated string refs = 1;
-
+  reserved 1;
 }
 
 // Describes a link to an external site
@@ -1416,9 +1413,6 @@ message ProjectInfo {
 
   // The state of the project
   State state = 4;
-
-  // Map of ref names to HEAD revisions
-  map<string, string> refs = 5;
 
   // List of links to the project in external sites
   repeated WebLinkInfo web_links = 6;
