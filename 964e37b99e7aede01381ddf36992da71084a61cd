@@ -22,6 +22,30 @@
       },
       "revId": "964e37b99e7aede01381ddf36992da71084a61cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06c58bd_8b083546",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-09-08T20:05:41Z",
+      "side": 0,
+      "message": "the \"branches\" field is only present in the response if the \u0027b\u0027 option is used in the request.\nhttps://gerrit-review.googlesource.com/Documentation/rest-api-projects.html#list-projects\n\nSee difference in what\u0027s returned with:\n`curl https://chromium-review.googlesource.com/projects/?b\u003drelease`\n`curl https://chromium-review.googlesource.com/projects/?n\u003d1`\n\nb/295842027#comment9 gerrit team says if we want branch info our only option would be to use GetBranch",
+      "parentUuid": "78d0dbe0_7a1b35b0",
+      "range": {
+        "startLine": 1419,
+        "startChar": 0,
+        "endLine": 1421,
+        "endChar": 31
+      },
+      "revId": "964e37b99e7aede01381ddf36992da71084a61cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
