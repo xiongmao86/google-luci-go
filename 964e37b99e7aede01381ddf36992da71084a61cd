@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d0dbe0_7a1b35b0",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-08T19:47:39Z",
+      "side": 0,
+      "message": "Actually, do we really need to remove this? iiuc, Gob is only removing the option in the [query parameters](https://docs.google.com/document/d/18KsZXb0H4MtxFUSrbdnJhRJtmbRv3z34-uL5JHqJZQw/edit?resourcekey\u003d0-XuBPLeIDSRlbWxksDPJ_2g#bookmark\u003did.e4bgem1ma6es). But the response should continue to vend out branches/refs.",
+      "range": {
+        "startLine": 1419,
+        "startChar": 0,
+        "endLine": 1421,
+        "endChar": 31
+      },
+      "revId": "964e37b99e7aede01381ddf36992da71084a61cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
