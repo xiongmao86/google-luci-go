@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041f8917_fd43fe59",
+        "filename": "milo/ui/src/App.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-08T05:29:52Z",
+      "side": 1,
+      "message": "this is not needed when `index: true`",
+      "range": {
+        "startLine": 172,
+        "startChar": 10,
+        "endLine": 172,
+        "endChar": 19
+      },
+      "revId": "26e6dcdd72a61e12b7a9ec40e4fe50772646dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356a3c90_bf1bc518",
+        "filename": "milo/ui/src/common/layouts/app_bar/app_details/app_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-08T05:29:52Z",
+      "side": 1,
+      "message": "Does simply `\u003cLink component\u003d{RouterLink} to\u003d\"/ui/\"\u003e` give a type error?",
+      "range": {
+        "startLine": 57,
+        "startChar": 37,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "26e6dcdd72a61e12b7a9ec40e4fe50772646dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8cbe016_b46b82f2",
+        "filename": "milo/ui/src/common/layouts/app_bar/app_details/app_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-08T05:29:52Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 72,
+        "endChar": 38
+      },
+      "revId": "26e6dcdd72a61e12b7a9ec40e4fe50772646dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da647497_3d508a39",
+        "filename": "milo/ui/src/pages/search/project_search/project_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-08T05:29:52Z",
+      "side": 1,
+      "message": "You can use\n```\nconst [recentProjects \u003d [], setRecentProjects] \u003d useLocalStorage\u003creadonly ProjectItem[]\u003e(RECENT_PROJECTS_KEY);\n```\nSo the localstorage sync is managed automatically.",
+      "range": {
+        "startLine": 59,
+        "startChar": 46,
+        "endLine": 59,
+        "endChar": 73
+      },
+      "revId": "26e6dcdd72a61e12b7a9ec40e4fe50772646dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c7009a_43dee5c7",
+        "filename": "milo/ui/src/pages/search/project_search/project_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-08T05:29:52Z",
+      "side": 1,
+      "message": "currently there\u0027s no loading spinner when loading the first query. It will show \"no projects\" instead",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "26e6dcdd72a61e12b7a9ec40e4fe50772646dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e2be09_55270f49",
+        "filename": "milo/ui/src/pages/search/project_search/project_list_display.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-08T05:29:52Z",
+      "side": 1,
+      "message": "Set `component` instead of `LinkComponent` so you don\u0027t need to use the `ToAttrWorkaround`.\n```\n\u003cCardActionArea\n  component\u003d{Link}\n  onClick\u003d{() \u003d\u003e onSelectProjectNotification(project.id)}\n  to\u003d{`/ui/p/${project.id}/builders`}\n\u003e\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 7
+      },
+      "revId": "26e6dcdd72a61e12b7a9ec40e4fe50772646dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8abad7_c95da4b5",
+        "filename": "milo/ui/src/pages/search/project_search/project_list_display.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-08T05:29:52Z",
+      "side": 1,
+      "message": "we should be able to have a css only solution.\nYou can apply style to the child component like the following\n```\n\u003cBox sx\u003d{{\n  // `\u0026` is the current element.\n  // `\u0026 img` selects the `img` under the Box.\n  \u0027\u0026 img\u0027: {\n    \u0027width\u0027: \u002720px\u0027\n  }\n}}\u003e\n\n```\nThen we can avoid copying the project card.",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "26e6dcdd72a61e12b7a9ec40e4fe50772646dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647ee5bc_f5718dfe",
+        "filename": "milo/ui/src/pages/search/project_search/project_list_display.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-08T05:29:52Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 7
+      },
+      "revId": "26e6dcdd72a61e12b7a9ec40e4fe50772646dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
