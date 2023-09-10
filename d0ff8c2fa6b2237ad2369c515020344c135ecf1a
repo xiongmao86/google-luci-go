@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147172c8_4a3c7253",
+        "filename": "milo/ui/src/common/layouts/app_bar/app_details/app_details.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-10T23:53:52Z",
+      "side": 1,
+      "message": "nit: \u003cMemoryRouter /\u003e is designed for testing purpose.",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "d0ff8c2fa6b2237ad2369c515020344c135ecf1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "831ba14c_bf3691e1",
+        "filename": "milo/ui/src/pages/search/project_search/project_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-10T23:53:52Z",
+      "side": 1,
+      "message": "nit: `!\u003d\u003d`",
+      "range": {
+        "startLine": 75,
+        "startChar": 14,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "d0ff8c2fa6b2237ad2369c515020344c135ecf1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
