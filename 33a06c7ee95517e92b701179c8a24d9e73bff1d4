@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "860a006f_5105785e",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-11T16:33:43Z",
+      "side": 1,
+      "message": "nit: move this into the for loop. Although technically it makes no difference at this moment, it could possibly cause a bug in the future that meta from the previous iteration gets assigned to the CL of current iteration.",
+      "revId": "33a06c7ee95517e92b701179c8a24d9e73bff1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

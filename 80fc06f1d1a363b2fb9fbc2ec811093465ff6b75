@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c20aec3_ab0f1d62",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-11T16:33:43Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "8fab0359_20f8b94e",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "80fc06f1d1a363b2fb9fbc2ec811093465ff6b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8893aab4_97d92fd8",
