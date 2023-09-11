@@ -15,20 +15,50 @@
 package ui
 
 import (
+	"context"
 	"embed"
+	"errors"
 	"fmt"
+	"html/template"
 	"io/fs"
 	"net/http"
+	"time"
 
+	"github.com/dustin/go-humanize"
+
+	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/clock"
+	cfgcommonpb "go.chromium.org/luci/common/proto/config"
 	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/xsrf"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/templates"
 	bootstrap "go.chromium.org/luci/web/third_party/bootstrap/v5"
+
+	"go.chromium.org/luci/config_service/internal/common"
+	"go.chromium.org/luci/config_service/internal/model"
 )
+
+//go:embed pages includes
+var templateFS embed.FS
 
 //go:embed static
 var staticFS embed.FS
 
+var pageStartTimeContextKey = "start time for the frontend page"
+
 // InstallHandlers adds HTTP handlers that render HTML pages.
 func InstallHandlers(srv *server.Server) {
+	m := router.NewMiddlewareChain(
+		func(c *router.Context, next router.Handler) {
+			reqCtx := c.Request.Context()
+			c.Request = c.Request.WithContext(context.WithValue(reqCtx, &pageStartTimeContextKey, clock.Now(reqCtx)))
+			next(c)
+		},
+		templates.WithTemplates(prepareTemplates(&srv.Options)),
+		auth.Authenticate(srv.CookieAuth),
+	)
 	switch sFS, err := fs.Sub(staticFS, "static"); {
 	case err != nil:
 		panic(fmt.Errorf("failed to return a subFS for static directory: %w", err))
@@ -38,4 +68,77 @@ func InstallHandlers(srv *server.Server) {
 		srv.Routes.Static("/static", nil, http.FS(sFS))
 	}
 	srv.Routes.Static("/third_party/bootstrap", nil, http.FS(bootstrap.FS))
+
+	srv.Routes.GET("/", m, renderErr(indexPage))
+}
+
+// prepareTemplates configures templates.Bundle used by all UI handlers.
+//
+// In particular it includes a set of default arguments passed to all templates.
+func prepareTemplates(opts *server.Options) *templates.Bundle {
+	return &templates.Bundle{
+		Loader:          templates.FileSystemLoader(templateFS),
+		DebugMode:       func(context.Context) bool { return !opts.Prod },
+		DefaultTemplate: "base",
+		FuncMap: template.FuncMap{
+			"RelTime": func(ts, now time.Time) string {
+				return humanize.RelTime(ts, now, "ago", "from now")
+			},
+			"LocationToURL": func(location *cfgcommonpb.Location) string {
+				switch loc := location.GetLocation().(type) {
+				case *cfgcommonpb.Location_GitilesLocation:
+					return common.GitilesURL(loc.GitilesLocation)
+				default:
+					panic(fmt.Errorf("unrecognized location type: %T", location.GetLocation()))
+				}
+			},
+			"AttemptStatus": attemptStatus,
+		},
+		DefaultArgs: func(ctx context.Context, e *templates.Extra) (templates.Args, error) {
+			loginURL, err := auth.LoginURL(ctx, e.Request.URL.RequestURI())
+			if err != nil {
+				return nil, err
+			}
+			logoutURL, err := auth.LogoutURL(ctx, e.Request.URL.RequestURI())
+			if err != nil {
+				return nil, err
+			}
+			token, err := xsrf.Token(ctx)
+			if err != nil {
+				return nil, err
+			}
+			return templates.Args{
+				"ImageVersion": opts.ImageVersion(),
+				"IsAnonymous":  auth.CurrentIdentity(ctx) == identity.AnonymousIdentity,
+				"User":         auth.CurrentUser(ctx),
+				"LoginURL":     loginURL,
+				"LogoutURL":    logoutURL,
+				"XsrfToken":    token,
+				"Now":          startTime(ctx),
+				"HandlerDuration": func() time.Duration {
+					return clock.Now(ctx).Sub(startTime(ctx))
+				},
+			}, nil
+		},
+	}
+}
+
+func startTime(c context.Context) time.Time {
+	ts, ok := c.Value(&pageStartTimeContextKey).(time.Time)
+	if !ok {
+		panic(errors.New("impossible; pageStartTimeContextKey is not set"))
+	}
+	return ts
+}
+
+func attemptStatus(attempt *model.ImportAttempt) string {
+	if !attempt.Success {
+		return "failed"
+	}
+	for _, msg := range attempt.ValidationResult.GetMessages() {
+		if msg.GetSeverity() == cfgcommonpb.ValidationResult_WARNING {
+			return "warning"
+		}
+	}
+	return "success"
 }
