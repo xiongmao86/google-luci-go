@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83eb1da7_a9a975f5",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-11T22:35:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5217d16e_a56a0b02",
+      "range": {
+        "startLine": 84,
+        "startChar": 100,
+        "endLine": 84,
+        "endChar": 105
+      },
+      "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aa81ecb_73747d99",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-09-07T16:47:40Z",
       "side": 1,
       "message": "```suggestion\n// requestID constructs the idempotent requestID for the quota operation.\nfunc requestID(runID, op string) string {\n\treturn runID + \"/\" + op\n}\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 1
+      },
+      "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcc214e_a76d72ae",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-11T22:35:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa81ecb_73747d99",
       "range": {
         "startLine": 99,
         "startChar": 0,
