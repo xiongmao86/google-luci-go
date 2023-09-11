@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1e9af3_9b6c8d94",
+        "filename": "server/templates/loaders.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-11T19:01:54Z",
+      "side": 1,
+      "message": "it needs to be closed",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 7
+      },
+      "revId": "65a4958f9a2c983fec10a29a3c4d2d4233e715b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
