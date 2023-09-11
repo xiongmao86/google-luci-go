@@ -22,6 +22,30 @@
       },
       "revId": "48ecc9442a68c9d572507a5ca6bf0e3de767be6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98be6ced_06bc7561",
+        "filename": "web/third_party/bootstrap/update.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-11T20:37:22Z",
+      "side": 1,
+      "message": "oops.. this is due to bad copy paste :( fixed",
+      "parentUuid": "26bfa071_f4981f11",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 80
+      },
+      "revId": "48ecc9442a68c9d572507a5ca6bf0e3de767be6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
