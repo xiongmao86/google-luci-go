@@ -39,6 +39,30 @@
       },
       "revId": "663e7b9e2e6def6f4459c1f5cf53403345ca23c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02bdf49d_4b36a5c3",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-11T17:06:56Z",
+      "side": 1,
+      "message": "We\u0027ll [do another read and write in the transaction later](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/backend.go;l\u003d384;drc\u003d8e862b3a9202d8603b0df9c9f7c2e56bd6ca09ea), so this line won\u0027t affect that.\n\nAnd doing this would allow me to reuse the code in swarming.go as it is.",
+      "parentUuid": "ecd98ef7_db5571f4",
+      "range": {
+        "startLine": 275,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 32
+      },
+      "revId": "663e7b9e2e6def6f4459c1f5cf53403345ca23c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
