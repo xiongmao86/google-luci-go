@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01e65ea_5a9ffc54",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-11T06:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c42a99b_e43b425d",
+      "revId": "21de549e8cccada3cb69ad19313aadde2669fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcafe148_237afe39",
@@ -154,6 +172,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2d2b3f_cceccf5f",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-11T06:07:11Z",
+      "side": 1,
+      "message": "Renamed the metrics, keep them combined.",
+      "parentUuid": "c3caf580_74004051",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "21de549e8cccada3cb69ad19313aadde2669fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a3be29a_383eba9c",
@@ -167,6 +209,30 @@
       "writtenOn": "2023-09-05T04:16:12Z",
       "side": 1,
       "message": "Note that the \"os\" dimension here may contain quite detailed value like \"Ubuntu 22.1.2\", do we want to track up to that level (it may be hard to group things later).\n\nOr perhaps tracking the main OS (i.e. Windows, Mac, Ubuntu) is good enough?",
+      "range": {
+        "startLine": 284,
+        "startChar": 51,
+        "endLine": 284,
+        "endChar": 55
+      },
+      "revId": "21de549e8cccada3cb69ad19313aadde2669fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5cd5ddb_96ee3ac4",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-11T06:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a3be29a_383eba9c",
       "range": {
         "startLine": 284,
         "startChar": 51,
