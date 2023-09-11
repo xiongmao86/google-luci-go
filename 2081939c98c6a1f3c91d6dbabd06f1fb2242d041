@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e4ba40_ddc0ded8",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-11T04:31:58Z",
+      "side": 1,
+      "message": "nits: variable name: `analysisFailed`?",
+      "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e5bc31_ffe237e8",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-11T04:31:58Z",
+      "side": 1,
+      "message": "Can you please put `testfailureanalysis.UpdateAnalysisStatusWhenRerunError` here as well? Thanks :D",
+      "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b4563f8_46365c4a",
+        "filename": "bisection/testfailureanalysis/status_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-11T04:31:58Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to consider nthSectionReruns and culpritVerificationReruns separately here. We should not update any analysis when rerun of any type is running. \nIf culpritVerificationReruns \u003e 0, we don\u0027t need update both nthsectin analysis and test failure analysis. Because during culprit verification, nthsection analysis must already finished.",
+      "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
