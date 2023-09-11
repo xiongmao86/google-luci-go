@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "408d0ec6_48a64f44",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-11T23:21:54Z",
+      "side": 1,
+      "message": "I\u0027m planning to store a quota property within `RunState` in a follow-up change.",
+      "parentUuid": "3b005578_947cbaeb",
+      "range": {
+        "startLine": 56,
+        "startChar": 54,
+        "endLine": 56,
+        "endChar": 72
+      },
+      "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5217d16e_a56a0b02",
