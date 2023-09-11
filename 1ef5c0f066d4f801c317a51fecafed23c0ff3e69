@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "1ef5c0f066d4f801c317a51fecafed23c0ff3e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f40b9f4_7d34d00c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-11T18:59:44Z",
+      "side": 1,
+      "message": "usage is here: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4855637/1/config_service/internal/ui/common.go",
+      "revId": "1ef5c0f066d4f801c317a51fecafed23c0ff3e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
