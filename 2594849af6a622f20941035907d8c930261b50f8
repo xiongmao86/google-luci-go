@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "995dd3ef_f95b4745",
+        "filename": "client/cmd/swarming/swarmingimpl/base/json.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-11T20:20:31Z",
+      "side": 1,
+      "message": "`indent(...)` function does reformatting and inserts indentation. There\u0027s no need to do it on protojson level, all formating will be redone. This refactoring doesn\u0027t affect how output files look (as confirmed by no changes to unit tests of individual subcommands).",
+      "parentUuid": "26a575e7_d6ff3037",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 60
+      },
+      "revId": "2594849af6a622f20941035907d8c930261b50f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2649e5c0_e7fdf803",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-06T19:45:18Z",
       "side": 1,
       "message": "IUUC, this will panic if the cast fails?",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 50
+      },
+      "revId": "2594849af6a622f20941035907d8c930261b50f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82008d83_e6484731",
+        "filename": "client/cmd/swarming/swarmingimpl/base/json.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-11T20:20:31Z",
+      "side": 1,
+      "message": "Yes, but this should never fail since we already changed map\u0027s value is assignable to proto.Message (see line 91).",
+      "parentUuid": "2649e5c0_e7fdf803",
       "range": {
         "startLine": 105,
         "startChar": 4,
