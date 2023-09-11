@@ -33,6 +33,30 @@
       "message": "usage is here: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4855637/1/config_service/internal/ui/common.go",
       "revId": "1ef5c0f066d4f801c317a51fecafed23c0ff3e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c915dd_2ae31388",
+        "filename": "web/third_party/bootstrap/v5/embed.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-11T19:03:23Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "d883a8c2_b91b9671",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "1ef5c0f066d4f801c317a51fecafed23c0ff3e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
