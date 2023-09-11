@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b951de0f_a36fcb17",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-11T20:16:05Z",
+      "side": 1,
+      "message": "It is already returned as part of the output based on taskOutputOption value. I may refactor this later when refactoring `collect` to be less adhoc.",
+      "parentUuid": "f70b32cd_82b0112b",
+      "range": {
+        "startLine": 468,
+        "startChar": 3,
+        "endLine": 468,
+        "endChar": 26
+      },
+      "revId": "f4e43212e36842838a8ade8d48a9847d88c2b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "598f7b6e_50243e07",
         "filename": "client/cmd/swarming/swarmingimpl/reproduce.go",
         "patchSetId": 6
@@ -77,6 +101,30 @@
       "writtenOn": "2023-09-06T19:26:57Z",
       "side": 1,
       "message": "I\u0027m assuming the `tricium` check ran here is a red herring since `err !\u003d nil` means that the `defer exported.Close()` will not be run.",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 24
+      },
+      "revId": "f4e43212e36842838a8ade8d48a9847d88c2b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508c86b6_21f6aaff",
+        "filename": "client/cmd/swarming/swarmingimpl/reproduce.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-11T20:16:05Z",
+      "side": 1,
+      "message": "No, this lint is technically correct, since ignoring errors from Close may indicate bugs. In this particular case I don\u0027t care through since I \"know\" what lucictx.Exported.Close does (it cleans up a file, no big deal if it leaks due to an error).",
+      "parentUuid": "bb2f00d4_9ad4f27b",
       "range": {
         "startLine": 141,
         "startChar": 2,

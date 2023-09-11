@@ -110,6 +110,30 @@
       },
       "revId": "c0f530ccc489adb875fb87e2018faa43acd6522c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd4a19d_9b93ab0e",
+        "filename": "client/cmd/swarming/swarmingimpl/bot_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-11T20:16:05Z",
+      "side": 1,
+      "message": "eh, it is not hard and it doesn\u0027t hurt",
+      "parentUuid": "f576b121_f2417fc8",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 2
+      },
+      "revId": "c0f530ccc489adb875fb87e2018faa43acd6522c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
