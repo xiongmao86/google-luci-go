@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fd8de9_4aebf1b0",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-12T00:19:46Z",
+      "side": 1,
+      "message": "I think what we know here is that the rerun failed, and we are not sure about the analysis as a whole. So I think `rerunFailed` is more correct.",
+      "parentUuid": "c5e4ba40_ddc0ded8",
+      "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45e5bc31_ffe237e8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a687be4c_53fdf812",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-12T00:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45e5bc31_ffe237e8",
+      "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b4563f8_46365c4a",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-09-11T04:31:58Z",
       "side": 1,
       "message": "I don\u0027t think we need to consider nthSectionReruns and culpritVerificationReruns separately here. We should not update any analysis when rerun of any type is running. \nIf culpritVerificationReruns \u003e 0, we don\u0027t need update both nthsectin analysis and test failure analysis. Because during culprit verification, nthsection analysis must already finished.",
+      "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09418cdb_e4fa2aa7",
+        "filename": "bisection/testfailureanalysis/status_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-12T00:19:46Z",
+      "side": 1,
+      "message": "While it is true that culprit verification should start before bisection finishes, it may not hold true if we raise the degree of nth-section (for example 3rd-section).\n\nFor example, if the regression range is [100, 101] (either position 100 or 101 can be culprit), and we decided to run 3rd-section. Rerun for commit 100 fail, so we know for sure that commit 100 is the culprit, so we may start the culprit verification right away. However, rerun for commit 101 may take a really long time to run and result in INFRA_ERROR, for example. But it does not really matter, since it is redundant.\n\nSo the flow will be like:\n- Result for rerun for commit 100 comes -\u003e Suspect found, nthsection analysis is set to (SUSPECT_FOUND, ENDED), main analysis is set to (SUSPECT_FOUND, RUNNING)\n- Culprit verification started\n- Result for rerun for commit 101 comes -\u003e nthsection will be no-op, since it is already ended, main analysis will be no-op, since culprit verification is running.\n- Result for culprit verification comes, so the main analysis status will be updated.",
+      "parentUuid": "5b4563f8_46365c4a",
       "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
