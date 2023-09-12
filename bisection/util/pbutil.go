@@ -19,6 +19,7 @@ import (
 	"sort"
 
 	pb "go.chromium.org/luci/bisection/proto/v1"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func SortDimension(dimensions []*pb.Dimension) {
@@ -37,6 +38,15 @@ func GetDimensionWithKey(dims *pb.Dimensions, key string) *pb.Dimension {
 	for _, d := range dims.GetDimensions() {
 		if d.Key == key {
 			return d
+		}
+	}
+	return nil
+}
+
+func GetStringPairByKey(pairs []*buildbucketpb.StringPair, key string) *buildbucketpb.StringPair {
+	for _, p := range pairs {
+		if p.Key == key {
+			return p
 		}
 	}
 	return nil

@@ -101,6 +101,20 @@ func GetBuild(c context.Context, bbid int64, mask *bbpb.BuildMask) (*bbpb.Build,
 	return cl.GetBuild(c, q)
 }
 
+func GetBuildByBuildNumber(c context.Context, builder *bbpb.BuilderID, number int32, mask *bbpb.BuildMask) (*bbpb.Build, error) {
+	q := &bbpb.GetBuildRequest{
+		Builder:     builder,
+		BuildNumber: number,
+		Mask:        mask,
+	}
+	cl, err := NewClient(c, bbHost)
+	if err != nil {
+		logging.Errorf(c, "Cannot create Buildbucket client")
+		return nil, err
+	}
+	return cl.GetBuild(c, q)
+}
+
 // SearchOlderBuilds searches for builds in the same builder and are older than a reference Build.
 // More recent builds appear first. The token for the next page of builds is also returned.
 func SearchOlderBuilds(c context.Context, refBuild *bbpb.Build, mask *bbpb.BuildMask, maxResultSize int32, pageToken string) ([]*bbpb.Build, string, error) {
