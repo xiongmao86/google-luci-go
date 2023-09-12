@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f114103_40841b4a",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-12T00:31:13Z",
+      "side": 1,
+      "message": "Nits: Perhaps putting in the possible values: \"compile\", \"test\"?",
+      "revId": "b54d57c0c874f7947f074a213a1cfd30a717938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5216823_eed9d319",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-12T00:31:13Z",
+      "side": 1,
+      "message": "I think \"COMPILE_FAILURE_ANALYSIS\" and \"TEST_FAILURE_ANALYSIS\" may be too long for metrics, perhaps using \"compile\" and \"test\" for short?",
+      "range": {
+        "startLine": 139,
+        "startChar": 50,
+        "endLine": 139,
+        "endChar": 99
+      },
+      "revId": "b54d57c0c874f7947f074a213a1cfd30a717938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ea75d0_83522351",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-12T00:31:13Z",
+      "side": 1,
+      "message": "Perhaps moving this one to util package?",
+      "revId": "b54d57c0c874f7947f074a213a1cfd30a717938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
