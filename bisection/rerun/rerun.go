@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/bisection/model"
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/testfailureanalysis"
+	"go.chromium.org/luci/bisection/util"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 )
 
@@ -110,11 +111,12 @@ func getRerunTags(c context.Context, bbid int64) []*buildbucketpb.StringPair {
 
 // getRerunProperty returns the properties and dimensions for a rerun of a buildID
 func getRerunPropertiesAndDimensions(c context.Context, bbid int64, props map[string]any, dims map[string]string) (*structpb.Struct, []*buildbucketpb.RequestedDimension, error) {
-	build, err := buildbucket.GetBuild(c, bbid, &buildbucketpb.BuildMask{
+	mask := &buildbucketpb.BuildMask{
 		Fields: &fieldmaskpb.FieldMask{
-			Paths: []string{"input.properties", "builder", "infra.swarming.task_dimensions"},
+			Paths: []string{"input.properties", "builder", "infra.swarming.task_dimensions", "tags"},
 		},
-	})
+	}
+	build, err := buildbucket.GetBuild(c, bbid, mask)
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to get properties for build %d: %w", bbid, err)
 	}
@@ -122,7 +124,30 @@ func getRerunPropertiesAndDimensions(c context.Context, bbid int64, props map[st
 	if err != nil {
 		return nil, nil, err
 	}
-	dimens := getRerunDimensions(c, build, dims)
+	parentBuilderName := util.GetStringPairByKey(build.Tags, "parent_buildername")
+	parentBuilderNumber := util.GetStringPairByKey(build.Tags, "parent_buildnumber")
+	// If builder is not a tester, return the dimension derived by this build.
+	if parentBuilderName == nil && parentBuilderNumber == nil {
+		dimens := getRerunDimensions(c, build, dims)
+		return properties, dimens, nil
+	}
+	if parentBuilderName == nil || parentBuilderNumber == nil {
+		return nil, nil, errors.New("parent_buildername and parent_buildnumber must be both present")
+	}
+	// If builder is a tester, return the dimension derived by the parent build.
+	number, err := strconv.Atoi(parentBuilderNumber.Value)
+	if err != nil {
+		return nil, nil, errors.Annotate(err, "parse parent_buildnumber").Err()
+	}
+	parentBuild, err := buildbucket.GetBuildByBuildNumber(c, &buildbucketpb.BuilderID{
+		Project: build.Builder.Project,
+		Bucket:  build.Builder.Bucket,
+		Builder: parentBuilderName.Value,
+	}, int32(number), mask)
+	if err != nil {
+		return nil, nil, fmt.Errorf("failed to get properties for build %d: %w", bbid, err)
+	}
+	dimens := getRerunDimensions(c, parentBuild, dims)
 	return properties, dimens, nil
 }
 
