@@ -104,6 +104,24 @@
       "parentUuid": "5b4563f8_46365c4a",
       "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc5014ba_c8d63934",
+        "filename": "bisection/testfailureanalysis/status_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-12T01:29:02Z",
+      "side": 1,
+      "message": "With the example you have here,  when we have already started culprit verification and rerun for commit 101 results in INFRA_ERROR, we don\u0027t need to update either nthsection analysis or test failure analysis. \n\nI think the function can be simplified like this  \n```\nfunc UpdateAnalysisStatusWhenError(ctx context.Context, tfa *model.TestFailureAnalysis) error {\n\trunningReruns, err :\u003d datastoreutil.GetRerunningReruns(ctx, tfa)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"get in progress rerun\").Err()\n\t}\n\t// Analysis still in progress, we don\u0027t need to do anything.\n\tif len(runningReruns) \u003e 0 {\n\t\treturn nil\n\t}\n\t// Otherwise, update status to error.\n\tnsa, err :\u003d datastoreutil.GetTestNthSectionForAnalysis(ctx, tfa)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"get test nthsection for analysis\").Err()\n\t}\n\tif nsa \u003d\u003d nil {\n\t\treturn errors.New(\"no nthsection analysis\")\n\t}\n\t// This will be a no-op if the nthsection analysis already ended or canceled.\n\terr \u003d UpdateNthSectionAnalysisStatus(ctx, nsa, pb.AnalysisStatus_ERROR, pb.AnalysisRunStatus_ENDED)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"update nthsection analysis status\").Err()\n\t}\n\n       // This will be a no-op if the analysis already ended or canceled.\n\terr \u003d UpdateAnalysisStatus(ctx, tfa, pb.AnalysisStatus_ERROR, pb.AnalysisRunStatus_ENDED)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"update analysis status\").Err()\n        }\t\n\treturn nil\n}\n```",
+      "parentUuid": "09418cdb_e4fa2aa7",
+      "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
