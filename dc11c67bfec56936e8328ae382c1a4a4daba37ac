@@ -159,6 +159,30 @@
       },
       "revId": "dc11c67bfec56936e8328ae382c1a4a4daba37ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e8d84c_8314a759",
+        "filename": "milo/frontend/static/buildbot/css/default.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-09-12T13:42:46Z",
+      "side": 1,
+      "message": "i only tested the homepage as that was the only one i could find using the static css:\nhttps://14109-d7827aa-weiweilin-change-4776222-dot-luci-milo-dev.appspot.com/\n\ni\u0027ll update to cover the console page too.",
+      "parentUuid": "312bc131_009dc27c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "dc11c67bfec56936e8328ae382c1a4a4daba37ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
