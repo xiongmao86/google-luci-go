@@ -16,6 +16,23 @@
       "message": "LGTM!",
       "revId": "7689d07597f4e017f0e41c184f524b016bac227d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0511e9b_a139249b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-12T18:09:16Z",
+      "side": 1,
+      "message": "I looked more carefully at how \"swarming collect\" is used by various clients now and discovered they depend on an implementation detail not documented anywhere: \"swarming collect -eager task1 task2 task3 task4\" actually may return MANY completed task, not just one, if they managed to complete at the same time. E.g. it is more like:\n\n```\n_ \u003d wait_any_to_complete(taskIDs)\ntasks \u003d poll_all_tasks(taskIDs)\nreturn completed(tasks)\n```\n\ninstead of what I assumed initially:\n\n```\ntaskID \u003d wait_any_to_complete(taskIDs)\nreturn poll_task(taskID)\n```\n\nSo I\u0027ll be making another change to account for that.\n\n:-/",
+      "revId": "7689d07597f4e017f0e41c184f524b016bac227d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
