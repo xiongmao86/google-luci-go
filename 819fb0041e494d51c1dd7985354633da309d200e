@@ -16,6 +16,24 @@
       "message": "Can be a separate CL. I just realised here we can just update test failure analysis to ERROR/ENDED. No need to care about the nth section anaylysis.",
       "revId": "819fb0041e494d51c1dd7985354633da309d200e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1500a1d4_1338b2ed",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-12T03:11:07Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "fd39e848_d0e39a86",
+      "revId": "819fb0041e494d51c1dd7985354633da309d200e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
