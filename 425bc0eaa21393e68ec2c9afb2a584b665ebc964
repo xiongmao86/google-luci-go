@@ -16,6 +16,24 @@
       "message": "I think doing the filter in the query will be easier. \nIn line 168\n```\n WHERE  ` + dimensionExcludeFilter + ` AND (bucket not in @ExcludedBuckets) \n```\nIn this way, the query doesn\u0027t need to include `bucket` in the BuilderRegressionGroup result.",
       "revId": "425bc0eaa21393e68ec2c9afb2a584b665ebc964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eac3545_2070a314",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-12T04:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c35f43d7_11f84e69",
+      "revId": "425bc0eaa21393e68ec2c9afb2a584b665ebc964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
