@@ -13,4 +13,5 @@
 // limitations under the License.
 
 //go:generate cproto -proto-path ../../../../server/auth/service/protocol/
+
 package permissions
