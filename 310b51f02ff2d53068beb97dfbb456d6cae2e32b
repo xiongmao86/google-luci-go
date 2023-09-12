@@ -16,6 +16,24 @@
       "message": "Should we have some test cases for the true case?",
       "revId": "310b51f02ff2d53068beb97dfbb456d6cae2e32b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b69226_2c432add",
+        "filename": "milo/ui/src/routes/routes.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-12T23:30:35Z",
+      "side": 1,
+      "message": "Nvm, I saw the other CL.",
+      "parentUuid": "f1b2c6ba_9a79b43b",
+      "revId": "310b51f02ff2d53068beb97dfbb456d6cae2e32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
