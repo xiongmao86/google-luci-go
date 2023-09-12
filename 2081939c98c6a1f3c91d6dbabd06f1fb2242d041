@@ -122,6 +122,24 @@
       "parentUuid": "09418cdb_e4fa2aa7",
       "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee12e41_f199d908",
+        "filename": "bisection/testfailureanalysis/status_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-12T01:51:28Z",
+      "side": 1,
+      "message": "Thank you. Updated 😊",
+      "parentUuid": "bc5014ba_c8d63934",
+      "revId": "2081939c98c6a1f3c91d6dbabd06f1fb2242d041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
