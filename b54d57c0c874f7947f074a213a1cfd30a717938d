@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2dbe6f8_3c2a1444",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-12T02:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f114103_40841b4a",
+      "revId": "b54d57c0c874f7947f074a213a1cfd30a717938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5216823_eed9d319",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "326c4143_345753ac",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-12T02:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5216823_eed9d319",
+      "range": {
+        "startLine": 139,
+        "startChar": 50,
+        "endLine": 139,
+        "endChar": 99
+      },
+      "revId": "b54d57c0c874f7947f074a213a1cfd30a717938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7ea75d0_83522351",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-09-12T00:31:13Z",
       "side": 1,
       "message": "Perhaps moving this one to util package?",
+      "revId": "b54d57c0c874f7947f074a213a1cfd30a717938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a660652_4e0c9ffd",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-12T02:50:40Z",
+      "side": 1,
+      "message": "Moving to util introduce cyclic dependency. `model` \u003c-\u003e `util`",
+      "parentUuid": "b7ea75d0_83522351",
       "revId": "b54d57c0c874f7947f074a213a1cfd30a717938d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
