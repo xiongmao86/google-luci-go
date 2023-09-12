@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "7da77be6cc5bbb9f11652983449dd1ed24abf390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616a091b_3fa6b11c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-12T21:56:42Z",
+      "side": 1,
+      "message": "Nice! can\u0027t wait to see the new UI.",
+      "revId": "7da77be6cc5bbb9f11652983449dd1ed24abf390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5e648a_18152dab",
+        "filename": "config_service/internal/ui/static/images/luci-chromium.png",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-12T21:56:42Z",
+      "side": 1,
+      "message": "nit-nit: a 211kb, 600*600 size? do we need this large png? I suppose it will be put on to the header section. It will be good if we can find a smaller one. It\u0027s also fine if we can\u0027t find it.",
+      "revId": "7da77be6cc5bbb9f11652983449dd1ed24abf390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
