@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd39e848_d0e39a86",
+        "filename": "bisection/server/updatetestrerun/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-12T02:16:10Z",
+      "side": 1,
+      "message": "Can be a separate CL. I just realised here we can just update test failure analysis to ERROR/ENDED. No need to care about the nth section anaylysis.",
+      "revId": "819fb0041e494d51c1dd7985354633da309d200e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
