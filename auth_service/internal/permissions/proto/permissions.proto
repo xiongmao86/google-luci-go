@@ -16,7 +16,7 @@ syntax = "proto3";
 
 package auth.service.permissions;
 
-import "go.chromium.org/luci/server/auth/service/protocol/components/auth/proto/realms.proto";
+import "go.chromium.org/luci/auth_service/internal/realmsinternals/proto/realms.proto";
 
 option go_package = "go.chromium.org/luci/auth_service/internal/permissions";
 
@@ -37,5 +37,5 @@ message PermissionsList {
   // debugging when adding or removing permissions.
   //
   // See Permission message for more details.
-  repeated components.auth.realms.Permission permissions = 1;
+  repeated auth.service.realms.Permission permissions = 1;
 }
