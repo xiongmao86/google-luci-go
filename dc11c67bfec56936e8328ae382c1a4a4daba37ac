@@ -135,6 +135,30 @@
       },
       "revId": "dc11c67bfec56936e8328ae382c1a4a4daba37ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312bc131_009dc27c",
+        "filename": "milo/frontend/static/buildbot/css/default.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-12T07:53:05Z",
+      "side": 1,
+      "message": "I tried to follow this instruction to test the dark mode.\nhttps://developer.chrome.com/blog/auto-dark-theme/\n\nBut the color looks quite odd.\nhttps://screenshot.googleplex.com/cmRChTrHx5MfAUq\nhttps://14109-d7827aa-weiweilin-change-4776222-dot-luci-milo-dev.appspot.com/p/chromium/g/chromium.dev/console\n\nHow does it look like for you? Can you take a screenshot?",
+      "parentUuid": "63736b97_b70bfba2",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "dc11c67bfec56936e8328ae382c1a4a4daba37ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
