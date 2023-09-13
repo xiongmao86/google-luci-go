@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bba59f_872b8328",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-13T22:54:07Z",
+      "side": 1,
+      "message": "When server/quota returns `ErrQuotaApply`, the reasoning is stored within `*QuotaOp.Status`; hence this additional guard statement.",
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
