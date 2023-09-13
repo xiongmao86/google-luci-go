@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d71c87_3ffbf68e",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-13T18:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3101db6_c4699356",
+      "revId": "58976ac3e2342b3218f3f0734815b24ae38d06c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97284327_acc56c34",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-13T16:11:49Z",
       "side": 1,
       "message": "normally in go, we prefer `switch` to nested if else for aesthetic and readability.. For example here, you can change the code to\n\n```\nswitch parts :\u003d strings.SplitN(principal, \":\", 2); {\ncase len(parts) !\u003d 2:\n  return nil, fmt.Errorf(\"improper format for principal: %s\", principal)\ncase parts[0] \u003d\u003d \"user\" \u0026\u0026 parts[1] \u003d\u003d user.Email():\n  return \u0026quotapb.PolicyID{\n    Config: policyConfigID,\n    Key:    runPolicyKey(config.GetName(), userLimit.GetName()),\n  }, nil\ncase parts[0] \u003d\u003d \"group\":\n  principals \u003d append(principals, parts[1])\n}\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "58976ac3e2342b3218f3f0734815b24ae38d06c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505aa7f4_10d58526",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-13T18:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97284327_acc56c34",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -77,6 +119,48 @@
       "writtenOn": "2023-09-13T16:11:49Z",
       "side": 1,
       "message": "I\u0027d check whether principals is empty before proceeding with the auth check.",
+      "revId": "58976ac3e2342b3218f3f0734815b24ae38d06c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f14fd8a_b63cb339",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-13T18:45:03Z",
+      "side": 1,
+      "message": "`auth.IsMember` checks for the current caller; we need run owner check here. Discussed offline.",
+      "parentUuid": "97dfc649_9324ee8a",
+      "range": {
+        "startLine": 125,
+        "startChar": 24,
+        "endLine": 125,
+        "endChar": 79
+      },
+      "revId": "58976ac3e2342b3218f3f0734815b24ae38d06c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb4c833_2f76ace6",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-13T18:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78c9a34c_877330a4",
       "revId": "58976ac3e2342b3218f3f0734815b24ae38d06c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
