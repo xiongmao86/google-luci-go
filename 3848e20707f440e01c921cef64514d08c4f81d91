@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b03421_3f540c10",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-13T01:32:22Z",
+      "side": 1,
+      "message": "Perhaps\n\n```\nparentBuildID, found :\u003d build.GetInput().GetProperties().GetFields()[\"parent_build_id\"]\n\nif !found {\n// Builder path\n} else {\n// Tester path\n}\n\n```\n?",
+      "revId": "3848e20707f440e01c921cef64514d08c4f81d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
