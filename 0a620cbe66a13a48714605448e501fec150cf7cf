@@ -16,6 +16,24 @@
       "message": "lgtm to test, but",
       "revId": "0a620cbe66a13a48714605448e501fec150cf7cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b92a4c27_c425f33f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-13T20:44:32Z",
+      "side": 1,
+      "message": "... but I thought there\u0027s a better LUCI API for signing JWTs, but looks like there\u0027s one only for SignBlob.",
+      "parentUuid": "0cfd972d_45faecae",
+      "revId": "0a620cbe66a13a48714605448e501fec150cf7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
