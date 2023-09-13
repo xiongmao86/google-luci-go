@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3448457_09cd26a1",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-13T00:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7fbb34_eb2c34d6",
+      "revId": "9cbdc8df5eced5797a965d59bbf778e7baa041d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0faba3b_662f6aa1",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96eed9f_cf5ee69d",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-13T00:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86fa12b3_de74bf11",
+      "revId": "9cbdc8df5eced5797a965d59bbf778e7baa041d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd70aa69_166a848b",
@@ -66,6 +102,30 @@
       "writtenOn": "2023-09-13T00:03:18Z",
       "side": 1,
       "message": "Nits: I think this should be updated because we are querying for the parent builder (not the build  with bbid)",
+      "range": {
+        "startLine": 148,
+        "startChar": 30,
+        "endLine": 148,
+        "endChar": 83
+      },
+      "revId": "9cbdc8df5eced5797a965d59bbf778e7baa041d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd544ce_62b966aa",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-13T00:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd70aa69_166a848b",
       "range": {
         "startLine": 148,
         "startChar": 30,
