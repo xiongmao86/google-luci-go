@@ -81,8 +81,14 @@ func (impl *Impl) onCompletedResetTriggers(ctx context.Context, rs *state.RunSta
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to load child runs").Err()
 	}
+
+	se, err := impl.endRun(ctx, rs, runStatus, cg, childRuns)
+	if err != nil {
+		return nil, errors.Annotate(err, "Failed to end run").Err()
+	}
+
 	return &Result{
 		State:        rs,
-		SideEffectFn: impl.endRun(ctx, rs, runStatus, cg, childRuns),
+		SideEffectFn: se,
 	}, nil
 }
