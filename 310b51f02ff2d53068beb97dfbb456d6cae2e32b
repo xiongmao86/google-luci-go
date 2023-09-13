@@ -34,6 +34,24 @@
       "parentUuid": "f1b2c6ba_9a79b43b",
       "revId": "310b51f02ff2d53068beb97dfbb456d6cae2e32b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b6cd78_065816a9",
+        "filename": "milo/ui/src/routes/routes.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-13T00:21:16Z",
+      "side": 1,
+      "message": "Added a comment to address the confusion and to avoid the temptation of adding more tests here.",
+      "parentUuid": "89b69226_2c432add",
+      "revId": "310b51f02ff2d53068beb97dfbb456d6cae2e32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
