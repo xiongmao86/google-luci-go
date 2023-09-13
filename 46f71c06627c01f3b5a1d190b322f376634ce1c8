@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ab0021_1973cf0f",
+        "filename": "buildbucket/proto/launcher.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-13T20:28:42Z",
+      "side": 1,
+      "message": "This is confusing. let\u0027s just call it `build_secrets` or `secrets`",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "revId": "46f71c06627c01f3b5a1d190b322f376634ce1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
