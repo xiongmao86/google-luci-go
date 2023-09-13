@@ -46,7 +46,7 @@ import (
 // Returns the side effect when Run is ended.
 //
 // Panics if the provided status is not ended status.
-func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status, cg *prjcfg.ConfigGroup, childRuns []*run.Run) eventbox.SideEffectFn {
+func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status, cg *prjcfg.ConfigGroup, childRuns []*run.Run) (eventbox.SideEffectFn, error) {
 	if !run.IsEnded(st) {
 		panic(fmt.Errorf("can't end run with non-final status %s", st))
 	}
@@ -74,6 +74,14 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status,
 		}
 	}
 	enqueueExecutePostActionTask(ctx, rs, cg)
+
+	// Credit back run quota when the run ends.
+	switch quotaOp, err := impl.QM.CreditRunQuota(ctx, rs); err {
+	case nil:
+		logging.Debugf(ctx, "Run quota credited back to %s; new balance: %d", rs.Run.Owner.Email(), quotaOp.GetNewBalance())
+	default:
+		return nil, errors.Annotate(err, "QM.CreditRunQuota").Err()
+	}
 
 	return eventbox.Chain(
 		func(ctx context.Context) error {
@@ -133,7 +141,7 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status,
 			}
 			return nil
 		},
-	)
+	), nil
 }
 
 // removeRunFromCLs atomically updates state of CL entities involved in this
