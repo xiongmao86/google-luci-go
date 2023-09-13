@@ -92,12 +92,11 @@ func (qm *Manager) runQuotaOp(ctx context.Context, rs *state.RunState, requestID
 		},
 	})
 
-	// On ErrQuotaApply, OpResult.Status stores the reason for failure.
-	if err == nil || err == srvquota.ErrQuotaApply {
-		return res.Results[0], err
+	if err != nil {
+		return nil, err
 	}
 
-	return nil, err
+	return res.Results[0], nil
 }
 
 // requestID contructs the idempotent requestID for the quota operation.
@@ -141,17 +140,7 @@ func (qm *Manager) findRunPolicy(ctx context.Context, rs *state.RunState) (*quot
 				return nil, fmt.Errorf("improper format for principal: %s", principal)
 			}
 
-			// If the entry is an user, validate if it is the current user.
-			if parts[0] == "user" {
-				if parts[1] == user.Email() {
-					return &quotapb.PolicyID{
-						Config: policyConfigID,
-						Key:    runPolicyKey(config.GetName(), userLimit.GetName()),
-					}, nil
-				}
-			} else {
-				principals = append(principals, parts[1])
-			}
+			principals = append(principals, parts[1])
 		}
 
 		switch result, err := auth.GetState(ctx).DB().IsMember(ctx, user, principals); {
