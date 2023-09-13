@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7fbb34_eb2c34d6",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-13T00:03:18Z",
+      "side": 1,
+      "message": "Nits: Perhaps in the comment we should explicitly mention the behavior in case of the tester.",
+      "revId": "9cbdc8df5eced5797a965d59bbf778e7baa041d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0faba3b_662f6aa1",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-13T00:03:18Z",
+      "side": 1,
+      "message": "What do you think about querying based on the parent_build_id instead https://screenshot.googleplex.com/BCRAQ9kTCZadh7H? If we do that, I think we can handle the case where the builder and tester is not from the same bucket, and also I think it will be slightly simpler, since we don\u0027t need the GetBuildByBuildNumber function?",
+      "revId": "9cbdc8df5eced5797a965d59bbf778e7baa041d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd70aa69_166a848b",
+        "filename": "bisection/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-13T00:03:18Z",
+      "side": 1,
+      "message": "Nits: I think this should be updated because we are querying for the parent builder (not the build  with bbid)",
+      "range": {
+        "startLine": 148,
+        "startChar": 30,
+        "endLine": 148,
+        "endChar": 83
+      },
+      "revId": "9cbdc8df5eced5797a965d59bbf778e7baa041d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
