@@ -17,6 +17,12 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
+	"os"
+	"strings"
+
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/encoding/prototext"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/authctx"
@@ -104,12 +110,45 @@ func setLocalAuth(ctx context.Context) context.Context {
 	return authCtx.SetLocalAuth(ctx)
 }
 
-func setBbagentContext(ctx context.Context, taskID string) (context.Context, error) {
+func setBbagentContext(ctx context.Context, contextFile, taskID string) (context.Context, error) {
 	bbagentCtx := &bbpb.BbagentContext{}
-	if taskID != "" {
-		bbagentCtx.TaskId = taskID
+	if contextFile != "" {
+		file, err := os.Open(contextFile)
+		if err != nil {
+			return nil, err
+		}
+
+		contents, err := io.ReadAll(file)
+		if err != nil {
+			return nil, err
+		}
+		switch {
+		case strings.HasSuffix(contextFile, ".textpb"):
+			err = prototext.Unmarshal(contents, bbagentCtx)
+			if err != nil {
+				return ctx, nil
+			}
+		case strings.HasSuffix(contextFile, ".json"):
+			err = protojson.Unmarshal(contents, bbagentCtx)
+			if err != nil {
+				return ctx, nil
+			}
+		}
+		err = file.Close()
+		if err != nil {
+			return ctx, err
+		}
 	} else {
-		bbagentCtx.TaskId = retrieveTaskIDFromContext(ctx)
+		if taskID != "" {
+			bbagentCtx.TaskId = taskID
+		} else {
+			bbagentCtx.TaskId = retrieveTaskIDFromContext(ctx)
+		}
+		secrets, err := readBuildSecrets(ctx)
+		if err != nil {
+			return nil, err
+		}
+		bbagentCtx.StartBuildToken = secrets
 	}
 	secrets, err := readBuildSecrets(ctx)
 	if err != nil {
