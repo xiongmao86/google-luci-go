@@ -54,7 +54,10 @@ func (impl *Impl) Cancel(ctx context.Context, rs *state.RunState, reasons []stri
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to load child runs").Err()
 	}
-	se := impl.endRun(ctx, rs, run.Status_CANCELLED, cg, childRuns)
+	se, err := impl.endRun(ctx, rs, run.Status_CANCELLED, cg, childRuns)
+	if err != nil {
+		return nil, errors.Annotate(err, "Failed to end run").Err()
+	}
 
 	return &Result{
 		State:        rs,
