@@ -16,6 +16,92 @@
       "message": "tested in BB-dev and worked.",
       "revId": "b610d55cd1036d24a150711b020485acf32fc336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a615289_ec5a9b28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:31:57Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "b610d55cd1036d24a150711b020485acf32fc336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae3796a_185c9838",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:31:57Z",
+      "side": 1,
+      "message": "can this just be `credentials.PerRPCCredentials` instead of a factory function?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 78
+      },
+      "revId": "b610d55cd1036d24a150711b020485acf32fc336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cbf5e89_f730d6bd",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:31:57Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tcreds, err :\u003d opts.GetPerRPCCredsFn(ctx)\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "b610d55cd1036d24a150711b020485acf32fc336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4388797a_327d6a34",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:31:57Z",
+      "side": 1,
+      "message": "theoretically speaking, this is not a required argument as LUCI Config allows unauthenticated calls. So I think it\u0027s okay not to check and skip adding grpc option for credentials. But I\u0027m fine with leaving it there.",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "b610d55cd1036d24a150711b020485acf32fc336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
