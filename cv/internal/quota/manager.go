@@ -91,12 +91,11 @@ func (qm *Manager) runQuotaOp(ctx context.Context, rs *state.RunState, requestID
 		},
 	})
 
-	// On ErrQuotaApply, OpResult.Status stores the reason for failure.
-	if err == nil || err == srvquota.ErrQuotaApply {
-		return res.Results[0], err
+	if err != nil {
+		return nil, err
 	}
 
-	return nil, err
+	return res.Results[0], nil
 }
 
 // requestID contructs the idempotent requestID for the quota operation.
