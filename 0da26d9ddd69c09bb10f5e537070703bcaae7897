@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26715e96_c13491c0",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-13T20:47:02Z",
+      "side": 1,
+      "message": "I wonder if we should add a short description here to avoid collisions.\n\nWDYT about:\n``` type contextKey string\nvar bbagentContextKey \u003d contextKey(\"holds the bbagent context\")```\n\nInspiration: https://pkg.go.dev/context#WithValue",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "0da26d9ddd69c09bb10f5e537070703bcaae7897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591f0c0c_da9dc6a6",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-13T20:47:02Z",
+      "side": 1,
+      "message": "step back a bit, why do we need to set it in context? bbagent should be the only one needing it, and looking at this CL, bbagentContext is directly passed along functions anyway.",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 107,
+        "endChar": 22
+      },
+      "revId": "0da26d9ddd69c09bb10f5e537070703bcaae7897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
