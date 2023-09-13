@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3101db6_c4699356",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:11:49Z",
+      "side": 1,
+      "message": "consider rename it to `groups` as the slice would only hold the groups at this time.",
+      "revId": "58976ac3e2342b3218f3f0734815b24ae38d06c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97284327_acc56c34",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:11:49Z",
+      "side": 1,
+      "message": "normally in go, we prefer `switch` to nested if else for aesthetic and readability.. For example here, you can change the code to\n\n```\nswitch parts :\u003d strings.SplitN(principal, \":\", 2); {\ncase len(parts) !\u003d 2:\n  return nil, fmt.Errorf(\"improper format for principal: %s\", principal)\ncase parts[0] \u003d\u003d \"user\" \u0026\u0026 parts[1] \u003d\u003d user.Email():\n  return \u0026quotapb.PolicyID{\n    Config: policyConfigID,\n    Key:    runPolicyKey(config.GetName(), userLimit.GetName()),\n  }, nil\ncase parts[0] \u003d\u003d \"group\":\n  principals \u003d append(principals, parts[1])\n}\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "58976ac3e2342b3218f3f0734815b24ae38d06c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97dfc649_9324ee8a",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:11:49Z",
+      "side": 1,
+      "message": "actually, don\u0027t we have have [IsMember method](https://pkg.go.dev/go.chromium.org/luci/server/auth#IsMember) for auth package already? You can just do `auth.IsMember(ctx, user, principals...) here`",
+      "range": {
+        "startLine": 125,
+        "startChar": 24,
+        "endLine": 125,
+        "endChar": 79
+      },
+      "revId": "58976ac3e2342b3218f3f0734815b24ae38d06c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c9a34c_877330a4",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:11:49Z",
+      "side": 1,
+      "message": "I\u0027d check whether principals is empty before proceeding with the auth check.",
+      "revId": "58976ac3e2342b3218f3f0734815b24ae38d06c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
