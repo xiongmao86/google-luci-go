@@ -47,6 +47,10 @@ const (
 
 	// ServiceKind is the Datastore entity kind for Service.
 	ServiceKind = "Service"
+
+	// CurrentCfgSetVersion is a global version for all ConfigSet entities. It can
+	// be used to force a global refresh.
+	CurrentCfgSetVersion = 1
 )
 
 // ConfigSet is a versioned collection of config files.
@@ -177,6 +181,8 @@ type RevisionInfo struct {
 	CommitTime time.Time `gae:"commit_time,noindex"`
 	// CommitterEmail is the committer's email.
 	CommitterEmail string `gae:"committer_email,noindex"`
+	// AuthorEmail is the email of the commit author.
+	AuthorEmail string `gae:"author_email,noindex"`
 }
 
 // Service contains information about a registered service.

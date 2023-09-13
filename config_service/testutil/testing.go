@@ -106,7 +106,8 @@ func SetupContext() context.Context {
 // The revision ID is a monotonically increasing integer.
 func InjectConfigSet(ctx context.Context, cfgSet config.Set, configs map[string]proto.Message) {
 	cs := &model.ConfigSet{
-		ID: cfgSet,
+		ID:      cfgSet,
+		Version: model.CurrentCfgSetVersion,
 	}
 	switch err := datastore.Get(ctx, cs); err {
 	case datastore.ErrNoSuchEntity:
