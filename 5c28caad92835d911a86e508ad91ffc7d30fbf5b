@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f35cd8_0343595b",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-13T05:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c9dfcbe_05a881d1",
+      "revId": "5c28caad92835d911a86e508ad91ffc7d30fbf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "213c4224_c69e2a0b",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-13T05:03:04Z",
       "side": 1,
       "message": "nit:\n\n\n```suggestion\n\tif config.GetUserLimitDefault().GetRun() !\u003d nil {\n```",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "5c28caad92835d911a86e508ad91ffc7d30fbf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d71ce9_d74c992e",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-13T05:24:13Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "213c4224_c69e2a0b",
       "range": {
         "startLine": 127,
         "startChar": 0,
