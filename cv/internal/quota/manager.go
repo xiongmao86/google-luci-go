@@ -135,27 +135,28 @@ func (qm *Manager) findRunPolicy(ctx context.Context, rs *state.RunState) (*quot
 			continue
 		}
 
-		var groups []string
+		var principals []string
 		for _, principal := range userLimit.GetPrincipals() {
-			switch parts := strings.SplitN(principal, ":", 2); {
-			case len(parts) != 2:
-				// Each entry can be either an identity string "user:<email>" or a LUCI group reference "group:<name>".
+			// Each entry can be either an identity string "user:<email>" or a LUCI group reference "group:<name>".
+			parts := strings.SplitN(principal, ":", 2)
+			if len(parts) != 2 {
 				return nil, fmt.Errorf("improper format for principal: %s", principal)
-			case parts[0] == "user" && parts[1] == user.Email():
-				return &quotapb.PolicyID{
-					Config: policyConfigID,
-					Key:    runPolicyKey(config.GetName(), userLimit.GetName()),
-				}, nil
-			case parts[0] == "group":
-				groups = append(groups, parts[1])
+			}
+
+			// If the entry is an user, validate if it is the current user.
+			if parts[0] == "user" {
+				if parts[1] == user.Email() {
+					return &quotapb.PolicyID{
+						Config: policyConfigID,
+						Key:    runPolicyKey(config.GetName(), userLimit.GetName()),
+					}, nil
+				}
+			} else {
+				principals = append(principals, parts[1])
 			}
 		}
 
-		if len(groups) == 0 {
-			continue
-		}
-
-		switch result, err := auth.GetState(ctx).DB().IsMember(ctx, user, groups); {
+		switch result, err := auth.GetState(ctx).DB().IsMember(ctx, user, principals); {
 		case err != nil:
 			return nil, err
 		case result:
