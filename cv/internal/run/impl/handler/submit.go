@@ -258,7 +258,11 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 		if err != nil {
 			return nil, errors.Annotate(err, "failed to load child runs").Err()
 		}
-		se := impl.endRun(ctx, rs, run.Status_SUCCEEDED, cg, childRuns)
+		se, err := impl.endRun(ctx, rs, run.Status_SUCCEEDED, cg, childRuns)
+		if err != nil {
+			return nil, errors.Annotate(err, "Failed to end run").Err()
+		}
+
 		// Only mark run submitted to ResultDB when submission run is successful.
 		se = eventbox.Chain(
 			se,
@@ -348,9 +352,15 @@ func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *state.RunState, s
 			if err != nil {
 				return nil, errors.Annotate(err, "failed to load child runs").Err()
 			}
+
+			se, err := impl.endRun(ctx, rs, run.Status_SUCCEEDED, cg, childRuns)
+			if err != nil {
+				return nil, errors.Annotate(err, "Failed to end run").Err()
+			}
+
 			return &Result{
 				State:        rs,
-				SideEffectFn: impl.endRun(ctx, rs, run.Status_SUCCEEDED, cg, childRuns),
+				SideEffectFn: se,
 			}, nil
 		default: // None submitted or partially submitted
 			// Synthesize a submission completed event with permanent failure.
