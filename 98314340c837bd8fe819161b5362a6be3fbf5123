@@ -16,6 +16,87 @@
       "message": "friendly ping",
       "revId": "98314340c837bd8fe819161b5362a6be3fbf5123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f96e8f_65b52d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:14:23Z",
+      "side": 1,
+      "message": "sorry. I thought I\u0027ve sent the comment out.",
+      "parentUuid": "4c393bdf_f0f016b4",
+      "revId": "98314340c837bd8fe819161b5362a6be3fbf5123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b8728b_2da833a4",
+        "filename": "config_service/internal/retention/retention.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:14:23Z",
+      "side": 1,
+      "message": "nit-nit: though GcsURI should always exist, I think we can be a bit defensive by adding to the slice if it is not empty.",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 64,
+        "endChar": 48
+      },
+      "revId": "98314340c837bd8fe819161b5362a6be3fbf5123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9156a657_aaf03f31",
+        "filename": "config_service/internal/retention/retention.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:14:23Z",
+      "side": 1,
+      "message": "This is right, and do you think it would be better to try to delete GCS file first and then File entity. Because once the File entity is deleted and deletion of GCS file has failed, the GCS file will becomes orphan. The next retention job won\u0027t be able to discover the orphan GCS files again.",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "98314340c837bd8fe819161b5362a6be3fbf5123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "849d87b4_e6f9c21d",
+        "filename": "config_service/internal/retention/retention.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:14:23Z",
+      "side": 1,
+      "message": "curious if this is more for defensive purpose or would it actually happen (i.e. file GCSPath is not a full path).",
+      "revId": "98314340c837bd8fe819161b5362a6be3fbf5123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
