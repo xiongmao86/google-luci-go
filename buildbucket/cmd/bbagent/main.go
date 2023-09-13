@@ -551,6 +551,7 @@ func mainImpl() int {
 	useGCEAccount := flag.Bool("use-gce-account", false, "Use GCE metadata service account for all calls")
 	cacheBase := flag.String("cache-base", "", "Directory where all the named caches are mounted for the build")
 	taskID := flag.String("task-id", "", "ID of the task")
+	contextFile := flag.String("context-file", "", "Path to the BbagentContext file. Must be a JSONPB or PB file.")
 	outputFile := luciexe.AddOutputFlagToSet(flag.CommandLine)
 
 	flag.Parse()
@@ -564,7 +565,7 @@ func mainImpl() int {
 	var secrets *bbpb.BuildSecrets
 	var err error
 
-	ctx, err = setBbagentContext(ctx, *taskID)
+	ctx, err = setBbagentContext(ctx, *contextFile, *taskID)
 	if err != nil {
 		check(ctx, errors.Annotate(err, "BbagentContext could not be created").Err())
 	}
