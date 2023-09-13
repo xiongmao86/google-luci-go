@@ -187,6 +187,30 @@
       },
       "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f27b5a_81745ccf",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T05:09:50Z",
+      "side": 1,
+      "message": "Can you share a bit more on why we can\u0027t apply the limitation before stacked change integration is done?",
+      "parentUuid": "c0c2533a_3031dd3b",
+      "range": {
+        "startLine": 290,
+        "startChar": 19,
+        "endLine": 290,
+        "endChar": 20
+      },
+      "revId": "7e060571056caa50688fc366f9e5c2281e6342a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

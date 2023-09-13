@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b16914_19df74ef",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T05:09:50Z",
+      "side": 1,
+      "message": "nit: consider use `runID common.RunID` so that you don\u0027t need to do type conversion when calling this function.",
+      "range": {
+        "startLine": 103,
+        "startChar": 15,
+        "endLine": 103,
+        "endChar": 20
+      },
+      "revId": "c2a48bab56c0550e9d4d84b9a1ebd1a651545e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
