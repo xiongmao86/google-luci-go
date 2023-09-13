@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/quota"
 
 	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -74,6 +75,25 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status,
 		}
 	}
 	enqueueExecutePostActionTask(ctx, rs, cg)
+
+	// Credit back run quota when the run is ended.
+	// TODO: credit back quota from child runs.
+	switch quotaOp, err := impl.QM.CreditRunQuota(ctx, rs); err {
+	case nil:
+		logging.Debugf(ctx, "Run quota credited back to %s; new balance: %d", rs.Run.Owner.Email(), quotaOp.GetNewBalance())
+	case quota.ErrQuotaApply:
+		// TODO: Don't panic!
+		panic(errors.Annotate(err, "QM.CreditRunQuota").Err())
+	}
+
+	// Credit back run quota when the run ends.
+	// TODO: Update `endRun` to return err.
+	switch quotaOp, err := impl.QM.CreditRunQuota(ctx, rs); err {
+	case nil:
+		logging.Debugf(ctx, "Run quota credited back to %s; new balance: %d", rs.Run.Owner.Email(), quotaOp.GetNewBalance())
+	default:
+		panic(errors.Annotate(err, "QM.CreditRunQuota").Err())
+	}
 
 	return eventbox.Chain(
 		func(ctx context.Context) error {
