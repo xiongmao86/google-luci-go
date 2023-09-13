@@ -223,6 +223,8 @@ message ConfigSet {
     string committer_email = 3;
     // Time of this committed revision.
     google.protobuf.Timestamp timestamp = 4;
+    // The commit author email.
+    string author_email = 5;
   }
 
   // Attempt information about importing this config set.
