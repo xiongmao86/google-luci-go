@@ -19,6 +19,7 @@ import (
 	"sort"
 
 	pb "go.chromium.org/luci/bisection/proto/v1"
+	"google.golang.org/protobuf/types/known/structpb"
 )
 
 func SortDimension(dimensions []*pb.Dimension) {
@@ -37,6 +38,18 @@ func GetDimensionWithKey(dims *pb.Dimensions, key string) *pb.Dimension {
 	for _, d := range dims.GetDimensions() {
 		if d.Key == key {
 			return d
+		}
+	}
+	return nil
+}
+
+func GetFieldInStruct(s *structpb.Struct, key string) *structpb.Value {
+	if s == nil {
+		return nil
+	}
+	for k, v := range s.Fields {
+		if k == key {
+			return v
 		}
 	}
 	return nil
