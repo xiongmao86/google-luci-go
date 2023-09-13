@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "840e48ab_638888c9",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T05:03:04Z",
+      "side": 1,
+      "message": "Let\u0027s land this first and we can have further discussion when Scott is back from vacation.",
+      "parentUuid": "ff0f0354_103d1b8a",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4e6e936_2a331127",
@@ -220,6 +244,30 @@
       "side": 1,
       "message": "We use the project name for realm. realm is a part of all keys[1][2] within server/quota so that should handle this case.\n\n[1] https://crsrc.org/i/go/src/go.chromium.org/luci/server/quota/doc.go;l\u003d72\n[2] https://crsrc.org/i/go/src/go.chromium.org/luci/server/quota/doc.go;l\u003d135",
       "parentUuid": "f2e215df_3a6fdddf",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "c4cf0722db5ded7460f01f789b03888068e5199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "186e595b_63b089c3",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T05:03:04Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "1629aa17_b4ce7a8f",
       "range": {
         "startLine": 129,
         "startChar": 16,
