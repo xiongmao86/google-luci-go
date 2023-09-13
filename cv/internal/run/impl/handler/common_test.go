@@ -24,6 +24,8 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/quota"
+	"go.chromium.org/luci/server/quota/quotapb"
 	"go.chromium.org/luci/server/tq/tqtesting"
 
 	"go.chromium.org/luci/common/clock/testclock"
@@ -136,89 +138,101 @@ func TestEndRun(t *testing.T) {
 		}
 
 		impl, deps := makeImpl(&ct)
-		se := impl.endRun(ctx, rs, run.Status_FAILED, cg, []*run.Run{&childRun, &finChildRun})
-		So(rs.Status, ShouldEqual, run.Status_FAILED)
-		So(rs.EndTime, ShouldEqual, ct.Clock.Now())
-		So(datastore.RunInTransaction(ctx, se, nil), ShouldBeNil)
 
-		Convey("removeRunFromCLs", func() {
-			// fetch the updated CL entity.
-			cl = changelist.CL{ID: clid}
-			So(datastore.Get(ctx, &cl), ShouldBeNil)
+		Convey("ends run", func() {
+			se, err := impl.endRun(ctx, rs, run.Status_FAILED, cg, []*run.Run{&childRun, &finChildRun})
+			So(err, ShouldBeNil)
+			So(rs.Status, ShouldEqual, run.Status_FAILED)
+			So(rs.EndTime, ShouldEqual, ct.Clock.Now())
+			So(datastore.RunInTransaction(ctx, se, nil), ShouldBeNil)
+			So(deps.qm.creditRunQuotaCalls, ShouldEqual, 1)
 
-			// it should have removed the ended Run, but not the other
-			// ongoing Run from the CL entity.
-			So(cl, ShouldResemble, changelist.CL{
-				ID:             clid,
-				IncompleteRuns: common.RunIDs{rids[1]},
-				EVersion:       4,
-				UpdateTime:     ct.Clock.Now().UTC(),
+			Convey("removeRunFromCLs", func() {
+				// fetch the updated CL entity.
+				cl = changelist.CL{ID: clid}
+				So(datastore.Get(ctx, &cl), ShouldBeNil)
+
+				// it should have removed the ended Run, but not the other
+				// ongoing Run from the CL entity.
+				So(cl, ShouldResemble, changelist.CL{
+					ID:             clid,
+					IncompleteRuns: common.RunIDs{rids[1]},
+					EVersion:       4,
+					UpdateTime:     ct.Clock.Now().UTC(),
+				})
+				Convey("schedule CLUpdate for the removed Run", func() {
+					ct.TQ.Run(ctx, tqtesting.StopAfterTask(changelist.BatchOnCLUpdatedTaskClass))
+					pmtest.AssertReceivedRunFinished(ctx, rids[0])
+					pmtest.AssertReceivedCLsNotified(ctx, rids[0].LUCIProject(), []*changelist.CL{&cl})
+					So(deps.clUpdater.refreshedCLs, ShouldResemble, common.MakeCLIDs(clid))
+				})
 			})
-			Convey("schedule CLUpdate for the removed Run", func() {
-				ct.TQ.Run(ctx, tqtesting.StopAfterTask(changelist.BatchOnCLUpdatedTaskClass))
-				pmtest.AssertReceivedRunFinished(ctx, rids[0])
-				pmtest.AssertReceivedCLsNotified(ctx, rids[0].LUCIProject(), []*changelist.CL{&cl})
-				So(deps.clUpdater.refreshedCLs, ShouldResemble, common.MakeCLIDs(clid))
+
+			Convey("child runs get ParentRunCompleted events.", func() {
+				runtest.AssertReceivedParentRunCompleted(ctx, childRunID)
+				runtest.AssertNotReceivedParentRunCompleted(ctx, finChildRunID)
 			})
-		})
 
-		Convey("child runs get ParentRunCompleted events.", func() {
-			runtest.AssertReceivedParentRunCompleted(ctx, childRunID)
-			runtest.AssertNotReceivedParentRunCompleted(ctx, finChildRunID)
-		})
+			Convey("cancel ongoing LongOps", func() {
+				So(rs.OngoingLongOps.GetOps()["11-22"].GetCancelRequested(), ShouldBeTrue)
+			})
 
-		Convey("cancel ongoing LongOps", func() {
-			So(rs.OngoingLongOps.GetOps()["11-22"].GetCancelRequested(), ShouldBeTrue)
-		})
-
-		Convey("populate metrics for run events", func() {
-			fset1 := []interface{}{
-				lProject, "main", string(run.DryRun),
-				apipb.Run_FAILED.String(), true,
-			}
-			fset2 := fset1[0 : len(fset1)-1]
-			So(ct.TSMonSentValue(ctx, metrics.Public.RunEnded, fset1...), ShouldEqual, 1)
-			So(ct.TSMonSentDistr(ctx, metrics.Public.RunDuration, fset2...).Sum(),
-				ShouldAlmostEqual, (1 * time.Minute).Seconds())
-			So(ct.TSMonSentDistr(ctx, metrics.Public.RunTotalDuration, fset1...).Sum(),
-				ShouldAlmostEqual, (2 * time.Minute).Seconds())
-		})
-
-		Convey("publish RunEnded event", func() {
-			var task *pubsub.PublishRunEndedTask
-			for _, t := range ct.TQ.Tasks() {
-				if p, ok := t.Payload.(*pubsub.PublishRunEndedTask); ok {
-					task = p
-					break
+			Convey("populate metrics for run events", func() {
+				fset1 := []interface{}{
+					lProject, "main", string(run.DryRun),
+					apipb.Run_FAILED.String(), true,
 				}
-			}
-			So(task, ShouldResembleProto, &pubsub.PublishRunEndedTask{
-				PublicId:    rs.ID.PublicID(),
-				LuciProject: rs.ID.LUCIProject(),
-				Status:      rs.Status,
-				Eversion:    int64(rs.EVersion + 1),
+				fset2 := fset1[0 : len(fset1)-1]
+				So(ct.TSMonSentValue(ctx, metrics.Public.RunEnded, fset1...), ShouldEqual, 1)
+				So(ct.TSMonSentDistr(ctx, metrics.Public.RunDuration, fset2...).Sum(),
+					ShouldAlmostEqual, (1 * time.Minute).Seconds())
+				So(ct.TSMonSentDistr(ctx, metrics.Public.RunTotalDuration, fset1...).Sum(),
+					ShouldAlmostEqual, (2 * time.Minute).Seconds())
 			})
-		})
 
-		Convey("enqueue a long-op for PostAction", func() {
-			for _, op := range rs.OngoingLongOps.GetOps() {
-				if act := op.GetExecutePostAction(); act != nil {
-					d := timestamppb.New(ct.Clock.Now().UTC().Add(maxPostActionExecutionDuration))
-					So(op.GetDeadline(), ShouldResembleProto, d)
-					So(op.GetCancelRequested(), ShouldBeFalse)
-					So(act.Action, ShouldResembleProto, &cfgpb.ConfigGroup_PostAction{
-						Name: "run-verification-label",
-						Conditions: []*cfgpb.ConfigGroup_PostAction_TriggeringCondition{
-							{
-								Mode:     string(run.DryRun),
-								Statuses: []apipb.Run_Status{apipb.Run_FAILED},
+			Convey("publish RunEnded event", func() {
+				var task *pubsub.PublishRunEndedTask
+				for _, t := range ct.TQ.Tasks() {
+					if p, ok := t.Payload.(*pubsub.PublishRunEndedTask); ok {
+						task = p
+						break
+					}
+				}
+				So(task, ShouldResembleProto, &pubsub.PublishRunEndedTask{
+					PublicId:    rs.ID.PublicID(),
+					LuciProject: rs.ID.LUCIProject(),
+					Status:      rs.Status,
+					Eversion:    int64(rs.EVersion + 1),
+				})
+			})
+
+			Convey("enqueue a long-op for PostAction", func() {
+				for _, op := range rs.OngoingLongOps.GetOps() {
+					if act := op.GetExecutePostAction(); act != nil {
+						d := timestamppb.New(ct.Clock.Now().UTC().Add(maxPostActionExecutionDuration))
+						So(op.GetDeadline(), ShouldResembleProto, d)
+						So(op.GetCancelRequested(), ShouldBeFalse)
+						So(act.Action, ShouldResembleProto, &cfgpb.ConfigGroup_PostAction{
+							Name: "run-verification-label",
+							Conditions: []*cfgpb.ConfigGroup_PostAction_TriggeringCondition{
+								{
+									Mode:     string(run.DryRun),
+									Statuses: []apipb.Run_Status{apipb.Run_FAILED},
+								},
 							},
-						},
-					})
-					return
+						})
+						return
+					}
 				}
-			}
-			So(errors.New("failed to find a long op for PostAction"), ShouldBeNil)
+				So(errors.New("failed to find a long op for PostAction"), ShouldBeNil)
+			})
+		})
+
+		Convey("throws error when quota manager fails", func() {
+			deps.qm.runQuotaErr = quota.ErrQuotaApply
+			se, err := impl.endRun(ctx, rs, run.Status_FAILED, cg, []*run.Run{&childRun, &finChildRun})
+			So(err, ShouldErrLike, "QM.CreditRunQuota: quota.Apply had errors")
+			So(se, ShouldBeNil)
 		})
 	})
 }
@@ -329,6 +343,7 @@ func TestCheckRunCreate(t *testing.T) {
 type dependencies struct {
 	pm         *prjmanager.Notifier
 	rm         *run.Notifier
+	qm         *quotaManagerMock
 	tjNotifier *tryjobNotifierMock
 	clUpdater  *clUpdaterMock
 }
@@ -480,6 +495,7 @@ func makeImpl(ct *cvtesting.Test) (*Impl, dependencies) {
 	deps := dependencies{
 		pm:         prjmanager.NewNotifier(ct.TQDispatcher),
 		rm:         run.NewNotifier(ct.TQDispatcher),
+		qm:         &quotaManagerMock{},
 		tjNotifier: &tryjobNotifierMock{},
 		clUpdater:  &clUpdaterMock{},
 	}
@@ -495,6 +511,7 @@ func makeImpl(ct *cvtesting.Test) (*Impl, dependencies) {
 		BQExporter:  bq.NewExporter(ct.TQDispatcher, ct.BQFake, ct.Env),
 		RdbNotifier: rdb.NewNotifier(ct.TQDispatcher, cf),
 		Publisher:   pubsub.NewPublisher(ct.TQDispatcher, ct.Env),
+		QM:          deps.qm,
 		Env:         ct.Env,
 	}
 	return impl, deps
@@ -524,4 +541,22 @@ func (t *tryjobNotifierMock) ScheduleUpdate(ctx context.Context, id common.Tryjo
 	t.updateScheduled = append(t.updateScheduled, id)
 	t.m.Unlock()
 	return nil
+}
+
+type quotaManagerMock struct {
+	runQuotaOp  *quotapb.OpResult
+	runQuotaErr error
+
+	debitRunQuotaCalls  int
+	creditRunQuotaCalls int
+}
+
+func (qm *quotaManagerMock) DebitRunQuota(ctx context.Context, rs *state.RunState) (*quotapb.OpResult, error) {
+	qm.debitRunQuotaCalls++
+	return qm.runQuotaOp, qm.runQuotaErr
+}
+
+func (qm *quotaManagerMock) CreditRunQuota(ctx context.Context, rs *state.RunState) (*quotapb.OpResult, error) {
+	qm.creditRunQuotaCalls++
+	return qm.runQuotaOp, qm.runQuotaErr
 }
