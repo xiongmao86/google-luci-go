@@ -70,6 +70,30 @@
       },
       "revId": "a639e4ebdb900690b447eb8e6a63ecf102be481d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d33e1b5_a4df69eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-13T23:56:20Z",
+      "side": 1,
+      "message": "Ahh, I thought it was a go link resolution issue. Invited you to the doc.\nThe doc should be commentable (therefore readable) by all chrome devs though. Not sure what happened there. Are you accidentally moved out of a access group?",
+      "parentUuid": "1c45b175_fd267c4b",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "a639e4ebdb900690b447eb8e6a63ecf102be481d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
