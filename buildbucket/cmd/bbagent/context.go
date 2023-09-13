@@ -26,6 +26,8 @@ import (
 	"go.chromium.org/luci/lucictx"
 )
 
+const BBAGENT_CONTEXT = "bbagentContext"
+
 func setResultDBContext(ctx context.Context, buildProto *bbpb.Build, secrets *bbpb.BuildSecrets) context.Context {
 	if invocation := buildProto.GetInfra().GetResultdb().GetInvocation(); invocation != "" {
 		// For buildbucket builds, buildbucket creates the invocations and saves the
@@ -100,4 +102,24 @@ func setLocalAuth(ctx context.Context) context.Context {
 
 	// Switch the default auth in the context to the one we just setup.
 	return authCtx.SetLocalAuth(ctx)
+}
+
+func setBbagentContext(ctx context.Context, taskID string) (context.Context, error) {
+	bbagentCtx := &bbpb.BbagentContext{}
+	if taskID != "" {
+		bbagentCtx.TaskId = taskID
+	} else {
+		bbagentCtx.TaskId = retrieveTaskIDFromContext(ctx)
+	}
+	secrets, err := readBuildSecrets(ctx)
+	if err != nil {
+		return nil, err
+	}
+	bbagentCtx.StartBuildToken = secrets
+	ctx = context.WithValue(ctx, BBAGENT_CONTEXT, bbagentCtx)
+	return ctx, nil
+}
+
+func getBbagentContext(ctx context.Context) *bbpb.BbagentContext {
+	return ctx.Value(BBAGENT_CONTEXT).(*bbpb.BbagentContext)
 }
