@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179da773_c8a24674",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-13T16:38:10Z",
+      "side": 1,
+      "message": "nit: I\u0027d put it right after committer_email for coherence.\n\n```suggestion\n    // The commit author email.\n    string author_email \u003d 5;\n    // Time of this committed revision.\n    google.protobuf.Timestamp timestamp \u003d 4;\n```",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 28
+      },
+      "revId": "5a6b9af5b08bfd114980c76ff8d5223c559957ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
