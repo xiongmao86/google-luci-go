@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eedde53a_148e998b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-13T20:55:41Z",
+      "side": 1,
+      "message": "PTAL again, thanks. There were some unit test failures due to version. I added a hook to always set ConfigSet.Version to CurrentCfgSetVersion when saving into DB. In case, the Version are forgotten to set in future development.",
+      "revId": "bc860458d88a7d47a0d58c7eb01ee93c2d3c1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
