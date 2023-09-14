@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "381c54c5_1b33df22",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-14T18:49:09Z",
+      "side": 1,
+      "message": "SGTM. I changed all usage of secrets to be `bbagentCtx.Secrets`",
+      "parentUuid": "f9188496_d6a174dc",
+      "range": {
+        "startLine": 131,
+        "startChar": 138,
+        "endLine": 131,
+        "endChar": 156
+      },
+      "revId": "3cbdaf03d78e82927fbdd0cb4ad84901c631c41a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "473a3da4_4a7abba6",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e8f040_434d6425",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-14T18:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "473a3da4_4a7abba6",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "3cbdaf03d78e82927fbdd0cb4ad84901c631c41a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32711639_3884c375",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-09-14T17:33:37Z",
       "side": 1,
       "message": "same here and parseHostBuildID. Looks like we don\u0027t need to return secrets any more?",
+      "range": {
+        "startLine": 175,
+        "startChar": 111,
+        "endLine": 175,
+        "endChar": 129
+      },
+      "revId": "3cbdaf03d78e82927fbdd0cb4ad84901c631c41a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc56fbd_035cc3ce",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-14T18:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32711639_3884c375",
       "range": {
         "startLine": 175,
         "startChar": 111,
