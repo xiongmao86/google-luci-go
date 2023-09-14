@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f83a583_f3b63ef0",
+        "filename": "gae/impl/memory/datastore_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-14T19:51:04Z",
+      "side": 1,
+      "message": "Can also add a test for Delete?",
+      "range": {
+        "startLine": 539,
+        "startChar": 42,
+        "endLine": 539,
+        "endChar": 48
+      },
+      "revId": "f1d94f1a3f36c16ad9361338933093b54c14d12b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
