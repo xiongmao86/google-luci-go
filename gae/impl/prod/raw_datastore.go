@@ -302,6 +302,9 @@ func (d *rdsImpl) RunInTransaction(f func(c context.Context) error, opts *ds.Tra
 		// will be that transactions which would error (due to touching multiple
 		// groups) will now no longer error out.
 		XG: true,
+
+		ReadOnly: opts.ReadOnly,
+		Attempts: opts.Attempts,
 	}
 	if opts != nil {
 		ropts.Attempts = opts.Attempts
