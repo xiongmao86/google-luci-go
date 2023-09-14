@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a92cfe_af4bdf99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-09-14T16:06:18Z",
+      "side": 1,
+      "message": "I hope nobody was waiting on my review, but just in case: I think this looks reasonable, though I\u0027m not an expert on the code or anything.\n\nOne case I\u0027m curious about: in the linked bug, Bryan says that the CQ voter should be added to the attention set if the run passes and the set is currently empty. I\u0027m not sure I agree with that exact implementation, but it does seem like it\u0027d be good for the ball to be passed to somebody in that case. Anyone know what\u0027ll happen in this implementation? My best guess from the Gerrit docs is that the set will stay empty.",
+      "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f77df53c_1ddc057d",
