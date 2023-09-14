@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84ad32c_203578cf",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-14T15:28:28Z",
+      "side": 1,
+      "message": "got it. makes sense.",
+      "parentUuid": "3487ae45_a76e6363",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 78
+      },
+      "revId": "b610d55cd1036d24a150711b020485acf32fc336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cbf5e89_f730d6bd",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "The suggested code will create a new local err var. Then the err from `remote.NewV2` will point to this local err var instead of the `err` var at the outside layer in L95. Then L115 won\u0027t get the correct `err`. I refactor the code a bit, which should look better.",
       "parentUuid": "2cbf5e89_f730d6bd",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "b610d55cd1036d24a150711b020485acf32fc336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f1a879_ceb671b1",
+        "filename": "config/cfgclient/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-14T15:28:28Z",
+      "side": 1,
+      "message": "oh I see. I didn\u0027t realize you need to modify the error outside of the switch block.",
+      "parentUuid": "45867f57_d827de41",
       "range": {
         "startLine": 100,
         "startChar": 0,
