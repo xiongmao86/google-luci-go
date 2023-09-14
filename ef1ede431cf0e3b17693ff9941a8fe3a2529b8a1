@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7395740f_d38b44f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-14T17:40:17Z",
+      "side": 1,
+      "message": "Hey Gavin, this is the api I have in mind. We can start our discussion based on this draft and then you can start to implementing it",
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
