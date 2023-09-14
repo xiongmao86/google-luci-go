@@ -31,7 +31,6 @@ import (
 	pb "go.chromium.org/luci/config_service/proto"
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/grpc/grpcutil"
-	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/config"
 )
@@ -108,15 +107,10 @@ func NewV2(ctx context.Context, opts V2Options) (config.Interface, error) {
 		return nil, errors.Annotate(err, "cannot dial to %s", opts.Host).Err()
 	}
 
-	t, err := auth.GetRPCTransport(ctx, auth.NoAuth)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to create a transport").Err()
-	}
-
 	return &remoteV2Impl{
 		conn:       conn,
 		grpcClient: pb.NewConfigsClient(conn),
-		httpClient: &http.Client{Transport: t},
+		httpClient: http.DefaultClient,
 	}, nil
 }
 
