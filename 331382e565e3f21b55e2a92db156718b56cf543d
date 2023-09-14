@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2d5fc6_efaae337",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-14T02:35:03Z",
+      "side": 1,
+      "message": "Just curious, have you tested the performance of this additional join? Is it acceptable?",
+      "revId": "331382e565e3f21b55e2a92db156718b56cf543d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2a9bf1_fa8e1ff3",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-14T02:35:03Z",
+      "side": 1,
+      "message": "Should it be \"get task dimension for parent build\"?",
+      "range": {
+        "startLine": 158,
+        "startChar": 49,
+        "endLine": 158,
+        "endChar": 97
+      },
+      "revId": "331382e565e3f21b55e2a92db156718b56cf543d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c284a688_f9228d33",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-14T02:35:03Z",
+      "side": 1,
+      "message": "Do we also want to filter for b2 too?",
+      "revId": "331382e565e3f21b55e2a92db156718b56cf543d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
