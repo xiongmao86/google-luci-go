@@ -132,6 +132,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b98ad023_35048745",
+        "filename": "config_service/internal/retention/retention.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-14T15:43:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d069780f_b7b58421",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "98314340c837bd8fe819161b5362a6be3fbf5123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "849d87b4_e6f9c21d",
         "filename": "config_service/internal/retention/retention.go",
         "patchSetId": 3
