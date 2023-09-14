@@ -33,6 +33,24 @@
       "message": "then maybe we no longer need this any more?",
       "revId": "bc860458d88a7d47a0d58c7eb01ee93c2d3c1ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fece0b59_75df70cf",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-14T00:16:39Z",
+      "side": 1,
+      "message": "right.",
+      "parentUuid": "5cbdb2b5_ee6cad6d",
+      "revId": "bc860458d88a7d47a0d58c7eb01ee93c2d3c1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
