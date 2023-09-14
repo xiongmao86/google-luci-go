@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d50127a_e21f2072",
+        "filename": "milo/ui/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-14T03:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7640904_f486d1c4",
+      "range": {
+        "startLine": 98,
+        "startChar": 51,
+        "endLine": 98,
+        "endChar": 67
+      },
+      "revId": "73c71863acc1755ead934301f4f807ffeccf710f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bc0c8eb_4e205c70",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-14T00:27:15Z",
       "side": 1,
       "message": "Supporting?",
+      "range": {
+        "startLine": 103,
+        "startChar": 3,
+        "endLine": 103,
+        "endChar": 10
+      },
+      "revId": "73c71863acc1755ead934301f4f807ffeccf710f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8602cb_6d636841",
+        "filename": "milo/ui/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-14T03:15:18Z",
+      "side": 1,
+      "message": "I think support is fine here.\nThe items above are \"doing something should be easier\".\nBut this item doesn\u0027t have that pattern.",
+      "parentUuid": "2bc0c8eb_4e205c70",
       "range": {
         "startLine": 103,
         "startChar": 3,
@@ -88,6 +136,54 @@
         "startChar": 21,
         "endLine": 156,
         "endChar": 34
+      },
+      "revId": "73c71863acc1755ead934301f4f807ffeccf710f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3556848_2f045fb7",
+        "filename": "milo/ui/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-14T03:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae176d9_6593e63d",
+      "range": {
+        "startLine": 156,
+        "startChar": 21,
+        "endLine": 156,
+        "endChar": 34
+      },
+      "revId": "73c71863acc1755ead934301f4f807ffeccf710f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "babd5603_b2608548",
+        "filename": "milo/ui/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-14T03:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2423d92_22703982",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 19
       },
       "revId": "73c71863acc1755ead934301f4f807ffeccf710f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
