@@ -16,6 +16,144 @@
       "message": "Hey Gavin, this is the api I have in mind. We can start our discussion based on this draft and then you can start to implementing it",
       "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb95869_85dc6105",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-14T20:43:10Z",
+      "side": 1,
+      "message": "nit: `GetCLRunInfo`",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307f18f3_ffaa7d2b",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-14T20:43:10Z",
+      "side": 1,
+      "message": "is this a concern for non-public projects?",
+      "range": {
+        "startLine": 43,
+        "startChar": 40,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf507e1_b0e61e36",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-14T20:43:10Z",
+      "side": 1,
+      "message": "from a vote on this CL?",
+      "range": {
+        "startLine": 56,
+        "startChar": 51,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0120ba9c_4169a7f0",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-14T20:43:10Z",
+      "side": 1,
+      "message": "if a CL has a CQ vote, what other runs_as_origin can there be other than the CL itself?",
+      "range": {
+        "startLine": 58,
+        "startChar": 66,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49563176_e0d20033",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-14T20:43:10Z",
+      "side": 1,
+      "message": "does this mean created or started?",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f0e16f_fd450356",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-14T20:43:10Z",
+      "side": 1,
+      "message": "same concern about security here, is this an issue if depending on non-public host?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
