@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da280e8a_cc29a805",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-14T22:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cb95869_85dc6105",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "307f18f3_ffaa7d2b",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8dfc872_fe1e1d54",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-14T22:56:08Z",
+      "side": 1,
+      "message": "That\u0027s why I\u0027m putting in v0. Right now, in the implementation, we should limit the project to just chromeos. Later, when LUCI CV read ACL is available, then this should only return the Run that the requester has access to.",
+      "parentUuid": "307f18f3_ffaa7d2b",
+      "range": {
+        "startLine": 43,
+        "startChar": 40,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cf507e1_b0e61e36",
         "filename": "cv/api/v0/service_gerrit.proto",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2023-09-14T20:43:10Z",
       "side": 1,
       "message": "from a vote on this CL?",
+      "range": {
+        "startLine": 56,
+        "startChar": 51,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ecbc27_29cde739",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-14T22:56:08Z",
+      "side": 1,
+      "message": "explain in the paragraph next.",
+      "parentUuid": "1cf507e1_b0e61e36",
       "range": {
         "startLine": 56,
         "startChar": 51,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c340933b_70c2f7ba",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-14T22:56:08Z",
+      "side": 1,
+      "message": "So LUCI CV has a concept of NEW_PATCHSET_RUN that is triggered on new patchset upload instead of on `Commit-Queue` vote? ChromeOS is not using this feature at all. So we don\u0027t need to worry about that at all. But I think it\u0027s possible in the future, when LUCI CV becomes the source of truth for checks UI, LUCI CV would also need to return the Run information for NEW_PATCHSET_RUN as well. That will make this field repeated.",
+      "parentUuid": "0120ba9c_4169a7f0",
+      "range": {
+        "startLine": 58,
+        "startChar": 66,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49563176_e0d20033",
         "filename": "cv/api/v0/service_gerrit.proto",
         "patchSetId": 1
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9807e3c_8506f140",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-14T22:56:08Z",
+      "side": 1,
+      "message": "Yes. any status that is not [terminal status](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/storage.proto;l\u003d28-72;drc\u003dab0159cdae4a6c192190538b1fbf796d74cb4c9d). Any suggestion on the wording to make it clearer?",
+      "parentUuid": "49563176_e0d20033",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0f0e16f_fd450356",
         "filename": "cv/api/v0/service_gerrit.proto",
         "patchSetId": 1
@@ -146,6 +266,30 @@
       "writtenOn": "2023-09-14T20:43:10Z",
       "side": 1,
       "message": "same concern about security here, is this an issue if depending on non-public host?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23b191e_1b7f3f10",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-14T22:56:08Z",
+      "side": 1,
+      "message": "Yes, good concern. it\u0027s not a concern depending on the non-public host. But it\u0027s a concern when you have a secret host that can be depended on by a public CL and you want to hide the existence of that secret host. That secret host can\u0027t be random, it has to be watched by the same LUCI Project. ChromeOS definitely doesn\u0027t fall into this category and none of the LUCI Project should have this requirement AFAIK.",
+      "parentUuid": "c0f0e16f_fd450356",
       "range": {
         "startLine": 79,
         "startChar": 0,
