@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13eb0ac_f3183252",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-14T14:42:20Z",
+      "side": 1,
+      "message": "this will be completed in the next CL.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 110
+      },
+      "revId": "e7374fb921851f061ca2f7b264e20511a891fabc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

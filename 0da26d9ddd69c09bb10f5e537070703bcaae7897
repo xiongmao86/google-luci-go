@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfac7fd_68e690fc",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-14T14:42:20Z",
+      "side": 1,
+      "message": "SGTM, but actually going to remove this since I will not be putting bbagentCtx into ctx.",
+      "parentUuid": "26715e96_c13491c0",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "0da26d9ddd69c09bb10f5e537070703bcaae7897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "591f0c0c_da9dc6a6",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-13T20:47:02Z",
       "side": 1,
       "message": "step back a bit, why do we need to set it in context? bbagent should be the only one needing it, and looking at this CL, bbagentContext is directly passed along functions anyway.",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 107,
+        "endChar": 22
+      },
+      "revId": "0da26d9ddd69c09bb10f5e537070703bcaae7897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec2e094_446cbac5",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-14T14:42:20Z",
+      "side": 1,
+      "message": "The idea of it being in ctx is so that other functions can access it more easily (and not having to refactor some functions), but yeah that makes sense. I uploaded a patch that takes it out of context and has this function become `getBuildbucketAgentContext` and returns the proto itself and passes it to other functions.",
+      "parentUuid": "591f0c0c_da9dc6a6",
       "range": {
         "startLine": 107,
         "startChar": 5,
