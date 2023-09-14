@@ -172,12 +172,12 @@ func cancelBuild(ctx context.Context, bbclient BuildsClient, bld *bbpb.Build) (r
 	return 0
 }
 
-func parseBbAgentArgs(ctx context.Context, arg string) (clientInput, *bbpb.BuildSecrets) {
+func parseBbAgentArgs(ctx context.Context, arg string, bbagentCtx *bbpb.BuildbucketAgentContext) (clientInput, *bbpb.BuildSecrets) {
 	// TODO(crbug/1219018): Remove CLI BBAgentArgs mode in favor of -host + -build-id.
 	logging.Debugf(ctx, "parsing BBAgentArgs")
 	input, err := bbinput.Parse(arg)
 	check(ctx, errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
-	bbclient, secrets, err := newBuildsClient(ctx, input.Build.Infra.Buildbucket.GetHostname(), retry.Default)
+	bbclient, secrets, err := newBuildsClient(ctx, bbagentCtx, input.Build.Infra.Buildbucket.GetHostname(), retry.Default)
 	check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
 	return clientInput{bbclient, input}, secrets
 }
@@ -208,16 +208,13 @@ func retrieveTaskIDFromContext(ctx context.Context) string {
 //
 // Note: taskID may be updated if the swarming task id can be found from
 // swarming part of luci context.
-func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, taskID *string) (clientInput, *bbpb.BuildSecrets) {
+func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, bbagentCtx *bbpb.BuildbucketAgentContext) (clientInput, *bbpb.BuildSecrets) {
 	logging.Debugf(ctx, "fetching build %d", *buildID)
-	bbclient, secrets, err := newBuildsClient(ctx, *hostname, defaultRetryStrategy)
+	bbclient, secrets, err := newBuildsClient(ctx, bbagentCtx, *hostname, defaultRetryStrategy)
 	check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
 
 	var build *bbpb.Build
-	if *taskID == "" {
-		*taskID = retrieveTaskIDFromContext(ctx)
-	}
-	if *taskID == "" {
+	if bbagentCtx.TaskId == "" {
 		// Get everything from the build.
 		// Here we use UpdateBuild instead of GetBuild, so that
 		// * bbagent can always get the build because of the build token.
@@ -241,7 +238,7 @@ func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, tas
 		check(ctx, errors.Annotate(err, "failed to fetch build").Err())
 	} else {
 		var res *bbpb.StartBuildResponse
-		res, err = startBuild(ctx, bbclient, *buildID, *taskID)
+		res, err = startBuild(ctx, bbclient, *buildID, bbagentCtx.TaskId)
 		if err != nil && buildbucket.DuplicateTask.In(err) {
 			// This task is a duplicate, bail out.
 			logging.Infof(ctx, err.Error())
@@ -565,11 +562,16 @@ func mainImpl() int {
 	var secrets *bbpb.BuildSecrets
 	var err error
 
+	bbagentCtx, err := GetBuildbucketAgentContext(ctx, *taskID)
+	if err != nil {
+		check(ctx, errors.Annotate(err, "BbagentContext could not be created").Err())
+	}
+
 	switch {
 	case len(args) == 1:
-		bbclientInput, secrets = parseBbAgentArgs(ctx, args[0])
+		bbclientInput, secrets = parseBbAgentArgs(ctx, args[0], bbagentCtx)
 	case *hostname != "" && *buildID > 0:
-		bbclientInput, secrets = parseHostBuildID(ctx, hostname, buildID, taskID)
+		bbclientInput, secrets = parseHostBuildID(ctx, hostname, buildID, bbagentCtx)
 	default:
 		check(ctx, errors.Reason("-host and -build-id are required").Err())
 	}
