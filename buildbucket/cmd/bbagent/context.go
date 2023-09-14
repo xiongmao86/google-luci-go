@@ -17,6 +17,10 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
+	"os"
+
+	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/authctx"
@@ -102,22 +106,45 @@ func setLocalAuth(ctx context.Context) context.Context {
 	return authCtx.SetLocalAuth(ctx)
 }
 
-// GetBuildbucketAgentContext takes the current LUCI_CONTEXT env and turns it into
-// a bbpb.BuildbucketAgentContext for use by bbagent.
+// GetBuildbucketAgentContext retrieves the bbpb.BuildbucketAgentContext from
+// the contextFile path provided as a bbagent arg.
 //
-// (TODO: randymaldonado) Have this function read in a file containing bbpb.BuildbucketAgentContext as jsonpb.
+// Since we are mid migration from hard coded swarming to task backend, it also
+// takes the current LUCI_CONTEXT env and taskID (provided by bbagent cli arg),
+// and turns it into a bbpb.BuildbucketAgentContext for use by bbagent.
+//
 // (TODO: randymaldonado) Remove usage of taskID once the taskID arg is removed from bbagent cli.
-func GetBuildbucketAgentContext(ctx context.Context, taskID string) (*bbpb.BuildbucketAgentContext, error) {
+// (TODO: randymaldonado) Have this function only pull from
+func GetBuildbucketAgentContext(ctx context.Context, contextFile, taskID string) (*bbpb.BuildbucketAgentContext, error) {
 	bbagentCtx := &bbpb.BuildbucketAgentContext{}
-	if taskID != "" {
-		bbagentCtx.TaskId = taskID
+	if contextFile != "" {
+		file, err := os.Open(contextFile)
+		if err != nil {
+			return nil, err
+		}
+		contents, err := io.ReadAll(file)
+		if err != nil {
+			return nil, err
+		}
+		err = protojson.Unmarshal(contents, bbagentCtx)
+		if err != nil {
+			return bbagentCtx, nil
+		}
+		err = file.Close()
+		if err != nil {
+			return nil, err
+		}
 	} else {
-		bbagentCtx.TaskId = retrieveTaskIDFromContext(ctx)
+		if taskID != "" {
+			bbagentCtx.TaskId = taskID
+		} else {
+			bbagentCtx.TaskId = retrieveTaskIDFromContext(ctx)
+		}
+		secrets, err := readBuildSecrets(ctx)
+		if err != nil {
+			return nil, err
+		}
+		bbagentCtx.Secrets = secrets
 	}
-	secrets, err := readBuildSecrets(ctx)
-	if err != nil {
-		return nil, err
-	}
-	bbagentCtx.Secrets = secrets
 	return bbagentCtx, nil
 }
