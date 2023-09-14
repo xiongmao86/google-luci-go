@@ -535,6 +535,21 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 						So(calls, ShouldEqual, 1)
 					})
 				})
+
+				Convey("Read-only transactions reject writes", func() {
+					So(ds.Put(c, &Foo{ID: 1, Val: 100}), ShouldBeNil)
+					var val int
+
+					So(ds.RunInTransaction(c, func(c context.Context) error {
+						foo := &Foo{ID: 1}
+						So(ds.Get(c, foo), ShouldBeNil)
+						val = foo.Val
+
+						foo.Val = 1337
+						return ds.Put(c, foo)
+					}, &ds.TransactionOptions{ReadOnly: true}), ShouldErrLike, "Attempting to write")
+					So(val, ShouldResemble, 100)
+				})
 			})
 		})
 
