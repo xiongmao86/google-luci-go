@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46307905_ec7019b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-14T19:47:41Z",
+      "side": 1,
+      "message": "The deployment bug has been fixed and I landed https://chromium.googlesource.com/infra/luci/luci-go/+/c77e7f8116415bf9fbe0f825c20bfb0522b5b596 which bumped all GAE apps to go1.21. We can land this now.",
+      "revId": "ab38972d590d8532a3ce794b16d829ec8c63b7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
