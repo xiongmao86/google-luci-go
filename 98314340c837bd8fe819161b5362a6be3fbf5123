@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9639e709_99a53450",
+        "filename": "config_service/internal/retention/retention.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-14T01:02:10Z",
+      "side": 1,
+      "message": "That\u0027s covered by `if !f.IsFullPath()` at L77. that\u0027s why I want to save a `if` branch here.",
+      "parentUuid": "66b8728b_2da833a4",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 64,
+        "endChar": 48
+      },
+      "revId": "98314340c837bd8fe819161b5362a6be3fbf5123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9156a657_aaf03f31",
@@ -84,6 +108,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d069780f_b7b58421",
+        "filename": "config_service/internal/retention/retention.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-14T01:02:10Z",
+      "side": 1,
+      "message": "That\u0027s a valid point. My trade-off is if we delete the GCS file first but the deletion on File entity fails. Then the File entity will refer to a non-existent GCS path. If there is a GetConfig by hash call (although it\u0027s 99.9999% unlikely), it can\u0027t find the corresponding gcs file and may cause a weird behavior.\n\nGiven the orphan GCS file won\u0027t cause any damage, I choose to delete them at last.",
+      "parentUuid": "9156a657_aaf03f31",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "98314340c837bd8fe819161b5362a6be3fbf5123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "849d87b4_e6f9c21d",
         "filename": "config_service/internal/retention/retention.go",
         "patchSetId": 3
@@ -95,6 +143,24 @@
       "writtenOn": "2023-09-13T16:14:23Z",
       "side": 1,
       "message": "curious if this is more for defensive purpose or would it actually happen (i.e. file GCSPath is not a full path).",
+      "revId": "98314340c837bd8fe819161b5362a6be3fbf5123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c36c80_ce9b0202",
+        "filename": "config_service/internal/retention/retention.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-14T01:02:10Z",
+      "side": 1,
+      "message": "it\u0027s for defensive purpose and also check if the path is empty.",
+      "parentUuid": "849d87b4_e6f9c21d",
       "revId": "98314340c837bd8fe819161b5362a6be3fbf5123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
