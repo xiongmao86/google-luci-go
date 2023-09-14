@@ -41,6 +41,72 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3399cc_fc89bf0a",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-14T02:52:09Z",
+      "side": 1,
+      "message": "Done, updated to `get task dimensions of parent build`",
+      "parentUuid": "3e2a9bf1_fa8e1ff3",
+      "range": {
+        "startLine": 158,
+        "startChar": 49,
+        "endLine": 158,
+        "endChar": 97
+      },
+      "revId": "331382e565e3f21b55e2a92db156718b56cf543d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2755492c_6bf5d1f9",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-14T02:52:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2a9bf1_fa8e1ff3",
+      "range": {
+        "startLine": 158,
+        "startChar": 49,
+        "endLine": 158,
+        "endChar": 97
+      },
+      "revId": "331382e565e3f21b55e2a92db156718b56cf543d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a9a28e_3089e8e2",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-14T02:52:09Z",
+      "side": 1,
+      "message": "After adding the date filter, this performance of the new query is similar to the previous one (~13sec)",
+      "parentUuid": "4e2d5fc6_efaae337",
+      "revId": "331382e565e3f21b55e2a92db156718b56cf543d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c284a688_f9228d33",
@@ -54,6 +120,24 @@
       "writtenOn": "2023-09-14T02:35:03Z",
       "side": 1,
       "message": "Do we also want to filter for b2 too?",
+      "revId": "331382e565e3f21b55e2a92db156718b56cf543d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a394615_75ba416a",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-14T02:52:09Z",
+      "side": 1,
+      "message": "Thanks. Turns out this speeded up this query 70%",
+      "parentUuid": "c284a688_f9228d33",
       "revId": "331382e565e3f21b55e2a92db156718b56cf543d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
