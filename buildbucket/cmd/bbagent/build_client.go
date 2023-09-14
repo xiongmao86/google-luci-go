@@ -128,22 +128,17 @@ func (bb *liveBBClient) StartBuild(ctx context.Context, in *bbpb.StartBuildReque
 // which can be used to update the build state.
 //
 // retryEnabled allows us to switch retries for this client on and off
-func newBuildsClient(ctx context.Context, hostname string, retryF retry.Factory) (BuildsClient, *bbpb.BuildSecrets, error) {
+func newBuildsClient(ctx context.Context, bbagentCtx *bbpb.BbagentContext, hostname string, retryF retry.Factory) (BuildsClient, *bbpb.BuildSecrets, error) {
 	if hostname == "" {
 		logging.Infof(ctx, "No buildbucket hostname set; making dummy buildbucket client.")
 		return dummyBBClient{}, &bbpb.BuildSecrets{BuildToken: buildbucket.DummyBuildbucketToken}, nil
 	}
 
-	secrets, err := readBuildSecrets(ctx)
+	bc, err := newBuildsClientWithSecrets(ctx, hostname, retryF, bbagentCtx.StartBuildToken)
 	if err != nil {
 		return nil, nil, err
 	}
-
-	bc, err := newBuildsClientWithSecrets(ctx, hostname, retryF, secrets)
-	if err != nil {
-		return nil, nil, err
-	}
-	return bc, secrets, nil
+	return bc, bbagentCtx.StartBuildToken, nil
 }
 
 // Reads the provided build secrets and constructs a BuildsClient
