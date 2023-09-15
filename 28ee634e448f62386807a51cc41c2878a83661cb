@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "546d3f23_c95f55d4",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T16:26:45Z",
+      "side": 1,
+      "message": "Is it intended to credit the quote operation here instead of chaining yet another side effect function that credits the run quota? If you do it here, it becomes possible that the quota is credited back but Run status change is never saved successfully. Alternatively, you have 2 options,\n\n1. credit the quota back inside one of the side effect function: this suffers from the same problem here but should be less likely, because it is possible that the quota is credited back but the transaction to save the Run status change has failed.\n2. credit the quota back inside one of the side effect function and use txndefer (similar to how metrics are published below from L116 to L135): This will bring a new problem that credit the quota become the best effort because it is guaranteed the Run status has changed to some terminal status since the  txndefer function will execute after the transaction completes successfully. However, it becomes possible the quota operation has failed and we may have no choice but to swallow the error.\n\nWith the information above, would you consider a different approach (maybe you\u0027ve already thought it through :P)?",
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "11bba59f_872b8328",
@@ -14,6 +31,52 @@
       "writtenOn": "2023-09-13T22:54:07Z",
       "side": 1,
       "message": "When server/quota returns `ErrQuotaApply`, the reasoning is stored within `*QuotaOp.Status`; hence this additional guard statement.",
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a3c5b8_68f46372",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T16:26:45Z",
+      "side": 1,
+      "message": "curious, would it ever happen that `err \u003d\u003d nil \u0026\u0026 quotaOp \u003d\u003d nil`?",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 34
+      },
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac53927_2648b3e3",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T16:26:45Z",
+      "side": 1,
+      "message": "Just to double check, this won\u0027t happen today as quota is not enforced yet right?",
+      "range": {
+        "startLine": 139,
+        "startChar": 35,
+        "endLine": 139,
+        "endChar": 89
+      },
       "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
