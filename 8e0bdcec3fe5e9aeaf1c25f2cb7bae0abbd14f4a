@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f130e533_109ad9f8",
+        "filename": "config_service/internal/ui/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T06:24:11Z",
+      "side": 1,
+      "message": "Make sense. Done.",
+      "parentUuid": "a6a74e98_701b0920",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 9
+      },
+      "revId": "8e0bdcec3fe5e9aeaf1c25f2cb7bae0abbd14f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5496625_58cd377a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-12T22:42:11Z",
       "side": 1,
       "message": "```\n\tsrv.ListConfigSets(ctx, \u0026pb.ListConfigSetsRequest{\n\t\tFields: \u0026field_mask.FieldMask{\n\t\t\tPaths: []string{\"name\", \"url\", \"revision\", \"last_import_attempt\"},\n\t\t},\n\t})\n```\nThe above can achieve the same functionality. To avoiding writing the duplicate code in UI, I think we can inject the a configServer var when installing the handler like [this](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gce/appengine/config/config.go;l\u003d328;drc\u003db49ccfdcc945034d0b0bdd994c60765828413e60), and [get](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gce/appengine/config/config.go;l\u003d234;drc\u003db49ccfdcc945034d0b0bdd994c60765828413e60) it when needed.\n\nOr we can have a shared global var for all ui handler in `ui/common.go`: `var uiCfgSrv \u003d \u0026rpc.Configs{Validator: unimplementedValidator}`",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "8e0bdcec3fe5e9aeaf1c25f2cb7bae0abbd14f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a7e196_59f1bcac",
+        "filename": "config_service/internal/ui/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T06:24:11Z",
+      "side": 1,
+      "message": "That\u0027s good suggestions, I did attempt the your proposal and then I found out I end up with having split code path for rendering index.html and rendering individual config set page because one is operating on response proto and one is operating on the raw datastore struct. So I need to create utility function for both version. In addition, there are some information that are available in the datastore model that are not available in the response proto and I\u0027m not sure if we want to expose them in the rpc (e.g. validationResult in the attempt).",
+      "parentUuid": "e5496625_58cd377a",
       "range": {
         "startLine": 37,
         "startChar": 0,
