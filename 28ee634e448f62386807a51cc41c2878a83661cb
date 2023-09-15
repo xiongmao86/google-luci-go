@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db7c5b95_8567376f",
+        "filename": "cv/internal/run/impl/handler/cancel.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T21:22:28Z",
+      "side": 1,
+      "message": "nit: in golang, the error string normally should not be capitalized: https://google.github.io/styleguide/go/decisions.html#error-strings. Same comment applies to all other files\n```suggestion\n\t\treturn nil, errors.Annotate(err, \"failed to end run\").Err()\n```",
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "546d3f23_c95f55d4",
         "filename": "cv/internal/run/impl/handler/common.go",
         "patchSetId": 30
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "First of all, credit op is idempotent. This basically means that even if the transition fails after crediting back the quota, it will only happen once.\n\nSecondly, given that redis isn\u0027t transactional and we aren\u0027t using any sort of distributed transaction over here, if credit op fails, it could fail anytime. So, realistically, an user being able to run a couple runs more or less than their assigned quota is inevitable with the current design.\n\n\u003e it becomes possible that the quota is credited back but Run status change is never saved successfully.\n\nEven when credit op is called as a side effect, there is a possibility that the quota is never credited back to the user. So, our options are realistically between credit op passing and txn failing or vice-versa. The tiny-advantage of this approach is that if txn fails, the current design will retry anyway whereas, in the other approach, if the credit op fails, there is no retry. We have to implement more logic for it without any added advantage.\n\nAlso, we have to call debit op outside txn since debit failing should restrict a run moving to the pending state. credit op is also called at a similar state (not really an advantage but makes the code slightly more logical imo).\n\nDo you think there is anything that I\u0027m missing and is there a better reason to call it as a side effect?",
       "parentUuid": "546d3f23_c95f55d4",
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac77c1f_b3e5ab35",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T21:22:28Z",
+      "side": 1,
+      "message": "Great analysis. Yes, redis operation isn\u0027t transactional at all even if it is placed inside the transaction. I think placing it here is okay and also placing it in the sideeffect function and execute inside the transaction is also fine with me. But thinking about the end solution (not sure if Scott has updated you), we were talking about eventually notifying QM via a TQ task and QM will decide which Run should be woken up to execute next. I\u0027m wondering if eventually credit quota would just be moved there. So the tq task is essentially asking QM to credit the Run quota and then find the next Run. Therefore, I think running it inside the sideeffect function to me is a better interim solution if eventually the credit quota will be done in a separate tq task. WDYT?",
+      "parentUuid": "0dbc5a69_3df3931f",
       "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -142,6 +177,29 @@
         "startChar": 35,
         "endLine": 139,
         "endChar": 89
+      },
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07e4cb6_6f62fc32",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T21:22:28Z",
+      "side": 1,
+      "message": "Tag this error as transient via `errors.Annotate(err, \"QM.DebitRunQuota\").Tag(transient.Tag).Err()` to make sure RunManager will retry the task.",
+      "range": {
+        "startLine": 145,
+        "startChar": 14,
+        "endLine": 145,
+        "endChar": 60
       },
       "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
