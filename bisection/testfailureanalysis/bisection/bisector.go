@@ -176,9 +176,9 @@ func Run(ctx context.Context, analysisID int64, luciAnalysis analysis.AnalysisCl
 	}
 
 	// maxRerun controls how many rerun we can run at a time.
-	// For now, hard-code it to run bisection.
+	// For now, hard-code it to run trisection.
 	// TODO (nqmtuan): Tune it when we have information about bot availability.
-	maxRerun := 1 // bisection
+	maxRerun := 2 // bisection
 	commitHashes, err := snapshot.FindNextCommitsToRun(maxRerun)
 	if err != nil {
 		return errors.Annotate(err, "find next commits to run").Err()
