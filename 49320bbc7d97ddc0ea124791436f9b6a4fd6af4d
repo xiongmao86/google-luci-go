@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c17eaa_2fbe2b34",
+        "filename": "luciexe/build/logging.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-09-15T18:04:27Z",
+      "side": 1,
+      "message": "it was for greater flexibility in the implementation, but I also think a Writer works fine. I switched to just embedding it.",
+      "parentUuid": "6b4a10a8_24860559",
+      "revId": "49320bbc7d97ddc0ea124791436f9b6a4fd6af4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4a89671_f5549e53",
@@ -64,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bffac9dd_6051ec89",
+        "filename": "luciexe/build/logging.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-09-15T18:04:27Z",
+      "side": 1,
+      "message": "that makes sense and I agree, done",
+      "parentUuid": "c4a89671_f5549e53",
+      "range": {
+        "startLine": 166,
+        "startChar": 19,
+        "endLine": 166,
+        "endChar": 26
+      },
+      "revId": "49320bbc7d97ddc0ea124791436f9b6a4fd6af4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90a526b8_039933a0",
@@ -77,6 +119,30 @@
       "writtenOn": "2023-09-15T17:40:37Z",
       "side": 1,
       "message": "Other files in this package use go.chromium.org/luci/common/system/environ which allows the environment to be carried in ctx (for testing; fewer global variables (os.Environ)) - while this particular function is intended to be used from main(), I think it would be better if we could not add the dependency on \"os\" and process-wide state here if we can avoid it.",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 72,
+        "endChar": 74
+      },
+      "revId": "49320bbc7d97ddc0ea124791436f9b6a4fd6af4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7566fc65_70d385b6",
+        "filename": "luciexe/build/start.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-09-15T18:04:27Z",
+      "side": 1,
+      "message": "oops, yes absolutely. that\u0027s oversight due to muscle memory. fixed.",
+      "parentUuid": "90a526b8_039933a0",
       "range": {
         "startLine": 72,
         "startChar": 37,
