@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbc5a69_3df3931f",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-15T19:08:40Z",
+      "side": 1,
+      "message": "First of all, credit op is idempotent. This basically means that even if the transition fails after crediting back the quota, it will only happen once.\n\nSecondly, given that redis isn\u0027t transactional and we aren\u0027t using any sort of distributed transaction over here, if credit op fails, it could fail anytime. So, realistically, an user being able to run a couple runs more or less than their assigned quota is inevitable with the current design.\n\n\u003e it becomes possible that the quota is credited back but Run status change is never saved successfully.\n\nEven when credit op is called as a side effect, there is a possibility that the quota is never credited back to the user. So, our options are realistically between credit op passing and txn failing or vice-versa. The tiny-advantage of this approach is that if txn fails, the current design will retry anyway whereas, in the other approach, if the credit op fails, there is no retry. We have to implement more logic for it without any added advantage.\n\nAlso, we have to call debit op outside txn since debit failing should restrict a run moving to the pending state. credit op is also called at a similar state (not really an advantage but makes the code slightly more logical imo).\n\nDo you think there is anything that I\u0027m missing and is there a better reason to call it as a side effect?",
+      "parentUuid": "546d3f23_c95f55d4",
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "11bba59f_872b8328",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6c1c05_d1ab2f2f",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-15T19:08:40Z",
+      "side": 1,
+      "message": "Yep, when no userLimit is configured for this user.",
+      "parentUuid": "b8a3c5b8_68f46372",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 34
+      },
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ac53927_2648b3e3",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-09-15T16:26:45Z",
       "side": 1,
       "message": "Just to double check, this won\u0027t happen today as quota is not enforced yet right?",
+      "range": {
+        "startLine": 139,
+        "startChar": 35,
+        "endLine": 139,
+        "endChar": 89
+      },
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c96f5b_fe3d351c",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-15T19:08:40Z",
+      "side": 1,
+      "message": "Yep, this wouldn\u0027t be triggered in the current impl.",
+      "parentUuid": "9ac53927_2648b3e3",
       "range": {
         "startLine": 139,
         "startChar": 35,
