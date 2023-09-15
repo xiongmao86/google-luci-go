@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa2911b_588e9c65",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-15T18:12:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e8dfc872_fe1e1d54",
+      "range": {
+        "startLine": 43,
+        "startChar": 40,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf507e1_b0e61e36",
@@ -206,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ee411a_f70c271a",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-15T18:12:59Z",
+      "side": 1,
+      "message": "Forgot about NEW_PATCHSET_RUN, thanks",
+      "parentUuid": "c340933b_70c2f7ba",
+      "range": {
+        "startLine": 58,
+        "startChar": 66,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49563176_e0d20033",
@@ -253,6 +301,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d777d1f_a63f970d",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-15T18:12:59Z",
+      "side": 1,
+      "message": "ongoing is good, just wanted to make sure",
+      "parentUuid": "d9807e3c_8506f140",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0f0e16f_fd450356",
@@ -290,6 +362,30 @@
       "side": 1,
       "message": "Yes, good concern. it\u0027s not a concern depending on the non-public host. But it\u0027s a concern when you have a secret host that can be depended on by a public CL and you want to hide the existence of that secret host. That secret host can\u0027t be random, it has to be watched by the same LUCI Project. ChromeOS definitely doesn\u0027t fall into this category and none of the LUCI Project should have this requirement AFAIK.",
       "parentUuid": "c0f0e16f_fd450356",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "ef1ede431cf0e3b17693ff9941a8fe3a2529b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c3bda5_28654df9",
+        "filename": "cv/api/v0/service_gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-15T18:12:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a23b191e_1b7f3f10",
       "range": {
         "startLine": 79,
         "startChar": 0,
