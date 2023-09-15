@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42dc1c7f_56e59a70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-15T17:40:37Z",
+      "side": 1,
+      "message": "yep",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "49320bbc7d97ddc0ea124791436f9b6a4fd6af4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4a10a8_24860559",
+        "filename": "luciexe/build/logging.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-15T17:40:37Z",
+      "side": 1,
+      "message": "curiosity: why not directly embed io.Writer since Log really doesn\u0027t need to interact with it at all? (under the hood it\u0027s all the same though, right?)",
+      "revId": "49320bbc7d97ddc0ea124791436f9b6a4fd6af4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a89671_f5549e53",
+        "filename": "luciexe/build/logging.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-15T17:40:37Z",
+      "side": 1,
+      "message": "or during local execution where logdog streams are not sunk to the actual logdog service.\n\nWould it be better to just return a blank URL in this case, and document that this could return an empty string in that case? It seems like most callers should just simply ignore this error, right? i.e. it\u0027s very unlikely that this should be a hard error?",
+      "range": {
+        "startLine": 166,
+        "startChar": 19,
+        "endLine": 166,
+        "endChar": 26
+      },
+      "revId": "49320bbc7d97ddc0ea124791436f9b6a4fd6af4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a526b8_039933a0",
+        "filename": "luciexe/build/start.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-15T17:40:37Z",
+      "side": 1,
+      "message": "Other files in this package use go.chromium.org/luci/common/system/environ which allows the environment to be carried in ctx (for testing; fewer global variables (os.Environ)) - while this particular function is intended to be used from main(), I think it would be better if we could not add the dependency on \"os\" and process-wide state here if we can avoid it.",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 72,
+        "endChar": 74
+      },
+      "revId": "49320bbc7d97ddc0ea124791436f9b6a4fd6af4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08de44d_48bd3406",
+        "filename": "luciexe/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-15T17:40:37Z",
+      "side": 1,
+      "message": "(see use of environ here)",
+      "revId": "49320bbc7d97ddc0ea124791436f9b6a4fd6af4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
