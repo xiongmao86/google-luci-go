@@ -115,7 +115,7 @@ func TestUpdate(t *testing.T) {
 		So(err, ShouldBeNil)
 
 		opts := updateOptions{
-			appID:                "luci-analysis-test",
+			uiBaseURL:            "https://luci-analysis-test.appspot.com",
 			project:              project,
 			analysisClient:       analysisClient,
 			buganizerClient:      buganizerClient,

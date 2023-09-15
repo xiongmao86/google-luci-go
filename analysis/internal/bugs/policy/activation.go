@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package updater
+package policy
 
 import (
 	"time"
@@ -30,7 +30,7 @@ import (
 // in a policy activating. The returned thresholds should be treated as
 // an 'OR', i.e. any of the given metric thresholds can result in a policy
 // activating.
-// As multiple policies can use the same metric, the returned set of
+// If multiple policies use the same metric, the returned set of
 // thresholds may contain duplicates.
 func PolicyActivationThresholds(policies []*configpb.BugManagementPolicy) []*configpb.ImpactMetricThreshold {
 	var results []*configpb.ImpactMetricThreshold
@@ -45,13 +45,14 @@ func PolicyActivationThresholds(policies []*configpb.BugManagementPolicy) []*con
 	return results
 }
 
-// updatePolicyActivations updates policy activations for a failure
+// UpdatePolicyActivations updates the active policies for a failure
 // association rule, given its current state, configured policies
 // and cluster metrics.
 //
-// If any updates need to be made, a new *bugspb.BugManagementState
-// is returned. Otherwise, this method returns nil.
-func updatePolicyActivations(state *bugspb.BugManagementState, policies []*configpb.BugManagementPolicy, clusterMetrics *bugs.ClusterMetrics, now time.Time) (updatedState *bugspb.BugManagementState, changed bool) {
+// If any updates need to be made, changed will be true and a new
+// *bugspb.BugManagementState is returned. Otherwise, the original
+// state is returned.
+func UpdatePolicyActivations(state *bugspb.BugManagementState, policies []*configpb.BugManagementPolicy, clusterMetrics *bugs.ClusterMetrics, now time.Time) (updatedState *bugspb.BugManagementState, changed bool) {
 	evaluations := evaluatePolicyActivations(policies, clusterMetrics)
 
 	// Proto3 serializes nil and empty maps to exactly the same bytes.
@@ -95,7 +96,7 @@ func updatePolicyActivations(state *bugspb.BugManagementState, policies []*confi
 	}
 	for policyID := range policyState {
 		if _, ok := newPolicyState[policyID]; !ok {
-			// We are removing a policies which is no longer configured.
+			// We are removing a policy which is no longer configured.
 			changed = true
 		}
 	}
@@ -140,15 +141,88 @@ func evaluatePolicy(policy *configpb.BugManagementPolicy, clusterMetrics *bugs.C
 			return policyEvaluationActivate
 		}
 		if clusterMetrics.MeetsThreshold(metrics.ID(metric.MetricId), metric.DeactivationThreshold) {
-			// If the deactivation threshold is met or exceeds on
-			// any metric, deactivation is inhibited.
+			// If the deactivation threshold is met on any metric,
+			// deactivation is inhibited. Deactivation only occurs
+			// once all thresholds are unmet.
 			isDeactivationCriteriaMet = false
 		}
 	}
 	if isDeactivationCriteriaMet {
 		return policyEvaluationDeactivate
 	} else {
-		// Hysteresis band: keep active policies active, and inactive policies inactive.
+		// Apply hysteresis: keep active policies active, and inactive policies inactive.
 		return policyEvaluationUnchanged
+	}
+}
+
+// activePolicies returns the set of policy IDs active in the given
+// bug management state.
+func activePolicies(state *bugspb.BugManagementState) map[string]struct{} {
+	result := make(map[string]struct{})
+	for policyID, policyState := range state.PolicyState {
+		if !policyState.IsActive {
+			continue
+		}
+		result[policyID] = struct{}{}
+	}
+	return result
+}
+
+func previouslyActivePolicies(state *bugspb.BugManagementState) map[string]struct{} {
+	currentActive := activePolicies(state)
+	changes := lastPolicyActivationChanges(state)
+
+	result := make(map[string]struct{})
+	for policy := range currentActive {
+		result[policy] = struct{}{}
+	}
+	// De-activate the policies which are activated.
+	for activatedPolicyID := range changes.activatedPolicyIDs {
+		delete(result, activatedPolicyID)
+	}
+	// Re-activate the policies which were de-activated.
+	for deactivatedPolicyID := range changes.deactivatedPolicyIDs {
+		result[deactivatedPolicyID] = struct{}{}
+	}
+	return result
+}
+
+type activationChanges struct {
+	activatedPolicyIDs   map[string]struct{}
+	deactivatedPolicyIDs map[string]struct{}
+}
+
+func lastPolicyActivationChanges(state *bugspb.BugManagementState) activationChanges {
+	var lastChangeTime time.Time
+	var lastActivations map[string]struct{}
+	var lastDeactivations map[string]struct{}
+
+	for policyID, policyState := range state.PolicyState {
+		if policyState.LastActivationTime != nil {
+			time := policyState.LastActivationTime.AsTime()
+			if time.After(lastChangeTime) {
+				lastChangeTime = time
+				lastActivations = make(map[string]struct{})
+				lastDeactivations = make(map[string]struct{})
+				lastActivations[policyID] = struct{}{}
+			} else if time.Equal(lastChangeTime) {
+				lastActivations[policyID] = struct{}{}
+			}
+		}
+		if policyState.LastDeactivationTime != nil {
+			time := policyState.LastDeactivationTime.AsTime()
+			if time.After(lastChangeTime) {
+				lastChangeTime = time
+				lastActivations = make(map[string]struct{})
+				lastDeactivations = make(map[string]struct{})
+				lastDeactivations[policyID] = struct{}{}
+			} else if time.Equal(lastChangeTime) {
+				lastDeactivations[policyID] = struct{}{}
+			}
+		}
+	}
+	return activationChanges{
+		activatedPolicyIDs:   lastActivations,
+		deactivatedPolicyIDs: lastDeactivations,
 	}
 }

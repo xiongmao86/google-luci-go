@@ -70,7 +70,7 @@ func TestManager(t *testing.T) {
 			BugFilingThresholds: bugFilingThreshold,
 			BugSystem:           configpb.BugSystem_MONORAIL,
 		}
-		bm, err := NewBugManager(cl, "luci-analysis-test", "luciproject", projectCfg)
+		bm, err := NewBugManager(cl, "https://luci-analysis-test.appspot.com", "luciproject", projectCfg)
 		So(err, ShouldBeNil)
 
 		now := time.Date(2040, time.January, 1, 2, 3, 4, 5, time.UTC)
@@ -428,7 +428,7 @@ func TestManager(t *testing.T) {
 							err = usercl.ModifyIssues(ctx, updateReq)
 							So(err, ShouldBeNil)
 							So(f.Issues[0].Issue.Owner.GetUser(), ShouldEqual, "users/100")
-							expectedResponse[0].IsAssigned = true
+							expectedResponse[0].IsDuplicateAndAssigned = true
 
 							// Issue should return to "Assigned" status.
 							response, err := bm.Update(ctx, bugsToUpdate)

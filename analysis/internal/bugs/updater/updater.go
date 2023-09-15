@@ -30,6 +30,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/analysis"
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
 	"go.chromium.org/luci/analysis/internal/bugs"
+	"go.chromium.org/luci/analysis/internal/bugs/policy"
 	bugspb "go.chromium.org/luci/analysis/internal/bugs/proto"
 	"go.chromium.org/luci/analysis/internal/clustering"
 	"go.chromium.org/luci/analysis/internal/clustering/algorithms"
@@ -158,6 +159,10 @@ type BugUpdater struct {
 	// Timestamp of the cron job. Used to timestamp policy activations/deactivations
 	// that happen as a result of this run.
 	RunTimestamp time.Time
+	// UsePolicyBasedManagement controls whether policy-based bug
+	// management should be used. This flag is used to control rollout of
+	// this new functionality.
+	UsePolicyBasedManagement bool
 }
 
 // NewBugUpdater initialises a new BugUpdater.
@@ -195,7 +200,7 @@ func (b *BugUpdater) Run(ctx context.Context, reclusteringProgress *runs.Reclust
 		// Even if policy-based bug filing is disabled, we need to update
 		// policy state in the background. This means we need to query
 		// any cluster that results in a policy activation.
-		thresholds := PolicyActivationThresholds(b.projectCfg.Config.BugManagement.GetPolicies())
+		thresholds := policy.PolicyActivationThresholds(b.projectCfg.Config.BugManagement.GetPolicies())
 		thresholds = append(thresholds, b.projectCfg.Config.BugFilingThresholds...)
 
 		// We want to read analysis for two categories of clusters:
@@ -392,7 +397,7 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 			// If metrics data is valid (e.g. no reclustering in progress).
 			if clusterMetrics != nil {
 				// Update which policies are active.
-				updatedBugManagementState, changed := updatePolicyActivations(r.BugManagementState, b.projectCfg.Config.BugManagement.GetPolicies(), clusterMetrics, b.RunTimestamp)
+				updatedBugManagementState, changed := policy.UpdatePolicyActivations(r.BugManagementState, b.projectCfg.Config.BugManagement.GetPolicies(), clusterMetrics, b.RunTimestamp)
 				if changed {
 					// Only update the rule if a policy has activated or
 					// deactivated, to avoid unnecessary writes and rule
@@ -408,17 +413,19 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 				}
 			}
 
-			// TODO(meiring): Identify the updates to bugs to make based
-			// on the bug management state and pass these into the request.
-
-			result = append(result, bugs.BugUpdateRequest{
+			updateRequest := bugs.BugUpdateRequest{
 				Bug:                              r.BugID,
-				Metrics:                          clusterMetrics,
 				IsManagingBug:                    r.IsManagingBug,
 				IsManagingBugPriority:            r.IsManagingBugPriority,
 				IsManagingBugPriorityLastUpdated: r.IsManagingBugPriorityLastUpdateTime,
 				RuleID:                           r.RuleID,
-			})
+			}
+			if b.UsePolicyBasedManagement {
+				updateRequest.BugManagementState = r.BugManagementState
+			} else {
+				updateRequest.Metrics = clusterMetrics
+			}
+			result = append(result, updateRequest)
 		}
 		return nil
 	}
@@ -471,14 +478,19 @@ func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bug
 		if rsp.IsDuplicate {
 			duplicateBugs = append(duplicateBugs, bugs.BugDetails{
 				Bug:        bugsToUpdate[i].Bug,
-				IsAssigned: rsp.IsAssigned,
+				IsAssigned: rsp.IsDuplicateAndAssigned,
 			})
-		} else if rsp.ShouldArchive || rsp.DisableRulePriorityUpdates {
+			// Inhibit archiving if rules are duplicates.
+			rsp.ShouldArchive = false
+		}
+		if rsp.ShouldArchive || rsp.DisableRulePriorityUpdates || rsp.RuleAssociationNotified || len(rsp.PolicyActivationsNotified) > 0 {
 			updateRuleRequests = append(updateRuleRequests, updateRuleRequest{
 				RuleID:                     bugsToUpdate[i].RuleID,
 				BugID:                      bugsToUpdate[i].Bug,
 				Archive:                    rsp.ShouldArchive,
 				DisableRulePriorityUpdates: rsp.DisableRulePriorityUpdates,
+				RuleAssociationNotified:    rsp.RuleAssociationNotified,
+				PolicyActivationsNotified:  rsp.PolicyActivationsNotified,
 			})
 		}
 	}
@@ -606,6 +618,12 @@ type updateRuleRequest struct {
 	Archive bool
 	// Whether rule priority updates should be disabled.
 	DisableRulePriorityUpdates bool
+	// Whether BugManagementState.RuleAssociationNotified should be set.
+	RuleAssociationNotified bool
+	// A map containing the IDs of policies for which
+	// BugManagementState.Policies[<policyID>].ActivationNotified should
+	// be set.
+	PolicyActivationsNotified map[string]struct{}
 }
 
 // updateRules applies updates to failure association rules
@@ -664,6 +682,18 @@ func (b *BugUpdater) updateRulesBatch(ctx context.Context, requests []updateRule
 				rule.IsManagingBugPriority = false
 				updateOptions.IsAuditableUpdate = true
 				updateOptions.IsManagingBugPriorityUpdated = true
+			}
+			if updateRequest.RuleAssociationNotified {
+				rule.BugManagementState.RuleAssociationNotified = true
+			}
+			for policyID := range updateRequest.PolicyActivationsNotified {
+				policyState, ok := rule.BugManagementState.PolicyState[policyID]
+				if !ok {
+					// The policy has been deleted during the bug-filing run.
+					logging.Warningf(ctx, "Policy activation notified for policy %v, which is now deleted.", policyID)
+					continue
+				}
+				policyState.ActivationNotified = true
 			}
 			ms, err := rules.Update(rule, updateOptions, rules.LUCIAnalysisSystem)
 			if err != nil {
@@ -1094,7 +1124,7 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster) (creat
 	}
 	// Set policy activations starting from a state where no policies
 	// are active.
-	bugManagementState, _ = updatePolicyActivations(bugManagementState, b.projectCfg.Config.BugManagement.GetPolicies(), impact, b.RunTimestamp)
+	bugManagementState, _ = policy.UpdatePolicyActivations(bugManagementState, b.projectCfg.Config.BugManagement.GetPolicies(), impact, b.RunTimestamp)
 
 	// Create a failure association rule associating the failures with a bug.
 	newRule := &rules.Entry{
