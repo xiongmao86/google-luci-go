@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdd5519_a699cd6c",
+        "filename": "cv/internal/tryjob/tjcancel/cancellator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T05:24:00Z",
+      "side": 1,
+      "message": "Good point. I added all the footers to a common place.",
+      "parentUuid": "f51007a7_25c2a2c7",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 46
+      },
+      "revId": "95604f079d4891daa4d899391bf06e13efd86e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95582542_05b3985f",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-15T01:22:52Z",
       "side": 1,
       "message": "i\u0027m missing why this change is necessary ?",
+      "range": {
+        "startLine": 121,
+        "startChar": 59,
+        "endLine": 121,
+        "endChar": 76
+      },
+      "revId": "95604f079d4891daa4d899391bf06e13efd86e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6fd1b6_1ced6738",
+        "filename": "cv/internal/tryjob/tjcancel/cancellator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T05:24:00Z",
+      "side": 1,
+      "message": "nah. initially the logic is added in this function. But then I get lazy to revert this back after moving it out.",
+      "parentUuid": "95582542_05b3985f",
       "range": {
         "startLine": 121,
         "startChar": 59,
