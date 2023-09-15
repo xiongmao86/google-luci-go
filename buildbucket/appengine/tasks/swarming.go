@@ -30,7 +30,6 @@ import (
 	"google.golang.org/api/googleapi"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -40,6 +39,7 @@ import (
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/tq"
+	"go.chromium.org/luci/swarming/proto/api_v2"
 
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
@@ -232,7 +232,7 @@ func HandleCancelSwarmingTask(ctx context.Context, hostname string, taskID strin
 	if err != nil {
 		return errors.Annotate(err, "failed to create a swarming client for task %s in %s", taskID, hostname).Tag(tq.Fatal).Err()
 	}
-	res, err := swarm.CancelTask(ctx, taskID, &swarming.SwarmingRpcsTaskCancelRequest{KillRunning: true})
+	res, err := swarm.CancelTask(ctx, &apipb.TaskCancelRequest{KillRunning: true, TaskId: taskID})
 	if err != nil {
 		if apiErr, ok := err.(*googleapi.Error); ok && apiErr.Code >= 500 {
 			return errors.Annotate(err, "transient error in cancelling the task %s", taskID).Tag(transient.Tag).Err()
@@ -241,7 +241,7 @@ func HandleCancelSwarmingTask(ctx context.Context, hostname string, taskID strin
 	}
 
 	// Non-okay in the body indicates the task may have already ended. Hence, just logging it.
-	if !res.Ok {
+	if !res.Canceled {
 		logging.Warningf(ctx, "Swarming response for cancelling task %s: %+v", taskID, res)
 	}
 	return nil
@@ -308,7 +308,7 @@ func unpackMsg(ctx context.Context, body io.Reader) (*notification, error) {
 
 // syncBuildWithTaskResult syncs Build entity in the datastore with a result of the swarming task.
 func syncBuildWithTaskResult(ctx context.Context, buildID int64, taskID string, swarm clients.SwarmingClient) error {
-	taskResult, err := swarm.GetTaskResult(ctx, taskID)
+	taskResult, err := swarm.GetTaskResult(ctx, &apipb.TaskIdWithPerfRequest{TaskId: taskID})
 	if err != nil {
 		logging.Errorf(ctx, "failed to fetch swarming task %s for build %d: %s", taskID, buildID, err)
 		if apiErr, ok := err.(*googleapi.Error); ok && apiErr.Code >= 400 && apiErr.Code < 500 {
@@ -333,7 +333,7 @@ func syncBuildWithTaskResult(ctx context.Context, buildID int64, taskID string, 
 		if protoutil.IsEnded(bld.Status) {
 			return nil
 		}
-		if bld.Status == pb.Status_STARTED && taskResult.State == "PENDING" {
+		if bld.Status == pb.Status_STARTED && taskResult.State == apipb.TaskState_PENDING {
 			// Most probably, race between PubSub push handler and Cron job.
 			// With swarming, a build cannot go from STARTED back to PENDING,
 			// so ignore this.
@@ -382,7 +382,7 @@ func syncBuildWithTaskResult(ctx context.Context, buildID int64, taskID string, 
 // updateBotDimensions mutates the infra entity to update the bot dimensions
 // according to the given task result.
 // Note, it will not write the entities into Datastore.
-func updateBotDimensions(infra *model.BuildInfra, taskResult *swarming.SwarmingRpcsTaskResult) bool {
+func updateBotDimensions(infra *model.BuildInfra, taskResult *apipb.TaskResultResponse) bool {
 	sw := infra.Proto.Swarming
 	botDimsChanged := false
 
@@ -414,7 +414,7 @@ func updateBotDimensions(infra *model.BuildInfra, taskResult *swarming.SwarmingR
 // updateBuildStatusFromTaskResult mutates the build entity to update the top
 // level status, and also the update time of the build.
 // Note, it will not write the entities into Datastore.
-func updateBuildStatusFromTaskResult(ctx context.Context, bld *model.Build, taskResult *swarming.SwarmingRpcsTaskResult) (bs *model.BuildStatus, steps *model.BuildSteps, err error) {
+func updateBuildStatusFromTaskResult(ctx context.Context, bld *model.Build, taskResult *apipb.TaskResultResponse) (bs *model.BuildStatus, steps *model.BuildSteps, err error) {
 	now := clock.Now(ctx)
 	oldStatus := bld.Status
 	// A helper function to correctly set Build ended status from taskResult. It
@@ -425,15 +425,15 @@ func updateBuildStatusFromTaskResult(ctx context.Context, bld *model.Build, task
 			return
 		}
 		if bld.Proto.StartTime == nil {
-			if startTime, err := time.Parse(swarmingTimeFormat, taskResult.StartedTs); err == nil {
+			if startTime, err := time.Parse(swarmingTimeFormat, taskResult.StartedTs.String()); err == nil {
 				// Backfill build start time.
 				protoutil.SetStatus(startTime, bld.Proto, pb.Status_STARTED)
 			}
 		}
 		endTime := now
-		if t, err := time.Parse(swarmingTimeFormat, taskResult.CompletedTs); err == nil {
+		if t, err := time.Parse(swarmingTimeFormat, taskResult.CompletedTs.String()); err == nil {
 			endTime = t
-		} else if t, err := time.Parse(swarmingTimeFormat, taskResult.AbandonedTs); err == nil {
+		} else if t, err := time.Parse(swarmingTimeFormat, taskResult.AbandonedTs.String()); err == nil {
 			endTime = t
 		}
 		// It is possible that swarming task was marked as NO_RESOURCE the moment
@@ -448,7 +448,7 @@ func updateBuildStatusFromTaskResult(ctx context.Context, bld *model.Build, task
 
 	// Update build status
 	switch taskResult.State {
-	case "PENDING":
+	case apipb.TaskState_PENDING:
 		if bld.Status == pb.Status_STATUS_UNSPECIFIED {
 			// Scheduled Build should have SCHEDULED status already, so in theory this
 			// should not happen.
@@ -461,35 +461,35 @@ func updateBuildStatusFromTaskResult(ctx context.Context, bld *model.Build, task
 			// so ignore this.
 			return
 		}
-	case "RUNNING":
+	case apipb.TaskState_RUNNING:
 		updateTime := now
-		if startTime, err := time.Parse(swarmingTimeFormat, taskResult.StartedTs); err == nil {
+		if startTime, err := time.Parse(swarmingTimeFormat, taskResult.StartedTs.String()); err == nil {
 			updateTime = startTime
 		}
 		bs, steps, err = updateBuildStatusOnTaskStatusChange(ctx, bld, pb.Status_STARTED, pb.Status_STARTED, updateTime)
-	case "CANCELED", "KILLED":
+	case apipb.TaskState_CANCELED, apipb.TaskState_KILLED:
 		setEndStatus(pb.Status_CANCELED)
-	case "NO_RESOURCE":
+	case apipb.TaskState_NO_RESOURCE:
 		setEndStatus(pb.Status_INFRA_FAILURE)
 		bld.Proto.StatusDetails = &pb.StatusDetails{
 			ResourceExhaustion: &pb.StatusDetails_ResourceExhaustion{},
 		}
-	case "EXPIRED":
+	case apipb.TaskState_EXPIRED:
 		setEndStatus(pb.Status_INFRA_FAILURE)
 		bld.Proto.StatusDetails = &pb.StatusDetails{
 			ResourceExhaustion: &pb.StatusDetails_ResourceExhaustion{},
 			Timeout:            &pb.StatusDetails_Timeout{},
 		}
-	case "TIMED_OUT":
+	case apipb.TaskState_TIMED_OUT:
 		setEndStatus(pb.Status_INFRA_FAILURE)
 		bld.Proto.StatusDetails = &pb.StatusDetails{
 			Timeout: &pb.StatusDetails_Timeout{},
 		}
-	case "BOT_DIED", "CLIENT_ERROR":
+	case apipb.TaskState_BOT_DIED, apipb.TaskState_CLIENT_ERROR:
 		// BB only supplies bbagent CIPD packages in a task, no other user packages.
 		// So the CLIENT_ERROR task state should be treated as build INFRA_FAILURE.
 		setEndStatus(pb.Status_INFRA_FAILURE)
-	case "COMPLETED":
+	case apipb.TaskState_COMPLETED:
 		if taskResult.Failure {
 			// If this truly was a non-infra failure, bbagent would catch that and
 			// mark the build as FAILURE.
@@ -534,7 +534,7 @@ func createSwarmingTask(ctx context.Context, build *model.Build, swarm clients.S
 		return tq.Fatal.Apply(err)
 	}
 	for _, t := range taskReq.TaskSlices {
-		t.Properties.SecretBytes = base64.RawURLEncoding.EncodeToString(secretsBytes)
+		t.Properties.SecretBytes = secretsBytes
 	}
 
 	// Create a swarming task
@@ -550,7 +550,7 @@ func createSwarmingTask(ctx context.Context, build *model.Build, swarm clients.S
 		}
 		// Strip out secret bytes and dump the task definition to the log.
 		for _, t := range taskReq.TaskSlices {
-			t.Properties.SecretBytes = ""
+			t.Properties.SecretBytes = nil
 		}
 		logging.Errorf(ctx, "Swarming task creation failure:%s. CreateTask request: %+v\nResponse: %+v", err, taskReq, res)
 		return tq.Fatal.Apply(errors.Annotate(err, "failed to create a swarming task").Err())
@@ -583,18 +583,18 @@ func createSwarmingTask(ctx context.Context, build *model.Build, swarm clients.S
 	return nil
 }
 
-func computeSwarmingNewTaskReq(ctx context.Context, build *model.Build) (*swarming.SwarmingRpcsNewTaskRequest, error) {
+func computeSwarmingNewTaskReq(ctx context.Context, build *model.Build) (*apipb.NewTaskRequest, error) {
 	sw := build.Proto.GetInfra().GetSwarming()
 	if sw == nil {
 		return nil, errors.New("build.Proto.Infra.Swarming isn't set")
 	}
-	taskReq := &swarming.SwarmingRpcsNewTaskRequest{
+	taskReq := &apipb.NewTaskRequest{
 		// to prevent accidental multiple task creation
 		RequestUuid: uuid.NewSHA1(uuid.Nil, []byte(strconv.FormatInt(build.ID, 10))).String(),
 		Name:        fmt.Sprintf("bb-%d-%s", build.ID, build.BuilderID),
 		Realm:       build.Realm(),
 		Tags:        computeTags(ctx, build),
-		Priority:    int64(sw.Priority),
+		Priority:    sw.Priority,
 	}
 
 	if build.Proto.Number > 0 {
@@ -661,18 +661,18 @@ func computeTags(ctx context.Context, build *model.Build) []string {
 
 // computeTaskSlice computes swarming task slices.
 // build.Proto.Infra must be set.
-func computeTaskSlice(build *model.Build) ([]*swarming.SwarmingRpcsTaskSlice, error) {
+func computeTaskSlice(build *model.Build) ([]*apipb.TaskSlice, error) {
 	// expiration_secs -> []*SwarmingRpcsStringPair
-	dims := map[int64][]*swarming.SwarmingRpcsStringPair{}
+	dims := map[int64][]*apipb.StringPair{}
 	for _, cache := range build.Proto.GetInfra().GetSwarming().GetCaches() {
 		expSecs := cache.WaitForWarmCache.GetSeconds()
 		if expSecs <= 0 {
 			continue
 		}
 		if _, ok := dims[expSecs]; !ok {
-			dims[expSecs] = []*swarming.SwarmingRpcsStringPair{}
+			dims[expSecs] = []*apipb.StringPair{}
 		}
-		dims[expSecs] = append(dims[expSecs], &swarming.SwarmingRpcsStringPair{
+		dims[expSecs] = append(dims[expSecs], &apipb.StringPair{
 			Key:   "caches",
 			Value: cache.Name,
 		})
@@ -680,9 +680,9 @@ func computeTaskSlice(build *model.Build) ([]*swarming.SwarmingRpcsTaskSlice, er
 	for _, dim := range build.Proto.GetInfra().GetSwarming().GetTaskDimensions() {
 		expSecs := dim.Expiration.GetSeconds()
 		if _, ok := dims[expSecs]; !ok {
-			dims[expSecs] = []*swarming.SwarmingRpcsStringPair{}
+			dims[expSecs] = []*apipb.StringPair{}
 		}
-		dims[expSecs] = append(dims[expSecs], &swarming.SwarmingRpcsStringPair{
+		dims[expSecs] = append(dims[expSecs], &apipb.StringPair{
 			Key:   dim.Key,
 			Value: dim.Value,
 		})
@@ -691,24 +691,24 @@ func computeTaskSlice(build *model.Build) ([]*swarming.SwarmingRpcsTaskSlice, er
 	// extract base dim and delete it from the map.
 	baseDim, ok := dims[0]
 	if !ok {
-		baseDim = []*swarming.SwarmingRpcsStringPair{}
+		baseDim = []*apipb.StringPair{}
 	}
 	delete(dims, 0)
 	if len(dims) > 6 {
 		return nil, errors.New("At most 6 different expiration_secs to be allowed in swarming")
 	}
 
-	baseSlice := &swarming.SwarmingRpcsTaskSlice{
-		ExpirationSecs:  build.Proto.GetSchedulingTimeout().GetSeconds(),
+	baseSlice := &apipb.TaskSlice{
+		ExpirationSecs:  int32(build.Proto.GetSchedulingTimeout().GetSeconds()),
 		WaitForCapacity: build.Proto.GetWaitForCapacity(),
-		Properties: &swarming.SwarmingRpcsTaskProperties{
+		Properties: &apipb.TaskProperties{
 			CipdInput:            computeCipdInput(build),
-			ExecutionTimeoutSecs: build.Proto.GetExecutionTimeout().GetSeconds(),
-			GracePeriodSecs:      build.Proto.GetGracePeriod().GetSeconds() + bbagentReservedGracePeriod,
+			ExecutionTimeoutSecs: int32(build.Proto.GetExecutionTimeout().GetSeconds()),
+			GracePeriodSecs:      int32(build.Proto.GetGracePeriod().GetSeconds() + bbagentReservedGracePeriod),
 			Caches:               computeTaskSliceCaches(build),
 			Dimensions:           baseDim,
 			EnvPrefixes:          computeEnvPrefixes(build),
-			Env: []*swarming.SwarmingRpcsStringPair{
+			Env: []*apipb.StringPair{
 				{Key: "BUILDBUCKET_EXPERIMENTAL", Value: strings.ToUpper(strconv.FormatBool(build.Experimental))},
 			},
 			Command: computeCommand(build),
@@ -730,15 +730,15 @@ func computeTaskSlice(build *model.Build) ([]*swarming.SwarmingRpcsTaskSlice, er
 	// Create extra task slices by copying the base task slice. Adding the
 	// corresponding expiration and desired dimensions
 	lastExp := 0
-	taskSlices := make([]*swarming.SwarmingRpcsTaskSlice, len(expSecs)+1)
+	taskSlices := make([]*apipb.TaskSlice, len(expSecs)+1)
 	for i, sec := range expSecs {
-		prop := &swarming.SwarmingRpcsTaskProperties{}
+		prop := &apipb.TaskProperties{}
 		if err := deepCopy(baseSlice.Properties, prop); err != nil {
 			return nil, err
 		}
-		taskSlices[i] = &swarming.SwarmingRpcsTaskSlice{
+		taskSlices[i] = &apipb.TaskSlice{
 			WaitForCapacity: sliceWaitForCapacity,
-			ExpirationSecs:  int64(sec - lastExp),
+			ExpirationSecs:  int32(sec - lastExp),
 			Properties:      prop,
 		}
 		// dims[i] should be added into all previous non-expired task slices.
@@ -750,10 +750,10 @@ func computeTaskSlice(build *model.Build) ([]*swarming.SwarmingRpcsTaskSlice, er
 
 	// Tweak expiration on the baseSlice, which is the last slice.
 	exp := max(int(baseSlice.ExpirationSecs)-lastExp, 60)
-	baseSlice.ExpirationSecs = int64(exp)
+	baseSlice.ExpirationSecs = int32(exp)
 	taskSlices[len(taskSlices)-1] = baseSlice
 
-	sortDim := func(strPairs []*swarming.SwarmingRpcsStringPair) {
+	sortDim := func(strPairs []*apipb.StringPair) {
 		sort.Slice(strPairs, func(i, j int) bool {
 			if strPairs[i].Key == strPairs[j].Key {
 				return strPairs[i].Value < strPairs[j].Value
@@ -769,10 +769,10 @@ func computeTaskSlice(build *model.Build) ([]*swarming.SwarmingRpcsTaskSlice, er
 }
 
 // computeTaskSliceCaches computes the task slice caches.
-func computeTaskSliceCaches(build *model.Build) []*swarming.SwarmingRpcsCacheEntry {
-	caches := make([]*swarming.SwarmingRpcsCacheEntry, len(build.Proto.Infra.Swarming.GetCaches()))
+func computeTaskSliceCaches(build *model.Build) []*apipb.CacheEntry {
+	caches := make([]*apipb.CacheEntry, len(build.Proto.Infra.Swarming.GetCaches()))
 	for i, c := range build.Proto.Infra.Swarming.GetCaches() {
-		caches[i] = &swarming.SwarmingRpcsCacheEntry{
+		caches[i] = &apipb.CacheEntry{
 			Name: c.Name,
 			Path: filepath.Join(cacheDir, c.Path),
 		}
@@ -783,9 +783,9 @@ func computeTaskSliceCaches(build *model.Build) []*swarming.SwarmingRpcsCacheEnt
 // computeCipdInput returns swarming task CIPD input.
 // Note: this function only considers v2 bbagent builds.
 // The build.Proto.Infra.Buildbucket.Agent.Source must be set
-func computeCipdInput(build *model.Build) *swarming.SwarmingRpcsCipdInput {
-	return &swarming.SwarmingRpcsCipdInput{
-		Packages: []*swarming.SwarmingRpcsCipdPackage{{
+func computeCipdInput(build *model.Build) *apipb.CipdInput {
+	return &apipb.CipdInput{
+		Packages: []*apipb.CipdPackage{{
 			PackageName: build.Proto.GetInfra().GetBuildbucket().GetAgent().GetSource().GetCipd().GetPackage(),
 			Version:     build.Proto.GetInfra().GetBuildbucket().GetAgent().GetSource().GetCipd().GetVersion(),
 			Path:        ".",
@@ -795,7 +795,7 @@ func computeCipdInput(build *model.Build) *swarming.SwarmingRpcsCipdInput {
 
 // computeEnvPrefixes returns env_prefixes key in swarming properties.
 // Note: this function only considers v2 bbagent builds.
-func computeEnvPrefixes(build *model.Build) []*swarming.SwarmingRpcsStringListPair {
+func computeEnvPrefixes(build *model.Build) []*apipb.StringListPair {
 	prefixesMap := map[string][]string{}
 	for _, c := range build.Proto.GetInfra().GetSwarming().GetCaches() {
 		if c.EnvVar != "" {
@@ -810,9 +810,9 @@ func computeEnvPrefixes(build *model.Build) []*swarming.SwarmingRpcsStringListPa
 		keys = append(keys, key)
 	}
 	sort.Strings(keys)
-	prefixes := make([]*swarming.SwarmingRpcsStringListPair, len(keys))
+	prefixes := make([]*apipb.StringListPair, len(keys))
 	for i, key := range keys {
-		prefixes[i] = &swarming.SwarmingRpcsStringListPair{
+		prefixes[i] = &apipb.StringListPair{
 			Key:   key,
 			Value: prefixesMap[key],
 		}

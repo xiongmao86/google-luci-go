@@ -20,10 +20,9 @@ import (
 	"net/http"
 	"time"
 
-	"google.golang.org/api/option"
-
-	"go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // SwarmingClient is a Swarming API wrapper for buildbucket-specific usage.
@@ -31,16 +30,20 @@ import (
 // In prod, a SwarmingClient for interacting with the Swarming service will be
 // used. Tests should use a fake implementation.
 type SwarmingClient interface {
-	CreateTask(c context.Context, createTaskReq *swarming.SwarmingRpcsNewTaskRequest) (*swarming.SwarmingRpcsTaskRequestMetadata, error)
-	GetTaskResult(ctx context.Context, taskID string) (*swarming.SwarmingRpcsTaskResult, error)
-	CancelTask(ctx context.Context, taskID string, req *swarming.SwarmingRpcsTaskCancelRequest) (*swarming.SwarmingRpcsCancelResponse, error)
+	CreateTask(c context.Context, createTaskReq *apipb.NewTaskRequest) (*apipb.TaskRequestMetadataResponse, error)
+	GetTaskResult(ctx context.Context, taskID *apipb.TaskIdWithPerfRequest) (*apipb.TaskResultResponse, error)
+	CancelTask(ctx context.Context, req *apipb.TaskCancelRequest) (*apipb.CancelResponse, error)
 }
 
 // swarmingClientImpl for use in real production envs.
-type swarmingClientImpl swarming.Service
+// type swarmingClientImpl swarming.Service
+
+type swarmingServiceImpl struct {
+	TasksClient apipb.TasksClient
+}
 
 // Ensure swarmingClientImpl implements SwarmingClient.
-var _ SwarmingClient = &swarmingClientImpl{}
+var _ SwarmingClient = &swarmingServiceImpl{}
 
 var MockSwarmingClientKey = "used in tests only for setting the mock SwarmingClient"
 
@@ -54,31 +57,33 @@ func NewSwarmingClient(ctx context.Context, host string, project string) (Swarmi
 	if err != nil {
 		return nil, err
 	}
-	swarmingService, err := swarming.NewService(ctx, option.WithHTTPClient(&http.Client{Transport: t}))
-	if err != nil {
-		return nil, err
+	prpcOpts := prpc.DefaultOptions()
+	prpcClient := prpc.Client{
+		C:       &http.Client{Transport: t},
+		Host:    fmt.Sprintf("https://%s/_ah/api/swarming/v1/", host), // TODO: fix the Host.
+		Options: prpcOpts,
 	}
-	swarmingService.BasePath = fmt.Sprintf("https://%s/_ah/api/swarming/v1/", host)
-	spl := (*swarmingClientImpl)(swarmingService)
-	return spl, nil
+	return &swarmingServiceImpl{
+		TasksClient: apipb.NewTasksClient(&prpcClient),
+	}, nil
 }
 
 // CreateTask calls `swarming.tasks.new` to create a task.
-func (s *swarmingClientImpl) CreateTask(ctx context.Context, createTaskReq *swarming.SwarmingRpcsNewTaskRequest) (*swarming.SwarmingRpcsTaskRequestMetadata, error) {
+func (s *swarmingServiceImpl) CreateTask(ctx context.Context, createTaskReq *apipb.NewTaskRequest) (*apipb.TaskRequestMetadataResponse, error) {
 	subCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
-	return s.Tasks.New(createTaskReq).Context(subCtx).Do()
+	return s.TasksClient.NewTask(subCtx, createTaskReq, nil)
 }
 
 // GetTaskResult calls `swarming.task.result` to get the result of a task via a task id.
-func (s *swarmingClientImpl) GetTaskResult(ctx context.Context, taskID string) (*swarming.SwarmingRpcsTaskResult, error) {
+func (s *swarmingServiceImpl) GetTaskResult(ctx context.Context, taskID *apipb.TaskIdWithPerfRequest) (*apipb.TaskResultResponse, error) {
 	subCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
-	return s.Task.Result(taskID).Context(subCtx).Do()
+	return s.TasksClient.GetResult(subCtx, taskID)
 }
 
-func (s *swarmingClientImpl) CancelTask(ctx context.Context, taskID string, req *swarming.SwarmingRpcsTaskCancelRequest) (*swarming.SwarmingRpcsCancelResponse, error) {
+func (s *swarmingServiceImpl) CancelTask(ctx context.Context, req *apipb.TaskCancelRequest) (*apipb.CancelResponse, error) {
 	subCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
-	return s.Task.Cancel(taskID, req).Context(subCtx).Do()
+	return s.TasksClient.CancelTask(subCtx, req)
 }
