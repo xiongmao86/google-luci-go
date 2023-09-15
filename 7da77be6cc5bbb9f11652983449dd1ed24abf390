@@ -50,6 +50,24 @@
       "message": "nit-nit: a 211kb, 600*600 size? do we need this large png? I suppose it will be put on to the header section. It will be good if we can find a smaller one. It\u0027s also fine if we can\u0027t find it.",
       "revId": "7da77be6cc5bbb9f11652983449dd1ed24abf390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40bca2d_9ad064d3",
+        "filename": "config_service/internal/ui/static/images/luci-chromium.png",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-15T05:34:35Z",
+      "side": 1,
+      "message": "Good call. Reduced to 120*120 which is the ideal size for an icon",
+      "parentUuid": "7c5e648a_18152dab",
+      "revId": "7da77be6cc5bbb9f11652983449dd1ed24abf390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
