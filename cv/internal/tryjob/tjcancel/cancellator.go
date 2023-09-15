@@ -36,6 +36,7 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
@@ -83,8 +84,22 @@ func (c *Cancellator) handleTask(ctx context.Context, task *tryjob.CancelStaleTr
 	if task.PreviousMinEquivPatchset >= task.CurrentMinEquivPatchset {
 		panic(fmt.Errorf("patchset numbers expected to increase monotonically"))
 	}
+	cl := &changelist.CL{ID: common.CLID(task.GetClid())}
+	if err := datastore.Get(ctx, cl); err != nil {
+		return errors.Annotate(err, "failed to load CL %d", cl.ID).Tag(transient.Tag).Err()
+	}
+	preserveTryjob := false
+	for _, metadata := range cl.Snapshot.GetMetadata() {
+		if metadata.Key == "Cq-Do-Not-Cancel-Tryjobs" && strings.ToLower(strings.TrimSpace(metadata.Value)) == "true" {
+			preserveTryjob = true
+		}
+	}
+	if preserveTryjob {
+		logging.Infof(ctx, "skipping cancelling Tryjob as the latest CL has specified Cq-Do-Not-Cancel-Tryjobs footer")
+		return nil
+	}
 
-	candidates, err := c.fetchCandidates(ctx, common.CLID(task.GetClid()), task.GetPreviousMinEquivPatchset(), task.GetCurrentMinEquivPatchset())
+	candidates, err := c.fetchCandidates(ctx, cl, task.GetPreviousMinEquivPatchset(), task.GetCurrentMinEquivPatchset())
 	switch {
 	case err != nil:
 		return err
@@ -103,11 +118,10 @@ func (c *Cancellator) handleTask(ctx context.Context, task *tryjob.CancelStaleTr
 
 const cancelLaterDuration = 10 * time.Second
 
-func (c *Cancellator) fetchCandidates(ctx context.Context, clid common.CLID, prevMinEquiPS, curMinEquiPS int32) ([]*tryjob.Tryjob, error) {
+func (c *Cancellator) fetchCandidates(ctx context.Context, cl *changelist.CL, prevMinEquiPS, curMinEquiPS int32) ([]*tryjob.Tryjob, error) {
 	q := datastore.NewQuery(tryjob.TryjobKind).
-		Gte("CLPatchsets", tryjob.MakeCLPatchset(clid, prevMinEquiPS)).
-		Lt("CLPatchsets", tryjob.MakeCLPatchset(clid, curMinEquiPS))
-
+		Gte("CLPatchsets", tryjob.MakeCLPatchset(cl.ID, prevMinEquiPS)).
+		Lt("CLPatchsets", tryjob.MakeCLPatchset(cl.ID, curMinEquiPS))
 	var candidates []*tryjob.Tryjob
 	err := datastore.Run(ctx, q, func(tj *tryjob.Tryjob) error {
 		switch {
@@ -139,7 +153,7 @@ func (c *Cancellator) fetchCandidates(ctx context.Context, clid common.CLID, pre
 		switch nonEndedRuns := hasAllWatchingRunsEndedFn(candidate); {
 		case len(nonEndedRuns) > 0 && !cancelLaterScheduled:
 			eta := clock.Now(ctx).UTC().Add(cancelLaterDuration)
-			if err := c.tn.ScheduleCancelStale(ctx, clid, prevMinEquiPS, curMinEquiPS, eta); err != nil {
+			if err := c.tn.ScheduleCancelStale(ctx, cl.ID, prevMinEquiPS, curMinEquiPS, eta); err != nil {
 				return nil, err
 			}
 			cancelLaterScheduled = true
