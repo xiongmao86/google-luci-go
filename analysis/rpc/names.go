@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/clustering"
 	"go.chromium.org/luci/analysis/internal/clustering/rules"
 	"go.chromium.org/luci/analysis/internal/config"
+	tvmetrics "go.chromium.org/luci/analysis/internal/testverdicts/metrics"
 	"go.chromium.org/luci/analysis/pbutil"
 	"go.chromium.org/luci/common/errors"
 	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
@@ -81,6 +82,16 @@ func parseProjectMetricName(name string) (project string, metricID metrics.ID, e
 		return "", "", errors.New("invalid project metric name, expected format: projects/{project}/metrics/{metric_id}")
 	}
 	return match[1], metrics.ID(match[2]), nil
+}
+
+// parseTestVerdictsProjectMetricName parses a project metric name into its constituent
+// project and metric ID parts.
+func parseTestVerdictsProjectMetricName(name string) (project string, metricID tvmetrics.ID, err error) {
+	match := ProjectMetricNameRe.FindStringSubmatch(name)
+	if match == nil {
+		return "", "", errors.New("invalid project metric name, expected format: projects/{project}/metrics/{metric_id}")
+	}
+	return match[1], tvmetrics.ID(match[2]), nil
 }
 
 // parseReclusteringProgressName parses a reclustering progress resource name

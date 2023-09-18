@@ -1,0 +1,121 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package luci.analysis.v1;
+
+option go_package = "go.chromium.org/luci/analysis/proto/v1;analysispb";
+
+// Provides methods to query historical test verdicts.
+service TestVerdicts {
+    // Queries the history of metrics for test verdicts satisying given criteria.
+    // For example the number of test runs failed on each day for the last 7 days.
+    //
+    // Please consult LUCI Analysis owners before adding additional calls to
+    // this RPC, as the implementation currently calls back to BigQuery and as
+    // such, is not cost-optimised if many queries are to be made.
+    rpc QueryHistory(QueryTestVerdictsHistoryRequest)
+        returns (QueryTestVerdictsHistoryResponse) {};
+}
+
+message QueryTestVerdictsHistoryRequest {
+    // The LUCI Project.
+    string project = 1;
+
+    // An AIP-160 style filter to select test failures in the project
+    // to cluster and calculate metrics for.
+    //
+    // Filtering supports a subset of [AIP-160 filtering](https://google.aip.dev/160).
+    //
+    // All values are case-sensitive.
+    //
+    // A bare value is searched for in the test_id column. E.g. ninja or "test failed".
+    //
+    // You can use AND, OR and NOT (case sensitive) logical operators, along
+    // with grouping. '-' is equivalent to NOT. Multiple bare values are
+    // considered to be AND separated.  E.g. These are equivalent:
+    // hello world
+    // and:
+    // hello AND world
+    //
+    // More examples:
+    // a OR b
+    // a AND NOT(b or -c)
+    //
+    // You can filter particular columns with '=', '!=' and ':' (contains) operators.
+    // The right hand side of the operator must be a simple value. E.g:
+    // test_id:telemetry
+    // -failure_reason:Timeout
+    // ingested_invocation_id="build-8822963500388678513"
+    //
+    // Supported columns to search on:
+    // - test_id
+    // - realm
+    // - ingested_invocation_id
+    // - variant_hash
+    // - tags
+    // - variant
+    //
+    // Note that cost is greatly reduced (more than 90%) if an exact match for the
+    // test_id field is provided in the filter string.
+    string failure_filter = 2;
+
+    // The number of days of history to return.  Maximum of 510 as only 510 days of
+    // history is kept by LUCI Analysis.  Note that the cost of the query scales
+    // linearly with the number of days.
+    int32 days = 3;
+
+    // The resource name(s) of the metrics to include in the cluster histories.
+    // Format: metrics/{metric_id}.
+    // See the metrics field on the luci.analysis.v1.TestVerdictsHistoryDay message for
+    // details about valid metric identifiers.
+    repeated string metrics = 4;
+}
+
+message QueryTestVerdictsHistoryResponse {
+    // The metrics for each day.  There will be the same number of days as
+    // requested in the request.  The entries will be returned in sorted date
+    // order, earliest day first.
+    repeated TestVerdictsHistoryDay days = 1;
+}
+
+// Represents metrics about a cluster on a specific day.
+message TestVerdictsHistoryDay {
+    // A map from requested metric name to the value of that metric on this day.
+    // The key of the map is the metric ID.
+    //
+    // The following metrics are currently defined:
+    // - "human-cls-failed-presubmit":
+    //   The number of distinct developer changelists that failed at least one
+    //   presubmit (CQ) run because of failure(s) in this cluster. Excludes
+    //   changelists authored by automation.
+    // - "critical-failures-exonerated":
+    //   The number of failures on test variants which were configured to be
+    //   presubmit-blocking, which were exonerated (i.e. did not actually block
+    //   presubmit) because infrastructure determined the test variant to be
+    //   failing or too flaky at tip-of-tree. If this number is non-zero, it
+    //   means a test variant which was configured to be presubmit-blocking is
+    //   not stable enough to do so, and should be fixed or made non-blocking.
+    // - "failures":
+    //   The total number of test results in this cluster. LUCI Analysis only
+    //   clusters test results which are unexpected and have a status of crash,
+    //   abort or fail, so by definition the only test results counted here
+    //   will be an unexpected fail/crash/abort.
+    map<string, int32> metrics = 1;
+
+    // The date that these metrics are for.
+    // This is a UTC date in ISO 8601 format, e.g. 2022-11-29
+    string date = 2;
+}

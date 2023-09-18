@@ -39,6 +39,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/services/testvariantbqexporter"
 	"go.chromium.org/luci/analysis/internal/services/testvariantupdator"
 	"go.chromium.org/luci/analysis/internal/span"
+	"go.chromium.org/luci/analysis/internal/testverdicts"
 	"go.chromium.org/luci/analysis/internal/views"
 	analysispb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/analysis/rpc"
@@ -94,6 +95,11 @@ func Main(init func(srv *luciserver.Server) error) {
 			return errors.Annotate(err, "creating analysis client").Err()
 		}
 
+		tvc, err := testverdicts.NewClient(srv.Context, srv.Options.CloudProject)
+		if err != nil {
+			return errors.Annotate(err, "creating test verdicts client").Err()
+		}
+
 		adminpb.RegisterAdminServer(srv, admin.CreateServer())
 		analysispb.RegisterClustersServer(srv, rpc.NewClustersServer(ac))
 		analysispb.RegisterInitDataGeneratorServer(srv, rpc.NewInitDataGeneratorServer())
@@ -104,6 +110,7 @@ func Main(init func(srv *luciserver.Server) error) {
 		analysispb.RegisterTestHistoryServer(srv, rpc.NewTestHistoryServer())
 		analysispb.RegisterBuganizerTesterServer(srv, rpc.NewBuganizerTesterServer())
 		analysispb.RegisterTestVariantBranchesServer(srv, rpc.NewTestVariantBranchesServer())
+		analysispb.RegisterTestVerdictsServer(srv, rpc.NewTestVerdictsServer(tvc))
 
 		// GAE crons.
 		updateAnalysisAndBugsHandler := updater.NewHandler(srv.Options.CloudProject, srv.Options.Prod)

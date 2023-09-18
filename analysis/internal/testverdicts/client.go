@@ -18,16 +18,24 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/luci/analysis/internal/bqutil"
-	bqpb "go.chromium.org/luci/analysis/proto/bq"
-
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/bigquery/storage/managedwriter"
+	"google.golang.org/api/googleapi"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/analysis/internal/bqutil"
+	bqpb "go.chromium.org/luci/analysis/proto/bq"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 )
+
+// ProjectNotExistsErr is returned if the dataset for the given project
+// does not exist.
+var ProjectNotExistsErr = errors.New("project does not exist in LUCI Analysis or analysis is not yet available")
+
+// InvalidArgumentTag is used to indicate that one of the query options
+// is invalid.
+var InvalidArgumentTag = errors.BoolTag{Key: errors.NewTagKey("invalid argument")}
 
 // NewClient creates a new client for exporting test verdicts
 // via the BigQuery Write API.
@@ -108,4 +116,14 @@ func (c *Client) Insert(ctx context.Context, rows []*bqpb.TestVerdictRow) error 
 		payload[i] = r
 	}
 	return writer.AppendRowsWithDefaultStream(ctx, payload)
+}
+
+func handleJobReadError(err error) error {
+	switch e := err.(type) {
+	case *googleapi.Error:
+		if e.Code == 404 {
+			return ProjectNotExistsErr
+		}
+	}
+	return errors.Annotate(err, "obtain result iterator").Err()
 }
