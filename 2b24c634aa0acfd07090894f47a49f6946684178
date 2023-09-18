@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6175583e_5213f3d7",
+        "filename": "analysis/internal/testverdicts/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-09-18T03:35:28Z",
+      "side": 1,
+      "message": "There is a lot of duplication here with analysis.metrics\n\nThat said, I\u0027m not sure how much there is to be gained from reducing the duplication, especially if we want to evolve the metrics capabilities in different ways.\n\nLet me know if/how you want me to reduce this duplication.",
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
