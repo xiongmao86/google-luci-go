@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f806bc8_2813a86e",
+        "filename": "cv/internal/run/impl/handler/cancel.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-18T22:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7c5b95_8567376f",
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "546d3f23_c95f55d4",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d837db2b_ae05fa5c",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-18T22:07:44Z",
+      "side": 1,
+      "message": "I didn\u0027t not know about this discussion. I didn\u0027t know that we were planning to use the TQ to invoke QM. I guess if that is going to be the final solution, it makes sense to move this within the side effects assuming, for the final update, we\u0027d triggering the TQ within the side effect too.\n\nThanks for letting me know about the final design, I will update this.",
+      "parentUuid": "5ac77c1f_b3e5ab35",
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "11bba59f_872b8328",
@@ -101,6 +137,30 @@
       "writtenOn": "2023-09-15T21:22:47Z",
       "side": 1,
       "message": "Please tag this with transient as well.",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 86,
+        "endChar": 61
+      },
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5c4a76_9ab0d133",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-18T22:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7198702c_599e4f91",
       "range": {
         "startLine": 86,
         "startChar": 14,
@@ -218,6 +278,30 @@
       "writtenOn": "2023-09-15T21:22:28Z",
       "side": 1,
       "message": "Tag this error as transient via `errors.Annotate(err, \"QM.DebitRunQuota\").Tag(transient.Tag).Err()` to make sure RunManager will retry the task.",
+      "range": {
+        "startLine": 145,
+        "startChar": 14,
+        "endLine": 145,
+        "endChar": 60
+      },
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5768ea67_0603b715",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-18T22:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b07e4cb6_6f62fc32",
       "range": {
         "startLine": 145,
         "startChar": 14,
