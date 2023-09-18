@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccbeecc_4ea580f0",
+        "filename": "bisection/server/bot_updates_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-18T23:37:34Z",
+      "side": 1,
+      "message": "Does ShouldResembleProto work here (it contains GitilesCommit, so perhaps it only compares that field).",
+      "range": {
+        "startLine": 406,
+        "startChar": 18,
+        "endLine": 406,
+        "endChar": 37
+      },
+      "revId": "81eae83ecd9bb0ca1d7b64ea7cf44ec3308b952f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
