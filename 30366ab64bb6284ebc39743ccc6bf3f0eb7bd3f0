@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2325c6_d545a689",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-18T17:05:05Z",
+      "side": 1,
+      "message": "defer it above?",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "30366ab64bb6284ebc39743ccc6bf3f0eb7bd3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2151cd0e_7421491a",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-18T17:05:05Z",
+      "side": 1,
+      "message": "Nit: \"context-file-path\"?",
+      "range": {
+        "startLine": 554,
+        "startChar": 29,
+        "endLine": 554,
+        "endChar": 41
+      },
+      "revId": "30366ab64bb6284ebc39743ccc6bf3f0eb7bd3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
