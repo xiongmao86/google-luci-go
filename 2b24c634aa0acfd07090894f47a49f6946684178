@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e90c8317_846cf428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-09-18T03:38:29Z",
+      "side": 1,
+      "message": "Demo instance at: https://mwarton-dot-result-ingestion-dot-luci-analysis-dev.uc.r.appspot.com\n\nExample RPC: echo \u0027{\"project\":\"chromium\",\"filter\":\"test_id\u003d\\\"ninja://chrome/test:browser_tests/FilesAppBrowserTest.Test/FileList.fileListAriaAttributes\\\"\",\"days\":7,\"metrics\":[\"projects/chromium/metrics/total-verdicts\",\"projects/chromium/metrics/flaky-verdicts\",\"projects/chromium/metrics/total-variants\",\"projects/chromium/metrics/variants-with-flaky-verdicts\"]}\u0027 | prpc call 127.0.0.1:8800 luci.analysis.v1.TestVerdicts.QueryHistory\n\nData should match: https://ci.chromium.org/ui/test/chromium/ninja%3A%2F%2Fchrome%2Ftest%3Abrowser_tests%2FFilesAppBrowserTest.Test%2FFileList.fileListAriaAttributes",
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6175583e_5213f3d7",
         "filename": "analysis/internal/testverdicts/metrics/metrics.go",
         "patchSetId": 2
