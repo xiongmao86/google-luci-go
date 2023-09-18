@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc017494_9af681d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-18T21:47:54Z",
+      "side": 1,
+      "message": "\u003e To be clear, by \"this\", I assume you mean suppressing addToAttention entirely on tryjob pass? With special handling for an empty attention set done as a follow-up CL as you mention in your other comment.\n\nExactly, so that we don\u0027t need to introduce another field in the configuration which I think most Projects would just opt-in for that config.\n\n\u003e For us, the patch-set uploader is nearly always the owner, so I don\u0027t think that part matters. Whether the CQ voter should be added I think is debatable; I don\u0027t personally have a strong opinion one way or another.\n\nAt least in my personal experience, I think 80% or even 90% of the time, the owner and the CQ voter are the same as well. The only exception cases I can think of is Auto-Submit where the user who approves the CL will automatically makes CQ+2 vote. I don\u0027t see that plugin is enabled on go host. \n\n\n\u003e If you are open to making the pass behavior described above the default for everyone, I can send a CL for that. \n\nThat SGTM. Thanks. Meanwhile, I will working on the CL to implement the special handling for an empty attention set",
+      "parentUuid": "05f7ad97_47d7ee7f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 36
+      },
+      "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3f74b69d_dc64baec",
