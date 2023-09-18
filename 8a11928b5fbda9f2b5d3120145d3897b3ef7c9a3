@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f3afc0_87efd919",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-18T18:39:11Z",
+      "side": 1,
+      "message": "nit: getBuildbucketAgentContext.",
+      "range": {
+        "startLine": 144,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 29
+      },
+      "revId": "8a11928b5fbda9f2b5d3120145d3897b3ef7c9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
