@@ -30,7 +30,19 @@ func validateConfig(ctx *validation.Context, cfg *configpb.Config) {
 		ctx.Errorf("missing Analysis config")
 		return
 	}
+
 	validateGerritConfig(ctx, cfg.GerritConfig)
+	validateTestAnalysisConfig(ctx, cfg.TestAnalysisConfig)
+}
+
+func validateTestAnalysisConfig(ctx *validation.Context, testAnalysisConfig *configpb.TestAnalysisConfig) {
+	ctx.Enter("test_analysis_config")
+	defer ctx.Exit()
+	if testAnalysisConfig == nil {
+		ctx.Errorf("missing test analysis config")
+		return
+	}
+	validateGerritConfig(ctx, testAnalysisConfig.GerritConfig)
 }
 
 // Validates the settings in a GerritConfig
