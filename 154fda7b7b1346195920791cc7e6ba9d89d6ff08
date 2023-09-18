@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3185aa1_86848cae",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-18T18:46:41Z",
+      "side": 1,
+      "message": "\u003e Error return value of `file.Close` is not checked\n\nNot fixing this.",
+      "parentUuid": "3c1b1941_5cf36483",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "154fda7b7b1346195920791cc7e6ba9d89d6ff08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
