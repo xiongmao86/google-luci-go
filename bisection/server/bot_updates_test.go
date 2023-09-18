@@ -40,6 +40,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/assertions"
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 )
@@ -403,8 +404,19 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 				ParentAnalysis: nsa.Suspect.Parent(),
 			}
 			So(datastore.Get(c, nsaSuspect), ShouldBeNil)
-			So(nsaSuspect.GitilesCommit.Id, ShouldEqual, "commit5")
-			So(nsaSuspect.VerificationStatus, ShouldEqual, model.SuspectVerificationStatus_VerificationScheduled)
+			So(nsaSuspect, ShouldResembleProto, &model.Suspect{
+				Id:             nsa.Id,
+				Type:           model.SuspectType_NthSection,
+				ParentAnalysis: nsa.ParentAnalysis,
+				GitilesCommit: bbpb.GitilesCommit{
+					Host:    "chromium.googlesource.com",
+					Project: "chromium/src",
+					Id:      "commit5",
+					Ref:     "ref",
+				},
+				VerificationStatus: model.SuspectVerificationStatus_VerificationScheduled,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
+			})
 			So(datastore.Get(c, cfa), ShouldBeNil)
 			So(cfa.Status, ShouldEqual, pb.AnalysisStatus_SUSPECTFOUND)
 			So(cfa.RunStatus, ShouldEqual, pb.AnalysisRunStatus_STARTED)
