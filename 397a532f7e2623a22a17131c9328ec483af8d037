@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "70dcdad9_f88cbeb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-18T17:23:34Z",
+      "side": 1,
+      "message": "I\u0027m wondering if this is the main driver of this change. If yes, maybe we could just make this a default behavior instead of control it in the configuration because we do receive bugs (in addition to the linked on) complaining about setting attention set on successful Dry Run is not actionable. Also is the attentionset behavior for tryjob failure scenario also bad today? From the next paragraph, it sounds like the behavior is the very similar to the default Gerrit attention set behavior after a negative vote where it will put the owner of the CL as well as the CQ voter to the attention set and the default Gerrit attention set behavior will only put the change owner to the attention set.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 36
+      },
+      "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3f74b69d_dc64baec",
@@ -67,6 +90,47 @@
       "side": 1,
       "message": "\u003e Anyone know what\u0027ll happen in this implementation? My best guess from the Gerrit docs is that the set will stay empty.\n\nWith just this CL, the attention set will never be modified by LUCI run completion (pass or fail) because Gerrit\u0027s behavior for bot comments is to only adjust the attention set on a negative vote.\n\nThat said, the intention of the option in this CL is to use it with a post action to add a vote, in which case failure will adjust the attention set due to a negative vote. Pass will not adjust the attention set.\n\nI agree that it might be nice for some sort of attention set change on positive vote. I went with the current implementation because the effect is clear (just use Gerrit\u0027s defaults) and it puts things in the exact same state as Go gets today with TryBots (which also use Gerrit\u0027s defaults). I\u0027m also not convinced that additional behavior on positive vote should be a custom feature in LUCI vs an adjustment to Gerrit\u0027s defaults in Gerrit itself.",
       "parentUuid": "47a92cfe_af4bdf99",
+      "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0b525f_e81925f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-18T17:23:34Z",
+      "side": 1,
+      "message": "\u003e One case I\u0027m curious about: in the linked bug, Bryan says that the CQ voter should be added to the attention set if the run passes and the set is currently empty. I\u0027m not sure I agree with that exact implementation, but it does seem like it\u0027d be good for the ball to be passed to somebody in that case. Anyone know what\u0027ll happen in this implementation? My best guess from the Gerrit docs is that the set will stay empty.\n\nMichael is right, I think with this implementation. The attentions set will be untouched by LUCI. I\u0027m also not sure if the proposal in the bug is the greatest option but I think it\u0027s an reasonable behavior for LUCI. Note that most of the other LUCI Projects don\u0027t use post action vote at all. So they can\u0027t rely on the default vote behavior in Gerrit from the post action vote, and they need LUCI to set the attentions set feature appropriately. Therefore, LUCI has to be the place to implement this behavior.  But I don\u0027t think that should block this CL to land. I can take up the implementation the exception case where Tryjob has passed and nobody is currently in the attention set after this CL lands.",
+      "parentUuid": "ffd29378_bbcda633",
+      "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b0d0f7_4ee6f41d",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-18T17:23:34Z",
+      "side": 1,
+      "message": "voters",
+      "range": {
+        "startLine": 254,
+        "startChar": 57,
+        "endLine": 254,
+        "endChar": 62
+      },
       "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
