@@ -56,6 +56,30 @@
       },
       "revId": "c69c7b345bb1398c0ab089f6eba2a34be1f86177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a13392_c101f06c",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-18T18:32:19Z",
+      "side": 1,
+      "message": "SGTM! Done. If anything this will be easier when we move to only using ContextFile.",
+      "parentUuid": "30e4859d_fd92abc9",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 2
+      },
+      "revId": "c69c7b345bb1398c0ab089f6eba2a34be1f86177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
