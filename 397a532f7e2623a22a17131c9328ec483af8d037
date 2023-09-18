@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f7ad97_47d7ee7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2023-09-18T19:52:50Z",
+      "side": 1,
+      "message": "Yes, this is the main motivation for this CL. The bug report discusses potential refinements, but adding to the attention set on pass is definitely the primary pain point.\n\n\u003e If yes, maybe we could just make this a default behavior\n\nTo be clear, by \"this\", I assume you mean suppressing `addToAttention` entirely on tryjob pass? With special handling for an empty attention set done as a follow-up CL as you mention in your other comment.\n\n\u003e Also is the attentionset behavior for tryjob failure scenario also bad today? From the next paragraph, it sounds like the behavior is the very similar to the default Gerrit attention set\n\nI agree, it is very similar and (IMO) fine. I believe the only difference is that Gerrit will add the owner and patch-set uploader to the attention set, while LUCI will add the owner and CQ voter.\n\nFor us, the patch-set uploader is nearly always the owner, so I don\u0027t think that part matters. Whether the CQ voter should be added I think is debatable; I don\u0027t personally have a strong opinion one way or another.\n\n----\n\nIf you are open to making the pass behavior described above the default for everyone, I can send a CL for that. It would certainly cut down on all of this configuration plumbing.",
+      "parentUuid": "70dcdad9_f88cbeb1",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 36
+      },
+      "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3f74b69d_dc64baec",
@@ -108,6 +132,23 @@
       "side": 1,
       "message": "\u003e One case I\u0027m curious about: in the linked bug, Bryan says that the CQ voter should be added to the attention set if the run passes and the set is currently empty. I\u0027m not sure I agree with that exact implementation, but it does seem like it\u0027d be good for the ball to be passed to somebody in that case. Anyone know what\u0027ll happen in this implementation? My best guess from the Gerrit docs is that the set will stay empty.\n\nMichael is right, I think with this implementation. The attentions set will be untouched by LUCI. I\u0027m also not sure if the proposal in the bug is the greatest option but I think it\u0027s an reasonable behavior for LUCI. Note that most of the other LUCI Projects don\u0027t use post action vote at all. So they can\u0027t rely on the default vote behavior in Gerrit from the post action vote, and they need LUCI to set the attentions set feature appropriately. Therefore, LUCI has to be the place to implement this behavior.  But I don\u0027t think that should block this CL to land. I can take up the implementation the exception case where Tryjob has passed and nobody is currently in the attention set after this CL lands.",
       "parentUuid": "ffd29378_bbcda633",
+      "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39247d9d_18589175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2023-09-18T19:52:50Z",
+      "side": 1,
+      "message": "Thanks for taking a look!",
       "revId": "397a532f7e2623a22a17131c9328ec483af8d037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
