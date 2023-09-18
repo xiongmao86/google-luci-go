@@ -18,6 +18,156 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc4955f_6cee0996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "Demo link broken, I assume you mean https://mwarton-dot-luci-analysis-dev.uc.r.appspot.com/\u003e",
+      "parentUuid": "e90c8317_846cf428",
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b75a2ef_d1bd9dc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "First pass review, focusing on high-level items.\n\nVery high-level Q: plx is pretty good at dashboarding... thoughts about implementing this here instead of linking off to a plx dashboard from the side-menu?",
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823bd3b6_6db336f9",
+        "filename": "analysis/internal/testverdicts/history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "This column isn\u0027t here, it is under invocation (for the root-invocation realm)",
+      "range": {
+        "startLine": 52,
+        "startChar": 40,
+        "endLine": 52,
+        "endChar": 66
+      },
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc603c39_c844e914",
+        "filename": "analysis/internal/testverdicts/history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "This column is a JSON column, not a list of key-value pairs. You might need to add JSON Key-value query support.",
+      "range": {
+        "startLine": 54,
+        "startChar": 70,
+        "endLine": 54,
+        "endChar": 81
+      },
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ff2f53_a0be3691",
+        "filename": "analysis/internal/testverdicts/history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "This column does not exist here, it is under the nested results array",
+      "range": {
+        "startLine": 55,
+        "startChar": 38,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882437f9_98a90a3a",
+        "filename": "analysis/internal/testverdicts/history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "Ditto here",
+      "range": {
+        "startLine": 55,
+        "startChar": 63,
+        "endLine": 55,
+        "endChar": 75
+      },
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb05e75_82ff0423",
+        "filename": "analysis/internal/testverdicts/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "Probably should include a separator (ideally escape) to prevent test_id and variant_hash getting confused.",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6175583e_5213f3d7",
@@ -31,6 +181,144 @@
       "writtenOn": "2023-09-18T03:35:28Z",
       "side": 1,
       "message": "There is a lot of duplication here with analysis.metrics\n\nThat said, I\u0027m not sure how much there is to be gained from reducing the duplication, especially if we want to evolve the metrics capabilities in different ways.\n\nLet me know if/how you want me to reduce this duplication.",
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99fdc53a_bd130f58",
+        "filename": "analysis/internal/testverdicts/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "How different do you imagine them becoming?\n\nIf you are keeping them separate:\n- Consider deleting the functionality you don\u0027t need, update the documentation, and change the resource name for the metrics collection.\n\nIf you we are going to keep them the same:\n- Add a field defining the table to which the metric relates, e.g. where it is a cluster metric or a test verdicts metric.\n\nAt this stage, I don\u0027t see the divergence yet so I would suggest keeping them deduplicated for now (add field to existing metrics to allow filtering metrics to those for this context in the UI). Then if/when we need to diverge, we can copy the metrics code at that point and pay the penalty.\n\nIn the meantime, you can use the existing UI to list your metrics, existing metrics selector control, SQL generator etc.",
+      "parentUuid": "6175583e_5213f3d7",
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c393c14_50b49a45",
+        "filename": "analysis/internal/testverdicts/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "(if going with separate metrics collection) The resource name overlaps with an existing collection, but is currently a different collection.",
+      "range": {
+        "startLine": 190,
+        "startChar": 14,
+        "endLine": 190,
+        "endChar": 23
+      },
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05705cc_e3cc24d5",
+        "filename": "analysis/internal/testverdicts/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "(if going with separate metrics collection) Out of date",
+      "range": {
+        "startLine": 206,
+        "startChar": 27,
+        "endLine": 206,
+        "endChar": 45
+      },
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da71be44_189e206e",
+        "filename": "analysis/internal/testverdicts/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "(if going with separate metrics collection) This is out of date",
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7f10e5_d8ff451d",
+        "filename": "analysis/internal/testverdicts/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "(If going separate metrics collection)\nThe config is being used but is for a different collection?",
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "763b825e_187d9587",
+        "filename": "analysis/proto/v1/test_verdicts.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "The name `TestVerdictHistory` suggests to me we will query the individual verdicts for a test variant, but this is returning aggregated data.\n\nWhat about:\n```\nrpc QueryStats(QueryTestVerdictStatsRequest)\n        returns (QueryTestVerdictStatsResponse) {};\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ab925f_5bf20210",
+        "filename": "analysis/rpc/test_verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-18T04:24:49Z",
+      "side": 1,
+      "message": "If there is no filter on test_id, these queries look like they might be very expensive! (7 days \u003d 15 billion rows?) Have you tested them in this way?\n\nRunning\n```\nSELECT\n  COUNT(DISTINCT IF (status\u003d\u0027flaky\u0027,CONCAT(test_id, variant_hash),NULL))\nFROM `luci-analysis.chromium.test_verdicts`\nWHERE partition_time \u003e\u003d TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)\n```\n\nI get 59 seconds elapsed, 5h 15 mins slot time.\n\nWith APPROX_COUNT_DISTINCT, 37 sec elapsed and 3h 47 min slot time.\n\nI\u0027m wondering if we need to update the approach a bit? E.g.\n- Use materialised view of the form (test variant, date) as the base table for this. The metrics are rewritten accordingly.\n- Delete the realm restriction (since it will interfere with the materialised views), and limit filtered access only to users who have access to all realms.\n- Optionally add another materialised view to compute the values of metrics when no filters are applied to speed up first page load (BQ should be smart enough to route to the right MV).",
       "revId": "2b24c634aa0acfd07090894f47a49f6946684178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
