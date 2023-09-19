@@ -116,6 +116,13 @@ message Scheduling {
   repeated NodeAffinity node_affinity = 1;
 }
 
+// Channel is the version of the cloud API to use stable or alpha.
+enum Channel {
+  CHANNEL_INVALID = 0;
+  stable = 1;
+  alpha = 2;
+}
+
 // A description of a VM.
 // https://cloud.google.com/compute/docs/reference/rest/v1/instances.
 message VM {
@@ -172,6 +179,9 @@ message VM {
 
   // These are the fields associated with force_send_fields that are specifically null.
   repeated string null_fields = 17;
+
+  // version of the GCP api to use, e.g. stable or alpha.
+  Channel version = 18;
 }
 
 // A length of time.
@@ -262,6 +272,8 @@ message Config {
 
   // Chrome Infra Auth groups considered to own this config.
   repeated string owner = 9;
+
+
 
   // Fields below should only be set by the server.
 
