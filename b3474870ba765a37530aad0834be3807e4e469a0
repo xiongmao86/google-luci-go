@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a693bd80_d8f6b1bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-19T16:48:18Z",
+      "side": 1,
+      "message": "Is this necessary? In many cases it breaks good logical grouping of imports. See e.g. at Buildbucket code like buildbucket/appengine/internal/search/query.go The intention was to group buildbucket imports separately, and IMO it was beneficial for code readability. Now all these imports are mixed together with other luci-go imports.",
+      "revId": "b3474870ba765a37530aad0834be3807e4e469a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
