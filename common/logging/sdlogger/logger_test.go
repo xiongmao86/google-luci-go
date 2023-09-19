@@ -24,12 +24,11 @@ import (
 	"testing"
 
 	"cloud.google.com/go/errorreporting"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func use(ctx context.Context, out io.Writer, proto LogEntry) context.Context {

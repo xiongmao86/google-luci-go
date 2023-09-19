@@ -25,9 +25,9 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 
 	"go.chromium.org/luci/common/system/environ"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func rawctx(content string) func() {

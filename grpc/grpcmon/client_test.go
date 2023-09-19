@@ -20,14 +20,13 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/tsmon/distribution"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 type echoService struct {

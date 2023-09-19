@@ -22,9 +22,8 @@ import (
 
 	luciproto "go.chromium.org/luci/common/proto"
 	"go.chromium.org/luci/config/validation"
-	"go.chromium.org/luci/server/auth/realms"
-
 	configpb "go.chromium.org/luci/resultdb/proto/config"
+	"go.chromium.org/luci/server/auth/realms"
 )
 
 var GCSBucketRE = regexp.MustCompile(`^[a-z0-9_\.\-]{3,222}$`)

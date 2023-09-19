@@ -24,12 +24,11 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/mask"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/config_service/internal/acl"
 	"go.chromium.org/luci/config_service/internal/model"
 	pb "go.chromium.org/luci/config_service/proto"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
 )
 
 // GetConfigSet fetches a single config set. Implements pb.ConfigsServer.

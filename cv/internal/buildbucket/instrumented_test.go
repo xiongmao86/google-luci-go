@@ -20,6 +20,7 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -34,12 +35,9 @@ import (
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/common/tsmon/types"
+	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"go.chromium.org/luci/cv/internal/metrics"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestInstrumentedFactory(t *testing.T) {

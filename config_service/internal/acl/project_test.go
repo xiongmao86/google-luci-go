@@ -17,17 +17,16 @@ package acl
 import (
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/auth/identity"
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
+	"go.chromium.org/luci/config_service/internal/common"
+	"go.chromium.org/luci/config_service/testutil"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/auth/realms"
-	"google.golang.org/protobuf/proto"
-
-	"go.chromium.org/luci/config_service/internal/common"
-	"go.chromium.org/luci/config_service/testutil"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestProjectConfig(t *testing.T) {

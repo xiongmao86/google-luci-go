@@ -20,13 +20,13 @@ import (
 	"strconv"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/data/recordio"
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/logdog/common/storage"
 	"go.chromium.org/luci/logdog/common/storage/memory"
 	"go.chromium.org/luci/logdog/common/types"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func mustGetIndex(e *storage.Entry) types.MessageIndex {

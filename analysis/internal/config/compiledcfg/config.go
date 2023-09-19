@@ -21,13 +21,12 @@ import (
 	"regexp"
 	"time"
 
-	"go.chromium.org/luci/common/data/caching/lru"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/caching"
-
 	"go.chromium.org/luci/analysis/internal/clustering/algorithms/testname/rules"
 	"go.chromium.org/luci/analysis/internal/config"
 	configpb "go.chromium.org/luci/analysis/proto/config"
+	"go.chromium.org/luci/common/data/caching/lru"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/caching"
 )
 
 // TODO(crbug.com/1243174). Instrument the size of this cache so that we

@@ -18,10 +18,10 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/scheduler/appengine/schedule"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/scheduler/appengine/schedule"
 )
 
 func TestMachine(t *testing.T) {

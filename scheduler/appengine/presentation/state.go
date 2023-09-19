@@ -18,7 +18,6 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/luci/scheduler/appengine/catalog"
 	"go.chromium.org/luci/scheduler/appengine/engine"
 	"go.chromium.org/luci/scheduler/appengine/schedule"

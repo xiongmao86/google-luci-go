@@ -18,9 +18,9 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/gae/service/info"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/gae/service/info"
 )
 
 func TestMustNamespace(t *testing.T) {

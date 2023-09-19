@@ -18,13 +18,12 @@ import (
 	"fmt"
 	"testing"
 
-	"go.chromium.org/luci/common/clock/testclock"
+	. "github.com/smartystreets/goconvey/convey"
 
+	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/resultdb/pbutil"
 	bqpb "go.chromium.org/luci/resultdb/proto/bq"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestGenerateArtifactBQRow(t *testing.T) {

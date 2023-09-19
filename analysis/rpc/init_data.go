@@ -17,10 +17,9 @@ package rpc
 import (
 	"context"
 
-	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/analysis/internal/config"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/server/auth"
 )
 
 // A server that provides the data to initialize the client.

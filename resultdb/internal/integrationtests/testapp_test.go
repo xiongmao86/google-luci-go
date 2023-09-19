@@ -31,8 +31,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-	"go.chromium.org/luci/server"
-
 	"go.chromium.org/luci/resultdb/internal/services/deadlineenforcer"
 	"go.chromium.org/luci/resultdb/internal/services/finalizer"
 	"go.chromium.org/luci/resultdb/internal/services/purger"
@@ -40,6 +38,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/services/resultdb"
 	"go.chromium.org/luci/resultdb/internal/services/testmetadataupdator"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server"
 )
 
 // testApp runs all resultdb servers in one process.

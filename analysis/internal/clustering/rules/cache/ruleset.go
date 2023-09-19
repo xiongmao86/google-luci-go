@@ -21,13 +21,12 @@ import (
 
 	"go.opentelemetry.io/otel/attribute"
 
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/analysis/internal/clustering/rules"
 	"go.chromium.org/luci/analysis/internal/clustering/rules/lang"
 	"go.chromium.org/luci/analysis/internal/tracing"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/span"
 )
 
 // CachedRule represents a "compiled" version of a failure

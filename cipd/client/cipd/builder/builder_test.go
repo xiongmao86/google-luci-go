@@ -25,12 +25,11 @@ import (
 	"time"
 
 	"github.com/klauspost/compress/zip"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/cipd/client/cipd/fs"
 	"go.chromium.org/luci/cipd/client/cipd/pkg"
 	"go.chromium.org/luci/cipd/common"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestBuildInstance(t *testing.T) {

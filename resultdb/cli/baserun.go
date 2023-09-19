@@ -31,7 +31,6 @@ import (
 	"go.chromium.org/luci/common/lhttp"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/lucictx"
-
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 

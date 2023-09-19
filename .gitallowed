@@ -1,1 +1,2 @@
+server/cmd/cookieserver/main.go
 hardcoded/chromeinfra/chromeinfra.go

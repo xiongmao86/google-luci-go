@@ -19,11 +19,11 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/server/auth"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestSession(t *testing.T) {

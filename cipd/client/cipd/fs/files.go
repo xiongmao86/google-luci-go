@@ -23,10 +23,9 @@ import (
 	"sync"
 	"time"
 
+	"go.chromium.org/luci/cipd/common/cipderr"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"go.chromium.org/luci/cipd/common/cipderr"
 )
 
 const (

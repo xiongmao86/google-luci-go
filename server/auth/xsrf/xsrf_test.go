@@ -24,12 +24,12 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/secrets/testsecrets"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestXsrf(t *testing.T) {

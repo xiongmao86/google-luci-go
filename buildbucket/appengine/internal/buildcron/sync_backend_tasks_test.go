@@ -18,13 +18,12 @@ import (
 	"sort"
 	"testing"
 
-	"go.chromium.org/luci/gae/service/datastore"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
 	pb "go.chromium.org/luci/buildbucket/proto"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 func TestTriggerSyncBackendTasks(t *testing.T) {

@@ -17,9 +17,9 @@ package model
 import (
 	"testing"
 
-	"go.chromium.org/luci/deploy/api/modelpb"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/deploy/api/modelpb"
 )
 
 // service name => version name => traffic portion it gets

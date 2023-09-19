@@ -25,10 +25,10 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/luci/logdog/client/butlerlib/streamclient"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/logdog/client/butlerlib/streamclient"
 )
 
 func withTempDir(t *testing.T, fn func(string)) func() {

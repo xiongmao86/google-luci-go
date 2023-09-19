@@ -17,9 +17,9 @@ package protoutil
 import (
 	"testing"
 
-	pb "go.chromium.org/luci/buildbucket/proto"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	pb "go.chromium.org/luci/buildbucket/proto"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

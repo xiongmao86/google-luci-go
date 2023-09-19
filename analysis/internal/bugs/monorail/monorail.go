@@ -24,12 +24,11 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 
+	mpb "go.chromium.org/luci/analysis/internal/bugs/monorail/api_proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
-
-	mpb "go.chromium.org/luci/analysis/internal/bugs/monorail/api_proto"
 )
 
 var testMonorailClientKey = "used in tests only for setting the monorail client test double"

@@ -21,6 +21,8 @@ import (
 	"net/http"
 	"strings"
 
+	"google.golang.org/grpc/credentials"
+
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -33,7 +35,6 @@ import (
 	"go.chromium.org/luci/server/auth/signing"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
-	"google.golang.org/grpc/credentials"
 )
 
 // ModuleName can be used to refer to this module when declaring dependencies.

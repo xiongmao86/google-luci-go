@@ -19,7 +19,6 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
-
 	ds "go.chromium.org/luci/gae/service/datastore"
 )
 

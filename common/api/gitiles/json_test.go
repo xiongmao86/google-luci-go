@@ -20,11 +20,10 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/proto/git"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestTimestamp(t *testing.T) {

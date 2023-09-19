@@ -19,12 +19,11 @@ import (
 	"os"
 	"strings"
 
-	"go.chromium.org/luci/vpython/python"
-	"go.chromium.org/luci/vpython/venv"
-
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/environ"
+	"go.chromium.org/luci/vpython/python"
+	"go.chromium.org/luci/vpython/venv"
 )
 
 // Run sets up a Python VirtualEnv and executes the supplied Options.

@@ -24,10 +24,9 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
-	apipb "go.chromium.org/luci/swarming/proto/api"
-
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/ledcmd"
+	apipb "go.chromium.org/luci/swarming/proto/api"
 )
 
 func editPayloadCmd(opts cmdBaseOptions) *subcommands.Command {

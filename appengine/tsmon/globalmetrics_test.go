@@ -17,12 +17,12 @@ package tsmon
 import (
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestGlobalMetrics(t *testing.T) {

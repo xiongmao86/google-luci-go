@@ -22,7 +22,6 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/data/cmpbin"
-
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
 

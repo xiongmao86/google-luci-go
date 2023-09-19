@@ -30,22 +30,20 @@ import (
 
 	"cloud.google.com/go/storage"
 	"github.com/golang/mock/gomock"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/gcloud/gs"
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/common/testing/prpctest"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/validation"
-	"go.chromium.org/luci/server/auth/authtest"
-
 	"go.chromium.org/luci/config_service/internal/clients"
 	"go.chromium.org/luci/config_service/internal/model"
 	"go.chromium.org/luci/config_service/testutil"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/server/auth/authtest"
 )
 
 type testConsumerServer struct {

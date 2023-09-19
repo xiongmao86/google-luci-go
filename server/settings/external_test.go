@@ -20,11 +20,11 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/logging/memlogger"
-
 	"github.com/smarty/assertions"
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/logging/memlogger"
 )
 
 func TestExternalStorage(t *testing.T) {

@@ -31,24 +31,22 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/julienschmidt/httprouter"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/milo/frontend/ui"
+	"go.chromium.org/luci/milo/internal/model"
+	"go.chromium.org/luci/milo/internal/model/milostatus"
+	"go.chromium.org/luci/milo/internal/projectconfig"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/settings"
 	"go.chromium.org/luci/server/templates"
-
-	"go.chromium.org/luci/milo/frontend/ui"
-	"go.chromium.org/luci/milo/internal/model"
-	"go.chromium.org/luci/milo/internal/model/milostatus"
-	"go.chromium.org/luci/milo/internal/projectconfig"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 var now = time.Date(2019, time.February, 3, 4, 5, 6, 7, time.UTC)

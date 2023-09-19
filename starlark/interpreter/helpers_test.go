@@ -24,10 +24,10 @@ import (
 	"testing"
 	"unicode"
 
-	"go.chromium.org/luci/starlark/builtins"
+	. "github.com/smartystreets/goconvey/convey"
 	"go.starlark.net/starlark"
 
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/starlark/builtins"
 )
 
 // deindent finds first non-empty and non-whitespace line and subtracts its

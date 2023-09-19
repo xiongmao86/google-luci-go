@@ -19,9 +19,9 @@ import (
 	"fmt"
 	"time"
 
-	"go.chromium.org/luci/common/clock"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
 )

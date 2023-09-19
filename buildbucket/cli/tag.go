@@ -17,10 +17,9 @@ package cli
 import (
 	"flag"
 
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/data/strpair"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 	luciflag "go.chromium.org/luci/common/flag"
 )
 

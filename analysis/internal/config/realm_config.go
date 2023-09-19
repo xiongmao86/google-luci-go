@@ -17,10 +17,9 @@ package config
 import (
 	"context"
 
+	configpb "go.chromium.org/luci/analysis/proto/config"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth/realms"
-
-	configpb "go.chromium.org/luci/analysis/proto/config"
 )
 
 // RealmNotExistsErr is returned if no configuration could be found

@@ -17,12 +17,12 @@ package versioning
 import (
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	apiv1pb "go.chromium.org/luci/cv/api/v1"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestStatusV1(t *testing.T) {

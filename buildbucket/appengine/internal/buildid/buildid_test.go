@@ -20,9 +20,9 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/common/data/rand/mathrand"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/data/rand/mathrand"
 )
 
 func TestNewBuildIDs(t *testing.T) {

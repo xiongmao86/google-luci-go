@@ -19,13 +19,12 @@ import (
 	"fmt"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/encoding/prototext"
 
 	"go.chromium.org/luci/common/proto/config"
-	"go.chromium.org/luci/config/validation"
-
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/config/validation"
 )
 
 func TestValidation(t *testing.T) {

@@ -17,11 +17,11 @@ package postaction
 import (
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	apipb "go.chromium.org/luci/cv/api/v1"
 	"go.chromium.org/luci/cv/internal/run"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestIsTriggeringConditionMet(t *testing.T) {

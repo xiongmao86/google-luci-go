@@ -31,12 +31,11 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/logdog/server/collector"
 	"go.chromium.org/luci/logdog/server/collector/coordinator"
 	"go.chromium.org/luci/logdog/server/service"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
 )
 
 var (

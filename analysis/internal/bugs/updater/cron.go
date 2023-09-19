@@ -20,6 +20,13 @@ import (
 	"sync"
 	"time"
 
+	"go.chromium.org/luci/analysis/internal/analysis"
+	"go.chromium.org/luci/analysis/internal/bugs"
+	"go.chromium.org/luci/analysis/internal/bugs/buganizer"
+	"go.chromium.org/luci/analysis/internal/bugs/monorail"
+	"go.chromium.org/luci/analysis/internal/clustering/runs"
+	"go.chromium.org/luci/analysis/internal/config"
+	"go.chromium.org/luci/analysis/internal/config/compiledcfg"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -28,14 +35,6 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
-
-	"go.chromium.org/luci/analysis/internal/analysis"
-	"go.chromium.org/luci/analysis/internal/bugs"
-	"go.chromium.org/luci/analysis/internal/bugs/buganizer"
-	"go.chromium.org/luci/analysis/internal/bugs/monorail"
-	"go.chromium.org/luci/analysis/internal/clustering/runs"
-	"go.chromium.org/luci/analysis/internal/config"
-	"go.chromium.org/luci/analysis/internal/config/compiledcfg"
 )
 
 var (

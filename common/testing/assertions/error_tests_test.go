@@ -18,9 +18,9 @@ import (
 	"errors"
 	"testing"
 
-	multierror "go.chromium.org/luci/common/errors"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	multierror "go.chromium.org/luci/common/errors"
 )
 
 type customError struct{}

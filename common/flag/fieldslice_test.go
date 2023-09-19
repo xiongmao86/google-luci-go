@@ -17,9 +17,8 @@ package flag
 import (
 	"testing"
 
-	"google.golang.org/api/googleapi"
-
 	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/api/googleapi"
 )
 
 func TestFieldSliceFlag(t *testing.T) {

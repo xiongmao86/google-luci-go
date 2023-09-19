@@ -23,6 +23,8 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/memlogger"
 	"go.chromium.org/luci/gae/impl/memory"
@@ -30,8 +32,6 @@ import (
 	notifypb "go.chromium.org/luci/luci_notify/api/config"
 	"go.chromium.org/luci/luci_notify/common"
 	"go.chromium.org/luci/luci_notify/config"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 // fakeTreeStatusClient simulates the behaviour of a real tree status instance,

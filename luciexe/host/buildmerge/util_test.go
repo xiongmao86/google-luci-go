@@ -18,10 +18,10 @@ import (
 	"fmt"
 	"testing"
 
-	"go.chromium.org/luci/logdog/common/types"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/logdog/common/types"
 )
 
 func TestAbsolutize(t *testing.T) {

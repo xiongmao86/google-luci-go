@@ -21,9 +21,8 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	. "go.chromium.org/luci/common/testing/assertions"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/resultdb/internal/testutil"
+	"go.chromium.org/luci/server/span"
 )
 
 func TestRead(t *testing.T) {

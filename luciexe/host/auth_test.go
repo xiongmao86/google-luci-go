@@ -25,6 +25,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/compute/metadata"
+	. "github.com/smartystreets/goconvey/convey"
 	"golang.org/x/oauth2"
 
 	"go.chromium.org/luci/auth"
@@ -34,8 +35,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/lucictx"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 // Use this instead of ShouldStartWith to avoid logging a real token if the

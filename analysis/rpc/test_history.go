@@ -20,10 +20,6 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/resultdb/rdbperms"
-	"go.chromium.org/luci/server/auth/realms"
-	"go.chromium.org/luci/server/span"
 	"golang.org/x/text/unicode/norm"
 
 	"go.chromium.org/luci/analysis/internal/pagination"
@@ -31,7 +27,11 @@ import (
 	"go.chromium.org/luci/analysis/internal/testresults"
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/errors"
 	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
+	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/auth/realms"
+	"go.chromium.org/luci/server/span"
 )
 
 func init() {

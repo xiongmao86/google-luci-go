@@ -19,11 +19,10 @@ import (
 	"net"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/stats"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 type testStatsHandler struct {

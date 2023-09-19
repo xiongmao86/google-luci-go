@@ -23,6 +23,7 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"golang.org/x/oauth2"
 
 	"go.chromium.org/luci/auth"
@@ -30,8 +31,6 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/server/auth/signing"
 	"go.chromium.org/luci/server/auth/signing/signingtest"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestGetRPCTransport(t *testing.T) {

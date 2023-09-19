@@ -22,12 +22,11 @@ import (
 	"github.com/google/tink/go/subtle/random"
 	"google.golang.org/protobuf/proto"
 
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/secrets"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 const (

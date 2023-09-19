@@ -18,15 +18,14 @@ import (
 	"fmt"
 	"testing"
 
-	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	. "github.com/smartystreets/goconvey/convey"
 
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestSubmissionDuringClosedTree(t *testing.T) {

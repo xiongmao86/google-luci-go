@@ -23,14 +23,13 @@ import (
 	"golang.org/x/time/rate"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/luci/analysis/internal/bqutil"
+	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/realms"
-
-	"go.chromium.org/luci/analysis/internal/bqutil"
-	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
-	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
 const (

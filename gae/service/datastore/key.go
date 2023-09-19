@@ -23,6 +23,7 @@ import (
 	"strings"
 
 	"github.com/golang/protobuf/proto"
+
 	pb "go.chromium.org/luci/gae/service/datastore/internal/protos/datastore"
 )
 

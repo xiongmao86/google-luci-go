@@ -24,9 +24,9 @@ import (
 	"sync"
 	"testing"
 
-	"go.chromium.org/luci/common/retry"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/retry"
 )
 
 func httpReqGen(method, url string, body []byte) RequestGen {

@@ -17,12 +17,11 @@ package metrics
 import (
 	"math"
 
+	bbmetrics "go.chromium.org/luci/buildbucket/metrics"
 	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
-
-	bbmetrics "go.chromium.org/luci/buildbucket/metrics"
 )
 
 var (

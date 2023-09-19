@@ -19,7 +19,6 @@ import (
 	"fmt"
 
 	"cloud.google.com/go/spanner"
-	"go.chromium.org/luci/server/span"
 	"google.golang.org/api/iterator"
 	"google.golang.org/protobuf/types/known/durationpb"
 
@@ -27,6 +26,7 @@ import (
 	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
+	"go.chromium.org/luci/server/span"
 )
 
 func statusCalculationDuration(du *durationpb.Duration) int {

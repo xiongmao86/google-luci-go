@@ -19,10 +19,9 @@ import (
 
 	"cloud.google.com/go/spanner"
 
+	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/span"
-
-	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
 )
 
 func purge(ctx context.Context) (int64, error) {

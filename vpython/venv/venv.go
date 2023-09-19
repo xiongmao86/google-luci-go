@@ -28,18 +28,17 @@ import (
 	"github.com/danjacques/gofslock/fslock"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/vpython/api/vpython"
-	"go.chromium.org/luci/vpython/python"
-	"go.chromium.org/luci/vpython/spec"
-	"go.chromium.org/luci/vpython/venv/assets"
-	"go.chromium.org/luci/vpython/wheel"
-
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/vpython/api/vpython"
+	"go.chromium.org/luci/vpython/python"
+	"go.chromium.org/luci/vpython/spec"
+	"go.chromium.org/luci/vpython/venv/assets"
+	"go.chromium.org/luci/vpython/wheel"
 )
 
 // ErrNotComplete is a sentinel error returned by AssertCompleteAndLoad to

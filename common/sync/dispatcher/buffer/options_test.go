@@ -18,9 +18,9 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/common/retry"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/retry"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

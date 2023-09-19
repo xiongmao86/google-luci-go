@@ -28,11 +28,10 @@ import (
 	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/server/quota"
-	"go.chromium.org/luci/server/redisconn"
-
 	"go.chromium.org/luci/server/quota/internal/quotakeys"
 	"go.chromium.org/luci/server/quota/quotapb"
 	_ "go.chromium.org/luci/server/quota/quotatestmonkeypatch"
+	"go.chromium.org/luci/server/redisconn"
 )
 
 var integrationTestApp = quota.Register("ita", &quota.ApplicationOptions{

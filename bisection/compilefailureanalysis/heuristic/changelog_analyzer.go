@@ -22,7 +22,6 @@ import (
 
 	"go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/bisection/util"
-
 	"go.chromium.org/luci/common/logging"
 )
 

@@ -18,10 +18,10 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/gae/service/user"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/service/user"
 )
 
 func TestUser(t *testing.T) {

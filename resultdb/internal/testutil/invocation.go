@@ -15,9 +15,9 @@
 package testutil
 
 import (
-	pb "go.chromium.org/luci/resultdb/proto/v1"
-
 	"google.golang.org/protobuf/types/known/structpb"
+
+	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 func TestProperties() *structpb.Struct {

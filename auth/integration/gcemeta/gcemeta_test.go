@@ -22,10 +22,9 @@ import (
 	"time"
 
 	"cloud.google.com/go/compute/metadata"
+	. "github.com/smartystreets/goconvey/convey"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 type fakeGenerator struct {

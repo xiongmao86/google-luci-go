@@ -20,10 +20,10 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/bisection/util"
 	"go.chromium.org/luci/bisection/util/testutil"
-
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/gae/impl/memory"

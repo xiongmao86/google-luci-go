@@ -23,14 +23,14 @@ import (
 	"os"
 	"sync"
 
-	"go.chromium.org/luci/cipkg/core"
-	luciproto "go.chromium.org/luci/common/proto"
-	"go.chromium.org/luci/common/system/environ"
-
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/anypb"
+
+	"go.chromium.org/luci/cipkg/core"
+	luciproto "go.chromium.org/luci/common/proto"
+	"go.chromium.org/luci/common/system/environ"
 )
 
 // Executor is the type of the Executor for action spec M. When the function is

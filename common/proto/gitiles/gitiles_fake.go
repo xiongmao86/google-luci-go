@@ -18,9 +18,10 @@ import (
 	context "context"
 	"fmt"
 
+	grpc "google.golang.org/grpc"
+
 	"go.chromium.org/luci/common/errors"
 	git "go.chromium.org/luci/common/proto/git"
-	grpc "google.golang.org/grpc"
 )
 
 const defaultPageSize = 100

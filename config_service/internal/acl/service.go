@@ -21,10 +21,9 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/config_service/internal/model"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
-
-	"go.chromium.org/luci/config_service/internal/model"
 )
 
 // CanReadServices checks whether the requester can read the provided services.

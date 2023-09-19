@@ -20,11 +20,8 @@ import (
 
 	"cloud.google.com/go/spanner"
 	"github.com/golang/mock/gomock"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
-
-	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
-	"go.chromium.org/luci/server/span"
-	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/analysis/internal"
 	"go.chromium.org/luci/analysis/internal/resultdb"
@@ -34,10 +31,11 @@ import (
 	"go.chromium.org/luci/analysis/internal/testutil/insert"
 	"go.chromium.org/luci/analysis/pbutil"
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
-
-	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/span"
+	"go.chromium.org/luci/server/tq"
 )
 
 type verdict struct {

@@ -22,8 +22,8 @@ import (
 	"testing"
 
 	"github.com/golang/mock/gomock"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/auth/identity"
 	configpb "go.chromium.org/luci/milo/proto/config"
 	resultpb "go.chromium.org/luci/resultdb/proto/v1"

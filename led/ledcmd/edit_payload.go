@@ -20,10 +20,8 @@ import (
 	"github.com/golang/protobuf/jsonpb"
 
 	"go.chromium.org/luci/common/errors"
-
-	apipb "go.chromium.org/luci/swarming/proto/api"
-
 	"go.chromium.org/luci/led/job"
+	apipb "go.chromium.org/luci/swarming/proto/api"
 )
 
 type EditPayloadOpts struct {

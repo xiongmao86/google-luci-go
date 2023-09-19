@@ -18,7 +18,6 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/postaction"

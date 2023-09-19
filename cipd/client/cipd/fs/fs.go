@@ -28,10 +28,9 @@ import (
 	"sync"
 	"time"
 
+	"go.chromium.org/luci/cipd/client/cipd/internal/retry"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"go.chromium.org/luci/cipd/client/cipd/internal/retry"
 )
 
 // FileSystem abstracts operations that touch single file system subpath.

@@ -23,13 +23,12 @@ import (
 	"sync"
 	"time"
 
-	"go.chromium.org/luci/common/errors"
-
-	"go.chromium.org/luci/gae/impl/prod/constraints"
-	ds "go.chromium.org/luci/gae/service/datastore"
-
 	"cloud.google.com/go/datastore"
 	"google.golang.org/api/iterator"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/impl/prod/constraints"
+	ds "go.chromium.org/luci/gae/service/datastore"
 )
 
 type cloudDatastore struct {

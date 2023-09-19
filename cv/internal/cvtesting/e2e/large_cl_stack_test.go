@@ -17,13 +17,12 @@ package e2e
 import (
 	"testing"
 
-	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	. "github.com/smartystreets/goconvey/convey"
 
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestHandleLargeCLStack(t *testing.T) {

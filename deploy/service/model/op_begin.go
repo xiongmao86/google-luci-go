@@ -26,10 +26,9 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/deploy/api/modelpb"
 	"go.chromium.org/luci/deploy/api/rpcpb"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // defaultActuationTimeout is the default value for `actuation_timeout` in

@@ -39,15 +39,14 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/encryptedcookies"
+	// Register store impl for encryptedcookies module.
+	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/gtm"
 	"go.chromium.org/luci/server/loginsessions"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/secrets"
-
-	// Register store impl for encryptedcookies module.
-	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 )
 
 func main() {

@@ -26,6 +26,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	. "github.com/smartystreets/goconvey/convey"
 	bqapi "google.golang.org/api/bigquery/v2"
 
 	"go.chromium.org/luci/appengine/gaetesting"
@@ -37,8 +38,6 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/filter/featureBreaker"
 	"go.chromium.org/luci/gae/service/taskqueue"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 var testingLog = Log{

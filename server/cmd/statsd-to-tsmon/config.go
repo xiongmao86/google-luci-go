@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
-
 	"go.chromium.org/luci/server/cmd/statsd-to-tsmon/config"
 )
 

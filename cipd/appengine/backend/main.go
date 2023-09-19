@@ -20,6 +20,9 @@ import (
 	"fmt"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/cipd/appengine/impl"
+	"go.chromium.org/luci/cipd/appengine/impl/bootstrap"
+	"go.chromium.org/luci/cipd/appengine/impl/monitoring"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
@@ -27,11 +30,6 @@ import (
 	"go.chromium.org/luci/server/auth/openid"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/router"
-
-	"go.chromium.org/luci/cipd/appengine/impl"
-	"go.chromium.org/luci/cipd/appengine/impl/bootstrap"
-	"go.chromium.org/luci/cipd/appengine/impl/monitoring"
-
 	// Using transactional datastore TQ tasks.
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 )

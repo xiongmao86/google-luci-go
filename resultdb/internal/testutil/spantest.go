@@ -23,17 +23,15 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/spantest"
+	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/span"
-
-	"go.chromium.org/luci/resultdb/internal/spanutil"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 const (

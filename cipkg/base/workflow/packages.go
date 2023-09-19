@@ -23,12 +23,12 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/danjacques/gofslock/fslock"
+
 	"go.chromium.org/luci/cipkg/base/actions"
 	"go.chromium.org/luci/cipkg/core"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/filesystem"
-
-	"github.com/danjacques/gofslock/fslock"
 )
 
 // blocker is used by fslock for waiting lock.

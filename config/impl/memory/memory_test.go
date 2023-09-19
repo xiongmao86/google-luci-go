@@ -18,10 +18,10 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestMemoryImpl(t *testing.T) {

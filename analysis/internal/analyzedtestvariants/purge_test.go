@@ -19,14 +19,13 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
-	"go.chromium.org/luci/common/clock"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/analysis/internal"
 	"go.chromium.org/luci/analysis/internal/testutil"
 	"go.chromium.org/luci/analysis/internal/testutil/insert"
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/clock"
 )
 
 func TestPurge(t *testing.T) {

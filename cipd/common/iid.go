@@ -19,9 +19,8 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"go.chromium.org/luci/common/errors"
-
 	api "go.chromium.org/luci/cipd/api/cipd/v1"
+	"go.chromium.org/luci/common/errors"
 )
 
 // HashAlgoValidation is passed to ValidateObjectRef.

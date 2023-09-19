@@ -21,11 +21,10 @@ import (
 	"strings"
 	"time"
 
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 // BuilderKind is the kind of the Builder entity.
