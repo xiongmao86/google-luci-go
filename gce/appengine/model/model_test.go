@@ -20,7 +20,7 @@ import (
 
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-	"google.golang.org/api/compute/v1"
+	"google.golang.org/api/compute/v0.alpha"
 	"google.golang.org/protobuf/testing/protocmp"
 
 	"go.chromium.org/luci/gce/api/config/v1"
