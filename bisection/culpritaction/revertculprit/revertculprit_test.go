@@ -102,6 +102,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_UnderVerification,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -153,6 +154,7 @@ func TestRevertCulprit(t *testing.T) {
 					Project: "chromium/src",
 					Id:      "12ab34cd56ef",
 				},
+				AnalysisType: pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, nthsectionSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -205,6 +207,7 @@ func TestRevertCulprit(t *testing.T) {
 					Id:      "12ab34cd56ef",
 				},
 				VerificationStatus: model.SuspectVerificationStatus_VerificationError,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, nthsectionSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -264,6 +267,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -317,6 +321,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -410,6 +415,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -510,6 +516,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -616,6 +623,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -709,6 +717,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -802,6 +811,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -914,6 +924,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -1009,6 +1020,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -1123,6 +1135,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -1237,6 +1250,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -1362,6 +1376,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -1461,6 +1476,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -1565,6 +1581,7 @@ func TestRevertCulprit(t *testing.T) {
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -1731,6 +1748,7 @@ No-Try: true`, analysisURL, buildURL, bugURL),
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -1813,7 +1831,8 @@ No-Try: true`, analysisURL, buildURL, bugURL),
 					Project: "chromium/src",
 					Id:      "12ab34cd56ef",
 				},
-				ReviewUrl: "https://test-review.googlesource.com/c/chromium/test/+/876543",
+				ReviewUrl:    "https://test-review.googlesource.com/c/chromium/test/+/876543",
+				AnalysisType: pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, suspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
@@ -1916,6 +1935,7 @@ No-Try: true`, analysisURL, buildURL, bugURL),
 				},
 				ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 				VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+				AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 			}
 			So(datastore.Put(ctx, suspect), ShouldBeNil)
 			datastore.GetTestable(ctx).CatchupIndexes()
