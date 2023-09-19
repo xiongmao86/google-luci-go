@@ -16,6 +16,24 @@
       "message": "Can I be added too?",
       "revId": "712c909488a3f7a3a14e68d38f5fcac246fa191c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bc1bd3_fca0a8eb",
+        "filename": "cv/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-19T00:45:45Z",
+      "side": 1,
+      "message": "oops. forgot to upload the new patchset.",
+      "parentUuid": "c700191e_7e1580b8",
+      "revId": "712c909488a3f7a3a14e68d38f5fcac246fa191c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
