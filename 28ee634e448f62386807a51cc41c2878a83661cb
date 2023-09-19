@@ -109,6 +109,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "238f2aea_4581ddb0",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-19T01:20:27Z",
+      "side": 1,
+      "message": "Moved the call inside side effect. Looking at the other code flows, this seems to be how other tq notifications are added too so I guess, in the future, this side effect would be updated to notify QM instead of directly calling credit.\n\nNot using a tnxdefer since it suppresses the error and I feel this impl with adding transient tag for error is slightly better.",
+      "parentUuid": "d837db2b_ae05fa5c",
+      "revId": "28ee634e448f62386807a51cc41c2878a83661cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "11bba59f_872b8328",
         "filename": "cv/internal/run/impl/handler/common.go",
         "patchSetId": 30
