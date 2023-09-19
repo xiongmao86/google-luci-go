@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c700191e_7e1580b8",
+        "filename": "cv/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-19T00:09:01Z",
+      "side": 1,
+      "message": "Can I be added too?",
+      "revId": "712c909488a3f7a3a14e68d38f5fcac246fa191c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
