@@ -16,6 +16,23 @@
       "message": "Is this necessary? In many cases it breaks good logical grouping of imports. See e.g. at Buildbucket code like buildbucket/appengine/internal/search/query.go The intention was to group buildbucket imports separately, and IMO it was beneficial for code readability. Now all these imports are mixed together with other luci-go imports.",
       "revId": "b3474870ba765a37530aad0834be3807e4e469a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5fd38a_f3b47c8b",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-19T20:06:41Z",
+      "side": 1,
+      "message": "yes; this is a good example.\n\nI suppose we could create custom groupings for `common`, `gae`, `server` - I\u0027m guessing that these may be good enough to give us the effect of putting the application code in its own block, rather than mixing it into the rest of the luci-go imports.",
+      "revId": "b3474870ba765a37530aad0834be3807e4e469a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
