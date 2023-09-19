@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef682590_b665d304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-19T01:17:43Z",
+      "side": 1,
+      "message": "Seems like `prjcfg.GetConfigGroup` call is making e2e test time out. Not sure why.",
+      "revId": "2489e418c400497761cbdbab3c1c81c54df3fd36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
