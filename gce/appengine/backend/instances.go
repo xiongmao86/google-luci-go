@@ -25,7 +25,7 @@ import (
 	"github.com/golang/protobuf/proto"
 	"github.com/google/uuid"
 
-	"google.golang.org/api/compute/v1"
+	compute "google.golang.org/api/compute/v0.alpha"
 	"google.golang.org/api/googleapi"
 
 	"go.chromium.org/luci/appengine/tq"
