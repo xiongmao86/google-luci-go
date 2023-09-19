@@ -21,12 +21,11 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
-
 	"go.chromium.org/luci/server/cmd/statsd-to-tsmon/config"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestEndToEnd(t *testing.T) {

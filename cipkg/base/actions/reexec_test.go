@@ -19,13 +19,13 @@ import (
 	"errors"
 	"testing"
 
-	"go.chromium.org/luci/cipkg/core"
-	"go.chromium.org/luci/common/system/environ"
-
 	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
+
+	"go.chromium.org/luci/cipkg/core"
+	"go.chromium.org/luci/common/system/environ"
 )
 
 func TestSetExecutor(t *testing.T) {

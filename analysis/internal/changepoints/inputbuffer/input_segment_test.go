@@ -18,10 +18,10 @@ import (
 	"testing"
 	"time"
 
-	cpb "go.chromium.org/luci/analysis/internal/changepoints/proto"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	. "github.com/smartystreets/goconvey/convey"
+	cpb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

@@ -22,11 +22,10 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+	. "github.com/smartystreets/goconvey/convey"
 	durpb "google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/resultdb/internal/artifacts"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
@@ -34,8 +33,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/server/span"
 )
 
 // makeTestResultsWithVariants creates test results with a number of passing/failing variants.

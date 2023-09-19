@@ -19,12 +19,11 @@ import (
 	"strings"
 	"testing"
 
-	gaememory "go.chromium.org/luci/gae/impl/memory"
-	"go.chromium.org/luci/gae/service/datastore"
+	. "github.com/smartystreets/goconvey/convey"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
-
-	. "github.com/smartystreets/goconvey/convey"
+	gaememory "go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 func TestComputeHash(t *testing.T) {

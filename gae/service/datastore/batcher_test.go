@@ -21,9 +21,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"go.chromium.org/luci/gae/service/info"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/gae/service/info"
 )
 
 type counterFilter struct {

@@ -15,10 +15,10 @@
 package config
 
 import (
-	"go.chromium.org/luci/common/errors"
 	"google.golang.org/protobuf/encoding/prototext"
 
 	configpb "go.chromium.org/luci/analysis/proto/config"
+	"go.chromium.org/luci/common/errors"
 )
 
 var sampleConfigStr = `

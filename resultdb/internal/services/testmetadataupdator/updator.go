@@ -22,6 +22,9 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+	"golang.org/x/sync/errgroup"
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/mask"
 	"go.chromium.org/luci/resultdb/internal/invocations"
@@ -32,8 +35,6 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/span"
-	"golang.org/x/sync/errgroup"
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 )
 
 // Expiration time of a test metadata.

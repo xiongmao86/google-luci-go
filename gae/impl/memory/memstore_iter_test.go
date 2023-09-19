@@ -18,11 +18,10 @@ import (
 	"bytes"
 	"testing"
 
-	"go.chromium.org/luci/gae/service/datastore"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/common/data/cmpbin"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 func mkNum(n int64) []byte {

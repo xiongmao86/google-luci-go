@@ -20,9 +20,9 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/luci/common/flag/stringmapflag"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/flag/stringmapflag"
 )
 
 func TestConvertPyToGoArchiveCMDArgs(t *testing.T) {

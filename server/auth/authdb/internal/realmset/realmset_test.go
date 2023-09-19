@@ -19,11 +19,11 @@ import (
 	"sort"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/server/auth/authdb/internal/graph"
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/auth/service/protocol"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 var (

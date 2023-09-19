@@ -22,6 +22,7 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/clock/clockflag"
 	. "go.chromium.org/luci/common/testing/assertions"
 )

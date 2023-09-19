@@ -19,14 +19,13 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/common/clock/testclock"
-	"go.chromium.org/luci/gae/impl/memory"
-	"go.chromium.org/luci/gae/service/datastore"
+	. "github.com/smartystreets/goconvey/convey"
 
+	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/deploy/api/modelpb"
 	"go.chromium.org/luci/deploy/api/rpcpb"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 func TestRoundTrip(t *testing.T) {

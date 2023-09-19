@@ -21,6 +21,14 @@ import (
 	"io"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildcron"
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildercron"
+	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
+	"go.chromium.org/luci/buildbucket/appengine/rpc"
+	"go.chromium.org/luci/buildbucket/appengine/tasks"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -41,18 +49,8 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/tq"
-
 	// Enable datastore transactional tasks support.
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
-
-	"go.chromium.org/luci/buildbucket/appengine/internal/buildcron"
-	"go.chromium.org/luci/buildbucket/appengine/internal/buildercron"
-	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
-	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
-	"go.chromium.org/luci/buildbucket/appengine/rpc"
-	"go.chromium.org/luci/buildbucket/appengine/tasks"
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 var cacheEnabled = stringset.NewFromSlice("Project", "BuildStatus")

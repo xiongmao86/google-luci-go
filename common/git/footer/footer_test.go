@@ -18,9 +18,9 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/luci/common/data/strpair"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/data/strpair"
 )
 
 func TestNormalizeKey(t *testing.T) {

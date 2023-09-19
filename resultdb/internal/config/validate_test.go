@@ -19,12 +19,11 @@ import (
 	"os"
 	"testing"
 
-	"go.chromium.org/luci/config/validation"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/encoding/prototext"
 
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
-
+	"go.chromium.org/luci/config/validation"
 	configpb "go.chromium.org/luci/resultdb/proto/config"
 )
 

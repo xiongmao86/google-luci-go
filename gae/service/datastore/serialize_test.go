@@ -20,11 +20,11 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/common/data/cmpbin"
-	"go.chromium.org/luci/gae/service/blobstore"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/data/cmpbin"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/service/blobstore"
 )
 
 func init() {

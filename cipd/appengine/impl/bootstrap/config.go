@@ -18,14 +18,13 @@ import (
 	"context"
 	"strings"
 
+	api "go.chromium.org/luci/cipd/api/config/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	api "go.chromium.org/luci/cipd/api/config/v1"
 )
 
 var cachedCfg = cfgcache.Register(&cfgcache.Entry{

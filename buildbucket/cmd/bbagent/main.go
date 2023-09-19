@@ -27,6 +27,8 @@ import (
 	"flag"
 	"fmt"
 	"log"
+	"net/http"
+	_ "net/http/pprof"
 	"os"
 	"os/exec"
 	"path"
@@ -36,9 +38,6 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
-
-	"net/http"
-	_ "net/http/pprof"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/google/uuid"

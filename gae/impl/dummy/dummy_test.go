@@ -19,6 +19,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+
 	dsS "go.chromium.org/luci/gae/service/datastore"
 	infoS "go.chromium.org/luci/gae/service/info"
 	mailS "go.chromium.org/luci/gae/service/mail"

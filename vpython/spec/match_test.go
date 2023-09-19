@@ -19,9 +19,9 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/luci/vpython/api/vpython"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/vpython/api/vpython"
 )
 
 func mkTag(python, abi, platform string) *vpython.PEP425Tag {

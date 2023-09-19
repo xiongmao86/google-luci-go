@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"go.chromium.org/luci/bisection/model"
+	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/util"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
@@ -33,8 +34,6 @@ import (
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	pb "go.chromium.org/luci/bisection/proto/v1"
 )
 
 var (

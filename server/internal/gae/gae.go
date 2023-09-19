@@ -50,7 +50,6 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
-
 	remotepb "go.chromium.org/luci/server/internal/gae/remote_api"
 )
 

@@ -22,9 +22,9 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/common/system/environ"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/system/environ"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

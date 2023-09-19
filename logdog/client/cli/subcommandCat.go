@@ -22,6 +22,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/golang/protobuf/proto"
+	"github.com/maruel/subcommands"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/flag/flagenum"
 	log "go.chromium.org/luci/common/logging"
@@ -31,9 +34,6 @@ import (
 	"go.chromium.org/luci/logdog/common/renderer"
 	"go.chromium.org/luci/logdog/common/types"
 	annopb "go.chromium.org/luci/luciexe/legacy/annotee/proto"
-
-	"github.com/golang/protobuf/proto"
-	"github.com/maruel/subcommands"
 )
 
 type timestampsFlag string

@@ -40,7 +40,6 @@ import (
 	"time"
 
 	"cloud.google.com/go/compute/metadata"
-
 	"golang.org/x/oauth2"
 	"google.golang.org/grpc/credentials"
 

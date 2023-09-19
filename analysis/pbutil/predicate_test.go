@@ -20,11 +20,11 @@ import (
 	"testing"
 	"time"
 
-	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
-	pb "go.chromium.org/luci/analysis/proto/v1"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	. "github.com/smartystreets/goconvey/convey"
+	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
 )

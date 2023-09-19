@@ -36,7 +36,6 @@ import (
 	ds "go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth/signing"
 	"go.chromium.org/luci/server/auth/signing/signingtest"
-
 	tokenserver "go.chromium.org/luci/tokenserver/api"
 	admin "go.chromium.org/luci/tokenserver/api/admin/v1"
 	minter "go.chromium.org/luci/tokenserver/api/minter/v1"

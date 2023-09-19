@@ -15,9 +15,8 @@
 package metadata
 
 import (
-	"go.chromium.org/luci/common/data/stringset"
-
 	api "go.chromium.org/luci/cipd/api/cipd/v1"
+	"go.chromium.org/luci/common/data/stringset"
 )
 
 // GetACLs returns ACLs in the metadata as a map: role -> set of principals.

@@ -30,16 +30,16 @@ import (
 	"sync"
 	"testing"
 
-	legacy_config "go.chromium.org/luci/common/api/luci_config/config/v1"
-	"go.chromium.org/luci/common/proto"
-	"go.chromium.org/luci/common/proto/config"
-	configpb "go.chromium.org/luci/config_service/proto"
+	"github.com/golang/mock/gomock"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/golang/mock/gomock"
-	. "github.com/smartystreets/goconvey/convey"
+	legacy_config "go.chromium.org/luci/common/api/luci_config/config/v1"
+	"go.chromium.org/luci/common/proto"
+	"go.chromium.org/luci/common/proto/config"
 	. "go.chromium.org/luci/common/testing/assertions"
+	configpb "go.chromium.org/luci/config_service/proto"
 )
 
 func TestConfigSet(t *testing.T) {

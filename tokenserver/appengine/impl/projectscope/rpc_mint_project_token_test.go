@@ -19,6 +19,7 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"go.opentelemetry.io/otel/trace"
 
 	"go.chromium.org/luci/appengine/gaetesting"
@@ -31,8 +32,6 @@ import (
 	"go.chromium.org/luci/server/auth/signing/signingtest"
 	"go.chromium.org/luci/tokenserver/api/minter/v1"
 	"go.chromium.org/luci/tokenserver/appengine/impl/utils/projectidentity"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 var (

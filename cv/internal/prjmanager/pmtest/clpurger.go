@@ -15,9 +15,8 @@
 package pmtest
 
 import (
-	"go.chromium.org/luci/server/tq/tqtesting"
-
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/server/tq/tqtesting"
 )
 
 // PurgingCLs returns IDs of CLs are scheduled to be purged for the project.

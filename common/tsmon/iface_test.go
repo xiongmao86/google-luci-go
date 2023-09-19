@@ -20,9 +20,9 @@ import (
 	"os"
 	"testing"
 
-	"go.chromium.org/luci/common/tsmon/target"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/tsmon/target"
 )
 
 // newTestingFlags returns new Flags that are appropriate for testing. These

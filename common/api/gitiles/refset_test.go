@@ -21,6 +21,7 @@ import (
 
 	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto"
 	"go.chromium.org/luci/common/proto/gitiles"

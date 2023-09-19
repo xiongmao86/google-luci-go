@@ -17,9 +17,8 @@ package base
 import (
 	"testing"
 
-	"google.golang.org/protobuf/proto"
-
 	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/protobuf/proto"
 
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 )

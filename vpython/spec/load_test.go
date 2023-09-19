@@ -21,13 +21,12 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/golang/protobuf/proto"
+	. "github.com/smartystreets/goconvey/convey"
+
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/common/testing/testfs"
 	"go.chromium.org/luci/vpython/api/vpython"
-
-	"github.com/golang/protobuf/proto"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestLoadForScript(t *testing.T) {

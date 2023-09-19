@@ -18,6 +18,9 @@ import (
 	"context"
 	"fmt"
 
+	"go.chromium.org/luci/analysis/internal/clustering/rules"
+	"go.chromium.org/luci/analysis/internal/config"
+	"go.chromium.org/luci/analysis/internal/ingestion/control"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
@@ -25,10 +28,6 @@ import (
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/server/span"
-
-	"go.chromium.org/luci/analysis/internal/clustering/rules"
-	"go.chromium.org/luci/analysis/internal/config"
-	"go.chromium.org/luci/analysis/internal/ingestion/control"
 )
 
 var (

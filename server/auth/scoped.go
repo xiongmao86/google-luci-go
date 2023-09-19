@@ -33,7 +33,6 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth/internal/tracing"
-
 	"go.chromium.org/luci/tokenserver/api/minter/v1"
 )
 

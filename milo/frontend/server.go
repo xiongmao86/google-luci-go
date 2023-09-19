@@ -19,6 +19,8 @@ import (
 	"net/http"
 	"time"
 
+	"google.golang.org/grpc/codes"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"
 	configpb "go.chromium.org/luci/milo/proto/config"
@@ -28,7 +30,6 @@ import (
 	"go.chromium.org/luci/server/middleware"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
-	"google.golang.org/grpc/codes"
 )
 
 // HTTPService is the Milo frontend service that serves multiple HTTP endpoints.

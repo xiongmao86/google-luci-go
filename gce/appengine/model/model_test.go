@@ -18,18 +18,17 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/gae/impl/memory"
-	"go.chromium.org/luci/gae/service/datastore"
-	"google.golang.org/api/compute/v1"
-	"google.golang.org/protobuf/testing/protocmp"
-
-	"go.chromium.org/luci/gce/api/config/v1"
-	"go.chromium.org/luci/gce/api/projects/v1"
-
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/api/compute/v1"
+	"google.golang.org/protobuf/testing/protocmp"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/gce/api/config/v1"
+	"go.chromium.org/luci/gce/api/projects/v1"
 )
 
 func TestConfig(t *testing.T) {

@@ -27,7 +27,6 @@ import (
 	"syscall"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/common/system/filesystem"
 	"go.chromium.org/luci/common/system/port"
 )

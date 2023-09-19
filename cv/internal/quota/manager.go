@@ -20,6 +20,8 @@ import (
 	"strings"
 	"sync"
 
+	"google.golang.org/protobuf/types/known/durationpb"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
@@ -27,7 +29,6 @@ import (
 	"go.chromium.org/luci/server/auth"
 	srvquota "go.chromium.org/luci/server/quota"
 	"go.chromium.org/luci/server/quota/quotapb"
-	"google.golang.org/protobuf/types/known/durationpb"
 )
 
 var qinit sync.Once

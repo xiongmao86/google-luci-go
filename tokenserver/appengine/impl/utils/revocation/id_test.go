@@ -18,9 +18,9 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/gae/impl/memory"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/gae/impl/memory"
 )
 
 func TestGenerateTokenID(t *testing.T) {

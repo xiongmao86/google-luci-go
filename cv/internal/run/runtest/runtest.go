@@ -20,19 +20,17 @@ import (
 	"sort"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/server/tq/tqtesting"
-
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/server/tq/tqtesting"
 )
 
 // Runs returns list of runs from tasks for Run Manager.

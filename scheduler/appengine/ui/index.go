@@ -17,10 +17,9 @@ package ui
 import (
 	"fmt"
 
+	"go.chromium.org/luci/scheduler/appengine/presentation"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
-
-	"go.chromium.org/luci/scheduler/appengine/presentation"
 )
 
 func indexPage(c *router.Context) {

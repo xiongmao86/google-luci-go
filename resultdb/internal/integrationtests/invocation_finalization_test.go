@@ -19,12 +19,11 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/server/tq"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/server/tq"
 )
 
 func TestInvocationFinalization(t *testing.T) {

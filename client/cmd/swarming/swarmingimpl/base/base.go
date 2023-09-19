@@ -38,7 +38,6 @@ import (
 	"go.chromium.org/luci/common/lhttp"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/signals"
-
 	"go.chromium.org/luci/swarming/client/swarming"
 )
 

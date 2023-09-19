@@ -30,13 +30,12 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/luci/common/data/stringset"
-	"go.chromium.org/luci/common/data/text/color"
-	"go.chromium.org/luci/common/data/text/indented"
-
 	bb "go.chromium.org/luci/buildbucket"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
+	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/data/text/color"
+	"go.chromium.org/luci/common/data/text/indented"
 )
 
 var (

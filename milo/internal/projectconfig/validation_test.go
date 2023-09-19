@@ -17,13 +17,12 @@ package projectconfig
 import (
 	"testing"
 
-	"go.chromium.org/luci/gae/service/datastore"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/appengine/gaetesting"
-	"go.chromium.org/luci/config/validation"
-
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 func TestValidation(t *testing.T) {

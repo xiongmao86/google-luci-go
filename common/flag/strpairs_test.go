@@ -18,9 +18,9 @@ import (
 	"flag"
 	"testing"
 
-	"go.chromium.org/luci/common/data/strpair"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/data/strpair"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

@@ -19,10 +19,10 @@ import (
 	"math"
 	"testing"
 
-	"go.chromium.org/luci/config/validation"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/config/validation"
 )
 
 func TestDuration(t *testing.T) {

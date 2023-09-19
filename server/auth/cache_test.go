@@ -20,13 +20,13 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/caching/cachingtest"
 	"go.chromium.org/luci/server/caching/layered"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 var testCache = newTokenCache(tokenCacheConfig{

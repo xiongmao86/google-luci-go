@@ -17,16 +17,15 @@ package requirement
 import (
 	"testing"
 
-	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	. "github.com/smartystreets/goconvey/convey"
 
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestLocationFilterMatch(t *testing.T) {

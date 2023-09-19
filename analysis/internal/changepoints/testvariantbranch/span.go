@@ -18,6 +18,7 @@ import (
 	"context"
 
 	"cloud.google.com/go/spanner"
+
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/common/errors"

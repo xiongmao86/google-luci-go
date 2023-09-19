@@ -18,9 +18,9 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/gae/service/module"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/gae/service/module"
 )
 
 func TestModule(t *testing.T) {

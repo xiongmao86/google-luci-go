@@ -22,9 +22,9 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/luci/cipd/client/cipd/fs"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/cipd/client/cipd/fs"
 )
 
 func TestLoadPackageDef(t *testing.T) {

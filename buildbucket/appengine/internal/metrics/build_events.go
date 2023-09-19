@@ -17,10 +17,9 @@ package metrics
 import (
 	"context"
 
-	"go.chromium.org/luci/common/data/strpair"
-
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/data/strpair"
 )
 
 // BuildCreated updates metrics for a build creation event.

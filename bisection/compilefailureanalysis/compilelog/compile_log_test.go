@@ -21,12 +21,12 @@ import (
 
 	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
-	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/gae/impl/memory"
 
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/logdog"
 	"go.chromium.org/luci/bisection/model"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/gae/impl/memory"
 )
 
 func TestGetCompileLogs(t *testing.T) {

@@ -18,15 +18,13 @@ import (
 	"os"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"go.starlark.net/starlark"
-
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/descriptorpb"
 
 	"go.chromium.org/luci/common/proto/textpb"
 	"go.chromium.org/luci/starlark/starlarkproto"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 // testMessageType represents testproto.Msg from misc/support/test.proto as

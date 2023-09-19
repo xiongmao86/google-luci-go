@@ -17,13 +17,12 @@ package execute
 import (
 	"testing"
 
-	bbpb "go.chromium.org/luci/buildbucket/proto"
+	. "github.com/smartystreets/goconvey/convey"
 
+	bbpb "go.chromium.org/luci/buildbucket/proto"
+	. "go.chromium.org/luci/common/testing/assertions"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/tryjob"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestComposeReason(t *testing.T) {

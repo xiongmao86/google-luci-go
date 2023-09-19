@@ -18,7 +18,6 @@ import (
 	"fmt"
 
 	bbutil "go.chromium.org/luci/buildbucket/protoutil"
-
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )

@@ -21,7 +21,6 @@ import (
 	"strings"
 
 	"github.com/maruel/subcommands"
-
 	"google.golang.org/protobuf/encoding/prototext"
 
 	"go.chromium.org/luci/auth"
@@ -33,7 +32,6 @@ import (
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/sync/parallel"
 	lucivalidation "go.chromium.org/luci/config/validation"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/configs/validation"

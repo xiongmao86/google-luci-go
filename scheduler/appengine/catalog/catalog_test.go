@@ -20,13 +20,14 @@ import (
 	"testing"
 
 	"github.com/golang/protobuf/proto"
-
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/api/pubsub/v1"
 
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
@@ -36,13 +37,9 @@ import (
 	"go.chromium.org/luci/config/impl/resolving"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/config/vars"
-
 	"go.chromium.org/luci/scheduler/appengine/internal"
 	"go.chromium.org/luci/scheduler/appengine/messages"
 	"go.chromium.org/luci/scheduler/appengine/task"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestRegisterTaskManagerAndFriends(t *testing.T) {

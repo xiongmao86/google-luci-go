@@ -21,13 +21,12 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/server/span"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/analysis/internal/clustering"
 	"go.chromium.org/luci/analysis/internal/testutil"
-
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/server/span"
 )
 
 func TestSpanner(t *testing.T) {

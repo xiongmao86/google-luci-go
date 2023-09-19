@@ -17,9 +17,9 @@ package frontend
 import (
 	"testing"
 
-	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func TestPrepareGetBuildRequest(t *testing.T) {

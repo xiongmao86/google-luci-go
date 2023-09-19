@@ -20,9 +20,8 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/grpc/appstatus"
-
 	paginationpb "go.chromium.org/luci/analysis/internal/pagination/proto"
+	"go.chromium.org/luci/grpc/appstatus"
 )
 
 // ParseToken extracts a string slice position from the given page token.

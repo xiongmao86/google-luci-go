@@ -18,9 +18,9 @@ import (
 	"encoding/hex"
 	"testing"
 
-	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

@@ -20,11 +20,10 @@ import (
 	"fmt"
 	"strings"
 
-	"go.chromium.org/luci/server/auth"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/server/auth"
 )
 
 // ErrUserLimitReached indicates a given operation failed because the user's

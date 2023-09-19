@@ -23,17 +23,16 @@ import (
 	"time"
 
 	"github.com/jordan-wright/email"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/data/rand/mathrand"
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/mailer/api/mailer"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/caching/cachingtest"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestMailer(t *testing.T) {

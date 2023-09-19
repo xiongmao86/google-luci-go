@@ -21,7 +21,6 @@ import (
 	"testing"
 
 	"github.com/luci/gtreap"
-
 	. "github.com/smartystreets/goconvey/convey"
 )
 

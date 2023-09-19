@@ -30,12 +30,11 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/caching"
-
 	"go.chromium.org/luci/milo/frontend/ui"
 	"go.chromium.org/luci/milo/internal/projectconfig"
 	"go.chromium.org/luci/milo/internal/utils"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/caching"
 )
 
 // builderPageBuildFields is a field mask used by builder page in build search

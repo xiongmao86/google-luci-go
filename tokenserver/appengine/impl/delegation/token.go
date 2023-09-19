@@ -22,7 +22,6 @@ import (
 
 	"go.chromium.org/luci/server/auth/delegation/messages"
 	"go.chromium.org/luci/server/auth/signing"
-
 	"go.chromium.org/luci/tokenserver/appengine/impl/utils/tokensigning"
 )
 

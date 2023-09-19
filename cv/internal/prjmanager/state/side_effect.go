@@ -19,7 +19,6 @@ import (
 	"fmt"
 
 	"go.chromium.org/luci/common/sync/parallel"
-
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
 	"go.chromium.org/luci/cv/internal/prjmanager/clpurger"

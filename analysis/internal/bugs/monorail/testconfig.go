@@ -19,7 +19,6 @@ import (
 
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
 	mpb "go.chromium.org/luci/analysis/internal/bugs/monorail/api_proto"
-
 	configpb "go.chromium.org/luci/analysis/proto/config"
 )
 

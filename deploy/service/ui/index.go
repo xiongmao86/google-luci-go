@@ -15,10 +15,9 @@
 package ui
 
 import (
+	"go.chromium.org/luci/deploy/api/rpcpb"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
-
-	"go.chromium.org/luci/deploy/api/rpcpb"
 )
 
 // indexPage renders the index page.

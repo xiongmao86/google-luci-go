@@ -18,16 +18,7 @@
 package main
 
 import (
-	// Ensure registration of validation rules.
-	// NOTE: this must go before anything that depends on validation globals,
-	// e.g. cfgcache.Register in srvcfg files in allowlistcfg/ or oauthcfg/.
-	"go.chromium.org/luci/auth_service/internal/configs/validation"
-
 	"context"
-
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/cron"
-	"go.chromium.org/luci/server/module"
 
 	"go.chromium.org/luci/auth_service/impl"
 	"go.chromium.org/luci/auth_service/impl/model"
@@ -35,6 +26,13 @@ import (
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/oauthcfg"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/permissionscfg"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/securitycfg"
+	// Ensure registration of validation rules.
+	// NOTE: this must go before anything that depends on validation globals,
+	// e.g. cfgcache.Register in srvcfg files in allowlistcfg/ or oauthcfg/.
+	"go.chromium.org/luci/auth_service/internal/configs/validation"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/module"
 )
 
 func main() {

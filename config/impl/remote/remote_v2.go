@@ -28,12 +28,11 @@ import (
 	"google.golang.org/grpc/encoding/gzip"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/config"
 	pb "go.chromium.org/luci/config_service/proto"
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/auth"
-
-	"go.chromium.org/luci/config"
 )
 
 // retryPolicy is the default grpc retry policy for this Luci-config client.

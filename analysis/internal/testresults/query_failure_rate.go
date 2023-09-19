@@ -20,13 +20,13 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
-	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/server/span"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/server/span"
 )
 
 const (

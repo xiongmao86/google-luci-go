@@ -21,9 +21,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/common/data/stringset"
-
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/data/stringset"
 )
 
 // Search searches for builds continuously, sending findings to `buildC`

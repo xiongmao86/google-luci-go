@@ -19,6 +19,8 @@ import (
 	"context"
 	"fmt"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/lucianalysis"
@@ -41,8 +43,6 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/tq"
-	"google.golang.org/protobuf/proto"
-
 	// Add support for datastore transactions in TQ.
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 )

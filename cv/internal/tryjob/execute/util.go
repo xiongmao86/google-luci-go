@@ -21,7 +21,6 @@ import (
 	"strings"
 
 	bbutil "go.chromium.org/luci/buildbucket/protoutil"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )

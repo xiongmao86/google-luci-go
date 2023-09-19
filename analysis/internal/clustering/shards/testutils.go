@@ -22,7 +22,6 @@ import (
 
 	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/analysis/internal/testutil"
-
 	"go.chromium.org/luci/server/span"
 )
 

@@ -24,7 +24,6 @@ import (
 	"time"
 
 	"go.chromium.org/luci/bisection/util"
-
 	"go.chromium.org/luci/common/errors"
 )
 

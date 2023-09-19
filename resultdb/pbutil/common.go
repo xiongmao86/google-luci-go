@@ -23,13 +23,13 @@ import (
 	"time"
 
 	structpb "github.com/golang/protobuf/ptypes/struct"
-	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
+	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 const MaxSizeProperties = 4 * 1024

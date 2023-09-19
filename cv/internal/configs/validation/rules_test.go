@@ -18,9 +18,9 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/config/validation"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/config/validation"
 )
 
 func TestValidationRules(t *testing.T) {

@@ -17,9 +17,9 @@ package footer
 import (
 	"testing"
 
-	"go.chromium.org/luci/common/data/strpair"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/data/strpair"
 )
 
 func TestParseLegacyMetadata(t *testing.T) {

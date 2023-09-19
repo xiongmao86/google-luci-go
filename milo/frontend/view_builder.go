@@ -18,11 +18,10 @@ import (
 	"fmt"
 	"net/http"
 
-	"go.chromium.org/luci/milo/internal/buildsource/buildbucket"
-
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	bbv1 "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/milo/internal/buildsource/buildbucket"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 )

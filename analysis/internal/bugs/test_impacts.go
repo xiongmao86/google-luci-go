@@ -16,6 +16,7 @@ package bugs
 
 import (
 	"github.com/golang/protobuf/proto"
+
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
 	configpb "go.chromium.org/luci/analysis/proto/config"
 )

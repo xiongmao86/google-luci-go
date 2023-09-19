@@ -22,7 +22,6 @@ import (
 
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging/memlogger"
-
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

@@ -17,10 +17,10 @@ package actions
 import (
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/cipkg/core"
 	"go.chromium.org/luci/cipkg/internal/testutils"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestProcessCommand(t *testing.T) {

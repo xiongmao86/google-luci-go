@@ -17,7 +17,6 @@ package nestedflagset
 import (
 	"flag"
 	"fmt"
-
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"

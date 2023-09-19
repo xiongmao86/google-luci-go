@@ -19,9 +19,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"go.chromium.org/luci/server/router"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/server/router"
 )
 
 func TestGetAuthState(t *testing.T) {

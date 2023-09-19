@@ -19,18 +19,16 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/durationpb"
-
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/analysis/internal"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	"go.chromium.org/luci/analysis/internal/testutil"
 	"go.chromium.org/luci/analysis/internal/testutil/insert"
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/server/span"
 )
 
 func TestComputeTestVariantStatusFromVerdicts(t *testing.T) {

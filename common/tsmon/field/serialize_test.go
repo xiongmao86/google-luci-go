@@ -18,11 +18,10 @@ import (
 	"fmt"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 
 	pb "go.chromium.org/luci/common/tsmon/ts_mon_proto"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestSerializeDescriptor(t *testing.T) {

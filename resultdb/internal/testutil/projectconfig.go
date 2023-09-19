@@ -18,6 +18,9 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/smartystreets/goconvey/convey"
+	"google.golang.org/protobuf/encoding/prototext"
+
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
@@ -26,9 +29,6 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	rdbcfg "go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/server/caching"
-	"google.golang.org/protobuf/encoding/prototext"
-
-	"github.com/smartystreets/goconvey/convey"
 )
 
 var textPBMultiline = prototext.MarshalOptions{

@@ -19,10 +19,10 @@ import (
 	"sync"
 	"testing"
 
-	"go.chromium.org/luci/common/tsmon"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/common/tsmon"
 )
 
 func TestMaxConcurrencyLimit(t *testing.T) {

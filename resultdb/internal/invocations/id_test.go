@@ -18,10 +18,9 @@ import (
 	"testing"
 
 	"cloud.google.com/go/spanner"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/resultdb/internal/spanutil"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestSpannerConversion(t *testing.T) {

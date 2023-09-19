@@ -22,10 +22,9 @@ import (
 	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	swarmingpb "go.chromium.org/luci/swarming/proto/api"
-
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/job/jobcreate"
+	swarmingpb "go.chromium.org/luci/swarming/proto/api"
 )
 
 // GetFromSwarmingTaskOpts are the options for GetFromSwarmingTask.

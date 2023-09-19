@@ -20,12 +20,11 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/luci/vpython/api/vpython"
-	"go.chromium.org/luci/vpython/spec"
-
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/vpython/api/vpython"
+	"go.chromium.org/luci/vpython/spec"
 )
 
 var subcommandVerify = &subcommands.Command{

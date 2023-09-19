@@ -21,9 +21,10 @@ import (
 	"fmt"
 	"sort"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/common/errors"
 	mc "go.chromium.org/luci/gae/service/datastore/internal/protos/multicursor"
-	"google.golang.org/protobuf/proto"
 )
 
 // multiCursorVersion stores the proto version for mc.Cursors

@@ -18,13 +18,13 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/impl/memory"
 	"go.chromium.org/luci/luci_notify/common"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestEmailTemplate(t *testing.T) {

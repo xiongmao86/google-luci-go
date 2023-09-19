@@ -18,9 +18,9 @@ import (
 	"fmt"
 	"testing"
 
-	"go.chromium.org/luci/logdog/common/types"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/logdog/common/types"
 )
 
 func TestGetURL(t *testing.T) {

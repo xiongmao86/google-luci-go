@@ -17,9 +17,9 @@ package projectidentity
 import (
 	"testing"
 
-	"go.chromium.org/luci/appengine/gaetesting"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/appengine/gaetesting"
 )
 
 func TestScopedServiceAccountStorage(t *testing.T) {
