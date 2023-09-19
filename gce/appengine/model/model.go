@@ -19,7 +19,8 @@ import (
 	"fmt"
 	"strings"
 
-	"google.golang.org/api/compute/v1"
+	computealpha "google.golang.org/api/compute/v0.alpha"
+	compute "google.golang.org/api/compute/v1"
 
 	"go.chromium.org/luci/gae/service/datastore"
 
@@ -316,9 +317,33 @@ func (vm *VM) getConfidentialInstanceConfig() *compute.ConfidentialInstanceConfi
 	}
 }
 
-// GetInstance returns a *compute.Instance representation of this VM.
-func (vm *VM) GetInstance() *compute.Instance {
-	inst := &compute.Instance{
+// A ComputeInstance is a struct containing either a Stable or an Alpha compute instance.
+// Certain features require the use of the alpha GCP APIs.
+//
+// In a valid ComputeInstance instance, exactly one of the fields will be non-nil.
+type ComputeInstance struct {
+	Stable *compute.Instance
+	Alpha  *computealpha.Instance
+}
+
+// The method mustValidate takes a computeInstance composite object and checks that exactly one field is non-nil.
+func (c ComputeInstance) mustValidate() ComputeInstance {
+	count := 0
+	if c.Stable != nil {
+		count++
+	}
+	if c.Alpha != nil {
+		count++
+	}
+	if count == 1 {
+		return c
+	}
+	panic(fmt.Sprintf("internal error in .../gce/appengine/model/model.go: ComputeInstance has %d non-nil fields instead of 1", count))
+}
+
+// GetInstance returns a ComputeInstance representation of this VM.
+func (vm *VM) GetInstance() ComputeInstance {
+	stableInstance := &compute.Instance{
 		Name:                       vm.Hostname,
 		ConfidentialInstanceConfig: vm.getConfidentialInstanceConfig(),
 		Disks:                      vm.getDisks(),
@@ -334,5 +359,15 @@ func (vm *VM) GetInstance() *compute.Instance {
 		ForceSendFields:            vm.getForceSendFields(),
 		NullFields:                 vm.getNullFields(),
 	}
-	return inst
+	alphaInstance := &computealpha.Instance{}
+	out := ComputeInstance{}
+	switch vm.getVersion() {
+	case config.Channel_CHANNEL_INVALID, config.Channel_stable:
+		out.Stable = stableInstance
+	case config.Channel_alpha:
+		out.Alpha = alphaInstance
+	default:
+		panic(fmt.Sprintf("internal error in .../gce/appengine/model/model.go: unrecognized channel %q (%d)", vm.getVersion().String(), vm.getVersion()))
+	}
+	return out.mustValidate()
 }
