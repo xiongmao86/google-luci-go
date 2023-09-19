@@ -22,9 +22,8 @@ import (
 	"fmt"
 	"time"
 
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/analysis/internal/clustering"
+	"go.chromium.org/luci/server/span"
 )
 
 const testProject = "myproject"

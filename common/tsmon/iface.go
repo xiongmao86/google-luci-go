@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
-
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 

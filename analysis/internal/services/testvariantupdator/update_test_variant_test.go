@@ -20,10 +20,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
-	"go.chromium.org/luci/gae/impl/memory"
-	"go.chromium.org/luci/resultdb/pbutil"
-	"go.chromium.org/luci/server/span"
-	"go.chromium.org/luci/server/tq"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/luci/analysis/internal"
@@ -34,10 +31,12 @@ import (
 	"go.chromium.org/luci/analysis/internal/testutil/insert"
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
 	configpb "go.chromium.org/luci/analysis/proto/config"
-
-	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/common/clock"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/resultdb/pbutil"
+	"go.chromium.org/luci/server/span"
+	"go.chromium.org/luci/server/tq"
 )
 
 func init() {

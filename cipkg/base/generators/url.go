@@ -22,10 +22,10 @@ import (
 	"io/fs"
 	"strings"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/cipkg/core"
 	luciproto "go.chromium.org/luci/common/proto"
-
-	"google.golang.org/protobuf/proto"
 )
 
 type FetchURL struct {

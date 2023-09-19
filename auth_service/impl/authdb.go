@@ -22,12 +22,11 @@ import (
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/codes"
 
+	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth/authdb"
-
-	"go.chromium.org/luci/auth_service/impl/model"
 )
 
 var tracer = otel.Tracer("go.chromium.org/luci/auth_service")

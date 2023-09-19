@@ -20,16 +20,15 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/gae/filter/count"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 // queryableForm implements Queryable.

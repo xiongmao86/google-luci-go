@@ -18,11 +18,11 @@ import (
 	"bytes"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/cipd/client/cipd/deployer"
 	"go.chromium.org/luci/cipd/client/cipd/pkg"
 	"go.chromium.org/luci/cipd/client/cipd/template"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func mustMakePlatform(v string) template.Platform {

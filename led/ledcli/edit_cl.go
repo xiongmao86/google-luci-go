@@ -21,10 +21,9 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/maruel/subcommands"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-
-	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/auth"
 	bbpb "go.chromium.org/luci/buildbucket/proto"

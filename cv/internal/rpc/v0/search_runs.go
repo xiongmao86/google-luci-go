@@ -19,8 +19,6 @@ import (
 
 	"google.golang.org/grpc/codes"
 
-	"go.chromium.org/luci/grpc/appstatus"
-
 	"go.chromium.org/luci/common/sync/parallel"
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/acls"
@@ -28,6 +26,7 @@ import (
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/rpc/pagination"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/grpc/appstatus"
 )
 
 // Default and max numbers of result paging.

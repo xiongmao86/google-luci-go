@@ -19,12 +19,11 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/genproto/googleapis/type/dayofweek"
 
-	"go.chromium.org/luci/config/validation"
-
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/config/validation"
 )
 
 func TestTimeOfDay(t *testing.T) {

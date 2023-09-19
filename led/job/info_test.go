@@ -17,11 +17,11 @@ package job
 import (
 	"testing"
 
-	bbpb "go.chromium.org/luci/buildbucket/proto"
-	api "go.chromium.org/luci/swarming/proto/api"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	. "go.chromium.org/luci/common/testing/assertions"
+	api "go.chromium.org/luci/swarming/proto/api"
 )
 
 func TestGetCurrentIsolated(t *testing.T) {

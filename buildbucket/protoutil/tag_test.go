@@ -17,11 +17,10 @@ package protoutil
 import (
 	"testing"
 
-	"go.chromium.org/luci/common/data/strpair"
+	. "github.com/smartystreets/goconvey/convey"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/data/strpair"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

@@ -23,11 +23,10 @@ import (
 	"github.com/google/tink/go/insecurecleartextkeyset"
 	"github.com/google/tink/go/keyset"
 	tinkpb "github.com/google/tink/go/proto/tink_go_proto"
-
-	"go.chromium.org/luci/server/caching"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/server/caching"
 )
 
 func TestAEAD(t *testing.T) {

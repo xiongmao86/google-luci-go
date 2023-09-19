@@ -16,24 +16,22 @@
 package main
 
 import (
+	"go.chromium.org/luci/deploy/api/rpcpb"
+	"go.chromium.org/luci/deploy/service/model"
+	"go.chromium.org/luci/deploy/service/rpcs"
+	"go.chromium.org/luci/deploy/service/ui"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
 	"go.chromium.org/luci/server/auth/rpcacl"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/encryptedcookies"
+	// Using datastore for user sessions.
+	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/deploy/api/rpcpb"
-	"go.chromium.org/luci/deploy/service/model"
-	"go.chromium.org/luci/deploy/service/rpcs"
-	"go.chromium.org/luci/deploy/service/ui"
-
-	// Using datastore for user sessions.
-	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 	// Using datastore for transactional tasks.
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 )

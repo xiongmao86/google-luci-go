@@ -17,12 +17,11 @@ package target
 import (
 	"testing"
 
-	pb "go.chromium.org/luci/common/tsmon/ts_mon_proto"
-
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	pb "go.chromium.org/luci/common/tsmon/ts_mon_proto"
 )
 
 func TestTargetPopulate(t *testing.T) {

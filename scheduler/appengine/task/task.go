@@ -29,9 +29,8 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/config/validation"
-	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/scheduler/appengine/internal"
+	"go.chromium.org/luci/server/auth"
 )
 
 // Status is status of a single job invocation.

@@ -21,7 +21,6 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	pb "github.com/golang/protobuf/protoc-gen-go/descriptor"
-
 	. "github.com/smartystreets/goconvey/convey"
 )
 

@@ -17,9 +17,9 @@ package ui
 import (
 	"testing"
 
-	"go.chromium.org/luci/milo/internal/model"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/milo/internal/model"
 )
 
 type testBuilder struct {

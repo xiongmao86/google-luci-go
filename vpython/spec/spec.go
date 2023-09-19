@@ -20,12 +20,11 @@ import (
 	"fmt"
 	"sort"
 
-	"go.chromium.org/luci/vpython/api/vpython"
+	"github.com/golang/protobuf/proto"
 
 	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/errors"
-
-	"github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/vpython/api/vpython"
 )
 
 // Render creates a human-readable string from spec.

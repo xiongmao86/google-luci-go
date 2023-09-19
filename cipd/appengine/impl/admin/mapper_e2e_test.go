@@ -18,6 +18,8 @@ import (
 	"context"
 	"time"
 
+	api "go.chromium.org/luci/cipd/api/admin/v1"
+	"go.chromium.org/luci/cipd/appengine/impl/testutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/errors"
@@ -26,9 +28,6 @@ import (
 	"go.chromium.org/luci/server/dsmapper/dsmapperpb"
 	"go.chromium.org/luci/server/tq"
 	"go.chromium.org/luci/server/tq/tqtesting"
-
-	api "go.chromium.org/luci/cipd/api/admin/v1"
-	"go.chromium.org/luci/cipd/appengine/impl/testutil"
 )
 
 // SetupTest prepares a test environment for running mappers.

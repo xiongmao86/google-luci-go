@@ -18,16 +18,15 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/appengine/gaetesting"
 	configset "go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/config/impl/memory"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
-
 	"go.chromium.org/luci/tokenserver/appengine/impl/utils/projectidentity"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 const fakeConfig = `

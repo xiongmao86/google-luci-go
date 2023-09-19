@@ -18,11 +18,11 @@ import (
 	"context"
 	"time"
 
-	"go.chromium.org/luci/server/span"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/server/span"
 )
 
 var testVariant1 = pbutil.Variant("key1", "val1", "key2", "val1")

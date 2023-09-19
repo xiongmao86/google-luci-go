@@ -112,12 +112,11 @@ import (
 
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/encryptedcookies"
+	// Use datastore as a backend for auth sessions.
+	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/secrets"
-
-	// Use datastore as a backend for auth sessions.
-	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 )
 
 func main() {

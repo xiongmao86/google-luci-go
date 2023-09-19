@@ -28,18 +28,13 @@ import (
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/buildbucket/bbperms"
+	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/grpcutil"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/caching/layered"
-	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/templates"
-
-	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/milo/frontend/ui"
 	"go.chromium.org/luci/milo/internal/buildsource"
 	"go.chromium.org/luci/milo/internal/git"
@@ -47,6 +42,10 @@ import (
 	"go.chromium.org/luci/milo/internal/projectconfig"
 	"go.chromium.org/luci/milo/internal/utils"
 	projectconfigpb "go.chromium.org/luci/milo/proto/projectconfig"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/caching/layered"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/templates"
 )
 
 func logTimer(c context.Context, message string) func() {

@@ -18,6 +18,7 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
@@ -28,8 +29,6 @@ import (
 	"go.chromium.org/luci/common/logging/teelogger"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/server/tq"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestTQifyError(t *testing.T) {

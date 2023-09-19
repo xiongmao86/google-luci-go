@@ -22,6 +22,9 @@ import (
 	"strings"
 
 	"cloud.google.com/go/bigquery"
+	"google.golang.org/api/iterator"
+	"google.golang.org/api/option"
+
 	"go.chromium.org/luci/bisection/model"
 	tpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/bisection/util"
@@ -29,8 +32,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
 	"go.chromium.org/luci/server/auth"
-	"google.golang.org/api/iterator"
-	"google.golang.org/api/option"
 )
 
 // NewClient creates a new client for reading test failures from LUCI Analysis.

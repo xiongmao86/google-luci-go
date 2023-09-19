@@ -23,10 +23,11 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	"github.com/vmihailenco/msgpack/v5"
-	. "go.chromium.org/luci/common/testing/assertions"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/durationpb"
+
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestRoundtrip(t *testing.T) {

@@ -20,12 +20,12 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
-	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/analysis/internal/testutil"
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/server/span"
 )
 
 func TestQueryFailureRate(t *testing.T) {

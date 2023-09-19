@@ -20,6 +20,7 @@ import (
 
 	"github.com/bazelbuild/buildtools/build"
 	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/testing/testfs"
 	"go.chromium.org/luci/lucicfg/buildifier"
 )

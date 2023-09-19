@@ -18,12 +18,11 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/api/idtoken"
 
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/server/auth/authtest"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestIAPAuthenticator(t *testing.T) {

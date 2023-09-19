@@ -20,6 +20,7 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/data/chunkstream"
 	"go.chromium.org/luci/common/data/recordio"
 	"go.chromium.org/luci/logdog/api/logpb"

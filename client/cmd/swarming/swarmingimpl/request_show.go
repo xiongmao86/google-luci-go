@@ -20,9 +20,8 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl/base"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/swarming/client/swarming"
 )
 

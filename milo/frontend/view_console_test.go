@@ -22,6 +22,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/milo/frontend/ui"
 	projectconfigpb "go.chromium.org/luci/milo/proto/projectconfig"

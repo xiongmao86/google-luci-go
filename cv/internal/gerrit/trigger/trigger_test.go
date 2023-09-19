@@ -18,19 +18,17 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smarty/assertions"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock/testclock"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-
+	. "go.chromium.org/luci/common/testing/assertions"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/gerrit/botdata"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
-
-	. "github.com/smarty/assertions"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestFindCQTrigger(t *testing.T) {

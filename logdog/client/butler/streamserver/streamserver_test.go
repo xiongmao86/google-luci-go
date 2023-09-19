@@ -23,14 +23,14 @@ import (
 	"net"
 	"testing"
 
+	"github.com/golang/protobuf/ptypes"
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/logdog/api/logpb"
 	"go.chromium.org/luci/logdog/client/butlerlib/streamclient"
 	"go.chromium.org/luci/logdog/client/butlerlib/streamproto"
-
-	"github.com/golang/protobuf/ptypes"
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 type testAddr string

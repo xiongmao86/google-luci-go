@@ -22,14 +22,13 @@ import (
 	"golang.org/x/sync/semaphore"
 	"google.golang.org/protobuf/proto"
 
-	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
-	"go.chromium.org/luci/server/span"
-	"go.chromium.org/luci/server/tq"
-
 	"go.chromium.org/luci/analysis/internal/analyzedtestvariants"
 	"go.chromium.org/luci/analysis/internal/resultdb"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/span"
+	"go.chromium.org/luci/server/tq"
 )
 
 const (

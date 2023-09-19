@@ -19,8 +19,6 @@ import (
 	"regexp"
 	"strings"
 
-	luciproto "go.chromium.org/luci/common/proto"
-	"go.chromium.org/luci/config/validation"
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
@@ -28,6 +26,8 @@ import (
 	"go.chromium.org/luci/analysis/internal/clustering/algorithms/testname/rules"
 	"go.chromium.org/luci/analysis/pbutil"
 	configpb "go.chromium.org/luci/analysis/proto/config"
+	luciproto "go.chromium.org/luci/common/proto"
+	"go.chromium.org/luci/config/validation"
 )
 
 const maxHysteresisPercent = 1000

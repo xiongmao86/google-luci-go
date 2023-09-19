@@ -20,11 +20,11 @@ import (
 	"strconv"
 	"testing"
 
-	"go.chromium.org/luci/common/data/cmpbin"
-	"go.chromium.org/luci/gae/service/info"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/data/cmpbin"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/service/info"
 )
 
 func TestDatastoreQueryIterator(t *testing.T) {

@@ -23,9 +23,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/deploy/api/modelpb"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // ExpireActuations moves expired actuations into EXPIRED state.

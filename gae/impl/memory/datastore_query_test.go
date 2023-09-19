@@ -18,13 +18,12 @@ import (
 	"bytes"
 	"testing"
 
-	dstore "go.chromium.org/luci/gae/service/datastore"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/common/data/cmpbin"
 	"go.chromium.org/luci/common/data/stringset"
-
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	dstore "go.chromium.org/luci/gae/service/datastore"
 )
 
 type sillyCursor string

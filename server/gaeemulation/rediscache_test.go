@@ -24,12 +24,11 @@ import (
 
 	"github.com/alicebob/miniredis/v2"
 	"github.com/gomodule/redigo/redis"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/gae/filter/dscache"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 type testEntity struct {

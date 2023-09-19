@@ -18,9 +18,9 @@ import (
 	"fmt"
 	"testing"
 
-	"go.chromium.org/luci/vpython/api/vpython"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/vpython/api/vpython"
 )
 
 func mkTag(plat string) *vpython.PEP425Tag {

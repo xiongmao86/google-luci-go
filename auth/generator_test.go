@@ -19,9 +19,9 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/auth/internal"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/auth/internal"
 )
 
 func TestTokenGenerator(t *testing.T) {

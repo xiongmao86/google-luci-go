@@ -17,10 +17,6 @@ package cipd
 import (
 	"context"
 
-	"go.chromium.org/luci/vpython/api/vpython"
-	"go.chromium.org/luci/vpython/spec"
-	"go.chromium.org/luci/vpython/venv"
-
 	"go.chromium.org/luci/cipd/client/cipd"
 	"go.chromium.org/luci/cipd/client/cipd/ensure"
 	"go.chromium.org/luci/cipd/client/cipd/template"
@@ -28,6 +24,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/vpython/api/vpython"
+	"go.chromium.org/luci/vpython/spec"
+	"go.chromium.org/luci/vpython/venv"
 )
 
 // TemplateFunc builds a set of template parameters to augment the default CIPD

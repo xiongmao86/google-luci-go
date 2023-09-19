@@ -240,10 +240,10 @@ type event struct {
 // events implements heap.Interface, smallest eta is on top of the heap.
 type events []event
 
-func (e events) Len() int            { return len(e) }
-func (e events) Less(i, j int) bool  { return e[i].eta.Before(e[j].eta) }
-func (e events) Swap(i, j int)       { e[i], e[j] = e[j], e[i] }
-func (e *events) Push(x any) { *e = append(*e, x.(event)) }
+func (e events) Len() int           { return len(e) }
+func (e events) Less(i, j int) bool { return e[i].eta.Before(e[j].eta) }
+func (e events) Swap(i, j int)      { e[i], e[j] = e[j], e[i] }
+func (e *events) Push(x any)        { *e = append(*e, x.(event)) }
 func (e *events) Pop() any {
 	old := *e
 	n := len(old)

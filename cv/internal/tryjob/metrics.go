@@ -20,7 +20,6 @@ import (
 	bbmetrics "go.chromium.org/luci/buildbucket/metrics"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon/target"
-
 	"go.chromium.org/luci/cv/internal/common"
 )
 

@@ -21,9 +21,8 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/luci/common/cli"
-
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/cli"
 )
 
 func cmdCancel(p Params) *subcommands.Command {

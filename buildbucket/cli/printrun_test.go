@@ -20,11 +20,10 @@ import (
 	"sync"
 	"testing"
 
-	"go.chromium.org/luci/common/data/stringset"
+	. "github.com/smartystreets/goconvey/convey"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

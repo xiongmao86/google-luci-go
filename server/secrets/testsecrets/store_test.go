@@ -18,9 +18,9 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/server/secrets"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/server/secrets"
 )
 
 func TestStore(t *testing.T) {

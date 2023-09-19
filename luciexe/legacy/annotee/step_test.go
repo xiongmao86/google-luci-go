@@ -20,14 +20,13 @@ import (
 	"net/url"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
-	annotpb "go.chromium.org/luci/luciexe/legacy/annotee/proto"
-
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	annotpb "go.chromium.org/luci/luciexe/legacy/annotee/proto"
 )
 
 var annotationStep = &annotpb.Step{

@@ -15,10 +15,9 @@
 package main
 
 import (
+	"go.chromium.org/luci/analysis/server"
 	luciserver "go.chromium.org/luci/server"
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
-
-	"go.chromium.org/luci/analysis/server"
 )
 
 // Entrypoint for the result-ingestion service.

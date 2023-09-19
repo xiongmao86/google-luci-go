@@ -17,12 +17,11 @@ package policy
 import (
 	"testing"
 
-	"go.chromium.org/luci/config/validation"
-
-	"go.chromium.org/luci/scheduler/appengine/messages"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/scheduler/appengine/messages"
 )
 
 func TestValidation(t *testing.T) {

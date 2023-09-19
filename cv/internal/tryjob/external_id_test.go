@@ -17,10 +17,10 @@ package tryjob
 import (
 	"testing"
 
-	"go.chromium.org/luci/cv/internal/cvtesting"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/cv/internal/cvtesting"
 )
 
 func TestExternalID(t *testing.T) {

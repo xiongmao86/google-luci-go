@@ -20,16 +20,15 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/analysis/internal/config"
-	configpb "go.chromium.org/luci/analysis/proto/config"
-
-	"go.chromium.org/luci/gae/impl/memory"
-	"go.chromium.org/luci/server/caching"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/analysis/internal/config"
+	configpb "go.chromium.org/luci/analysis/proto/config"
 	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/server/caching"
 )
 
 func TestCompiledConfig(t *testing.T) {

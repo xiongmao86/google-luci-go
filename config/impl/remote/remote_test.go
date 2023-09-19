@@ -27,9 +27,9 @@ import (
 	"net/url"
 	"testing"
 
-	"go.chromium.org/luci/config"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/config"
 )
 
 func encodeToB(s string, compress bool) string {

@@ -27,7 +27,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/secrets"
-
 	internalspb "go.chromium.org/luci/swarming/proto/internals"
 )
 

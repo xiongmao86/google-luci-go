@@ -20,6 +20,7 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/ptypes"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -27,8 +28,6 @@ import (
 
 	"go.chromium.org/luci/common/bq/testdata"
 	"go.chromium.org/luci/common/clock/testclock"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestMetric(t *testing.T) {

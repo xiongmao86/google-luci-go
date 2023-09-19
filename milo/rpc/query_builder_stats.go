@@ -17,6 +17,8 @@ package rpc
 import (
 	"context"
 
+	"google.golang.org/grpc/codes"
+
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/buildbucket/bbperms"
 	"go.chromium.org/luci/buildbucket/protoutil"
@@ -29,7 +31,6 @@ import (
 	milopb "go.chromium.org/luci/milo/proto/v1"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/realms"
-	"google.golang.org/grpc/codes"
 )
 
 // QueryBuilderStats implements milopb.MiloInternal service

@@ -21,10 +21,10 @@ import (
 	"strings"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	artifactcontenttest "go.chromium.org/luci/resultdb/internal/artifactcontent/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestDownloadRBECASContent(t *testing.T) {

@@ -20,8 +20,9 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/luci/common/proto/internal/testingpb"
 	"google.golang.org/protobuf/types/known/anypb"
+
+	"go.chromium.org/luci/common/proto/internal/testingpb"
 )
 
 func TestStableHash(t *testing.T) {

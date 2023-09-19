@@ -20,9 +20,8 @@ import (
 	"strings"
 	"testing"
 
-	"go.starlark.net/syntax"
-
 	. "github.com/smartystreets/goconvey/convey"
+	"go.starlark.net/syntax"
 )
 
 const goodInput = `

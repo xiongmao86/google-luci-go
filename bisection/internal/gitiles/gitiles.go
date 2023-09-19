@@ -25,10 +25,8 @@ import (
 
 	"go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/bisection/util"
-
-	"go.chromium.org/luci/common/logging"
-
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/logging"
 )
 
 var MockedGitilesClientKey = "mocked gitiles client"

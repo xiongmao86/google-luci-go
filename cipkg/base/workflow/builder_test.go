@@ -18,11 +18,11 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/cipkg/base/actions"
 	"go.chromium.org/luci/cipkg/base/generators"
 	"go.chromium.org/luci/cipkg/core"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestBuilder(t *testing.T) {

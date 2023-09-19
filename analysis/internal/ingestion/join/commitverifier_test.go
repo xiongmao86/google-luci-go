@@ -22,10 +22,6 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/luci/common/clock"
-	. "go.chromium.org/luci/common/testing/assertions"
-	cvv0 "go.chromium.org/luci/cv/api/v0"
-	"go.chromium.org/luci/server/tq"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -35,6 +31,10 @@ import (
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	"go.chromium.org/luci/analysis/internal/testutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/clock"
+	. "go.chromium.org/luci/common/testing/assertions"
+	cvv0 "go.chromium.org/luci/cv/api/v0"
+	"go.chromium.org/luci/server/tq"
 )
 
 // bbCreateTime is the create time assigned to buildbucket builds, for testing.

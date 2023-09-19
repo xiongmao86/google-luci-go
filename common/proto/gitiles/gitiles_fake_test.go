@@ -20,6 +20,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+
 	git "go.chromium.org/luci/common/proto/git"
 )
 

@@ -20,6 +20,7 @@ import (
 
 	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 )

@@ -20,14 +20,12 @@ import (
 	"fmt"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/server/secrets"
-
-	internalspb "go.chromium.org/luci/swarming/proto/internals"
-
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/server/secrets"
+	internalspb "go.chromium.org/luci/swarming/proto/internals"
 )
 
 func TestValidateToken(t *testing.T) {

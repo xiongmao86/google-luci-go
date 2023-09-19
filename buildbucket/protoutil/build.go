@@ -18,10 +18,10 @@ import (
 	"strings"
 	"time"
 
-	"go.chromium.org/luci/common/data/strpair"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/data/strpair"
 )
 
 // BuildMediaType is a media type for a binary-encoded Build message.

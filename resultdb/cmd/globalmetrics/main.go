@@ -18,10 +18,9 @@ import (
 	"flag"
 	"time"
 
-	"go.chromium.org/luci/server"
-
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/services/globalmetrics"
+	"go.chromium.org/luci/server"
 )
 
 func main() {

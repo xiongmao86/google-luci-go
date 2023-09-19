@@ -18,17 +18,15 @@ import (
 	"context"
 	"fmt"
 	"testing"
-
-	"cloud.google.com/go/storage"
-
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/auth/authtest"
 	"time"
 
-	"go.chromium.org/luci/resultdb/internal/testutil"
-
+	"cloud.google.com/go/storage"
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/resultdb/internal/testutil"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
 )
 
 func TestGenerateSignedURL(t *testing.T) {

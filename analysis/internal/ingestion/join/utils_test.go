@@ -20,12 +20,6 @@ import (
 	"strings"
 	"time"
 
-	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/errors"
-	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-	cvv0 "go.chromium.org/luci/cv/api/v0"
-	cvv1 "go.chromium.org/luci/cv/api/v1"
-	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -35,6 +29,12 @@ import (
 	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
 	_ "go.chromium.org/luci/analysis/internal/services/resultingester" // Needed to ensure task class is registered.
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	cvv0 "go.chromium.org/luci/cv/api/v0"
+	cvv1 "go.chromium.org/luci/cv/api/v1"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 // cvCreateTime is the create time assigned to CV Runs, for testing.

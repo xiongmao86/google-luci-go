@@ -20,9 +20,9 @@ import (
 	"net/http"
 	"testing"
 
-	"go.chromium.org/luci/common/proto/gitiles"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/proto/gitiles"
 )
 
 func TestPagingLog(t *testing.T) {

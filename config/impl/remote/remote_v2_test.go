@@ -25,6 +25,7 @@ import (
 	"testing"
 
 	"github.com/golang/mock/gomock"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -32,12 +33,9 @@ import (
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/proto"
-	pb "go.chromium.org/luci/config_service/proto"
-
-	"go.chromium.org/luci/config"
-
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/config"
+	pb "go.chromium.org/luci/config_service/proto"
 )
 
 func TestRemoteV2Calls(t *testing.T) {

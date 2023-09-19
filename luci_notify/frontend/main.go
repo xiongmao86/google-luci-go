@@ -19,12 +19,18 @@ import (
 	"net/http"
 
 	"github.com/golang/protobuf/proto"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/config/server/cfgmodule"
+	pb "go.chromium.org/luci/luci_notify/api/service/v1"
+	"go.chromium.org/luci/luci_notify/config"
+	"go.chromium.org/luci/luci_notify/notify"
+	"go.chromium.org/luci/luci_notify/server"
 	luciserver "go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/cron"
@@ -33,13 +39,6 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/tq"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
-
-	pb "go.chromium.org/luci/luci_notify/api/service/v1"
-	"go.chromium.org/luci/luci_notify/config"
-	"go.chromium.org/luci/luci_notify/notify"
-	"go.chromium.org/luci/luci_notify/server"
 )
 
 const (

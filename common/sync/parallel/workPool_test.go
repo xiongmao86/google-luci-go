@@ -19,9 +19,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"go.chromium.org/luci/common/errors"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 func ExampleWorkPool() {

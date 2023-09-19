@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
@@ -25,8 +26,6 @@ import (
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/runtest"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestConfigChangeStartsAndStopsRuns(t *testing.T) {

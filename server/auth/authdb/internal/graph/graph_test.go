@@ -20,12 +20,11 @@ import (
 	"sort"
 	"testing"
 
-	"go.chromium.org/luci/auth/identity"
-	"go.chromium.org/luci/server/auth/service/protocol"
-
-	"go.chromium.org/luci/server/auth/authdb/internal/globset"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/server/auth/authdb/internal/globset"
+	"go.chromium.org/luci/server/auth/service/protocol"
 )
 
 func mkGraph(adj map[string][]string) *Graph {

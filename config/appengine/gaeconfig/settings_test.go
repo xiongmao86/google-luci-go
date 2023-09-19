@@ -18,9 +18,9 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/server/settings"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/server/settings"
 )
 
 func TestSettingsURLToHostTranslation(t *testing.T) {

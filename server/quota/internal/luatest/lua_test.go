@@ -24,9 +24,8 @@ import (
 	"testing"
 
 	luajson "github.com/alicebob/gopher-json"
-	lua "github.com/yuin/gopher-lua"
-
 	. "github.com/smartystreets/goconvey/convey"
+	lua "github.com/yuin/gopher-lua"
 )
 
 func intMin(a, b int) int {

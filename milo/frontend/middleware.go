@@ -42,11 +42,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/logdog/common/types"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/gtm"
-	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/templates"
-
 	"go.chromium.org/luci/milo/frontend/ui"
 	"go.chromium.org/luci/milo/internal/buildsource/buildbucket"
 	"go.chromium.org/luci/milo/internal/config"
@@ -54,6 +49,10 @@ import (
 	"go.chromium.org/luci/milo/internal/git/gitacls"
 	"go.chromium.org/luci/milo/internal/projectconfig"
 	"go.chromium.org/luci/milo/internal/utils"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/gtm"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/templates"
 )
 
 // A collection of useful templating functions

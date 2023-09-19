@@ -24,11 +24,11 @@ import (
 	"runtime"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/cipkg/core"
 	"go.chromium.org/luci/cipkg/internal/testutils"
 	"go.chromium.org/luci/common/system/environ"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestProcessCopy(t *testing.T) {

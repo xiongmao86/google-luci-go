@@ -18,12 +18,11 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/luci/common/errors"
-
 	"google.golang.org/protobuf/proto"
 
 	cpb "go.chromium.org/luci/analysis/internal/clustering/proto"
 	"go.chromium.org/luci/analysis/pbutil"
+	"go.chromium.org/luci/common/errors"
 )
 
 // FakeClient provides a fake implementation of a chunk store, for testing.

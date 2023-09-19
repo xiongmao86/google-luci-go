@@ -18,11 +18,10 @@ import (
 	"os"
 	"sort"
 
-	"go.chromium.org/luci/vpython/api/vpython"
+	"github.com/golang/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
-
-	"github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/vpython/api/vpython"
 )
 
 // LoadEnvironment loads an environment file text protobuf from the supplied

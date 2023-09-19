@@ -18,14 +18,12 @@ package reminder
 import (
 	"time"
 
+	taskspb "cloud.google.com/go/cloudtasks/apiv2/cloudtaskspb"
+	"cloud.google.com/go/pubsub/apiv1/pubsubpb"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	taskspb "cloud.google.com/go/cloudtasks/apiv2/cloudtaskspb"
-	"cloud.google.com/go/pubsub/apiv1/pubsubpb"
-
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/server/tq/internal/tqpb"
 )
 

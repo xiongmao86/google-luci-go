@@ -24,9 +24,9 @@ import (
 	"net/url"
 	"testing"
 
-	"go.chromium.org/luci/common/retry"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/retry"
 )
 
 func TestGerritURL(t *testing.T) {

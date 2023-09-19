@@ -18,13 +18,11 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	"go.chromium.org/luci/gce/api/projects/v1"
-
-	. "github.com/smartystreets/goconvey/convey"
-
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gce/api/projects/v1"
 )
 
 func TestProjects(t *testing.T) {

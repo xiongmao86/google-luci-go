@@ -18,13 +18,12 @@ import (
 	"context"
 	"testing"
 
-	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	. "github.com/smartystreets/goconvey/convey"
 
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/cv/internal/changelist"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestRelatedChangeProcessing(t *testing.T) {

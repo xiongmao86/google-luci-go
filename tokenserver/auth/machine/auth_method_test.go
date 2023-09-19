@@ -22,6 +22,7 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/clock"
@@ -32,10 +33,7 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/auth/signing"
 	"go.chromium.org/luci/server/auth/signing/signingtest"
-
 	tokenserver "go.chromium.org/luci/tokenserver/api"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestMachineTokenAuthMethod(t *testing.T) {

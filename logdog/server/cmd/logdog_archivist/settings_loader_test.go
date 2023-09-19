@@ -19,16 +19,15 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/gcloud/gs"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
 	cfgmem "go.chromium.org/luci/config/impl/memory"
 	"go.chromium.org/luci/gae/impl/memory"
-
 	"go.chromium.org/luci/logdog/server/archivist"
 	srvcfg "go.chromium.org/luci/logdog/server/config"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestGetSettingsLoader(t *testing.T) {

@@ -18,9 +18,9 @@ import (
 	"context"
 	"testing"
 
-	pb "go.chromium.org/luci/bisection/proto/v1"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	pb "go.chromium.org/luci/bisection/proto/v1"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"

@@ -19,8 +19,6 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
-	"go.chromium.org/luci/server/tq"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
@@ -28,6 +26,8 @@ import (
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	"go.chromium.org/luci/analysis/internal/testutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/server/tq"
 )
 
 func TestHandleInvocationFinalization(t *testing.T) {

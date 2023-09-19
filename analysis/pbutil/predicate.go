@@ -22,10 +22,9 @@ import (
 	"regexp/syntax"
 	"strings"
 
-	"go.chromium.org/luci/common/errors"
-
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/errors"
 )
 
 var (
