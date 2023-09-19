@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"strings"
 
-	"google.golang.org/api/compute/v1"
+	"google.golang.org/api/compute/v0.alpha"
 
 	"go.chromium.org/luci/gae/service/datastore"
 

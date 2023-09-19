@@ -20,7 +20,7 @@ import (
 	"net/http"
 	"testing"
 
-	"google.golang.org/api/compute/v1"
+	"google.golang.org/api/compute/v0.alpha"
 	"google.golang.org/api/option"
 
 	"go.chromium.org/luci/appengine/tq"
