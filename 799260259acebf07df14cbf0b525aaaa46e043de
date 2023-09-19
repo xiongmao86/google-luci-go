@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "135ea448_9cdf0079",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-19T02:16:59Z",
+      "side": 1,
+      "message": "\u003e it should be a requirement that tests need to be of the same failure rate to be bisected together\n\nI am not sure about this given we haven\u0027t yet started to dive deep into non-deterministic failure. My assumption is that failures with the same cause might have different failure rate. \n\nBut anyway, I think this can stay here, we can update this proto if we need later.",
+      "parentUuid": "abee855a_a310e7e0",
+      "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a962ff9b_19485ffa",
         "filename": "bisection/proto/v1/analyses.proto",
         "patchSetId": 3
