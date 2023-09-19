@@ -16,6 +16,24 @@
       "message": "Does this require the CL for the actual config to be landed (so the verification won\u0027t fail)?\n\nBut for the actual config to land, it will depend on this CL.\n\nI think perhaps we should leave the verification for another CL to break the dependency?",
       "revId": "56bec45a673a05ece589593c199574f13310c880",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc92ff2_4eb3cf80",
+        "filename": "bisection/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-19T03:34:35Z",
+      "side": 1,
+      "message": "Agreed. Replace the validation with a TODO.",
+      "parentUuid": "d123853d_a6572910",
+      "revId": "56bec45a673a05ece589593c199574f13310c880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
