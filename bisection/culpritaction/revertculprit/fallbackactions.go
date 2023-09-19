@@ -15,8 +15,11 @@
 package revertculprit
 
 import (
+	"bytes"
 	"context"
 	"fmt"
+	"strings"
+	"text/template"
 
 	"go.chromium.org/luci/bisection/internal/gerrit"
 	"go.chromium.org/luci/bisection/internal/rotationproxy"
@@ -59,31 +62,27 @@ func commentSupportOnExistingRevert(ctx context.Context, gerritClient *gerrit.Cl
 		saveInactionReason(ctx, culpritModel, pb.CulpritInactionReason_REVERT_HAS_COMMENT)
 		return nil
 	}
-
-	// If here, revert is not owned by LUCI Bisection and has no supporting comment
-
-	bbid, err := datastoreutil.GetAssociatedBuildID(ctx, culpritModel)
-	if err != nil {
-		return err
+	var message string
+	switch culpritModel.AnalysisType {
+	case pb.AnalysisType_COMPILE_FAILURE_ANALYSIS:
+		message, err = compileFailureComment(ctx, culpritModel, "", "supportComment")
+		if err != nil {
+			return err
+		}
+	case pb.AnalysisType_TEST_FAILURE_ANALYSIS:
+		message, err = testFailureComment(ctx, culpritModel, "", "supportComment")
+		if err != nil {
+			return err
+		}
 	}
-	analysisURL := util.ConstructAnalysisURL(ctx, bbid)
-	buildURL := util.ConstructBuildURL(ctx, bbid)
-	bugURL := util.ConstructLUCIBisectionBugURL(ctx, analysisURL, culpritModel.ReviewUrl)
-
-	_, err = gerritClient.AddComment(ctx, revert,
-		fmt.Sprintf("LUCI Bisection recommends submitting this revert because"+
-			" it has confirmed the target of this revert is the culprit of a"+
-			" build failure. See the analysis: %s\n\n"+
-			"Sample failed build: %s\n\n"+
-			"If this is a false positive, please report it at %s",
-			analysisURL, buildURL, bugURL))
+	_, err = gerritClient.AddComment(ctx, revert, message)
 	if err != nil {
 		return errors.Annotate(err,
 			"error when adding supporting comment to existing revert").Err()
 	}
 
 	// Update tsmon metrics
-	err = updateCulpritActionCounter(ctx, culpritModel, "compile", ActionTypeCommentRevert)
+	err = updateCulpritActionCounter(ctx, culpritModel, ActionTypeCommentRevert)
 	if err != nil {
 		logging.Errorf(ctx, errors.Annotate(err, "updateCulpritActionCounter").Err().Error())
 	}
@@ -129,20 +128,19 @@ func commentReasonOnCulprit(ctx context.Context, gerritClient *gerrit.Client,
 		return nil
 	}
 
-	bbid, err := datastoreutil.GetAssociatedBuildID(ctx, culpritModel)
-	if err != nil {
-		return err
+	var message string
+	switch culpritModel.AnalysisType {
+	case pb.AnalysisType_COMPILE_FAILURE_ANALYSIS:
+		message, err = compileFailureComment(ctx, culpritModel, reason, "blameComment")
+		if err != nil {
+			return err
+		}
+	case pb.AnalysisType_TEST_FAILURE_ANALYSIS:
+		message, err = testFailureComment(ctx, culpritModel, reason, "blameComment")
+		if err != nil {
+			return err
+		}
 	}
-	analysisURL := util.ConstructAnalysisURL(ctx, bbid)
-	buildURL := util.ConstructBuildURL(ctx, bbid)
-	bugURL := util.ConstructLUCIBisectionBugURL(ctx, analysisURL, culpritModel.ReviewUrl)
-
-	message := fmt.Sprintf("LUCI Bisection has identified this"+
-		" change as the culprit of a build failure. See the analysis: %s\n\n"+
-		"A revert for this change was not created because %s.\n\n"+
-		"Sample failed build: %s\n\n"+
-		"If this is a false positive, please report it at %s",
-		analysisURL, reason, buildURL, bugURL)
 
 	_, err = gerritClient.AddComment(ctx, culprit, message)
 	if err != nil {
@@ -150,7 +148,7 @@ func commentReasonOnCulprit(ctx context.Context, gerritClient *gerrit.Client,
 	}
 
 	// Update tsmon metrics
-	err = updateCulpritActionCounter(ctx, culpritModel, "compile", ActionTypeCommentCulprit)
+	err = updateCulpritActionCounter(ctx, culpritModel, ActionTypeCommentCulprit)
 	if err != nil {
 		logging.Errorf(ctx, errors.Annotate(err, "updateCulpritActionCounter").Err().Error())
 	}
@@ -174,6 +172,98 @@ func commentReasonOnCulprit(ctx context.Context, gerritClient *gerrit.Client,
 			"couldn't update suspect details when commenting on the culprit").Err()
 	}
 	return nil
+}
+
+var compileCommentTemplate = template.Must(template.New("").Parse(
+	`
+{{define "basic"}}
+{{if .Reason}}
+A revert for this change was not created because {{.Reason}}.
+{{end}}
+Sample failed build: {{.BuildURL}}
+
+If this is a false positive, please report it at {{.BugURL}}
+{{- end}}
+
+{{define "supportComment" -}}
+LUCI Bisection recommends submitting this revert because it has confirmed the target of this revert is the culprit of a build failure. See the analysis: {{.AnalysisURL}}
+ {{- template "basic" . -}}
+{{end}}
+
+{{define "blameComment" -}}
+LUCI Bisection has identified this change as the culprit of a build failure. See the analysis: {{.AnalysisURL}}
+{{- template "basic" . -}}
+{{end}}
+	`))
+
+func compileFailureComment(ctx context.Context, suspect *model.Suspect, reason, templateName string) (string, error) {
+	bbid, err := datastoreutil.GetAssociatedBuildID(ctx, suspect)
+	if err != nil {
+		return "", err
+	}
+	analysisURL := util.ConstructAnalysisURL(ctx, bbid)
+	buildURL := util.ConstructBuildURL(ctx, bbid)
+	bugURL := util.ConstructLUCIBisectionBugURL(ctx, analysisURL, suspect.ReviewUrl)
+	var b bytes.Buffer
+	err = compileCommentTemplate.ExecuteTemplate(&b, templateName, map[string]any{
+		"AnalysisURL": analysisURL,
+		"BugURL":      bugURL,
+		"BuildURL":    buildURL,
+		"Reason":      reason,
+	})
+	if err != nil {
+		return "", err
+	}
+	return b.String(), nil
+}
+
+var testCommentTemplate = template.Must(template.New("").Parse(
+	`
+{{ define "basic"}}
+Affected test(s): {{.TestLinks}}.
+Sample failed build: {{.BuildURL}}
+
+If this is a false positive, please report it at {{.BugURL}}
+{{- end}}
+
+{{ define "supportComment" -}}
+LUCI Bisection recommends submitting this revert because it has confirmed the target of this revert is the cause of a test failure.
+{{ template "basic" . -}}
+{{end}}
+
+{{ define "blameComment" -}}
+LUCI Bisection has identified this change as the cause of a test failure.
+{{ template "basic" . -}}
+{{end}}
+	`))
+
+func testFailureComment(ctx context.Context, suspect *model.Suspect, reason, templateName string) (string, error) {
+	tfs, err := datastoreutil.FetchTestFailuresForSuspect(ctx, suspect)
+	if err != nil {
+		return "", errors.Annotate(err, "fetch test failure for suspect").Err()
+	}
+	bbid, err := datastoreutil.GetAssociatedBuildID(ctx, suspect)
+	if err != nil {
+		return "", err
+	}
+	buildURL := util.ConstructBuildURL(ctx, bbid)
+	testLinks := []string{}
+	for i, tf := range tfs.NonDiverged() {
+		testLinks = append(testLinks, fmt.Sprintf("(%d)[%s]", i+1, util.ConstructTestHistoryURL(tf.Project, tf.TestID, tf.VariantHash)))
+	}
+	bugURL := util.ConstructLUCIBisectionBuganizerURL(suspect.ReviewUrl, fmt.Sprintf("%d", tfs.Primary().AnalysisKey.IntID()))
+	// TODO(beining@): add analysis URL when the bisection UI is ready.
+	var b bytes.Buffer
+	err = testCommentTemplate.ExecuteTemplate(&b, templateName, map[string]any{
+		"TestLinks": strings.Join(testLinks, " "),
+		"BugURL":    bugURL,
+		"BuildURL":  buildURL,
+		"Reason":    reason,
+	})
+	if err != nil {
+		return "", err
+	}
+	return b.String(), nil
 }
 
 // sendRevertForReview adds a comment from LUCI Bisection on a revert CL
