@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abee855a_a310e7e0",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-19T02:05:58Z",
+      "side": 1,
+      "message": "I thought about that, and I wonder if it ever make sense to bisect 2 different tests with different failure rates (like bisecting a deterministic and non-deterministic failure together, or bisecting a test with 90% failure rate and one with 80% failure rate together). I think it should be a requirement that tests need to be of the same failure rate to be bisected together.\n\nAnd I think it makes more sense to keep the start_failure_rate together with the start_commit as well.\n\nWDYT?",
+      "parentUuid": "b5635d5c_9627f242",
+      "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a962ff9b_19485ffa",
         "filename": "bisection/proto/v1/analyses.proto",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2023-09-19T00:06:05Z",
       "side": 1,
       "message": "ditto",
+      "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b24add0_71e26a85",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-19T02:05:58Z",
+      "side": 1,
+      "message": "Replied above.",
+      "parentUuid": "a962ff9b_19485ffa",
       "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d6b122_4f50e567",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-19T02:05:58Z",
+      "side": 1,
+      "message": "Yes, you are correct.",
+      "parentUuid": "d20f60db_6cbb600b",
+      "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58ad6074_33d218ca",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-09-19T00:06:05Z",
       "side": 1,
       "message": "This should be `TestSuspectVerificationDetails` ?",
+      "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7c499d_2be4d571",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-19T02:05:58Z",
+      "side": 1,
+      "message": "Nice spot. Done.",
+      "parentUuid": "58ad6074_33d218ca",
       "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
