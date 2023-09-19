@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af32cdf3_887f2122",
+        "filename": "bisection/server/bot_updates_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-19T04:10:21Z",
+      "side": 1,
+      "message": "I am a bit surprised that ShouldResemble works here. When I used ShouldResemble with protobuf, I frequently ran into lock acquiring problem that makes the test hang. Would you mind double-checking before submitting?",
+      "revId": "e2eab234527da1c071a5221a0d073de65efaa2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
