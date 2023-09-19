@@ -16,6 +16,24 @@
       "message": "Are we ready? I think you should land this CL after https://crrev.com/c/4863817 is landed?",
       "revId": "a89b716996a8cfcae2c5073b7194fed6a4e563ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "304745cd_728e4bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-19T17:02:28Z",
+      "side": 1,
+      "message": "This should fine to land. The env variable will be nil, so the arg will just be an empty string which bbagent already handles. Unless you think otherwise?",
+      "parentUuid": "34445ebd_677ead14",
+      "revId": "a89b716996a8cfcae2c5073b7194fed6a4e563ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
