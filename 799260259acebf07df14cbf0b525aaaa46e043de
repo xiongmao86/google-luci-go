@@ -16,6 +16,74 @@
       "message": "Oops, forgot to add you as reviewer",
       "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5635d5c_9627f242",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-19T00:06:05Z",
+      "side": 1,
+      "message": "Should this be part of TestFailure ?",
+      "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a962ff9b_19485ffa",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-19T00:06:05Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20f60db_6cbb600b",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-19T00:06:05Z",
+      "side": 1,
+      "message": "according to the comment of this field, this should be `string` type instead of `int64`?",
+      "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ad6074_33d218ca",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-19T00:06:05Z",
+      "side": 1,
+      "message": "This should be `TestSuspectVerificationDetails` ?",
+      "revId": "799260259acebf07df14cbf0b525aaaa46e043de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
