@@ -34,6 +34,24 @@
       "parentUuid": "ef682590_b665d304",
       "revId": "2489e418c400497761cbdbab3c1c81c54df3fd36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd650e1_5540a126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-19T01:45:05Z",
+      "side": 1,
+      "message": "From the comments, it seems like the in-memory datastore have some emulation limits. Reducing the test to have 16 CLs instead of 17 seems to temp fix the issue.",
+      "parentUuid": "cf28fe37_97ef1b84",
+      "revId": "2489e418c400497761cbdbab3c1c81c54df3fd36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
