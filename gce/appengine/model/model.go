@@ -19,7 +19,8 @@ import (
 	"fmt"
 	"strings"
 
-	"google.golang.org/api/compute/v1"
+	computealpha "google.golang.org/api/compute/v0.alpha"
+	compute "google.golang.org/api/compute/v1"
 
 	"go.chromium.org/luci/gae/service/datastore"
 
@@ -166,6 +167,10 @@ func (vm *VM) getDisks() []*compute.AttachedDisk {
 	return disks
 }
 
+func (vm *VM) getAlphaDisks() []*computealpha.AttachedDisk {
+	return nil
+}
+
 // getMetadata returns a *compute.Metadata representation of this VM's metadata.
 func (vm *VM) getMetadata() *compute.Metadata {
 	if len(vm.Attributes.GetMetadata()) == 0 {
@@ -214,6 +219,10 @@ func (vm *VM) getNetworkInterfaces() []*compute.NetworkInterface {
 	return nics
 }
 
+func (vm *VM) getAlphaNetworkInterfaces() []*computealpha.NetworkInterface {
+	return nil
+}
+
 // getServiceAccounts returns a []*compute.ServiceAccount representation of this VM's service accounts.
 func (vm *VM) getServiceAccounts() []*compute.ServiceAccount {
 	if len(vm.Attributes.GetServiceAccount()) == 0 {
@@ -234,6 +243,10 @@ func (vm *VM) getServiceAccounts() []*compute.ServiceAccount {
 	return accts
 }
 
+func (vm *VM) getAlphaServiceAccounts() []*computealpha.ServiceAccount {
+	return nil
+}
+
 // getTags returns a *compute.Tags representation of this VM's tags.
 func (vm *VM) getTags() *compute.Tags {
 	if len(vm.Attributes.GetTag()) == 0 {
@@ -246,6 +259,10 @@ func (vm *VM) getTags() *compute.Tags {
 		tags.Items[i] = tag
 	}
 	return tags
+}
+
+func (vm *VM) getAlphaTags() *computealpha.Tags {
+	return nil
 }
 
 func (vm *VM) getLabels() map[string]string {
@@ -292,6 +309,10 @@ func (vm *VM) getScheduling() *compute.Scheduling {
 	return scheduling
 }
 
+func (vm *VM) getAlphaScheduling() *computealpha.Scheduling {
+	return nil
+}
+
 // getShieldedInstanceConfig returns a *compute.ShieldedInstanceConfig
 // representation of this VM's shielded instance options.
 func (vm *VM) getShieldedInstanceConfig() *compute.ShieldedInstanceConfig {
@@ -305,6 +326,10 @@ func (vm *VM) getShieldedInstanceConfig() *compute.ShieldedInstanceConfig {
 	}
 }
 
+func (vm *VM) getAlphaShieldedInstanceConfig() *computealpha.ShieldedInstanceConfig {
+	return nil
+}
+
 // getConfidentialInstanceConfig returns a *compute.ConfidentialInstanceConfig
 // representation of this VM's confidential instance options.
 func (vm *VM) getConfidentialInstanceConfig() *compute.ConfidentialInstanceConfig {
@@ -316,9 +341,39 @@ func (vm *VM) getConfidentialInstanceConfig() *compute.ConfidentialInstanceConfi
 	}
 }
 
-// GetInstance returns a *compute.Instance representation of this VM.
-func (vm *VM) GetInstance() *compute.Instance {
-	inst := &compute.Instance{
+// getAlphaConfidentialInstanceConfig returns a *compute.ConfidentialInstanceConfig
+// representation of this VM's confidential instance options.
+func (vm *VM) getAlphaConfidentialInstanceConfig() *computealpha.ConfidentialInstanceConfig {
+	return nil
+}
+
+// A ComputeInstance is a struct containing either a Stable or an Alpha compute instance.
+// Certain features require the use of the alpha GCP APIs.
+//
+// In a valid ComputeInstance instance, exactly one of the fields will be non-nil.
+type ComputeInstance struct {
+	Stable *compute.Instance
+	Alpha  *computealpha.Instance
+}
+
+// The method mustValidate takes a computeInstance composite object and checks that exactly one field is non-nil.
+func (c ComputeInstance) mustValidate() ComputeInstance {
+	count := 0
+	if c.Stable != nil {
+		count++
+	}
+	if c.Alpha != nil {
+		count++
+	}
+	if count == 1 {
+		return c
+	}
+	panic(fmt.Sprintf("internal error in .../gce/appengine/model/model.go: ComputeInstance has %d non-nil fields instead of 1", count))
+}
+
+// GetInstance returns a ComputeInstance representation of this VM.
+func (vm *VM) GetInstance() ComputeInstance {
+	stableInstance := &compute.Instance{
 		Name:                       vm.Hostname,
 		ConfidentialInstanceConfig: vm.getConfidentialInstanceConfig(),
 		Disks:                      vm.getDisks(),
@@ -334,5 +389,33 @@ func (vm *VM) GetInstance() *compute.Instance {
 		ForceSendFields:            vm.getForceSendFields(),
 		NullFields:                 vm.getNullFields(),
 	}
-	return inst
+	alphaInstance := &computealpha.Instance{
+		AdvancedMachineFeatures:    nil,
+		Name:                       vm.Hostname,
+		ConfidentialInstanceConfig: vm.getAlphaConfidentialInstanceConfig(),
+		Disks:                      vm.getAlphaDisks(),
+		MachineType:                vm.Attributes.GetMachineType(),
+		MinCpuPlatform:             vm.Attributes.GetMinCpuPlatform(),
+		NetworkInterfaces:          vm.getAlphaNetworkInterfaces(),
+		ServiceAccounts:            vm.getAlphaServiceAccounts(),
+		Scheduling:                 vm.getAlphaScheduling(),
+		ShieldedInstanceConfig:     vm.getAlphaShieldedInstanceConfig(),
+		Tags:                       vm.getAlphaTags(),
+		Labels:                     vm.getLabels(),
+		ForceSendFields:            vm.getForceSendFields(),
+		NullFields:                 vm.getNullFields(),
+	}
+	out := ComputeInstance{}
+	switch vm.getGCPChannel() {
+	case config.GCPChannel_GCP_CHANNEL_UNSPECIFIED, config.GCPChannel_GCP_CHANNEL_STABLE:
+		out.Stable = stableInstance
+	case config.GCPChannel_GCP_CHANNEL_ALPHA:
+		out.Alpha = alphaInstance
+	default:
+		panic(fmt.Sprintf(
+			"internal error in .../gce/appengine/model/model.go: unrecognized channel %q (%d)",
+			vm.getGCPChannel().String(),
+			vm.getGCPChannel()))
+	}
+	return out.mustValidate()
 }

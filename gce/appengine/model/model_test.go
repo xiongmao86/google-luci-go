@@ -773,7 +773,7 @@ func TestVM(t *testing.T) {
 	Convey("GetInstance", t, func() {
 		Convey("empty", func() {
 			v := &VM{}
-			i := v.GetInstance()
+			i := v.GetInstance().Stable
 			So(i.Disks, ShouldHaveLength, 0)
 			So(i.MachineType, ShouldEqual, "")
 			So(i.Metadata, ShouldBeNil)
@@ -822,7 +822,7 @@ func TestVM(t *testing.T) {
 					},
 				},
 			}
-			i := v.GetInstance()
+			i := v.GetInstance().Stable
 			So(i.Disks, ShouldHaveLength, 1)
 			So(i.MachineType, ShouldEqual, "type")
 			So(i.Metadata, ShouldBeNil)
