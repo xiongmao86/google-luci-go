@@ -39,6 +39,30 @@
       },
       "revId": "660bfec73642c8622ee3c418e42cf2d8dcdfb0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadba30f_a5f2e8d4",
+        "filename": "lucicfg/cli/base/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-19T01:55:50Z",
+      "side": 1,
+      "message": "Actually, it should be fine.  We always use `services.cfg` to switch back to legacy validation on individual service level.",
+      "parentUuid": "03172fdd_220a8f5d",
+      "range": {
+        "startLine": 233,
+        "startChar": 112,
+        "endLine": 233,
+        "endChar": 156
+      },
+      "revId": "660bfec73642c8622ee3c418e42cf2d8dcdfb0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
