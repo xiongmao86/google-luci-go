@@ -18,7 +18,9 @@ import (
 	"context"
 	"fmt"
 
+	"go.chromium.org/luci/bisection/metrics"
 	"go.chromium.org/luci/bisection/model"
+	bisectionpb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon/field"
@@ -52,18 +54,33 @@ const (
 	ActionTypeCommentRevert = "comment_revert"
 )
 
-func updateCulpritActionCounter(c context.Context, suspect *model.Suspect, failureType string, actionType ActionType) error {
-	bbid, err := datastoreutil.GetAssociatedBuildID(c, suspect)
-	if err != nil {
-		return errors.Annotate(err, "GetAssociatedBuildID").Err()
+func updateCulpritActionCounter(c context.Context, suspect *model.Suspect, actionType ActionType) error {
+	var failureType string
+	var project string
+	switch suspect.AnalysisType {
+	case bisectionpb.AnalysisType_COMPILE_FAILURE_ANALYSIS:
+		bbid, err := datastoreutil.GetAssociatedBuildID(c, suspect)
+		if err != nil {
+			return errors.Annotate(err, "GetAssociatedBuildID").Err()
+		}
+		failureType = string(metrics.AnalysisTypeCompile)
+		build, err := datastoreutil.GetBuild(c, bbid)
+		if err != nil {
+			return errors.Annotate(err, "getting build %d", bbid).Err()
+		}
+		if build == nil {
+			return fmt.Errorf("no build %d", bbid)
+		}
+		project = build.Project
+	case bisectionpb.AnalysisType_TEST_FAILURE_ANALYSIS:
+		failureType = string(metrics.AnalysisTypeTest)
+		tfa, err := datastoreutil.FetchTestFailureAnalysisForSuspect(c, suspect)
+		if err != nil {
+			return err
+		}
+		project = tfa.Project
 	}
-	build, err := datastoreutil.GetBuild(c, bbid)
-	if err != nil {
-		return errors.Annotate(err, "getting build %d", bbid).Err()
-	}
-	if build == nil {
-		return fmt.Errorf("no build %d", bbid)
-	}
-	culpritActionCounter.Add(c, 1, build.Project, failureType, string(actionType))
+
+	culpritActionCounter.Add(c, 1, project, failureType, string(actionType))
 	return nil
 }

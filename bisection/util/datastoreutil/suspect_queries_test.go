@@ -222,6 +222,7 @@ func TestGetAssociatedBuildID(t *testing.T) {
 			},
 			ReviewUrl:          "https://test-review.googlesource.com/c/chromium/test/+/876543",
 			VerificationStatus: model.SuspectVerificationStatus_UnderVerification,
+			AnalysisType:       pb.AnalysisType_COMPILE_FAILURE_ANALYSIS,
 		}
 		So(datastore.Put(ctx, heuristicSuspect), ShouldBeNil)
 		datastore.GetTestable(ctx).CatchupIndexes()
