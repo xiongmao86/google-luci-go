@@ -21,11 +21,10 @@ import (
 	"testing"
 
 	"cloud.google.com/go/compute/metadata"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/gce/appengine/testing/roundtripper"
 	"go.chromium.org/luci/gce/vmtoken"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestNewClient(t *testing.T) {

@@ -19,9 +19,9 @@ import (
 	"fmt"
 	"testing"
 
-	"go.chromium.org/luci/common/errors"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 func TestError(t *testing.T) {

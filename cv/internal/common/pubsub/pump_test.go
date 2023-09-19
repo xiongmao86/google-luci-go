@@ -21,12 +21,11 @@ import (
 	"time"
 
 	"cloud.google.com/go/pubsub"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/cv/internal/cvtesting"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestPullingBatchProcessor(t *testing.T) {

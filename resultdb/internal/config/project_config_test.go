@@ -20,6 +20,8 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/protobuf/encoding/prototext"
+
 	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/config"
@@ -27,10 +29,8 @@ import (
 	cfgmem "go.chromium.org/luci/config/impl/memory"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/caching"
-	"google.golang.org/protobuf/encoding/prototext"
-
 	configpb "go.chromium.org/luci/resultdb/proto/config"
+	"go.chromium.org/luci/server/caching"
 )
 
 var textPBMultiline = prototext.MarshalOptions{

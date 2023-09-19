@@ -21,13 +21,12 @@ import (
 	"os/exec"
 	"strings"
 
-	"go.chromium.org/luci/vpython/python"
-
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/exitcode"
 	"go.chromium.org/luci/common/system/prober"
+	"go.chromium.org/luci/vpython/python"
 )
 
 const (

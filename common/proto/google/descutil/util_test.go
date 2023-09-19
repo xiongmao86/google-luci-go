@@ -18,10 +18,9 @@ import (
 	"os"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 	pb "google.golang.org/protobuf/types/descriptorpb"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestUtil(t *testing.T) {

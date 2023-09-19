@@ -18,9 +18,8 @@ import (
 	"io/ioutil"
 	"testing"
 
-	"google.golang.org/protobuf/types/known/structpb"
-
 	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/protobuf/types/known/structpb"
 
 	. "go.chromium.org/luci/common/testing/assertions"
 )

@@ -25,12 +25,11 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/descriptorpb"
 
 	"go.chromium.org/luci/common/proto/google/descutil"
 	"go.chromium.org/luci/grpc/discovery"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 // force test services registration.

@@ -24,10 +24,9 @@ import (
 	"os"
 	"os/exec"
 
+	"github.com/golang/protobuf/jsonpb"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/descriptorpb"
-
-	"github.com/golang/protobuf/jsonpb"
 )
 
 func run() error {

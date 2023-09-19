@@ -30,11 +30,10 @@ import (
 	"go.starlark.net/lib/json"
 	"go.starlark.net/starlark"
 
+	embedded "go.chromium.org/luci/lucicfg/starlark"
 	"go.chromium.org/luci/starlark/builtins"
 	"go.chromium.org/luci/starlark/interpreter"
 	"go.chromium.org/luci/starlark/starlarkproto"
-
-	embedded "go.chromium.org/luci/lucicfg/starlark"
 )
 
 // Inputs define all inputs for the config generator.

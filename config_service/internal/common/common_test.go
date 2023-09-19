@@ -19,17 +19,16 @@ import (
 	"testing"
 
 	"cloud.google.com/go/storage"
+	"github.com/golang/mock/gomock"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/gcloud/gs"
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/config_service/internal/clients"
 	"go.chromium.org/luci/config_service/testutil"
-
-	"github.com/golang/mock/gomock"
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestCommon(t *testing.T) {

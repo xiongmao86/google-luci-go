@@ -20,16 +20,14 @@ import (
 	"strings"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/common/proto/google/descutil"
-
 	// Register proto extensions defined in util.proto.
 	_ "go.chromium.org/luci/common/proto/google/descutil/internal"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestPrinter(t *testing.T) {

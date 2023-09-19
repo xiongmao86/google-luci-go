@@ -17,9 +17,9 @@ package rules
 import (
 	"testing"
 
-	configpb "go.chromium.org/luci/analysis/proto/config"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	configpb "go.chromium.org/luci/analysis/proto/config"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

@@ -24,7 +24,6 @@ import (
 	"cloud.google.com/go/compute/metadata"
 
 	"go.chromium.org/luci/auth"
-
 	"go.chromium.org/luci/gce/vmtoken"
 )
 

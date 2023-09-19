@@ -18,10 +18,10 @@ import (
 	"fmt"
 
 	"github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/luci/common/testing/assertions"
 	"google.golang.org/protobuf/proto"
 
 	mpb "go.chromium.org/luci/analysis/internal/bugs/monorail/api_proto"
+	"go.chromium.org/luci/common/testing/assertions"
 )
 
 // IssueData is a representation of all data stored for an issue, used by

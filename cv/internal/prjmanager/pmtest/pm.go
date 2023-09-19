@@ -19,9 +19,8 @@ import (
 	"sort"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
-
-	"go.chromium.org/luci/server/tq/tqtesting"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -29,8 +28,7 @@ import (
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/server/tq/tqtesting"
 )
 
 // Projects returns list of projects from tasks for PM.

@@ -23,10 +23,8 @@ import (
 	luciflag "go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon"
-
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/module"
-
 	"go.chromium.org/luci/server/tq/internal/db"
 	"go.chromium.org/luci/server/tq/tqtesting"
 )

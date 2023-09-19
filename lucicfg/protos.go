@@ -18,25 +18,11 @@ import (
 	"fmt"
 	"strings"
 
+	// Dependency of some LUCI protos.
+	_ "github.com/envoyproxy/protoc-gen-validate/validate"
 	"go.starlark.net/starlark"
-	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/reflect/protodesc"
-	"google.golang.org/protobuf/reflect/protoregistry"
-	"google.golang.org/protobuf/types/descriptorpb"
-
-	"go.chromium.org/luci/common/data/stringset"
-	"go.chromium.org/luci/common/logging"
-	luciproto "go.chromium.org/luci/common/proto"
-	"go.chromium.org/luci/starlark/interpreter"
-	"go.chromium.org/luci/starlark/starlarkproto"
-
-	_ "google.golang.org/protobuf/types/known/anypb"
-	_ "google.golang.org/protobuf/types/known/durationpb"
-	_ "google.golang.org/protobuf/types/known/emptypb"
-	_ "google.golang.org/protobuf/types/known/structpb"
-	_ "google.golang.org/protobuf/types/known/timestamppb"
-	_ "google.golang.org/protobuf/types/known/wrapperspb"
-
+	// This covers all of google/api/*.proto
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	_ "google.golang.org/genproto/googleapis/type/calendarperiod"
 	_ "google.golang.org/genproto/googleapis/type/color"
 	_ "google.golang.org/genproto/googleapis/type/date"
@@ -48,14 +34,21 @@ import (
 	_ "google.golang.org/genproto/googleapis/type/postaladdress"
 	_ "google.golang.org/genproto/googleapis/type/quaternion"
 	_ "google.golang.org/genproto/googleapis/type/timeofday"
-
-	// This covers all of google/api/*.proto
-	_ "google.golang.org/genproto/googleapis/api/annotations"
-
-	// Dependency of some LUCI protos.
-	_ "github.com/envoyproxy/protoc-gen-validate/validate"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protodesc"
+	"google.golang.org/protobuf/reflect/protoregistry"
+	"google.golang.org/protobuf/types/descriptorpb"
+	_ "google.golang.org/protobuf/types/known/anypb"
+	_ "google.golang.org/protobuf/types/known/durationpb"
+	_ "google.golang.org/protobuf/types/known/emptypb"
+	_ "google.golang.org/protobuf/types/known/structpb"
+	_ "google.golang.org/protobuf/types/known/timestamppb"
+	_ "google.golang.org/protobuf/types/known/wrapperspb"
 
 	_ "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/logging"
+	luciproto "go.chromium.org/luci/common/proto"
 	_ "go.chromium.org/luci/common/proto/config"
 	_ "go.chromium.org/luci/common/proto/realms"
 	_ "go.chromium.org/luci/cv/api/config/legacy"
@@ -65,6 +58,8 @@ import (
 	_ "go.chromium.org/luci/milo/proto/projectconfig"
 	_ "go.chromium.org/luci/resultdb/proto/v1"
 	_ "go.chromium.org/luci/scheduler/appengine/messages"
+	"go.chromium.org/luci/starlark/interpreter"
+	"go.chromium.org/luci/starlark/starlarkproto"
 )
 
 // Collection of built-in descriptor sets built from the protobuf registry

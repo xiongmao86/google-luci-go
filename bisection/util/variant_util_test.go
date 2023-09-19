@@ -18,6 +18,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	. "go.chromium.org/luci/common/testing/assertions"
 )

@@ -20,12 +20,11 @@ import (
 
 	"github.com/google/tink/go/aead"
 	"github.com/google/tink/go/keyset"
+	. "github.com/smartystreets/goconvey/convey"
 
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/server/encryptedcookies/internal/encryptedcookiespb"
 	"go.chromium.org/luci/server/encryptedcookies/session/sessionpb"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestGenerateNonce(t *testing.T) {

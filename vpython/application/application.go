@@ -26,12 +26,6 @@ import (
 	"github.com/maruel/subcommands"
 	"github.com/mitchellh/go-homedir"
 
-	"go.chromium.org/luci/vpython"
-	vpythonAPI "go.chromium.org/luci/vpython/api/vpython"
-	"go.chromium.org/luci/vpython/python"
-	"go.chromium.org/luci/vpython/spec"
-	"go.chromium.org/luci/vpython/venv"
-
 	cipdVersion "go.chromium.org/luci/cipd/version"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
@@ -40,6 +34,11 @@ import (
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/filesystem"
 	"go.chromium.org/luci/common/system/prober"
+	"go.chromium.org/luci/vpython"
+	vpythonAPI "go.chromium.org/luci/vpython/api/vpython"
+	"go.chromium.org/luci/vpython/python"
+	"go.chromium.org/luci/vpython/spec"
+	"go.chromium.org/luci/vpython/venv"
 )
 
 const (

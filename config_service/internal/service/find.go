@@ -27,9 +27,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/config_service/internal/model"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // Finder provides fast look up for services interested in the provided config.

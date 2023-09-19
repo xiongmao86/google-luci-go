@@ -22,12 +22,11 @@ import (
 	"runtime"
 	"strings"
 
-	"go.chromium.org/luci/vpython/api/vpython"
-
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	cproto "go.chromium.org/luci/common/proto"
 	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/vpython/api/vpython"
 )
 
 // DefaultPartnerSuffix is the default filesystem suffix for a script's partner

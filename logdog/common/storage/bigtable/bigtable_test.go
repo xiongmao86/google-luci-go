@@ -17,11 +17,10 @@ package bigtable
 import (
 	"testing"
 
-	"go.chromium.org/luci/logdog/common/storage"
-
 	"cloud.google.com/go/bigtable"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/logdog/common/storage"
 )
 
 func TestBigTable(t *testing.T) {

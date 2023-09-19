@@ -23,13 +23,11 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"github.com/mgutz/ansi"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"go.chromium.org/luci/common/clock/testclock"
-
 	pb "go.chromium.org/luci/buildbucket/proto"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/clock/testclock"
 )
 
 var buildJSON = `

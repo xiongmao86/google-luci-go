@@ -18,14 +18,12 @@ import (
 	"sort"
 	"testing"
 
-	"go.chromium.org/luci/common/data/stringset"
-
-	cfgpb "go.chromium.org/luci/cv/api/config/v2"
-	"go.chromium.org/luci/cv/internal/configs/prjcfg"
-
 	. "github.com/smartystreets/goconvey/convey"
 
+	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/assertions"
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 )
 
 func TestPartitionConfig(t *testing.T) {

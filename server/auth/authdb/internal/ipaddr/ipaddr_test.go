@@ -18,10 +18,10 @@ import (
 	"net"
 	"testing"
 
-	"go.chromium.org/luci/server/auth/service/protocol"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/server/auth/service/protocol"
 )
 
 func TestAllowlist(t *testing.T) {

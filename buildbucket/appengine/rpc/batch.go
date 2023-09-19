@@ -24,13 +24,12 @@ import (
 	"google.golang.org/grpc/codes"
 	grpcStatus "google.golang.org/grpc/status"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/appstatus"
-
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 const (

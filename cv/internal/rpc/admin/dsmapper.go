@@ -24,10 +24,9 @@ import (
 
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
+	adminpb "go.chromium.org/luci/cv/internal/rpc/admin/api"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/dsmapper"
-
-	adminpb "go.chromium.org/luci/cv/internal/rpc/admin/api"
 )
 
 var (

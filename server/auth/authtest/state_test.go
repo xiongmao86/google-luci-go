@@ -19,11 +19,11 @@ import (
 	"net"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/realms"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 var testPerm = realms.RegisterPermission("testing.tests.perm")

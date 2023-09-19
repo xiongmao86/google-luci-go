@@ -22,15 +22,14 @@ import (
 	"strconv"
 	"testing"
 
+	"github.com/golang/protobuf/proto"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/server/router"
-
-	"github.com/golang/protobuf/proto"
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 type greeterService struct {

@@ -19,17 +19,16 @@ import (
 	"crypto/sha1"
 	"testing"
 
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/gae/service/datastore"
+	. "github.com/smartystreets/goconvey/convey"
 
+	"go.chromium.org/luci/common/clock"
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 func TestTaskHandler(t *testing.T) {

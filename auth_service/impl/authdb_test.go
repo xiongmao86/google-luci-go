@@ -18,12 +18,12 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth/authdb"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestAuthDBProvider(t *testing.T) {

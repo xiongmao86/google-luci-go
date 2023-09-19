@@ -20,9 +20,9 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/luci/cipd/common"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/cipd/common"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

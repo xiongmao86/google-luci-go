@@ -19,6 +19,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+
 	"go.chromium.org/luci/analysis/internal/bqutil"
 	"go.chromium.org/luci/analysis/internal/config"
 	"go.chromium.org/luci/common/errors"

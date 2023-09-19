@@ -18,10 +18,11 @@ import (
 	"context"
 	"fmt"
 
+	"google.golang.org/protobuf/reflect/protoreflect"
+
 	"go.chromium.org/luci/auth_service/api/taskspb"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/tq"
-	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 func init() {

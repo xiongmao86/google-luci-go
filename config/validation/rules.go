@@ -22,7 +22,6 @@ import (
 	"go.chromium.org/luci/common/data/text/pattern"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/luci/config/vars"
 )
 

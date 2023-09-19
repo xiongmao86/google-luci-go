@@ -25,11 +25,10 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/server/quota/quotapb"
-	"go.chromium.org/luci/server/tq"
-
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
+	"go.chromium.org/luci/server/quota/quotapb"
+	"go.chromium.org/luci/server/tq"
 )
 
 // PM encapsulates Project Manager notified by the ConfigRefresher.

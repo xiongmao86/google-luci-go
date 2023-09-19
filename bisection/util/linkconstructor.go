@@ -20,7 +20,6 @@ import (
 	"net/url"
 
 	"go.chromium.org/luci/bisection/internal/gerrit"
-
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/gae/service/info"
 )

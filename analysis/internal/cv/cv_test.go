@@ -18,9 +18,9 @@ import (
 	"context"
 	"testing"
 
-	cvv0 "go.chromium.org/luci/cv/api/v0"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	cvv0 "go.chromium.org/luci/cv/api/v0"
 )
 
 func TestGetRun(t *testing.T) {

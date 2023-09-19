@@ -20,14 +20,14 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/gae/service/datastore"
 	srvtsmon "go.chromium.org/luci/server/tsmon"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestFindGaps(t *testing.T) {

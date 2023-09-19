@@ -21,9 +21,9 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/luci/cipd/appengine/impl/testutil"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/cipd/appengine/impl/testutil"
 )
 
 type cbReaderAt struct {

@@ -18,11 +18,11 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/common/clock/testclock"
-	"go.chromium.org/luci/logdog/client/butlerlib/streamproto"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/logdog/client/butlerlib/streamproto"
 )
 
 func TestOptions(t *testing.T) {

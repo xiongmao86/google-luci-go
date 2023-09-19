@@ -20,10 +20,9 @@ import (
 	"reflect"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/api/compute/v1"
 	"google.golang.org/api/googleapi"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestJSONRoundTripper(t *testing.T) {

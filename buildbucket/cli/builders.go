@@ -24,10 +24,9 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/system/pager"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func cmdBuilders(p Params) *subcommands.Command {

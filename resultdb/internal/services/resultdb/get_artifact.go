@@ -20,7 +20,6 @@ import (
 	"time"
 
 	"cloud.google.com/go/storage"
-
 	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/common/clock"

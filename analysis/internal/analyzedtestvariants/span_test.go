@@ -19,19 +19,17 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
-
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/server/span"
 
 	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/analysis/internal/testutil"
 	"go.chromium.org/luci/analysis/internal/testutil/insert"
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/clock"
 	. "go.chromium.org/luci/common/testing/assertions"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/server/span"
 )
 
 func TestAnalyzedTestVariantSpan(t *testing.T) {

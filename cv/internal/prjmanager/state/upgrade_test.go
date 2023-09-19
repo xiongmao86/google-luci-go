@@ -17,10 +17,10 @@ package state
 import (
 	"testing"
 
-	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 )
 
 func TestUpgradeIfNecessary(t *testing.T) {

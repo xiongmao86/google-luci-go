@@ -21,7 +21,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/types"
-
 	"go.chromium.org/luci/cv/internal/common"
 )
 

@@ -17,9 +17,9 @@ package textpb
 import (
 	"testing"
 
-	"go.chromium.org/luci/common/proto/textpb/internal"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/proto/textpb/internal"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

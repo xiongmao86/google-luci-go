@@ -20,7 +20,6 @@ import (
 	"time"
 
 	"go.chromium.org/luci/bisection/model"
-
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"

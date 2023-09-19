@@ -18,9 +18,9 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/analysis/internal/bugs/buganizer"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/analysis/internal/bugs/buganizer"
 )
 
 func TestCron(t *testing.T) {

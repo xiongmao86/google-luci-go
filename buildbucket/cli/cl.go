@@ -22,12 +22,11 @@ import (
 	"regexp"
 	"strconv"
 
-	"go.chromium.org/luci/common/api/gerrit"
-	"go.chromium.org/luci/common/sync/parallel"
-
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/api/gerrit"
 	luciflag "go.chromium.org/luci/common/flag"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/common/sync/parallel"
 )
 
 type clsFlag struct {

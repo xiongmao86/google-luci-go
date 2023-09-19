@@ -19,9 +19,9 @@ import (
 	"testing"
 	"time"
 
-	ds "go.chromium.org/luci/gae/service/datastore"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	ds "go.chromium.org/luci/gae/service/datastore"
 )
 
 var fakeKey = key("parentKind", "sid", "knd", 10)

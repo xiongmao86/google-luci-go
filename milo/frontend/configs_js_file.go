@@ -17,12 +17,12 @@ package frontend
 import (
 	"text/template"
 
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/router"
 	"google.golang.org/protobuf/encoding/protojson"
 
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/milo/internal/config"
 	configpb "go.chromium.org/luci/milo/proto/config"
+	"go.chromium.org/luci/server/router"
 )
 
 // configsJSHandler serves /configs.js used by the browser-side.

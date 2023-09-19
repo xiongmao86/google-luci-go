@@ -17,9 +17,8 @@ package builtins
 import (
 	"testing"
 
-	"go.starlark.net/starlark"
-
 	. "github.com/smartystreets/goconvey/convey"
+	"go.starlark.net/starlark"
 )
 
 func TestFail(t *testing.T) {

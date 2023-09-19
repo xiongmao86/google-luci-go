@@ -23,6 +23,7 @@ import (
 
 	"cloud.google.com/go/spanner"
 	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/spantest"
 	"go.chromium.org/luci/common/tsmon"

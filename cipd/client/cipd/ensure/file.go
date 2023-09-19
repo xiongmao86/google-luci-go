@@ -24,9 +24,6 @@ import (
 	"strings"
 	"unicode"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/iotools"
-	"go.chromium.org/luci/common/sync/parallel"
 	"golang.org/x/exp/slices"
 
 	"go.chromium.org/luci/cipd/client/cipd/deployer"
@@ -34,6 +31,9 @@ import (
 	"go.chromium.org/luci/cipd/client/cipd/template"
 	"go.chromium.org/luci/cipd/common"
 	"go.chromium.org/luci/cipd/common/cipderr"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/iotools"
+	"go.chromium.org/luci/common/sync/parallel"
 )
 
 // File is an in-process representation of the 'ensure file' format.

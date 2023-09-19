@@ -30,6 +30,7 @@ import (
 
 	nativeDatastore "cloud.google.com/go/datastore"
 	"github.com/golang/mock/gomock"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/api/option"
 
 	"go.chromium.org/luci/auth"
@@ -45,6 +46,15 @@ import (
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/common/tsmon/types"
+	bbfake "go.chromium.org/luci/cv/internal/buildbucket/fake"
+	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/common/bq"
+	"go.chromium.org/luci/cv/internal/common/tree"
+	"go.chromium.org/luci/cv/internal/common/tree/treetest"
+	"go.chromium.org/luci/cv/internal/configs/srvcfg"
+	"go.chromium.org/luci/cv/internal/gerrit"
+	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
+	listenerpb "go.chromium.org/luci/cv/settings/listener"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/cloud"
 	"go.chromium.org/luci/gae/impl/memory"
@@ -57,18 +67,6 @@ import (
 	"go.chromium.org/luci/server/tq"
 	"go.chromium.org/luci/server/tq/tqtesting"
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
-
-	bbfake "go.chromium.org/luci/cv/internal/buildbucket/fake"
-	"go.chromium.org/luci/cv/internal/common"
-	"go.chromium.org/luci/cv/internal/common/bq"
-	"go.chromium.org/luci/cv/internal/common/tree"
-	"go.chromium.org/luci/cv/internal/common/tree/treetest"
-	"go.chromium.org/luci/cv/internal/configs/srvcfg"
-	"go.chromium.org/luci/cv/internal/gerrit"
-	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
-	listenerpb "go.chromium.org/luci/cv/settings/listener"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 const gaeTopLevelDomain = ".appspot.com"

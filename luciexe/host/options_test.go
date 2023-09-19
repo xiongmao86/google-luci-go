@@ -17,11 +17,11 @@ package host
 import (
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/logdog/client/butlerlib/streamproto"
 	"go.chromium.org/luci/logdog/common/viewer"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestOptions(t *testing.T) {

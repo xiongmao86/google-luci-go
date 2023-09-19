@@ -19,7 +19,6 @@ import (
 
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/grpc/prpc"
-
 	"go.chromium.org/luci/tokenserver/api/minter/v1"
 )
 

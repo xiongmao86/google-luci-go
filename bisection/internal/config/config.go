@@ -17,10 +17,9 @@ package config
 import (
 	"context"
 
-	configpb "go.chromium.org/luci/bisection/proto/config"
-
 	"google.golang.org/protobuf/proto"
 
+	configpb "go.chromium.org/luci/bisection/proto/config"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgcache"

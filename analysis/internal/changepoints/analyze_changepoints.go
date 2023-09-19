@@ -21,6 +21,7 @@ import (
 	"math"
 
 	"cloud.google.com/go/spanner"
+
 	"go.chromium.org/luci/analysis/internal/changepoints/bayesian"
 	"go.chromium.org/luci/analysis/internal/changepoints/bqexporter"
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"

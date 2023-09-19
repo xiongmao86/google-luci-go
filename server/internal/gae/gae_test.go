@@ -22,13 +22,12 @@ import (
 	"net/url"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 
+	. "go.chromium.org/luci/common/testing/assertions"
 	gaebasepb "go.chromium.org/luci/server/internal/gae/base"
 	remotepb "go.chromium.org/luci/server/internal/gae/remote_api"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestCall(t *testing.T) {

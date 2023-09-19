@@ -17,9 +17,9 @@ package bbinput
 import (
 	"testing"
 
-	bbpb "go.chromium.org/luci/buildbucket/proto"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

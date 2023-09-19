@@ -17,9 +17,8 @@ package reflectutil
 import (
 	"testing"
 
-	"google.golang.org/protobuf/reflect/protoreflect"
-
 	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 func TestPath(t *testing.T) {

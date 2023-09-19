@@ -37,7 +37,6 @@ import (
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/data/text/indented"
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )

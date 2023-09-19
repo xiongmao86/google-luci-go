@@ -20,11 +20,11 @@ import (
 	"os"
 	"strings"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/cipkg/base/generators"
 	"go.chromium.org/luci/cipkg/core"
 	"go.chromium.org/luci/common/system/environ"
-
-	"google.golang.org/protobuf/proto"
 )
 
 // Generator is a general purpose generator which generates dependencies and

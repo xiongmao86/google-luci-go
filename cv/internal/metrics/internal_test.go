@@ -19,9 +19,9 @@ import (
 	"reflect"
 	"testing"
 
-	"go.chromium.org/luci/common/tsmon/types"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/tsmon/types"
 )
 
 func TestInternalMetrics(t *testing.T) {

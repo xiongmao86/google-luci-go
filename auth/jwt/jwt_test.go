@@ -21,10 +21,10 @@ import (
 	"fmt"
 	"testing"
 
-	"go.chromium.org/luci/server/auth/signing/signingtest"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/server/auth/signing/signingtest"
 )
 
 func TestVerifyJWT(t *testing.T) {

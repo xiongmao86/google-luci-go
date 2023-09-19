@@ -30,12 +30,6 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/luci/common/bq"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/span"
-	"go.chromium.org/luci/server/tq"
-
 	"go.chromium.org/luci/analysis/internal"
 	"go.chromium.org/luci/analysis/internal/bqutil"
 	spanutil "go.chromium.org/luci/analysis/internal/span"
@@ -43,6 +37,11 @@ import (
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
 	bqpb "go.chromium.org/luci/analysis/proto/bq"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/bq"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/span"
+	"go.chromium.org/luci/server/tq"
 )
 
 func testVariantName(realm, testID, variantHash string) string {

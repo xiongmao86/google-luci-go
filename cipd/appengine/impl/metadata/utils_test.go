@@ -17,11 +17,10 @@ package metadata
 import (
 	"testing"
 
-	"go.chromium.org/luci/common/data/stringset"
+	. "github.com/smartystreets/goconvey/convey"
 
 	api "go.chromium.org/luci/cipd/api/cipd/v1"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/data/stringset"
 )
 
 func TestGetACLs(t *testing.T) {

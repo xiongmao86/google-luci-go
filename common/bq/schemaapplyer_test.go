@@ -21,9 +21,9 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/api/googleapi"
 
-	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/server/caching"

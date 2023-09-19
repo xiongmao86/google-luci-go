@@ -23,11 +23,9 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
-
-	"go.chromium.org/luci/common/bq"
-	"go.chromium.org/luci/common/clock"
 
 	"go.chromium.org/luci/analysis/internal"
 	"go.chromium.org/luci/analysis/internal/span"
@@ -37,8 +35,8 @@ import (
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
 	bqpb "go.chromium.org/luci/analysis/proto/bq"
 	pb "go.chromium.org/luci/analysis/proto/v1"
-
-	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/bq"
+	"go.chromium.org/luci/common/clock"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

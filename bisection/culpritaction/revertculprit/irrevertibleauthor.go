@@ -19,7 +19,6 @@ import (
 	"regexp"
 
 	"go.chromium.org/luci/bisection/internal/gerrit"
-
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 )
 

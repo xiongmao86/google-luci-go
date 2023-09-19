@@ -19,9 +19,9 @@ import (
 	"io"
 	"testing"
 
-	"go.chromium.org/luci/logdog/api/logpb"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/logdog/api/logpb"
 )
 
 // testSource implements the Source interface using stubbed data.

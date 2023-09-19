@@ -18,10 +18,9 @@ package settings
 import (
 	"flag"
 
-	"go.chromium.org/luci/common/errors"
-
 	api "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/cipd/appengine/impl/gs"
+	"go.chromium.org/luci/common/errors"
 )
 
 // Settings contain CIPD backend settings.

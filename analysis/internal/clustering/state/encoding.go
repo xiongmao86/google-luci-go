@@ -20,7 +20,6 @@ import (
 
 	"go.chromium.org/luci/analysis/internal/clustering"
 	cpb "go.chromium.org/luci/analysis/internal/clustering/proto"
-
 	"go.chromium.org/luci/common/errors"
 )
 

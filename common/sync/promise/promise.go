@@ -42,8 +42,8 @@ type Promise struct {
 	// onGet, if not nil, is invoked when Get is called.
 	onGet func(context.Context)
 
-	data any // The Promise's data.
-	err  error       // The error status.
+	data any   // The Promise's data.
+	err  error // The error status.
 }
 
 // New instantiates a new, empty Promise instance. The Promise's value will be

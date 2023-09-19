@@ -17,9 +17,9 @@ package builtins
 import (
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"go.starlark.net/starlark"
 
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

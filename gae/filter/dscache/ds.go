@@ -21,7 +21,6 @@ import (
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
 	ds "go.chromium.org/luci/gae/service/datastore"
 )
 

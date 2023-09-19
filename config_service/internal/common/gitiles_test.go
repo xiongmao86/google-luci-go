@@ -17,9 +17,9 @@ package common
 import (
 	"testing"
 
-	cfgcommonpb "go.chromium.org/luci/common/proto/config"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	cfgcommonpb "go.chromium.org/luci/common/proto/config"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

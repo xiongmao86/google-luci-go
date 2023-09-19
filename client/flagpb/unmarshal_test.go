@@ -18,10 +18,9 @@ import (
 	"os"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/descriptorpb"
-
-	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/common/proto/google/descutil"
 	. "go.chromium.org/luci/common/testing/assertions"

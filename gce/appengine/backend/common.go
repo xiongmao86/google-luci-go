@@ -24,10 +24,9 @@ import (
 
 	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/gce/api/tasks/v1"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
-
-	"go.chromium.org/luci/gce/api/tasks/v1"
 )
 
 // dspKey is the key to a *tq.Dispatcher in the context.

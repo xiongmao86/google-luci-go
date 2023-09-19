@@ -17,14 +17,12 @@ package cipd
 import (
 	"context"
 
+	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/grpc"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	"google.golang.org/grpc"
-
 	api "go.chromium.org/luci/cipd/api/cipd/v1"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 // This file has no tests, but contains definition of mocks for cas.Storage and

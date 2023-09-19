@@ -19,7 +19,6 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-
 	"google.golang.org/protobuf/proto"
 
 	bqpb "go.chromium.org/luci/analysis/proto/bq"

@@ -21,7 +21,6 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
-
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
 

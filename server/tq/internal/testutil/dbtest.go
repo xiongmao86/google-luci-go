@@ -19,11 +19,11 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/server/tq/internal/db"
 	"go.chromium.org/luci/server/tq/internal/partition"
 	"go.chromium.org/luci/server/tq/internal/reminder"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 // RunDBAcceptance tests a database implementation.

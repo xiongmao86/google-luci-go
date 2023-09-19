@@ -22,11 +22,10 @@ import (
 	"os"
 	"syscall"
 
-	"go.chromium.org/luci/vpython/python"
-	"go.chromium.org/luci/vpython/venv"
-
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/system/environ"
+	"go.chromium.org/luci/vpython/python"
+	"go.chromium.org/luci/vpython/venv"
 )
 
 // systemSpecificLaunch launches the process described by "cmd" while ensuring

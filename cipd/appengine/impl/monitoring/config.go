@@ -17,6 +17,7 @@ package monitoring
 import (
 	"context"
 
+	api "go.chromium.org/luci/cipd/api/config/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
@@ -24,8 +25,6 @@ import (
 	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
-
-	api "go.chromium.org/luci/cipd/api/config/v1"
 )
 
 var cachedCfg = cfgcache.Register(&cfgcache.Entry{

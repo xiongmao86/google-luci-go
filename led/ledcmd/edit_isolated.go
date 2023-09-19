@@ -29,9 +29,8 @@ import (
 	"go.chromium.org/luci/client/casclient"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	apipb "go.chromium.org/luci/swarming/proto/api"
-
 	"go.chromium.org/luci/led/job"
+	apipb "go.chromium.org/luci/swarming/proto/api"
 )
 
 // IsolatedTransformer is a function which receives a directory on the local

@@ -18,9 +18,9 @@ import (
 	"context"
 	"testing"
 
-	api "go.chromium.org/luci/cipd/api/cipd/v1"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	api "go.chromium.org/luci/cipd/api/cipd/v1"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

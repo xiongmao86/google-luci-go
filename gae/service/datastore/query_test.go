@@ -18,9 +18,9 @@ import (
 	"math"
 	"testing"
 
-	"go.chromium.org/luci/common/sync/parallel"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/sync/parallel"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

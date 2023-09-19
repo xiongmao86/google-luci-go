@@ -23,12 +23,11 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/mask"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/config_service/internal/acl"
 	"go.chromium.org/luci/config_service/internal/model"
 	pb "go.chromium.org/luci/config_service/proto"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
 )
 
 // ListConfigSets returns a list of config sets. Implements pb.ConfigsServer.
@@ -77,9 +76,9 @@ func (c Configs) ListConfigSets(ctx context.Context, req *pb.ListConfigSetsReque
 	}
 
 	// Fetch last_import_attempt if needed.
-        // TODO(crbug.com/1465995): Might be inconsistent between ConfigSet and ImportAttempt
-        // if the ConfigSet gets updated during the two fetches. But it’s rare and costs an
-        // extra call every time. So not putting it in a transaction for now.
+	// TODO(crbug.com/1465995): Might be inconsistent between ConfigSet and ImportAttempt
+	// if the ConfigSet gets updated during the two fetches. But it’s rare and costs an
+	// extra call every time. So not putting it in a transaction for now.
 	if m.MustIncludes("last_import_attempt") != mask.Exclude {
 		attempts := make([]*model.ImportAttempt, len(cfgSets))
 		for i, cs := range cfgSets {

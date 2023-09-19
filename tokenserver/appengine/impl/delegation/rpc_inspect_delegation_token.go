@@ -22,7 +22,6 @@ import (
 
 	"go.chromium.org/luci/server/auth/delegation/messages"
 	"go.chromium.org/luci/server/auth/signing"
-
 	admin "go.chromium.org/luci/tokenserver/api/admin/v1"
 )
 

@@ -20,10 +20,10 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestTimes(t *testing.T) {

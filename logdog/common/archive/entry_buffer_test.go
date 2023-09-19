@@ -21,14 +21,12 @@ import (
 	"time"
 
 	cl "cloud.google.com/go/logging"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/logdog/api/logpb"
-
-	. "github.com/smartystreets/goconvey/convey"
-	//. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestEntryBuffer(t *testing.T) {

@@ -17,10 +17,10 @@ package tryjob
 import (
 	"testing"
 
-	"go.chromium.org/luci/cv/internal/common"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/cv/internal/common"
 )
 
 func TestCLPatchset(t *testing.T) {

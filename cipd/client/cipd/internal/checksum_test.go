@@ -17,12 +17,10 @@ package internal
 import (
 	"testing"
 
-	"go.chromium.org/luci/cipd/client/cipd/internal/messages"
-
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 
-	. "github.com/smartystreets/goconvey/convey"
-
+	"go.chromium.org/luci/cipd/client/cipd/internal/messages"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 

@@ -17,9 +17,9 @@ package prjcfg
 import (
 	"testing"
 
-	cfgpb "go.chromium.org/luci/cv/api/config/v2"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 )
 
 func TestGerritHost(t *testing.T) {

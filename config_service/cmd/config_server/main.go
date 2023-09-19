@@ -22,6 +22,17 @@ import (
 	_ "google.golang.org/grpc/encoding/gzip"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/config_service/internal/clients"
+	"go.chromium.org/luci/config_service/internal/importer"
+	"go.chromium.org/luci/config_service/internal/retention"
+	// Register validation rules for LUCI Config itself.
+	_ "go.chromium.org/luci/config_service/internal/rules"
+	"go.chromium.org/luci/config_service/internal/service"
+	"go.chromium.org/luci/config_service/internal/settings"
+	"go.chromium.org/luci/config_service/internal/ui"
+	"go.chromium.org/luci/config_service/internal/validation"
+	configpb "go.chromium.org/luci/config_service/proto"
+	"go.chromium.org/luci/config_service/rpc"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
@@ -29,27 +40,13 @@ import (
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/encryptedcookies"
+	// Store auth sessions in the datastore.
+	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/tq"
-
-	// Register validation rules for LUCI Config itself.
-	_ "go.chromium.org/luci/config_service/internal/rules"
-
-	// Store auth sessions in the datastore.
-	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
-
-	"go.chromium.org/luci/config_service/internal/clients"
-	"go.chromium.org/luci/config_service/internal/importer"
-	"go.chromium.org/luci/config_service/internal/retention"
-	"go.chromium.org/luci/config_service/internal/service"
-	"go.chromium.org/luci/config_service/internal/settings"
-	"go.chromium.org/luci/config_service/internal/ui"
-	"go.chromium.org/luci/config_service/internal/validation"
-	configpb "go.chromium.org/luci/config_service/proto"
-	"go.chromium.org/luci/config_service/rpc"
 )
 
 func main() {

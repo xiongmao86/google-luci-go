@@ -19,13 +19,12 @@ import (
 	"sort"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/descriptorpb"
 
 	"go.chromium.org/luci/common/data/stringset"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 type CustomChecker struct{}

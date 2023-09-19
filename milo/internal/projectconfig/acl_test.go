@@ -18,6 +18,8 @@ import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/config"
@@ -27,8 +29,6 @@ import (
 	"go.chromium.org/luci/milo/internal/testutils"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestACL(t *testing.T) {

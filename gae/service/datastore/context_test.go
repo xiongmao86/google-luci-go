@@ -19,9 +19,9 @@ import (
 	"strconv"
 	"testing"
 
-	"go.chromium.org/luci/gae/service/info"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/gae/service/info"
 )
 
 type fakeInfo struct{ info.RawInterface }

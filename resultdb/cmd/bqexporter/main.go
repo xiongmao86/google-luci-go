@@ -19,11 +19,10 @@ import (
 
 	"golang.org/x/time/rate"
 
-	"go.chromium.org/luci/server"
-
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
 	"go.chromium.org/luci/resultdb/internal/services/bqexporter"
+	"go.chromium.org/luci/server"
 )
 
 func main() {

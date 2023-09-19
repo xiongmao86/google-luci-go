@@ -21,7 +21,6 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	protov1 "github.com/golang/protobuf/proto"
-
 	"google.golang.org/api/option"
 	"google.golang.org/protobuf/proto"
 

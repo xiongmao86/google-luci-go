@@ -17,13 +17,12 @@ package rules
 import (
 	"testing"
 
-	"go.chromium.org/luci/config/validation"
-
-	"go.chromium.org/luci/config_service/testutil"
-
 	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/config_service/testutil"
 )
 
 func TestValidateAccess(t *testing.T) {

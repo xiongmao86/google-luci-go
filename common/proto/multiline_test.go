@@ -17,9 +17,9 @@ package proto
 import (
 	"testing"
 
-	. "go.chromium.org/luci/common/testing/assertions"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestMultiline(t *testing.T) {

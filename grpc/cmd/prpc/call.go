@@ -24,7 +24,6 @@ import (
 	"strings"
 
 	"github.com/maruel/subcommands"
-
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"

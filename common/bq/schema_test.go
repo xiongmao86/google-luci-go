@@ -18,7 +18,6 @@ import (
 	"testing"
 
 	"cloud.google.com/go/bigquery"
-
 	. "github.com/smartystreets/goconvey/convey"
 )
 

@@ -24,13 +24,6 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/resultdb/pbutil"
-	"go.chromium.org/luci/server/span"
-	"go.chromium.org/luci/server/tq"
-	_ "go.chromium.org/luci/server/tq/txn/spanner"
-
 	"go.chromium.org/luci/analysis/internal/analyzedtestvariants"
 	"go.chromium.org/luci/analysis/internal/config"
 	spanutil "go.chromium.org/luci/analysis/internal/span"
@@ -38,6 +31,12 @@ import (
 	"go.chromium.org/luci/analysis/internal/verdicts"
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
 	configpb "go.chromium.org/luci/analysis/proto/config"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/resultdb/pbutil"
+	"go.chromium.org/luci/server/span"
+	"go.chromium.org/luci/server/tq"
+	_ "go.chromium.org/luci/server/tq/txn/spanner"
 )
 
 const (

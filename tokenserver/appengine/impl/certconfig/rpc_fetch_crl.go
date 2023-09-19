@@ -32,7 +32,6 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	ds "go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/tokenserver/api/admin/v1"
 )
 

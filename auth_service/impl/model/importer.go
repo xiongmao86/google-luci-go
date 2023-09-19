@@ -25,6 +25,8 @@ import (
 	"strings"
 	"time"
 
+	"google.golang.org/protobuf/encoding/prototext"
+
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/common/clock"
@@ -33,8 +35,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
-
-	"google.golang.org/protobuf/encoding/prototext"
 )
 
 // Imports groups from some external tar.gz bundle or plain text list.

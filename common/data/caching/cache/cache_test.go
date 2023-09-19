@@ -24,9 +24,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"go.chromium.org/luci/common/system/filesystem"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/system/filesystem"
 )
 
 func testCache(t *testing.T, c *Cache) HexDigests {

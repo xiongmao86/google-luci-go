@@ -21,12 +21,13 @@ import (
 	"strings"
 
 	"cloud.google.com/go/bigquery"
+	"google.golang.org/api/iterator"
+
 	"go.chromium.org/luci/analysis/internal/bqutil"
 	"go.chromium.org/luci/analysis/pbutil"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"google.golang.org/api/iterator"
 )
 
 var schemaApplyer = bq.NewSchemaApplyer(bq.RegisterSchemaApplyerCache(50))

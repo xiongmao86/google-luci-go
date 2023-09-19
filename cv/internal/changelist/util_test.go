@@ -17,12 +17,11 @@ package changelist
 import (
 	"testing"
 
-	"go.chromium.org/luci/auth/identity"
-
-	"go.chromium.org/luci/cv/internal/gerrit/gerritfake"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/auth/identity"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 )
 
 func TestOwnerIdentity(t *testing.T) {

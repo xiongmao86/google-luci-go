@@ -23,14 +23,14 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
-	"go.chromium.org/luci/config/validation"
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
 	configpb "go.chromium.org/luci/analysis/proto/config"
+	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/config/validation"
 )
 
 const project = "fakeproject"

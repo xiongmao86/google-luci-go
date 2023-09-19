@@ -19,10 +19,10 @@ import (
 	"net/http"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/proto/git"
 	"go.chromium.org/luci/common/proto/gitiles"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 const fakeLogTreeDiffData = ")]}'\n" + `{

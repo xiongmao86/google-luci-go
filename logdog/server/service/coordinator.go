@@ -22,10 +22,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-	"go.chromium.org/luci/server/auth"
-
 	logdog "go.chromium.org/luci/logdog/api/endpoints/coordinator/services/v1"
 	"go.chromium.org/luci/logdog/server/bundleServicesClient"
+	"go.chromium.org/luci/server/auth"
 )
 
 // coordinatorFlags contains configuration of how to contact the coordinator.
