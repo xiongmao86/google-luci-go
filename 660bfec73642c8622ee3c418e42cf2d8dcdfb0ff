@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "660bfec73642c8622ee3c418e42cf2d8dcdfb0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03172fdd_220a8f5d",
+        "filename": "lucicfg/cli/base/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-19T01:42:32Z",
+      "side": 1,
+      "message": "Can we experiment on \"services/luci-xxx-dev\" first to be safe? These LUCI services are critical. It\u0027s better to test their dev first.",
+      "range": {
+        "startLine": 233,
+        "startChar": 112,
+        "endLine": 233,
+        "endChar": 156
+      },
+      "revId": "660bfec73642c8622ee3c418e42cf2d8dcdfb0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
