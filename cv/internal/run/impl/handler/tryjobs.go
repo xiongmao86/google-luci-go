@@ -107,7 +107,6 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 				switch rs.Mode {
 				case run.DryRun, run.FullRun, run.QuickDryRun:
 					msg = "This CL has passed the run"
-					attentionReason = "Run succeeded"
 				case run.NewPatchsetRun:
 				default:
 					panic(fmt.Errorf("unsupported mode %s", rs.Mode))
@@ -130,13 +129,15 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 
 	if run.IsEnded(runStatus) {
 		var meta reviewInputMeta
-		if msg != "" && attentionReason != "" {
+		if msg != "" {
 			whoms := rs.Mode.GerritNotifyTargets()
 			meta = reviewInputMeta{
 				message:        msg,
 				notify:         whoms,
-				addToAttention: whoms,
-				reason:         attentionReason,
+			}
+			if attentionReason != "" {
+				meta.addToAttention = whoms
+				meta.reason = attentionReason
 			}
 		}
 		metas := make(map[common.CLID]reviewInputMeta, len(rs.CLs))
