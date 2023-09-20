@@ -41,6 +41,11 @@ func (c GSClient) Attrs(path gs.Path) (*storage.ObjectAttrs, error) { return nil
 // Objects implements gs.Client.
 func (c GSClient) Objects(path gs.Path) ([]*storage.ObjectAttrs, error) { return nil, nil }
 
+// SignedUrl implements gs.Client.
+func (c GSClient) SignedUrl(p gs.Path, opts *storage.SignedURLOptions) (string, error) {
+	return "", nil
+}
+
 // Close implements gs.Client.
 func (c GSClient) Close() error { return nil }
 
