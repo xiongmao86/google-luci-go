@@ -22,6 +22,30 @@
       },
       "revId": "9ce3360e56fcc7f0ea69eb398e70425cce760132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0400225d_5abc37bb",
+        "filename": "web/rpcexplorer2/src/data/prpc.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-20T23:06:41Z",
+      "side": 1,
+      "message": "Eh, it didn\u0027t occur to me at the time and now it is indeed somewhat late. I also don\u0027t expect it will simplify a lot of code, since the complexity is in interpreting the descriptors, not in deserializing or traversing them. From a quick glance, I don\u0027t see any helpers in protobuf.js for that (it just provides a different representation of descriptors and how to walk them, but nothing like this CL needs).",
+      "parentUuid": "a9cd72f3_3bd04a60",
+      "range": {
+        "startLine": 801,
+        "startChar": 0,
+        "endLine": 803,
+        "endChar": 1
+      },
+      "revId": "9ce3360e56fcc7f0ea69eb398e70425cce760132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
