@@ -21,6 +21,9 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { observer } from 'mobx-react-lite';
 import { useState, MouseEvent } from 'react';
+import { Link } from 'react-router-dom';
+
+import { ChangelogTooltip } from '@root/src/app/components/changelog';
 
 import { useStore } from '@/common/store';
 
@@ -37,15 +40,17 @@ export const AppMenu = observer(() => {
 
   return (
     <>
-      <IconButton
-        onClick={handleOpenMenu}
-        color="inherit"
-        role="button"
-        aria-label="Open menu"
-        title="Open menu"
-      >
-        <MoreVertIcon />
-      </IconButton>
+      <ChangelogTooltip>
+        <IconButton
+          onClick={handleOpenMenu}
+          color="inherit"
+          role="button"
+          aria-label="Open menu"
+          title="Open menu"
+        >
+          <MoreVertIcon />
+        </IconButton>
+      </ChangelogTooltip>
       <Menu
         sx={{ mt: 4 }}
         anchorEl={menuAnchorEl}
@@ -70,6 +75,17 @@ export const AppMenu = observer(() => {
             <SettingsIcon />
           </ListItemIcon>
           <ListItemText>Page Settings</ListItemText>
+        </MenuItem>
+        <MenuItem
+          component={Link}
+          to="/ui/doc/changelog"
+          title="View changelog"
+          onClick={handleCloseMenu}
+        >
+          <ListItemIcon>
+            <SettingsIcon />
+          </ListItemIcon>
+          <ListItemText>Changelog</ListItemText>
         </MenuItem>
       </Menu>
     </>
