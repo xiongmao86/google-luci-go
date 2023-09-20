@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82636a33_406419b3",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T05:45:21Z",
+      "side": 1,
+      "message": "Perhaps we should move this part to another file for the readability (e.g. \"comment_generator.go\"), and perhaps add a test for it?",
+      "revId": "8103a838314b1587edcca1b94063ca21ad74ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
