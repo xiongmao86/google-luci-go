@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89be9e0b_211093bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-20T07:00:15Z",
+      "side": 1,
+      "message": "It\u0027s a big CL. I have tried to do some things to make it more reviewable without yet breaking it up. Let me know if you feel comfortable tackling it as-is or if we need to salami-slice this.",
+      "revId": "690b0bc196844667c1a7e1784bc42476bdc99748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6405f9ee_c992bb87",
+        "filename": "analysis/internal/bugs/buganizer/manager_legacy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-20T07:00:15Z",
+      "side": 1,
+      "message": "This and other _legacy_test.go files are largely a copy of the old tests before they were modified. The intent is to delete the files when migration to policy-based bug filing is complete.\n\nI have separated them here so git diffs the new tests against the old tests in the non-legacy _tests.go file, which is more useful for code review.",
+      "revId": "690b0bc196844667c1a7e1784bc42476bdc99748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
