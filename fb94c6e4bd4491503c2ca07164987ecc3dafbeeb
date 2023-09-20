@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b705a0_c7aeaa2a",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T06:58:02Z",
+      "side": 1,
+      "message": "Does this query need and ACL check, is this rpc only available to googlers? Probably not, but I want to double check.",
+      "revId": "fb94c6e4bd4491503c2ca07164987ecc3dafbeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc3f4e8_8f11b9d5",
+        "filename": "bisection/server/test_failures.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T06:58:02Z",
+      "side": 1,
+      "message": "Maybe name this file `test_analyses.go` ? `test_failures.go` makes me think only the `TestFailure` model.",
+      "revId": "fb94c6e4bd4491503c2ca07164987ecc3dafbeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
