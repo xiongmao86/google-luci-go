@@ -63,6 +63,30 @@
       },
       "revId": "660bfec73642c8622ee3c418e42cf2d8dcdfb0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86abd00_eb088bad",
+        "filename": "lucicfg/cli/base/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-20T17:02:09Z",
+      "side": 1,
+      "message": "yep!",
+      "parentUuid": "eadba30f_a5f2e8d4",
+      "range": {
+        "startLine": 233,
+        "startChar": 112,
+        "endLine": 233,
+        "endChar": 156
+      },
+      "revId": "660bfec73642c8622ee3c418e42cf2d8dcdfb0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
