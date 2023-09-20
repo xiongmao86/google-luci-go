@@ -39,6 +39,24 @@
       "message": "Optional: do you need to add a test for a batch of updates where one fails and the others succeed?",
       "revId": "77d6f87ad6664145fb67b6487bd1e40bd2986a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9012839c_65e14926",
+        "filename": "analysis/internal/bugs/updater/updater_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-20T07:13:31Z",
+      "side": 1,
+      "message": "I do, let\u0027s do it in a follow-up CL to avoid generating conflicts with the CL I already made that follows on from this. Will link the CL when I create it.",
+      "parentUuid": "53329b78_e80c78bf",
+      "revId": "77d6f87ad6664145fb67b6487bd1e40bd2986a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
