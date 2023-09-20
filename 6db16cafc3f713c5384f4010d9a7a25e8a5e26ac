@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0452e7_532e2920",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-20T16:46:47Z",
+      "side": 1,
+      "message": "nit: why not\n```suggestion\n\t\tif file.Revision.Root().StringID() \u003d\u003d string(configSet) \u0026\u0026\n\t\t\t(latestFile \u003d\u003d nil || file.CreateTime.After(latestFile.CreateTime)) {\n\t\t\tlatestFile \u003d file\n\t\t}\n\t\treturn nil\n```\n\nto save 1 returns.",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 12
+      },
+      "revId": "6db16cafc3f713c5384f4010d9a7a25e8a5e26ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd3f0bd_a8803c5a",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-20T16:46:47Z",
+      "side": 1,
+      "message": "else",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "6db16cafc3f713c5384f4010d9a7a25e8a5e26ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
