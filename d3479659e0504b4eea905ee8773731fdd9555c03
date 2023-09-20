@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8cf05ad_775ef730",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T00:23:20Z",
+      "side": 1,
+      "message": "Nits: test?",
+      "range": {
+        "startLine": 141,
+        "startChar": 41,
+        "endLine": 141,
+        "endChar": 48
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34df2942_f1abe5eb",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T00:23:20Z",
+      "side": 1,
+      "message": "I can imagine putting a lot of links here will affect readbility. How about using testID, and test link, like:\n\n\u003ctestID1\u003e : \u003ctest link1\u003e\n\u003ctestID2\u003e : \u003ctest link2\u003e",
+      "range": {
+        "startLine": 223,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 30
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927d2273_b872aee9",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T00:23:20Z",
+      "side": 1,
+      "message": "I wonder if we should bring this line up, because if the test list is long, this may easily get lost.",
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8573d2e5_6c729ea1",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T00:23:20Z",
+      "side": 1,
+      "message": "Should we use line break, may help with readability when we have lots of tests.",
+      "range": {
+        "startLine": 258,
+        "startChar": 40,
+        "endLine": 258,
+        "endChar": 41
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c81ce44_18e09cf2",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T00:23:20Z",
+      "side": 1,
+      "message": "\"RevertCulprit\" maybe a bit misleading, as which actions we take will depend on many things. Perhaps \"TakeCulpritAction\"?",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87608095_a74f4ed3",
+        "filename": "bisection/util/datastoreutil/suspect_queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T00:23:20Z",
+      "side": 1,
+      "message": "Nits: unknown. Perhaps we should also log the type?",
+      "range": {
+        "startLine": 115,
+        "startChar": 23,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2689a7_d088d925",
+        "filename": "bisection/util/datastoreutil/suspect_queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T00:23:20Z",
+      "side": 1,
+      "message": "Nits: Perhaps annotate the error?",
+      "range": {
+        "startLine": 186,
+        "startChar": 14,
+        "endLine": 186,
+        "endChar": 17
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746a2a3f_890bb449",
+        "filename": "bisection/util/datastoreutil/suspect_queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T00:23:20Z",
+      "side": 1,
+      "message": "This and lines from 180-187 looks the same. Can we extract to a common function?",
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8eccff_504a39cf",
+        "filename": "bisection/util/linkconstructor.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T00:23:20Z",
+      "side": 1,
+      "message": "Nits: Perhaps we should be specific that it is for test? I can see compile failure bug also move to buganizer as well. Maybe change the name to \"ConstructBuganizerURLForTest\"?",
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55b25ed_766d43c8",
+        "filename": "bisection/util/linkconstructor.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-20T00:23:20Z",
+      "side": 1,
+      "message": "Nits: \"Test analysis ID\"?",
+      "range": {
+        "startLine": 62,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 39
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
