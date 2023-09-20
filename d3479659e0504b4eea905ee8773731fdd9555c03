@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f62d4e5_cc93b798",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T05:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8cf05ad_775ef730",
+      "range": {
+        "startLine": 141,
+        "startChar": 41,
+        "endLine": 141,
+        "endChar": 48
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34df2942_f1abe5eb",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "331bb6ff_82750fb7",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T05:09:23Z",
+      "side": 1,
+      "message": "Because test ids can be long, I prefer to embed the links into test ID. \neg. [ninja://chrome/test:telemetry_gpu_integration_test/gpu_tests.webgpu_cts_integration_test.WebGpuCtsIntegrationTest.webgpu:api,validation,render_pass,attachment_compatibility:render_pass_and_bundle,color_sparse:attachmentCount\u003d6\n](https://ci.chromium.org/ui/test/chromium/ninja%3A%2F%2Fchrome%2Ftest%3Atelemetry_gpu_integration_test%2Fgpu_tests.webgpu_cts_integration_test.WebGpuCtsIntegrationTest.webgpu%3Aapi%2Cvalidation%2Crender_pass%2Cattachment_compatibility%3Arender_pass_and_bundle%2Ccolor_sparse%3AattachmentCount%3D6?q\u003dV%3Abuilder%3DDawn%2520Win10%2520x64%2520ASAN%2520Release%2520%28Intel%29+V%3Agpu%3D8086%253A9bc5-31.0.101.2111+V%3Aos%3DWindows-10+V%3Atest_suite%3Dwebgpu_cts_tests)",
+      "parentUuid": "34df2942_f1abe5eb",
+      "range": {
+        "startLine": 223,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 30
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "927d2273_b872aee9",
         "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
         "patchSetId": 6
@@ -60,6 +108,24 @@
       "writtenOn": "2023-09-20T00:23:20Z",
       "side": 1,
       "message": "I wonder if we should bring this line up, because if the test list is long, this may easily get lost.",
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd7cb54_cc139c67",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T05:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "927d2273_b872aee9",
       "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "310bdc42_204119b2",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T05:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c81ce44_18e09cf2",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87608095_a74f4ed3",
@@ -123,6 +213,30 @@
       "writtenOn": "2023-09-20T00:23:20Z",
       "side": 1,
       "message": "Nits: unknown. Perhaps we should also log the type?",
+      "range": {
+        "startLine": 115,
+        "startChar": 23,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e017dd12_1633b1e6",
+        "filename": "bisection/util/datastoreutil/suspect_queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T05:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87608095_a74f4ed3",
       "range": {
         "startLine": 115,
         "startChar": 23,
@@ -156,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb172283_730d0c1e",
+        "filename": "bisection/util/datastoreutil/suspect_queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T05:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc2689a7_d088d925",
+      "range": {
+        "startLine": 186,
+        "startChar": 14,
+        "endLine": 186,
+        "endChar": 17
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746a2a3f_890bb449",
@@ -169,6 +307,24 @@
       "writtenOn": "2023-09-20T00:23:20Z",
       "side": 1,
       "message": "This and lines from 180-187 looks the same. Can we extract to a common function?",
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2313e328_b0854fbe",
+        "filename": "bisection/util/datastoreutil/suspect_queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T05:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "746a2a3f_890bb449",
       "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +346,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0bb55d_7c7387b5",
+        "filename": "bisection/util/linkconstructor.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T05:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc8eccff_504a39cf",
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f55b25ed_766d43c8",
@@ -203,6 +377,30 @@
       "writtenOn": "2023-09-20T00:23:20Z",
       "side": 1,
       "message": "Nits: \"Test analysis ID\"?",
+      "range": {
+        "startLine": 62,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 39
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d643ba_f0b27c45",
+        "filename": "bisection/util/linkconstructor.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T05:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f55b25ed_766d43c8",
       "range": {
         "startLine": 62,
         "startChar": 31,
