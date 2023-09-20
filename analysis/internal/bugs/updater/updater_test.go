@@ -24,6 +24,7 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/analysis/internal/analysis"
@@ -32,6 +33,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/bugs/buganizer"
 	"go.chromium.org/luci/analysis/internal/bugs/monorail"
 	"go.chromium.org/luci/analysis/internal/bugs/monorail/api_proto"
+	mpb "go.chromium.org/luci/analysis/internal/bugs/monorail/api_proto"
 	bugspb "go.chromium.org/luci/analysis/internal/bugs/proto"
 	"go.chromium.org/luci/analysis/internal/clustering/algorithms"
 	"go.chromium.org/luci/analysis/internal/clustering/rules"
@@ -52,8 +54,6 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
-// Contains tests for policy-based bug management.
-
 func TestUpdate(t *testing.T) {
 	Convey("With bug updater", t, func() {
 		ctx := testutil.IntegrationTestContext(t)
@@ -62,6 +62,13 @@ func TestUpdate(t *testing.T) {
 
 		const project = "chromeos"
 
+		// Has two policies:
+		// exoneration-policy:
+		// - activation threshold: 100 in one day
+		// - deactivation threshold: 10 in one day
+		// cls-rejected-policy:
+		// - activation threshold: 10 in one week
+		// - deactivation threshold: 1 in one week
 		projectCfg := createProjectConfig()
 		projectsCfg := map[string]*configpb.ProjectConfig{
 			project: projectCfg,
@@ -115,14 +122,15 @@ func TestUpdate(t *testing.T) {
 		So(err, ShouldBeNil)
 
 		opts := updateOptions{
-			appID:                "luci-analysis-test",
-			project:              project,
-			analysisClient:       analysisClient,
-			buganizerClient:      buganizerClient,
-			monorailClient:       monorailClient,
-			maxBugsFiledPerRun:   1,
-			reclusteringProgress: progress,
-			runTimestamp:         time.Date(2100, 2, 2, 2, 2, 2, 2, time.UTC),
+			uiBaseURL:                "https://luci-analysis-test.appspot.com",
+			project:                  project,
+			analysisClient:           analysisClient,
+			buganizerClient:          buganizerClient,
+			monorailClient:           monorailClient,
+			maxBugsFiledPerRun:       1,
+			reclusteringProgress:     progress,
+			runTimestamp:             time.Date(2100, 2, 2, 2, 2, 2, 2, time.UTC),
+			usePolicyBasedManagement: true,
 		}
 
 		// Mock current time. This is needed to control behaviours like
@@ -136,7 +144,7 @@ func TestUpdate(t *testing.T) {
 			config.ValidateProjectConfig(&c, project, projectCfg)
 			So(c.Finalize(), ShouldBeNil)
 		})
-		Convey("automatic bug filing for a suggested cluster", func() {
+		Convey("with a suggested cluster", func() {
 			// Create a suggested cluster we should consider filing a bug for.
 			sourceClusterID := reasonClusterID(compiledCfg, "Failed to connect to 100.1.1.99.")
 			suggestedClusters[1].ClusterID = sourceClusterID
@@ -183,154 +191,112 @@ func TestUpdate(t *testing.T) {
 				return len(buganizerStore.Issues) + len(monorailStore.Issues)
 			}
 
+			// Bug-filing threshold met.
+			suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
+				OneDay: metrics.Counts{Residual: 100},
+			}
+			expectedRule.BugManagementState.PolicyState["exoneration-policy"].IsActive = true
+			expectedRule.BugManagementState.PolicyState["exoneration-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
+
 			Convey("bug filing threshold must be met to file a new bug", func() {
-				Convey("threshold not met", func() {
-					err = updateBugsForProject(ctx, opts)
-					So(err, ShouldBeNil)
+				Convey("Reason cluster", func() {
+					Convey("Above threshold", func() {
+						suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 100}}
 
-					// No failure association rules.
-					So(verifyRulesResemble(ctx, nil), ShouldBeNil)
+						// Act
+						err = updateBugsForProject(ctx, opts)
 
-					// No issues.
-					So(issueCount(), ShouldEqual, 0)
-				})
-				Convey("1d unexpected failures", func() {
-					Convey("Reason cluster", func() {
-						Convey("Above threshold", func() {
-							suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 100}}
+						// Verify
+						So(err, ShouldBeNil)
 
-							// Act
-							err = updateBugsForProject(ctx, opts)
+						So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+						So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
+						So(issueCount(), ShouldEqual, 1)
 
-							// Verify
-							So(err, ShouldBeNil)
+						// Further updates do nothing.
+						err = updateBugsForProject(ctx, opts)
 
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-							So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
-							So(issueCount(), ShouldEqual, 1)
+						// Verify
+						So(err, ShouldBeNil)
 
-							// Further updates do nothing.
-							err = updateBugsForProject(ctx, opts)
-
-							// Verify
-							So(err, ShouldBeNil)
-
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-							So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
-							So(issueCount(), ShouldEqual, 1)
-						})
-						Convey("Below threshold", func() {
-							suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 99}}
-
-							// Act
-							err = updateBugsForProject(ctx, opts)
-
-							// Verify
-							So(err, ShouldBeNil)
-
-							// No bug should be created.
-							So(verifyRulesResemble(ctx, nil), ShouldBeNil)
-							So(issueCount(), ShouldEqual, 0)
-						})
+						So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+						So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
+						So(issueCount(), ShouldEqual, 1)
 					})
-					Convey("Test name cluster", func() {
-						suggestedClusters[1].ClusterID = testIDClusterID(compiledCfg, "ui-test-1")
-						suggestedClusters[1].TopTestIDs = []analysis.TopCount{
-							{Value: "ui-test-1", Count: 10},
-						}
-						expectedRule.RuleDefinition = `test = "ui-test-1"`
-						expectedRule.SourceCluster = suggestedClusters[1].ClusterID
-						expectedBuganizerBug.ExpectedTitle = "ui-test-1"
-						expectedBuganizerBug.ExpectedContent = []string{"ui-test-1"}
+					Convey("Below threshold", func() {
+						suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 99}}
+						expectedRule.BugManagementState.PolicyState["exoneration-policy"].IsActive = false
+						expectedRule.BugManagementState.PolicyState["exoneration-policy"].LastActivationTime = nil
 
-						// 34% more impact is required for a test name cluster to
-						// be filed, compared to a failure reason cluster.
-						Convey("Above threshold", func() {
-							suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 134}}
+						// Act
+						err = updateBugsForProject(ctx, opts)
 
-							// Act
-							err = updateBugsForProject(ctx, opts)
+						// Verify
+						So(err, ShouldBeNil)
 
-							// Verify
-							So(err, ShouldBeNil)
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-							So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
-							So(issueCount(), ShouldEqual, 1)
-
-							// Further updates do nothing.
-							err = updateBugsForProject(ctx, opts)
-
-							// Verify
-							So(err, ShouldBeNil)
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-							So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
-							So(issueCount(), ShouldEqual, 1)
-						})
-						Convey("Below threshold", func() {
-							suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 133}}
-
-							// Act
-							err = updateBugsForProject(ctx, opts)
-
-							// Verify
-							So(err, ShouldBeNil)
-
-							// No bug should be created.
-							So(verifyRulesResemble(ctx, nil), ShouldBeNil)
-							So(issueCount(), ShouldEqual, 0)
-						})
+						// No bug should be created.
+						So(verifyRulesResemble(ctx, nil), ShouldBeNil)
+						So(issueCount(), ShouldEqual, 0)
 					})
 				})
-				Convey("3d unexpected failures", func() {
-					suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{ThreeDay: metrics.Counts{Residual: 300}}
+				Convey("Test name cluster", func() {
+					suggestedClusters[1].ClusterID = testIDClusterID(compiledCfg, "ui-test-1")
+					suggestedClusters[1].TopTestIDs = []analysis.TopCount{
+						{Value: "ui-test-1", Count: 10},
+					}
+					expectedRule.RuleDefinition = `test = "ui-test-1"`
+					expectedRule.SourceCluster = suggestedClusters[1].ClusterID
+					expectedBuganizerBug.ExpectedTitle = "ui-test-1"
+					expectedBuganizerBug.ExpectedContent = []string{"ui-test-1"}
 
-					// Act
-					err = updateBugsForProject(ctx, opts)
+					// 34% more impact is required for a test name cluster to
+					// be filed, compared to a failure reason cluster.
+					Convey("Above threshold", func() {
+						suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 134}}
 
-					// Verify
-					So(err, ShouldBeNil)
-					So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-					So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
-					So(issueCount(), ShouldEqual, 1)
+						// Act
+						err = updateBugsForProject(ctx, opts)
 
-					// Further updates do nothing.
-					err = updateBugsForProject(ctx, opts)
+						// Verify
+						So(err, ShouldBeNil)
+						So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+						So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
+						So(issueCount(), ShouldEqual, 1)
 
-					// Verify
-					So(err, ShouldBeNil)
+						// Further updates do nothing.
+						err = updateBugsForProject(ctx, opts)
 
-					So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-					So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
-					So(issueCount(), ShouldEqual, 1)
-				})
-				Convey("7d unexpected failures", func() {
-					suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{ThreeDay: metrics.Counts{Residual: 700}}
+						// Verify
+						So(err, ShouldBeNil)
+						So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+						So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
+						So(issueCount(), ShouldEqual, 1)
+					})
+					Convey("Below threshold", func() {
+						suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 133}}
+						expectedRule.BugManagementState.PolicyState["exoneration-policy"].IsActive = false
+						expectedRule.BugManagementState.PolicyState["exoneration-policy"].LastActivationTime = nil
 
-					// Act
-					err = updateBugsForProject(ctx, opts)
+						// Act
+						err = updateBugsForProject(ctx, opts)
 
-					// Verify
-					So(err, ShouldBeNil)
-					So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-					So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
-					So(issueCount(), ShouldEqual, 1)
+						// Verify
+						So(err, ShouldBeNil)
 
-					// Further updates do nothing.
-					err = updateBugsForProject(ctx, opts)
-
-					// Verify
-					So(err, ShouldBeNil)
-					So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-					So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
-					So(issueCount(), ShouldEqual, 1)
+						// No bug should be created.
+						So(verifyRulesResemble(ctx, nil), ShouldBeNil)
+						So(issueCount(), ShouldEqual, 0)
+					})
 				})
 			})
 			Convey("policies are correctly activated when new bugs are filed", func() {
 				// Bug-filing threshold met.
-				suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 100}}
+				suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 100}}
+				expectedRule.BugManagementState.PolicyState["exoneration-policy"].IsActive = true
+				expectedRule.BugManagementState.PolicyState["exoneration-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
 
-				Convey("policy activation threshold not met", func() {
-					suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 49}}
+				Convey("other policy activation threshold not met", func() {
+					suggestedClusters[1].MetricValues[metrics.HumanClsFailedPresubmit.ID] = metrics.TimewiseCounts{SevenDay: metrics.Counts{Residual: 9}}
 
 					// Act
 					err = updateBugsForProject(ctx, opts)
@@ -341,10 +307,10 @@ func TestUpdate(t *testing.T) {
 					So(expectBuganizerBug(buganizerStore, expectedBuganizerBug), ShouldBeNil)
 					So(issueCount(), ShouldEqual, 1)
 				})
-				Convey("policy activation threshold met", func() {
-					suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 50}}
-					expectedRule.BugManagementState.PolicyState["exoneration-policy"].IsActive = true
-					expectedRule.BugManagementState.PolicyState["exoneration-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
+				Convey("other policy activation threshold met", func() {
+					suggestedClusters[1].MetricValues[metrics.HumanClsFailedPresubmit.ID] = metrics.TimewiseCounts{SevenDay: metrics.Counts{Residual: 10}}
+					expectedRule.BugManagementState.PolicyState["cls-rejected-policy"].IsActive = true
+					expectedRule.BugManagementState.PolicyState["cls-rejected-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
 
 					// Act
 					err = updateBugsForProject(ctx, opts)
@@ -358,9 +324,11 @@ func TestUpdate(t *testing.T) {
 			})
 			Convey("dispersion criteria must be met to file a new bug", func() {
 				// Cluster meets bug-filing threshold.
-				suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{
+				suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
 					OneDay: metrics.Counts{Residual: 100},
 				}
+				expectedRule.BugManagementState.PolicyState["exoneration-policy"].IsActive = true
+				expectedRule.BugManagementState.PolicyState["exoneration-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
 
 				Convey("met via User CLs with failures", func() {
 					suggestedClusters[1].DistinctUserCLsWithFailures7d.Residual = 3
@@ -402,9 +370,11 @@ func TestUpdate(t *testing.T) {
 					So(issueCount(), ShouldEqual, 0)
 				})
 			})
-			Convey("duplicates bugs are suppressed", func() {
+			Convey("duplicate bugs are suppressed", func() {
 				Convey("where a rule was recently filed for the same suggested cluster, and reclustering is pending", func() {
-					suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 100}}
+					suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 100}}
+					expectedRule.BugManagementState.PolicyState["exoneration-policy"].IsActive = true
+					expectedRule.BugManagementState.PolicyState["exoneration-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
 
 					createTime := time.Date(2021, time.January, 5, 12, 30, 0, 0, time.UTC)
 					buganizerStore.StoreIssue(ctx, buganizer.NewFakeIssue(1))
@@ -460,7 +430,9 @@ func TestUpdate(t *testing.T) {
 					So(issueCount(), ShouldEqual, 2)
 				})
 				Convey("when re-clustering to new algorithms", func() {
-					suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 100}}
+					suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 100}}
+					expectedRule.BugManagementState.PolicyState["exoneration-policy"].IsActive = true
+					expectedRule.BugManagementState.PolicyState["exoneration-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
 
 					err = runs.SetRunsForTesting(ctx, []*runs.ReclusteringRun{
 						runs.NewRun(0).
@@ -484,7 +456,9 @@ func TestUpdate(t *testing.T) {
 					So(issueCount(), ShouldEqual, 0)
 				})
 				Convey("when re-clustering to new config", func() {
-					suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 100}}
+					suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{OneDay: metrics.Counts{Residual: 100}}
+					expectedRule.BugManagementState.PolicyState["exoneration-policy"].IsActive = true
+					expectedRule.BugManagementState.PolicyState["exoneration-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
 
 					err = runs.SetRunsForTesting(ctx, []*runs.ReclusteringRun{
 						runs.NewRun(0).
@@ -509,9 +483,6 @@ func TestUpdate(t *testing.T) {
 				})
 			})
 			Convey("bugs are routed to the correct issue tracker and component", func() {
-				suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{
-					OneDay: metrics.Counts{Residual: 100},
-				}
 
 				suggestedClusters[1].TopBuganizerComponents = []analysis.TopCount{
 					{Value: "77777", Count: 20},
@@ -655,19 +626,21 @@ func TestUpdate(t *testing.T) {
 			})
 		})
 		Convey("With both failure reason and test name clusters above bug-filing threshold", func() {
-			// Reason cluster above the 3-day failure threshold.
+			// Reason cluster above the 1-day exoneration threshold.
 			suggestedClusters[2] = makeReasonCluster(compiledCfg, 2)
-			suggestedClusters[2].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{
-				ThreeDay: metrics.Counts{Residual: 400},
-				SevenDay: metrics.Counts{Residual: 400},
+			suggestedClusters[2].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
+				OneDay:   metrics.Counts{Residual: 100},
+				ThreeDay: metrics.Counts{Residual: 100},
+				SevenDay: metrics.Counts{Residual: 100},
 			}
 			suggestedClusters[2].PostsubmitBuildsWithFailures7d.Residual = 1
 
 			// Test name cluster with 33% more impact.
 			suggestedClusters[1] = makeTestNameCluster(compiledCfg, 3)
-			suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{
-				ThreeDay: metrics.Counts{Residual: 532},
-				SevenDay: metrics.Counts{Residual: 532},
+			suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
+				OneDay:   metrics.Counts{Residual: 133},
+				ThreeDay: metrics.Counts{Residual: 133},
+				SevenDay: metrics.Counts{Residual: 133},
 			}
 			suggestedClusters[1].PostsubmitBuildsWithFailures7d.Residual = 1
 
@@ -690,12 +663,13 @@ func TestUpdate(t *testing.T) {
 				So(rs[0].SourceCluster.IsFailureReasonCluster(), ShouldBeTrue)
 			})
 			Convey("test name clusters can be filed if significantly more impact", func() {
-				// Reduce impact of the reason-based cluster so that the
+				// Increase impact of the test name cluster so that the
 				// test name cluster has >34% more impact than the reason
 				// cluster.
-				suggestedClusters[2].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{
-					ThreeDay: metrics.Counts{Residual: 390},
-					SevenDay: metrics.Counts{Residual: 390},
+				suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
+					OneDay:   metrics.Counts{Residual: 135},
+					ThreeDay: metrics.Counts{Residual: 135},
+					SevenDay: metrics.Counts{Residual: 135},
 				}
 
 				// Act
@@ -713,27 +687,23 @@ func TestUpdate(t *testing.T) {
 			// Use a mix of test name and failure reason clusters for
 			// code path coverage.
 			suggestedClusters[0] = makeTestNameCluster(compiledCfg, 0)
-			suggestedClusters[0].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{
+			suggestedClusters[0].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
 				OneDay:   metrics.Counts{Residual: 940},
 				ThreeDay: metrics.Counts{Residual: 940},
 				SevenDay: metrics.Counts{Residual: 940},
 			}
-			suggestedClusters[0].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
-				OneDay:   metrics.Counts{Residual: 50},
-				ThreeDay: metrics.Counts{Residual: 50},
-				SevenDay: metrics.Counts{Residual: 50},
-			}
 			suggestedClusters[0].PostsubmitBuildsWithFailures7d.Residual = 1
 
 			suggestedClusters[1] = makeReasonCluster(compiledCfg, 1)
-			suggestedClusters[1].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{
+			suggestedClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
+				OneDay:   metrics.Counts{Residual: 300},
 				ThreeDay: metrics.Counts{Residual: 300},
 				SevenDay: metrics.Counts{Residual: 300},
 			}
 			suggestedClusters[1].PostsubmitBuildsWithFailures7d.Residual = 1
 
 			suggestedClusters[2] = makeReasonCluster(compiledCfg, 2)
-			suggestedClusters[2].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{
+			suggestedClusters[2].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
 				OneDay:   metrics.Counts{Residual: 250},
 				ThreeDay: metrics.Counts{Residual: 250},
 				SevenDay: metrics.Counts{Residual: 250},
@@ -744,7 +714,7 @@ func TestUpdate(t *testing.T) {
 			}
 
 			suggestedClusters[3] = makeReasonCluster(compiledCfg, 3)
-			suggestedClusters[3].MetricValues[metrics.Failures.ID] = metrics.TimewiseCounts{
+			suggestedClusters[3].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
 				OneDay:   metrics.Counts{Residual: 200},
 				ThreeDay: metrics.Counts{Residual: 200},
 				SevenDay: metrics.Counts{Residual: 200},
@@ -789,7 +759,10 @@ func TestUpdate(t *testing.T) {
 					BugManagementState: &bugspb.BugManagementState{
 						RuleAssociationNotified: true,
 						PolicyState: map[string]*bugspb.BugManagementState_PolicyState{
-							"exoneration-policy":  {},
+							"exoneration-policy": {
+								IsActive:           true,
+								LastActivationTime: timestamppb.New(opts.runTimestamp),
+							},
 							"cls-rejected-policy": {},
 						},
 					},
@@ -807,7 +780,10 @@ func TestUpdate(t *testing.T) {
 					BugManagementState: &bugspb.BugManagementState{
 						RuleAssociationNotified: true,
 						PolicyState: map[string]*bugspb.BugManagementState_PolicyState{
-							"exoneration-policy":  {},
+							"exoneration-policy": {
+								IsActive:           true,
+								LastActivationTime: timestamppb.New(opts.runTimestamp),
+							},
 							"cls-rejected-policy": {},
 						},
 					},
@@ -825,7 +801,10 @@ func TestUpdate(t *testing.T) {
 					BugManagementState: &bugspb.BugManagementState{
 						RuleAssociationNotified: true,
 						PolicyState: map[string]*bugspb.BugManagementState_PolicyState{
-							"exoneration-policy":  {},
+							"exoneration-policy": {
+								IsActive:           true,
+								LastActivationTime: timestamppb.New(opts.runTimestamp),
+							},
 							"cls-rejected-policy": {},
 						},
 					},
@@ -870,13 +849,18 @@ func TestUpdate(t *testing.T) {
 			Convey("if re-clustering in progress", func() {
 				analysisClient.clusters = append(suggestedClusters, bugClusters...)
 
-				Convey("negligable cluster impact does not affect issue priority or status", func() {
+				Convey("negligable cluster metrics does not affect issue priority, status or active policies", func() {
+					// The policy should already be active from previous setup.
+					So(expectedRules[0].BugManagementState.PolicyState["exoneration-policy"].IsActive, ShouldBeTrue)
+
 					issue := buganizerStore.Issues[1]
 					originalPriority := issue.Issue.IssueState.Priority
 					originalStatus := issue.Issue.IssueState.Status
 					So(originalStatus, ShouldNotEqual, issuetracker.Issue_VERIFIED)
 
-					SetResidualMetrics(bugClusters[1], bugs.ClosureImpact())
+					SetResidualMetrics(bugClusters[1], bugs.ClusterMetrics{
+						metrics.CriticalFailuresExonerated.ID: bugs.MetricValues{},
+					})
 
 					// Act
 					err = updateBugsForProject(ctx, opts)
@@ -885,21 +869,6 @@ func TestUpdate(t *testing.T) {
 					So(err, ShouldBeNil)
 					So(issue.Issue.IssueState.Priority, ShouldEqual, originalPriority)
 					So(issue.Issue.IssueState.Status, ShouldEqual, originalStatus)
-					So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-				})
-				Convey("policy activation is unchanged", func() {
-					// The policy should already be active from previous setup.
-					So(expectedRules[0].BugManagementState.PolicyState["exoneration-policy"].IsActive, ShouldBeTrue)
-
-					// Update metrics so that policy should de-activate if
-					// reclustering was complete.
-					bugClusters[0].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{}
-
-					// Act
-					err = updateBugsForProject(ctx, opts)
-
-					// Verify.
-					So(err, ShouldBeNil)
 					So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
 				})
 			})
@@ -925,7 +894,7 @@ func TestUpdate(t *testing.T) {
 						WithProject(project).
 						WithAlgorithmsVersion(algorithms.AlgorithmsVersion).
 						WithConfigVersion(projectCfg.LastUpdated.AsTime()).
-						WithRulesVersion(rs[2].PredicateLastUpdateTime).
+						WithRulesVersion(rs[3].PredicateLastUpdateTime).
 						WithCompletedProgress().Build(),
 				})
 				So(err, ShouldBeNil)
@@ -942,14 +911,14 @@ func TestUpdate(t *testing.T) {
 
 					Convey("policy remains inactive if activation threshold unmet", func() {
 						// The policy should be inactive from previous setup.
-						expectedPolicyState := expectedRules[1].BugManagementState.PolicyState["exoneration-policy"]
+						expectedPolicyState := expectedRules[1].BugManagementState.PolicyState["cls-rejected-policy"]
 						So(expectedPolicyState.IsActive, ShouldBeFalse)
 
 						// Set metrics just below the policy activation threshold.
-						bugClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
-							OneDay:   metrics.Counts{Residual: 49},
-							ThreeDay: metrics.Counts{Residual: 49},
-							SevenDay: metrics.Counts{Residual: 49},
+						bugClusters[1].MetricValues[metrics.HumanClsFailedPresubmit.ID] = metrics.TimewiseCounts{
+							OneDay:   metrics.Counts{Residual: 9},
+							ThreeDay: metrics.Counts{Residual: 9},
+							SevenDay: metrics.Counts{Residual: 9},
 						}
 
 						// Act
@@ -961,14 +930,14 @@ func TestUpdate(t *testing.T) {
 					})
 					Convey("policy activates if activation threshold met", func() {
 						// The policy should be inactive from previous setup.
-						expectedPolicyState := expectedRules[1].BugManagementState.PolicyState["exoneration-policy"]
+						expectedPolicyState := expectedRules[1].BugManagementState.PolicyState["cls-rejected-policy"]
 						So(expectedPolicyState.IsActive, ShouldBeFalse)
 
 						// Update metrics so that policy should activate.
-						bugClusters[1].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
-							OneDay:   metrics.Counts{Residual: 50},
-							ThreeDay: metrics.Counts{Residual: 50},
-							SevenDay: metrics.Counts{Residual: 50},
+						bugClusters[1].MetricValues[metrics.HumanClsFailedPresubmit.ID] = metrics.TimewiseCounts{
+							OneDay:   metrics.Counts{Residual: 0},
+							ThreeDay: metrics.Counts{Residual: 0},
+							SevenDay: metrics.Counts{Residual: 10},
 						}
 
 						// Act
@@ -1005,7 +974,11 @@ func TestUpdate(t *testing.T) {
 						So(expectedPolicyState.IsActive, ShouldBeTrue)
 
 						// Update metrics so that policy should de-activate.
-						bugClusters[0].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{}
+						bugClusters[0].MetricValues[metrics.CriticalFailuresExonerated.ID] = metrics.TimewiseCounts{
+							OneDay:   metrics.Counts{Residual: 9},
+							ThreeDay: metrics.Counts{Residual: 9},
+							SevenDay: metrics.Counts{Residual: 9},
+						}
 
 						// Act
 						err = updateBugsForProject(ctx, opts)
@@ -1044,7 +1017,7 @@ func TestUpdate(t *testing.T) {
 						}
 					})
 				})
-				Convey("priority updates", func() {
+				Convey("priority updates and auto-closure", func() {
 					Convey("buganizer", func() {
 						// Select a Buganizer issue.
 						issue := buganizerStore.Issues[1]
@@ -1056,64 +1029,30 @@ func TestUpdate(t *testing.T) {
 						rule := rs[0]
 						So(rule.BugID.ID, ShouldEqual, fmt.Sprintf("%v", issue.Issue.IssueId))
 
-						// Increase cluster impact to P0.
-						So(originalPriority, ShouldNotEqual, issuetracker.Issue_P0)
-						SetResidualMetrics(bugClusters[0], bugs.P0Impact())
-
-						Convey("increasing cluster impact to P0 increases issue priority", func() {
-							// Act
-							err = updateBugsForProject(ctx, opts)
-
-							// Verify
-							So(err, ShouldBeNil)
-							So(issue.Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P0)
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+						// Activate the cls-rejected-policy, which should raise the priority to P1.
+						So(originalPriority, ShouldNotEqual, issuetracker.Issue_P1)
+						SetResidualMetrics(bugClusters[0], bugs.ClusterMetrics{
+							metrics.CriticalFailuresExonerated.ID: bugs.MetricValues{OneDay: 100},
+							metrics.HumanClsFailedPresubmit.ID:    bugs.MetricValues{SevenDay: 10},
 						})
-						Convey("no bug filing thresholds, but still update existing bug priority", func() {
-							projectCfg.BugFilingThresholds = nil
+
+						Convey("priority updates to reflect active policies", func() {
+							expectedRules[0].BugManagementState.PolicyState["cls-rejected-policy"].IsActive = true
+							expectedRules[0].BugManagementState.PolicyState["cls-rejected-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
+							So(originalPriority, ShouldNotEqual, issuetracker.Issue_P1)
 
 							// Act
 							err = updateBugsForProject(ctx, opts)
 
 							// Verify
 							So(err, ShouldBeNil)
-							So(issue.Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P0)
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-						})
-						Convey("decreasing cluster impact to P3 decreases issue priority", func() {
-							// Reduce cluster impact to P3.
-							So(originalPriority, ShouldNotEqual, issuetracker.Issue_P3)
-							SetResidualMetrics(bugClusters[0], bugs.P3Impact())
-
-							// Act
-							err = updateBugsForProject(ctx, opts)
-
-							// Verify
-							So(err, ShouldBeNil)
-							So(issue.Issue.IssueState.Status, ShouldEqual, issuetracker.Issue_NEW)
-							So(issue.Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P3)
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-						})
-						Convey("disabling IsManagingBug prevents priority updates", func() {
-							// Set IsManagingBug to false on the rule.
-							rule.IsManagingBug = false
-							So(rules.SetForTesting(ctx, rs), ShouldBeNil)
-
-							// Act
-							err = updateBugsForProject(ctx, opts)
-
-							// Verify
-							So(err, ShouldBeNil)
-
-							// Check that the bug priority and status has not changed.
-							So(issue.Issue.IssueState.Status, ShouldEqual, originalStatus)
-							So(issue.Issue.IssueState.Priority, ShouldEqual, originalPriority)
-
-							// Check the rules have not changed except for the IsManagingBug change.
-							expectedRules[0].IsManagingBug = false
+							So(issue.Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P1)
 							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
 						})
 						Convey("disabling IsManagingBugPriority prevents priority updates", func() {
+							expectedRules[0].BugManagementState.PolicyState["cls-rejected-policy"].IsActive = true
+							expectedRules[0].BugManagementState.PolicyState["cls-rejected-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
+
 							// Set IsManagingBugPriority to false on the rule.
 							rule.IsManagingBugPriority = false
 							So(rules.SetForTesting(ctx, rs), ShouldBeNil)
@@ -1133,6 +1072,9 @@ func TestUpdate(t *testing.T) {
 							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
 						})
 						Convey("manually setting a priority prevents bug updates", func() {
+							expectedRules[0].BugManagementState.PolicyState["cls-rejected-policy"].IsActive = true
+							expectedRules[0].BugManagementState.PolicyState["cls-rejected-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
+
 							issue.IssueUpdates = append(issue.IssueUpdates, &issuetracker.IssueUpdate{
 								Author: &issuetracker.User{
 									EmailAddress: "testuser@google.com",
@@ -1169,6 +1111,49 @@ func TestUpdate(t *testing.T) {
 								So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
 							})
 						})
+						Convey("if all policies de-activate, bug is auto-closed", func() {
+							SetResidualMetrics(bugClusters[0], bugs.ClusterMetrics{
+								metrics.CriticalFailuresExonerated.ID: bugs.MetricValues{OneDay: 9},
+								metrics.HumanClsFailedPresubmit.ID:    bugs.MetricValues{},
+							})
+
+							// Act
+							err = updateBugsForProject(ctx, opts)
+
+							// Verify
+							So(err, ShouldBeNil)
+							expectedRules[0].BugManagementState.PolicyState["exoneration-policy"].IsActive = false
+							expectedRules[0].BugManagementState.PolicyState["exoneration-policy"].LastDeactivationTime = timestamppb.New(opts.runTimestamp)
+							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+							So(issue.Issue.IssueState.Status, ShouldEqual, issuetracker.Issue_VERIFIED)
+							So(issue.Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P2)
+						})
+						Convey("disabling IsManagingBug prevents bug closure", func() {
+							SetResidualMetrics(bugClusters[0], bugs.ClusterMetrics{
+								metrics.CriticalFailuresExonerated.ID: bugs.MetricValues{OneDay: 9},
+								metrics.HumanClsFailedPresubmit.ID:    bugs.MetricValues{},
+							})
+							expectedRules[0].BugManagementState.PolicyState["exoneration-policy"].IsActive = false
+							expectedRules[0].BugManagementState.PolicyState["exoneration-policy"].LastDeactivationTime = timestamppb.New(opts.runTimestamp)
+
+							// Set IsManagingBug to false on the rule.
+							rule.IsManagingBug = false
+							So(rules.SetForTesting(ctx, rs), ShouldBeNil)
+
+							// Act
+							err = updateBugsForProject(ctx, opts)
+
+							// Verify
+							So(err, ShouldBeNil)
+
+							// Check the rules have not changed except for the IsManagingBug change.
+							expectedRules[0].IsManagingBug = false
+							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+
+							// Check that the bug priority and status has not changed.
+							So(issue.Issue.IssueState.Status, ShouldEqual, originalStatus)
+							So(issue.Issue.IssueState.Priority, ShouldEqual, originalPriority)
+						})
 						Convey("cluster disappearing closes issue", func() {
 							// Drop the corresponding bug cluster. This is consistent with
 							// no more failures in the cluster occuring.
@@ -1198,6 +1183,24 @@ func TestUpdate(t *testing.T) {
 								So(issue.Issue.IssueState.Status, ShouldEqual, issuetracker.Issue_VERIFIED)
 							})
 						})
+						Convey("if all policies are removed, bug is auto-closed", func() {
+							projectCfg.BugManagement.Policies = nil
+							err := config.SetTestProjectConfig(ctx, projectsCfg)
+							So(err, ShouldBeNil)
+
+							for _, expectedRule := range expectedRules {
+								expectedRule.BugManagementState.PolicyState = nil
+							}
+
+							// Act
+							err = updateBugsForProject(ctx, opts)
+
+							// Verify
+							So(err, ShouldBeNil)
+							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+							So(issue.Issue.IssueState.Status, ShouldEqual, issuetracker.Issue_VERIFIED)
+							So(issue.Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P2)
+						})
 					})
 					Convey("monorail", func() {
 						// Select a Monorail issue.
@@ -1212,66 +1215,31 @@ func TestUpdate(t *testing.T) {
 						So(rule.BugID.ID, ShouldEqual, "chromium/100")
 						So(issue.Issue.Name, ShouldEqual, "projects/chromium/issues/100")
 
-						// Increase cluster impact to P0.
-						So(originalPriority, ShouldNotEqual, "0")
-						SetResidualMetrics(bugClusters[ruleIndex], bugs.P0Impact())
-
-						Convey("increasing cluster impact to P0 increases issue priority", func() {
-							// Act
-							err = updateBugsForProject(ctx, opts)
-
-							// Verify
-							So(err, ShouldBeNil)
-							So(issue.Issue.Status.Status, ShouldEqual, originalStatus)
-							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, "0")
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+						// Activate the cls-rejected-policy, which should raise the priority to P1.
+						So(originalPriority, ShouldNotEqual, issuetracker.Issue_P1)
+						SetResidualMetrics(bugClusters[firstMonorailRuleIndex], bugs.ClusterMetrics{
+							metrics.CriticalFailuresExonerated.ID: bugs.MetricValues{OneDay: 100},
+							metrics.HumanClsFailedPresubmit.ID:    bugs.MetricValues{SevenDay: 10},
 						})
-						Convey("no bug filing thresholds, but still update existing bug priority", func() {
-							projectCfg.BugFilingThresholds = nil
+
+						Convey("priority updates to reflect active policies", func() {
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["cls-rejected-policy"].IsActive = true
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["cls-rejected-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
+							So(originalPriority, ShouldNotEqual, "1")
 
 							// Act
 							err = updateBugsForProject(ctx, opts)
 
 							// Verify
 							So(err, ShouldBeNil)
-							So(issue.Issue.Status.Status, ShouldEqual, originalStatus)
-							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, "0")
 							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-						})
-						Convey("decreasing cluster impact to P3 decreases issue priority", func() {
-							// Reduce cluster impact to P3.
-							So(originalPriority, ShouldNotEqual, issuetracker.Issue_P3)
-							SetResidualMetrics(bugClusters[ruleIndex], bugs.P3Impact())
-
-							// Act
-							err = updateBugsForProject(ctx, opts)
-
-							// Verify
-							So(err, ShouldBeNil)
 							So(issue.Issue.Status.Status, ShouldEqual, originalStatus)
-							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, "3")
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
-						})
-						Convey("disabling IsManagingBug prevents priority updates", func() {
-							// Set IsManagingBug to false on the rule.
-							rule.IsManagingBug = false
-							So(rules.SetForTesting(ctx, rs), ShouldBeNil)
-
-							// Act
-							err = updateBugsForProject(ctx, opts)
-
-							// Verify
-							So(err, ShouldBeNil)
-
-							// Check that the bug priority and status has not changed.
-							So(issue.Issue.Status.Status, ShouldEqual, originalStatus)
-							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, originalPriority)
-
-							// Check the rules have not changed except for the IsManagingBug change.
-							expectedRules[ruleIndex].IsManagingBug = false
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, "1")
 						})
 						Convey("disabling IsManagingBugPriority prevents priority updates", func() {
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["cls-rejected-policy"].IsActive = true
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["cls-rejected-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
+
 							// Set IsManagingBugPriority to false on the rule.
 							rule.IsManagingBugPriority = false
 							So(rules.SetForTesting(ctx, rs), ShouldBeNil)
@@ -1282,30 +1250,130 @@ func TestUpdate(t *testing.T) {
 							// Verify
 							So(err, ShouldBeNil)
 
+							// Check the rules have not changed except for the IsManagingBugPriority change.
+							expectedRules[firstMonorailRuleIndex].IsManagingBugPriority = false
+							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+
 							// Check that the bug priority and status has not changed.
 							So(issue.Issue.Status.Status, ShouldEqual, originalStatus)
 							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, originalPriority)
-
-							// Check the rules have not changed except for the IsManagingBugPriority change.
-							expectedRules[ruleIndex].IsManagingBugPriority = false
-							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
 						})
-						Convey("cluster disappearing closes issue", func() {
-							// Drop the corresponding bug cluster. This is consistent with
-							// no more failures in the cluster occuring.
-							newBugClusters := []*analysis.Cluster{}
-							newBugClusters = append(newBugClusters, bugClusters[0:ruleIndex]...)
-							newBugClusters = append(newBugClusters, bugClusters[ruleIndex+1:]...)
-							bugClusters = newBugClusters
-							analysisClient.clusters = append(suggestedClusters, bugClusters...)
+						Convey("manually setting a priority prevents bug updates", func() {
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["cls-rejected-policy"].IsActive = true
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["cls-rejected-policy"].LastActivationTime = timestamppb.New(opts.runTimestamp)
+
+							// Create a fake client to interact with monorail as a user.
+							userClient, err := monorail.NewClient(monorail.UseFakeIssuesClient(ctx, monorailStore, "user@google.com"), "myhost")
+							So(err, ShouldBeNil)
+
+							// Set priority to P0 manually.
+							updateRequest := &mpb.ModifyIssuesRequest{
+								Deltas: []*mpb.IssueDelta{
+									{
+										Issue: &mpb.Issue{
+											Name: issue.Issue.Name,
+											FieldValues: []*mpb.FieldValue{
+												{
+													Field: "projects/chromium/fieldDefs/11",
+													Value: "0",
+												},
+											},
+										},
+										UpdateMask: &fieldmaskpb.FieldMask{
+											Paths: []string{"field_values"},
+										},
+									},
+								},
+								CommentContent: "User comment.",
+							}
+							err = userClient.ModifyIssues(ctx, updateRequest)
+							So(err, ShouldBeNil)
 
 							// Act
 							err = updateBugsForProject(ctx, opts)
 
 							// Verify
 							So(err, ShouldBeNil)
+							expectedRules[firstMonorailRuleIndex].IsManagingBugPriority = false
+							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+							So(issue.Issue.Status.Status, ShouldEqual, originalStatus)
+							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, "0")
+
+							Convey("further updates leave no comments", func() {
+								initialComments := len(issue.Comments)
+
+								// Act
+								err = updateBugsForProject(ctx, opts)
+
+								// Verify
+								So(err, ShouldBeNil)
+								So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+								So(len(issue.Comments), ShouldEqual, initialComments)
+								So(issue.Issue.Status.Status, ShouldEqual, originalStatus)
+								So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, "0")
+							})
+						})
+						Convey("if all policies de-activate, bug is auto-closed", func() {
+							SetResidualMetrics(bugClusters[firstMonorailRuleIndex], bugs.ClusterMetrics{
+								metrics.CriticalFailuresExonerated.ID: bugs.MetricValues{OneDay: 9},
+								metrics.HumanClsFailedPresubmit.ID:    bugs.MetricValues{},
+							})
+
+							// Act
+							err = updateBugsForProject(ctx, opts)
+
+							// Verify
+							So(err, ShouldBeNil)
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["exoneration-policy"].IsActive = false
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["exoneration-policy"].LastDeactivationTime = timestamppb.New(opts.runTimestamp)
 							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
 							So(issue.Issue.Status.Status, ShouldEqual, monorail.VerifiedStatus)
+							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, originalPriority)
+						})
+						Convey("disabling IsManagingBug prevents bug closure", func() {
+							SetResidualMetrics(bugClusters[firstMonorailRuleIndex], bugs.ClusterMetrics{
+								metrics.CriticalFailuresExonerated.ID: bugs.MetricValues{OneDay: 9},
+								metrics.HumanClsFailedPresubmit.ID:    bugs.MetricValues{},
+							})
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["exoneration-policy"].IsActive = false
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["exoneration-policy"].LastDeactivationTime = timestamppb.New(opts.runTimestamp)
+
+							// Set IsManagingBug to false on the rule.
+							rule.IsManagingBug = false
+							So(rules.SetForTesting(ctx, rs), ShouldBeNil)
+
+							// Act
+							err = updateBugsForProject(ctx, opts)
+
+							// Verify
+							So(err, ShouldBeNil)
+
+							// Check the rules have not changed except for the IsManagingBug change.
+							expectedRules[firstMonorailRuleIndex].IsManagingBug = false
+							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+
+							// Check that the bug priority and status has not changed.
+							So(issue.Issue.Status.Status, ShouldEqual, originalStatus)
+							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, originalPriority)
+						})
+						Convey("cluster disappearing closes issue", func() {
+							// Drop the corresponding bug cluster. This is consistent with
+							// no more failures in the cluster occuring.
+							newBugClusters := []*analysis.Cluster{}
+							newBugClusters = append(newBugClusters, bugClusters[:firstMonorailRuleIndex]...)
+							newBugClusters = append(newBugClusters, bugClusters[firstMonorailRuleIndex+1:]...)
+							analysisClient.clusters = append(suggestedClusters, newBugClusters...)
+
+							// Act
+							err = updateBugsForProject(ctx, opts)
+
+							// Verify
+							So(err, ShouldBeNil)
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["exoneration-policy"].IsActive = false
+							expectedRules[firstMonorailRuleIndex].BugManagementState.PolicyState["exoneration-policy"].LastDeactivationTime = timestamppb.New(opts.runTimestamp)
+							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
+							So(issue.Issue.Status.Status, ShouldEqual, monorail.VerifiedStatus)
+							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, originalPriority)
 
 							Convey("rule automatically archived after 30 days", func() {
 								tc.Add(time.Hour * 24 * 30)
@@ -1315,10 +1383,29 @@ func TestUpdate(t *testing.T) {
 
 								// Verify
 								So(err, ShouldBeNil)
-								expectedRules[ruleIndex].IsActive = false
+								expectedRules[firstMonorailRuleIndex].IsActive = false
 								So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
 								So(issue.Issue.Status.Status, ShouldEqual, monorail.VerifiedStatus)
+								So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, originalPriority)
 							})
+						})
+						Convey("if all policies are removed, bug is auto-closed", func() {
+							projectCfg.BugManagement.Policies = nil
+							err := config.SetTestProjectConfig(ctx, projectsCfg)
+							So(err, ShouldBeNil)
+
+							for _, expectedRule := range expectedRules {
+								expectedRule.BugManagementState.PolicyState = nil
+							}
+
+							// Act
+							err = updateBugsForProject(ctx, opts)
+
+							// Verify
+							So(err, ShouldBeNil)
+							So(issue.Issue.Status.Status, ShouldEqual, monorail.VerifiedStatus)
+							So(monorail.ChromiumTestIssuePriority(issue.Issue), ShouldEqual, originalPriority)
+							So(verifyRulesResemble(ctx, expectedRules), ShouldBeNil)
 						})
 					})
 				})
@@ -1725,7 +1812,7 @@ func createExonerationPolicy() *configpb.BugManagementPolicy {
 			{
 				MetricId: metrics.CriticalFailuresExonerated.ID.String(),
 				ActivationThreshold: &configpb.MetricThreshold{
-					OneDay: proto.Int64(50),
+					OneDay: proto.Int64(100),
 				},
 				DeactivationThreshold: &configpb.MetricThreshold{
 					OneDay: proto.Int64(10),
