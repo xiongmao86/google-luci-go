@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80f2dcf_80da5027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-20T19:37:02Z",
+      "side": 1,
+      "message": "This will make Swarming APIs show up in e.g. https://chromium-swarm-dev.appspot.com/rpcexplorer/\n\nRPC Explorer itself is still essentially broken, but it will work for anonymous requests, which is still useful. (I need to finish and land this CL chain... https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4709147/1)",
+      "revId": "171f86d1b8511f5706e928976d0b0acb312d698e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
