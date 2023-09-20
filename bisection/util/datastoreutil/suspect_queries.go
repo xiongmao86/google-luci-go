@@ -166,3 +166,15 @@ func fetchSuspectsForParentKey(c context.Context, parentKey *datastore.Key) ([]*
 	}
 	return suspects, nil
 }
+
+func GetVerifiedCulpritForTestAnalysis(ctx context.Context, tfa *model.TestFailureAnalysis) (*model.Suspect, error) {
+	culpritKey := tfa.VerifiedCulpritKey
+	if culpritKey == nil {
+		return nil, nil
+	}
+	suspect, err := GetSuspect(ctx, culpritKey.IntID(), culpritKey.Parent())
+	if err != nil {
+		return nil, errors.Annotate(err, "get suspect").Err()
+	}
+	return suspect, nil
+}
