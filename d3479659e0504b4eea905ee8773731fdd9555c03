@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b554aa7f_74f28f00",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T06:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50aa97a_65b60d9f",
+      "range": {
+        "startLine": 223,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 30
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "927d2273_b872aee9",
@@ -191,6 +215,30 @@
       "writtenOn": "2023-09-20T00:23:20Z",
       "side": 1,
       "message": "Should we use line break, may help with readability when we have lots of tests.",
+      "range": {
+        "startLine": 258,
+        "startChar": 40,
+        "endLine": 258,
+        "endChar": 41
+      },
+      "revId": "d3479659e0504b4eea905ee8773731fdd9555c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f48421_5a43d91a",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T06:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8573d2e5_6c729ea1",
       "range": {
         "startLine": 258,
         "startChar": 40,

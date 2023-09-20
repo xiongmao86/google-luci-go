@@ -16,6 +16,24 @@
       "message": "Perhaps we should move this part to another file for the readability (e.g. \"comment_generator.go\"), and perhaps add a test for it?",
       "revId": "8103a838314b1587edcca1b94063ca21ad74ade9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17aa5a1a_6df3165d",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-20T06:12:36Z",
+      "side": 1,
+      "message": "Done. \nAbout the tests, I think tests in `revertculprit_test.go` and `revert_test_failure_culprit_test.go` already cover it.",
+      "parentUuid": "82636a33_406419b3",
+      "revId": "8103a838314b1587edcca1b94063ca21ad74ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
