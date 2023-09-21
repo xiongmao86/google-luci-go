@@ -16,6 +16,23 @@
       "message": "PTAL. I don\u0027t see anything wrong with the imports (that\u0027s how they\u0027re done in all buildbucket files). The linter is probabaly annoyed at the seperation of non-buildbucket luci-go imports as their own block and then buildbucket imports as their own block... doesn\u0027t really matter though since CL passes 😊",
       "revId": "86ff5abfdde9a08db963d460a5e54e36614fa739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "173576f4_936c2cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-21T15:08:49Z",
+      "side": 1,
+      "message": "PTAL. Also see other comment for about this new linter.",
+      "revId": "86ff5abfdde9a08db963d460a5e54e36614fa739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
