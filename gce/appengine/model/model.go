@@ -26,6 +26,7 @@ import (
 
 	"go.chromium.org/luci/gce/api/config/v1"
 	"go.chromium.org/luci/gce/api/projects/v1"
+	"go.chromium.org/luci/gce/appengine/convert/toalpha"
 )
 
 // ConfigKind is a config entity's kind in the datastore.
@@ -167,10 +168,6 @@ func (vm *VM) getDisks() []*compute.AttachedDisk {
 	return disks
 }
 
-func (vm *VM) getAlphaDisks() []*computealpha.AttachedDisk {
-	return nil
-}
-
 // getMetadata returns a *compute.Metadata representation of this VM's metadata.
 func (vm *VM) getMetadata() *compute.Metadata {
 	if len(vm.Attributes.GetMetadata()) == 0 {
@@ -219,10 +216,6 @@ func (vm *VM) getNetworkInterfaces() []*compute.NetworkInterface {
 	return nics
 }
 
-func (vm *VM) getAlphaNetworkInterfaces() []*computealpha.NetworkInterface {
-	return nil
-}
-
 // getServiceAccounts returns a []*compute.ServiceAccount representation of this VM's service accounts.
 func (vm *VM) getServiceAccounts() []*compute.ServiceAccount {
 	if len(vm.Attributes.GetServiceAccount()) == 0 {
@@ -243,10 +236,6 @@ func (vm *VM) getServiceAccounts() []*compute.ServiceAccount {
 	return accts
 }
 
-func (vm *VM) getAlphaServiceAccounts() []*computealpha.ServiceAccount {
-	return nil
-}
-
 // getTags returns a *compute.Tags representation of this VM's tags.
 func (vm *VM) getTags() *compute.Tags {
 	if len(vm.Attributes.GetTag()) == 0 {
@@ -259,10 +248,6 @@ func (vm *VM) getTags() *compute.Tags {
 		tags.Items[i] = tag
 	}
 	return tags
-}
-
-func (vm *VM) getAlphaTags() *computealpha.Tags {
-	return nil
 }
 
 func (vm *VM) getLabels() map[string]string {
@@ -309,10 +294,6 @@ func (vm *VM) getScheduling() *compute.Scheduling {
 	return scheduling
 }
 
-func (vm *VM) getAlphaScheduling() *computealpha.Scheduling {
-	return nil
-}
-
 // getShieldedInstanceConfig returns a *compute.ShieldedInstanceConfig
 // representation of this VM's shielded instance options.
 func (vm *VM) getShieldedInstanceConfig() *compute.ShieldedInstanceConfig {
@@ -326,10 +307,6 @@ func (vm *VM) getShieldedInstanceConfig() *compute.ShieldedInstanceConfig {
 	}
 }
 
-func (vm *VM) getAlphaShieldedInstanceConfig() *computealpha.ShieldedInstanceConfig {
-	return nil
-}
-
 // getConfidentialInstanceConfig returns a *compute.ConfidentialInstanceConfig
 // representation of this VM's confidential instance options.
 func (vm *VM) getConfidentialInstanceConfig() *compute.ConfidentialInstanceConfig {
@@ -339,12 +316,6 @@ func (vm *VM) getConfidentialInstanceConfig() *compute.ConfidentialInstanceConfi
 	return &compute.ConfidentialInstanceConfig{
 		EnableConfidentialCompute: true,
 	}
-}
-
-// getAlphaConfidentialInstanceConfig returns a *compute.ConfidentialInstanceConfig
-// representation of this VM's confidential instance options.
-func (vm *VM) getAlphaConfidentialInstanceConfig() *computealpha.ConfidentialInstanceConfig {
-	return nil
 }
 
 // A ComputeInstance is a struct containing either a Stable or an Alpha compute instance.
@@ -389,22 +360,7 @@ func (vm *VM) GetInstance() ComputeInstance {
 		ForceSendFields:            vm.getForceSendFields(),
 		NullFields:                 vm.getNullFields(),
 	}
-	alphaInstance := &computealpha.Instance{
-		AdvancedMachineFeatures:    nil,
-		Name:                       vm.Hostname,
-		ConfidentialInstanceConfig: vm.getAlphaConfidentialInstanceConfig(),
-		Disks:                      vm.getAlphaDisks(),
-		MachineType:                vm.Attributes.GetMachineType(),
-		MinCpuPlatform:             vm.Attributes.GetMinCpuPlatform(),
-		NetworkInterfaces:          vm.getAlphaNetworkInterfaces(),
-		ServiceAccounts:            vm.getAlphaServiceAccounts(),
-		Scheduling:                 vm.getAlphaScheduling(),
-		ShieldedInstanceConfig:     vm.getAlphaShieldedInstanceConfig(),
-		Tags:                       vm.getAlphaTags(),
-		Labels:                     vm.getLabels(),
-		ForceSendFields:            vm.getForceSendFields(),
-		NullFields:                 vm.getNullFields(),
-	}
+	alphaInstance := toalpha.Instance(stableInstance)
 	out := ComputeInstance{}
 	switch vm.getGCPChannel() {
 	case config.GCPChannel_GCP_CHANNEL_UNSPECIFIED, config.GCPChannel_GCP_CHANNEL_STABLE:
