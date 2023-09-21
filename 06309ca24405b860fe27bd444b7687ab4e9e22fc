@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a80da26_d27badb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-21T14:27:27Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "06309ca24405b860fe27bd444b7687ab4e9e22fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a12240b_e0a3911a",
+        "filename": "web/gowrappers/rpcexplorer/rpcexplorer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-21T14:27:27Z",
+      "side": 1,
+      "message": "nit: 2023?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "06309ca24405b860fe27bd444b7687ab4e9e22fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
