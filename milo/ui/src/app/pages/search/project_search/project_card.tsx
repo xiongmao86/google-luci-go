@@ -117,7 +117,7 @@ export function ProjectCard({
       <CardActionArea
         component={Link}
         onClick={() => onSelectProjectNotification(project.id)}
-        to={`/ui/p/${project.id}/builders`}
+        to={`/ui/p/${project.id}`}
       >
         <div className="AppProjectCard-logoContainer">
           {project.logoUrl ? (
