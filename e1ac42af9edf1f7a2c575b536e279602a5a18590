@@ -16,6 +16,23 @@
       "message": "Fixing another task filtering issue that is affecting perf waterfall. PTAL.",
       "revId": "e1ac42af9edf1f7a2c575b536e279602a5a18590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e505a7_47aa0817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-21T21:08:19Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "e1ac42af9edf1f7a2c575b536e279602a5a18590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
