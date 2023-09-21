@@ -124,7 +124,7 @@ func TestConvertTestFailureAnalysisToPb(t *testing.T) {
 		So(datastore.Put(ctx, nsa), ShouldBeNil)
 		datastore.GetTestable(ctx).CatchupIndexes()
 
-		tfaProto, err := TestFailureAnalysisToPb(ctx, tfa)
+		tfaProto, err := testFailureAnalysisToPb(ctx, tfa)
 		So(err, ShouldBeNil)
 		So(tfaProto, ShouldResembleProto, &pb.TestAnalysis{
 			AnalysisId: 100,

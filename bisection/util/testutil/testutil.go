@@ -297,6 +297,10 @@ type TestSingleRerunCreationOption struct {
 	TestResult            model.RerunTestResults
 	NthSectionAnalysisKey *datastore.Key
 	CulpritKey            *datastore.Key
+	CreateTime            time.Time
+	StartTime             time.Time
+	ReportTime            time.Time
+	EndTime               time.Time
 }
 
 func CreateTestSingleRerun(ctx context.Context, option *TestSingleRerunCreationOption) *model.TestSingleRerun {
@@ -307,6 +311,10 @@ func CreateTestSingleRerun(ctx context.Context, option *TestSingleRerunCreationO
 	testresult := model.RerunTestResults{}
 	var nthSectionAnalysisKey *datastore.Key
 	var culpritKey *datastore.Key
+	var startTime time.Time
+	var createTime time.Time
+	var reportTime time.Time
+	var endTime time.Time
 	if option != nil {
 		if option.ID != 0 {
 			id = option.ID
@@ -317,6 +325,10 @@ func CreateTestSingleRerun(ctx context.Context, option *TestSingleRerunCreationO
 		testresult = option.TestResult
 		nthSectionAnalysisKey = option.NthSectionAnalysisKey
 		culpritKey = option.CulpritKey
+		startTime = option.StartTime
+		createTime = option.CreateTime
+		reportTime = option.ReportTime
+		endTime = option.EndTime
 	}
 	rerun := &model.TestSingleRerun{
 		ID:                    id,
@@ -326,6 +338,12 @@ func CreateTestSingleRerun(ctx context.Context, option *TestSingleRerunCreationO
 		TestResults:           testresult,
 		NthSectionAnalysisKey: nthSectionAnalysisKey,
 		CulpritKey:            culpritKey,
+		ReportTime:            reportTime,
+		LUCIBuild: model.LUCIBuild{
+			CreateTime: createTime,
+			StartTime:  startTime,
+			EndTime:    endTime,
+		},
 	}
 	So(datastore.Put(ctx, rerun), ShouldBeNil)
 	datastore.GetTestable(ctx).CatchupIndexes()
@@ -381,11 +399,13 @@ func CreateTestNthSectionAnalysis(ctx context.Context, option *TestNthSectionAna
 }
 
 type SuspectCreationOption struct {
-	ID          int64
-	ParentKey   *datastore.Key
-	CommitID    string
-	ReviewURL   string
-	ReviewTitle string
+	ID              int64
+	ParentKey       *datastore.Key
+	CommitID        string
+	ReviewURL       string
+	ReviewTitle     string
+	SuspectRerunKey *datastore.Key
+	ParentRerunKey  *datastore.Key
 }
 
 func CreateSuspect(ctx context.Context, option *SuspectCreationOption) *model.Suspect {
@@ -394,6 +414,8 @@ func CreateSuspect(ctx context.Context, option *SuspectCreationOption) *model.Su
 	commitID := "1"
 	reviewURL := ""
 	reviewTitle := ""
+	var suspectRerunKey *datastore.Key
+	var parentRerunKey *datastore.Key
 	if option != nil {
 		if option.ID != 0 {
 			id = option.ID
@@ -404,6 +426,8 @@ func CreateSuspect(ctx context.Context, option *SuspectCreationOption) *model.Su
 		parentKey = option.ParentKey
 		reviewURL = option.ReviewURL
 		reviewTitle = option.ReviewTitle
+		suspectRerunKey = option.SuspectRerunKey
+		parentRerunKey = option.ParentRerunKey
 	}
 	suspect := &model.Suspect{
 		Id:             id,
@@ -414,8 +438,10 @@ func CreateSuspect(ctx context.Context, option *SuspectCreationOption) *model.Su
 			Ref:     "ref",
 			Id:      commitID,
 		},
-		ReviewUrl:   reviewURL,
-		ReviewTitle: reviewTitle,
+		ReviewUrl:         reviewURL,
+		ReviewTitle:       reviewTitle,
+		SuspectRerunBuild: suspectRerunKey,
+		ParentRerunBuild:  parentRerunKey,
 	}
 	So(datastore.Put(ctx, suspect), ShouldBeNil)
 	datastore.GetTestable(ctx).CatchupIndexes()
