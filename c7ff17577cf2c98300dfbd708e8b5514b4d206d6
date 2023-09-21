@@ -22,6 +22,30 @@
       },
       "revId": "c7ff17577cf2c98300dfbd708e8b5514b4d206d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07205305_246df8e2",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-21T21:30:00Z",
+      "side": 1,
+      "message": "Looks like option 1 is semi implemented: https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/backend_conversions.py;l\u003d95\n\nI can just adjust that function and we can proceed with option 1.\n\nI\u0027ll make a CL and land this one and that one at the same time. For this this CL should be good for BB side (unless I missed something).",
+      "parentUuid": "60009d7f_00009ce6",
+      "range": {
+        "startLine": 667,
+        "startChar": 16,
+        "endLine": 667,
+        "endChar": 28
+      },
+      "revId": "c7ff17577cf2c98300dfbd708e8b5514b4d206d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
