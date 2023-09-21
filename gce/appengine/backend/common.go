@@ -48,6 +48,7 @@ func registerTasks(dsp *tq.Dispatcher) {
 	dsp.RegisterTask(&tasks.CountVMs{}, countVMs, countVMsQueue, nil)
 	dsp.RegisterTask(&tasks.CreateInstance{}, createInstance, createInstanceQueue, nil)
 	dsp.RegisterTask(&tasks.CreateVM{}, createVM, createVMQueue, nil)
+	dsp.RegisterTask(&tasks.CreateVM2{}, createVM2, createVMQueue2, nil)
 	dsp.RegisterTask(&tasks.DeleteBot{}, deleteBot, deleteBotQueue, nil)
 	dsp.RegisterTask(&tasks.DestroyInstance{}, destroyInstance, destroyInstanceQueue, nil)
 	dsp.RegisterTask(&tasks.ExpandConfig{}, expandConfig, expandConfigQueue, nil)

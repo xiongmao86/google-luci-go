@@ -63,6 +63,11 @@ message CreateVM {
   int64 timeout = 10;
 }
 
+// A shard of the CreateVM task
+message CreateVM2 {
+  CreateVM createVM = 1;
+}
+
 // A task to expand a config.
 message ExpandConfig {
   // The ID of the config to expand.

@@ -370,6 +370,54 @@ func (x *CreateVM) GetTimeout() int64 {
 	return 0
 }
 
+// A shard of the CreateVM task
+type CreateVM2 struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	CreateVM *CreateVM `protobuf:"bytes,1,opt,name=createVM,proto3" json:"createVM,omitempty"`
+}
+
+func (x *CreateVM2) Reset() {
+	*x = CreateVM2{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[5]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CreateVM2) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateVM2) ProtoMessage() {}
+
+func (x *CreateVM2) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[5]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateVM2.ProtoReflect.Descriptor instead.
+func (*CreateVM2) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *CreateVM2) GetCreateVM() *CreateVM {
+	if x != nil {
+		return x.CreateVM
+	}
+	return nil
+}
+
 // A task to expand a config.
 type ExpandConfig struct {
 	state         protoimpl.MessageState
@@ -383,7 +431,7 @@ type ExpandConfig struct {
 func (x *ExpandConfig) Reset() {
 	*x = ExpandConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[5]
+		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[6]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -396,7 +444,7 @@ func (x *ExpandConfig) String() string {
 func (*ExpandConfig) ProtoMessage() {}
 
 func (x *ExpandConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[5]
+	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[6]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -409,7 +457,7 @@ func (x *ExpandConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpandConfig.ProtoReflect.Descriptor instead.
 func (*ExpandConfig) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{5}
+	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ExpandConfig) GetId() string {
@@ -432,7 +480,7 @@ type ManageBot struct {
 func (x *ManageBot) Reset() {
 	*x = ManageBot{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[6]
+		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[7]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -445,7 +493,7 @@ func (x *ManageBot) String() string {
 func (*ManageBot) ProtoMessage() {}
 
 func (x *ManageBot) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[6]
+	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[7]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -458,7 +506,7 @@ func (x *ManageBot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageBot.ProtoReflect.Descriptor instead.
 func (*ManageBot) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{6}
+	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ManageBot) GetId() string {
@@ -481,7 +529,7 @@ type ReportQuota struct {
 func (x *ReportQuota) Reset() {
 	*x = ReportQuota{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[7]
+		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[8]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -494,7 +542,7 @@ func (x *ReportQuota) String() string {
 func (*ReportQuota) ProtoMessage() {}
 
 func (x *ReportQuota) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[7]
+	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[8]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -507,7 +555,7 @@ func (x *ReportQuota) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportQuota.ProtoReflect.Descriptor instead.
 func (*ReportQuota) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{7}
+	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ReportQuota) GetId() string {
@@ -532,7 +580,7 @@ type TerminateBot struct {
 func (x *TerminateBot) Reset() {
 	*x = TerminateBot{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[8]
+		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[9]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -545,7 +593,7 @@ func (x *TerminateBot) String() string {
 func (*TerminateBot) ProtoMessage() {}
 
 func (x *TerminateBot) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[8]
+	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[9]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -558,7 +606,7 @@ func (x *TerminateBot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TerminateBot.ProtoReflect.Descriptor instead.
 func (*TerminateBot) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{8}
+	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *TerminateBot) GetId() string {
@@ -592,7 +640,7 @@ type AuditProject struct {
 func (x *AuditProject) Reset() {
 	*x = AuditProject{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[9]
+		mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[10]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -605,7 +653,7 @@ func (x *AuditProject) String() string {
 func (*AuditProject) ProtoMessage() {}
 
 func (x *AuditProject) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[9]
+	mi := &file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[10]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -618,7 +666,7 @@ func (x *AuditProject) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuditProject.ProtoReflect.Descriptor instead.
 func (*AuditProject) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{9}
+	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *AuditProject) GetProject() string {
@@ -684,25 +732,29 @@ var file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDesc = []byte{
 	0x72, 0x6d, 0x69, 0x6e, 0x67, 0x18, 0x09, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x73, 0x77, 0x61,
 	0x72, 0x6d, 0x69, 0x6e, 0x67, 0x12, 0x18, 0x0a, 0x07, 0x74, 0x69, 0x6d, 0x65, 0x6f, 0x75, 0x74,
 	0x18, 0x0a, 0x20, 0x01, 0x28, 0x03, 0x52, 0x07, 0x74, 0x69, 0x6d, 0x65, 0x6f, 0x75, 0x74, 0x22,
-	0x1e, 0x0a, 0x0c, 0x45, 0x78, 0x70, 0x61, 0x6e, 0x64, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12,
-	0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x02, 0x69, 0x64, 0x22,
-	0x1b, 0x0a, 0x09, 0x4d, 0x61, 0x6e, 0x61, 0x67, 0x65, 0x42, 0x6f, 0x74, 0x12, 0x0e, 0x0a, 0x02,
-	0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x02, 0x69, 0x64, 0x22, 0x1d, 0x0a, 0x0b,
-	0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x51, 0x75, 0x6f, 0x74, 0x61, 0x12, 0x0e, 0x0a, 0x02, 0x69,
-	0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x02, 0x69, 0x64, 0x22, 0x3a, 0x0a, 0x0c, 0x54,
-	0x65, 0x72, 0x6d, 0x69, 0x6e, 0x61, 0x74, 0x65, 0x42, 0x6f, 0x74, 0x12, 0x0e, 0x0a, 0x02, 0x69,
-	0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x02, 0x69, 0x64, 0x12, 0x1a, 0x0a, 0x08, 0x68,
-	0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x68,
-	0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d, 0x65, 0x22, 0x5a, 0x0a, 0x0c, 0x41, 0x75, 0x64, 0x69, 0x74,
-	0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x12, 0x18, 0x0a, 0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65,
-	0x63, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63,
-	0x74, 0x12, 0x12, 0x0a, 0x04, 0x7a, 0x6f, 0x6e, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52,
-	0x04, 0x7a, 0x6f, 0x6e, 0x65, 0x12, 0x1c, 0x0a, 0x09, 0x70, 0x61, 0x67, 0x65, 0x54, 0x6f, 0x6b,
-	0x65, 0x6e, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x09, 0x70, 0x61, 0x67, 0x65, 0x54, 0x6f,
-	0x6b, 0x65, 0x6e, 0x42, 0x2d, 0x5a, 0x2b, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69,
-	0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x67, 0x63, 0x65, 0x2f,
-	0x61, 0x70, 0x69, 0x2f, 0x74, 0x61, 0x73, 0x6b, 0x73, 0x2f, 0x76, 0x31, 0x3b, 0x74, 0x61, 0x73,
-	0x6b, 0x73, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x38, 0x0a, 0x09, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x56, 0x4d, 0x32, 0x12, 0x2b, 0x0a, 0x08,
+	0x63, 0x72, 0x65, 0x61, 0x74, 0x65, 0x56, 0x4d, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x0f,
+	0x2e, 0x74, 0x61, 0x73, 0x6b, 0x73, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x56, 0x4d, 0x52,
+	0x08, 0x63, 0x72, 0x65, 0x61, 0x74, 0x65, 0x56, 0x4d, 0x22, 0x1e, 0x0a, 0x0c, 0x45, 0x78, 0x70,
+	0x61, 0x6e, 0x64, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x02, 0x69, 0x64, 0x22, 0x1b, 0x0a, 0x09, 0x4d, 0x61, 0x6e,
+	0x61, 0x67, 0x65, 0x42, 0x6f, 0x74, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x09, 0x52, 0x02, 0x69, 0x64, 0x22, 0x1d, 0x0a, 0x0b, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74,
+	0x51, 0x75, 0x6f, 0x74, 0x61, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x02, 0x69, 0x64, 0x22, 0x3a, 0x0a, 0x0c, 0x54, 0x65, 0x72, 0x6d, 0x69, 0x6e, 0x61,
+	0x74, 0x65, 0x42, 0x6f, 0x74, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x02, 0x69, 0x64, 0x12, 0x1a, 0x0a, 0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d,
+	0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d,
+	0x65, 0x22, 0x5a, 0x0a, 0x0c, 0x41, 0x75, 0x64, 0x69, 0x74, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63,
+	0x74, 0x12, 0x18, 0x0a, 0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x09, 0x52, 0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x12, 0x12, 0x0a, 0x04, 0x7a,
+	0x6f, 0x6e, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x7a, 0x6f, 0x6e, 0x65, 0x12,
+	0x1c, 0x0a, 0x09, 0x70, 0x61, 0x67, 0x65, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x18, 0x03, 0x20, 0x01,
+	0x28, 0x09, 0x52, 0x09, 0x70, 0x61, 0x67, 0x65, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x42, 0x2d, 0x5a,
+	0x2b, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67,
+	0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x67, 0x63, 0x65, 0x2f, 0x61, 0x70, 0x69, 0x2f, 0x74, 0x61,
+	0x73, 0x6b, 0x73, 0x2f, 0x76, 0x31, 0x3b, 0x74, 0x61, 0x73, 0x6b, 0x73, 0x62, 0x06, 0x70, 0x72,
+	0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -717,29 +769,31 @@ func file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescGZIP() []byte
 	return file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_goTypes = []interface{}{
 	(*CountVMs)(nil),              // 0: tasks.CountVMs
 	(*CreateInstance)(nil),        // 1: tasks.CreateInstance
 	(*DeleteBot)(nil),             // 2: tasks.DeleteBot
 	(*DestroyInstance)(nil),       // 3: tasks.DestroyInstance
 	(*CreateVM)(nil),              // 4: tasks.CreateVM
-	(*ExpandConfig)(nil),          // 5: tasks.ExpandConfig
-	(*ManageBot)(nil),             // 6: tasks.ManageBot
-	(*ReportQuota)(nil),           // 7: tasks.ReportQuota
-	(*TerminateBot)(nil),          // 8: tasks.TerminateBot
-	(*AuditProject)(nil),          // 9: tasks.AuditProject
-	(*v1.VM)(nil),                 // 10: config.VM
-	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
+	(*CreateVM2)(nil),             // 5: tasks.CreateVM2
+	(*ExpandConfig)(nil),          // 6: tasks.ExpandConfig
+	(*ManageBot)(nil),             // 7: tasks.ManageBot
+	(*ReportQuota)(nil),           // 8: tasks.ReportQuota
+	(*TerminateBot)(nil),          // 9: tasks.TerminateBot
+	(*AuditProject)(nil),          // 10: tasks.AuditProject
+	(*v1.VM)(nil),                 // 11: config.VM
+	(*timestamppb.Timestamp)(nil), // 12: google.protobuf.Timestamp
 }
 var file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_depIdxs = []int32{
-	10, // 0: tasks.CreateVM.attributes:type_name -> config.VM
-	11, // 1: tasks.CreateVM.created:type_name -> google.protobuf.Timestamp
-	2,  // [2:2] is the sub-list for method output_type
-	2,  // [2:2] is the sub-list for method input_type
-	2,  // [2:2] is the sub-list for extension type_name
-	2,  // [2:2] is the sub-list for extension extendee
-	0,  // [0:2] is the sub-list for field type_name
+	11, // 0: tasks.CreateVM.attributes:type_name -> config.VM
+	12, // 1: tasks.CreateVM.created:type_name -> google.protobuf.Timestamp
+	4,  // 2: tasks.CreateVM2.createVM:type_name -> tasks.CreateVM
+	3,  // [3:3] is the sub-list for method output_type
+	3,  // [3:3] is the sub-list for method input_type
+	3,  // [3:3] is the sub-list for extension type_name
+	3,  // [3:3] is the sub-list for extension extendee
+	0,  // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_init() }
@@ -809,7 +863,7 @@ func file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ExpandConfig); i {
+			switch v := v.(*CreateVM2); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -821,7 +875,7 @@ func file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ManageBot); i {
+			switch v := v.(*ExpandConfig); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -833,7 +887,7 @@ func file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ReportQuota); i {
+			switch v := v.(*ManageBot); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -845,7 +899,7 @@ func file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*TerminateBot); i {
+			switch v := v.(*ReportQuota); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -857,6 +911,18 @@ func file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TerminateBot); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*AuditProject); i {
 			case 0:
 				return &v.state
@@ -875,7 +941,7 @@ func file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_gce_api_tasks_v1_tasks_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

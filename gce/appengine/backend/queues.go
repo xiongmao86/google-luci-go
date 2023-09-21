@@ -144,6 +144,8 @@ func getSuffix(c context.Context) string {
 
 // createVMQueue is the name of the create VM task handler queue.
 const createVMQueue = "create-vm"
+// createVMQueue2 is the shard of the create-vm queue.
+const createVMQueue2 = "create-vm-2"
 
 // createVM creates a VM if it doesn't already exist.
 func createVM(c context.Context, payload proto.Message) error {
@@ -196,6 +198,18 @@ func createVM(c context.Context, payload proto.Message) error {
 		}
 		return nil
 	}, nil)
+}
+
+// createVM creates a VM if it doesn't already exist.
+func createVM2(c context.Context, payload proto.Message) error {
+	task, ok := payload.(*tasks.CreateVM2)
+	switch {
+	case !ok:
+		return errors.Reason("unexpected payload type %T", payload).Err()
+	case task.GetCreateVM() == nil:
+		return errors.Reason("empty task").Err()
+	}
+	return createVM(c, task.GetCreateVM())
 }
 
 // updateCurrentAmount updates CurrentAmount if necessary.
