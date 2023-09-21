@@ -34,6 +34,24 @@
       "parentUuid": "9a8c1c5a_53c2597a",
       "revId": "3bc100ec1ffa8de094ccbcdcb63a9d6368638912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153e9697_a26f1eec",
+        "filename": "luciexe/build/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-21T18:58:56Z",
+      "side": 0,
+      "message": "Ah, this was added in the previous CL; nvm me then",
+      "parentUuid": "8de32e2c_cc2ef057",
+      "revId": "3bc100ec1ffa8de094ccbcdcb63a9d6368638912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
