@@ -26,6 +26,7 @@ import (
 
 	"go.chromium.org/luci/gce/api/config/v1"
 	"go.chromium.org/luci/gce/api/projects/v1"
+	"go.chromium.org/luci/gce/appengine/convert/toalpha"
 )
 
 // ConfigKind is a config entity's kind in the datastore.
@@ -168,7 +169,7 @@ func (vm *VM) getDisks() []*compute.AttachedDisk {
 }
 
 func (vm *VM) getAlphaDisks() []*computealpha.AttachedDisk {
-	return nil
+	return toalpha.MapSlice(vm.getDisks(), toalpha.AttachedDisk)
 }
 
 // getMetadata returns a *compute.Metadata representation of this VM's metadata.
@@ -220,7 +221,7 @@ func (vm *VM) getNetworkInterfaces() []*compute.NetworkInterface {
 }
 
 func (vm *VM) getAlphaNetworkInterfaces() []*computealpha.NetworkInterface {
-	return nil
+	return toalpha.MapSlice(vm.getNetworkInterfaces(), toalpha.NetworkInterface)
 }
 
 // getServiceAccounts returns a []*compute.ServiceAccount representation of this VM's service accounts.
