@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84379e94_019e643b",
+        "filename": "milo/ui/CHANGELOG.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-21T03:03:01Z",
+      "side": 1,
+      "message": "Added explanation for why the unreleased section is needed.\nAlso added a placeholder.\n\n\u003e If we want to announce something, should we just create a new release section instead of copying from the unreleased section to the released section?\n\nIf practice, you won\u0027t need to copy anything. You just need to add a release tag to the top.",
+      "parentUuid": "99838a23_65a0f5cb",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 3,
+        "endChar": 72
+      },
+      "revId": "bca0c7fb614cdc1f7d6bd6143d498f3deda87517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a2e16a_beb3fcd8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-21T01:46:20Z",
       "side": 1,
       "message": "Do we store this on browser side?",
+      "range": {
+        "startLine": 6,
+        "startChar": 12,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "bca0c7fb614cdc1f7d6bd6143d498f3deda87517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e1b2ced_111f3d72",
+        "filename": "milo/ui/CHANGELOG.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-21T03:03:01Z",
+      "side": 1,
+      "message": "Yes. Add a comment.",
+      "parentUuid": "75a2e16a_beb3fcd8",
       "range": {
         "startLine": 6,
         "startChar": 12,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f83438_508f2f55",
+        "filename": "milo/ui/CHANGELOG.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-21T03:03:01Z",
+      "side": 1,
+      "message": "I tried to write one. But I couldn\u0027t get jest to read the content of the changelog file.",
+      "parentUuid": "846b94bb_a381c5f2",
+      "revId": "bca0c7fb614cdc1f7d6bd6143d498f3deda87517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4175ff13_0aeea1fb",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-09-21T01:46:20Z",
       "side": 1,
       "message": "I know that it is probably does not matter, but does the \"unreleased\" section also include the instruction?",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "bca0c7fb614cdc1f7d6bd6143d498f3deda87517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec3d539_1f5be98b",
+        "filename": "milo/ui/src/app/components/changelog/common.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-21T03:03:01Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "4175ff13_0aeea1fb",
       "range": {
         "startLine": 33,
         "startChar": 9,
