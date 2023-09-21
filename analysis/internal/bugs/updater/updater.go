@@ -313,7 +313,7 @@ func (b *BugUpdater) Run(ctx context.Context, reclusteringProgress *runs.Reclust
 		}
 	}
 	if len(errs) > 0 {
-		return errors.NewMultiError(errs...)
+		return errors.Append(errs...)
 	}
 	return nil
 }
@@ -519,7 +519,7 @@ func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bug
 		}
 	}
 	if len(errs) > 0 {
-		return errors.NewMultiError(errs...)
+		return errors.Append(errs...)
 	}
 	return nil
 }
