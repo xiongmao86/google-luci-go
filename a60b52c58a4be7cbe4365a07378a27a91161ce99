@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43a9d6a_ac7f6599",
+        "filename": "cipd/appengine/verification/service-verification.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-21T19:40:03Z",
+      "side": 1,
+      "message": "We can also stream uploads through Cloud Run and calculate SHA256 on the fly while uploading.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "a60b52c58a4be7cbe4365a07378a27a91161ce99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
