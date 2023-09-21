@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91e53ee_34f059f8",
+        "filename": "gce/api/tasks/v1/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-09-21T17:49:28Z",
+      "side": 1,
+      "message": "Nit: Does this represent creating a queue with 2 shards? If so, we should make it more generic so we don\u0027t need to create a new type if we want to change the shard count. Otherwise, let\u0027s find a more descriptive name for it.",
+      "revId": "59f1dea55e70bbc2f6aa35a98952afc2d4c812d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
