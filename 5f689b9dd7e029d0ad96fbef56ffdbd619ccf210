@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4779e928_8ab2c086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-21T15:29:18Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "5f689b9dd7e029d0ad96fbef56ffdbd619ccf210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf11b219_8ff5a8a5",
+        "filename": "web/rpcexplorer2/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-21T15:29:18Z",
+      "side": 1,
+      "message": "This is for the `autocomplete` box? I\u0027m surprised it is not configurable somewhere...",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 5
+      },
+      "revId": "5f689b9dd7e029d0ad96fbef56ffdbd619ccf210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50903e6b_6ce8325e",
+        "filename": "web/rpcexplorer2/src/components/request_editor.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-21T15:29:18Z",
+      "side": 1,
+      "message": "Nit - should this just be `0`?",
+      "range": {
+        "startLine": 142,
+        "startChar": 53,
+        "endLine": 142,
+        "endChar": 57
+      },
+      "revId": "5f689b9dd7e029d0ad96fbef56ffdbd619ccf210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
