@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this be set?",
       "revId": "3bc100ec1ffa8de094ccbcdcb63a9d6368638912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de32e2c_cc2ef057",
+        "filename": "luciexe/build/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-09-21T17:53:59Z",
+      "side": 0,
+      "message": "ah, I deleted that field because it turns out it\u0027s already available in logsink.GetNamespace() AFAICT. (it\u0027s what was already being used to construct the step namespace prior to any changes I made here; I just missed it.)\n\nunless I\u0027m missing something and this is required?",
+      "parentUuid": "9a8c1c5a_53c2597a",
+      "revId": "3bc100ec1ffa8de094ccbcdcb63a9d6368638912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
