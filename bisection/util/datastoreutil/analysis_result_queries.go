@@ -420,3 +420,20 @@ func GetInProgressReruns(ctx context.Context, tfa *model.TestFailureAnalysis) ([
 	}
 	return reruns, nil
 }
+
+func GetVerificationRerunsForTestCulprit(ctx context.Context, culprit *model.Suspect) (culpritRerun *model.TestSingleRerun, parentRerun *model.TestSingleRerun, reterr error) {
+	var err error
+	if culprit.SuspectRerunBuild != nil {
+		culpritRerun, err = GetTestSingleRerun(ctx, culprit.SuspectRerunBuild.IntID())
+		if err != nil {
+			return nil, nil, errors.Annotate(err, "get suspect rerun").Err()
+		}
+	}
+	if culprit.ParentRerunBuild != nil {
+		parentRerun, err = GetTestSingleRerun(ctx, culprit.ParentRerunBuild.IntID())
+		if err != nil {
+			return nil, nil, errors.Annotate(err, "get parent rerun").Err()
+		}
+	}
+	return culpritRerun, parentRerun, nil
+}

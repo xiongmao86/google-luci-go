@@ -381,11 +381,13 @@ func CreateTestNthSectionAnalysis(ctx context.Context, option *TestNthSectionAna
 }
 
 type SuspectCreationOption struct {
-	ID          int64
-	ParentKey   *datastore.Key
-	CommitID    string
-	ReviewURL   string
-	ReviewTitle string
+	ID              int64
+	ParentKey       *datastore.Key
+	CommitID        string
+	ReviewURL       string
+	ReviewTitle     string
+	SuspectRerunKey *datastore.Key
+	ParentRerunKey  *datastore.Key
 }
 
 func CreateSuspect(ctx context.Context, option *SuspectCreationOption) *model.Suspect {
@@ -394,6 +396,8 @@ func CreateSuspect(ctx context.Context, option *SuspectCreationOption) *model.Su
 	commitID := "1"
 	reviewURL := ""
 	reviewTitle := ""
+	var suspectRerunKey *datastore.Key
+	var parentRerunKey *datastore.Key
 	if option != nil {
 		if option.ID != 0 {
 			id = option.ID
@@ -404,6 +408,8 @@ func CreateSuspect(ctx context.Context, option *SuspectCreationOption) *model.Su
 		parentKey = option.ParentKey
 		reviewURL = option.ReviewURL
 		reviewTitle = option.ReviewTitle
+		suspectRerunKey = option.SuspectRerunKey
+		parentRerunKey = option.ParentRerunKey
 	}
 	suspect := &model.Suspect{
 		Id:             id,
@@ -414,8 +420,10 @@ func CreateSuspect(ctx context.Context, option *SuspectCreationOption) *model.Su
 			Ref:     "ref",
 			Id:      commitID,
 		},
-		ReviewUrl:   reviewURL,
-		ReviewTitle: reviewTitle,
+		ReviewUrl:         reviewURL,
+		ReviewTitle:       reviewTitle,
+		SuspectRerunBuild: suspectRerunKey,
+		ParentRerunBuild:  parentRerunKey,
 	}
 	So(datastore.Put(ctx, suspect), ShouldBeNil)
 	datastore.GetTestable(ctx).CatchupIndexes()

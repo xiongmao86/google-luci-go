@@ -761,3 +761,26 @@ func TestGetInProgressReruns(t *testing.T) {
 		So(reruns[0].ID, ShouldEqual, 100)
 	})
 }
+
+func TestGetVerificationRerunsForTestCulprit(t *testing.T) {
+	t.Parallel()
+	ctx := memory.Use(context.Background())
+	testutil.UpdateIndices(ctx)
+
+	Convey("Get verification reruns for test culprit", t, func() {
+		suspectRerun := testutil.CreateTestSingleRerun(ctx, &testutil.TestSingleRerunCreationOption{
+			ID: 100,
+		})
+		parentRerun := testutil.CreateTestSingleRerun(ctx, &testutil.TestSingleRerunCreationOption{
+			ID: 101,
+		})
+		suspect := testutil.CreateSuspect(ctx, &testutil.SuspectCreationOption{
+			SuspectRerunKey: datastore.KeyForObj(ctx, suspectRerun),
+			ParentRerunKey:  datastore.KeyForObj(ctx, parentRerun),
+		})
+		s, p, err := GetVerificationRerunsForTestCulprit(ctx, suspect)
+		So(err, ShouldBeNil)
+		So(s.ID, ShouldEqual, 100)
+		So(p.ID, ShouldEqual, 101)
+	})
+}
