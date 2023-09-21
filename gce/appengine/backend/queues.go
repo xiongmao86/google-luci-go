@@ -17,6 +17,8 @@ package backend
 import (
 	"context"
 	"fmt"
+	"math/rand"
+	"sort"
 	"time"
 
 	"github.com/golang/protobuf/proto"
@@ -243,6 +245,18 @@ func updateCurrentAmount(c context.Context, id string) (cfg *model.Config, now t
 	return
 }
 
+// getCurrentVMsByPrefix returns all the VMs in the datastore by prefix
+func getCurrentVMsByPrefix(ctx context.Context, prefix string) ([]*model.VM, error) {
+	q := datastore.NewQuery(model.VMKind).Eq("prefix", prefix)
+	vms := make([]*model.VM, 0)
+	if err := datastore.Run(ctx, q, func(vm *model.VM) {
+		vms = append(vms, vm)
+	}); err != nil {
+		return nil, errors.Annotate(err, "failed to fetch vms for %s", prefix).Err()
+	}
+	return vms, nil
+}
+
 // expandConfigQueue is the name of the expand config task handler queue.
 const expandConfigQueue = "expand-config"
 
@@ -259,23 +273,40 @@ func expandConfig(c context.Context, payload proto.Message) error {
 	if err != nil {
 		return err
 	}
-	t := make([]*tq.Task, cfg.Config.CurrentAmount)
+	vms, err := getCurrentVMsByPrefix(c, cfg.Config.Prefix)
+	if err != nil {
+		return err
+	}
+	// sort the VMs, easier to find/skip
+	sort.Slice(vms, func(i, j int) bool {
+		return vms[i].Prefix < vms[j].Prefix
+	})
+	t := make([]*tq.Task, 0)
 	for i := int32(0); i < cfg.Config.CurrentAmount; i++ {
-		t[i] = &tq.Task{
-			Payload: &tasks.CreateVM{
-				Id:         fmt.Sprintf("%s-%d", cfg.Config.Prefix, i),
-				Attributes: cfg.Config.Attributes,
-				Config:     task.Id,
-				Created: &timestamppb.Timestamp{
-					Seconds: now.Unix(),
+		id := fmt.Sprintf("%s-%d", cfg.Config.Prefix, i)
+		// Search for the VM in the slice
+		vmIdx := sort.Search(len(vms), func(i int) bool {
+			return vms[i].ID >= id
+		})
+		// Search returns the correct index of id in the slice. It can
+		// return an index out of bonds if the id isn't in the slice
+		if vmIdx >= len(vms) || vms[vmIdx].ID != id {
+			t = append(t, &tq.Task{
+				Payload: &tasks.CreateVM{
+					Id:         id,
+					Attributes: cfg.Config.Attributes,
+					Config:     task.Id,
+					Created: &timestamppb.Timestamp{
+						Seconds: now.Unix(),
+					},
+					Index:    i,
+					Lifetime: randomizeLifetime(cfg.Config.Lifetime.GetSeconds()),
+					Prefix:   cfg.Config.Prefix,
+					Revision: cfg.Config.Revision,
+					Swarming: cfg.Config.Swarming,
+					Timeout:  cfg.Config.Timeout.GetSeconds(),
 				},
-				Index:    i,
-				Lifetime: cfg.Config.Lifetime.GetSeconds(),
-				Prefix:   cfg.Config.Prefix,
-				Revision: cfg.Config.Revision,
-				Swarming: cfg.Config.Swarming,
-				Timeout:  cfg.Config.Timeout.GetSeconds(),
-			},
+			})
 		}
 	}
 	logging.Debugf(c, "for config %s, creating %d VMs", cfg.Config.Prefix, len(t))
