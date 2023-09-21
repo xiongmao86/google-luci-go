@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99838a23_65a0f5cb",
+        "filename": "milo/ui/CHANGELOG.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-21T01:46:20Z",
+      "side": 1,
+      "message": "Do we have such section in the current file? (I assume no)\n\nShould we have a placeholder so we know where to put it in?\n\nI wonder what is the use for the unreleased section? If we want to announce something, should we just create a new release section instead of copying from the unreleased section to the released section?",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 3,
+        "endChar": 72
+      },
+      "revId": "bca0c7fb614cdc1f7d6bd6143d498f3deda87517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a2e16a_beb3fcd8",
+        "filename": "milo/ui/CHANGELOG.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-21T01:46:20Z",
+      "side": 1,
+      "message": "Do we store this on browser side?",
+      "range": {
+        "startLine": 6,
+        "startChar": 12,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "bca0c7fb614cdc1f7d6bd6143d498f3deda87517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846b94bb_a381c5f2",
+        "filename": "milo/ui/CHANGELOG.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-21T01:46:20Z",
+      "side": 1,
+      "message": "I wonder if we should have a test to make sure the content of this changelog make sense, for example, the release number should be in descending order?",
+      "revId": "bca0c7fb614cdc1f7d6bd6143d498f3deda87517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4175ff13_0aeea1fb",
+        "filename": "milo/ui/src/app/components/changelog/common.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-21T01:46:20Z",
+      "side": 1,
+      "message": "I know that it is probably does not matter, but does the \"unreleased\" section also include the instruction?",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "bca0c7fb614cdc1f7d6bd6143d498f3deda87517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
