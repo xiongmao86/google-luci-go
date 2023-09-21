@@ -22,6 +22,30 @@
       },
       "revId": "a60b52c58a4be7cbe4365a07378a27a91161ce99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717ea4f1_b96e56a7",
+        "filename": "cipd/appengine/verification/service-verification.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-21T19:47:04Z",
+      "side": 1,
+      "message": "This is a much better idea; updated comment.",
+      "parentUuid": "b43a9d6a_ac7f6599",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "a60b52c58a4be7cbe4365a07378a27a91161ce99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
