@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f79549b_2e59bc0e",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-22T18:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3dd4e0c_1644335a",
+      "revId": "3c89eab5a562d8e40b10c4b0a560991d721bf294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e773696_4c05fd6a",
@@ -82,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da20570_47a391b2",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-22T18:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e773696_4c05fd6a",
+      "revId": "3c89eab5a562d8e40b10c4b0a560991d721bf294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b3f8ebe_55dbfa40",
@@ -95,6 +131,30 @@
       "writtenOn": "2023-09-22T01:08:29Z",
       "side": 1,
       "message": "isn\u0027t gcp_channel an enum. We probably don\u0027t need the mustValidate() check. Just include the BETA case.",
+      "range": {
+        "startLine": 420,
+        "startChar": 15,
+        "endLine": 420,
+        "endChar": 16
+      },
+      "revId": "3c89eab5a562d8e40b10c4b0a560991d721bf294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75627a1_adbcafc3",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-22T18:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b3f8ebe_55dbfa40",
       "range": {
         "startLine": 420,
         "startChar": 15,
