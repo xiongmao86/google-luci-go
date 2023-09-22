@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc3bef7_e8bf8451",
+        "filename": "luciexe/build/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-09-22T16:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ca24368_68a0fdd1",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 0
+      },
+      "revId": "fa24efb99df3b2d1727d16fba0fd9cacb762c0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8460e1d7_871cc248",
@@ -79,6 +103,30 @@
       "side": 1,
       "message": "\u003e S1039: unnecessary use of fmt.Sprintf\n\nPlease fix.",
       "parentUuid": "bdef18ba_c0baa60b",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 0
+      },
+      "revId": "fa24efb99df3b2d1727d16fba0fd9cacb762c0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f378d2_60dbec79",
+        "filename": "luciexe/build/step_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-09-22T16:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8460e1d7_871cc248",
       "range": {
         "startLine": 268,
         "startChar": 0,
