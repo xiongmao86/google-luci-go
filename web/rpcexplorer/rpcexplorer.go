@@ -25,7 +25,7 @@ import (
 	"time"
 
 	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/web/gowrappers/rpcexplorer/internal"
+	"go.chromium.org/luci/web/rpcexplorer/internal"
 )
 
 // Install adds routes to serve RPC Explorer web app from "/rpcexplorer".
