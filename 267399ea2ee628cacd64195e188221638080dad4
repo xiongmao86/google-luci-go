@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b817b3ed_b2564f31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-22T22:23:35Z",
+      "side": 1,
+      "message": "remove for CQ",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "267399ea2ee628cacd64195e188221638080dad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d494ada9_b056c250",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -32,6 +55,24 @@
       "side": 1,
       "message": "crap. thought this was submitted. submitting now.",
       "parentUuid": "d494ada9_b056c250",
+      "revId": "267399ea2ee628cacd64195e188221638080dad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bfdfabd_1a7ee487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-22T22:23:35Z",
+      "side": 1,
+      "message": "ack, thanks",
+      "parentUuid": "6879fa80_8a3eec11",
       "revId": "267399ea2ee628cacd64195e188221638080dad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
