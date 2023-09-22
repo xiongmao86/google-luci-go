@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8944afd4_a13bba50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-22T00:45:56Z",
+      "side": 1,
+      "message": "Now it\u0027s done.\n\nI got the copyright header wrong and that blocked upload.",
+      "revId": "8ffc93ab2ecf900bf3686328d9f09a2518f6379b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
