@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "496f1e8d_db1b2ec2",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1541237
+      },
+      "writtenOn": "2023-09-22T14:09:43Z",
+      "side": 1,
+      "message": "Food for thought... if there is an error getting the list of VMs, would it make sense to just set `vms` to an empty list to mirror the old logic of requesting the duplicates again?",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 16
+      },
+      "revId": "7c820a16428a721983c71d5c35f5747c4c3d04f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
