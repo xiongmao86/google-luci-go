@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9cae1970_863f8cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-22T18:18:43Z",
+      "side": 1,
+      "message": "Will attempt to test this",
+      "revId": "7c820a16428a721983c71d5c35f5747c4c3d04f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "496f1e8d_db1b2ec2",
         "filename": "gce/appengine/backend/queues.go",
         "patchSetId": 4
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "is it in the scope of following cases? \n1) prefix changed\n2) new prefix added\n\nprobably good to checks again that as we have this case pretty active",
       "parentUuid": "496f1e8d_db1b2ec2",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 16
+      },
+      "revId": "7c820a16428a721983c71d5c35f5747c4c3d04f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d308867a_6b6215cf",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-22T18:18:43Z",
+      "side": 1,
+      "message": "\u003e Food for thought... if there is an error getting the list of VMs, would it make sense to just set vms to an empty list to mirror the old logic of requesting the duplicates again?\n\nThe err here should either be a flake or persistent. If it\u0027s a flake, then we try again in a minute (expandConfig cron will schedule one). If it\u0027s persistent, then we should probably fix it.\n\u003e is it in the scope of following cases?\n1) prefix changed\n2) new prefix added\n\u003e\n\u003eprobably good to checks again that as we have this case pretty active\n\n\nPrefix changed -\u003e old prefix deleted, new prefix added. It works a little bit differently\nNew prefix added -\u003e Yes, this would run for that prefix\nOld prefix deleted -\u003e manageBot task takes care of deleting the old ones",
+      "parentUuid": "7d692834_6b29c605",
       "range": {
         "startLine": 280,
         "startChar": 1,
