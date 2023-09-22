@@ -165,42 +165,85 @@ func createInstance(c context.Context, payload proto.Message) error {
 	// Ensures duplicate operations aren't created in GCE.
 	// Request IDs are valid for 24 hours.
 	rID := uuid.NewSHA1(uuid.Nil, []byte(fmt.Sprintf("create-%s", vm.Hostname)))
-	srv := getCompute(c).Stable.Instances
+
 	instance := vm.GetInstance()
-	call := srv.Insert(vm.Attributes.GetProject(), vm.Attributes.GetZone(), instance.Stable)
-	op, err := call.RequestId(rID.String()).Context(c).Do()
-	if err != nil {
-		if gerr, ok := err.(*googleapi.Error); ok {
-			logErrors(c, vm.Hostname, gerr)
-			metrics.UpdateFailures(c, gerr.Code, vm)
-			// TODO(b/130826296): Remove this once rate limit returns a transient HTTP error code.
-			if rateLimitExceeded(gerr) {
-				return errors.Annotate(err, "rate limit exceeded creating instance %s", vm.Hostname).Err()
+	switch {
+	case instance.Stable != nil:
+		srv := getCompute(c).Stable.Instances
+		instance := vm.GetInstance()
+		call := srv.Insert(vm.Attributes.GetProject(), vm.Attributes.GetZone(), instance.Stable)
+		op, err := call.RequestId(rID.String()).Context(c).Do()
+		if err != nil {
+			if gerr, ok := err.(*googleapi.Error); ok {
+				logErrors(c, vm.Hostname, gerr)
+				metrics.UpdateFailures(c, gerr.Code, vm)
+				// TODO(b/130826296): Remove this once rate limit returns a transient HTTP error code.
+				if rateLimitExceeded(gerr) {
+					return errors.Annotate(err, "rate limit exceeded creating instance %s", vm.Hostname).Err()
+				}
+				if gerr.Code == http.StatusTooManyRequests || gerr.Code >= 500 {
+					return errors.Annotate(err, "transiently failed to create instance %s", vm.Hostname).Err()
+				}
+				if err := deleteVM(c, task.Id, vm.Hostname); err != nil {
+					return errors.Annotate(err, "failed to create instance %s", vm.Hostname).Err()
+				}
 			}
-			if gerr.Code == http.StatusTooManyRequests || gerr.Code >= 500 {
-				return errors.Annotate(err, "transiently failed to create instance %s", vm.Hostname).Err()
+			return errors.Annotate(err, "failed to create instance %s", vm.Hostname).Err()
+		}
+		if op.Error != nil && len(op.Error.Errors) > 0 {
+			for _, err := range op.Error.Errors {
+				logging.Errorf(c, "for vm %s, %s: %s", vm.Hostname, err.Code, err.Message)
 			}
+			metrics.UpdateFailures(c, 200, vm)
 			if err := deleteVM(c, task.Id, vm.Hostname); err != nil {
 				return errors.Annotate(err, "failed to create instance %s", vm.Hostname).Err()
 			}
+			return errors.Reason("failed to create instance %s", vm.Hostname).Err()
 		}
-		return errors.Annotate(err, "failed to create instance %s", vm.Hostname).Err()
-	}
-	if op.Error != nil && len(op.Error.Errors) > 0 {
-		for _, err := range op.Error.Errors {
-			logging.Errorf(c, "for vm %s, %s: %s", vm.Hostname, err.Code, err.Message)
+		if op.Status == "DONE" {
+			return checkInstance(c, vm)
 		}
-		metrics.UpdateFailures(c, 200, vm)
-		if err := deleteVM(c, task.Id, vm.Hostname); err != nil {
+		// Instance creation is pending.
+		return nil
+	case instance.Alpha != nil:
+		srv := getCompute(c).Alpha.Instances
+		instance := vm.GetInstance()
+		call := srv.Insert(vm.Attributes.GetProject(), vm.Attributes.GetZone(), instance.Alpha)
+		op, err := call.RequestId(rID.String()).Context(c).Do()
+		if err != nil {
+			if gerr, ok := err.(*googleapi.Error); ok {
+				logErrors(c, vm.Hostname, gerr)
+				metrics.UpdateFailures(c, gerr.Code, vm)
+				// TODO(b/130826296): Remove this once rate limit returns a transient HTTP error code.
+				if rateLimitExceeded(gerr) {
+					return errors.Annotate(err, "rate limit exceeded creating instance %s", vm.Hostname).Err()
+				}
+				if gerr.Code == http.StatusTooManyRequests || gerr.Code >= 500 {
+					return errors.Annotate(err, "transiently failed to create instance %s", vm.Hostname).Err()
+				}
+				if err := deleteVM(c, task.Id, vm.Hostname); err != nil {
+					return errors.Annotate(err, "failed to create instance %s", vm.Hostname).Err()
+				}
+			}
 			return errors.Annotate(err, "failed to create instance %s", vm.Hostname).Err()
 		}
-		return errors.Reason("failed to create instance %s", vm.Hostname).Err()
+		if op.Error != nil && len(op.Error.Errors) > 0 {
+			for _, err := range op.Error.Errors {
+				logging.Errorf(c, "for vm %s, %s: %s", vm.Hostname, err.Code, err.Message)
+			}
+			metrics.UpdateFailures(c, 200, vm)
+			if err := deleteVM(c, task.Id, vm.Hostname); err != nil {
+				return errors.Annotate(err, "failed to create instance %s", vm.Hostname).Err()
+			}
+			return errors.Reason("failed to create instance %s", vm.Hostname).Err()
+		}
+		if op.Status == "DONE" {
+			return checkInstance(c, vm)
+		}
+		// Instance creation is pending.
+		return nil
 	}
-	if op.Status == "DONE" {
-		return checkInstance(c, vm)
-	}
-	// Instance creation is pending.
-	return nil
+	panic("internal error: control reached end of createInstance in .../appengine/backend/instance.go")
 }
 
 // destroyInstanceAsync schedules a task queue task to destroy a GCE instance.
