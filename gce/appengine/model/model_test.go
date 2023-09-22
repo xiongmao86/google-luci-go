@@ -43,7 +43,7 @@ func TestConfig(t *testing.T) {
 
 		err = datastore.Put(c, &Config{
 			ID: "id",
-			Config: config.Config{
+			Config: &config.Config{
 				Attributes: &config.VM{
 					Disk: []*config.Disk{
 						{
@@ -61,7 +61,7 @@ func TestConfig(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(cmp.Diff(cfg, &Config{
 			ID: "id",
-			Config: config.Config{
+			Config: &config.Config{
 				Attributes: &config.VM{
 					Disk: []*config.Disk{
 						{
@@ -144,7 +144,7 @@ func TestVM(t *testing.T) {
 			Attributes: config.VM{
 				Project: "project",
 			},
-		}, cmpopts.IgnoreUnexported(*v), protocmp.Transform()), ShouldBeEmpty)
+		}, cmpopts.IgnoreUnexported(VM{}), protocmp.Transform()), ShouldBeEmpty)
 
 		Convey("IndexAttributes", func() {
 			v.IndexAttributes()

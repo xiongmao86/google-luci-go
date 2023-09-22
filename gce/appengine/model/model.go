@@ -22,7 +22,6 @@ import (
 	"google.golang.org/api/compute/v1"
 
 	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/gce/api/config/v1"
 	"go.chromium.org/luci/gce/api/projects/v1"
 )
@@ -45,7 +44,7 @@ type Config struct {
 	// Additionally, indexed string fields are limited to 1500 bytes.
 	// https://cloud.google.com/datastore/docs/concepts/limits.
 	// noindex is not respected here. See config.Config.ToProperty.
-	Config config.Config `gae:"binary_config,noindex"`
+	Config *config.Config `gae:",legacy"`
 }
 
 // ProjectKind is a project entity's kind in the datastore.
@@ -63,7 +62,7 @@ type Project struct {
 	ID string `gae:"$id"`
 	// Config is the projects.Config representation of this entity.
 	// noindex is not respected here. See projects.Config.ToProperty.
-	Config projects.Config `gae:"binary_config,noindex"`
+	Config projects.Config `gae:"binary_config,no_index"`
 }
 
 // VMKind is a VM entity's kind in the datastore.
