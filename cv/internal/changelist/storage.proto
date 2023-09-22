@@ -321,7 +321,7 @@ message Access {
 // The primary goal of the CLError is to transport via CV guts sufficient
 // information to generate a clear user-friendly error message.
 message CLError {
-  // Next tag is 10.
+  // Next tag is 11.
   oneof kind {
     bool owner_lacks_email = 1;
     WatchedByManyConfigGroups watched_by_many_config_groups = 2;
@@ -333,8 +333,12 @@ message CLError {
     ReusedTrigger reused_trigger = 7;
     // Set to true when the footer "Commit: false" is present.
     bool commit_blocked = 9;
+    DepVotesFailed dep_votes_failed = 10;
   }
 
+  message DepVotesFailed {
+    repeated string reasons = 1;
+  }
   message WatchedByManyConfigGroups {
     // Config group names without LUCI project prefix.
     repeated string config_groups = 1;

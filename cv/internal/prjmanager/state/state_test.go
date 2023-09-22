@@ -22,6 +22,7 @@ import (
 	"testing"
 	"time"
 
+	"golang.org/x/exp/slices"
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -1147,6 +1148,174 @@ func TestOnPurgesCompleted(t *testing.T) {
 
 				pb.PurgingCls = nil
 				So(s2.PB, ShouldResembleProto, pb)
+			})
+		})
+	})
+}
+
+func TestOnTriggeringCLsCompleted(t *testing.T) {
+	t.Parallel()
+
+	const (
+		clid1 = 101 // parent CL
+		clid2 = 102 // child CL
+	)
+
+	Convey("OnTriggeringCLsCompleted", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp(t)
+		defer cancel()
+		h := Handler{}
+		now := testclock.TestRecentTimeUTC
+		ctx, _ = testclock.UseTime(ctx, now)
+
+		succeeded := []*prjpb.TriggeringCLsCompleted_OpResult{}
+		failed := []*prjpb.TriggeringCLsCompleted_OpResult{}
+		skipped := []*prjpb.TriggeringCLsCompleted_OpResult{}
+		s1 := &State{PB: &prjpb.PState{
+			Pcls: []*prjpb.PCL{
+				{
+					Clid:     int64(clid1),
+					Eversion: 1,
+					Status:   prjpb.PCL_OK,
+				},
+				{
+					Clid:     int64(clid2),
+					Eversion: 1,
+					Status:   prjpb.PCL_OK,
+					Triggers: &run.Triggers{CqVoteTrigger: &run.Trigger{
+						Mode: string(run.FullRun),
+						Time: timestamppb.New(now.Add(-10 * time.Minute)),
+					}},
+				},
+			},
+			// Components require PCLs, but in this test it doesn't matter.
+			Components: []*prjpb.Component{
+				{Clids: []int64{clid1}}, // for unconfusing indexes below.
+				{Clids: []int64{clid2}},
+			},
+		}}
+		addTriggeringCL := func(s *State, clid, origin int64, deadline time.Time) *prjpb.TriggeringCL {
+			s1.PB.TriggeringCls = append(s.PB.TriggeringCls, &prjpb.TriggeringCL{
+				Clid:        clid,
+				OriginClid:  origin,
+				OperationId: fmt.Sprintf("op-%d", clid),
+				Deadline:    timestamppb.New(deadline),
+			})
+			return s1.PB.TriggeringCls[len(s1.PB.TriggeringCls)-1]
+		}
+		findTriggeringCL := func(s *State, clid int64) *prjpb.TriggeringCL {
+			idx := slices.IndexFunc(s.PB.TriggeringCls, func(tcl *prjpb.TriggeringCL) bool {
+				return tcl.GetClid() == clid
+			})
+			if idx == -1 {
+				return nil
+			}
+			return s.PB.TriggeringCls[idx]
+		}
+
+		Convey("noop if empty", func() {
+			s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+			So(err, ShouldBeNil)
+			So(sideEffect, ShouldBeNil)
+			So(s1, ShouldEqual, s2)
+		})
+		Convey("removes an expired op", func() {
+			addTriggeringCL(s1, clid1, clid2, now.Add(-time.Hour))
+			s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+			So(err, ShouldBeNil)
+			So(findTriggeringCL(s2, clid1), ShouldBeNil)
+			So(sideEffect, ShouldBeNil)
+			So(s1, ShouldNotEqual, s2)
+		})
+		Convey("with a succeeeded op", func() {
+			tcl := addTriggeringCL(s1, clid1, clid2, now.Add(time.Minute))
+			succeeded := append(succeeded, &prjpb.TriggeringCLsCompleted_OpResult{
+				OperationId: tcl.GetOperationId(),
+				OriginClid:  tcl.GetOriginClid(),
+			})
+
+			Convey("removes the op", func() {
+				Convey("if PCL has CQ+2", func() {
+					s1.PB.Pcls[0].Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
+						Mode: string(run.FullRun),
+						Time: timestamppb.New(now.Add(-10 * time.Minute)),
+					}}
+				})
+				Convey("if PCL has CQ+1 voted after the Op creation", func() {
+					s1.PB.Pcls[0].Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
+						Mode: string(run.DryRun),
+						Time: timestamppb.New(now),
+					}}
+				})
+				s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+				So(err, ShouldBeNil)
+				So(findTriggeringCL(s2, clid1), ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(s1, ShouldNotEqual, s2)
+			})
+
+			Convey("keeps the op", func() {
+				Convey("if PCL has no CQ vote", func() {
+					s1.PB.Pcls[0].Triggers = nil
+				})
+				Convey("if PCL has CQ+1 voted after the Op creation", func() {
+					s1.PB.Pcls[0].Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
+						Mode: string(run.DryRun),
+						Time: timestamppb.New(now.Add(-prjpb.MaxTriggeringCLsDuration)),
+					}}
+				})
+				s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+				So(err, ShouldBeNil)
+				So(findTriggeringCL(s2, clid1), ShouldNotBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(s1, ShouldEqual, s2)
+			})
+		})
+
+		Convey("removes a skipped op", func() {
+			tcl := addTriggeringCL(s1, clid1, clid2, now.Add(time.Minute))
+			skipped := append(skipped, &prjpb.TriggeringCLsCompleted_OpResult{
+				OperationId: tcl.GetOperationId(),
+				OriginClid:  tcl.GetOriginClid(),
+			})
+			s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+			So(err, ShouldBeNil)
+			So(findTriggeringCL(s2, clid1), ShouldBeNil)
+			So(sideEffect, ShouldBeNil)
+			So(s1, ShouldNotEqual, s2)
+		})
+
+		Convey("add PurgeReasons to the originating CL, if an Op failed", func() {
+			tcl := addTriggeringCL(s1, clid1, clid2, now.Add(time.Minute))
+			failed := append(failed, &prjpb.TriggeringCLsCompleted_OpResult{
+				OperationId: tcl.GetOperationId(),
+				OriginClid:  tcl.GetOriginClid(),
+				Reason:      "CV failed to vote the CQ label",
+			})
+
+			// Verify that it removes the op from the state.
+			s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+			So(err, ShouldBeNil)
+			So(findTriggeringCL(s2, clid1), ShouldBeNil)
+			So(sideEffect, ShouldBeNil)
+			So(s1, ShouldNotEqual, s2)
+
+			// and the originating PCL should have a PurgeReason for
+			// the failure, so that component triager will send it to clpurger.
+			opcl := searchPCL(s2, tcl.GetOriginClid())
+			So(opcl, ShouldNotBeNil)
+			So(opcl.GetPurgeReasons(), ShouldResembleProto, []*prjpb.PurgeReason{
+				{
+					ClError: &changelist.CLError{
+						Kind: &changelist.CLError_DepVotesFailed_{
+							DepVotesFailed: &changelist.CLError_DepVotesFailed{
+								Reasons: []string{"CV failed to vote the CQ label"},
+							},
+						},
+					},
+					ApplyTo: &prjpb.PurgeReason_AllActiveTriggers{AllActiveTriggers: true},
+				},
 			})
 		})
 	})
