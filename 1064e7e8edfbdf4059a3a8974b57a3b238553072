@@ -23,6 +23,30 @@
       },
       "revId": "1064e7e8edfbdf4059a3a8974b57a3b238553072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e34ea2_47bf1bf4",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-22T06:43:22Z",
+      "side": 1,
+      "message": "I also just learnt this is complaining about [import order](https://github.com/daixiang0/gci). I suspect moving L33 to the same block as L28-L31 will fix the issue.",
+      "parentUuid": "4a3ca93f_30b31129",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 0
+      },
+      "revId": "1064e7e8edfbdf4059a3a8974b57a3b238553072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
