@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed065a7c_59c1e2be",
+        "filename": "gce/appengine/model/model_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-22T21:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72996fd6_1cbe9f29",
+      "range": {
+        "startLine": 865,
+        "startChar": 0,
+        "endLine": 865,
+        "endChar": 0
+      },
+      "revId": "a4ed685fb03f428e12eaf155596bccb9772b61d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "302dd083_ef5ea6c4",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e copylocks: assignment copies lock value to tt: struct{name string; input go.chromium.org/luci/gce/appengine/model.VM; output *google.golang.org/api/compute/v0.alpha.Instance} contains go.chromium.org/luci/gce/appengine/model.VM contains go.chromium.org/luci/gce/api/config/v1.VM contains google.golang.org/protobuf/internal/impl.MessageState contains sync.Mutex\n\nPlease fix.",
       "parentUuid": "62be2bbd_bed2047c",
+      "range": {
+        "startLine": 866,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 0
+      },
+      "revId": "a4ed685fb03f428e12eaf155596bccb9772b61d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6baf930a_e7ab0434",
+        "filename": "gce/appengine/model/model_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-22T21:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "302dd083_ef5ea6c4",
       "range": {
         "startLine": 866,
         "startChar": 0,
