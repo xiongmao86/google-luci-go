@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c4cb7f_b47ea2b6",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4056a3f7_326b30b2",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 8
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae00606c_6b1ed7ad",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-09-01T20:30:26Z",
       "side": 1,
       "message": "```suggestion\n\t\t\t_, err :\u003d gc.SetReview(ctx, req, opt)\n```\nWe should avoid modifying the err from outer scope if possible.",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911c10a2_7d679365",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "ae00606c_6b1ed7ad",
       "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -102,6 +144,30 @@
       "side": 1,
       "message": "\u003e If the message doesn\u0027t include the external ID of the dep with the vote failure, it\u0027d be hard for the trigger to find where the failure happened?\n\nI totally agree with that. But I also think it should be the onTriggerCompleted handler\u0027s job to add the prefix. For example, on the handler side, the construction of message may look like\n\n```\nvar sb strings.Builder\n\nsb.Write(\"CV cannot vote the CQ label in the following dependencies.\\n\")\n\nfor _, triggeringCL :\u003d range triggeringCLResult{\n   sb.Write(\"- \")\n   sb.Write(computeExternalCLIDForTriggeringCL(triggeringCL))\n   sb.Write(\": \")\n   sb.Write(triggeringCL.Reason)\n}\n```\n\nBut if this gets too complicated on the handler side, I\u0027m okay to leave this as is",
       "parentUuid": "d6e9154d_149463a9",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 29
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8a1772_3f73e704",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "How would you implement computeExternalICLIDForTriggeringCL()? To compute the external ID, we need the CL snapshot, which contains the Gerrit project name, and CL number. In the current patchset, cltriggerer simply passes the clid.\n\nThe reason why cltriggerer passes the clid(s) of succeeded/cancelled/failed CL triggers is because Component tracks and manages all the CLs by clid, and PCLs of the tracked CLs. It\u0027s also how PM manages and deduplicates inflight tasks for the tracked CLs, including Component.{pcls,purging_cls,triggering_cls}.\n\nHence, cltriggerer needs to pass the clids so that the event handler updates the tracked inflight tasks by the CLID. Unfortunately, Component only tracks the PCL of the tracked CLs, which does not contain the snapshot and external ID.\n\nBecause of the above reason, in order for the OnTriggerCLsCompleted() to find the external ID of the reported clids, it can do either\n1) load the CL entity of the given clids, or\n2) cltriggerer passes the external ID of the CLs in addition to the clids.\n\nSince cltriggerer has to load the CL entity to construct SetReview request, I constructed the message here. Indeed, I agree with you point, and what you suggested was my first attempt. However, after I figured out that it requires OnTriggeringCLsComplted() to fetch the CL entities, I changed it such that cltriggerer just includes the external ID into the reason message.\n\nI\u0027m open to (1). WDYT?",
+      "parentUuid": "f4de140d_f02360e9",
       "range": {
         "startLine": 230,
         "startChar": 5,
@@ -206,6 +272,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "443d1414_a77f4ecd",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "761ce4ab_038e5a73",
+      "range": {
+        "startLine": 247,
+        "startChar": 5,
+        "endLine": 247,
+        "endChar": 15
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d4e9828_cad6796b",
@@ -219,6 +309,24 @@
       "writtenOn": "2023-09-01T20:30:26Z",
       "side": 1,
       "message": "I hope we can be a bit more descriptive than this to better help user (especially first time). For example: \"Triggering a FULL_RUN on this CL because a FULL_RUN is triggered on %s that depends on this CL.\" % origin.ExternalID.MustURL()",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff5cbd7_ba241830",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4e9828_cad6796b",
       "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -294,6 +402,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a20ae7c_bbccec06",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "Oh I see. yeah, we could issue two SetReview() requests.\n- one for label vote\n- one for posting the message\n\nWhile I agree with your UX point, I added a TODO for it.",
+      "parentUuid": "63e9c852_fa297e42",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 15
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d40d73c7_c755d22f",
@@ -341,6 +473,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b78c964_fedf200e",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a70f8176_8f9ca669",
+      "range": {
+        "startLine": 275,
+        "startChar": 9,
+        "endLine": 275,
+        "endChar": 16
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f81b77c2_a3a98f9e",
@@ -354,6 +510,24 @@
       "writtenOn": "2023-09-01T20:30:26Z",
       "side": 1,
       "message": "nit-nit: 8 seconds still sound too frequent in a service outage. I\u0027d consider make it to at least 30 sec.",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a41cde_37a7ea35",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f81b77c2_a3a98f9e",
       "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -411,6 +585,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e087a46_e32974fa",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "ah.... you are right.. I added a TODO inside trigger().",
+      "parentUuid": "e5c2b2ce_956e6e29",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f9ecb78_ea89e73f",
@@ -434,6 +626,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6cc656_dfa836b8",
+        "filename": "cv/internal/prjmanager/prjpb/events.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f9ecb78_ea89e73f",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e74ba24b_892a3fd8",
@@ -447,6 +663,30 @@
       "writtenOn": "2023-09-01T20:30:26Z",
       "side": 1,
       "message": "CLs",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6aa05bd_a2a2e13c",
+        "filename": "cv/internal/prjmanager/prjpb/triggers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T08:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74ba24b_892a3fd8",
       "range": {
         "startLine": 29,
         "startChar": 19,
