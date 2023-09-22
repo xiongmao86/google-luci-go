@@ -22,6 +22,30 @@
       },
       "revId": "7c820a16428a721983c71d5c35f5747c4c3d04f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d692834_6b29c605",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-22T17:00:24Z",
+      "side": 1,
+      "message": "is it in the scope of following cases? \n1) prefix changed\n2) new prefix added\n\nprobably good to checks again that as we have this case pretty active",
+      "parentUuid": "496f1e8d_db1b2ec2",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 16
+      },
+      "revId": "7c820a16428a721983c71d5c35f5747c4c3d04f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
