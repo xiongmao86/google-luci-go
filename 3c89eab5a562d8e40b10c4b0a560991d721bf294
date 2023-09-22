@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff3125b_3d156095",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-22T17:52:47Z",
+      "side": 1,
+      "message": "Yes, that is true.",
+      "parentUuid": "1ee2d298_32e4d1bc",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 347,
+        "endChar": 11
+      },
+      "revId": "3c89eab5a562d8e40b10c4b0a560991d721bf294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3dd4e0c_1644335a",
