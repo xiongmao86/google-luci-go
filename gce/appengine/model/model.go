@@ -366,6 +366,11 @@ func (vm *VM) GetInstance() ComputeInstance {
 	case config.GCPChannel_GCP_CHANNEL_UNSPECIFIED, config.GCPChannel_GCP_CHANNEL_STABLE:
 		out.Stable = stableInstance
 	case config.GCPChannel_GCP_CHANNEL_ALPHA:
+		// Add the performance monitoring unit, an alpha feature, if set.
+		if alphaInstance.AdvancedMachineFeatures == nil {
+			alphaInstance.AdvancedMachineFeatures = &alphaInstance.AdvancedMachineFeatures{}
+		}
+		alphaInstance.AdvancedMachineFeatures.PerformanceMonitoringUnit = vm.Attributes.GetPerformanceMonitoringUnit()
 		out.Alpha = alphaInstance
 	default:
 		panic(fmt.Sprintf(
