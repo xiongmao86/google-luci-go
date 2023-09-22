@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750a6aa5_02389ddd",
+        "filename": "milo/service-pubsub.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-22T22:46:58Z",
+      "side": 0,
+      "message": "I forgot to change this file at the day of migrating milo-dev.",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "8e8e48aa073a31374e92af4ca013391486908551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
