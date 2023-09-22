@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089c118c_75b40e0d",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T20:12:31Z",
+      "side": 1,
+      "message": "This should ignore ERR_UNKNOWN_POLICY. It\u0027s ok to ignore this error because the account wouldn\u0027t exist in Redis either. Also, depending on how CreditRunQuota() handles and ignores certain errors, this may also want to consider ignoring `ERR_OVERFLOW`. It\u0027s possible that the debiting was lost.",
+      "range": {
+        "startLine": 143,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 128
+      },
+      "revId": "d08ee90e4443e91fe303c5bdce96460694276574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282ebf7e_6eedff7e",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-22T20:12:31Z",
+      "side": 1,
+      "message": "I\u0027d place this function at the top of the list.\ni.e., L81.\n\nAll the other functions will likely succeed or fail together, because they all DS-dependent operations. For example, L96 will succeed if server/tq successfully enqueues the task by adding the payload into the task DS kind. So do L82 and L88. They are all DS-dependent operations.\n\nI believe that it\u0027d be better to execute this Redis operation first before executing all the other functions, which are the DS dependent side-effect functions.",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 4
+      },
+      "revId": "d08ee90e4443e91fe303c5bdce96460694276574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
