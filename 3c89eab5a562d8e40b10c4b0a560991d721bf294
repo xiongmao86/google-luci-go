@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee2d298_32e4d1bc",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-09-22T01:08:29Z",
+      "side": 1,
+      "message": "why is this nil?",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 347,
+        "endChar": 11
+      },
+      "revId": "3c89eab5a562d8e40b10c4b0a560991d721bf294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e773696_4c05fd6a",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-09-22T01:08:29Z",
+      "side": 1,
+      "message": "Is panic used frequently in gce?",
+      "revId": "3c89eab5a562d8e40b10c4b0a560991d721bf294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b3f8ebe_55dbfa40",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-09-22T01:08:29Z",
+      "side": 1,
+      "message": "isn\u0027t gcp_channel an enum. We probably don\u0027t need the mustValidate() check. Just include the BETA case.",
+      "range": {
+        "startLine": 420,
+        "startChar": 15,
+        "endLine": 420,
+        "endChar": 16
+      },
+      "revId": "3c89eab5a562d8e40b10c4b0a560991d721bf294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
