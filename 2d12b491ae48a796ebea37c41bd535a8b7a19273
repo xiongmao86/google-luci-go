@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25557ff9_b8c7b0be",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-09-22T03:24:55Z",
+      "side": 1,
+      "message": "repeated text",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "2d12b491ae48a796ebea37c41bd535a8b7a19273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
