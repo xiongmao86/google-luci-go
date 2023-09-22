@@ -349,6 +349,11 @@ func (vm *VM) GetInstance() ComputeInstance {
 	out := ComputeInstance{}
 	switch vm.getGCPChannel() {
 	case config.GCPChannel_GCP_CHANNEL_ALPHA:
+		// Add the performance monitoring unit, an alpha feature, if set.
+		if alphaInstance.AdvancedMachineFeatures == nil {
+			alphaInstance.AdvancedMachineFeatures = &computealpha.AdvancedMachineFeatures{}
+		}
+		alphaInstance.AdvancedMachineFeatures.PerformanceMonitoringUnit = vm.Attributes.GetPerformanceMonitoringUnit()
 		out.Alpha = alphaInstance
 	default:
 		out.Stable = stableInstance
