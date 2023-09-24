@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc4015a_d0569728",
+        "filename": "server/auth/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-24T05:37:12Z",
+      "side": 1,
+      "message": "Something about client retry policy here? Sounds like all non-200 errors except maybe 404 should be retried?",
+      "revId": "7a4abda069d90c01394fb9eba9c326383f4585a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a449db93_477b2703",
+        "filename": "server/auth/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-24T05:37:12Z",
+      "side": 1,
+      "message": "I assume failing to do this would yield 404",
+      "range": {
+        "startLine": 286,
+        "startChar": 61,
+        "endLine": 286,
+        "endChar": 65
+      },
+      "revId": "7a4abda069d90c01394fb9eba9c326383f4585a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af8fac80_bc2436c4",
+        "filename": "server/auth/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-24T05:37:12Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused... Is this safe to hand back to the client? Is this basically allowing the client to decrypt its own cookie (assuming that\u0027s how they\u0027re authenticating when calling the endpoint which returns this JSON doc)?",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 15
+      },
+      "revId": "7a4abda069d90c01394fb9eba9c326383f4585a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
