@@ -22,6 +22,30 @@
       },
       "revId": "6726d6bd40aec0c86503685008fbf831e6fdeec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c353dd84_04d31adb",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-24T05:23:44Z",
+      "side": 1,
+      "message": "(but if projects.Config implements To/FromProperty, this would be ignored anyway; ToProperty would have to generate the Property with the NoIndex option set)",
+      "parentUuid": "556a2250_e855ca43",
+      "range": {
+        "startLine": 65,
+        "startChar": 44,
+        "endLine": 65,
+        "endChar": 52
+      },
+      "revId": "6726d6bd40aec0c86503685008fbf831e6fdeec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
