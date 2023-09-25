@@ -22,6 +22,30 @@
       },
       "revId": "f867137c2c95c8cecda4d5e85710ef47bbd9c7a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6a83ea_dbbb1e49",
+        "filename": "gce/appengine/convert/toalpha/to_alpha.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-25T19:00:07Z",
+      "side": 1,
+      "message": "Good catch. Yeah, this is safer. Better nil than default vals",
+      "parentUuid": "fc49f837_55237554",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 2
+      },
+      "revId": "f867137c2c95c8cecda4d5e85710ef47bbd9c7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
