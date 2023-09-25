@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b1b8b98_d272dda2",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-25T17:40:50Z",
+      "side": 1,
+      "message": "So, I added a test to test the \"write legacy read current\" path, but it fails in the following way:\n\n```\n.........--- FAIL: TestReadLegacyConfigV1AsConfig (0.00s)                                                                                                     \n    model_test.go:932: unexpected diff (-want +got):   \u0026model.Config{                                                                                         \n                ... // 2 ignored fields                                                                                                                       \n                ID: \"a\",\n                Config: Inverse(protocmp.Transform, protocmp.Message{          \n        +               \"@invalid\": bool(true),                                \n                        \"@type\":    s\"config.Config\",                                                                                                         \n        -               \"swarming\": string(\"ed18ba13-bfe7-46bc-ae77-77ec70f2c22c\"),                                                                           \n                }),                                                            \n          }   \n```\n\nI\u0027m pretty sure that this test should have succeeded if reading a datastore entry written using the old type really was possible.\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4888765/",
+      "parentUuid": "89c261fe_0462df8f",
+      "revId": "6726d6bd40aec0c86503685008fbf831e6fdeec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "556a2250_e855ca43",
         "filename": "gce/appengine/model/model.go",
         "patchSetId": 1
