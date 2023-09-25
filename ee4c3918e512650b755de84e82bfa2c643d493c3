@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd702c4_5ea46743",
+        "filename": "gce/api/config/v1/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-25T17:51:06Z",
+      "side": 1,
+      "message": "Enum ?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 42
+      },
+      "revId": "ee4c3918e512650b755de84e82bfa2c643d493c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
