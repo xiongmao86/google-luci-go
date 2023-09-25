@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c78c845_7b840019",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-25T17:47:45Z",
+      "side": 1,
+      "message": "What is this?",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "915865a32fe58c6ae37aed84d7d770931e396567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb96222e_7ceca0c6",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-25T17:47:45Z",
+      "side": 1,
+      "message": "Reduce copy-paste by passing Instances object to the function?",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 1
+      },
+      "revId": "915865a32fe58c6ae37aed84d7d770931e396567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
