@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7fd7aa_b63b2f60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-25T17:40:48Z",
+      "side": 1,
+      "message": "I\u0027m skeptical about VMs created using alpha API being accessible using stable. Better test this on dev before pushing. I\u0027m interested to see if stable API can list/get/delete the VM.",
+      "revId": "a645aaa0a701cc0e3fe910096df735587484dd1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
