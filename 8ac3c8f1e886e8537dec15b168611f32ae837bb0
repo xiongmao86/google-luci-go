@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a87c18e_916272c7",
+        "filename": "buildbucket/appengine/internal/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-09-25T15:05:17Z",
+      "side": 1,
+      "message": "taskID should be a string and convert it to taskIdWithPerfRequest inside GetTaskResult()",
+      "range": {
+        "startLine": 37,
+        "startChar": 36,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "8ac3c8f1e886e8537dec15b168611f32ae837bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
