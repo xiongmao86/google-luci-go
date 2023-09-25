@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91f7255_d511fa38",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-25T21:48:09Z",
+      "side": 1,
+      "message": "\u003e File is not `gci`-ed with --skip-generated -s standard -s default -s prefix(go.chromium.org) --custom-order\n\nPlease fix.",
+      "parentUuid": "20df0f69_995b8d7b",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "9263382087e49fc4bd37869fa9b0f4a85074effc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
