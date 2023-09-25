@@ -22,6 +22,30 @@
       },
       "revId": "401ff444892ae5f8ad192bf3ad9559f6c3d588a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43bcd9aa_8a90db78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-25T18:54:48Z",
+      "side": 1,
+      "message": "added a bit explanation about the other no-impact changes in the cl description",
+      "parentUuid": "4dcb2eed_f1036aa9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "401ff444892ae5f8ad192bf3ad9559f6c3d588a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
