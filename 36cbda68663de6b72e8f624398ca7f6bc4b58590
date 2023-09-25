@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e634b559_feb98018",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-25T18:03:20Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "36cbda68663de6b72e8f624398ca7f6bc4b58590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
