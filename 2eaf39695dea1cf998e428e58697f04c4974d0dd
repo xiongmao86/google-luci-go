@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "904ee202_7375749d",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-25T18:03:42Z",
+      "side": 1,
+      "message": "consider use https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/util.go;l\u003d70;drc\u003d78a3f39ec5c19645b87f24d9aa5b1331db84fdb1",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 7
+      },
+      "revId": "2eaf39695dea1cf998e428e58697f04c4974d0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

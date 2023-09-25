@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "151d0774_ce37367c",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-25T18:03:42Z",
+      "side": 1,
+      "message": "I was also thinking about 1. Looking at the `onTriggerCompleted` implementation more, it is using purging CL functionalities to remove the votes and post the message. What I have in mind is very similar to how [InvalidDeps](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/storage.proto;l\u003d346-365;drc\u003d07315228cc4d752d07183f6392a911777df4a8a2) works. Here, we can return a slice of failed CL triggers, it includes a field for clid and a field for the failure reason (e.g. doesn\u0027t have the permission). `onTriggerCompleted` will pass it verbatim to purge task without ever having to load the CL. The purge task can load the CL to assemble the final message and post to Gerrit.",
+      "parentUuid": "1f8a1772_3f73e704",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 29
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37de94f8_fc6666be",
         "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
         "patchSetId": 9
@@ -327,6 +351,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "3d4e9828_cad6796b",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7b5998_e0b74e8b",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-25T18:03:42Z",
+      "side": 1,
+      "message": "I\u0027m afraid this is not done yet.",
+      "parentUuid": "0ff5cbd7_ba241830",
       "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
