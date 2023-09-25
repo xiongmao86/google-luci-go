@@ -348,7 +348,14 @@ func (vm *VM) GetInstance() ComputeInstance {
 	out := ComputeInstance{}
 	switch vm.getGCPChannel() {
 	case config.GCPChannel_GCP_CHANNEL_ALPHA:
-		out.Alpha = toalpha.Instance(stableInstance)
+		alphaInstance := toalpha.Instance(stableInstance)
+		if pmu := vm.Attributes.GetPerformanceMonitoringUnit(); pmu != "" {
+			if alphaInstance.AdvancedMachineFeatures == nil {
+				alphaInstance.AdvancedMachineFeatures = &computealpha.AdvancedMachineFeatures{}
+			}
+			alphaInstance.AdvancedMachineFeatures.PerformanceMonitoringUnit = pmu
+		}
+		out.Alpha = alphaInstance
 	default:
 		out.Stable = stableInstance
 	}
