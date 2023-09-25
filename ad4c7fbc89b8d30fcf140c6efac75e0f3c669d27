@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4cb6ef_4848d2fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-25T17:31:49Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "ad4c7fbc89b8d30fcf140c6efac75e0f3c669d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a036e68_1ed7d27e",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-25T17:31:49Z",
+      "side": 1,
+      "message": "Convert only if needed?\nMove after `case config.GCPChannel_GCP_CHANNEL_ALPHA:`?",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 50
+      },
+      "revId": "ad4c7fbc89b8d30fcf140c6efac75e0f3c669d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
