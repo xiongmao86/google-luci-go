@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff39e331_28429696",
+        "filename": "server/auth/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-25T18:37:39Z",
+      "side": 1,
+      "message": "Clarified that only \u003e\u003d500 can be retried.",
+      "parentUuid": "acc4015a_d0569728",
+      "revId": "7a4abda069d90c01394fb9eba9c326383f4585a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a449db93_477b2703",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ae1586_ab5d9b8e",
+        "filename": "server/auth/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-25T18:37:39Z",
+      "side": 1,
+      "message": "Yes. \"Not exposed\" means \"there\u0027s no route for it\".",
+      "parentUuid": "a449db93_477b2703",
+      "range": {
+        "startLine": 286,
+        "startChar": 61,
+        "endLine": 286,
+        "endChar": 65
+      },
+      "revId": "7a4abda069d90c01394fb9eba9c326383f4585a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af8fac80_bc2436c4",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-09-24T05:37:12Z",
       "side": 1,
       "message": "I\u0027m a bit confused... Is this safe to hand back to the client? Is this basically allowing the client to decrypt its own cookie (assuming that\u0027s how they\u0027re authenticating when calling the endpoint which returns this JSON doc)?",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 15
+      },
+      "revId": "7a4abda069d90c01394fb9eba9c326383f4585a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76fbeb5c_19361cfa",
+        "filename": "server/auth/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-25T18:37:39Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the whole point of this endpoint. This is used by web frontends to grab access tokens and use them when sending RPC (potentially to another servers). There\u0027s a risk of the token leaking via XSS, that\u0027s the reason this endpoint is disabled by default.",
+      "parentUuid": "af8fac80_bc2436c4",
       "range": {
         "startLine": 299,
         "startChar": 4,
