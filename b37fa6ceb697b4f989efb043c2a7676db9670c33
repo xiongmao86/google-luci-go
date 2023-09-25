@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3496e29b_afe7fcc7",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-25T23:52:38Z",
+      "side": 1,
+      "message": "Is there a recommended `retryFactory` limit for redis ops in luci? Any opinions against removing this and using `rery.Default`?",
+      "revId": "b37fa6ceb697b4f989efb043c2a7676db9670c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
