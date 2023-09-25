@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89c261fe_0462df8f",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-25T16:02:27Z",
+      "side": 1,
+      "message": "It\u0027s a bit like testing the library, but you can define another model in the test which uses the old field definition, and then round-trip from Config to `LegacyConfig` defined in your test.",
+      "parentUuid": "6084b424_8fbc0e28",
+      "revId": "6726d6bd40aec0c86503685008fbf831e6fdeec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "556a2250_e855ca43",
         "filename": "gce/appengine/model/model.go",
         "patchSetId": 1
