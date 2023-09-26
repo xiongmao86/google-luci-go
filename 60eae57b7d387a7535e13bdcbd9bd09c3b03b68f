@@ -202,6 +202,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4693b3_6fb83f2e",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T05:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151d0774_ce37367c",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 29
+      },
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37de94f8_fc6666be",
@@ -369,6 +393,24 @@
       "side": 1,
       "message": "I\u0027m afraid this is not done yet.",
       "parentUuid": "0ff5cbd7_ba241830",
+      "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702e6c1d_c3838fc6",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T05:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe7b5998_e0b74e8b",
       "revId": "60eae57b7d387a7535e13bdcbd9bd09c3b03b68f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
