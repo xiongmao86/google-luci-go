@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08fba197_009635a9",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T01:44:54Z",
+      "side": 1,
+      "message": "It\u0027s safer to declare err as local to this function.\ne.g.,\n```\nerr \u003d retry.Retry(..., func() (err error) {\n  ....\n}, nil)\n```",
+      "range": {
+        "startLine": 105,
+        "startChar": 18,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "b37fa6ceb697b4f989efb043c2a7676db9670c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7ca119_93b3c41d",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T01:44:54Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/errors/wrap.go;l\u003d28\n\nI bet this golangci-lint will go away if you wrap it with errors.Unwrap(), which is widely used in luci-go.",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 34
+      },
+      "revId": "b37fa6ceb697b4f989efb043c2a7676db9670c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3054ad4_f623ab1e",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T01:44:54Z",
+      "side": 1,
+      "message": "L106 will be true only for a specific error. This should return err for all the other errors.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "b37fa6ceb697b4f989efb043c2a7676db9670c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3496e29b_afe7fcc7",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 4
@@ -14,6 +83,24 @@
       "writtenOn": "2023-09-25T23:52:38Z",
       "side": 1,
       "message": "Is there a recommended `retryFactory` limit for redis ops in luci? Any opinions against removing this and using `rery.Default`?",
+      "revId": "b37fa6ceb697b4f989efb043c2a7676db9670c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "972a7d3d_2edbf11c",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T01:44:54Z",
+      "side": 1,
+      "message": "Note that the purpose of this retry is to retry an op, in case if the Redis instance got reset and the POLICY hasn\u0027t been pushed yet. Redis restart shouldn\u0027t happen frequently. If ApplyOps() returns the error more than 3 times continuously,something is going badly. Maybe, it\u0027s a bug in CV. Or, the Redis instance ran out of the capacity, and entries are being wiped out.\n\nIn any cases, if ApplyOps() fails for 3 times continuously, this function should return a transient error so that the callsite can schedule a retry at its own decision. Btw, the current patch is not the intended way of using retry.Retry(). Instead of the given function exposes the error to the outside, implements a custom retry iterator that retries if the error condition is met. Here are references\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/retry/transient/transient.go\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/gerrit/mirror.go;l\u003d61\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/lease/lease.go;l\u003d337",
+      "parentUuid": "3496e29b_afe7fcc7",
       "revId": "b37fa6ceb697b4f989efb043c2a7676db9670c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
