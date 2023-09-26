@@ -16,6 +16,7 @@ package clients
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -25,6 +26,8 @@ import (
 	"google.golang.org/api/option"
 
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/retry"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/server/auth"
 )
 
@@ -118,9 +121,30 @@ func (p *prodClient) Read(ctx context.Context, bucket, object string, decompress
 //
 // Returns storage.ErrObjectNotExist if object is not found.
 func (p *prodClient) Touch(ctx context.Context, bucket, object string) error {
-	_, err := p.client.Bucket(bucket).Object(object).Update(ctx, storage.ObjectAttrsToUpdate{
-		CustomTime: clock.Now(ctx).UTC(),
-	})
+	obj := p.client.Bucket(bucket).Object(object)
+	err := retry.Retry(ctx, transient.Only(retry.Default),
+		func() error {
+			attr, err := obj.Attrs(ctx)
+			if err != nil {
+				return err
+			}
+			// Conditionally update the storage metadata and retry on pre-condition
+			// failure. This is to mitigate the concurrent modification error occurs
+			// when the same requester sends multiple validation requests that contain
+			// the exact same config file. As a request, all the request processors
+			// will contend to update the metadata of the same object.
+			_, err = obj.
+				If(storage.Conditions{MetagenerationMatch: attr.Metageneration}).
+				Update(ctx, storage.ObjectAttrsToUpdate{
+					CustomTime: clock.Now(ctx).UTC(),
+				})
+			var apiErr *googleapi.Error
+			if errors.As(err, &apiErr) && apiErr.Code == http.StatusPreconditionFailed {
+				// Tag precondition fail as transient to trigger a retry.
+				return transient.Tag.Apply(err)
+			}
+			return err
+		}, nil)
 	return err
 }
 
