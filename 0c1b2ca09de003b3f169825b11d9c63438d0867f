@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "0c1b2ca09de003b3f169825b11d9c63438d0867f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ebea6e_6e19cd7e",
+        "filename": "config_service/internal/ui/config_set.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-26T21:47:44Z",
+      "side": 1,
+      "message": "I feel like we shouldn\u0027t let a reimport button to fail the entire page. Maybe just log an error and continue without rendering the button. WDYT?",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "0c1b2ca09de003b3f169825b11d9c63438d0867f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
