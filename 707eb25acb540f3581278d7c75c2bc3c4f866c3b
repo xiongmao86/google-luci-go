@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37382a1f_d8f134ba",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-26T00:31:38Z",
+      "side": 1,
+      "message": "\u003e It\u0027s possible that the account was wiped out after the run started.\n\nShouldn\u0027t reapplying debit op for the lifetime of the run handle this case, as we discussed in our original design?\n\nAs discussed offline, I will update credit to apply debit and credit together in the change with reapplying implementation.",
+      "parentUuid": "b670d15c_5eb5f4dd",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 65
+      },
+      "revId": "707eb25acb540f3581278d7c75c2bc3c4f866c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adac7427_6d615968",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-22T20:13:31Z",
       "side": 1,
       "message": "I\u0027d try loading the policies if `OpResult.Status \u003d\u003d ERR_UNKNOWN_POLICY`.\n\nqm.findRunPolicy(), at L80, internally loads the policies, but L80 and L87 are executed separately and there is no guarantee that the policies are not wiped out between them.\n\nAlso, policies are quite static, and the config cron is supposed to load them. While quota.LoadPoliciesAuto() is cheap if the content is already stored inside the Redis, it still executes a server-side Redis operation.\n\nIf we assume that the policy exists in Reids at 99% chance, then we should attempt to apply the quota op first, and then retry it after loading the policies on ERR_UNKNOWN_POLICY. It can possibly reduce # of the total Redis operations by nearly half.\n\ne.g.,\n```\nreturn retry.Retry(ctx, ..., func(ctx context.Context) error {\n    policyID, err :\u003d qm.findRunPolicyWithoutLoading()\n    ...\n    \n    res, err :\u003d srvquota.ApplyOps(ctx, ...)\n    if err \u003d\u003d srvquota.ErrQuotaApply \u0026\u0026 res.Results[0] \u003d\u003d quotapb.ERR_UNKNOWN_POLICY {\n        // the redis instance restarted?\n        // load the policy and retry.\n        qm.loadrunPolicy(ctx, ...)\n        return ...\n    }\n    return err\n}, nil)\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "707eb25acb540f3581278d7c75c2bc3c4f866c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05794b10_32590c0e",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-26T00:31:38Z",
+      "side": 1,
+      "message": "I agree; I guess, even though the redis read calls are cheap, avoiding them overall is better. Sent out a CL for this: https://crrev.com/c/4893091",
+      "parentUuid": "adac7427_6d615968",
       "range": {
         "startLine": 80,
         "startChar": 1,
