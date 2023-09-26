@@ -163,6 +163,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f68a3d54_9c6b7625",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-26T19:30:05Z",
+      "side": 1,
+      "message": "it would be good to define WHEN the backend can call StartBuildTask. e.g. is it acceptable to call StartBuildTask during RunTask?",
+      "range": {
+        "startLine": 124,
+        "startChar": 29,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "4d964f89e01c5cbd6e0d9d70d95a6c5ce6ab687d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6815843e_c29890e7",
         "filename": "buildbucket/proto/builds_service.proto",
         "patchSetId": 1
@@ -203,6 +226,23 @@
         "endLine": 39,
         "endChar": 36
       },
+      "revId": "4d964f89e01c5cbd6e0d9d70d95a6c5ce6ab687d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb2aec6_90192243",
+        "filename": "buildbucket/proto/launcher.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-26T19:30:05Z",
+      "side": 1,
+      "message": "Originally BuildSecrets was only supposed to be passed to the client; Should this field be pulled out and just traded between BB and the backend to prevent confusion? Or do we think that some backends will pass this to their worker to have the worker call StartBuildTask directly?",
       "revId": "4d964f89e01c5cbd6e0d9d70d95a6c5ce6ab687d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
