@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6882da39_a5759674",
+        "filename": "bisection/server/test_analyses.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-26T03:48:31Z",
+      "side": 1,
+      "message": "some comment here to explain why lp might \u003e\u003d len(nsa.BlameList.Commits) would be useful.",
+      "revId": "1cbda346fa2604d34ba3f6456fafefa2a2419bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54567a3_97c52091",
+        "filename": "bisection/util/changelogutil/changelogutil.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-26T03:48:31Z",
+      "side": 1,
+      "message": "Why we want to include the last pass in the changelogs?",
+      "revId": "1cbda346fa2604d34ba3f6456fafefa2a2419bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c595950_04cb2031",
+        "filename": "bisection/util/changelogutil/changelogutil.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-26T03:48:31Z",
+      "side": 1,
+      "message": "Just curious, how did you find `^1` is the way to get the commit hash of previous revision? Any documentation on this?",
+      "revId": "1cbda346fa2604d34ba3f6456fafefa2a2419bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
