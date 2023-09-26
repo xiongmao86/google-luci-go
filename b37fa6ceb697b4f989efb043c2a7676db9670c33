@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267e02f4_c9af919e",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-26T02:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fba197_009635a9",
+      "range": {
+        "startLine": 105,
+        "startChar": 18,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "b37fa6ceb697b4f989efb043c2a7676db9670c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f7ca119_93b3c41d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7dcaf7c_a033f44c",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-26T02:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7ca119_93b3c41d",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 34
+      },
+      "revId": "b37fa6ceb697b4f989efb043c2a7676db9670c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3054ad4_f623ab1e",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-09-26T01:44:54Z",
       "side": 1,
       "message": "L106 will be true only for a specific error. This should return err for all the other errors.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "b37fa6ceb697b4f989efb043c2a7676db9670c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e7f3c6_eeb05f24",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-26T02:23:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understand. Do you mean, I should return all errors here and create the retry factory such that it only retries `ERR_UNKNOWN_POLICY` or do you mean this should retry for all errors?",
+      "parentUuid": "e3054ad4_f623ab1e",
       "range": {
         "startLine": 111,
         "startChar": 2,
