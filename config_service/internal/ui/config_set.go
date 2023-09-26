@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 
+	"go.chromium.org/luci/config_service/internal/acl"
 	configpb "go.chromium.org/luci/config_service/proto"
 )
 
@@ -86,9 +87,15 @@ func configSetPage(c *router.Context) error {
 		}
 	}
 
+	canReimport, err := acl.CanReimportConfigSet(ctx, csName)
+	if err != nil {
+		return status.Errorf(codes.Internal, "failed to check reimport acl: %s", err)
+	}
+
 	templates.MustRender(ctx, c.Writer, "pages/config_set.html", map[string]any{
-		"ConfigSet": cs,
-		"Configs":   configs,
+		"CanReimport": canReimport,
+		"ConfigSet":   cs,
+		"Configs":     configs,
 	})
 	return nil
 }
