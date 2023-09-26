@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35ff2ae_a90daf58",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T23:29:12Z",
+      "side": 1,
+      "message": "This fetches the metadata of the latest ProjectConfig for a given project, which doesn\u0027t necessarily be matched with the rs.Run.ConfigGroupID fetched at L152.\n\nIndeed, rs.Run.ConfigGroupID itself provides the hash.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/configs/prjcfg/store.go;l\u003d165\n\ni.e., use `rs.Run.ConfigGroupID.Hash()`",
+      "range": {
+        "startLine": 147,
+        "startChar": 21,
+        "endLine": 147,
+        "endChar": 34
+      },
+      "revId": "03c22cd247c1d062b27e9b59399b74fb5a21abd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35f835f_94239778",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T23:29:12Z",
+      "side": 1,
+      "message": "This fetches the ConfigGroup from datastore, but I see that it\u0027s only used for finding the Config group name at L179.\n\nHowever, the config group name can be found by rs.Run.ConfigGroupID.Name().\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/configs/prjcfg/store.go;l\u003d174",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 16
+      },
+      "revId": "03c22cd247c1d062b27e9b59399b74fb5a21abd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
