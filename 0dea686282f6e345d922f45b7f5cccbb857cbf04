@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e75a166_27326b39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-09-26T21:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21c725f0_3929a1cb",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "0dea686282f6e345d922f45b7f5cccbb857cbf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71e7a003_4306f9af",
@@ -89,6 +113,24 @@
       "writtenOn": "2023-09-26T21:27:19Z",
       "side": 1,
       "message": "To double check, is this section auto generated or manually added?",
+      "revId": "0dea686282f6e345d922f45b7f5cccbb857cbf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d481eb8_e482f131",
+        "filename": "buildbucket/appengine/internal/clients/swarming.mock.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-09-26T21:54:20Z",
+      "side": 1,
+      "message": "Yes, this section is auto-generated. I added the Copyright part because of failing presubmit.",
+      "parentUuid": "4198a816_bf1c5978",
       "revId": "0dea686282f6e345d922f45b7f5cccbb857cbf04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
