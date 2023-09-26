@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99dcf93_3cd92c93",
+        "filename": "analysis/internal/bugs/buganizer/manager_legacy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-26T04:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6405f9ee_c992bb87",
+      "revId": "690b0bc196844667c1a7e1784bc42476bdc99748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ab1e635_fe56a2cd",
