@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ef6a0e_6da59082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-26T15:21:57Z",
+      "side": 1,
+      "message": "PTAL. There is some overwritting of proto field names that I think we can get away with since they have not been used, but please feel free to comment if this is just bad practice. My goal was not to introduce a bunch of deprecated fields that were never used, so just trying to repurpose them.\n\nAlso sorry it\u0027s a big CL. Had to do it all in one :/",
+      "revId": "4d964f89e01c5cbd6e0d9d70d95a6c5ce6ab687d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
