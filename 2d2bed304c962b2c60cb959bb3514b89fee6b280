@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0822107b_e5be80c4",
+        "filename": "cv/internal/rpc/v0/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T23:07:41Z",
+      "side": 1,
+      "message": "del. Normally we use named argument only when we need that. But we never used `resp` in this function. Therefore, we should use unnamed argument instead.",
+      "range": {
+        "startLine": 47,
+        "startChar": 63,
+        "endLine": 47,
+        "endChar": 67
+      },
+      "revId": "2d2bed304c962b2c60cb959bb3514b89fee6b280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3fc225_a7cd18d3",
+        "filename": "cv/internal/rpc/v0/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T23:07:41Z",
+      "side": 1,
+      "message": "we can remove this in the error signature as this function doesn\u0027t return any error.",
+      "range": {
+        "startLine": 47,
+        "startChar": 106,
+        "endLine": 47,
+        "endChar": 116
+      },
+      "revId": "2d2bed304c962b2c60cb959bb3514b89fee6b280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe0fff6c_ef252642",
+        "filename": "cv/internal/rpc/v0/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T23:07:41Z",
+      "side": 1,
+      "message": "I think using parallel is a bit overkill here given that `populateRunInfoResponse` are purely in-memory operation. it makes sense if populateRunInfoResponse is long running (e.g. it needs to make a datastore query or some remove call). I\u0027d just do a simple for loop here.\n\n```\nrespRuns :\u003d make([]*apiv0pb.GetCLRunInfoResponse_RunInfo, len(runs))\nfor i, r :\u003d range runs {\n  respRuns[i]\u003d populateRunInfoResponse(ctx, r)\n}\nreturn respRuns\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "2d2bed304c962b2c60cb959bb3514b89fee6b280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e020ff9_d3fd784b",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T23:07:41Z",
+      "side": 1,
+      "message": "I think we also want to extend the check to allow all requests originated from Gerrit. I don\u0027t know what\u0027s the best way to do at this moment. Can we add a TODO to follow up later?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "2d2bed304c962b2c60cb959bb3514b89fee6b280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16eb5188_4488bbe1",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T23:07:41Z",
+      "side": 1,
+      "message": "nit: I think we can return not found error instead (i.e. `appstatus.Errorf(codes.NotFound, \"change %s is not found\", eid)`) so that the caller will be able to differentiate whether it is the change itself not found or no ongoing is found for the given change.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "2d2bed304c962b2c60cb959bb3514b89fee6b280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5151519_f04b92d8",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T23:07:41Z",
+      "side": 1,
+      "message": "since we only need ongoing runs, should we filter out all the runs that have been ended?",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "2d2bed304c962b2c60cb959bb3514b89fee6b280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7fa8ff6_e994137a",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T23:07:41Z",
+      "side": 1,
+      "message": "let\u0027s remove this for now. The read ACL is currently very badly implemented and we do want users to be able to load all the Runs.",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 58
+      },
+      "revId": "2d2bed304c962b2c60cb959bb3514b89fee6b280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b734253_c437c9de",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T23:07:41Z",
+      "side": 1,
+      "message": "we can happily remove this now. go 1.21 has built-in min function **finally**: https://screenshot.googleplex.com/6BTzuwhPnoCL7we",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "2d2bed304c962b2c60cb959bb3514b89fee6b280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
