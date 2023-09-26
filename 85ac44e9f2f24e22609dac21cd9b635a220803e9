@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600dabb5_ae766551",
+        "filename": "cv/internal/changelist/storage.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T22:30:09Z",
+      "side": 1,
+      "message": "Can we use TriggerDeps instead? I would be very careful about using term attempt unless there is a reason to as attempt is a legacy concept from the CQ era.",
+      "range": {
+        "startLine": 388,
+        "startChar": 10,
+        "endLine": 388,
+        "endChar": 25
+      },
+      "revId": "85ac44e9f2f24e22609dac21cd9b635a220803e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250770bb_7457446b",
+        "filename": "cv/internal/changelist/storage.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T22:30:09Z",
+      "side": 1,
+      "message": "do you think it\u0027s a good idea to also include the error message from gerrit here?",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 45
+      },
+      "revId": "85ac44e9f2f24e22609dac21cd9b635a220803e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75d69ce_c711a4f5",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T22:30:09Z",
+      "side": 1,
+      "message": "maybe this can be removed along with the stringTag?",
+      "revId": "85ac44e9f2f24e22609dac21cd9b635a220803e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5476a9b_c8d56241",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-26T22:30:09Z",
+      "side": 1,
+      "message": "`gerrit.UnhandledError(ctx, err, \"Gerrit.SetReview\")`?",
+      "range": {
+        "startLine": 245,
+        "startChar": 11,
+        "endLine": 245,
+        "endChar": 14
+      },
+      "revId": "85ac44e9f2f24e22609dac21cd9b635a220803e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
