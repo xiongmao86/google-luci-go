@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3785df37_09a36201",
+        "filename": "bisection/culpritaction/revertculprit/comment_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-26T07:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6f6dc6_688e0501",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 8
+      },
+      "revId": "7204dd26f8ff453968962edf7f2f5e6cbe346736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f161a3e3_7cd7ad75",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-09-26T00:57:10Z",
       "side": 1,
       "message": "Perhaps we sort by IsPrimary first, and then test ID?",
+      "revId": "7204dd26f8ff453968962edf7f2f5e6cbe346736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6762f8cd_4b56fb34",
+        "filename": "bisection/culpritaction/revertculprit/comment_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-26T07:26:35Z",
+      "side": 1,
+      "message": "primary test failure is the one with the less (testID, variantHash), so it should be the first in the list. \nAlso, I don\u0027t think the primary test failure have to be the first in the test links, because the user doesn\u0027t care which test failure is the primary.",
+      "parentUuid": "f161a3e3_7cd7ad75",
       "revId": "7204dd26f8ff453968962edf7f2f5e6cbe346736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
