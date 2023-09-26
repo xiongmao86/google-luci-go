@@ -33,6 +33,10 @@ message BuildSecrets {
   // A START_BUILD token to identify StartBuild RPCs associated with
   // the same build.
   string start_build_token = 3;
+
+  // A START_BUILD_TASK token to identify StartBuildTask RPCs associated with
+  // the same build.
+  string start_build_task_token = 4;
 }
 
 // Arguments for bbagent command.

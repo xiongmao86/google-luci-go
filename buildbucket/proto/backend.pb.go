@@ -88,13 +88,8 @@ type RunTaskRequest struct {
 	// command-line-length issues that we do today, but they may get worse from
 	// e.g. -task-id and -cache-base.
 	AgentArgs []string `protobuf:"bytes,5,rep,name=agent_args,json=agentArgs,proto3" json:"agent_args,omitempty"`
-	// Secrets contains key material for clients to call UpdateBuild.
-	// This can either be passed via LUCI_CONTEXT['secrets'] to the agent,
-	// or can be passed by adding a `-secrets=<binarypb>` CLI argument.
-	//
-	// NOTE: If passed via CLI, Backends SHOULD ensure that task
-	// command-lines are not widely readable, or the Backend risks tasks (or
-	// malicious actors) impersonating builds.
+	// Secrets contains key material for clients to call StartBuildTask.
+	// This should only be passed via BuildbucketAgentContext.Secrets to the agent.
 	Secrets *BuildSecrets `protobuf:"bytes,6,opt,name=secrets,proto3" json:"secrets,omitempty"`
 	// The hostname of the buildbucket service to send RPCs back to.
 	//
