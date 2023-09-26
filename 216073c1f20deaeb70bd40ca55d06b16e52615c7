@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e3d7d3_3287d1c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-09-26T00:43:15Z",
+      "side": 1,
+      "message": "Stacked changes messed up the entire content of this CL 🥲",
+      "revId": "216073c1f20deaeb70bd40ca55d06b16e52615c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
