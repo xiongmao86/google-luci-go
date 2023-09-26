@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7222aeac_3a0871cc",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-26T03:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab1e635_fe56a2cd",
+      "range": {
+        "startLine": 175,
+        "startChar": 61,
+        "endLine": 175,
+        "endChar": 65
+      },
+      "revId": "690b0bc196844667c1a7e1784bc42476bdc99748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a4e889a_b545e89a",
@@ -88,6 +112,30 @@
       "writtenOn": "2023-09-20T21:44:44Z",
       "side": 1,
       "message": "fromBuganizerPriority - should be unreachable. Priority: %v",
+      "range": {
+        "startLine": 334,
+        "startChar": 8,
+        "endLine": 334,
+        "endChar": 14
+      },
+      "revId": "690b0bc196844667c1a7e1784bc42476bdc99748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7bd5bd_666227c8",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-26T03:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4e889a_b545e89a",
       "range": {
         "startLine": 334,
         "startChar": 8,
