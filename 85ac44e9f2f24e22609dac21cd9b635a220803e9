@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "933a3fdf_e2cf1eb0",
+        "filename": "cv/internal/changelist/storage.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T23:01:36Z",
+      "side": 1,
+      "message": "I like the name. 👍",
+      "parentUuid": "600dabb5_ae766551",
+      "range": {
+        "startLine": 388,
+        "startChar": 10,
+        "endLine": 388,
+        "endChar": 25
+      },
+      "revId": "85ac44e9f2f24e22609dac21cd9b635a220803e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "250770bb_7457446b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-26T22:30:09Z",
       "side": 1,
       "message": "do you think it\u0027s a good idea to also include the error message from gerrit here?",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 45
+      },
+      "revId": "85ac44e9f2f24e22609dac21cd9b635a220803e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ebc38ab_6b28f9ac",
+        "filename": "cv/internal/changelist/storage.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T23:01:36Z",
+      "side": 1,
+      "message": "We have talked about this topic at https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4800346/9..13/cv/internal/prjmanager/cltriggerer/cltriggerer.go#b241\n\nI expect that it will mostly likely be from 500, which I don\u0027t think would provide useful enough information to users. Since this message will be accessible by everyone on the internet, I am a bit hesitant to post 500s server error messages to Gerrit, unless it\u0027d be obvious that CV users would benefit from the 500 server error message. I believe that the 500 server error message will be logged in Appengine logs, if we need to.\n\nLet\u0027s keep this as it is, and then consider posting a message from the Gerrit response, if\n- we verify that SetReview() fails with internal Gerrit error frequently, and\n- posting the server message to the CV users will help us quickly identify the addresses.\n\nWDYT?",
+      "parentUuid": "250770bb_7457446b",
       "range": {
         "startLine": 401,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1522f22e_f1b296de",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T23:01:36Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "f75d69ce_c711a4f5",
+      "revId": "85ac44e9f2f24e22609dac21cd9b635a220803e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5476a9b_c8d56241",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-09-26T22:30:09Z",
       "side": 1,
       "message": "`gerrit.UnhandledError(ctx, err, \"Gerrit.SetReview\")`?",
+      "range": {
+        "startLine": 245,
+        "startChar": 11,
+        "endLine": 245,
+        "endChar": 14
+      },
+      "revId": "85ac44e9f2f24e22609dac21cd9b635a220803e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59bc3d69_c6be6d9f",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-26T23:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5476a9b_c8d56241",
       "range": {
         "startLine": 245,
         "startChar": 11,
