@@ -22,6 +22,30 @@
       },
       "revId": "b4f10e98f81abc4be5ed4e99caf9be47208cba36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6252cd64_f48d932f",
+        "filename": "buildbucket/appengine/tasks/swarming_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-09-26T15:47:02Z",
+      "side": 1,
+      "message": "Let\u0027s change it back to \"task_id\" now GetTaskResult() is taking taskID as string. Apply the same for below GetTaskResult() tests.",
+      "parentUuid": "04defb6b_2f777e13",
+      "range": {
+        "startLine": 526,
+        "startChar": 42,
+        "endLine": 526,
+        "endChar": 53
+      },
+      "revId": "b4f10e98f81abc4be5ed4e99caf9be47208cba36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
