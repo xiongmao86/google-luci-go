@@ -33,6 +33,24 @@
       "message": "lgtm but why? to avoid using legacy client ID or something is not working currently?",
       "revId": "db6cdd370c599d86e962e57771534e5c761fda4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a20cabc_15e42145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-27T23:10:07Z",
+      "side": 1,
+      "message": "This is a follow-up to https://docs.google.com/spreadsheets/d/1KIBMJG3WiXZjLXBYI-po7C0w90DZhM1L2g5m3wpn7nI/edit?resourcekey\u003d0-jnlIprPj1dA0cvdzFoGDGw\u0026disco\u003dAAAA59XXCSA\n\nIIUC currently buildbucket is still using the hardcoded chrome-infra-auth OAuth client id. So I thought we need to adopt the new solution",
+      "parentUuid": "bac46bee_82bf2b8c",
+      "revId": "db6cdd370c599d86e962e57771534e5c761fda4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
