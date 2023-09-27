@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "db6cdd370c599d86e962e57771534e5c761fda4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac46bee_82bf2b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-27T22:58:40Z",
+      "side": 1,
+      "message": "lgtm but why? to avoid using legacy client ID or something is not working currently?",
+      "revId": "db6cdd370c599d86e962e57771534e5c761fda4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
