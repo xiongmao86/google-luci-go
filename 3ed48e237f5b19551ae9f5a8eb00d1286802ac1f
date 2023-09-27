@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ef42d9_e7bda7e4",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-27T18:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1fa38a_dfe50e03",
+      "revId": "3ed48e237f5b19551ae9f5a8eb00d1286802ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abaaf2cb_53f05fdd",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-27T16:16:52Z",
       "side": 1,
       "message": "Naked return is generally discouraged. See [here](https://screenshot.googleplex.com/6SpjexDgtsPxpmH)\n```suggestion\n\tif err :\u003d checkCanUseAPI(ctx, \"GetCLRunInfo\"); err !\u003d nil {\n\t\treturn nil, err\n\t}\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "3ed48e237f5b19551ae9f5a8eb00d1286802ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb21f629_6dbde55a",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-27T18:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abaaf2cb_53f05fdd",
       "range": {
         "startLine": 32,
         "startChar": 0,
