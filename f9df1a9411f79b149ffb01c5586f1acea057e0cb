@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca57595_33511c76",
+        "filename": "analysis/internal/changepoints/bqexporter/merge_table.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-27T01:47:19Z",
+      "side": 1,
+      "message": "optional: see if we can extract the job running, timeout and cancel logic here and share with the update-analysis-and-bugs cron job?\n\nSee rebuildAnalysisForDataset in internal/analysis/clusters.go\n\nE.g. \n```\nfunc WaitForJob(ctx context.Context, job *bigqquery.Job, timeout time.Duration) error {\n // Ideally we shorten the timeout as well to make sure we don\u0027t run into it while in the cancel, if the remaining timeout in ctx is less than timeout.\n // See analysis/internal/bugs/deadline.go.\n\n waitCtx, cancel :\u003d context.WithTimeout(ctx, timeout)\n defer func() {\n    cancel()\n    \n    // Cancel job if needed.\n }\n\n js, err :\u003d job.Wait(waitCtx)\n if err !\u003d nil {\n\treturn errors.Annotate(err, \"waiting for job to complete\").Err()\n}\nif js.Err() !\u003d nil {\n\treturn errors.Annotate(err, \"job failed\").Err()\n }\n return nil\n  \n}\n```",
+      "revId": "f9df1a9411f79b149ffb01c5586f1acea057e0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4405ee91_537cb509",
+        "filename": "analysis/internal/changepoints/bqexporter/merge_table.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-27T01:47:19Z",
+      "side": 1,
+      "message": "Maybe add a comment:\nThis is to avoid jobs overrunning each other and triggering a death spiral of write contention / starving each other of resources.",
+      "revId": "f9df1a9411f79b149ffb01c5586f1acea057e0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
