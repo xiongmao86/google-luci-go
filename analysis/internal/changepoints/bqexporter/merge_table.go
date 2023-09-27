@@ -98,7 +98,29 @@ func runDMLMerge(ctx context.Context, client *bigquery.Client) error {
 	}
 
 	waitCtx, cancel := context.WithTimeout(ctx, time.Minute*9)
-	defer cancel()
+	defer func() {
+		// Cancel the waitCtx and release all resource.
+		cancel()
+
+		// Cancel the big query job if it has not finished.
+		// The canceling is based on best-effort, so if there is an error,
+		// we just log instead of throwing the error.
+		js, err := job.Status(ctx)
+		if err != nil {
+			// Non critical, just log.
+			err = errors.Annotate(err, "get bigquery status").Err()
+			logging.Errorf(ctx, err.Error())
+			return
+		}
+		if !js.Done() {
+			err = job.Cancel(ctx)
+			if err != nil {
+				// Non critical, just log.
+				err = errors.Annotate(err, "cancel bigquery job").Err()
+				logging.Errorf(ctx, err.Error())
+			}
+		}
+	}()
 
 	js, err := job.Wait(waitCtx)
 	if err != nil {
