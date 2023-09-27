@@ -22,6 +22,30 @@
       },
       "revId": "b74d568a839e9e616151f0d932cb71169a2d5072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc53a9c1_836357a1",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-27T03:02:24Z",
+      "side": 0,
+      "message": "Hmm... it\u0027s fine.\n\n```\n/ ToProperty implements datastore.PropertyConverter.\nfunc (cfg *Config) ToProperty() (datastore.Property, error) {\n        p :\u003d datastore.Property{}\n        bytes, err :\u003d proto.Marshal(cfg)\n        if err !\u003d nil {\n                return datastore.Property{}, err\n        }\n        // noindex is not respected in the tags in the model.\n        return p, p.SetValue(bytes, datastore.NoIndex)\n}\n```",
+      "parentUuid": "9a62a03d_0ef0c93d",
+      "range": {
+        "startLine": 49,
+        "startChar": 40,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "b74d568a839e9e616151f0d932cb71169a2d5072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
