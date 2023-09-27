@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e466cb88_cfed132c",
+        "filename": "analysis/internal/bqutil/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-27T06:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "517ef3e1_98f8ea7b",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "2c93eee944860fbd65d5ede038d8fa3d6d526004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d999aad_100f64be",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d68fb6_0ce607f6",
+        "filename": "analysis/internal/bqutil/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-27T06:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d999aad_100f64be",
+      "revId": "2c93eee944860fbd65d5ede038d8fa3d6d526004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f19c1e5f_6f279f7a",
@@ -71,6 +113,24 @@
       "writtenOn": "2023-09-27T05:51:57Z",
       "side": 1,
       "message": "We probably don\u0027t need this check, we can always shorten (no harm shortening a deadline that exceeds the timeout).\n\ni.e. replace this line and the next three with:\n\n```\nwaitCtx, cancel \u003d bugs.Shorten(ctx, time.Second*5)\n```",
+      "revId": "2c93eee944860fbd65d5ede038d8fa3d6d526004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a2d5f8_f11308cb",
+        "filename": "analysis/internal/bqutil/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-27T06:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f19c1e5f_6f279f7a",
       "revId": "2c93eee944860fbd65d5ede038d8fa3d6d526004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
