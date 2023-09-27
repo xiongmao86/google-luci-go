@@ -16,6 +16,24 @@
       "message": "Please cleanup this reference too https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/build/gae/luci-bisection.yaml;l\u003d7?q\u003dluci-bisection\u0026ss\u003dchromium\n\nIt causes builder breakages when it tries to build the frontend code: https://ci.chromium.org/ui/p/infra-internal/builders/prod/luci-go-gae-tarballs-continuous/3470/overview",
       "revId": "40abddba3698ceff21218019d0e60318e502bda1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9322cc4b_b41469e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-27T21:29:06Z",
+      "side": 1,
+      "message": "Thanks. I will revert this CL first. Will take a look later when I am online.",
+      "parentUuid": "9e098453_5866ebc5",
+      "revId": "40abddba3698ceff21218019d0e60318e502bda1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
