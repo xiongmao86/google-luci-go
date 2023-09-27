@@ -34,7 +34,7 @@ import (
 // used. Tests should use a fake implementation.
 type SwarmingClient interface {
 	CreateTask(c context.Context, createTaskReq *swarming.SwarmingRpcsNewTaskRequest) (*swarming.SwarmingRpcsTaskRequestMetadata, error)
-	GetTaskResult(ctx context.Context, taskID string) (*swarming.SwarmingRpcsTaskResult, error)
+	GetTaskResult(ctx context.Context, taskID string) (*apipb.TaskResultResponse, error)
 	CancelTask(ctx context.Context, taskID string, req *swarming.SwarmingRpcsTaskCancelRequest) (*swarming.SwarmingRpcsCancelResponse, error)
 }
 
@@ -83,11 +83,11 @@ func (s *swarmingServiceImpl) CreateTask(ctx context.Context, createTaskReq *swa
 	return s.SwarmingV1.Tasks.New(createTaskReq).Context(subCtx).Do()
 }
 
-// GetTaskResult calls `swarming.task.result` to get the result of a task via a task id.
-func (s *swarmingServiceImpl) GetTaskResult(ctx context.Context, taskID string) (*swarming.SwarmingRpcsTaskResult, error) {
+// GetTaskResult calls `apipb.TasksClient.GetResult` to get the result of a task via a task id.
+func (s *swarmingServiceImpl) GetTaskResult(ctx context.Context, taskID string) (*apipb.TaskResultResponse, error) {
 	subCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
-	return s.SwarmingV1.Task.Result(taskID).Context(subCtx).Do()
+	return s.TasksClient.GetResult(subCtx, &apipb.TaskIdWithPerfRequest{TaskId: taskID})
 }
 
 func (s *swarmingServiceImpl) CancelTask(ctx context.Context, taskID string, req *swarming.SwarmingRpcsTaskCancelRequest) (*swarming.SwarmingRpcsCancelResponse, error) {
