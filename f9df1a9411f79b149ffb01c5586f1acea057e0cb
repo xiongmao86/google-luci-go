@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebca935_6c877d1e",
+        "filename": "analysis/internal/changepoints/bqexporter/merge_table.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-27T05:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca57595_33511c76",
+      "revId": "f9df1a9411f79b149ffb01c5586f1acea057e0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4405ee91_537cb509",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-27T01:47:19Z",
       "side": 1,
       "message": "Maybe add a comment:\nThis is to avoid jobs overrunning each other and triggering a death spiral of write contention / starving each other of resources.",
+      "revId": "f9df1a9411f79b149ffb01c5586f1acea057e0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60e2d9b_65a2e372",
+        "filename": "analysis/internal/changepoints/bqexporter/merge_table.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-27T05:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4405ee91_537cb509",
       "revId": "f9df1a9411f79b149ffb01c5586f1acea057e0cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
