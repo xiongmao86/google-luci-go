@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1fa38a_dfe50e03",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-27T16:16:52Z",
+      "side": 1,
+      "message": "nit: can we move this to a separate block. Normally, the import in LUCI CV is order in the following way\n\n```\nimport (\n  // builtin go package\n  \n  // third party package like protobuf, grpc\n  \n  // common package from go.chromium.org (i.e. anything that doesn\u0027t start with go.chromium.org/luci/cv)\n  \n  // package within go.chromium.org/luci/cv\n  \n  // dot import (like goconvey)\n)\n```",
+      "revId": "3ed48e237f5b19551ae9f5a8eb00d1286802ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abaaf2cb_53f05fdd",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-27T16:16:52Z",
+      "side": 1,
+      "message": "Naked return is generally discouraged. See [here](https://screenshot.googleplex.com/6SpjexDgtsPxpmH)\n```suggestion\n\tif err :\u003d checkCanUseAPI(ctx, \"GetCLRunInfo\"); err !\u003d nil {\n\t\treturn nil, err\n\t}\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "3ed48e237f5b19551ae9f5a8eb00d1286802ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1701ecaa_44634f3f",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-27T16:16:52Z",
+      "side": 1,
+      "message": "I\u0027ve created https://crrev.com/c/4894819 to help with the split. I would probably also leave `RunsAsOrigin` and `RunsAsDep` empty if the originCL in the Run entity is empty.",
+      "revId": "3ed48e237f5b19551ae9f5a8eb00d1286802ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
