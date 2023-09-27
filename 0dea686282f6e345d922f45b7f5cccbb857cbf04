@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c1d617_8bf882c4",
+        "filename": "buildbucket/appengine/internal/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-09-27T18:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71e7a003_4306f9af",
+      "revId": "0dea686282f6e345d922f45b7f5cccbb857cbf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c16a0bb_f26159eb",
