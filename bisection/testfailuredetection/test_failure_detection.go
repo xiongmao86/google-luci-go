@@ -133,7 +133,7 @@ func Run(ctx context.Context, client analysisClient, task *tpb.TestFailureDetect
 		logging.Infof(ctx, "Cannot find new test failures to bisect for project %s", task.Project)
 		return nil
 	}
-	bestBundle := First(bundles)
+	bestBundle := First(ctx, bundles)
 	logging.Infof(ctx, "Selected test failure bundle with primary failure ID %s, variantHash %s, refHash %s",
 		bestBundle.Primary().TestID, bestBundle.Primary().VariantHash, bestBundle.Primary().RefHash)
 	testFailureAnalysis, err := prepareFailureAnalysis(ctx, client, bestBundle.Primary())
