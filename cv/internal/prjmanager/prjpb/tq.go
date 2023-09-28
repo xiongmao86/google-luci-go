@@ -91,7 +91,7 @@ func Register(tqd *tq.Dispatcher) TasksBinding {
 		TriggerProjectCLs: tqd.RegisterTaskClass(tq.TaskClass{
 			ID:           TriggerProjectCLsTaskClass,
 			Prototype:    &TriggeringCLsTask{},
-			Queue:        "trigger-project-cls",
+			Queue:        "trigger-project-cl",
 			Kind:         tq.Transactional,
 			Quiet:        true,
 			QuietOnError: true,
