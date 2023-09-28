@@ -66,6 +66,7 @@ export const ListAnalysesTable = () => {
     isFetching,
     isPreviousData,
   } = usePrpcQuery({
+    insecure: true,
     host: SETTINGS.luciBisection.host,
     Service: LUCIBisectionService,
     method: 'listAnalyses',

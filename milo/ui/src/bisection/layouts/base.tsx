@@ -12,10 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Outlet } from 'react-router-dom';
-
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { PageMeta } from '@/common/components/page_meta';
+import { AppRoutedTabs, AppRoutedTab } from '@/common/components/routed_tabs';
 import { UiPage } from '@/common/constants';
 
 export const BisectionLayout = () => {
@@ -26,7 +25,14 @@ export const BisectionLayout = () => {
         title="Bisection"
         selectedPage={UiPage.Bisection}
       />
-      <Outlet />
+      <AppRoutedTabs>
+        <AppRoutedTab label="Compile Analysis" value="analysis" to="analysis" />
+        <AppRoutedTab
+          label="Test Analysis"
+          value="test-analysis"
+          to="test-analysis"
+        />
+      </AppRoutedTabs>
     </>
   );
 };
