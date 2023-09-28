@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "786f80af_84ce877f",
+        "filename": "cv/internal/prjmanager/prjpb/tq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-28T15:46:34Z",
+      "side": 1,
+      "message": "Can we also fix the variable naming or is it too late already?",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "faea40f71d393ce3cd2d87ca04a060969421e9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
