@@ -16,6 +16,24 @@
       "message": "hold on. let me add the support for v1 back as someone may pass v1 host directly to lucicfg.",
       "revId": "f9ad8b1f8d76d0359008531220dce68d2076eac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce942ad_22c38142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-28T18:46:07Z",
+      "side": 1,
+      "message": "okay, PTAL now.",
+      "parentUuid": "ecc9002e_62e8e312",
+      "revId": "f9ad8b1f8d76d0359008531220dce68d2076eac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
