@@ -1,0 +1,148 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6248f018_8b35cd9b",
+        "filename": "milo/internal/projectconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-28T00:10:44Z",
+      "side": 1,
+      "message": "This was the always the case. Not attempting to fix it in this CL.",
+      "parentUuid": "c6de0a54_f5805dea",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 0
+      },
+      "revId": "43012e983b886fea474f1ca08e1e3ad1bc67cbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebe1808_3c4eaade",
+        "filename": "milo/internal/projectconfig/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-28T00:10:44Z",
+      "side": 1,
+      "message": "We still need to validate it.",
+      "parentUuid": "c45ead63_89095de9",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "43012e983b886fea474f1ca08e1e3ad1bc67cbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb50b788_615e7836",
+        "filename": "milo/internal/projectconfig/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-28T00:10:44Z",
+      "side": 1,
+      "message": "We still need to validate it.",
+      "parentUuid": "2302a4e7_1e267352",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "43012e983b886fea474f1ca08e1e3ad1bc67cbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca4e01e_c28a14ef",
+        "filename": "milo/internal/projectconfig/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-28T00:10:44Z",
+      "side": 1,
+      "message": "Likewise",
+      "parentUuid": "648fc1f9_987b6090",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 0
+      },
+      "revId": "43012e983b886fea474f1ca08e1e3ad1bc67cbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a8ec48_11d8431d",
+        "filename": "milo/proto/projectconfig/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-28T00:10:44Z",
+      "side": 1,
+      "message": "The original method name on the proto message is `GetId()`. We keep the same casing here.",
+      "parentUuid": "113a7117_ece8f019",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "43012e983b886fea474f1ca08e1e3ad1bc67cbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1543b87a_790b142b",
+        "filename": "milo/proto/projectconfig/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-09-28T00:10:44Z",
+      "side": 1,
+      "message": "Likewise.",
+      "parentUuid": "9c067f16_fba662f5",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "43012e983b886fea474f1ca08e1e3ad1bc67cbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
