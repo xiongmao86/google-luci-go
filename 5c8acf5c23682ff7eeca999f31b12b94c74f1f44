@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44460407_8af6aa70",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-28T18:37:25Z",
+      "side": 1,
+      "message": "if bbagentCtx.TaskId \u003d\u003d \"\"",
+      "range": {
+        "startLine": 604,
+        "startChar": 1,
+        "endLine": 604,
+        "endChar": 23
+      },
+      "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
