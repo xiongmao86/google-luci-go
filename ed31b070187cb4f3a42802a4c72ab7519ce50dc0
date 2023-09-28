@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd8cd58_cf7eb73b",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-28T23:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c488a4_119ff753",
+      "revId": "ed31b070187cb4f3a42802a4c72ab7519ce50dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c00d27fa_eaefcb79",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-28T05:42:15Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "ed31b070187cb4f3a42802a4c72ab7519ce50dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a660ec_797b6ee5",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-28T23:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c00d27fa_eaefcb79",
       "revId": "ed31b070187cb4f3a42802a4c72ab7519ce50dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
