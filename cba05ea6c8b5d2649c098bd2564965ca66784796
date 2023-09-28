@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a944d4d4_3f3ac8a9",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-09-28T23:57:38Z",
+      "side": 1,
+      "message": "Removed `32 MB` limit as it\u0027s not a true mimic for GAE size limit since it GAE only checked response size regardless it\u0027s compressed or not.\n\nI see there are also many clients use MaxInt32 as well in [code search](https://screenshot.googleplex.com/BJ5UgfJZU54oCmJ).",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 69
+      },
+      "revId": "cba05ea6c8b5d2649c098bd2564965ca66784796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
