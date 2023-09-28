@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edd0c482_d6c3dcee",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-28T06:41:04Z",
+      "side": 1,
+      "message": "For compile failure analysis, we may have many suspects for heuristic analysis, and we run culprit verification for top 3 if I remember correctly. And also for nthsection culprit.\n\nBut for test analysis with the current implementation, I don\u0027t think there will be more than 1.",
+      "parentUuid": "7ef294a1_25d6dfb5",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "684fe31c_bb16f643",
         "filename": "bisection/proto/v1/analyses.proto",
         "patchSetId": 1
@@ -85,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "039c7191_67d7d324",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-28T06:41:04Z",
+      "side": 1,
+      "message": "I think we used to use the following terms:\n- \"suspect\" refers to the result of heuristic/nthsection analysis.\n- \"culprit\" refers to the result of culprit verification.\n\nI remember somebody (Matthew?) brought up that \"suspect\" is too weak of a term for nth section and should be used for heuristic \"suspect\" only, so now we have\n\n- \"suspect\" is for heuristic suspect\n- \"culprit\" for the result of nthsection\n- \"verified culprit\" for the result of culprit verification.\n\nPersonally I don\u0027t have strong opinion on this, so I am ok with both.",
+      "parentUuid": "cc093e7d_ffffcb5a",
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4dfcffcf_f0497783",
         "filename": "bisection/proto/v1/analyses.proto",
         "patchSetId": 1
@@ -114,6 +156,24 @@
       "side": 1,
       "message": "If we have a function\n```\nfunction example(a compileAnalysis) {\n  return a.rerunResult.rerunStatus\n}\n```\n\nThe function can be apply to testAnalysis like this, if the field path the same for test and compile data models. \n```\nfunction example(a compileAnalysis|testAnalysis) {\n  return a.rerunResult.rerunStatus\n}\n```",
       "parentUuid": "4dfcffcf_f0497783",
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3cba52_55fc1472",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-28T06:41:04Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "781c74ea_df9c15fc",
       "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
