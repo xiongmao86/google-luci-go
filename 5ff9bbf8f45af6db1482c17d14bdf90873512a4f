@@ -70,6 +70,30 @@
       },
       "revId": "5ff9bbf8f45af6db1482c17d14bdf90873512a4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15771bc_1b4962aa",
+        "filename": "cv/internal/usertext/cl_error.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-28T16:45:38Z",
+      "side": 1,
+      "message": "https://stackoverflow.com/questions/43263280/go-template-cant-evaluate-field-x-in-type-y-x-not-part-of-y-but-stuck-in-a answers my question.",
+      "parentUuid": "4adb795e_e5cc0f68",
+      "range": {
+        "startLine": 286,
+        "startChar": 50,
+        "endLine": 286,
+        "endChar": 51
+      },
+      "revId": "5ff9bbf8f45af6db1482c17d14bdf90873512a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
