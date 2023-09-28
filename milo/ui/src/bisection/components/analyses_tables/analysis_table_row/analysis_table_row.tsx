@@ -77,7 +77,7 @@ const CulpritActionIcon = ({ actionType }: CulpritActionIconProps) => {
 };
 
 interface CulpritSpanProps {
-  culprit: Culprit;
+  culprit: Culprit ;
 }
 
 const CulpritSpan = ({ culprit }: CulpritSpanProps) => {
@@ -114,7 +114,7 @@ interface CulpritsTableCellProps {
   status: AnalysisStatus;
 }
 
-const CulpritsTableCell = ({ culprits, status }: CulpritsTableCellProps) => {
+export const CulpritsTableCell = ({ culprits, status }: CulpritsTableCellProps) => {
   if (culprits == null || culprits.length == 0) {
     return (
       <TableCell>
@@ -128,7 +128,7 @@ const CulpritsTableCell = ({ culprits, status }: CulpritsTableCellProps) => {
   return (
     <TableCell>
       {culprits.map((culprit) => (
-        <CulpritSpan culprit={culprit} key={culprit.reviewUrl}></CulpritSpan>
+        culprit && <CulpritSpan culprit={culprit} key={culprit.reviewUrl}></CulpritSpan>
       ))}
     </TableCell>
   );

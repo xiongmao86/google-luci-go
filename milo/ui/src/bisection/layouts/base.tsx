@@ -13,10 +13,12 @@
 // limitations under the License.
 
 import { Outlet } from 'react-router-dom';
+import { AppRoutedTabs,AppRoutedTab } from "@/common/components/routed_tabs";
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { PageMeta } from '@/common/components/page_meta';
 import { UiPage } from '@/common/constants';
+import { observer } from 'mobx-react-lite';
 
 export const BisectionLayout = () => {
   return (
@@ -26,7 +28,10 @@ export const BisectionLayout = () => {
         title="Bisection"
         selectedPage={UiPage.Bisection}
       />
-      <Outlet />
+        <AppRoutedTabs>
+          <AppRoutedTab label="Compile Analysis" value="analysis" to="analysis"/>
+          <AppRoutedTab label="Test Analysis" value="test-analysis" to="test-analysis"/>
+        </AppRoutedTabs>
     </>
   );
 };

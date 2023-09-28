@@ -33,6 +33,7 @@ import { usePrpcQuery } from '@/common/hooks/prpc_query';
 import {
   Analysis,
   LUCIBisectionService,
+  TestAnalysis,
 } from '@/common/services/luci_bisection';
 
 import { AnalysisTableRow } from './analysis_table_row/analysis_table_row';
@@ -66,6 +67,7 @@ export const ListAnalysesTable = () => {
     isFetching,
     isPreviousData,
   } = usePrpcQuery({
+    insecure: true,
     host: SETTINGS.luciBisection.host,
     Service: LUCIBisectionService,
     method: 'listAnalyses',

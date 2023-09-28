@@ -35,6 +35,7 @@ import { AnalysisTableRow } from './analysis_table_row/analysis_table_row';
 
 import {
   Analysis,
+  TestAnalysis,
   getLUCIBisectionService,
   ListAnalysesRequest,
 } from '../../services/luci_bisection';
@@ -95,6 +96,7 @@ export const ListAnalysesTable = () => {
   );
 
   const analyses: Analysis[] = response?.analyses || [];
+  const testAnalyses: TestAnalysis[] = response?.analyses || [];
 
   const handleChangePage = (_: React.MouseEvent | null, newPage: number) => {
     setPage(newPage);

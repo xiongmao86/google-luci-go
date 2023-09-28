@@ -21,16 +21,16 @@ import TableRow from '@mui/material/TableRow';
 import { RerunStatusInfo } from '@/bisection/components/status_info/status_info';
 import { linkToBuild, linkToCommit } from '@/bisection/tools/link_constructors';
 import { getFormattedTimestamp } from '@/bisection/tools/timestamp_formatters';
-import { SingleRerun } from '@/common/services/luci_bisection';
+import {  SingleRerun } from '@/common/services/luci_bisection';
 
 interface Props {
   rerun: SingleRerun;
 }
 
 export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
-  const { startTime, endTime, bbid, rerunResult, commit, index, type } = rerun;
+  const { startTime, endTime, bbid, commit, index, type } = rerun;
 
-  const buildLink = linkToBuild(bbid);
+  const buildLink = linkToBuild(String(bbid));
   const commitLink = linkToCommit(commit);
   return (
     <>
@@ -48,7 +48,7 @@ export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
           </Link>
         </TableCell>
         <TableCell>
-          <RerunStatusInfo status={rerunResult.rerunStatus}></RerunStatusInfo>
+          <RerunStatusInfo status={rerun.rerunResult.rerunStatus}></RerunStatusInfo>
         </TableCell>
         <TableCell>
           <Link
@@ -67,3 +67,4 @@ export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
     </>
   );
 };
+

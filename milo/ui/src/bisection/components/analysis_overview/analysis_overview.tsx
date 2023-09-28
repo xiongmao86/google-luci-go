@@ -30,13 +30,13 @@ import {
   linkToCommitRange,
 } from '@/bisection/tools/link_constructors';
 import { getFormattedTimestamp } from '@/bisection/tools/timestamp_formatters';
-import { Analysis } from '@/common/services/luci_bisection';
+import { TestAnalysis,Analysis } from '@/common/services/luci_bisection';
 
 interface Props {
-  analysis: Analysis;
+  analysis: Analysis ;
 }
 
-function getSuspectRange(analysis: Analysis): ExternalLink[] {
+export function getSuspectRange(analysis: Analysis | TestAnalysis): ExternalLink[] {
   if (analysis.culprits && analysis.culprits.length > 0) {
     const culpritLinks: ExternalLink[] = [];
     analysis.culprits.forEach((culprit) => {
@@ -49,7 +49,7 @@ function getSuspectRange(analysis: Analysis): ExternalLink[] {
     const result = analysis.nthSectionResult;
 
     if (result.suspect) {
-      return [linkToCommit(result.suspect.gitilesCommit)];
+      return [linkToCommit(result.suspect.commit)];
     }
 
     if (
@@ -69,7 +69,7 @@ function getSuspectRange(analysis: Analysis): ExternalLink[] {
   return [];
 }
 
-function getBugLinks(analysis: Analysis): ExternalLink[] {
+function getBugLinks(analysis: Analysis| TestAnalysis): ExternalLink[] {
   const bugLinks: ExternalLink[] = [];
 
   // Get the bug links from the actions for each culprit
