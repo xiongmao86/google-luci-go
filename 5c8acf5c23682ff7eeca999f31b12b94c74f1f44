@@ -70,6 +70,30 @@
       },
       "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6032c295_857258c9",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-28T19:22:28Z",
+      "side": 1,
+      "message": "Got it. I removed that code.",
+      "parentUuid": "76c2e455_2108d123",
+      "range": {
+        "startLine": 604,
+        "startChar": 1,
+        "endLine": 604,
+        "endChar": 23
+      },
+      "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
