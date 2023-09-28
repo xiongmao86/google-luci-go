@@ -22,6 +22,30 @@
       },
       "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1949d824_2972c682",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-28T18:52:26Z",
+      "side": 1,
+      "message": "Got it. In the old (pre bbagentCtx) code, did this case mean \"`if lucictx.swarming.task_id \u003d\u003d \"\"`\" too? Because if taskID wasn\u0027t passed, then it would look for `lucictx.swarming.task_id`.\n\nAlso as of now, this code will never be used because bbagentCtx.task_id will be populated 100% of the time.",
+      "parentUuid": "44460407_8af6aa70",
+      "range": {
+        "startLine": 604,
+        "startChar": 1,
+        "endLine": 604,
+        "endChar": 23
+      },
+      "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
