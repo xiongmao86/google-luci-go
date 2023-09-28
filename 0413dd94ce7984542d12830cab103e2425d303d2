@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "015680c3_eef25f4b",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-28T07:13:41Z",
+      "side": 1,
+      "message": "For heuristic analysis, I don\u0027t think we can get to it in the foreseeable future. Its precision and value need to be verified and it is also project-dependent.At the moment, I think having a repeated field here will cause confusion and raise questions from the RPC users.\n\nAbout the UI reuse, maybe we can do some data transformation in the UI side. Would you mind sharing which part of the code to be reused?",
+      "parentUuid": "87ef9eb2_dafd8292",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "684fe31c_bb16f643",
         "filename": "bisection/proto/v1/analyses.proto",
         "patchSetId": 1
@@ -163,6 +187,24 @@
       "side": 1,
       "message": "I see! I don\u0027t feel strong either way. I updated the field just because the ui component can be easily reused this way. \nThis is the in progress CL for the UI https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4899665.",
       "parentUuid": "039c7191_67d7d324",
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebea0db2_9ba43d22",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-28T07:13:41Z",
+      "side": 1,
+      "message": "Yes, I think we can go ahead with the \"suspect\"-\"culprit\" combination.",
+      "parentUuid": "4701fa4a_8109db58",
       "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
