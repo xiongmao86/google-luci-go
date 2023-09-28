@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ef294a1_25d6dfb5",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-28T06:26:42Z",
+      "side": 1,
+      "message": "I make this repeated to match the data model of compile failure analysis. Why the compile failure analysis has this a `repeated` field? One from heuristic analysis and one from nthsection?",
+      "parentUuid": "ca6ee155_43560f20",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "684fe31c_bb16f643",
         "filename": "bisection/proto/v1/analyses.proto",
         "patchSetId": 1
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc093e7d_ffffcb5a",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-28T06:26:42Z",
+      "side": 1,
+      "message": "I think here `suspect` is a better name. I take `culprit` as `verified suspect`.  Here with thsection analysis only, the suspect is not verified.",
+      "parentUuid": "684fe31c_bb16f643",
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4dfcffcf_f0497783",
         "filename": "bisection/proto/v1/analyses.proto",
         "patchSetId": 1
@@ -54,6 +96,24 @@
       "writtenOn": "2023-09-28T06:10:33Z",
       "side": 1,
       "message": "Maybe move commit to index 8 and index to 9?\n\nDoes it make the reuse easier in the UI?",
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "781c74ea_df9c15fc",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-28T06:26:42Z",
+      "side": 1,
+      "message": "If we have a function\n```\nfunction example(a compileAnalysis) {\n  return a.rerunResult.rerunStatus\n}\n```\n\nThe function can be apply to testAnalysis like this, if the field path the same for test and compile data models. \n```\nfunction example(a compileAnalysis|testAnalysis) {\n  return a.rerunResult.rerunStatus\n}\n```",
+      "parentUuid": "4dfcffcf_f0497783",
       "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
