@@ -210,6 +210,7 @@ func (t *triagedDeps) categorizeSingle(ctx context.Context, tr, dtr *run.Trigger
 		logging.Errorf(ctx, "categorizeSingle: MakeIdentity: %s", err)
 	default:
 		isMCEDogfooder = common.IsMCEDogfooder(ctx, triggerer)
+		logging.Warningf(ctx, "ddoman-Dogfooder %s %T", triggerer, isMCEDogfooder)
 	}
 	// dependent is guaranteed non-nil.
 	switch mode := run.Mode(tr.GetMode()); {
@@ -219,6 +220,7 @@ func (t *triagedDeps) categorizeSingle(ctx context.Context, tr, dtr *run.Trigger
 		// If a dep has no or different (prob CQ+1) CQ vote, then schedule
 		// a trigger for CQ+2 on the dep, and postpone a run creation for
 		// this CL.
+		logging.Warningf(ctx, "ddoman-MCEDogfooder %q %q", tr.GetMode(), tr.GetMode())
 		if tr.GetMode() != dtr.GetMode() {
 			t.needToTrigger = append(t.needToTrigger, dep)
 			return
