@@ -22,6 +22,30 @@
       },
       "revId": "5ff9bbf8f45af6db1482c17d14bdf90873512a4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd4055b_777f54fb",
+        "filename": "cv/internal/usertext/cl_error.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-09-28T15:56:27Z",
+      "side": 1,
+      "message": "My first try was also .message, but it didn\u0027t work. index complains that it doesn\u0027t understand string `.messages`. What I guess is that .messages can only be understood by {{ }} stanza, and here, {{ }} only parses `index`. It doesn\u0027t seem to try to understand and substitute .messages before passing it to `index`.\n\nSince .messages is passed as a parameter to index, $.messages is the way to pass the value to index, I think, based on my observation.",
+      "parentUuid": "7ac14b16_d0ad8305",
+      "range": {
+        "startLine": 286,
+        "startChar": 50,
+        "endLine": 286,
+        "endChar": 51
+      },
+      "revId": "5ff9bbf8f45af6db1482c17d14bdf90873512a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
