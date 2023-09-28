@@ -64,7 +64,7 @@ message PurgeCLTask {
 
 // TriggeringCLsTask starts a task to trigger CLs.
 //
-// Queue: "trigger-project-cls"
+// Queue: "trigger-project-cl"
 message TriggeringCLsTask {
   // LUCI project of the CL
   string luci_project = 1;

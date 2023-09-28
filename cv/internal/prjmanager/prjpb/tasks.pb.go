@@ -233,7 +233,7 @@ func (x *PurgeCLTask) GetConfigGroups() []string {
 
 // TriggeringCLsTask starts a task to trigger CLs.
 //
-// Queue: "trigger-project-cls"
+// Queue: "trigger-project-cl"
 type TriggeringCLsTask struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
