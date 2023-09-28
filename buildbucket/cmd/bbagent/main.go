@@ -301,13 +301,7 @@ func backFillTaskInfo(ctx context.Context, ci clientInput) int {
 }
 
 // prepareInputBuild sets status=STARTED and adds log entries
-func prepareInputBuild(ctx context.Context, build, updatedBuild *bbpb.Build) {
-	if updatedBuild != nil {
-		build.Status = updatedBuild.Status
-		build.StartTime = updatedBuild.StartTime
-		build.UpdateTime = updatedBuild.UpdateTime
-	}
-
+func prepareInputBuild(ctx context.Context, build *bbpb.Build) {
 	// TODO(iannucci): this is sketchy, but we preemptively add the log entries
 	// for the top level user stdout/stderr streams.
 	//
@@ -548,7 +542,6 @@ func mainImpl() int {
 	buildID := flag.Int64("build-id", 0, "Buildbucket build ID")
 	useGCEAccount := flag.Bool("use-gce-account", false, "Use GCE metadata service account for all calls")
 	cacheBase := flag.String("cache-base", "", "Directory where all the named caches are mounted for the build")
-	taskID := flag.String("task-id", "", "ID of the task")
 	contextFile := flag.String("context-file", "", "Path to the BbagentContext file. Must be a .json file.")
 	outputFile := luciexe.AddOutputFlagToSet(flag.CommandLine)
 
@@ -562,7 +555,7 @@ func mainImpl() int {
 	var bbclientInput clientInput
 	var err error
 
-	bbagentCtx, err := getBuildbucketAgentContext(ctx, *contextFile, *taskID)
+	bbagentCtx, err := getBuildbucketAgentContext(ctx, *contextFile)
 	if err != nil {
 		check(ctx, errors.Annotate(err, "BbagentContext could not be created").Err())
 	}
@@ -601,31 +594,7 @@ func mainImpl() int {
 	}
 	defer cancel()
 
-	var updatedBuild *bbpb.Build
-	if *taskID == "" {
-		// We send a single status=STARTED here, and will send the final build status
-		// after the user executable completes.
-		// TODO(crbug.com/1416971): remove this UpdateBuild call, after it's fully
-		// enabled for bbagent to call StartBuild.
-		updatedBuild, err = bbclientInput.bbclient.UpdateBuild(
-			cctx,
-			&bbpb.UpdateBuildRequest{
-				Build: &bbpb.Build{
-					Id:     bbclientInput.input.Build.Id,
-					Status: bbpb.Status_STARTED,
-				},
-				UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
-				Mask:       readMask,
-			})
-		check(ctx, errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
-
-		// The build has been canceled, bail out early.
-		if updatedBuild.CancelTime != nil {
-			return cancelBuild(ctx, bbclientInput.bbclient, updatedBuild)
-		}
-	}
-
-	prepareInputBuild(cctx, bbclientInput.input.Build, updatedBuild)
+	prepareInputBuild(cctx, bbclientInput.input.Build)
 
 	cctx = setResultDBContext(cctx, bbclientInput.input.Build, bbagentCtx.Secrets)
 
