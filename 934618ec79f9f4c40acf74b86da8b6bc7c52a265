@@ -16,6 +16,24 @@
       "message": "Where do you think this Endhour can be used? Is this just for debugging purpose? \nI expect the real end hour of the test failure keeps changing when new test results comes in.",
       "revId": "934618ec79f9f4c40acf74b86da8b6bc7c52a265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39149d70_7fde459c",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-28T04:26:19Z",
+      "side": 1,
+      "message": "It is just for debugging purpose in case something usual happen. That\u0027s why I don\u0027t want to expose it in the RPC.\n\nOne case I can think of may be when the change point analysis detect a change point now, but remove it later when more result come in. Having the end time data will help us analyze why we run bisection on such analysis.",
+      "parentUuid": "2f131085_1665b97b",
+      "revId": "934618ec79f9f4c40acf74b86da8b6bc7c52a265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
