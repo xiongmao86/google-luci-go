@@ -46,6 +46,30 @@
       },
       "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c2e455_2108d123",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-28T19:17:26Z",
+      "side": 1,
+      "message": "That\u0027s correct. And yes this code should be never reached now. (I had a TODO below to clean it up which I haven\u0027t done yet.)",
+      "parentUuid": "1949d824_2972c682",
+      "range": {
+        "startLine": 604,
+        "startChar": 1,
+        "endLine": 604,
+        "endChar": 23
+      },
+      "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
