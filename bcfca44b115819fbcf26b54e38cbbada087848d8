@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d80a77_4837b198",
+        "filename": "cv/internal/prjmanager/prjpb/tq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-28T16:22:32Z",
+      "side": 1,
+      "message": "While at it, can we also fix this one as well",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "bcfca44b115819fbcf26b54e38cbbada087848d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
