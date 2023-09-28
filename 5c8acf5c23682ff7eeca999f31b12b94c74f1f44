@@ -94,6 +94,30 @@
       },
       "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158e18fb_5d72d14f",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-28T20:37:29Z",
+      "side": 1,
+      "message": "Actually, let\u0027s keep it for now just to be safe. I want to do it as a part of cleaning up the `luci.buildbucket.agent.start_build` experiment",
+      "parentUuid": "6032c295_857258c9",
+      "range": {
+        "startLine": 604,
+        "startChar": 1,
+        "endLine": 604,
+        "endChar": 23
+      },
+      "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
