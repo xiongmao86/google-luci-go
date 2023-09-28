@@ -45,7 +45,7 @@ const (
 	ManageProjectTaskClass     = "manage-project"
 	KickManageProjectTaskClass = "kick-" + ManageProjectTaskClass
 	PurgeProjectCLTaskClass    = "purge-project-cl"
-	TriggerProjectCLTaskClass  = "trigger-project-cl"
+	TriggerProjectCLsTaskClass = "trigger-project-cls"
 )
 
 // TasksBinding binds Project Manager tasks to a TQ Dispatcher.
@@ -89,9 +89,9 @@ func Register(tqd *tq.Dispatcher) TasksBinding {
 			QuietOnError: true,
 		}),
 		TriggerProjectCL: tqd.RegisterTaskClass(tq.TaskClass{
-			ID:           TriggerProjectCLTaskClass,
+			ID:           TriggerProjectCLsTaskClass,
 			Prototype:    &TriggeringCLsTask{},
-			Queue:        "trigger-project-cl",
+			Queue:        "trigger-project-cls",
 			Kind:         tq.Transactional,
 			Quiet:        true,
 			QuietOnError: true,
