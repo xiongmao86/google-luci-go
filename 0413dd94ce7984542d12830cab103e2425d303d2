@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87ef9eb2_dafd8292",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-28T06:55:14Z",
+      "side": 1,
+      "message": "There are two reasons that I made this a repeated field. \n1. make reuse ui component easier \n2. I thought we might want to introduce heuristic analysis for test failure in some day?",
+      "parentUuid": "edd0c482_d6c3dcee",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "684fe31c_bb16f643",
         "filename": "bisection/proto/v1/analyses.proto",
         "patchSetId": 1
@@ -121,6 +145,24 @@
       "side": 1,
       "message": "I think we used to use the following terms:\n- \"suspect\" refers to the result of heuristic/nthsection analysis.\n- \"culprit\" refers to the result of culprit verification.\n\nI remember somebody (Matthew?) brought up that \"suspect\" is too weak of a term for nth section and should be used for heuristic \"suspect\" only, so now we have\n\n- \"suspect\" is for heuristic suspect\n- \"culprit\" for the result of nthsection\n- \"verified culprit\" for the result of culprit verification.\n\nPersonally I don\u0027t have strong opinion on this, so I am ok with both.",
       "parentUuid": "cc093e7d_ffffcb5a",
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4701fa4a_8109db58",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-28T06:55:14Z",
+      "side": 1,
+      "message": "I see! I don\u0027t feel strong either way. I updated the field just because the ui component can be easily reused this way. \nThis is the in progress CL for the UI https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4899665.",
+      "parentUuid": "039c7191_67d7d324",
       "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
