@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1f6967_2a7afdf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-28T22:12:05Z",
+      "side": 1,
+      "message": "Got this to work, thanks",
+      "parentUuid": "103dca05_0d9ae9b6",
+      "revId": "26164f516ada39e6afa12e73189b8aadfe6b63a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4ce90f5_97391e6d",
@@ -94,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "029d0834_81194a55",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-28T22:12:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ce90f5_97391e6d",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "26164f516ada39e6afa12e73189b8aadfe6b63a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec13a904_7cef6417",
@@ -107,6 +149,30 @@
       "writtenOn": "2023-09-28T16:18:34Z",
       "side": 1,
       "message": "here seems to be a good opportunity to use parallel and probably two layer of parallelism as a CL may have large number of deps. for example.\n\n```\neg, ectx :\u003d errgroup.WithContext(ctx)\neg.TryLimit(8)\ninfos :\u003d make([]*apiv0pb.GetCLRunInfoResponse_DepChangeInfo, len(cl.Snapshot.Deps))\nfor i, dep :\u003d range cl.Snapshot.Deps {\n  i, dep :\u003d i, dep // see https://go.dev/blog/loopvar-preview for why this is needed before Go 1.22\n  eg.Go(func() error {\n    var wg sync.WaitGroup // or you can use errgroup here as well\n    wg.Add(2)\n    go func() {\n      defer wg.Done()\n      // load runs\n    }()\n    go func() {\n      defer wg.Done()\n      // load cls\n    }()\n    wg.Wait()\n    infos[i] \u003d // construct depChangeInfo\n  })\n}\n\nif err :\u003d eg.Wait(); err !\u003d nil {\n  return nil, appstatus.Errorf(codes.Internal, \"%s\", err)\n}\nreturn infos, nil\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 3
+      },
+      "revId": "26164f516ada39e6afa12e73189b8aadfe6b63a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad2d720_cf17b530",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-09-28T22:12:05Z",
+      "side": 1,
+      "message": "Thanks for the general layout, done",
+      "parentUuid": "ec13a904_7cef6417",
       "range": {
         "startLine": 80,
         "startChar": 0,
