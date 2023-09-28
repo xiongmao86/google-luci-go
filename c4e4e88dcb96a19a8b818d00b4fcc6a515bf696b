@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b2a2a8_3c0228e2",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-28T23:52:18Z",
+      "side": 1,
+      "message": "There is no need to distinguish between complete and partial failure. The producer of this response has an obligation to set DisableRulePriorityUpdates, RuleAssociationNotified and PolicyActivationsNotified correctly regardless of whether the failure is complete or partial.\n\nI updated the comment to try and make this clear.",
+      "parentUuid": "bbdae34e_0c11e41a",
+      "range": {
+        "startLine": 62,
+        "startChar": 55,
+        "endLine": 64,
+        "endChar": 54
+      },
+      "revId": "c4e4e88dcb96a19a8b818d00b4fcc6a515bf696b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f9ebad9_c41df493",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "752fad59_580ca90f",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-28T23:52:18Z",
+      "side": 1,
+      "message": "No, rather we do so in separate RPCs. This is what creates the possibility of partial success.",
+      "parentUuid": "0f9ebad9_c41df493",
+      "range": {
+        "startLine": 163,
+        "startChar": 50,
+        "endLine": 165,
+        "endChar": 24
+      },
+      "revId": "c4e4e88dcb96a19a8b818d00b4fcc6a515bf696b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b59bf695_7aba9d06",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-09-28T06:50:26Z",
       "side": 1,
       "message": "Is this comment correct? This field is not a boolean",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 81
+      },
+      "revId": "c4e4e88dcb96a19a8b818d00b4fcc6a515bf696b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b063cbb_bf838342",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-28T23:52:18Z",
+      "side": 1,
+      "message": "Updated, thanks.",
+      "parentUuid": "b59bf695_7aba9d06",
       "range": {
         "startLine": 188,
         "startChar": 4,
