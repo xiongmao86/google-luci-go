@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5c3c3f_9ceb40be",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-28T07:26:27Z",
+      "side": 1,
+      "message": "Updated. \nYes, for the UI part not using `repeated` field is fine.",
+      "parentUuid": "015680c3_eef25f4b",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "0413dd94ce7984542d12830cab103e2425d303d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "684fe31c_bb16f643",
