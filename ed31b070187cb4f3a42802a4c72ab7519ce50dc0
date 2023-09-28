@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c488a4_119ff753",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-28T05:42:15Z",
+      "side": 1,
+      "message": "Nits: from https://chromium.googlesource.com/infra/luci/luci-go/+/879ab1855379/common/errors/multierror.go#168, I don\u0027t think we need to check for `len(errs) \u003e 0` here, just `return errors.Append(errs...)`",
+      "revId": "ed31b070187cb4f3a42802a4c72ab7519ce50dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00d27fa_eaefcb79",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-28T05:42:15Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "ed31b070187cb4f3a42802a4c72ab7519ce50dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
