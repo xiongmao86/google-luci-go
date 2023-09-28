@@ -34,6 +34,7 @@ import {
   CulpritActionType,
   CulpritInactionReason,
   SuspectVerificationDetails,
+  TestSuspectVerificationDetails,
 } from '@/common/services/luci_bisection';
 
 interface CulpritsTableProps {
@@ -49,7 +50,7 @@ interface CulpritActionTableCellProps {
 }
 
 interface VerificationDetailsTableProps {
-  details: SuspectVerificationDetails;
+  details: SuspectVerificationDetails | TestSuspectVerificationDetails;
 }
 
 const CULPRIT_ACTION_DESCRIPTIONS: Record<CulpritActionType, string> = {
@@ -146,12 +147,12 @@ export const VerificationDetailsTable = ({
   }
   let culpritRerunBuildLink = EMPTY_LINK;
   if (details.suspectRerun) {
-    culpritRerunBuildLink = linkToBuild(details.suspectRerun.bbid);
+    culpritRerunBuildLink = linkToBuild(String(details.suspectRerun.bbid));
   }
 
   let parentRerunBuildLink = EMPTY_LINK;
   if (details.parentRerun) {
-    parentRerunBuildLink = linkToBuild(details.parentRerun.bbid);
+    parentRerunBuildLink = linkToBuild(String(details.parentRerun.bbid));
   }
 
   return (
@@ -168,7 +169,7 @@ export const VerificationDetailsTable = ({
                 underline="always"
               >
                 {displayRerunStatus(
-                  details.suspectRerun.rerunResult.rerunStatus,
+                  details.suspectRerun.rerunResult?.rerunStatus,
                 )}
               </Link>
             )}
@@ -185,7 +186,7 @@ export const VerificationDetailsTable = ({
                 underline="always"
               >
                 {displayRerunStatus(
-                  details.parentRerun.rerunResult.rerunStatus,
+                  details.parentRerun.rerunResult?.rerunStatus,
                 )}
               </Link>
             )}

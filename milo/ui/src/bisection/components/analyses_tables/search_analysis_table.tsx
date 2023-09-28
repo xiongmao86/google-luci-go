@@ -43,6 +43,7 @@ export const SearchAnalysisTable = ({ bbid }: Props) => {
     data: response,
     error,
   } = usePrpcQuery({
+    insecure: true,
     host: SETTINGS.luciBisection.host,
     Service: LUCIBisectionService,
     method: 'queryAnalysis',

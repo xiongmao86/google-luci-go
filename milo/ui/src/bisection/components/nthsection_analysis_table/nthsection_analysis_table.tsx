@@ -31,12 +31,13 @@ import { getFormattedTimestamp } from '@/bisection/tools/timestamp_formatters';
 import {
   NthSectionAnalysisResult,
   SingleRerun,
+  TestNthSectionAnalysisResult,
 } from '@/common/services/luci_bisection';
 
 import { NthSectionAnalysisTableRow } from './nthsection_analysis_table_row/nthsection_analysis_table_row';
 
 interface NthSectionAnalysisTableProps {
-  result?: NthSectionAnalysisResult | null;
+  result?: NthSectionAnalysisResult | TestNthSectionAnalysisResult | null;
 }
 
 interface RerunProps {
@@ -69,18 +70,19 @@ export const NthSectionAnalysisTable = ({
 };
 
 interface NthSectionAnalysisDetailProps {
-  result: NthSectionAnalysisResult;
+  result: NthSectionAnalysisResult | TestNthSectionAnalysisResult;
 }
 
 export const NthSectionAnalysisDetail = ({
   result,
 }: NthSectionAnalysisDetailProps) => {
   const commitLink = EMPTY_LINK;
-  if (result?.suspect) {
-    commitLink.url = result.suspect.reviewUrl;
-    commitLink.linkText = getCommitShortHash(result.suspect.gitilesCommit.id);
-    if (result.suspect.reviewTitle) {
-      commitLink.linkText += `: ${result.suspect.reviewTitle}`;
+  const suspect = result.suspect;
+  if (suspect) {
+    commitLink.url = suspect.reviewUrl;
+    commitLink.linkText = getCommitShortHash(suspect.commit.id);
+    if (suspect.reviewTitle) {
+      commitLink.linkText += `: ${suspect.reviewTitle}`;
     }
   }
   return (
@@ -150,7 +152,7 @@ export const NthSectionAnalysisRerunsTable = ({ reruns }: RerunProps) => {
         <TableBody>
           {/* TODO (nqmtuan): Show the "anchors" (last passed, first failed, number of commits in between etc) */}
           {reruns.map((rerun) => (
-            <NthSectionAnalysisTableRow key={rerun.commit.id} rerun={rerun} />
+            <NthSectionAnalysisTableRow key={rerun.bbid} rerun={rerun} />
           ))}
         </TableBody>
       </Table>
