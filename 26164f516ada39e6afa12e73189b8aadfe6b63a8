@@ -34,6 +34,87 @@
       "parentUuid": "926e75c0_3dc2c752",
       "revId": "26164f516ada39e6afa12e73189b8aadfe6b63a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637edca1_79a58979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-28T16:18:34Z",
+      "side": 1,
+      "message": "I\u0027ll mark this active as otherwise I (maybe you as well) won\u0027t get email notification.",
+      "revId": "26164f516ada39e6afa12e73189b8aadfe6b63a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "103dca05_0d9ae9b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-28T16:18:34Z",
+      "side": 1,
+      "message": "Resolving eid to id relies on an [index-like entity](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/model.go;l\u003d89-98;drc\u003d2540ee83d498b6267e2529d09ba7c75b1f34054a) as we don\u0027t index on eid field for CL entity. Therefore, `clMap` entity must present in order for `eid.Load` to work correctly. You can use [this function](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/model.go;l\u003d158-191;drc\u003d2540ee83d498b6267e2529d09ba7c75b1f34054a) to create the index entity first and then modifies the CL.",
+      "parentUuid": "7069a018_012338d1",
+      "revId": "26164f516ada39e6afa12e73189b8aadfe6b63a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ce90f5_97391e6d",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-28T16:18:34Z",
+      "side": 1,
+      "message": "In go, we normally prefer switch to if..else. i.e. here you can do\n```\nswitch {\ncase err !\u003d nil:\n return nil, err\ncase cl \u003d\u003d nil:\n  return nil, appstatus.Errorf(codes.NotFound, \"change %s not found\", eid)\n}\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "26164f516ada39e6afa12e73189b8aadfe6b63a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec13a904_7cef6417",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-09-28T16:18:34Z",
+      "side": 1,
+      "message": "here seems to be a good opportunity to use parallel and probably two layer of parallelism as a CL may have large number of deps. for example.\n\n```\neg, ectx :\u003d errgroup.WithContext(ctx)\neg.TryLimit(8)\ninfos :\u003d make([]*apiv0pb.GetCLRunInfoResponse_DepChangeInfo, len(cl.Snapshot.Deps))\nfor i, dep :\u003d range cl.Snapshot.Deps {\n  i, dep :\u003d i, dep // see https://go.dev/blog/loopvar-preview for why this is needed before Go 1.22\n  eg.Go(func() error {\n    var wg sync.WaitGroup // or you can use errgroup here as well\n    wg.Add(2)\n    go func() {\n      defer wg.Done()\n      // load runs\n    }()\n    go func() {\n      defer wg.Done()\n      // load cls\n    }()\n    wg.Wait()\n    infos[i] \u003d // construct depChangeInfo\n  })\n}\n\nif err :\u003d eg.Wait(); err !\u003d nil {\n  return nil, appstatus.Errorf(codes.Internal, \"%s\", err)\n}\nreturn infos, nil\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 3
+      },
+      "revId": "26164f516ada39e6afa12e73189b8aadfe6b63a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
