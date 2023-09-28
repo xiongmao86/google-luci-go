@@ -118,6 +118,30 @@
       },
       "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c1bd81_fea12f97",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-09-28T21:18:51Z",
+      "side": 1,
+      "message": "SGTM. Left it in and changed it to `if bbagentCtx.TaskId \u003d\u003d \"\" {`",
+      "parentUuid": "158e18fb_5d72d14f",
+      "range": {
+        "startLine": 604,
+        "startChar": 1,
+        "endLine": 604,
+        "endChar": 23
+      },
+      "revId": "5c8acf5c23682ff7eeca999f31b12b94c74f1f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
