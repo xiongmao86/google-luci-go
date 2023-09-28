@@ -19,12 +19,17 @@ import (
 
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/acls"
+	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -67,6 +72,54 @@ func TestGetCLRunInfo(t *testing.T) {
 			}
 			_, err := gis.GetCLRunInfo(ctx, &apiv0pb.GetCLRunInfoRequest{GerritChange: invalidGc})
 			So(grpcutil.Code(err), ShouldEqual, codes.InvalidArgument)
+		})
+
+		// Add example data for tests below.
+
+		createCL := func(id common.CLID, host, owner string, number, patchset int, deps []*changelist.Dep) *changelist.CL {
+			return &changelist.CL{
+				ID:         id,
+				ExternalID: changelist.MustGobID(host, int64(number)),
+				Snapshot: &changelist.Snapshot{
+					Kind: &changelist.Snapshot_Gerrit{
+						Gerrit: &changelist.Gerrit{
+							Host: host,
+							Info: &gerritpb.ChangeInfo{
+								Owner: &gerritpb.AccountInfo{
+									Email: owner,
+								},
+								Number: int64(number),
+							},
+						},
+					},
+					Patchset: int32(patchset),
+					Deps:     deps,
+				},
+			}
+		}
+
+		// putDepCLs puts a GerritChange and its depCLs in datastore.
+		putDepCLs := func(gc *apiv0pb.GerritChange, depCLs []*changelist.CL) {
+			// Add deps.
+			var deps []*changelist.Dep
+			for _, dep := range depCLs {
+				So(datastore.Put(ctx, dep), ShouldBeNil)
+				deps = append(deps, &changelist.Dep{Clid: int64(dep.ID)})
+			}
+
+			// Add the CL itself.
+			So(datastore.Put(ctx, createCL(
+				1, gc.GetHost(), "owner", int(gc.GetChange()), int(gc.GetPatchset()), deps),
+			), ShouldBeNil)
+		}
+
+		Convey("w/ valid Gerrit Change and deps", func() {
+			putDepCLs(gc, []*changelist.CL{
+				createCL(2, "h-review.example.com", "alice", 2, 2, nil),
+				createCL(3, "i-review.example.com", "bob", 3, 3, nil),
+			})
+			_, err := gis.GetCLRunInfo(ctx, &apiv0pb.GetCLRunInfoRequest{GerritChange: gc})
+			So(grpcutil.Code(err), ShouldEqual, codes.NotFound)
 		})
 
 		// TODO(crbug.com/1486976): Create more tests as implementation progresses.
