@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079913b8_aae02e2f",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-29T03:33:46Z",
+      "side": 1,
+      "message": "Is there a reason that you choose to get the `sheriff_rotations` in this query, instead of in `ReadBuildInfo` (which is called to get information for creating test failure analysis model)?",
+      "revId": "287ad426d941d8903a962ba535605f6d423b3a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
