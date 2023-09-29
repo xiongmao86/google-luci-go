@@ -131,7 +131,7 @@ function createMockAnalysis(): Analysis {
       },
       reruns: [],
       suspect: {
-        gitilesCommit: {
+        commit: {
           host: 'testHost',
           project: 'testProject',
           ref: 'test/ref/dev',
