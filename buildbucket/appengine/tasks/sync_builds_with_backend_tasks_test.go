@@ -23,6 +23,7 @@ import (
 
 	"github.com/golang/mock/gomock"
 
+	"google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -55,29 +56,41 @@ const (
 
 // fakeFetchTasksResponse mocks the FetchTasks RPC.
 func fakeFetchTasksResponse(ctx context.Context, taskReq *pb.FetchTasksRequest, opts ...grpc.CallOption) (*pb.FetchTasksResponse, error) {
-	tasks := make([]*pb.Task, 0, len(taskReq.TaskIds))
+	responses := make([]*pb.FetchTasksResponse_Response, 0, len(taskReq.TaskIds))
 	for _, tID := range taskReq.TaskIds {
-		status := pb.Status_STARTED
+		responseStatus := pb.Status_STARTED
 		updateID := newUpdateID
 		switch {
 		case strings.HasSuffix(tID.Id, "all_fail"):
 			return nil, errors.Reason("idk, wanted to fail i guess :/").Err()
 		case strings.HasSuffix(tID.Id, "fail_me"):
+			responses = append(responses, &pb.FetchTasksResponse_Response{
+				Response: &pb.FetchTasksResponse_Response_Error{
+					Error: &status.Status{
+						Code:    500,
+						Message: fmt.Sprintf("could not find task for taskId: %s", tID.Id),
+					},
+				},
+			})
 			continue
 		case strings.HasSuffix(tID.Id, "ended"):
-			status = pb.Status_SUCCESS
+			responseStatus = pb.Status_SUCCESS
 		case strings.HasSuffix(tID.Id, "stale"):
 			updateID = staleUpdateID
 		case strings.HasSuffix(tID.Id, "unchanged"):
 			updateID = defaultUpdateID
 		}
-		tasks = append(tasks, &pb.Task{
-			Id:       tID,
-			Status:   status,
-			UpdateId: int64(updateID),
+		responses = append(responses, &pb.FetchTasksResponse_Response{
+			Response: &pb.FetchTasksResponse_Response_Task{
+				Task: &pb.Task{
+					Id:       tID,
+					Status:   responseStatus,
+					UpdateId: int64(updateID),
+				},
+			},
 		})
 	}
-	return &pb.FetchTasksResponse{Tasks: tasks}, nil
+	return &pb.FetchTasksResponse{Responses: responses}, nil
 }
 
 func prepEntities(ctx context.Context, bID int64, status pb.Status, tIDSuffix string, updateTime time.Time) *datastore.Key {
