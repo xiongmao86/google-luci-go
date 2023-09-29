@@ -114,7 +114,10 @@ interface CulpritsTableCellProps {
   status: AnalysisStatus;
 }
 
-const CulpritsTableCell = ({ culprits, status }: CulpritsTableCellProps) => {
+export const CulpritsTableCell = ({
+  culprits,
+  status,
+}: CulpritsTableCellProps) => {
   if (culprits == null || culprits.length == 0) {
     return (
       <TableCell>
@@ -127,9 +130,15 @@ const CulpritsTableCell = ({ culprits, status }: CulpritsTableCellProps) => {
 
   return (
     <TableCell>
-      {culprits.map((culprit) => (
-        <CulpritSpan culprit={culprit} key={culprit.reviewUrl}></CulpritSpan>
-      ))}
+      {culprits.map(
+        (culprit) =>
+          culprit && (
+            <CulpritSpan
+              culprit={culprit}
+              key={culprit.reviewUrl}
+            ></CulpritSpan>
+          ),
+      )}
     </TableCell>
   );
 };

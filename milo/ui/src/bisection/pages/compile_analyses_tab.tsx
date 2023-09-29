@@ -22,7 +22,7 @@ import { ListAnalysesTable } from '@/bisection/components/analyses_tables/list_a
 import { SearchAnalysisTable } from '@/bisection/components/analyses_tables/search_analysis_table';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 
-export const FailureAnalysesPage = () => {
+export const CompileAnalysesTab = () => {
   const [bbid, setBbid] = useState<string>('');
   const [isValidBbid, setIsValidBbid] = useState<boolean>(true);
   const [bbidToSearch, setBbidToSearch] = useState<string>('');
@@ -103,7 +103,7 @@ export const FailureAnalysesPage = () => {
 
 export const element = (
   // See the documentation for `<LoginPage />` for why we handle error this way.
-  <RecoverableErrorBoundary key="failure-analyses">
-    <FailureAnalysesPage />
+  <RecoverableErrorBoundary key="compile-failure-analyses">
+    <CompileAnalysesTab />
   </RecoverableErrorBoundary>
 );
