@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "182e2264_a6b6a031",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-29T03:30:01Z",
+      "side": 1,
+      "message": "keep it as endTime :\u003d now?\n\nWhat if `taskResult.CompletedTs` and `taskResult.AbandonedTs` are both empty?",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 23
+      },
+      "revId": "88686bfc86f1d30eb52ee5e5cac4882c94e2e5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660107ea_1fda2441",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-29T03:30:01Z",
+      "side": 1,
+      "message": "Is `taskResult.StartedTs` guaranteed to be set?",
+      "range": {
+        "startLine": 466,
+        "startChar": 103,
+        "endLine": 466,
+        "endChar": 132
+      },
+      "revId": "88686bfc86f1d30eb52ee5e5cac4882c94e2e5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
