@@ -34,7 +34,7 @@ func (m *MockSwarmingClient) EXPECT() *MockSwarmingClientMockRecorder {
 	return m.recorder
 }
 
-// CancelTask mocks base method.
+// CancelTask mocks base method. ha.
 func (m *MockSwarmingClient) CancelTask(ctx context.Context, taskID string, req *swarming.SwarmingRpcsTaskCancelRequest) (*swarming.SwarmingRpcsCancelResponse, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "CancelTask", ctx, taskID, req)
