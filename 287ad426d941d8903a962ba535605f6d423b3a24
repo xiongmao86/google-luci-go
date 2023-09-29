@@ -34,6 +34,24 @@
       "parentUuid": "079913b8_aae02e2f",
       "revId": "287ad426d941d8903a962ba535605f6d423b3a24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2ccef7_e1015917",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-29T03:56:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "84705a92_db929c65",
+      "revId": "287ad426d941d8903a962ba535605f6d423b3a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
