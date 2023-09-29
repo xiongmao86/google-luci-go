@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb08482_4984ba74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-09-29T03:00:10Z",
+      "side": 1,
+      "message": "lgtm.\n\nAlso add Bryan since he is familiar with the differences between v1 and v2 APIs.",
+      "revId": "cbfe656f2e3ecf2a369a20386fcaf724ac537ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
