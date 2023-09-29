@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a5be47_438ae3a6",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-09-29T18:50:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "182e2264_a6b6a031",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 23
+      },
+      "revId": "88686bfc86f1d30eb52ee5e5cac4882c94e2e5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "660107ea_1fda2441",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-29T03:30:01Z",
       "side": 1,
       "message": "Is `taskResult.StartedTs` guaranteed to be set?",
+      "range": {
+        "startLine": 466,
+        "startChar": 103,
+        "endLine": 466,
+        "endChar": 132
+      },
+      "revId": "88686bfc86f1d30eb52ee5e5cac4882c94e2e5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e20093_a6c6c5b9",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-09-29T18:50:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660107ea_1fda2441",
       "range": {
         "startLine": 466,
         "startChar": 103,
