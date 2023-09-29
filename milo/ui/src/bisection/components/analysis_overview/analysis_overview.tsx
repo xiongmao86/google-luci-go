@@ -30,7 +30,10 @@ import {
   linkToCommitRange,
 } from '@/bisection/tools/link_constructors';
 import { getFormattedTimestamp } from '@/bisection/tools/timestamp_formatters';
-import { Analysis } from '@/common/services/luci_bisection';
+import {
+  Analysis,
+  NthSectionAnalysisResult,
+} from '@/common/services/luci_bisection';
 
 interface Props {
   analysis: Analysis;
@@ -44,31 +47,30 @@ function getSuspectRange(analysis: Analysis): ExternalLink[] {
     });
     return culpritLinks;
   }
-
-  if (analysis.nthSectionResult) {
-    const result = analysis.nthSectionResult;
-
-    if (result.suspect) {
-      return [linkToCommit(result.suspect.gitilesCommit)];
-    }
-
-    if (
-      result.remainingNthSectionRange &&
-      result.remainingNthSectionRange.lastPassed &&
-      result.remainingNthSectionRange.firstFailed
-    ) {
-      return [
-        linkToCommitRange(
-          result.remainingNthSectionRange.lastPassed,
-          result.remainingNthSectionRange.firstFailed,
-        ),
-      ];
-    }
-  }
-
-  return [];
+  const link = nthsectionSuspectRange(analysis.nthSectionResult);
+  return link ? [link] : [];
 }
-
+export function nthsectionSuspectRange(
+  result: NthSectionAnalysisResult | undefined,
+): ExternalLink | null {
+  if (!result) {
+    return null;
+  }
+  if (result.suspect) {
+    return linkToCommit(result.suspect.commit);
+  }
+  if (
+    result.remainingNthSectionRange &&
+    result.remainingNthSectionRange.lastPassed &&
+    result.remainingNthSectionRange.firstFailed
+  ) {
+    return linkToCommitRange(
+      result.remainingNthSectionRange.lastPassed,
+      result.remainingNthSectionRange.firstFailed,
+    );
+  }
+  return null;
+}
 function getBugLinks(analysis: Analysis): ExternalLink[] {
   const bugLinks: ExternalLink[] = [];
 

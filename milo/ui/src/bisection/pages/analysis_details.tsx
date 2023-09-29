@@ -39,7 +39,7 @@ interface TabPanelProps {
   value: string;
 }
 
-function TabPanel(props: TabPanelProps) {
+export function TabPanel(props: TabPanelProps) {
   const { children, value, name } = props;
 
   return (

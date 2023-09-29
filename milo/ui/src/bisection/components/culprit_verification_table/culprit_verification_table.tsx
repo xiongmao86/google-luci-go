@@ -22,42 +22,50 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 
-import { Analysis, Suspect } from '@/common/services/luci_bisection';
+import {
+  Analysis,
+  Suspect,
+  TestAnalysis,
+} from '@/common/services/luci_bisection';
 
 import { CulpritVerificationTableRow } from './culprit_verification_table_row/culprit_verification_table_row';
 
 interface Props {
-  result?: Analysis;
+  result?: Analysis | TestAnalysis;
 }
 
 function getRows(suspects: Suspect[]) {
   return suspects.map((suspect) => (
-    <CulpritVerificationTableRow
-      key={suspect.gitilesCommit.id}
-      suspect={suspect}
-    />
+    <CulpritVerificationTableRow key={suspect.commit.id} suspect={suspect} />
   ));
 }
 
-function getSuspects(result: Analysis | undefined): Suspect[] {
-  const heuristicSuspects = result?.heuristicResult?.suspects ?? [];
-  const suspects = heuristicSuspects.map((s) => ({
-    gitilesCommit: s.gitilesCommit,
-    reviewUrl: s.reviewUrl,
-    reviewTitle: s.reviewTitle,
-    verificationDetails: s.verificationDetails,
-    type: 'Heuristic',
-  }));
-  if (result?.nthSectionResult?.suspect) {
-    const s = result.nthSectionResult.suspect;
-    suspects.push({
-      gitilesCommit: s.gitilesCommit,
+function getSuspects(result: Analysis | TestAnalysis | undefined): Suspect[] {
+  if (!result) {
+    return [];
+  }
+  let suspects: Suspect[] = [];
+  if ('heuristicResult' in result) {
+    const heuristicSuspects = result?.heuristicResult?.suspects ?? [];
+    suspects = heuristicSuspects.map((s) => ({
+      commit: s.gitilesCommit,
       reviewUrl: s.reviewUrl,
       reviewTitle: s.reviewTitle,
       verificationDetails: s.verificationDetails,
-      type: 'NthSection',
-    });
+      type: 'Heuristic',
+    }));
   }
+  if (!result?.nthSectionResult?.suspect) {
+    return suspects;
+  }
+  const s = result.nthSectionResult.suspect;
+  suspects.push({
+    commit: s.commit,
+    reviewUrl: s.reviewUrl,
+    reviewTitle: s.reviewTitle,
+    verificationDetails: s.verificationDetails,
+    type: 'NthSection',
+  });
   return suspects;
 }
 
