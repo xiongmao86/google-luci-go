@@ -16,6 +16,46 @@
       "message": "PTAL. It will probably be easier to ignore the previous version of this code and read the new one from scratch...\n\nAlso still need to write tests for GetMany.",
       "revId": "68e25406bc2b4bd06adae24d3048a0701e771ad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ead332_1c1c7521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-29T18:41:00Z",
+      "side": 1,
+      "message": "LGTM! Had one optional comment!",
+      "revId": "68e25406bc2b4bd06adae24d3048a0701e771ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4bffcf1_daf51c95",
+        "filename": "swarming/client/swarming/get.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-09-29T18:41:00Z",
+      "side": 1,
+      "message": "Nit: This may be a matter of taste but I found the naming scheme `pending` a tad confusing to read bc I assumed that this was for storing taskIds where `state\u003dPENDING` but we could also be waiting for `state\u003dRunning`. \n\nImo, `awaitingIDs` could be a better name bc we are still \"waiting\" for those tasks to complete.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 12
+      },
+      "revId": "68e25406bc2b4bd06adae24d3048a0701e771ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
