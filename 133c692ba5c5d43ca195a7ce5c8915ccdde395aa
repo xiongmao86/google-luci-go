@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890d7a3a_b3b48960",
+        "filename": "bisection/testfailuredetection/rank.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-09-29T01:10:37Z",
+      "side": 1,
+      "message": "nits: you can compare `di` and `dj` with `di.After(dj)`.",
+      "revId": "133c692ba5c5d43ca195a7ce5c8915ccdde395aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
