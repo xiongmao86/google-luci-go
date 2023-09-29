@@ -16,6 +16,24 @@
       "message": "Is there a reason that you choose to get the `sheriff_rotations` in this query, instead of in `ReadBuildInfo` (which is called to get information for creating test failure analysis model)?",
       "revId": "287ad426d941d8903a962ba535605f6d423b3a24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84705a92_db929c65",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T03:55:30Z",
+      "side": 1,
+      "message": "Yes, I thought about getting it from `ReadBuildInfo` too, but I decided to get it here.\n\nThe main reason is that sheriff_rotations can be considered an important piece of information to determine the priority of an analysis. If a builder is watched by sheriffs, it is probably more important than an FYI build.\n\nHaving the sheriff_rotations information in the group allows us to do that. The exact process of how to prioritise the analyses (i.e. how to \"combine\" it with recency and redundancy score) needs to be discussed though.",
+      "parentUuid": "079913b8_aae02e2f",
+      "revId": "287ad426d941d8903a962ba535605f6d423b3a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
