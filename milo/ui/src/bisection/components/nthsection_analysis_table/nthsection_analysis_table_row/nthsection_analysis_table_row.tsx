@@ -28,9 +28,9 @@ interface Props {
 }
 
 export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
-  const { startTime, endTime, bbid, rerunResult, commit, index, type } = rerun;
+  const { startTime, endTime, bbid, commit, index, type } = rerun;
 
-  const buildLink = linkToBuild(bbid);
+  const buildLink = linkToBuild(String(bbid));
   const commitLink = linkToCommit(commit);
   return (
     <>
@@ -48,7 +48,9 @@ export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
           </Link>
         </TableCell>
         <TableCell>
-          <RerunStatusInfo status={rerunResult.rerunStatus}></RerunStatusInfo>
+          <RerunStatusInfo
+            status={rerun.rerunResult.rerunStatus}
+          ></RerunStatusInfo>
         </TableCell>
         <TableCell>
           <Link
