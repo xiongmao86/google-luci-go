@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf9f2d9_3d87981f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "I haven\u0027t looked carefully at it yet. Will continue next week.",
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9e8d9d_7a42b677",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "Is configured \u003d\u003d activated in this case, because you checked for activatedPolicyIDs in line 340?",
+      "range": {
+        "startLine": 336,
+        "startChar": 27,
+        "endLine": 336,
+        "endChar": 37
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecd1691_61d0d0b9",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "I am a bit confused. Is it a description, or the first comment (which is below the description)? I think they are different concept?",
+      "range": {
+        "startLine": 380,
+        "startChar": 35,
+        "endLine": 380,
+        "endChar": 68
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca1897e_dfd2acda",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "Nits: of",
+      "range": {
+        "startLine": 381,
+        "startChar": 24,
+        "endLine": 381,
+        "endChar": 26
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deccad97_7ef1134f",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "Curious: Why 10 * 1000, but not 10000?",
+      "range": {
+        "startLine": 28,
+        "startChar": 31,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d5fae7_fddae2ef",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "Just curious: why number 2?",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ea755f_2dfbc653",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "Perhaps we want to record b.Len() here too?",
+      "range": {
+        "startLine": 52,
+        "startChar": 59,
+        "endLine": 52,
+        "endChar": 74
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f75af8_2060a27c",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "Nits: Perhaps put b.Len() here would be useful",
+      "range": {
+        "startLine": 109,
+        "startChar": 79,
+        "endLine": 109,
+        "endChar": 85
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dbb803d_c4856fd5",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "Nits: initializes",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1448b2_f2b1eca6",
+        "filename": "analysis/internal/bugs/policy/urls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "Do you mean the LUCI Analysis UI?",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80548013_9f16432e",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "I didn\u0027t check PolicyActivationsNotified, but just to double check if you want to loop over the index, not the content? I meant should it be\n```\nfor _, policyID :\u003d range response.PolicyActivationsNotified {\n...\n}\n```",
+      "range": {
+        "startLine": 1256,
+        "startChar": 6,
+        "endLine": 1256,
+        "endChar": 14
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a0dd70_66485b50",
+        "filename": "analysis/internal/config/placeholder_projectconfig_creator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-09-29T07:04:14Z",
+      "side": 1,
+      "message": "Does an average user know what is a policy ID? Do you think we should make it a link?",
+      "range": {
+        "startLine": 220,
+        "startChar": 21,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
