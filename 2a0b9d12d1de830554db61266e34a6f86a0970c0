@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e73ffb3_35073e31",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-29T07:51:18Z",
+      "side": 1,
+      "message": "No, only the policies in policiesByDescendingPriority are returned (those in the project configuration).",
+      "parentUuid": "fb9e8d9d_7a42b677",
+      "range": {
+        "startLine": 336,
+        "startChar": 27,
+        "endLine": 336,
+        "endChar": 37
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cecd1691_61d0d0b9",
         "filename": "analysis/internal/bugs/policy/applyer.go",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-29T07:04:14Z",
       "side": 1,
       "message": "I am a bit confused. Is it a description, or the first comment (which is below the description)? I think they are different concept?",
+      "range": {
+        "startLine": 380,
+        "startChar": 35,
+        "endLine": 380,
+        "endChar": 68
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a4b062_d719f061",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-29T07:51:18Z",
+      "side": 1,
+      "message": "Description. In Buganizer this is the same concept, but in monorail it is not. I will fix up the comment to be more precise, thanks.",
+      "parentUuid": "cecd1691_61d0d0b9",
       "range": {
         "startLine": 380,
         "startChar": 35,
@@ -100,6 +148,30 @@
       "writtenOn": "2023-09-29T07:04:14Z",
       "side": 1,
       "message": "Curious: Why 10 * 1000, but not 10000?",
+      "range": {
+        "startLine": 28,
+        "startChar": 31,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce5b435_704a95cf",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-29T07:51:18Z",
+      "side": 1,
+      "message": "Readability was the motivation. Once there are too many repetitions of a character (\u00270\u0027), it is hard to count with your eye how many there are...",
+      "parentUuid": "deccad97_7ef1134f",
       "range": {
         "startLine": 28,
         "startChar": 31,
@@ -250,6 +322,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "997fe7cb_9893b042",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-29T07:51:18Z",
+      "side": 1,
+      "message": "PolicyActivationsNotified is a map, not a slice, with the keys being the policy IDs.",
+      "parentUuid": "80548013_9f16432e",
+      "range": {
+        "startLine": 1256,
+        "startChar": 6,
+        "endLine": 1256,
+        "endChar": 14
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02a0dd70_66485b50",
         "filename": "analysis/internal/config/placeholder_projectconfig_creator.go",
         "patchSetId": 2
@@ -261,6 +357,30 @@
       "writtenOn": "2023-09-29T07:04:14Z",
       "side": 1,
       "message": "Does an average user know what is a policy ID? Do you think we should make it a link?",
+      "range": {
+        "startLine": 220,
+        "startChar": 21,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4172c9_41007dae",
+        "filename": "analysis/internal/config/placeholder_projectconfig_creator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-29T07:51:18Z",
+      "side": 1,
+      "message": "This is test data only, I include the policy ID so that we can verify the comment is the right one.",
+      "parentUuid": "02a0dd70_66485b50",
       "range": {
         "startLine": 220,
         "startChar": 21,
