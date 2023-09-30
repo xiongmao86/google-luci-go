@@ -882,7 +882,7 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 
 		Convey("Noops", func() {
 			Convey("OnRunsFinished on not tracked Run", func() {
-				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, common.RunIDs{run1finished.ID})
+				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, common.RunIDs{run1finished.ID}, []run.Status{run.Status_SUCCEEDED})
 				So(err, ShouldBeNil)
 				So(sideEffect, ShouldBeNil)
 				// although s2 is cloned, it must be exact same as s1.
@@ -979,7 +979,7 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 
 			Convey("deletes from Components", func() {
 				pb1 := backupPB(s1)
-				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, common.MakeRunIDs(ct.lProject+"/101-aaa"))
+				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, common.MakeRunIDs(ct.lProject+"/101-aaa"), []run.Status{run.Status_CANCELLED})
 				So(err, ShouldBeNil)
 				So(pb1, ShouldResembleProto, s1.PB)
 				So(sideEffect, ShouldBeNil)
@@ -1002,7 +1002,7 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 			})
 
 			Convey("deletes from CreatedPruns", func() {
-				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, common.MakeRunIDs(ct.lProject+"/789-efg"))
+				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, common.MakeRunIDs(ct.lProject+"/789-efg"), []run.Status{run.Status_CANCELLED})
 				So(err, ShouldBeNil)
 				So(pb1, ShouldResembleProto, s1.PB)
 				So(sideEffect, ShouldBeNil)
@@ -1020,7 +1020,7 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, common.MakeRunIDs(
 					ct.lProject+"/101-aaa",
 					ct.lProject+"/789-efg",
-				))
+				), []run.Status{run.Status_SUCCEEDED})
 				So(err, ShouldBeNil)
 				So(pb1, ShouldResembleProto, s1.PB)
 				So(sideEffect, ShouldBeNil)

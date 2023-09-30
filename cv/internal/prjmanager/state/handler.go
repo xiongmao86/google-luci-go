@@ -37,6 +37,7 @@ import (
 	"go.chromium.org/luci/cv/internal/prjmanager/cltriggerer"
 	"go.chromium.org/luci/cv/internal/prjmanager/itriager"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tracing"
 )
 
@@ -217,7 +218,7 @@ func (h *Handler) OnRunsCreated(ctx context.Context, s *State, created common.Ru
 }
 
 // OnRunsFinished updates state after Runs were finished.
-func (h *Handler) OnRunsFinished(ctx context.Context, s *State, finished common.RunIDs) (_ *State, __ SideEffect, err error) {
+func (h *Handler) OnRunsFinished(ctx context.Context, s *State, finished common.RunIDs, statuses []run.Status) (_ *State, __ SideEffect, err error) {
 	s.ensureNotYetCloned()
 
 	_, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/prjmanager/impl/state/OnRunsFinished")
