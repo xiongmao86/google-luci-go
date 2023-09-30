@@ -40,6 +40,7 @@ import (
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/prjmanager/state"
 	"go.chromium.org/luci/cv/internal/prjmanager/triager"
+	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/runcreator"
 	"go.chromium.org/luci/cv/internal/tracing"
 )
@@ -296,9 +297,9 @@ type triageResult struct {
 		runs   common.RunIDs
 	}
 	runsFinished struct {
-		// events and runs are in random order.
-		events eventbox.Events
-		runs   common.RunIDs
+		events   eventbox.Events
+		runs     common.RunIDs
+		statuses []run.Status
 	}
 	purgesCompleted struct {
 		events eventbox.Events
@@ -338,6 +339,7 @@ func (tr *triageResult) triage(ctx context.Context, item eventbox.Event) {
 	case *prjpb.Event_RunFinished:
 		tr.runsFinished.events = append(tr.runsFinished.events, item)
 		tr.runsFinished.runs = append(tr.runsFinished.runs, common.RunID(v.RunFinished.GetRunId()))
+		tr.runsFinished.statuses = append(tr.runsFinished.statuses, v.RunFinished.GetStatus())
 	case *prjpb.Event_PurgeCompleted:
 		tr.purgesCompleted.events = append(tr.purgesCompleted.events, item)
 		tr.purgesCompleted.purges = append(tr.purgesCompleted.purges, v.PurgeCompleted)
@@ -429,7 +431,7 @@ func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.
 	}
 
 	if len(tr.runsFinished.runs) > 0 {
-		if s, se, err = proc.handler.OnRunsFinished(ctx, s, tr.runsFinished.runs); err != nil {
+		if s, se, err = proc.handler.OnRunsFinished(ctx, s, tr.runsFinished.runs, tr.runsFinished.statuses); err != nil {
 			return nil, err
 		}
 		ret = append(ret, eventbox.Transition{
