@@ -169,6 +169,24 @@
       "parentUuid": "3d481eb8_e482f131",
       "revId": "0dea686282f6e345d922f45b7f5cccbb857cbf04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c90de26_9fd9291d",
+        "filename": "buildbucket/appengine/internal/clients/swarming.mock.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-10-02T15:48:31Z",
+      "side": 1,
+      "message": "Yes, I copied the first 13 lines from another file to add the Copyright. However, now I cannot reproduce the Copyright presubmit error so I reverted back my changes. I tried multiple times to upload files without Copyright and did not get any presubmit error...",
+      "parentUuid": "b7286beb_1507c9c2",
+      "revId": "0dea686282f6e345d922f45b7f5cccbb857cbf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
