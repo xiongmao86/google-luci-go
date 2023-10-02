@@ -39,6 +39,29 @@
       },
       "revId": "9f6f2b82bf76230d5a775a327b9a1b61a1d5c082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e29c8f_087ffee4",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-02T14:40:36Z",
+      "side": 1,
+      "message": "Any reason on why not use a bool? Will `ShadowInput` add more fields in the future?",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 32
+      },
+      "revId": "9f6f2b82bf76230d5a775a327b9a1b61a1d5c082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
