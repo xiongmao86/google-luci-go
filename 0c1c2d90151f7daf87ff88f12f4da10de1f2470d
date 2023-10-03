@@ -16,6 +16,70 @@
       "message": "ptal",
       "revId": "0c1c2d90151f7daf87ff88f12f4da10de1f2470d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2baa6f5_effc497f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T18:32:24Z",
+      "side": 1,
+      "message": "oops. missed this",
+      "parentUuid": "2b20192b_210424d1",
+      "revId": "0c1c2d90151f7daf87ff88f12f4da10de1f2470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e8e244_a041afd8",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T18:32:24Z",
+      "side": 1,
+      "message": "This could cause race condition as two goroutine may compete modifying the same error or even worse(for example, the first goroutine assign a non-nil error to this variable and the second goroutine change it to nil. So we are swallowing the error here). One way to solve this is to use [multiErr](https://pkg.go.dev/go.chromium.org/luci/common/errors#MultiError) and lock. For example\n\n```\nvar errs errors.MultiError\nvar errsMu sync.Mu\n\ngo func() {\n  // ...\n  errsMu.Lock()\n  errs.MaybeAdd(err)\n  errsMu.UnLock()\n}()\n\ngo func() {\n  // ...\n  \n  if err !\u003d nil {\n    errsMu.Lock()\n    errs \u003d append(errs.err)\n    errsMu.UnLock()\n  }\n}()\n\nif err :\u003d errs.AsErr(); err !\u003d nil {\n  return err\n}\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "0c1c2d90151f7daf87ff88f12f4da10de1f2470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d44b62_75ed6a28",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T18:32:24Z",
+      "side": 1,
+      "message": "nit-nit: this seems like something to be checked after L123.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "0c1c2d90151f7daf87ff88f12f4da10de1f2470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
