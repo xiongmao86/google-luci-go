@@ -33,6 +33,24 @@
       "message": "Thanks for updating it. \n\nbtw, there are some tests failures.",
       "revId": "d2929c4df028cc8ab8bc90a49a3000d3e421f0d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10860716_5c974e4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T23:19:54Z",
+      "side": 1,
+      "message": "forget to regen lucicfg. fixed.",
+      "parentUuid": "cdcc0cce_bfd8067d",
+      "revId": "d2929c4df028cc8ab8bc90a49a3000d3e421f0d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
