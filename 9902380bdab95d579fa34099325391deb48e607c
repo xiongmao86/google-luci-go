@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ceb1a4_6370c281",
+        "filename": "common/testing/assert/assertions_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-03T03:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6d4c282_ea01a05d",
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8cb6ee8_b2193a2c",
@@ -71,6 +89,24 @@
       "writtenOn": "2023-08-13T16:50:19Z",
       "side": 1,
       "message": "Just out of curiosity, what\u0027s wrong with the simpler behavior of not allowing any conversions, even lossless integer conversions?",
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d847b4c_8073d82e",
+        "filename": "common/testing/assert/convert_to.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-03T03:37:03Z",
+      "side": 1,
+      "message": "I am still interested in this. In my opinion we don\u0027t lose very much by ripping out the conversion code.\n\nI think the worst that would realistically happen is that users will need `[]byte(\"something\")` or `float32(4.7)` or something like that at the call sites.",
+      "parentUuid": "c8cb6ee8_b2193a2c",
       "revId": "9902380bdab95d579fa34099325391deb48e607c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
