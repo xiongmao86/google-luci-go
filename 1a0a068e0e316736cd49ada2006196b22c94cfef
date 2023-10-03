@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca62a78_3a781cdd",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-03T21:31:51Z",
+      "side": 1,
+      "message": "A good question! \n\ntl;dr; is that the op will eventually be expired and removed.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/prjpb/triggers.go;l\u003d29\n\n-----------------\nLet\u0027s say that\n(1) Gerrit is in an outage or lying, so that CV never receives a CL update with the CQ vote made by cltriggerer.\nThe op will eventually expire and be removed.\n\n(2) Someone made a vote change *before* cltriggerer calls SetReview().\nIt will be overridden by cltriggerer.\n\n(3) Someone removed the CQ vote *after* cltriggerer calls SetReview() and the PCL has been updated *before* prjmanager processes the TriggeringCLCompleted event.\nI think this is the case you might be worried about. The Op will stay and expire eventually. This can be avoided by removing Ops tasks on CQ label updates, or this function compares the timestamps of the CQ votes.\n\nThe problem is that there is no CQ vote timestamp in the snapshot, if the vote was removed. Also, removing the inflight TriggeringCL task when CLUpdated event happens with CQ vote can also be tricky. In the current design, removing an Op from the PState won\u0027 take in effect immediately. Just like how LongOp is handled in the following location, prjmanager would also need to create a background goroutine with fetching a relevant entity periodically. It is still a best effort, and I\u0027m not sure if it\u0027d be worth adding such to PM.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longop.go;l\u003d253-261\n\nLet\u0027s keep the current logic as it is, which will expire the TriggeringCL tasks eventually. Even if it happens, the downside is not so harmful. It will just prevent a new TriggeringCL task to be enqueued for the CL until the expiration. However, who would do all the following sequentially?\na) Trigger CQ+2 on the top CL.\nb) after CV votes CQ+2 on a parent CL but before a Run is created, remove CQ+2 from a parent CL, which should be done before prjmanager processes the TriggeringCL completion event.\nc) remove CQ+2 from the top CL.\nd) retrigger CQ+2 on the top CL.\n\nThe time between (a) and (d) are shorter than 8 mins, triggering deps from (d) will be delayed...well, I don\u0027t think this is going to be a problem.\n\n(4) Someone changed the CQ vote from CQ+2 to CQ+1 *after* cltriggerer calls SetReview.\nL507 will handle this.",
+      "parentUuid": "217e8d29_c9c7f988",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 14
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba0bcc2c_088e3233",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-03T15:28:20Z",
       "side": 1,
       "message": "Can those be exposed as method of *prjpb.State in https://chromium.googlesource.com/infra/luci/luci-go/+/0fab459f3f55/cv/internal/prjmanager/prjpb?",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 1
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09f5826_5ba01291",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-03T21:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba0bcc2c_088e3233",
       "range": {
         "startLine": 540,
         "startChar": 0,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdee3ce8_cb6f6d48",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-03T21:31:51Z",
+      "side": 1,
+      "message": "oh nice; 👍",
+      "parentUuid": "ee4c9f6f_607e4d92",
+      "range": {
+        "startLine": 581,
+        "startChar": 2,
+        "endLine": 586,
+        "endChar": 73
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6340873d_bf64b23f",
@@ -106,6 +178,30 @@
       "writtenOn": "2023-10-03T15:28:20Z",
       "side": 1,
       "message": "nit: Move this to next line for better readability",
+      "range": {
+        "startLine": 590,
+        "startChar": 34,
+        "endLine": 590,
+        "endChar": 73
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c5c9eb_087ad799",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-03T21:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6340873d_bf64b23f",
       "range": {
         "startLine": 590,
         "startChar": 34,
@@ -133,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4f6e9e_6d04a68e",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-03T21:31:51Z",
+      "side": 1,
+      "message": "updated to remove the current CQ trigger on the originating CL.",
+      "parentUuid": "eecfb624_0bc3566e",
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2419343d_74fed727",
@@ -146,6 +260,30 @@
       "writtenOn": "2023-10-03T15:28:20Z",
       "side": 1,
       "message": "should use \"slices\" package in 1.21 directly.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70169b8c_9b3ecbaa",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-03T21:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2419343d_74fed727",
       "range": {
         "startLine": 25,
         "startChar": 0,
