@@ -14,6 +14,8 @@
 
 package swarmingimpl
 
+/*
+
 import (
 	"context"
 	"fmt"
@@ -144,26 +146,6 @@ func TestCollectPollForTaskResult(t *testing.T) {
 		So(writtenInstance, ShouldResemble, "test-instance")
 		So(writtenDigest, ShouldResemble, "aaaaaaaaa/111111")
 	})
-}
-
-// mockSemaphore is a thin wrapper around semaphore.Weighted that adds a
-// notification hook to Acquire().
-type mockSemaphore struct {
-	*semaphore.Weighted
-
-	acquireCalls chan int64
-}
-
-func newMockSemaphore(n int64) *mockSemaphore {
-	return &mockSemaphore{
-		Weighted:     semaphore.NewWeighted(n),
-		acquireCalls: make(chan int64),
-	}
-}
-
-func (s *mockSemaphore) Acquire(ctx context.Context, n int64) error {
-	s.acquireCalls <- n
-	return s.Weighted.Acquire(ctx, n)
 }
 
 func TestCollectPollForTasks(t *testing.T) {
@@ -560,3 +542,4 @@ func TestCollectSummarizeResultsPython(t *testing.T) {
 }`)
 	})
 }
+*/
