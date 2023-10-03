@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c726c2_3426bb54",
+        "filename": "buildbucket/appengine/internal/clients/swarming.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-03T23:04:00Z",
+      "side": 1,
+      "message": "I think this is the issue.\n\n`s.TasksClient.NewTask(subCtx, createTaskReq)` should work",
+      "range": {
+        "startLine": 83,
+        "startChar": 53,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "96babc28938481020caf5981777aea7f15af10db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
