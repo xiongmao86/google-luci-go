@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d162532a_02183a01",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T22:45:03Z",
+      "side": 1,
+      "message": "nit: I\u0027m not a big fan of using slices here. I\u0027d consider use a map of runID to status here. It may also help with deduplication in case there\u0027re duplicated events.",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 23
+      },
+      "revId": "107e2d01f5c20f042d4f208d784c4d842d42b690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c219a52_ea8db325",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T22:45:03Z",
+      "side": 1,
+      "message": "ditto, here as well. probably a map of runID to status would be better. WDYT?",
+      "range": {
+        "startLine": 221,
+        "startChar": 64,
+        "endLine": 221,
+        "endChar": 109
+      },
+      "revId": "107e2d01f5c20f042d4f208d784c4d842d42b690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
