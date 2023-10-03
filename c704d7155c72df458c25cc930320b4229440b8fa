@@ -16,6 +16,23 @@
       "message": "DEMO: https://14280-cd8b659-tainted-beining-tfui-dot-luci-milo-dev.appspot.com/ui/bisection",
       "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f137df5c_8fe2e3bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-03T04:09:15Z",
+      "side": 1,
+      "message": "Weiwei, do you feel like taking this one? You\u0027re more familiar with MILO UI.",
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
