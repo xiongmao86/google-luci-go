@@ -284,7 +284,6 @@ func processNthSectionUpdate(c context.Context, req *pb.UpdateAnalysisProgressRe
 
 	commit, err := snapshot.FindNextSingleCommitToRun()
 	if err != nil {
-		// Perhaps not found here?
 		return nsa, errors.Annotate(err, "find next single commit to run").Err()
 	}
 	if commit == "" {

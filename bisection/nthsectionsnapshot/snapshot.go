@@ -118,6 +118,7 @@ func (chunk *NthSectionSnapshotChunk) length() int {
 // For example, if the regression is [0..9], and n=3,
 // We can run at indices 2, 5, 8 to break the range into 4 "chunks"
 // [0-1], [3-4], [6-7], [9]. The biggest chunk is of size 2.
+// FindNextIndicesToRun returns error when no index to run and culprit can't be found.
 func (snapshot *Snapshot) FindNextIndicesToRun(n int) ([]int, error) {
 	hasCulprit, _ := snapshot.GetCulprit()
 	// There is a culprit, no need to run anymore
@@ -154,6 +155,7 @@ func (snapshot *Snapshot) FindNextIndicesToRun(n int) ([]int, error) {
 
 // FindNextCommitsToRun is similar to FindNextIndicesToRun,
 // but it returns the commit hashes instead of indices.
+// FindNextCommitsToRun returns error when no commit to run and culprit can't be found.
 func (snapshot *Snapshot) FindNextCommitsToRun(n int) ([]string, error) {
 	indices, err := snapshot.FindNextIndicesToRun(n)
 	if err != nil {
@@ -296,7 +298,9 @@ func (snapshot *Snapshot) FindNextSingleCommitToRun() (string, error) {
 	// to replace the finishing one.
 	commits, err := snapshot.FindNextCommitsToRun(1)
 	if err != nil {
-		return "", errors.Annotate(err, "find next commits to run").Err()
+		// FindNextCommitsToRun returns error when no commit to run
+		// and culprit can't be found in this regression range. We don't return error here.
+		return "", nil
 	}
 	// There is no commit to run, perhaps we already found a culprit, or we
 	// have already scheduled the necessary build to be run.
