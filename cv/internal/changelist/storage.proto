@@ -321,7 +321,7 @@ message Access {
 // The primary goal of the CLError is to transport via CV guts sufficient
 // information to generate a clear user-friendly error message.
 message CLError {
-  // Next tag is 11.
+  // Next tag is 12.
   oneof kind {
     bool owner_lacks_email = 1;
     WatchedByManyConfigGroups watched_by_many_config_groups = 2;
@@ -334,6 +334,7 @@ message CLError {
     // Set to true when the footer "Commit: false" is present.
     bool commit_blocked = 9;
     TriggerDeps trigger_deps = 10;
+    DepRunFailed dep_run_failed = 11;
   }
 
   message WatchedByManyConfigGroups {
@@ -399,6 +400,20 @@ message CLError {
     // IDs of CLs for which trigger attempts failed due to internal Gerrit
     // error.
     repeated int64 internal_gerrit_error = 3;
+  }
+
+  // DepRun failed indicates that the Run on one of the CLs that a given Run
+  // depends on failed.
+  //
+  // If DepRun fails, CV will purge the CQ votes of all the CLs that depend on
+  // the CL of the failed Run, unless a given CL has an ongoing Run. The runs
+  // will terminate and revoke the CQ votes by themselves, if their DepRun
+  // fails.
+  message DepRunFailed {
+    // This is the CL to purge the CQ vote on.
+    int64 clid = 1;
+    // This is the CL, providing the reason of the purging.
+    int64 dep_clid = 2;
   }
 }
 
