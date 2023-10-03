@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86df3c5_b7e4268c",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-03T03:29:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e05eb76_38a5d465",
+      "range": {
+        "startLine": 43,
+        "startChar": 36,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82caca49_7577b8a3",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "yep, will apply this everywhere I can",
       "parentUuid": "82caca49_7577b8a3",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5eeaf33_4f699051",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-03T03:29:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "466160db_0408caeb",
       "range": {
         "startLine": 58,
         "startChar": 21,
