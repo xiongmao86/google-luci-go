@@ -113,6 +113,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee3cfc07_166eb7a6",
+        "filename": "common/testing/assert/convert_to.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-03T05:27:52Z",
+      "side": 1,
+      "message": "The thing we lose is that automatic conversion of existing tests will become impossible (which is kind of the entire idea here, otherwise we\u0027re just introducing a second system an a lot of toil). See the new chain of CLs starting at https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4778905 - there are ways to write assertions which require exact type matches in that syntax if that\u0027s what you want (e.g. should.Equal in that chain of CLs requires exact type matching).",
+      "parentUuid": "2d847b4c_8073d82e",
+      "revId": "9902380bdab95d579fa34099325391deb48e607c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86a8b76a_de16648a",
         "filename": "common/testing/assert/result/diff.go",
         "patchSetId": 5
