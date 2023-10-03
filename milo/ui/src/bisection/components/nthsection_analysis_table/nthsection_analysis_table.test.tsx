@@ -14,14 +14,22 @@
 
 import { getAllByRole, render, screen } from '@testing-library/react';
 
-import { NthSectionAnalysisResult } from '@/common/services/luci_bisection';
+import {
+  AnalysisType,
+  NthSectionAnalysisResult,
+} from '@/common/services/luci_bisection';
 
 import { NthSectionAnalysisTable } from './nthsection_analysis_table';
 
 describe('Test NthSectionAnalysisTable component', () => {
   test('if all information is displayed', async () => {
     const mockAnalysis = createMockAnalysis();
-    render(<NthSectionAnalysisTable result={mockAnalysis} />);
+    render(
+      <NthSectionAnalysisTable
+        result={mockAnalysis}
+        analysisType={AnalysisType.CompileAnalysis}
+      />,
+    );
 
     // Check the present of all the header
     await screen.findByTestId('nthsection-analysis-detail');
@@ -45,7 +53,7 @@ function createMockAnalysis(): NthSectionAnalysisResult {
     endTime: '2022-09-06T07:13:16.893998Z',
     status: 'SUSPECTFOUND',
     suspect: {
-      gitilesCommit: {
+      commit: {
         host: 'testHost',
         project: 'testProject',
         ref: 'test/ref/dev',

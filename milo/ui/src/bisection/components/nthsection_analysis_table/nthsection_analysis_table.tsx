@@ -29,6 +29,7 @@ import { getCommitShortHash } from '@/bisection/tools/commit_formatters';
 import { EMPTY_LINK } from '@/bisection/tools/link_constructors';
 import { getFormattedTimestamp } from '@/bisection/tools/timestamp_formatters';
 import {
+  AnalysisType,
   NthSectionAnalysisResult,
   SingleRerun,
 } from '@/common/services/luci_bisection';
@@ -37,14 +38,17 @@ import { NthSectionAnalysisTableRow } from './nthsection_analysis_table_row/nths
 
 interface NthSectionAnalysisTableProps {
   result?: NthSectionAnalysisResult | null;
+  analysisType: AnalysisType;
 }
 
 interface RerunProps {
   reruns: SingleRerun[];
+  analysisType: AnalysisType;
 }
 
 export const NthSectionAnalysisTable = ({
   result,
+  analysisType,
 }: NthSectionAnalysisTableProps) => {
   if (result == null || result == undefined) {
     return (
@@ -63,6 +67,7 @@ export const NthSectionAnalysisTable = ({
       <NthSectionAnalysisDetail result={result}></NthSectionAnalysisDetail>
       <NthSectionAnalysisRerunsTable
         reruns={sortedReruns}
+        analysisType={analysisType}
       ></NthSectionAnalysisRerunsTable>
     </>
   );
@@ -76,11 +81,12 @@ export const NthSectionAnalysisDetail = ({
   result,
 }: NthSectionAnalysisDetailProps) => {
   const commitLink = EMPTY_LINK;
-  if (result?.suspect) {
-    commitLink.url = result.suspect.reviewUrl;
-    commitLink.linkText = getCommitShortHash(result.suspect.gitilesCommit.id);
-    if (result.suspect.reviewTitle) {
-      commitLink.linkText += `: ${result.suspect.reviewTitle}`;
+  const suspect = result.suspect;
+  if (suspect) {
+    commitLink.url = suspect.reviewUrl;
+    commitLink.linkText = getCommitShortHash(suspect.commit.id);
+    if (suspect.reviewTitle) {
+      commitLink.linkText += `: ${suspect.reviewTitle}`;
     }
   }
   return (
@@ -122,7 +128,10 @@ export const NthSectionAnalysisDetail = ({
   );
 };
 
-export const NthSectionAnalysisRerunsTable = ({ reruns }: RerunProps) => {
+export const NthSectionAnalysisRerunsTable = ({
+  reruns,
+  analysisType,
+}: RerunProps) => {
   if (!reruns || reruns.length == 0) {
     return <span className="data-placeholder">No reruns found</span>;
   }
@@ -150,7 +159,11 @@ export const NthSectionAnalysisRerunsTable = ({ reruns }: RerunProps) => {
         <TableBody>
           {/* TODO (nqmtuan): Show the "anchors" (last passed, first failed, number of commits in between etc) */}
           {reruns.map((rerun) => (
-            <NthSectionAnalysisTableRow key={rerun.commit.id} rerun={rerun} />
+            <NthSectionAnalysisTableRow
+              key={rerun.bbid}
+              rerun={rerun}
+              analysisType={analysisType}
+            />
           ))}
         </TableBody>
       </Table>

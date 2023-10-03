@@ -17,6 +17,11 @@ import stableStringify from 'fast-json-stable-stringify';
 import { CacheOption, cached } from '@/generic_libs/tools/cached_fn';
 import { PrpcClientExt } from '@/generic_libs/tools/prpc_client_ext';
 
+export enum AnalysisType {
+  CompileAnalysis = 'compile-analysis',
+  TestAnalysis = 'test-analysis'
+}
+
 export type AnalysisStatus =
   | 'ANALYSIS_STATUS_UNSPECIFIED'
   | 'CREATED'
@@ -24,7 +29,9 @@ export type AnalysisStatus =
   | 'FOUND'
   | 'NOTFOUND'
   | 'ERROR'
-  | 'SUSPECTFOUND';
+  | 'SUSPECTFOUND'
+  | 'UNSUPPORTED'
+  | 'DISABLED';
 
 export type AnalysisRunStatus =
   | 'ANALYSIS_RUN_STATUS_UNSPECIFIED'
@@ -70,7 +77,17 @@ export type RerunStatus =
   | 'RERUN_STATUS_PASSED'
   | 'RERUN_STATUS_FAILED'
   | 'RERUN_STATUS_INFRA_FAILED'
-  | 'RERUN_STATUS_CANCELED';
+  | 'RERUN_STATUS_CANCELED'
+  | 'RERUN_STATUS_TEST_SKIPPED';
+
+export type SuspectVerificationStatus =
+| 'SUSPECT_VERIFICATION_STATUS_UNSPECIFIED'
+| 'UNVERIFIED'
+| 'VERIFICATION_SCHEDULED'
+| 'UNDER_VERIFICATION'
+| 'CONFIRMED_CULPRIT'
+| 'VINDICATED'
+| 'VERIFICATION_CANCELED'
 
 export function isAnalysisComplete(status: AnalysisStatus) {
   const completeStatuses: Array<AnalysisStatus> = [
@@ -153,10 +170,10 @@ export interface NthSectionAnalysisResult {
 }
 
 export interface Suspect {
-  gitilesCommit: GitilesCommit;
+  commit: GitilesCommit;
   reviewUrl: string;
   reviewTitle?: string;
-  verificationDetails: SuspectVerificationDetails;
+  verificationDetails: SuspectVerificationDetails | TestSuspectVerificationDetails;
   type?: string;
 }
 
@@ -188,7 +205,7 @@ export interface Culprit {
   reviewUrl: string;
   reviewTitle?: string;
   culpritAction?: CulpritAction[];
-  verificationDetails: SuspectVerificationDetails;
+  verificationDetails: SuspectVerificationDetails | TestSuspectVerificationDetails;
 }
 
 export interface CulpritAction {
@@ -230,6 +247,49 @@ export interface PrimeSuspect {
   accuseSource: string;
 }
 
+export interface ListTestAnalysesRequest {
+  project: string;
+  pageSize?: number;
+  pageToken?: string;
+}
+
+export interface ListTestAnalysesResponse {
+  analyses: TestAnalysis[];
+  nextPageToken?: string;
+}
+
+export interface GetTestAnalysisRequest {
+  analysisId: number;
+}
+
+export interface TestAnalysis {
+  analysisId: string;
+  status: AnalysisStatus;
+  runStatus: AnalysisRunStatus;
+  createdTime: string;
+  endTime: string;
+  nthSectionResult?: NthSectionAnalysisResult;
+  builder: BuilderID;
+  testFailures?: TestFailure[]
+  culprit?: Culprit;
+  sampleBbid: number;
+}
+
+export interface TestFailure {
+ testId: string;
+ variantHash: string;
+ isDiverged: boolean;
+ isPrimary: boolean;
+}
+
+
+export interface TestSuspectVerificationDetails {
+  status: SuspectVerificationStatus;
+  suspectRerun?: SingleRerun;
+  parentRerun?: SingleRerun;
+}
+
+
 // A service to handle LUCI Bisection-related pRPC requests.
 export class LUCIBisectionService {
   // The name of the pRPC service to connect to.
@@ -264,5 +324,21 @@ export class LUCIBisectionService {
       'ListAnalyses',
       req,
     )) as ListAnalysesResponse;
+  }
+
+  async listTestAnalyses(req: ListTestAnalysesRequest, cacheOpt: CacheOption = {}) {
+    return (await this.cachedCallFn(
+      cacheOpt,
+      'ListTestAnalyses',
+      req,
+    )) as ListTestAnalysesResponse;
+  }
+
+  async getTestAnalysis(req: GetTestAnalysisRequest, cacheOpt: CacheOption = {}) {
+    return (await this.cachedCallFn(
+      cacheOpt,
+      'GetTestAnalysis',
+      req,
+    )) as TestAnalysis;
   }
 }
