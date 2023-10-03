@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "217e8d29_c9c7f988",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T15:28:20Z",
+      "side": 1,
+      "message": "I\u0027m curious when will the op getting cleaned up then? what if the mode never changes for some reason.",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 14
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba0bcc2c_088e3233",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T15:28:20Z",
+      "side": 1,
+      "message": "Can those be exposed as method of *prjpb.State in https://chromium.googlesource.com/infra/luci/luci-go/+/0fab459f3f55/cv/internal/prjmanager/prjpb?",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 1
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ba4618_458f5488",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T15:28:20Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 574,
+        "startChar": 2,
+        "endLine": 577,
+        "endChar": 3
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4c9f6f_607e4d92",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T15:28:20Z",
+      "side": 1,
+      "message": "can this be simplified to proto.Merge(...)?",
+      "range": {
+        "startLine": 581,
+        "startChar": 2,
+        "endLine": 586,
+        "endChar": 73
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6340873d_bf64b23f",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T15:28:20Z",
+      "side": 1,
+      "message": "nit: Move this to next line for better readability",
+      "range": {
+        "startLine": 590,
+        "startChar": 34,
+        "endLine": 590,
+        "endChar": 73
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eecfb624_0bc3566e",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T15:28:20Z",
+      "side": 1,
+      "message": "Why does this apply to all active trigger? Shouldn\u0027t it apply to active trigger only?",
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2419343d_74fed727",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T15:28:20Z",
+      "side": 1,
+      "message": "should use \"slices\" package in 1.21 directly.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
