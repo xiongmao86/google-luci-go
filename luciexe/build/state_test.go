@@ -128,7 +128,6 @@ func TestStateLogging(t *testing.T) {
 			fmt.Fprintln(log, "here's some stuff")
 			So(st.buildPb, ShouldResembleProto, &bbpb.Build{
 				StartTime: timestamppb.New(testclock.TestRecentTimeUTC),
-				Status:    bbpb.Status_STARTED,
 				Input:     &bbpb.Build_Input{},
 				Output: &bbpb.Build_Output{
 					Logs: []*bbpb.Log{
@@ -154,7 +153,6 @@ func TestStateLogging(t *testing.T) {
 
 			So(st.buildPb, ShouldResembleProto, &bbpb.Build{
 				StartTime: timestamppb.New(testclock.TestRecentTimeUTC),
-				Status:    bbpb.Status_STARTED,
 				Input:     &bbpb.Build_Input{},
 				Output: &bbpb.Build_Output{
 					Logs: []*bbpb.Log{
@@ -228,7 +226,6 @@ func TestStateSend(t *testing.T) {
 		Convey(`adding a step sends`, func() {
 			step, _ := StartStep(ctx, "something")
 			So(lastBuildVers.waitFor(2), ShouldResembleProto, &bbpb.Build{
-				Status:    bbpb.Status_STARTED,
 				StartTime: ts,
 				Input:     &bbpb.Build_Input{},
 				Output: &bbpb.Build_Output{
@@ -246,7 +243,6 @@ func TestStateSend(t *testing.T) {
 			Convey(`closing a step sends`, func() {
 				step.End(nil)
 				So(lastBuildVers.waitFor(3), ShouldResembleProto, &bbpb.Build{
-					Status:    bbpb.Status_STARTED,
 					StartTime: ts,
 					Input:     &bbpb.Build_Input{},
 					Output: &bbpb.Build_Output{
@@ -266,7 +262,6 @@ func TestStateSend(t *testing.T) {
 			Convey(`manipulating a step sends`, func() {
 				step.SetSummaryMarkdown("hey")
 				So(lastBuildVers.waitFor(3), ShouldResembleProto, &bbpb.Build{
-					Status:    bbpb.Status_STARTED,
 					StartTime: ts,
 					Input:     &bbpb.Build_Input{},
 					Output: &bbpb.Build_Output{
@@ -288,7 +283,6 @@ func TestStateSend(t *testing.T) {
 			st.End(nil)
 			st = nil
 			So(lastBuildVers.waitFor(1), ShouldResembleProto, &bbpb.Build{
-				Status:    bbpb.Status_SUCCESS,
 				StartTime: ts,
 				EndTime:   ts,
 				Input:     &bbpb.Build_Input{},

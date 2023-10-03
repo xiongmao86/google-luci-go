@@ -268,7 +268,6 @@ func (t *buildStateTracker) finalize() {
 	if state.build == nil {
 		state.build = &bbpb.Build{
 			SummaryMarkdown: "Never received any build data.",
-			Status:          bbpb.Status_INFRA_FAILURE,
 			Output: &bbpb.Build_Output{
 				Status:          bbpb.Status_INFRA_FAILURE,
 				SummaryMarkdown: "Never received any build data.",

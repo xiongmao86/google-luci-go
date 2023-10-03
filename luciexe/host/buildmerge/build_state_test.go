@@ -104,7 +104,6 @@ func TestBuildState(t *testing.T) {
 			assertStateEqual(bs.latestState, &buildState{
 				build: &bbpb.Build{
 					SummaryMarkdown: "\n\nError in build protocol: nope",
-					Status:          bbpb.Status_INFRA_FAILURE,
 					UpdateTime:      now,
 					EndTime:         now,
 					Output: &bbpb.Build_Output{
@@ -144,7 +143,6 @@ func TestBuildState(t *testing.T) {
 					build: &bbpb.Build{
 						EndTime:         now,
 						UpdateTime:      now,
-						Status:          bbpb.Status_INFRA_FAILURE,
 						SummaryMarkdown: "Never received any build data.",
 						Output: &bbpb.Build_Output{
 							Status:          bbpb.Status_INFRA_FAILURE,
@@ -164,7 +162,6 @@ func TestBuildState(t *testing.T) {
 						build: &bbpb.Build{
 							EndTime:         now,
 							UpdateTime:      now,
-							Status:          bbpb.Status_INFRA_FAILURE,
 							SummaryMarkdown: "Never received any build data.",
 							Output: &bbpb.Build_Output{
 								Status:          bbpb.Status_INFRA_FAILURE,
@@ -186,7 +183,6 @@ func TestBuildState(t *testing.T) {
 						build: &bbpb.Build{
 							EndTime:         now,
 							UpdateTime:      now,
-							Status:          bbpb.Status_INFRA_FAILURE,
 							SummaryMarkdown: "Never received any build data.",
 							Output: &bbpb.Build_Output{
 								Status:          bbpb.Status_INFRA_FAILURE,
@@ -275,7 +271,6 @@ func TestBuildState(t *testing.T) {
 						build: &bbpb.Build{
 							SummaryMarkdown: ("some stuff\n\n" +
 								"Error in build protocol: parsing Build: proto:"),
-							Status: bbpb.Status_INFRA_FAILURE,
 							Steps: []*bbpb.Step{
 								{Name: "Parent", EndTime: now, Status: bbpb.Status_CANCELED,
 									SummaryMarkdown: "step was never finalized; did the build crash?"},
@@ -316,7 +311,6 @@ func TestBuildState(t *testing.T) {
 							SummaryMarkdown: ("some stuff\n\nError in build protocol: " +
 								"Expected a terminal build status, " +
 								"got STATUS_UNSPECIFIED."),
-							Status: bbpb.Status_INFRA_FAILURE,
 							Steps: []*bbpb.Step{
 								{Name: "Parent", EndTime: now, Status: bbpb.Status_CANCELED,
 									SummaryMarkdown: "step was never finalized; did the build crash?"},
@@ -363,7 +357,6 @@ func TestBuildState(t *testing.T) {
 					invalid: true,
 					build: &bbpb.Build{
 						SummaryMarkdown: ("\n\nError in build protocol: parsing Build: proto:"),
-						Status:          bbpb.Status_INFRA_FAILURE,
 						UpdateTime:      now,
 						EndTime:         now,
 						Output: &bbpb.Build_Output{
@@ -382,7 +375,6 @@ func TestBuildState(t *testing.T) {
 						closed:  true,
 						build: &bbpb.Build{
 							SummaryMarkdown: ("\n\nError in build protocol: parsing Build: proto:"),
-							Status:          bbpb.Status_INFRA_FAILURE,
 							UpdateTime:      now,
 							EndTime:         now,
 							Output: &bbpb.Build_Output{
