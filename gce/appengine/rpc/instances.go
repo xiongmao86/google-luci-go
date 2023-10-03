@@ -34,8 +34,8 @@ import (
 
 	"go.chromium.org/luci/gce/api/instances/v1"
 	"go.chromium.org/luci/gce/appengine/model"
-	"go.chromium.org/luci/gce/vmtoken"
 	"go.chromium.org/luci/gce/appengine/rpc/internal/metrics"
+	"go.chromium.org/luci/gce/vmtoken"
 )
 
 // Instances implements instances.InstancesServer.
