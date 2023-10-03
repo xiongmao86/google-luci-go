@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7bfd62_cb4a425e",
+        "filename": "gce/appengine/rpc/instances.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-03T17:42:57Z",
+      "side": 1,
+      "message": "\u003e File is not `gci`-ed with --skip-generated -s standard -s default -s prefix(go.chromium.org) --custom-order\n\nPlease fix.",
+      "parentUuid": "13d79575_e6c7f6a0",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "ec1aa7760c497915aa2c1f21aa401f6b885feca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
