@@ -338,6 +338,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b591bf2_d85ed9a5",
+        "filename": "common/testing/assert/result/tb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-03T03:05:29Z",
+      "side": 1,
+      "message": "Done. File deleted I guess?",
+      "parentUuid": "b5b8b326_48aca13b",
+      "range": {
+        "startLine": 17,
+        "startChar": 52,
+        "endLine": 17,
+        "endChar": 78
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fb221a9_cd057401",
@@ -351,6 +375,30 @@
       "writtenOn": "2023-08-11T01:16:40Z",
       "side": 1,
       "message": "I think you forgot to move this to assert package?",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "986aec4687055914848cc3d4634930871936f533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c07a84c_1007e314",
+        "filename": "common/testing/assert/result/tb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-03T03:05:29Z",
+      "side": 1,
+      "message": "File deleted. Done.",
+      "parentUuid": "6fb221a9_cd057401",
       "range": {
         "startLine": 18,
         "startChar": 5,
