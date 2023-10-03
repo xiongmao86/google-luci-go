@@ -31,7 +31,10 @@ import { HeuristicAnalysisTable } from '@/bisection/components/heuristic_analysi
 import { NthSectionAnalysisTable } from '@/bisection/components/nthsection_analysis_table/nthsection_analysis_table';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { usePrpcQuery } from '@/common/hooks/prpc_query';
-import { LUCIBisectionService } from '@/common/services/luci_bisection';
+import {
+  AnalysisType,
+  LUCIBisectionService,
+} from '@/common/services/luci_bisection';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -39,7 +42,7 @@ interface TabPanelProps {
   value: string;
 }
 
-function TabPanel(props: TabPanelProps) {
+export function TabPanel(props: TabPanelProps) {
   const { children, value, name } = props;
 
   return (
@@ -177,7 +180,10 @@ export const AnalysisDetailsPage = () => {
             <HeuristicAnalysisTable result={analysis.heuristicResult} />
           </TabPanel>
           <TabPanel value={currentTab} name={AnalysisComponentTabs.NTH_SECTION}>
-            <NthSectionAnalysisTable result={analysis.nthSectionResult} />
+            <NthSectionAnalysisTable
+              result={analysis.nthSectionResult}
+              analysisType={AnalysisType.CompileAnalysis}
+            />
           </TabPanel>
           <TabPanel
             value={currentTab}

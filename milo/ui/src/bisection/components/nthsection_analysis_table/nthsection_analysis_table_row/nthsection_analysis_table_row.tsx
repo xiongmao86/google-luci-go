@@ -21,16 +21,17 @@ import TableRow from '@mui/material/TableRow';
 import { RerunStatusInfo } from '@/bisection/components/status_info/status_info';
 import { linkToBuild, linkToCommit } from '@/bisection/tools/link_constructors';
 import { getFormattedTimestamp } from '@/bisection/tools/timestamp_formatters';
-import { SingleRerun } from '@/common/services/luci_bisection';
+import { AnalysisType, SingleRerun } from '@/common/services/luci_bisection';
 
 interface Props {
   rerun: SingleRerun;
+  analysisType: AnalysisType;
 }
 
-export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
-  const { startTime, endTime, bbid, rerunResult, commit, index, type } = rerun;
+export const NthSectionAnalysisTableRow = ({ rerun, analysisType }: Props) => {
+  const { startTime, endTime, bbid, commit, index, type } = rerun;
 
-  const buildLink = linkToBuild(bbid);
+  const buildLink = linkToBuild(String(bbid));
   const commitLink = linkToCommit(commit);
   return (
     <>
@@ -48,7 +49,9 @@ export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
           </Link>
         </TableCell>
         <TableCell>
-          <RerunStatusInfo status={rerunResult.rerunStatus}></RerunStatusInfo>
+          <RerunStatusInfo
+            status={rerun.rerunResult.rerunStatus}
+          ></RerunStatusInfo>
         </TableCell>
         <TableCell>
           <Link
@@ -60,7 +63,9 @@ export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
             {buildLink.linkText}
           </Link>
         </TableCell>
-        <TableCell>{type}</TableCell>
+        <TableCell>
+          {analysisType === AnalysisType.CompileAnalysis ? type : 'NthSection'}
+        </TableCell>
         <TableCell>{getFormattedTimestamp(startTime)}</TableCell>
         <TableCell>{getFormattedTimestamp(endTime)}</TableCell>
       </TableRow>
