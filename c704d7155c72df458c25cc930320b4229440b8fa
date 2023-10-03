@@ -51,6 +51,138 @@
       "parentUuid": "f137df5c_8fe2e3bf",
       "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152e0d46_1bb0fcb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-03T06:22:50Z",
+      "side": 1,
+      "message": "Only reviewed some of it. Will take another look tomorrow.",
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c068c92_4be31987",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-03T06:22:50Z",
+      "side": 1,
+      "message": "tiny nit: move this to L160?\nI think it\u0027s better to sort/group by URL prefix.",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 8
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ba0a70_0fcafae5",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-03T06:22:50Z",
+      "side": 1,
+      "message": "Since those components are now shared.\nExtract Culprits... Components to a separate file/module.",
+      "range": {
+        "startLine": 117,
+        "startChar": 13,
+        "endLine": 117,
+        "endChar": 30
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2520ee8e_3dcef0dc",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-03T06:22:50Z",
+      "side": 1,
+      "message": "nit: TestAnalysisTableRowProps",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc0d33b_3fb9855d",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-03T06:22:50Z",
+      "side": 1,
+      "message": "nit: prefer const over let\n```\nconst builderLink \u003d analysis.builder ? linkToBuilder(analysis.builder) : EMPTY_LINK;\n```\n\nAlso, I think it\u0027s clearer to use `null` instead of empty link.\n```\nconst builderLink \u003d analysis.builder ? linkToBuilder(analysis.builder) : null;\n```\n\nThen later in the template (L60-L70), you can check the builderLink and typescript will do the type narrowing automatically (no coercion needed).\n\n```\n{builderLink \u0026\u0026 (\n  \u003cLink ...\u003e ... \u003c/Link\u003e\n)}\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513351fb_58719d6d",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/paginate_analyses_table.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-03T06:22:50Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right boundary for a component.\n\nThe component doesn\u0027t really have too much to do with analysis other than the loading/error labels. \n\nIf we replace those with generic labels, then the rest is just\n1. rendering a list of generic headers in a table head, and\n2. passing the page control mechanism to \u003cTablePagination /\u003e, and\n3. a layout (i.e. a paginater under table), and\n4. a loading spinner.\n\nI don\u0027t think that\u0027s a set of features we should bundle in a component. Especially when we need to pass some many properties from the parent (which means the parents are forced to query data and handle pagination in a certain way).\n\nWhile this does reduce code duplication, but at the cost of flexibility and makes the code harder to trace. Composing the components directly at the parent level is a lot cleaner than making a \"table layout\" and reusing it. One supporting evidence is that MUI doesn\u0027t offer a component that combines a Table, a paginator, a loading spinner, and a place to inject children, even though that seems to be a very common use case.\n\nI think its better to just merge all of this into the parent components. The fact that two tables share the same layout/load spinner is more of a coincidence than a rule. They could very well diverge in the future.\n\nTo reduce code duplication, you can instead extract and reuse components like \"AnalysesTableHeader\", \"AnalyssesPaginator\", \"AnalysesErrorAlert\" etc. But even those components has questionable value.",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
