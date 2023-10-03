@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52471128_9914a5c3",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-03T22:36:54Z",
+      "side": 1,
+      "message": "Thank you for the detailed explanation. It totally makes sense. The thing that confuses me is actually who will remove the op after the op is expired given that the event has already been processed. The answer is the handler will be executed unconditionally even if there is no event.",
+      "parentUuid": "1ca62a78_3a781cdd",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 14
+      },
+      "revId": "1a0a068e0e316736cd49ada2006196b22c94cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba0bcc2c_088e3233",
