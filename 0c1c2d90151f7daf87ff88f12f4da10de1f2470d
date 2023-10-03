@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef51896d_32a5589c",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-10-03T18:56:02Z",
+      "side": 1,
+      "message": "Thanks, I used a second `MaybeAdd` instead of `errs \u003d append(errs, err)` or `errs.Append`, lmk if I should opt for one or the other",
+      "parentUuid": "61e8e244_a041afd8",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "0c1c2d90151f7daf87ff88f12f4da10de1f2470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08d44b62_75ed6a28",
@@ -72,6 +96,30 @@
       "writtenOn": "2023-10-03T18:32:24Z",
       "side": 1,
       "message": "nit-nit: this seems like something to be checked after L123.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "0c1c2d90151f7daf87ff88f12f4da10de1f2470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3016d46e_29a7be6b",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-10-03T18:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d44b62_75ed6a28",
       "range": {
         "startLine": 113,
         "startChar": 0,
