@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65ebb86_b736bafa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-03T01:37:09Z",
+      "side": 1,
+      "message": "DEMO: https://14280-cd8b659-tainted-beining-tfui-dot-luci-milo-dev.appspot.com/ui/bisection",
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
