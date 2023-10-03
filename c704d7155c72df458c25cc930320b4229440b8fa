@@ -33,6 +33,24 @@
       "message": "Weiwei, do you feel like taking this one? You\u0027re more familiar with MILO UI.",
       "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dbb9e2f_0432009e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-03T04:23:23Z",
+      "side": 1,
+      "message": "I will take a look.",
+      "parentUuid": "f137df5c_8fe2e3bf",
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
