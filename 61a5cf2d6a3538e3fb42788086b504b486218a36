@@ -16,6 +16,29 @@
       "message": "PTAL\n\nStill need to rewrite tests.",
       "revId": "61a5cf2d6a3538e3fb42788086b504b486218a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951d5c85_684a7e48",
+        "filename": "client/cmd/swarming/swarmingimpl/collect_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-10-03T18:34:51Z",
+      "side": 1,
+      "message": "Looks good so far, I\u0027ll take another look when tests are uncommented.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "61a5cf2d6a3538e3fb42788086b504b486218a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
