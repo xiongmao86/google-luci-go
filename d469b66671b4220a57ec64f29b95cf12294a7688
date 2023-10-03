@@ -33,6 +33,46 @@
       "message": "PTAL. Note this CL will not land until its swarming counterpart is ready to land.",
       "revId": "d469b66671b4220a57ec64f29b95cf12294a7688",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef45215a_c69e6b1d",
+        "filename": "buildbucket/appengine/rpc/start_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-03T22:17:05Z",
+      "side": 1,
+      "message": "pubsubTopic, err \u003d computeBackendPubsubTopic(ctx, infra.Proto.Backend.Task.Id.Target) can also be moved here?",
+      "revId": "d469b66671b4220a57ec64f29b95cf12294a7688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa954201_351c0906",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-03T22:17:05Z",
+      "side": 1,
+      "message": "I don\u0027t understand this. The idempotency should be for the multiple StartBuildTask requests. \n\nI think startBuildToken should be created by the first StartBuildTask, not here.",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 39
+      },
+      "revId": "d469b66671b4220a57ec64f29b95cf12294a7688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
