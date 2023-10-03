@@ -110,7 +110,6 @@ func TestAgent(t *testing.T) {
 			So(tracker.getLatestBuild(), ShouldResembleProto, &bbpb.Build{
 				EndTime:         now,
 				UpdateTime:      now,
-				Status:          bbpb.Status_INFRA_FAILURE,
 				SummaryMarkdown: "\n\nError in build protocol: build proto stream \"u/build.proto\" has type \"TEXT\", expected \"DATAGRAM\"",
 				Output: &bbpb.Build_Output{
 					Status:          bbpb.Status_INFRA_FAILURE,
@@ -132,7 +131,6 @@ func TestAgent(t *testing.T) {
 			So(tracker.getLatestBuild(), ShouldResembleProto, &bbpb.Build{
 				EndTime:         now,
 				UpdateTime:      now,
-				Status:          bbpb.Status_INFRA_FAILURE,
 				SummaryMarkdown: fmt.Sprintf("\n\nError in build protocol: stream \"u/build.proto\" has content type \"i r bad\", expected one of %v", []string{luciexe.BuildProtoContentType, luciexe.BuildProtoZlibContentType}),
 				Output: &bbpb.Build_Output{
 					Status:          bbpb.Status_INFRA_FAILURE,
@@ -154,7 +152,6 @@ func TestAgent(t *testing.T) {
 			So(tracker.getLatestBuild(), ShouldResembleProto, &bbpb.Build{
 				EndTime:         now,
 				UpdateTime:      now,
-				Status:          bbpb.Status_INFRA_FAILURE,
 				SummaryMarkdown: fmt.Sprintf("\n\nError in build protocol: build.proto stream \"u/build.proto\" has stream type \"TEXT\" and content type \"i r bad\", expected \"DATAGRAM\" and one of %v", []string{luciexe.BuildProtoContentType, luciexe.BuildProtoZlibContentType}),
 				Output: &bbpb.Build_Output{
 					Status:          bbpb.Status_INFRA_FAILURE,

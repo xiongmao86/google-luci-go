@@ -77,7 +77,6 @@ func Start(ctx context.Context, initial *bbpb.Build, opts ...StartOption) (*Stat
 	// in case our buildPb is unstarted, start it now.
 	if ret.buildPb.StartTime == nil {
 		ret.buildPb.StartTime = timestamppb.New(clock.Now(ctx))
-		ret.buildPb.Status = bbpb.Status_STARTED
 		ret.buildPb.Output.Status = bbpb.Status_STARTED
 	}
 

@@ -129,7 +129,6 @@ func (s *State) End(err error) {
 	var message string
 	s.mutate(func() bool {
 		s.buildPb.Output.Status, message = computePanicStatus(err)
-		s.buildPb.Status = s.buildPb.Output.Status
 		s.buildPb.EndTime = timestamppb.New(clock.Now(s.ctx))
 
 		for logName, closer := range s.logClosers {
@@ -299,7 +298,7 @@ func (s *State) excludeCopy(cb func() bool) {
 		s.buildPbMu.RLock()
 		defer s.buildPbMu.RUnlock()
 
-		if protoutil.IsEnded(s.buildPb.Output.Status) || protoutil.IsEnded(s.buildPb.Status) {
+		if protoutil.IsEnded(s.buildPb.Output.Status) {
 			panic(errors.New("cannot mutate ended build"))
 		}
 	}
@@ -317,7 +316,7 @@ func (s *State) mutate(cb func() bool) {
 		s.buildPbMu.Lock()
 		defer s.buildPbMu.Unlock()
 
-		if protoutil.IsEnded(s.buildPb.Output.Status) || protoutil.IsEnded(s.buildPb.Status) {
+		if protoutil.IsEnded(s.buildPb.Output.Status) {
 			panic(errors.New("cannot mutate ended build"))
 		}
 	}

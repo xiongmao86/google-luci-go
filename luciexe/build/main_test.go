@@ -117,7 +117,6 @@ func TestMain(t *testing.T) {
 				So(getFinal(), ShouldResembleProto, &bbpb.Build{
 					StartTime: nowpb,
 					EndTime:   nowpb,
-					Status:    bbpb.Status_SUCCESS,
 					Output: &bbpb.Build_Output{
 						Status: bbpb.Status_SUCCESS,
 					},
@@ -135,7 +134,6 @@ func TestMain(t *testing.T) {
 				So(getFinal(), ShouldResembleProto, &bbpb.Build{
 					StartTime: nowpb,
 					EndTime:   nowpb,
-					Status:    bbpb.Status_SUCCESS,
 					Output: &bbpb.Build_Output{
 						Status: bbpb.Status_SUCCESS,
 					},
@@ -181,7 +179,6 @@ func TestMain(t *testing.T) {
 				So(getFinal(), ShouldResembleProto, &bbpb.Build{
 					StartTime: nowpb,
 					EndTime:   nowpb,
-					Status:    bbpb.Status_FAILURE,
 					Output: &bbpb.Build_Output{
 						Status: bbpb.Status_FAILURE,
 					},
@@ -199,7 +196,6 @@ func TestMain(t *testing.T) {
 				So(getFinal(), ShouldResembleProto, &bbpb.Build{
 					StartTime: nowpb,
 					EndTime:   nowpb,
-					Status:    bbpb.Status_INFRA_FAILURE,
 					Output: &bbpb.Build_Output{
 						Status: bbpb.Status_INFRA_FAILURE,
 					},

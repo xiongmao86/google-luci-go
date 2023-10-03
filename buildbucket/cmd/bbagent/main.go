@@ -792,11 +792,7 @@ func mainImpl() int {
 	buildsCh.CloseAndDrain(cctx)
 
 	// Now that the builds channel has been closed, update bb directly.
-	// TODO(crbug.com/4698582): use build.output.status instead when changing
-	// luciexe to update Build.Output.Status instead of Build.Status.
 	updateMask := []string{
-		"build.status",
-		"build.status_details",
 		"build.output.status",
 		"build.output.status_details",
 		"build.summary_markdown",

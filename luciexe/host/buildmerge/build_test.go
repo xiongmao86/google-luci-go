@@ -41,7 +41,6 @@ func TestSetErrorOnBuild(t *testing.T) {
 			setErrorOnBuild(build, errors.New("hi"))
 			So(build, ShouldResembleProto, &bbpb.Build{
 				SummaryMarkdown: "\n\nError in build protocol: hi",
-				Status:          bbpb.Status_INFRA_FAILURE,
 				Output: &bbpb.Build_Output{
 					Status:          bbpb.Status_INFRA_FAILURE,
 					SummaryMarkdown: "\n\nError in build protocol: hi",
@@ -61,7 +60,6 @@ func TestSetErrorOnBuild(t *testing.T) {
 			build.SummaryMarkdown = ""
 			build.Output.SummaryMarkdown = ""
 			So(build, ShouldResembleProto, &bbpb.Build{
-				Status: bbpb.Status_INFRA_FAILURE,
 				Output: &bbpb.Build_Output{
 					Status: bbpb.Status_INFRA_FAILURE,
 				},
@@ -86,7 +84,6 @@ func TestProcessFinalBuild(t *testing.T) {
 					"Expected a terminal build status, got STATUS_UNSPECIFIED."),
 				UpdateTime: now,
 				EndTime:    now,
-				Status:     bbpb.Status_INFRA_FAILURE,
 				Output: &bbpb.Build_Output{
 					Status: bbpb.Status_INFRA_FAILURE,
 					SummaryMarkdown: ("\n\nError in build protocol: " +
@@ -109,7 +106,6 @@ func TestProcessFinalBuild(t *testing.T) {
 			So(build, ShouldResembleProto, &bbpb.Build{
 				UpdateTime: now,
 				EndTime:    now,
-				Status:     bbpb.Status_SUCCESS,
 				Steps: []*bbpb.Step{
 					{Status: bbpb.Status_SUCCESS, EndTime: now},
 				},
@@ -134,7 +130,6 @@ func TestProcessFinalBuild(t *testing.T) {
 			So(build, ShouldResembleProto, &bbpb.Build{
 				UpdateTime: now,
 				EndTime:    now,
-				Status:     bbpb.Status_SUCCESS,
 				Steps: []*bbpb.Step{
 					{Status: bbpb.Status_SUCCESS, EndTime: now},
 					{
