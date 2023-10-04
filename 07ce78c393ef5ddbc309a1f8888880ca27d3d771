@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c6873e_11cbc818",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T06:11:27Z",
+      "side": 1,
+      "message": "when not using policy based management, we still perform the notification immediately.\nwhere do we change this flag back to true in that case?",
+      "range": {
+        "startLine": 892,
+        "startChar": 3,
+        "endLine": 892,
+        "endChar": 64
+      },
+      "revId": "07ce78c393ef5ddbc309a1f8888880ca27d3d771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
