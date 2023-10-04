@@ -151,11 +151,23 @@ export const routes: RouteObject[] = [
     children: [
       {
         index: true,
-        lazy: () => import('@/bisection/pages/failure_analyses'),
+        lazy: () => import('@/bisection/pages/analyses_default_tab'),
+      },
+      {
+        path: 'analysis',
+        lazy: () => import('@/bisection/pages/compile_analyses_tab'),
       },
       {
         path: 'analysis/b/:bbid',
         lazy: () => import('@/bisection/pages/analysis_details'),
+      },
+      {
+        path: 'test-analysis',
+        lazy: () => import('@/bisection/pages/test_analyses_tab'),
+      },
+      {
+        path: 'test-analysis/b/:id',
+        lazy: () => import('@/bisection/pages/test_analysis_details'),
       },
     ],
   },
