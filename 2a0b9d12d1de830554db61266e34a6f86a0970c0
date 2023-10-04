@@ -84,6 +84,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "466d10f9_6bf92536",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T05:10:26Z",
+      "side": 1,
+      "message": "I think rename `activatedPolicyIDs` to `policyIDs` in the function parameter can reduce the confusion here.",
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cecd1691_61d0d0b9",
         "filename": "analysis/internal/bugs/policy/applyer.go",
         "patchSetId": 2
@@ -452,6 +469,23 @@
         "endLine": 220,
         "endChar": 39
       },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba94b31_39a96cd5",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T05:10:26Z",
+      "side": 1,
+      "message": "Can the comment template be a empty string ?",
       "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
