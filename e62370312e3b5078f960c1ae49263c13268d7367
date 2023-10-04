@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a334e7a7_d54a7b2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "th",
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca65b436_2d48f72b",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "it\u0027s a pity that this isn\u0027t `compile-analysis`.",
+      "range": {
+        "startLine": 161,
+        "startChar": 15,
+        "endLine": 161,
+        "endChar": 23
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b33dc0_3e4249a0",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "Visually, test-analysis and analysis are both under a parent with a tab selector, while the details pages are not.\nSo it makes more sense to group test-analysis and analysis tabs under the same page, and declare the tab selector there (instead of conditionally rendering the tab selector).\n\nIt will look like this.\n```\n  {\n    path: \u0027bisection\u0027,\n    lazy: () \u003d\u003e import(\u0027@/bisection/layouts/base\u0027),\n    children: [\n      {\n        path: \u0027\u0027,\n        // This is where we render the tab selector.\n        lazy: () \u003d\u003e import(\u0027@/bisection/pages/analyses_page\u0027),\n        children: [\n          {\n            index: true,\n            lazy: () \u003d\u003e import(\u0027@/bisection/pages/analyses_default_tab\u0027),\n          },\n          {\n            path: \u0027analysis\u0027,\n            lazy: () \u003d\u003e import(\u0027@/bisection/pages/compile_analyses_tab\u0027),\n          },\n          {\n            path: \u0027test-analysis\u0027,\n            lazy: () \u003d\u003e import(\u0027@/bisection/pages/test_analyses_tab\u0027),\n          },\n        ],\n      },\n      {\n        path: \u0027analysis/b/:bbid\u0027,\n        lazy: () \u003d\u003e import(\u0027@/bisection/pages/analysis_details\u0027),\n      },\n      {\n        path: \u0027test-analysis/b/:id\u0027,\n        lazy: () \u003d\u003e import(\u0027@/bisection/pages/test_analysis_details\u0027),\n      },\n    ],\n  },\n```",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 8
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92db219d_d462c4a9",
@@ -180,6 +243,190 @@
         "startChar": 0,
         "endLine": 40,
         "endChar": 9
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5fafea_e8d28214",
+        "filename": "milo/ui/src/bisection/components/culprit_verification_table/culprit_verification_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "do not abuse `TypeA | TypeB`.\nIt makes static analysis a lot harder. Generally, this should be reserved for simply cases (e.g. TypeA | null) or enums.\n\nYou can refactor the component to take `readonly Suspect[]` from Props, and compute the suspect array in the parent components.\nThe parents do not need to check what analysis this is, so we can get rid of a lot of conditional statements.",
+      "range": {
+        "startLine": 43,
+        "startChar": 29,
+        "endLine": 43,
+        "endChar": 64
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34270ea3_2ad464d1",
+        "filename": "milo/ui/src/bisection/components/culprits_table/culprits_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "likewise, do not abuse `TypeA | TypeB`.\nYou can fix this by\n1. declare an interface type\n```\ninterface VerificationDetails {\n  suspectRerun?: SingleRerun;\n  parentRerun?: SingleRerun;\n}\n```\n2. or list the needed properties as react props directly\n```\ninterface Props {\n  suspectRerun?: SingleRerun;\n  parentRerun?: SingleRerun;\n}\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 70
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706b3eb4_b525283e",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table_row/nthsection_analysis_table_row.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "Q: why do we override the type when analysis type is not `CompileAnalysis`?",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 79
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f711f1_2bbe165e",
+        "filename": "milo/ui/src/bisection/layouts/base.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "conditionally rendering the tab selector is really weird.\nPerhaps we need to rethink how we mount the tabs and pages to routes.\n\nSee my comments on the routes definition.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6bae78_93b1f758",
+        "filename": "milo/ui/src/bisection/pages/bisection_page.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "where is this used?",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c5904b_edee6612",
+        "filename": "milo/ui/src/bisection/pages/test_analysis_details.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "nit: move out of the function.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599aca2d_09ca27e2",
+        "filename": "milo/ui/src/bisection/pages/test_analysis_details.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "tiny nit: move this to the top.\nParams are basically props but declared in a different way. Declaring it at the top makes it clearer what the component expect from the parent/router.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c0b88bd_d3e0b672",
+        "filename": "milo/ui/src/bisection/pages/test_analysis_details.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:04:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed. Typescript will do type narrowing and infer that at this point analysis is always successfully queried.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 29
       },
       "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
