@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2082047b_cce7810a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:45:03Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb9e8d9d_7a42b677",
@@ -184,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5cb7990_913259e2",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:45:03Z",
+      "side": 1,
+      "message": "how about `10_000`?",
+      "parentUuid": "2ce5b435_704a95cf",
+      "range": {
+        "startLine": 28,
+        "startChar": 31,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32d5fae7_fddae2ef",
         "filename": "analysis/internal/bugs/policy/template.go",
         "patchSetId": 2
@@ -195,6 +236,30 @@
       "writtenOn": "2023-09-29T07:04:14Z",
       "side": 1,
       "message": "Just curious: why number 2?",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5adb22ce_38ada678",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:45:03Z",
+      "side": 1,
+      "message": "I think this is because the limit is enforced loosely (documented above), which is because we need to replace variables in the template, so the output may go over the limit slightly.",
+      "parentUuid": "32d5fae7_fddae2ef",
       "range": {
         "startLine": 51,
         "startChar": 14,
