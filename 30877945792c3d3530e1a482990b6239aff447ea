@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271e5ee0_0e014340",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T06:05:11Z",
+      "side": 0,
+      "message": "just to confirm, this change has no effect right? before the CL, we did not write the update to the DB when the bug is not filed.",
+      "range": {
+        "startLine": 1207,
+        "startChar": 1,
+        "endLine": 1210,
+        "endChar": 2
+      },
+      "revId": "30877945792c3d3530e1a482990b6239aff447ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
