@@ -600,6 +600,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cb93cb_9ccaf1f9",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b40f41a_12c44565",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "884d82d8_b1a0eb81",
@@ -671,6 +695,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f872c0_9ac58bd8",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951d998d_1fbcf0f3",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5049fa4a_762a1e1d",
@@ -684,6 +732,30 @@
       "writtenOn": "2023-08-24T22:26:53Z",
       "side": 1,
       "message": "s//its/",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 42
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83592c3_2aa1fcc6",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5049fa4a_762a1e1d",
       "range": {
         "startLine": 95,
         "startChar": 38,
@@ -765,6 +837,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00a7857_d9c2a442",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c509e6d_2671657a",
+      "range": {
+        "startLine": 109,
+        "startChar": 32,
+        "endLine": 109,
+        "endChar": 68
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e5e968b_41f9036d",
@@ -782,6 +878,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c35dbf7_235d43a3",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e5e968b_41f9036d",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74357daf_65f6a010",
@@ -795,6 +909,30 @@
       "writtenOn": "2023-08-24T22:26:53Z",
       "side": 1,
       "message": "nit: s//AddValue/",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 22
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75301ba_24d71936",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74357daf_65f6a010",
       "range": {
         "startLine": 158,
         "startChar": 17,
@@ -888,6 +1026,30 @@
       "writtenOn": "2023-08-24T22:26:53Z",
       "side": 1,
       "message": "if `lines` has zero lines, returns nil.?",
+      "range": {
+        "startLine": 243,
+        "startChar": 3,
+        "endLine": 243,
+        "endChar": 21
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc63c571_58bc8881",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31342307_854cd897",
       "range": {
         "startLine": 243,
         "startChar": 3,

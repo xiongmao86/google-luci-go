@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab04d324_8943e2bd",
+        "filename": "common/testing/assert/assertimpl/failure_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:56:53Z",
+      "side": 1,
+      "message": "\u003e File is not `gci`-ed with --skip-generated -s standard -s default -s prefix(go.chromium.org) --custom-order\n\nPlease fix.",
+      "parentUuid": "31fcbf06_7908f502",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "38882d272aa69439686af6e146ac9bd303e3511f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb29b053_fc1af070",
+        "filename": "common/testing/assert/assertimpl/failure_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:56:53Z",
+      "side": 1,
+      "message": "\u003e func `dump` is unused\n\nPlease fix.",
+      "parentUuid": "de6259c8_d838a62a",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "38882d272aa69439686af6e146ac9bd303e3511f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
