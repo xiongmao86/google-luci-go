@@ -271,6 +271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40feed73_b7c3b03f",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:35:34Z",
+      "side": 1,
+      "message": "I changed the name of this thing to `SetDiffHintNames` for consistency with `SetDiff` and made `operator` a regular parameter.",
+      "parentUuid": "ca7ef4dd_73e85528",
+      "range": {
+        "startLine": 137,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 27
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4723a26_9804bf83",
