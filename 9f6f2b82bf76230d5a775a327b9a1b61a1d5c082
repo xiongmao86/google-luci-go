@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e78379_4f04dc7c",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-04T00:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ce58831_585150b5",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 28
+      },
+      "revId": "9f6f2b82bf76230d5a775a327b9a1b61a1d5c082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24e29c8f_087ffee4",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-02T14:40:36Z",
       "side": 1,
       "message": "Any reason on why not use a bool? Will `ShadowInput` add more fields in the future?",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 32
+      },
+      "revId": "9f6f2b82bf76230d5a775a327b9a1b61a1d5c082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d5b6eb0_6866b5d9",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-04T00:17:32Z",
+      "side": 1,
+      "message": "Yeah that\u0027s exactly the reason: to make future extension easier. \n\n(Originally I plan to have a `use_parent_agent_input` field to control whether the child should inherit agent input from parent or not. But after discussion with Robbie, I decided to make all shadow children inherit from their parent. But because of that, I think it may be safer to keep ShadowInput as a message just in case we regret and want to add the field back.)",
+      "parentUuid": "24e29c8f_087ffee4",
       "range": {
         "startLine": 527,
         "startChar": 0,
