@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47b8b7fe_f352aca4",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T23:33:16Z",
+      "side": 1,
+      "message": "it works now. the padding on a few pages seem to be too small though.\nhttps://screenshot.googleplex.com/8YDLtqixp6bf9JM\nhttps://screenshot.googleplex.com/4GZSWgYZTZwUxw8",
+      "parentUuid": "6c1d2405_c35d5e53",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19967b10_f9064fe0",
         "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
         "patchSetId": 13
@@ -684,6 +708,30 @@
       "side": 1,
       "message": "In compile analysis, rerun can have type `Nthsection` or `culprit verification`, because it reuses build result from culprit verification in nthsection analysis. \n\nIn test analysis, all reruns for nthsection are `nthsection` reruns, and the type is not returned by the rpc. That\u0027s why we hardcode it here.",
       "parentUuid": "706b3eb4_b525283e",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 79
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9dfad51_cb257296",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table_row/nthsection_analysis_table_row.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T23:33:16Z",
+      "side": 1,
+      "message": "Would be great to add \"the type is not returned by the rpc\" to the comment to make it clearer.\nOr change `analysisType` to `defaultAnalysis` type so you can hard code it in the parent rather than here (so the table row is free of parent specific knowledge).",
+      "parentUuid": "da1290a3_6cd94baf",
       "range": {
         "startLine": 67,
         "startChar": 10,
