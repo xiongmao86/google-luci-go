@@ -84,6 +84,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6809d17a_8f368207",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T04:07:26Z",
+      "side": 1,
+      "message": "In the future, it would be great if we can split the CL into smaller chunks.\nFor example, the detail pages can be implemented in separate CLs.\nSmaller CLs are usually easier to review.",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 8
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92db219d_d462c4a9",
         "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
         "patchSetId": 13
