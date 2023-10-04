@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f31ced_79d83608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-04T02:03:46Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "cfe980db74edde0bb22aa1e2262313204ea161d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b53973e_727e0672",
+        "filename": "config_service/rpc/get_project_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-04T02:03:46Z",
+      "side": 1,
+      "message": "I\u0027d add \n\n```\n\t// Sort the files from smallest to largest so that the response will include\n\t// as many smaller config as possible.\n\tslices.SortFunc(files, func(a, b *model.File) int {\n\t\treturn int(a.Size - b.Size)\n\t})\n```\nafter this line so that we can include as many small configs as possible while leave the large configuration to use signed url. This way client side would be much more efficient. WDYT?",
+      "revId": "cfe980db74edde0bb22aa1e2262313204ea161d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf36619_3d9d37b6",
+        "filename": "config_service/testutil/testing.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-04T02:03:46Z",
+      "side": 1,
+      "message": "nit: del",
+      "revId": "cfe980db74edde0bb22aa1e2262313204ea161d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
