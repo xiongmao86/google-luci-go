@@ -27,13 +27,13 @@ import { nanoid } from 'nanoid';
 import { PlainTable } from '@/bisection/components/plain_table/plain_table';
 import { getCommitShortHash } from '@/bisection/tools/commit_formatters';
 import { displayRerunStatus } from '@/bisection/tools/info_display';
-import { EMPTY_LINK, linkToBuild } from '@/bisection/tools/link_constructors';
+import { linkToBuild } from '@/bisection/tools/link_constructors';
 import {
   Culprit,
   CulpritAction,
   CulpritActionType,
   CulpritInactionReason,
-  SuspectVerificationDetails,
+  SingleRerun,
 } from '@/common/services/luci_bisection';
 
 interface CulpritsTableProps {
@@ -49,7 +49,8 @@ interface CulpritActionTableCellProps {
 }
 
 interface VerificationDetailsTableProps {
-  details: SuspectVerificationDetails;
+  suspectRerun?: SingleRerun;
+  parentRerun?: SingleRerun;
 }
 
 const CULPRIT_ACTION_DESCRIPTIONS: Record<CulpritActionType, string> = {
@@ -139,37 +140,26 @@ const CulpritActionTableCell = ({ action }: CulpritActionTableCellProps) => {
 };
 
 export const VerificationDetailsTable = ({
-  details,
+  suspectRerun,
+  parentRerun,
 }: VerificationDetailsTableProps) => {
-  if (!details.suspectRerun && !details.parentRerun) {
+  if (!suspectRerun && !parentRerun) {
     return <>No rerun found</>;
   }
-  let culpritRerunBuildLink = EMPTY_LINK;
-  if (details.suspectRerun) {
-    culpritRerunBuildLink = linkToBuild(details.suspectRerun.bbid);
-  }
-
-  let parentRerunBuildLink = EMPTY_LINK;
-  if (details.parentRerun) {
-    parentRerunBuildLink = linkToBuild(details.parentRerun.bbid);
-  }
-
   return (
     <PlainTable>
       <TableBody>
         <TableRow>
           <TableCell>
             Culprit commit:{' '}
-            {details.suspectRerun && (
+            {suspectRerun && (
               <Link
-                href={culpritRerunBuildLink.url}
+                href={linkToBuild(suspectRerun.bbid).url}
                 target="_blank"
                 rel="noreferrer"
                 underline="always"
               >
-                {displayRerunStatus(
-                  details.suspectRerun.rerunResult.rerunStatus,
-                )}
+                {displayRerunStatus(suspectRerun.rerunResult?.rerunStatus)}
               </Link>
             )}
           </TableCell>
@@ -177,16 +167,14 @@ export const VerificationDetailsTable = ({
         <TableRow>
           <TableCell>
             Parent commit:{' '}
-            {details.parentRerun && (
+            {parentRerun && (
               <Link
-                href={parentRerunBuildLink.url}
+                href={linkToBuild(parentRerun.bbid).url}
                 target="_blank"
                 rel="noreferrer"
                 underline="always"
               >
-                {displayRerunStatus(
-                  details.parentRerun.rerunResult.rerunStatus,
-                )}
+                {displayRerunStatus(parentRerun.rerunResult?.rerunStatus)}
               </Link>
             )}
           </TableCell>
@@ -223,7 +211,10 @@ const CulpritTableRow = ({ culprit }: CulpritTableRowProps) => {
           </Link>
         </TableCell>
         <TableCell>
-          <VerificationDetailsTable details={culprit.verificationDetails} />
+          <VerificationDetailsTable
+            suspectRerun={culprit.verificationDetails.suspectRerun}
+            parentRerun={culprit.verificationDetails.parentRerun}
+          />
         </TableCell>
         {culpritAction.length > 0 ? (
           <CulpritActionTableCell action={culpritAction[0]} />

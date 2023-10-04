@@ -12,137 +12,26 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import CommentIcon from '@mui/icons-material/Comment';
-import ReplayIcon from '@mui/icons-material/Replay';
-import { Typography } from '@mui/material';
 import Link from '@mui/material/Link';
 import TableCell from '@mui/material/TableCell';
 import TableRow from '@mui/material/TableRow';
 import { Link as RouterLink } from 'react-router-dom';
 
-import { getCommitShortHash } from '@/bisection/tools/commit_formatters';
-import { EMPTY_LINK, linkToBuilder } from '@/bisection/tools/link_constructors';
+import { linkToBuilder } from '@/bisection/tools/link_constructors';
 import {
   getFormattedDuration,
   getFormattedTimestamp,
 } from '@/bisection/tools/timestamp_formatters';
-import {
-  Analysis,
-  AnalysisStatus,
-  Culprit,
-  CulpritActionType,
-} from '@/common/services/luci_bisection';
+import { Analysis } from '@/common/services/luci_bisection';
 
-interface CulpritActionIconProps {
-  actionType: CulpritActionType;
-}
-
-const CulpritActionIcon = ({ actionType }: CulpritActionIconProps) => {
-  switch (actionType) {
-    case 'CULPRIT_AUTO_REVERTED':
-      return (
-        <ReplayIcon
-          fontSize="small"
-          sx={{ paddingRight: '0.25rem', color: 'var(--failure-color)' }}
-          data-testid="culprit-action-icon-auto-reverted"
-        />
-      );
-    case 'REVERT_CL_CREATED':
-      return (
-        <ReplayIcon
-          fontSize="small"
-          sx={{ paddingRight: '0.25rem', color: 'var(--warning-text-color)' }}
-          data-testid="culprit-action-icon-revert-created"
-        />
-      );
-    case 'CULPRIT_CL_COMMENTED':
-      return (
-        <CommentIcon
-          fontSize="small"
-          sx={{ paddingRight: '0.25rem', color: 'var(--light-text-color)' }}
-          data-testid="culprit-action-icon-culprit-commented"
-        />
-      );
-    case 'EXISTING_REVERT_CL_COMMENTED':
-      return (
-        <CommentIcon
-          fontSize="small"
-          sx={{ paddingRight: '0.25rem', color: 'var(--warning-text-color)' }}
-          data-testid="culprit-action-icon-revert-commented"
-        />
-      );
-    default:
-      return <></>;
-  }
-};
-
-interface CulpritSpanProps {
-  culprit: Culprit;
-}
-
-const CulpritSpan = ({ culprit }: CulpritSpanProps) => {
-  let description = getCommitShortHash(culprit.commit.id);
-  if (culprit.reviewTitle) {
-    description += `: ${culprit.reviewTitle}`;
-  }
-
-  return (
-    <span className="span-link">
-      <Link
-        data-testid="analysis_table_row_culprit_link"
-        href={culprit.reviewUrl}
-        target="_blank"
-        rel="noreferrer"
-        underline="always"
-      >
-        <Typography display="flex" variant="inherit">
-          {culprit.culpritAction?.map((action) => (
-            <CulpritActionIcon
-              actionType={action.actionType}
-              key={action.actionType}
-            ></CulpritActionIcon>
-          ))}
-          {description}
-        </Typography>
-      </Link>
-    </span>
-  );
-};
-
-interface CulpritsTableCellProps {
-  culprits: Culprit[] | undefined;
-  status: AnalysisStatus;
-}
-
-const CulpritsTableCell = ({ culprits, status }: CulpritsTableCellProps) => {
-  if (culprits == null || culprits.length == 0) {
-    return (
-      <TableCell>
-        <span className="data-placeholder">
-          {status === 'SUSPECTFOUND' && 'Suspect found (not verified)'}
-        </span>
-      </TableCell>
-    );
-  }
-
-  return (
-    <TableCell>
-      {culprits.map((culprit) => (
-        <CulpritSpan culprit={culprit} key={culprit.reviewUrl}></CulpritSpan>
-      ))}
-    </TableCell>
-  );
-};
+import { CulpritsTableCell } from './culprit_table_cell';
 
 interface AnalysisTableProps {
   analysis: Analysis;
 }
 
 export const AnalysisTableRow = ({ analysis }: AnalysisTableProps) => {
-  let builderLink = EMPTY_LINK;
-  if (analysis.builder) {
-    builderLink = linkToBuilder(analysis.builder);
-  }
+  const builderLink = analysis.builder ? linkToBuilder(analysis.builder) : null;
 
   return (
     <TableRow hover data-testid="analysis_table_row">
@@ -165,7 +54,7 @@ export const AnalysisTableRow = ({ analysis }: AnalysisTableProps) => {
         {getFormattedDuration(analysis.createdTime, analysis.endTime)}
       </TableCell>
       <TableCell>
-        {analysis.builder && (
+        {builderLink && (
           <Link
             href={builderLink.url}
             target="_blank"
