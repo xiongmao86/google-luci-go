@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92db219d_d462c4a9",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T02:49:00Z",
+      "side": 1,
+      "message": "the link doesn\u0027t lead us to anywhere in the demo.\nCould you deploy it again?",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19967b10_f9064fe0",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T02:49:00Z",
+      "side": 1,
+      "message": "Q: is there any reason we store a page and a page -\u003e page token mapping, instead of simply storing an array of page tokens? With the later approach, you don\u0027t need the `onSuccess` handler, navigating between pages is just pushing/poping page tokens.\n\nIn any case, I see the pattern is already used in the other table, so you don\u0027t need to change it in this CL.",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45ca9fc_a769b25b",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T02:49:00Z",
+      "side": 1,
+      "message": "This will always be true. Maybe you want `analyses.length`.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56002fd8_81084016",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T02:49:00Z",
+      "side": 1,
+      "message": "nit: `!nextPageToken`",
+      "range": {
+        "startLine": 142,
+        "startChar": 21,
+        "endLine": 142,
+        "endChar": 72
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5573963_15f73c87",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T02:49:00Z",
+      "side": 1,
+      "message": "since this is shared between two files, maybe move this to a separate file `analysis_overview/common.ts` or something.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666fa3ba_06163494",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T02:49:00Z",
+      "side": 1,
+      "message": "Unless undefined/null is considered a valid analysis result, I find it quite weird to handle the undefined/null case in the function.\nBetter to handle it at the caller site.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2434ef90_dd92ca61",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T02:49:00Z",
+      "side": 1,
+      "message": "nit:\n```\nresult?.remainingNthSectionRange?.lastPassed \u0026\u0026\nresult.remainingNthSectionRange.firstFailed\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3cbae09_707b69e8",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-04T02:49:00Z",
+      "side": 1,
+      "message": "nit: insert empty line above.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
