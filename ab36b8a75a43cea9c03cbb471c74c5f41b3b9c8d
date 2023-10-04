@@ -461,6 +461,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5edda80b_9b555e0e",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T03:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69fca685_101fa74f",
+      "range": {
+        "startLine": 53,
+        "startChar": 55,
+        "endLine": 53,
+        "endChar": 80
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1391e2a_ca199863",
@@ -484,6 +508,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9893503_8a0e0f48",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T03:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1391e2a_ca199863",
+      "range": {
+        "startLine": 73,
+        "startChar": 33,
+        "endLine": 73,
+        "endChar": 37
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79a145bf_e18c05da",
@@ -497,6 +545,30 @@
       "writtenOn": "2023-08-24T22:26:53Z",
       "side": 1,
       "message": "s///\n\nDelete, fluff language",
+      "range": {
+        "startLine": 76,
+        "startChar": 39,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddc8e29_34c77beb",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T03:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a145bf_e18c05da",
       "range": {
         "startLine": 76,
         "startChar": 39,
