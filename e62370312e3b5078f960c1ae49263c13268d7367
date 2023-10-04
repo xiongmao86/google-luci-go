@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3088b9e_20bcdff0",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Bisection has links to this page in CL comments. If we need to change to `compile-analysis` we need to change the link in the comments as well. Perhaps also need to make both link works for the migration. \nI don\u0027t think we will do this in the near future.",
+      "parentUuid": "ca65b436_2d48f72b",
+      "range": {
+        "startLine": 161,
+        "startChar": 15,
+        "endLine": 161,
+        "endChar": 23
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79b33dc0_3e4249a0",
@@ -82,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f346cf02_060e407d",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Thanks. This works. :D",
+      "parentUuid": "79b33dc0_3e4249a0",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 8
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6809d17a_8f368207",
@@ -95,6 +143,30 @@
       "writtenOn": "2023-10-04T04:07:26Z",
       "side": 1,
       "message": "In the future, it would be great if we can split the CL into smaller chunks.\nFor example, the detail pages can be implemented in separate CLs.\nSmaller CLs are usually easier to review.",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 8
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de7eeda_89e27df0",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Yes, I agree. Thanks for reviewing this big CL, Weiwei.",
+      "parentUuid": "6809d17a_8f368207",
       "range": {
         "startLine": 168,
         "startChar": 6,
@@ -130,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c1d2405_c35d5e53",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Is this still a problem?",
+      "parentUuid": "92db219d_d462c4a9",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19967b10_f9064fe0",
         "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
         "patchSetId": 13
@@ -141,6 +237,30 @@
       "writtenOn": "2023-10-04T02:49:00Z",
       "side": 1,
       "message": "Q: is there any reason we store a page and a page -\u003e page token mapping, instead of simply storing an array of page tokens? With the later approach, you don\u0027t need the `onSuccess` handler, navigating between pages is just pushing/poping page tokens.\n\nIn any case, I see the pattern is already used in the other table, so you don\u0027t need to change it in this CL.",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad389ff8_f1379234",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "This pattern is from the legacy code. I will refactor this in following CL.",
+      "parentUuid": "19967b10_f9064fe0",
       "range": {
         "startLine": 53,
         "startChar": 5,
@@ -174,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07baef6_57593650",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "updated. Turns out this function is never used when `analyses.length \u003d\u003d\u003d 0`",
+      "parentUuid": "f45ca9fc_a769b25b",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56002fd8_81084016",
@@ -187,6 +331,30 @@
       "writtenOn": "2023-10-04T02:49:00Z",
       "side": 1,
       "message": "nit: `!nextPageToken`",
+      "range": {
+        "startLine": 142,
+        "startChar": 21,
+        "endLine": 142,
+        "endChar": 72
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af04bcd_c08cfc14",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56002fd8_81084016",
       "range": {
         "startLine": 142,
         "startChar": 21,
@@ -220,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3306beb_659d66e3",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5573963_15f73c87",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "666fa3ba_06163494",
@@ -233,6 +425,30 @@
       "writtenOn": "2023-10-04T02:49:00Z",
       "side": 1,
       "message": "Unless undefined/null is considered a valid analysis result, I find it quite weird to handle the undefined/null case in the function.\nBetter to handle it at the caller site.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfba154d_f5edab74",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "666fa3ba_06163494",
       "range": {
         "startLine": 55,
         "startChar": 2,
@@ -266,6 +482,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72d58a1_2e94a855",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2434ef90_dd92ca61",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3cbae09_707b69e8",
@@ -279,6 +519,30 @@
       "writtenOn": "2023-10-04T02:49:00Z",
       "side": 1,
       "message": "nit: insert empty line above.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd32f72_f1d25a0e",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3cbae09_707b69e8",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -312,6 +576,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "475f8c54_2a6f074e",
+        "filename": "milo/ui/src/bisection/components/culprit_verification_table/culprit_verification_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a5fafea_e8d28214",
+      "range": {
+        "startLine": 43,
+        "startChar": 29,
+        "endLine": 43,
+        "endChar": 64
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34270ea3_2ad464d1",
@@ -325,6 +613,30 @@
       "writtenOn": "2023-10-04T04:04:46Z",
       "side": 1,
       "message": "likewise, do not abuse `TypeA | TypeB`.\nYou can fix this by\n1. declare an interface type\n```\ninterface VerificationDetails {\n  suspectRerun?: SingleRerun;\n  parentRerun?: SingleRerun;\n}\n```\n2. or list the needed properties as react props directly\n```\ninterface Props {\n  suspectRerun?: SingleRerun;\n  parentRerun?: SingleRerun;\n}\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 70
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b133bbe9_bf632609",
+        "filename": "milo/ui/src/bisection/components/culprits_table/culprits_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Turns out the `SuspectVerificationDetails` and `TestSuspectVerificationDetails` have the same field they can be combined.",
+      "parentUuid": "34270ea3_2ad464d1",
       "range": {
         "startLine": 53,
         "startChar": 11,
@@ -360,6 +672,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da1290a3_6cd94baf",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table_row/nthsection_analysis_table_row.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "In compile analysis, rerun can have type `Nthsection` or `culprit verification`, because it reuses build result from culprit verification in nthsection analysis. \n\nIn test analysis, all reruns for nthsection are `nthsection` reruns, and the type is not returned by the rpc. That\u0027s why we hardcode it here.",
+      "parentUuid": "706b3eb4_b525283e",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 79
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2f711f1_2bbe165e",
         "filename": "milo/ui/src/bisection/layouts/base.tsx",
         "patchSetId": 13
@@ -371,6 +707,30 @@
       "writtenOn": "2023-10-04T04:04:46Z",
       "side": 1,
       "message": "conditionally rendering the tab selector is really weird.\nPerhaps we need to rethink how we mount the tabs and pages to routes.\n\nSee my comments on the routes definition.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4c2924_1eca10bb",
+        "filename": "milo/ui/src/bisection/layouts/base.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2f711f1_2bbe165e",
       "range": {
         "startLine": 32,
         "startChar": 8,
@@ -404,6 +764,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec840247_b85759c7",
+        "filename": "milo/ui/src/bisection/pages/bisection_page.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "This was not used, but now used after change the routes.",
+      "parentUuid": "ec6bae78_93b1f758",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12c5904b_edee6612",
@@ -417,6 +801,30 @@
       "writtenOn": "2023-10-04T04:04:46Z",
       "side": 1,
       "message": "nit: move out of the function.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4091f607_489a8848",
+        "filename": "milo/ui/src/bisection/pages/test_analysis_details.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c5904b_edee6612",
       "range": {
         "startLine": 42,
         "startChar": 2,
@@ -450,6 +858,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3fcc38_37df99b2",
+        "filename": "milo/ui/src/bisection/pages/test_analysis_details.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "599aca2d_09ca27e2",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c0b88bd_d3e0b672",
@@ -463,6 +895,30 @@
       "writtenOn": "2023-10-04T04:04:46Z",
       "side": 1,
       "message": "I don\u0027t think this is needed. Typescript will do type narrowing and infer that at this point analysis is always successfully queried.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 29
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77fdbb1_992a7556",
+        "filename": "milo/ui/src/bisection/pages/test_analysis_details.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T23:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c0b88bd_d3e0b672",
       "range": {
         "startLine": 108,
         "startChar": 2,
