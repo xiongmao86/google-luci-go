@@ -390,6 +390,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e12a86_8aa0c111",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:59:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "15a7ed58_3a165b3e",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69fca685_101fa74f",
@@ -454,6 +478,30 @@
         "startChar": 39,
         "endLine": 76,
         "endChar": 48
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e14fe2_c77903dc",
+        "filename": "common/testing/assert/assertimpl/failure_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-04T02:59:37Z",
+      "side": 1,
+      "message": "\u003e func `dump` is unused\n\nPlease fix.",
+      "parentUuid": "b9a89e7a_d963eb07",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
       },
       "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
