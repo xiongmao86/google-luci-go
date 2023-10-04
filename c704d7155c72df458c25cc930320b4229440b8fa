@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "679e63f2_a812fb25",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T00:19:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c068c92_4be31987",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 8
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1ba0a70_0fcafae5",
@@ -106,6 +130,30 @@
       "writtenOn": "2023-10-03T06:22:50Z",
       "side": 1,
       "message": "Since those components are now shared.\nExtract Culprits... Components to a separate file/module.",
+      "range": {
+        "startLine": 117,
+        "startChar": 13,
+        "endLine": 117,
+        "endChar": 30
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64fb374_1ec95835",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T00:19:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1ba0a70_0fcafae5",
       "range": {
         "startLine": 117,
         "startChar": 13,
@@ -139,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c4cf63_866b5d2f",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T00:19:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2520ee8e_3dcef0dc",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cc0d33b_3fb9855d",
@@ -162,6 +234,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14971059_351dc939",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T00:19:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc0d33b_3fb9855d",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8247b4a_ecb7c82f",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T00:19:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc0d33b_3fb9855d",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "513351fb_58719d6d",
@@ -175,6 +295,30 @@
       "writtenOn": "2023-10-03T06:22:50Z",
       "side": 1,
       "message": "I don\u0027t think this is the right boundary for a component.\n\nThe component doesn\u0027t really have too much to do with analysis other than the loading/error labels. \n\nIf we replace those with generic labels, then the rest is just\n1. rendering a list of generic headers in a table head, and\n2. passing the page control mechanism to \u003cTablePagination /\u003e, and\n3. a layout (i.e. a paginater under table), and\n4. a loading spinner.\n\nI don\u0027t think that\u0027s a set of features we should bundle in a component. Especially when we need to pass some many properties from the parent (which means the parents are forced to query data and handle pagination in a certain way).\n\nWhile this does reduce code duplication, but at the cost of flexibility and makes the code harder to trace. Composing the components directly at the parent level is a lot cleaner than making a \"table layout\" and reusing it. One supporting evidence is that MUI doesn\u0027t offer a component that combines a Table, a paginator, a loading spinner, and a place to inject children, even though that seems to be a very common use case.\n\nI think its better to just merge all of this into the parent components. The fact that two tables share the same layout/load spinner is more of a coincidence than a rule. They could very well diverge in the future.\n\nTo reduce code duplication, you can instead extract and reuse components like \"AnalysesTableHeader\", \"AnalyssesPaginator\", \"AnalysesErrorAlert\" etc. But even those components has questionable value.",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "c704d7155c72df458c25cc930320b4229440b8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d86273_0d69c844",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/paginate_analyses_table.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-04T00:19:11Z",
+      "side": 1,
+      "message": "Updated. Removed this component, merged into the parent components. \nThanks for putting the reasons. They make sense to me, except I don\u0027t think it\u0027s a coincident that these two table shares the same layout. The two tables serve the same purpose and having identical layout makes the bisection UI cohesive. \nEven though with all the other reason you mentioned, merging into the parent components is still better than extracting it.",
+      "parentUuid": "513351fb_58719d6d",
       "range": {
         "startLine": 56,
         "startChar": 13,
