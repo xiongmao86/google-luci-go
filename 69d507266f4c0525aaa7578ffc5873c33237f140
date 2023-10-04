@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0669b7c_e90f3408",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-04T23:01:46Z",
+      "side": 1,
+      "message": "lgtm, but this json config thing seems very weird",
+      "revId": "69d507266f4c0525aaa7578ffc5873c33237f140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c64715a_717e9487",
+        "filename": "swarming/server/rbe/dial.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-04T23:01:46Z",
+      "side": 1,
+      "message": "yeah the inconsistent capitalization is something else...",
+      "revId": "69d507266f4c0525aaa7578ffc5873c33237f140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
