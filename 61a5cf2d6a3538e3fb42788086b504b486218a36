@@ -39,6 +39,30 @@
       },
       "revId": "61a5cf2d6a3538e3fb42788086b504b486218a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ea4ba5_e6511ff3",
+        "filename": "client/cmd/swarming/swarmingimpl/collect_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-04T00:44:22Z",
+      "side": 1,
+      "message": "Finished tests, PTAL.",
+      "parentUuid": "951d5c85_684a7e48",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "61a5cf2d6a3538e3fb42788086b504b486218a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
