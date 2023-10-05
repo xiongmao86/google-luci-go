@@ -248,6 +248,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c1749d_c72b37a5",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-05T00:52:52Z",
+      "side": 1,
+      "message": "Acknowledged, I will fix the padding in another CL.",
+      "parentUuid": "47b8b7fe_f352aca4",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19967b10_f9064fe0",
@@ -732,6 +756,30 @@
       "side": 1,
       "message": "Would be great to add \"the type is not returned by the rpc\" to the comment to make it clearer.\nOr change `analysisType` to `defaultAnalysis` type so you can hard code it in the parent rather than here (so the table row is free of parent specific knowledge).",
       "parentUuid": "da1290a3_6cd94baf",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 79
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53722c70_e4c52c32",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table_row/nthsection_analysis_table_row.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-05T00:52:52Z",
+      "side": 1,
+      "message": "Thanks for you suggestion. \nWhat about making the `defaultAnalysis \u003d nthsection` a constant, so that we don\u0027t need to passing down the prop several level down.",
+      "parentUuid": "c9dfad51_cb257296",
       "range": {
         "startLine": 67,
         "startChar": 10,
