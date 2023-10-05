@@ -795,6 +795,8 @@ type PurgingCL struct {
 	//	*PurgingCL_Triggers
 	//	*PurgingCL_AllActiveTriggers
 	ApplyTo isPurgingCL_ApplyTo `protobuf_oneof:"apply_to"`
+	// If specifid, the Gerrit request will be sent with the notify and attention.
+	Notification *PurgingCL_Notification `protobuf:"bytes,6,opt,name=notification,proto3" json:"notification,omitempty"`
 }
 
 func (x *PurgingCL) Reset() {
@@ -869,6 +871,13 @@ func (x *PurgingCL) GetAllActiveTriggers() bool {
 		return x.AllActiveTriggers
 	}
 	return false
+}
+
+func (x *PurgingCL) GetNotification() *PurgingCL_Notification {
+	if x != nil {
+		return x.Notification
+	}
+	return nil
 }
 
 type isPurgingCL_ApplyTo interface {
@@ -1088,6 +1097,63 @@ func (*PurgeReason_Triggers) isPurgeReason_ApplyTo() {}
 
 func (*PurgeReason_AllActiveTriggers) isPurgeReason_ApplyTo() {}
 
+type PurgingCL_Notification struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Whom value(s) to set in Notify of the SetReview request.
+	Notify []int32 `protobuf:"varint,1,rep,packed,name=notify,proto3" json:"notify,omitempty"`
+	// Whom value(s) to set in AddToAttentionSet of the SetReview request.
+	Attention []int32 `protobuf:"varint,2,rep,packed,name=attention,proto3" json:"attention,omitempty"`
+}
+
+func (x *PurgingCL_Notification) Reset() {
+	*x = PurgingCL_Notification{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_msgTypes[8]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *PurgingCL_Notification) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PurgingCL_Notification) ProtoMessage() {}
+
+func (x *PurgingCL_Notification) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_msgTypes[8]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PurgingCL_Notification.ProtoReflect.Descriptor instead.
+func (*PurgingCL_Notification) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_rawDescGZIP(), []int{5, 0}
+}
+
+func (x *PurgingCL_Notification) GetNotify() []int32 {
+	if x != nil {
+		return x.Notify
+	}
+	return nil
+}
+
+func (x *PurgingCL_Notification) GetAttention() []int32 {
+	if x != nil {
+		return x.Attention
+	}
+	return nil
+}
+
 var File_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto protoreflect.FileDescriptor
 
 var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_rawDesc = []byte{
@@ -1203,7 +1269,7 @@ var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_rawDesc
 	0x62, 0x2e, 0x50, 0x52, 0x75, 0x6e, 0x52, 0x05, 0x70, 0x72, 0x75, 0x6e, 0x73, 0x12, 0x27, 0x0a,
 	0x0f, 0x74, 0x72, 0x69, 0x61, 0x67, 0x65, 0x5f, 0x72, 0x65, 0x71, 0x75, 0x69, 0x72, 0x65, 0x64,
 	0x18, 0x0b, 0x20, 0x01, 0x28, 0x08, 0x52, 0x0e, 0x74, 0x72, 0x69, 0x61, 0x67, 0x65, 0x52, 0x65,
-	0x71, 0x75, 0x69, 0x72, 0x65, 0x64, 0x22, 0xf1, 0x01, 0x0a, 0x09, 0x50, 0x75, 0x72, 0x67, 0x69,
+	0x71, 0x75, 0x69, 0x72, 0x65, 0x64, 0x22, 0x91, 0x03, 0x0a, 0x09, 0x50, 0x75, 0x72, 0x67, 0x69,
 	0x6e, 0x67, 0x43, 0x4c, 0x12, 0x12, 0x0a, 0x04, 0x63, 0x6c, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01,
 	0x28, 0x03, 0x52, 0x04, 0x63, 0x6c, 0x69, 0x64, 0x12, 0x21, 0x0a, 0x0c, 0x6f, 0x70, 0x65, 0x72,
 	0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0b,
@@ -1217,7 +1283,17 @@ var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_rawDesc
 	0x48, 0x00, 0x52, 0x08, 0x74, 0x72, 0x69, 0x67, 0x67, 0x65, 0x72, 0x73, 0x12, 0x30, 0x0a, 0x13,
 	0x61, 0x6c, 0x6c, 0x5f, 0x61, 0x63, 0x74, 0x69, 0x76, 0x65, 0x5f, 0x74, 0x72, 0x69, 0x67, 0x67,
 	0x65, 0x72, 0x73, 0x18, 0x05, 0x20, 0x01, 0x28, 0x08, 0x48, 0x00, 0x52, 0x11, 0x61, 0x6c, 0x6c,
-	0x41, 0x63, 0x74, 0x69, 0x76, 0x65, 0x54, 0x72, 0x69, 0x67, 0x67, 0x65, 0x72, 0x73, 0x42, 0x0a,
+	0x41, 0x63, 0x74, 0x69, 0x76, 0x65, 0x54, 0x72, 0x69, 0x67, 0x67, 0x65, 0x72, 0x73, 0x12, 0x58,
+	0x0a, 0x0c, 0x6e, 0x6f, 0x74, 0x69, 0x66, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x18, 0x06,
+	0x20, 0x01, 0x28, 0x0b, 0x32, 0x34, 0x2e, 0x63, 0x76, 0x2e, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e,
+	0x61, 0x6c, 0x2e, 0x70, 0x72, 0x6a, 0x6d, 0x61, 0x6e, 0x61, 0x67, 0x65, 0x72, 0x2e, 0x70, 0x72,
+	0x6a, 0x70, 0x62, 0x2e, 0x50, 0x75, 0x72, 0x67, 0x69, 0x6e, 0x67, 0x43, 0x4c, 0x2e, 0x4e, 0x6f,
+	0x74, 0x69, 0x66, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x0c, 0x6e, 0x6f, 0x74, 0x69,
+	0x66, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x1a, 0x44, 0x0a, 0x0c, 0x4e, 0x6f, 0x74, 0x69,
+	0x66, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x16, 0x0a, 0x06, 0x6e, 0x6f, 0x74, 0x69,
+	0x66, 0x79, 0x18, 0x01, 0x20, 0x03, 0x28, 0x05, 0x52, 0x06, 0x6e, 0x6f, 0x74, 0x69, 0x66, 0x79,
+	0x12, 0x1c, 0x0a, 0x09, 0x61, 0x74, 0x74, 0x65, 0x6e, 0x74, 0x69, 0x6f, 0x6e, 0x18, 0x02, 0x20,
+	0x03, 0x28, 0x05, 0x52, 0x09, 0x61, 0x74, 0x74, 0x65, 0x6e, 0x74, 0x69, 0x6f, 0x6e, 0x42, 0x0a,
 	0x0a, 0x08, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x5f, 0x74, 0x6f, 0x22, 0xd2, 0x01, 0x0a, 0x0c, 0x54,
 	0x72, 0x69, 0x67, 0x67, 0x65, 0x72, 0x69, 0x6e, 0x67, 0x43, 0x4c, 0x12, 0x12, 0x0a, 0x04, 0x63,
 	0x6c, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x04, 0x63, 0x6c, 0x69, 0x64, 0x12,
@@ -1275,24 +1351,25 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_rawDes
 }
 
 var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_goTypes = []interface{}{
-	(Status)(0),                   // 0: cv.internal.prjmanager.prjpb.Status
-	(LogReason)(0),                // 1: cv.internal.prjmanager.prjpb.LogReason
-	(PCL_Status)(0),               // 2: cv.internal.prjmanager.prjpb.PCL.Status
-	(*PState)(nil),                // 3: cv.internal.prjmanager.prjpb.PState
-	(*LogReasons)(nil),            // 4: cv.internal.prjmanager.prjpb.LogReasons
-	(*PCL)(nil),                   // 5: cv.internal.prjmanager.prjpb.PCL
-	(*PRun)(nil),                  // 6: cv.internal.prjmanager.prjpb.PRun
-	(*Component)(nil),             // 7: cv.internal.prjmanager.prjpb.Component
-	(*PurgingCL)(nil),             // 8: cv.internal.prjmanager.prjpb.PurgingCL
-	(*TriggeringCL)(nil),          // 9: cv.internal.prjmanager.prjpb.TriggeringCL
-	(*PurgeReason)(nil),           // 10: cv.internal.prjmanager.prjpb.PurgeReason
-	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
-	(*changelist.Dep)(nil),        // 12: cv.internal.changelist.Dep
-	(*run.Triggers)(nil),          // 13: cv.internal.run.Triggers
-	(*changelist.CLError)(nil),    // 14: cv.internal.changelist.CLError
-	(*run.Trigger)(nil),           // 15: cv.internal.run.Trigger
+	(Status)(0),                    // 0: cv.internal.prjmanager.prjpb.Status
+	(LogReason)(0),                 // 1: cv.internal.prjmanager.prjpb.LogReason
+	(PCL_Status)(0),                // 2: cv.internal.prjmanager.prjpb.PCL.Status
+	(*PState)(nil),                 // 3: cv.internal.prjmanager.prjpb.PState
+	(*LogReasons)(nil),             // 4: cv.internal.prjmanager.prjpb.LogReasons
+	(*PCL)(nil),                    // 5: cv.internal.prjmanager.prjpb.PCL
+	(*PRun)(nil),                   // 6: cv.internal.prjmanager.prjpb.PRun
+	(*Component)(nil),              // 7: cv.internal.prjmanager.prjpb.Component
+	(*PurgingCL)(nil),              // 8: cv.internal.prjmanager.prjpb.PurgingCL
+	(*TriggeringCL)(nil),           // 9: cv.internal.prjmanager.prjpb.TriggeringCL
+	(*PurgeReason)(nil),            // 10: cv.internal.prjmanager.prjpb.PurgeReason
+	(*PurgingCL_Notification)(nil), // 11: cv.internal.prjmanager.prjpb.PurgingCL.Notification
+	(*timestamppb.Timestamp)(nil),  // 12: google.protobuf.Timestamp
+	(*changelist.Dep)(nil),         // 13: cv.internal.changelist.Dep
+	(*run.Triggers)(nil),           // 14: cv.internal.run.Triggers
+	(*changelist.CLError)(nil),     // 15: cv.internal.changelist.CLError
+	(*run.Trigger)(nil),            // 16: cv.internal.run.Trigger
 }
 var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_depIdxs = []int32{
 	0,  // 0: cv.internal.prjmanager.prjpb.PState.status:type_name -> cv.internal.prjmanager.prjpb.Status
@@ -1301,26 +1378,27 @@ var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_depIdxs
 	8,  // 3: cv.internal.prjmanager.prjpb.PState.purging_cls:type_name -> cv.internal.prjmanager.prjpb.PurgingCL
 	9,  // 4: cv.internal.prjmanager.prjpb.PState.triggering_cls:type_name -> cv.internal.prjmanager.prjpb.TriggeringCL
 	6,  // 5: cv.internal.prjmanager.prjpb.PState.created_pruns:type_name -> cv.internal.prjmanager.prjpb.PRun
-	11, // 6: cv.internal.prjmanager.prjpb.PState.next_eval_time:type_name -> google.protobuf.Timestamp
+	12, // 6: cv.internal.prjmanager.prjpb.PState.next_eval_time:type_name -> google.protobuf.Timestamp
 	1,  // 7: cv.internal.prjmanager.prjpb.LogReasons.reasons:type_name -> cv.internal.prjmanager.prjpb.LogReason
 	2,  // 8: cv.internal.prjmanager.prjpb.PCL.status:type_name -> cv.internal.prjmanager.prjpb.PCL.Status
-	12, // 9: cv.internal.prjmanager.prjpb.PCL.deps:type_name -> cv.internal.changelist.Dep
-	13, // 10: cv.internal.prjmanager.prjpb.PCL.triggers:type_name -> cv.internal.run.Triggers
-	14, // 11: cv.internal.prjmanager.prjpb.PCL.errors:type_name -> cv.internal.changelist.CLError
+	13, // 9: cv.internal.prjmanager.prjpb.PCL.deps:type_name -> cv.internal.changelist.Dep
+	14, // 10: cv.internal.prjmanager.prjpb.PCL.triggers:type_name -> cv.internal.run.Triggers
+	15, // 11: cv.internal.prjmanager.prjpb.PCL.errors:type_name -> cv.internal.changelist.CLError
 	10, // 12: cv.internal.prjmanager.prjpb.PCL.purge_reasons:type_name -> cv.internal.prjmanager.prjpb.PurgeReason
-	11, // 13: cv.internal.prjmanager.prjpb.Component.decision_time:type_name -> google.protobuf.Timestamp
+	12, // 13: cv.internal.prjmanager.prjpb.Component.decision_time:type_name -> google.protobuf.Timestamp
 	6,  // 14: cv.internal.prjmanager.prjpb.Component.pruns:type_name -> cv.internal.prjmanager.prjpb.PRun
-	11, // 15: cv.internal.prjmanager.prjpb.PurgingCL.deadline:type_name -> google.protobuf.Timestamp
-	13, // 16: cv.internal.prjmanager.prjpb.PurgingCL.triggers:type_name -> cv.internal.run.Triggers
-	11, // 17: cv.internal.prjmanager.prjpb.TriggeringCL.deadline:type_name -> google.protobuf.Timestamp
-	15, // 18: cv.internal.prjmanager.prjpb.TriggeringCL.trigger:type_name -> cv.internal.run.Trigger
-	14, // 19: cv.internal.prjmanager.prjpb.PurgeReason.cl_error:type_name -> cv.internal.changelist.CLError
-	13, // 20: cv.internal.prjmanager.prjpb.PurgeReason.triggers:type_name -> cv.internal.run.Triggers
-	21, // [21:21] is the sub-list for method output_type
-	21, // [21:21] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	12, // 15: cv.internal.prjmanager.prjpb.PurgingCL.deadline:type_name -> google.protobuf.Timestamp
+	14, // 16: cv.internal.prjmanager.prjpb.PurgingCL.triggers:type_name -> cv.internal.run.Triggers
+	11, // 17: cv.internal.prjmanager.prjpb.PurgingCL.notification:type_name -> cv.internal.prjmanager.prjpb.PurgingCL.Notification
+	12, // 18: cv.internal.prjmanager.prjpb.TriggeringCL.deadline:type_name -> google.protobuf.Timestamp
+	16, // 19: cv.internal.prjmanager.prjpb.TriggeringCL.trigger:type_name -> cv.internal.run.Trigger
+	15, // 20: cv.internal.prjmanager.prjpb.PurgeReason.cl_error:type_name -> cv.internal.changelist.CLError
+	14, // 21: cv.internal.prjmanager.prjpb.PurgeReason.triggers:type_name -> cv.internal.run.Triggers
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_init() }
@@ -1425,6 +1503,18 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_init()
 				return nil
 			}
 		}
+		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*PurgingCL_Notification); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_msgTypes[5].OneofWrappers = []interface{}{
 		(*PurgingCL_Triggers)(nil),
@@ -1440,7 +1530,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_init()
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_rawDesc,
 			NumEnums:      3,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
