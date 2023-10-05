@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85c9b9b_2d444eff",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:49:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1e73ffb3_35073e31",
+      "range": {
+        "startLine": 336,
+        "startChar": 27,
+        "endLine": 336,
+        "endChar": 37
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "466d10f9_6bf92536",
@@ -95,6 +119,24 @@
       "writtenOn": "2023-10-04T05:10:26Z",
       "side": 1,
       "message": "I think rename `activatedPolicyIDs` to `policyIDs` in the function parameter can reduce the confusion here.",
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b3ad8e_fb504c83",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:49:24Z",
+      "side": 1,
+      "message": "Good call. Done.",
+      "parentUuid": "466d10f9_6bf92536",
       "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -136,6 +178,30 @@
       "side": 1,
       "message": "Description. In Buganizer this is the same concept, but in monorail it is not. I will fix up the comment to be more precise, thanks.",
       "parentUuid": "cecd1691_61d0d0b9",
+      "range": {
+        "startLine": 380,
+        "startChar": 35,
+        "endLine": 380,
+        "endChar": 68
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c165f896_a8a73680",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60a4b062_d719f061",
       "range": {
         "startLine": 380,
         "startChar": 35,
@@ -230,6 +296,30 @@
       "side": 1,
       "message": "how about `10_000`?",
       "parentUuid": "2ce5b435_704a95cf",
+      "range": {
+        "startLine": 28,
+        "startChar": 31,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c909fed_0b1f685e",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:49:24Z",
+      "side": 1,
+      "message": "TIL, didn\u0027t know we could do that. Done.",
+      "parentUuid": "e5cb7990_913259e2",
       "range": {
         "startLine": 28,
         "startChar": 31,
@@ -426,6 +516,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db0bb2d_b823a7f1",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:49:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "997fe7cb_9893b042",
+      "range": {
+        "startLine": 1256,
+        "startChar": 6,
+        "endLine": 1256,
+        "endChar": 14
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a0dd70_66485b50",
@@ -473,6 +587,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3584deac_bc16732f",
+        "filename": "analysis/internal/config/placeholder_projectconfig_creator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:49:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1f4172c9_41007dae",
+      "range": {
+        "startLine": 220,
+        "startChar": 21,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aba94b31_39a96cd5",
@@ -486,6 +624,24 @@
       "writtenOn": "2023-10-04T05:10:26Z",
       "side": 1,
       "message": "Can the comment template be a empty string ?",
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5589bf_e0652537",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:49:24Z",
+      "side": 1,
+      "message": "Yes, but we handle this already on line 977.",
+      "parentUuid": "aba94b31_39a96cd5",
       "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
