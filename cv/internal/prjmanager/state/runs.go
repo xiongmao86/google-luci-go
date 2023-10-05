@@ -216,9 +216,15 @@ func maybeMCERun(ctx context.Context, s *State, r *prjpb.PRun) bool {
 	switch idxs := pcl.GetConfigGroupIndexes(); {
 	case len(idxs) == 0:
 		panic(fmt.Errorf("impossible; PCL is missing config"))
-	case len(idxs) > 1:
-		// A PCL with > 1 ConfigGroup(s) is not allowed, and evalpcl purges
-		// such a CL effectively via using an empty ConfigGroup{}.
+	case len(idxs) != 1:
+		// In case of misconfiguration, PCL may be involved with 0 or 2+
+		// applicable ConfigGroups, and evalcl uses an empty ConfigGroup
+		// to remove such CLs.
+		//
+		// Such PCL should not be a valid MCE run.
+		return false
+	case len(s.configGroups) == 0:
+		// this is suspicious, but ok.
 		return false
 	case s.configGroups[idxs[0]].Content.GetCombineCls() != nil:
 		return false

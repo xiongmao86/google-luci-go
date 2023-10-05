@@ -21,6 +21,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
@@ -92,6 +93,7 @@ func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clIn
 	if !info.cqReady && !info.nprReady {
 		return nil, time.Time{}, nil
 	}
+
 	var runs []*runcreator.Creator
 	var retTime time.Time
 	if info.cqReady {
@@ -148,14 +150,11 @@ func (rs *runStage) stageNewPatchsetRunsFrom(ctx context.Context, clid int64, in
 
 func (rs *runStage) stageNewCQVoteRunsFrom(ctx context.Context, clid int64, info *clInfo) ([]*runcreator.Creator, time.Time, error) {
 	// Only start with ready CLs. Non-ready ones can't form new Runs anyway.
-
 	if !rs.markVisited(clid) {
 		return nil, time.Time{}, nil
 	}
-
 	combo := combo{}
 	combo.add(info, useCQVoteTrigger)
-
 	cgIndex := info.pcl.GetConfigGroupIndexes()[0]
 	cg := rs.pm.ConfigGroup(cgIndex)
 
@@ -170,7 +169,6 @@ func (rs *runStage) stageNewCQVoteRunsFrom(ctx context.Context, clid int64, info
 			return nil, next, nil
 		}
 	}
-
 	if combo.withNotYetLoadedDeps != nil {
 		return rs.postponeDueToNotYetLoadedDeps(ctx, &combo)
 	}
@@ -185,7 +183,52 @@ func (rs *runStage) stageNewCQVoteRunsFrom(ctx context.Context, clid int64, info
 		if missing := combo.missingDeps(); len(missing) > 0 {
 			panic(fmt.Errorf("%s has missing deps %s", combo, missing))
 		}
+	} else if tr := combo.latestTrigger; run.Mode(tr.GetMode()) == run.FullRun {
+		var isMCEDogfooder bool
+		voter := fmt.Sprintf("%s:%s", identity.User, tr.Email)
+		switch triggerer, err := identity.MakeIdentity(voter); {
+		case err != nil:
+			return nil, time.Time{}, err
+		default:
+			isMCEDogfooder = common.IsMCEDogfooder(ctx, triggerer)
+		}
+
+		// postpone the run creation if the deps have no runs yet.
+		if isMCEDogfooder {
+			var notTracked []int64
+			var hasNoRunYet []int64
+			info.deps.iterateNotSubmitted(info.pcl, func(dep *changelist.Dep) {
+				if dep.GetKind() == changelist.DepKind_HARD {
+					switch depInfo, in := rs.cls[dep.GetClid()]; {
+					case !in:
+						notTracked = append(notTracked, dep.GetClid())
+					case len(depInfo.runIndexes) == 0:
+						// the CL has been triggered but the Run hasn't been
+						// created yet.
+						hasNoRunYet = append(hasNoRunYet, dep.GetClid())
+					}
+				}
+			})
+			// At this stage, all the HARD deps must have been triggered
+			// already.
+			// i.e., they are tracked in the PState, and the PCLs have
+			// the CQTriggers.
+			//
+			// if not, it's a bug in the triager.
+			if len(notTracked) > 0 {
+				panic(fmt.Errorf("CL %d has untracked HARD deps %v", clid, notTracked))
+			}
+			if len(hasNoRunYet) > 0 {
+				// Wait until a run is created for the dep.
+				// Since all the HARD deps must have CQ votes, it's ok to retry
+				// it immediately after the current Run creation.
+				logging.Infof(ctx, "%s is waiting for runs to be created for deps %v",
+					clid, hasNoRunYet)
+				return nil, time.Time{}, nil
+			}
+		}
 	}
+
 	// Furthermore, since all CLs are ready and related, they must belong to
 	// the exact same config group as the initial CL.
 	if cgIndexes := combo.configGroupsIndexes(); len(cgIndexes) > 1 {
@@ -252,7 +295,6 @@ func (rs *runStage) stageNewCQVoteRunsFrom(ctx context.Context, clid int64, info
 		// It is normal that a CQ Run "overlaps" a New Patchset Run, treat it as
 		// if there were no overlap.
 	}
-
 	rc, err := rs.makeCreator(ctx, &combo, cg, useCQVoteTrigger)
 	if err != nil {
 		return nil, time.Time{}, err
@@ -404,6 +446,7 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 		ExpectedIncompleteRunIDs: incompleteRuns,
 		OperationID:              fmt.Sprintf("PM-%d", mathrand.Int63(ctx)),
 		InputCLs:                 bcls,
+		DepRuns:                  combo.depRuns,
 	}, nil
 }
 
@@ -427,6 +470,7 @@ type combo struct {
 	latestTriggered      *clInfo
 	latestTrigger        *run.Trigger
 	maxTriggeredTime     time.Time
+	depRuns              common.RunIDs // nil if none;
 }
 
 func (c combo) String() string {
@@ -482,6 +526,15 @@ func (c *combo) add(info *clInfo, chooseTrigger func(ts *run.Triggers) *run.Trig
 			c.latestTrigger = trig
 		}
 	}
+}
+
+// resolveDepRuns resolves the RunIDs of the deps that the created Run will
+// depend on.
+//
+// Return false if any deps have no runs associated with the same mode as
+// in lastTrigger.
+func (c *combo) resolveDepRuns() (ok bool) {
+	return true
 }
 
 func (c *combo) missingDeps() []*changelist.Dep {

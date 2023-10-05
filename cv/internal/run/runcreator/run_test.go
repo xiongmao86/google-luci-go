@@ -109,6 +109,7 @@ func TestRunBuilder(t *testing.T) {
 		const lProject = "infra"
 		const gHost = "x-review.example.com"
 		const gProject = "infra/luci/luci-go"
+		const parentRunID = common.RunID("1234-deadbeef-abcdefa")
 
 		makeCI := func(n int) *gerritpb.ChangeInfo {
 			votedAt := ct.Clock.Now()
@@ -180,6 +181,7 @@ func TestRunBuilder(t *testing.T) {
 					Snapshot:         cl2.Snapshot,
 				},
 			},
+			DepRuns: common.RunIDs{parentRunID},
 		}
 
 		projectStateOffload := &prjmanager.ProjectStateOffload{
@@ -309,6 +311,7 @@ func TestRunBuilder(t *testing.T) {
 				UpdateTime: datastore.RoundTime(ct.Clock.Now().UTC()),
 				CLs:        common.CLIDs{cl1.ID, cl2.ID},
 				Status:     run.Status_PENDING,
+				DepRuns:    common.RunIDs{parentRunID},
 
 				CreationOperationID: rb.run.CreationOperationID,
 				ConfigGroupID:       rb.ConfigGroupID,
