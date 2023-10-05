@@ -290,6 +290,14 @@ message PurgingCL {
     cv.internal.run.Triggers triggers = 4;
     bool all_active_triggers = 5;
   }
+  message Notification {
+    // Whom value(s) to set in Notify of the SetReview request.
+    repeated int32 notify = 1;
+    // Whom value(s) to set in AddToAttentionSet of the SetReview request.
+    repeated int32 attention = 2;
+  }
+  // If specifid, the Gerrit request will be sent with the notify and attention.
+  Notification notification = 6;
 }
 
 // TriggeringCL represents CQ trigger of a CL.
