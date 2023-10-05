@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f34dfae_ebeb747d",
+        "filename": "analysis/internal/bugs/applyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T03:08:23Z",
+      "side": 1,
+      "message": "To avoid circular references, e.g. policy package needs to refer to BugID, bug package needs to refer to PolicyID. Both packages contain logic common to all bug-filing systems so I merged them. Some of the logic will be deleted when we finish migration to policy-based bug filing and everything will be policy-based.",
+      "parentUuid": "56a019f7_0a92a824",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "30877945792c3d3530e1a482990b6239aff447ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "580df3d0_db23fab5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-04T05:23:46Z",
       "side": 1,
       "message": "nit: insert an empty line above",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "30877945792c3d3530e1a482990b6239aff447ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0530ad97_39f3d48b",
+        "filename": "analysis/internal/bugs/policyid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T03:08:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580df3d0_db23fab5",
       "range": {
         "startLine": 14,
         "startChar": 0,
