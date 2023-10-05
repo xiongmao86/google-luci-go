@@ -144,10 +144,9 @@ type testingTB interface {
 // `testingTB` is an interface which is a subset of testing.TB, but is
 // unexported to allow this package to be cleanly .-imported.
 func Assert[T any](t testingTB, actual any, compare assertimpl.Comparison[T]) {
+	t.Helper()
+
 	if !Check[T](t, actual, compare) {
-		// We avoid calling Helper if Check is clean. No need to walk the stack in
-		// the success case.
-		t.Helper()
 		t.FailNow()
 	}
 }
@@ -164,6 +163,8 @@ func Assert[T any](t testingTB, actual any, compare assertimpl.Comparison[T]) {
 // `testingTB` is an interface which is a subset of testing.TB, but is
 // unexported to allow this package to be cleanly .-imported.
 func Check[T any](t testingTB, actual any, compare assertimpl.Comparison[T]) bool {
+	t.Helper()
+
 	actualTyped, ok := data.LosslessConvertTo[T](actual)
 	var result *assertimpl.Result
 	if !ok {
@@ -175,9 +176,6 @@ func Check[T any](t testingTB, actual any, compare assertimpl.Comparison[T]) boo
 	}
 
 	if result != nil {
-		// We avoid calling Helper if result is nil. No need to walk the stack in
-		// the success case.
-		t.Helper()
 		for _, line := range result.Render() {
 			t.Log(line)
 		}
