@@ -217,8 +217,16 @@ export interface SingleRerun {
   type: string;
 }
 
+export interface RerunTestSingleResult {
+  testId:string;
+  variantHash:string;
+  expectedCount: number;
+  unexpectedCount:number
+}
+
 export interface RerunResult {
   rerunStatus: RerunStatus;
+  results?: RerunTestSingleResult[];
 }
 
 export interface CL {
@@ -266,6 +274,7 @@ export interface TestFailure {
  variantHash: string;
  isDiverged: boolean;
  isPrimary: boolean;
+ startHour: string;
 }
 
 

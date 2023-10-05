@@ -32,6 +32,7 @@ import { usePrpcQuery } from '@/common/hooks/prpc_query';
 import { LUCIBisectionService } from '@/common/services/luci_bisection';
 
 import { TestAnalysisOverview } from '../components/analysis_overview/test_analysis_overview';
+import { TestFailuresTable } from '../components/test_table/test_failures_table';
 
 import { TabPanel } from './analysis_details';
 
@@ -149,6 +150,12 @@ export const TestAnalysisDetailsPage = () => {
         </TabPanel>
       </div>
       {/* TODO: list the test failures. */}
+      <div className="section">
+        <Typography variant="h5" gutterBottom>
+          Test failures
+        </Typography>
+        <TestFailuresTable testFailures={analysis.testFailures} />
+      </div>
     </>
   );
 };
