@@ -94,6 +94,30 @@
       },
       "revId": "faa3a241e5dddae54c8af7e8b9701d7f563c8c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea754b2_c170a2ce",
+        "filename": "analysis/internal/bugs/monorail/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-05T03:35:36Z",
+      "side": 1,
+      "message": "I see. Makes sense.",
+      "parentUuid": "53817b08_6b77bbb1",
+      "range": {
+        "startLine": 276,
+        "startChar": 5,
+        "endLine": 276,
+        "endChar": 56
+      },
+      "revId": "faa3a241e5dddae54c8af7e8b9701d7f563c8c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
