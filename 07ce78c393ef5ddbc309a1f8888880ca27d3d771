@@ -70,6 +70,30 @@
       },
       "revId": "07ce78c393ef5ddbc309a1f8888880ca27d3d771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42975f51_d965c64c",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T04:22:46Z",
+      "side": 1,
+      "message": "The policies are configured per-project, but policy based bug management is enabled at a service level (we have a feature flag to control the rollout).\n\nWhen we don\u0027t turn it on at a service-level, the old logic is used in places where it matters.\n\nBefore we turn it on at a service-level in prod, every project\u0027s config will have to be re-written in terms of policies.\n\n\u003e When the RuleAssociationNotified is set to false, and policy based management is not enabled, will there be any automatic action get triggered?\n\nThere wouldn\u0027t, because we go through a method like updateIssueLegacy instead of updateIssue, which doesn\u0027t look at RuleAssociationNotified.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/bugs/buganizer/manager.go;l\u003d433?q\u003danalysis%2Finternal%2Fbugs%2Fbuganizer%2Fmanager.go\u0026type\u003dcs",
+      "parentUuid": "fedae045_10b21f21",
+      "range": {
+        "startLine": 892,
+        "startChar": 3,
+        "endLine": 892,
+        "endChar": 64
+      },
+      "revId": "07ce78c393ef5ddbc309a1f8888880ca27d3d771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
