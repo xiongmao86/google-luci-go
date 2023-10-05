@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be02575b_13312a4e",
+        "filename": "config_service/rpc/get_project_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-10-05T19:31:53Z",
+      "side": 1,
+      "message": "SG.",
+      "parentUuid": "4b53973e_727e0672",
+      "revId": "cfe980db74edde0bb22aa1e2262313204ea161d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbf36619_3d9d37b6",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-10-04T02:03:46Z",
       "side": 1,
       "message": "nit: del",
+      "revId": "cfe980db74edde0bb22aa1e2262313204ea161d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eafaa39_19fe5f2b",
+        "filename": "config_service/testutil/testing.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-10-05T19:31:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf36619_3d9d37b6",
       "revId": "cfe980db74edde0bb22aa1e2262313204ea161d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
