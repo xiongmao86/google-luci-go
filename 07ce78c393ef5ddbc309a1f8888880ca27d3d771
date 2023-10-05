@@ -46,6 +46,30 @@
       },
       "revId": "07ce78c393ef5ddbc309a1f8888880ca27d3d771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedae045_10b21f21",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-05T04:14:20Z",
+      "side": 1,
+      "message": "Is the policy based bug filing configured per project? or globally?\nWhat happens when we don\u0027t turn the policy based bug management?\n\nWhen the RuleAssociationNotified is set to false, and policy based management is not enabled, will there be any automatic action get triggered?",
+      "parentUuid": "c8a48e32_4ee1bcb4",
+      "range": {
+        "startLine": 892,
+        "startChar": 3,
+        "endLine": 892,
+        "endChar": 64
+      },
+      "revId": "07ce78c393ef5ddbc309a1f8888880ca27d3d771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
