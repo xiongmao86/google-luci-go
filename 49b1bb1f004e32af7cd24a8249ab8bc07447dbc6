@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6c893f_ac586efe",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-05T17:23:14Z",
+      "side": 1,
+      "message": "maybeMCERuns",
+      "range": {
+        "startLine": 229,
+        "startChar": 11,
+        "endLine": 229,
+        "endChar": 18
+      },
+      "revId": "49b1bb1f004e32af7cd24a8249ab8bc07447dbc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c373fde2_29a0d94d",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-05T17:23:14Z",
+      "side": 1,
+      "message": "👍 This is great intention. I was initially thinking just notify every purging CLs for simplicity sake given that this kind of scenario shouldn\u0027t happen very often. Since you have implemented this behavior. Let\u0027s give it a try.",
+      "range": {
+        "startLine": 650,
+        "startChar": 0,
+        "endLine": 653,
+        "endChar": 51
+      },
+      "revId": "49b1bb1f004e32af7cd24a8249ab8bc07447dbc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
