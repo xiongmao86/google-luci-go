@@ -16,6 +16,7 @@ package should
 
 import (
 	"reflect"
+	"sync"
 
 	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/common/testing/assert/assertimpl"
@@ -37,9 +38,14 @@ func Resemble[T any](expected T, opts ...cmp.Option) assertimpl.Comparison[T] {
 	cmpName := "should.Resemble"
 	rtype := reflect.TypeOf(expected)
 
-	allOpts := make([]cmp.Option, 0, 1+len(opts))
-	allOpts = append(allOpts, protocmp.Transform())
-	allOpts = append(allOpts, opts...)
+	allOpts := func() []cmp.Option {
+		resembleOptsMu.RLock()
+		defer resembleOptsMu.RUnlock()
+		allOpts := make([]cmp.Option, 0, len(resembleOpts)+len(opts))
+		allOpts = append(allOpts, resembleOpts...)
+		allOpts = append(allOpts, opts...)
+		return allOpts
+	}()
 
 	return func(actual T) (ret *assertimpl.Result) {
 		diff, simple := assertimpl.ComputeDiff(actual, expected, allOpts...)
@@ -48,6 +54,22 @@ func Resemble[T any](expected T, opts ...cmp.Option) assertimpl.Comparison[T] {
 		}
 		return assertimpl.NewResult(cmpName, rtype).SetRawDiff(diff, simple)
 	}
+}
+
+var resembleOptsMu sync.RWMutex
+var resembleOpts = []cmp.Option{
+	protocmp.Transform(),
+}
+
+// AddResembleCmpOptions allows you to add to the set of default cmp.Options
+// that should.Resemble uses.
+//
+// This should be used e.g. in TestMain of your test program, or in an init()
+// function in your test.
+func AddResembleCmpOptions(opts ...cmp.Option) {
+	resembleOptsMu.Lock()
+	defer resembleOptsMu.Unlock()
+	resembleOpts = append(resembleOpts, opts...)
 }
 
 // Equal returns a Comparison which checks if the actual value is identical
