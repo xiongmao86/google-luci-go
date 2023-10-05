@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2ff8d5_522fb7ff",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-05T16:24:20Z",
+      "side": 1,
+      "message": "I think we should just make gerrit.Whom a proto and import it in the proto. The type conversion sounds too fragile to me and I don\u0027t think we want to create another [duplicte](https://crsrc.org/i/go/src/go.chromium.org/luci/cv/internal/run/storage.proto;l\u003d398-404?q\u003dcv%20run%20storage.proto) again. WDYT?",
+      "range": {
+        "startLine": 145,
+        "startChar": 33,
+        "endLine": 145,
+        "endChar": 50
+      },
+      "revId": "089b9ad8c486affc3974e16249c1f4ad3382b3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
