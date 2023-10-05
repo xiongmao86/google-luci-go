@@ -1335,6 +1335,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91bc9eca_4bb1ced9",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-05T03:35:56Z",
+      "side": 1,
+      "message": "Marking this acknowledged for now.",
+      "parentUuid": "e5e9bffb_7d16bdf6",
+      "range": {
+        "startLine": 277,
+        "startChar": 33,
+        "endLine": 277,
+        "endChar": 41
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3a1e0ba_18139b20",
