@@ -22,6 +22,30 @@
       },
       "revId": "30877945792c3d3530e1a482990b6239aff447ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad7e1b7_21db1f93",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:58:45Z",
+      "side": 0,
+      "message": "Yes, this is just moving the setting of RuleAssociationNotified down below, to be next to where we set the per-policy ActivationNotified.",
+      "parentUuid": "271e5ee0_0e014340",
+      "range": {
+        "startLine": 1207,
+        "startChar": 1,
+        "endLine": 1210,
+        "endChar": 2
+      },
+      "revId": "30877945792c3d3530e1a482990b6239aff447ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
