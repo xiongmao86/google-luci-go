@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40304a4_786db520",
+        "filename": "cv/internal/rpc/v0/gerrit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-05T22:11:35Z",
+      "side": 1,
+      "message": "nit: I\u0027d default it to nil instead.",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "731efb93b695f63172730c59f09afb8fc8dcb701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
