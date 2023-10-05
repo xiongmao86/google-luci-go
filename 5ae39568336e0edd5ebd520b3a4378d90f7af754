@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9021ed_fb4e9aa4",
+        "filename": "cv/internal/changelist/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-05T02:47:35Z",
+      "side": 1,
+      "message": "derp; deleted.",
+      "parentUuid": "330be67a_cff80dec",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 19
+      },
+      "revId": "5ae39568336e0edd5ebd520b3a4378d90f7af754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b8e1ea1_bb7f2343",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-04T01:15:49Z",
       "side": 1,
       "message": "nit: we could use markdown here instead. I.e. `because a Run filed on the [CL]({{.url}}) that this CL depends on.`",
+      "range": {
+        "startLine": 303,
+        "startChar": 50,
+        "endLine": 303,
+        "endChar": 62
+      },
+      "revId": "5ae39568336e0edd5ebd520b3a4378d90f7af754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54eca1d6_b29aed59",
+        "filename": "cv/internal/usertext/cl_error.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-05T02:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8e1ea1_bb7f2343",
       "range": {
         "startLine": 303,
         "startChar": 50,
