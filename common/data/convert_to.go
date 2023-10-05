@@ -49,8 +49,19 @@ import (
 // conversion to ALWAYS fail with a type conversion error, requiring the caller
 // author to change the input/output types explicitly.
 func LosslessConvertTo[T any](value any) (ret T, ok bool) {
-	// need `to` to be assignable, so & and Elem().
-	to := reflect.ValueOf(&ret).Elem()
+	ok = LosslessConvertToReflect(value, reflect.ValueOf(&ret).Elem())
+	return
+}
+
+// LosslessConvertToReflect is the same as LosslessConvertTo, except that it
+// takes a set-able reflect.Value rather than directly returning the converted
+// value.
+//
+// This will panic if `to` is not settable.
+func LosslessConvertToReflect(value any, to reflect.Value) (ok bool) {
+	if !to.CanSet() {
+		panic("LosslessConvertToReflect: to is not settable")
+	}
 
 	if value == nil {
 		switch to.Kind() {
