@@ -94,6 +94,30 @@
       },
       "revId": "07ce78c393ef5ddbc309a1f8888880ca27d3d771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "567593b6_332860cd",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-05T04:26:32Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation.",
+      "parentUuid": "42975f51_d965c64c",
+      "range": {
+        "startLine": 892,
+        "startChar": 3,
+        "endLine": 892,
+        "endChar": 64
+      },
+      "revId": "07ce78c393ef5ddbc309a1f8888880ca27d3d771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
