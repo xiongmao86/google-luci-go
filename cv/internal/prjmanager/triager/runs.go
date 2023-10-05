@@ -21,6 +21,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
@@ -185,7 +186,50 @@ func (rs *runStage) stageNewCQVoteRunsFrom(ctx context.Context, clid int64, info
 		if missing := combo.missingDeps(); len(missing) > 0 {
 			panic(fmt.Errorf("%s has missing deps %s", combo, missing))
 		}
+	} else if tr := combo.latestTrigger; run.Mode(tr.GetMode()) == run.FullRun {
+		var isMCEDogfooder bool
+		voter := fmt.Sprintf("%s:%s", identity.User, tr.Email)
+		switch triggerer, err := identity.MakeIdentity(voter); {
+		case err != nil:
+			return nil, time.Time{}, err
+		default:
+			isMCEDogfooder = common.IsMCEDogfooder(ctx, triggerer)
+		}
+
+		// postpone the run creation if the deps have no runs yet.
+		if isMCEDogfooder {
+			var noRunDeps []int64
+			info.deps.iterateNotSubmitted(info.pcl, func(dep *changelist.Dep) {
+				if dep.GetKind() == changelist.DepKind_HARD {
+					switch depInfo, in := rs.cls[dep.GetClid()]; {
+					case !in:
+						// the CL is cqReady but the deps are not tracked in
+						// the Component? Must be a bug in the triager.
+						panic(fmt.Errorf("CL %d has untracked HARD deps %v", clid, dep.GetClid()))
+					case len(depInfo.runIndexes) == 0:
+						// the CL has been triggered but the Run hasn't been
+						// created yet.
+						noRunDeps = append(noRunDeps, dep.GetClid())
+					default:
+						for _, idx := range depInfo.runIndexes {
+							r := rs.c.GetPruns()[idx]
+							if run.Mode(r.GetMode()) == run.FullRun {
+								combo.depRuns = append(combo.depRuns, common.RunID(r.GetId()))
+							}
+						}
+					}
+				}
+			})
+			if len(noRunDeps) > 0 {
+				// Wait until a run is created for the dep.
+				// Since all the HARD deps must have CQ votes, it's ok to retry
+				// it immediately after the current Run creation.
+				logging.Infof(ctx, "Postponing run creation because deps have no runs yet: %v", noRunDeps)
+				return nil, time.Time{}, nil
+			}
+		}
 	}
+
 	// Furthermore, since all CLs are ready and related, they must belong to
 	// the exact same config group as the initial CL.
 	if cgIndexes := combo.configGroupsIndexes(); len(cgIndexes) > 1 {
@@ -404,6 +448,7 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 		ExpectedIncompleteRunIDs: incompleteRuns,
 		OperationID:              fmt.Sprintf("PM-%d", mathrand.Int63(ctx)),
 		InputCLs:                 bcls,
+		DepRuns:                  combo.depRuns,
 	}, nil
 }
 
@@ -427,6 +472,7 @@ type combo struct {
 	latestTriggered      *clInfo
 	latestTrigger        *run.Trigger
 	maxTriggeredTime     time.Time
+	depRuns              common.RunIDs // nil if none;
 }
 
 func (c combo) String() string {
