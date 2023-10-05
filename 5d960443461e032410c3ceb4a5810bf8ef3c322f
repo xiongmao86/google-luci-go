@@ -16,6 +16,24 @@
       "message": "Del",
       "revId": "5d960443461e032410c3ceb4a5810bf8ef3c322f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcdbe8dd_4486d842",
+        "filename": "cv/internal/changelist/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-05T16:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9040a60_e8e4ba8f",
+      "revId": "5d960443461e032410c3ceb4a5810bf8ef3c322f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
