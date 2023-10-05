@@ -22,6 +22,30 @@
       },
       "revId": "8c8882269bb1200739d07dce3c798d93d22590b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c320d0_7eca8650",
+        "filename": "cv/internal/rpc/v0/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-10-05T17:57:50Z",
+      "side": 1,
+      "message": "Done, I also had an open question about r.OriginCL in my comment",
+      "parentUuid": "244a7a4b_84497226",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 2
+      },
+      "revId": "8c8882269bb1200739d07dce3c798d93d22590b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
