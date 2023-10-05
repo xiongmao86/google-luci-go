@@ -70,6 +70,30 @@
       },
       "revId": "faa3a241e5dddae54c8af7e8b9701d7f563c8c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53817b08_6b77bbb1",
+        "filename": "analysis/internal/bugs/monorail/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T03:33:06Z",
+      "side": 1,
+      "message": "Oops, sorry, I answered the wrong question.\n\nIt is:\n- false at creation time, for manually created rules\n- false when the user changes the bug on a rule:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/rpc/rules.go?q\u003d%22RuleAssociationNotified%20%3D%20false%22\n- In this follow-up CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4910751/2 reset to false when the bug on the rule changes due to the handling of a duplicate bug.",
+      "parentUuid": "76b6a7e9_bb725ecb",
+      "range": {
+        "startLine": 276,
+        "startChar": 5,
+        "endLine": 276,
+        "endChar": 56
+      },
+      "revId": "faa3a241e5dddae54c8af7e8b9701d7f563c8c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
