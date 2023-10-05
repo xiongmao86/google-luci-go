@@ -790,6 +790,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fabb0d2f_b1de7b5d",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table_row/nthsection_analysis_table_row.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-05T02:02:26Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "53722c70_e4c52c32",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 79
+      },
+      "revId": "e62370312e3b5078f960c1ae49263c13268d7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2f711f1_2bbe165e",
