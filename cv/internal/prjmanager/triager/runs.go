@@ -148,11 +148,9 @@ func (rs *runStage) stageNewPatchsetRunsFrom(ctx context.Context, clid int64, in
 
 func (rs *runStage) stageNewCQVoteRunsFrom(ctx context.Context, clid int64, info *clInfo) ([]*runcreator.Creator, time.Time, error) {
 	// Only start with ready CLs. Non-ready ones can't form new Runs anyway.
-
 	if !rs.markVisited(clid) {
 		return nil, time.Time{}, nil
 	}
-
 	combo := combo{}
 	combo.add(info, useCQVoteTrigger)
 
