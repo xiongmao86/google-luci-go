@@ -22,6 +22,30 @@
       },
       "revId": "089b9ad8c486affc3974e16249c1f4ad3382b3bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd12388_e85b9d38",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-05T16:27:12Z",
+      "side": 1,
+      "message": "oh, I didn\u0027t realize we have the enums in run/storage.proto. Yeah, let\u0027s make Whom a proto. would that be a new proto file, cv/internal/gerrit/storage.proto? wdyt?",
+      "parentUuid": "0d2ff8d5_522fb7ff",
+      "range": {
+        "startLine": 145,
+        "startChar": 33,
+        "endLine": 145,
+        "endChar": 50
+      },
+      "revId": "089b9ad8c486affc3974e16249c1f4ad3382b3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
