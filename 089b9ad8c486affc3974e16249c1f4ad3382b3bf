@@ -46,6 +46,30 @@
       },
       "revId": "089b9ad8c486affc3974e16249c1f4ad3382b3bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8fa453a_f6c9ba3f",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-05T16:28:15Z",
+      "side": 1,
+      "message": "\u003e  Yeah, let\u0027s make Whom a proto. would that be a new proto file, cv/internal/gerrit/storage.proto? wdyt?\n\nYes, that sgtm. I can later migrate the one in run to directly use the new proto you\u0027ve created.",
+      "parentUuid": "5fd12388_e85b9d38",
+      "range": {
+        "startLine": 145,
+        "startChar": 33,
+        "endLine": 145,
+        "endChar": 50
+      },
+      "revId": "089b9ad8c486affc3974e16249c1f4ad3382b3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
