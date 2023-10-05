@@ -66,10 +66,10 @@ func (mr *MockSwarmingClientMockRecorder) CreateTask(c, createTaskReq interface{
 }
 
 // GetTaskResult mocks base method.
-func (m *MockSwarmingClient) GetTaskResult(ctx context.Context, taskID string) (*swarming.SwarmingRpcsTaskResult, error) {
+func (m *MockSwarmingClient) GetTaskResult(ctx context.Context, taskID string) (*apipb.TaskResultResponse, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetTaskResult", ctx, taskID)
-	ret0, _ := ret[0].(*swarming.SwarmingRpcsTaskResult)
+	ret0, _ := ret[0].(*apipb.TaskResultResponse)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
