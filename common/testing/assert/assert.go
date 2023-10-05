@@ -122,6 +122,7 @@ import (
 	"go.chromium.org/luci/common/testing/assert/assertimpl"
 )
 
+// Keep this in sync with assertimpl.FakeTB.
 type testingTB interface {
 	Helper()
 	Log(...any)
