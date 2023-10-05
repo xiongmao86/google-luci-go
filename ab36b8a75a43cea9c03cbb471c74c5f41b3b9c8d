@@ -155,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67fdeac3_72a5dc62",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-05T21:48:02Z",
+      "side": 1,
+      "message": "We actually need this in subsequent CLs. So, we literally do need this. Please change this back 😊",
+      "parentUuid": "dc487c83_523a6aa2",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 16
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f1f22c5_63cf626d",
         "filename": "common/testing/assert/assertimpl/diff.go",
         "patchSetId": 1
@@ -244,6 +268,47 @@
         "endLine": 106,
         "endChar": 10
       },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01620cff_11cdd2a4",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-05T21:48:02Z",
+      "side": 1,
+      "message": "The preference is to avoid having two different values with the same semantic value. IME it\u0027s better to just use a single representation for an empty slice when possible (and in this case, it is).",
+      "parentUuid": "4fdb043b_e4ed9b00",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 10
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b73e77_30c86de1",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-05T21:48:02Z",
+      "side": 1,
+      "message": "this clause was still important to prevent trailing newlines.",
       "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -428,6 +493,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "15a7ed58_3a165b3e",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd51864_8d339091",
+        "filename": "common/testing/assert/assertimpl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-05T21:48:02Z",
+      "side": 1,
+      "message": "This still needs to be updated.",
+      "parentUuid": "d6e12a86_8aa0c111",
       "range": {
         "startLine": 15,
         "startChar": 3,
@@ -911,6 +1000,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d3a824_296e4c8e",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-05T21:48:02Z",
+      "side": 1,
+      "message": "I think this should still be unexported, and still be an error.",
+      "parentUuid": "10f872c0_9ac58bd8",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5049fa4a_762a1e1d",
@@ -1226,6 +1339,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "419e9cc6_401bd253",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-05T21:48:02Z",
+      "side": 1,
+      "message": "The interface here is deliberately tuned for conciseness. I don\u0027t think it will be better for callsites to say `Valuef(name, \"%#v\", val)` instead of `Value(name, val)`. I think there is always going to be a tradeoff between callsite clarity and implementation simplicity - I usually prefer callsite clarity (and conciseness) because these functions will be written once, but called many times.",
+      "parentUuid": "e62741f7_e6716d72",
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "950fa8ea_42c2054c",
         "filename": "common/testing/assert/assertimpl/result.go",
         "patchSetId": 1
@@ -1348,6 +1479,30 @@
       "writtenOn": "2023-10-05T03:35:56Z",
       "side": 1,
       "message": "Marking this acknowledged for now.",
+      "parentUuid": "e5e9bffb_7d16bdf6",
+      "range": {
+        "startLine": 277,
+        "startChar": 33,
+        "endLine": 277,
+        "endChar": 41
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8348aedb_5be94f5e",
+        "filename": "common/testing/assert/assertimpl/result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-05T21:48:02Z",
+      "side": 1,
+      "message": "I believe the problem I ran into is that the multiline string needs to have each line prefixed with an additional string in some circumstances; I feel like just rendering this to []string and prefixing each is better than joining the strings with a newline, only to split and manipulate them later.",
       "parentUuid": "e5e9bffb_7d16bdf6",
       "range": {
         "startLine": 277,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c900bd_5383128d",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-05T21:48:02Z",
+      "side": 1,
+      "message": "`left, right, operator string`?",
+      "revId": "320f479f0f1e62c10fdcacf8a40fc444cf874704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
