@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244a7a4b_84497226",
+        "filename": "cv/internal/rpc/v0/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-05T17:31:27Z",
+      "side": 1,
+      "message": "1. Should we skip doing that if r.OriginCL is empty?\n2. I\u0027d recommend just use `datastore.Get(ctx,\u0026changelist.CL{ID: r.OriginCL})` so that we don\u0027t need to create extra slice",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 2
+      },
+      "revId": "8c8882269bb1200739d07dce3c798d93d22590b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
