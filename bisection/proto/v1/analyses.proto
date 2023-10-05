@@ -253,6 +253,7 @@ message TestAnalysis {
   int64 sample_bbid = 14;
   // Nthsection result.
   // change chain1
+  // change chain2
   TestNthSectionAnalysisResult nth_section_result = 15;
 }
 
