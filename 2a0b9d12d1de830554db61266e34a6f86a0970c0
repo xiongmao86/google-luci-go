@@ -235,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2fa6c3_736acf52",
+        "filename": "analysis/internal/bugs/policy/applyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cca1897e_dfd2acda",
+      "range": {
+        "startLine": 381,
+        "startChar": 24,
+        "endLine": 381,
+        "endChar": 26
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deccad97_7ef1134f",
@@ -400,6 +424,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbde2f2_3b7f32dd",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ea755f_2dfbc653",
+      "range": {
+        "startLine": 52,
+        "startChar": 59,
+        "endLine": 52,
+        "endChar": 74
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60f75af8_2060a27c",
@@ -413,6 +461,30 @@
       "writtenOn": "2023-09-29T07:04:14Z",
       "side": 1,
       "message": "Nits: Perhaps put b.Len() here would be useful",
+      "range": {
+        "startLine": 109,
+        "startChar": 79,
+        "endLine": 109,
+        "endChar": 85
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31cc6642_58082064",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60f75af8_2060a27c",
       "range": {
         "startLine": 109,
         "startChar": 79,
@@ -446,6 +518,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d4cff1_d77cd40b",
+        "filename": "analysis/internal/bugs/policy/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dbb803d_c4856fd5",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df1448b2_f2b1eca6",
@@ -459,6 +555,30 @@
       "writtenOn": "2023-09-29T07:04:14Z",
       "side": 1,
       "message": "Do you mean the LUCI Analysis UI?",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "2a0b9d12d1de830554db61266e34a6f86a0970c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a6ced7_4cbd1992",
+        "filename": "analysis/internal/bugs/policy/urls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-05T02:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df1448b2_f2b1eca6",
       "range": {
         "startLine": 49,
         "startChar": 36,
