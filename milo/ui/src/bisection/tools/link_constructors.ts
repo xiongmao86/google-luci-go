@@ -62,3 +62,14 @@ export const linkToCommitRange = (
     url: `https://${host}/${project}/+log/${lastPassed.id}..${firstFailed.id}`,
   };
 };
+
+export const linkToTestHistory = (
+  project: string,
+  testId: string,
+  variantHash: string,
+): string => {
+  const query = `VHash:${variantHash}`;
+  return `https://ci.chromium.org/ui/test/${encodeURIComponent(
+    project,
+  )}/${encodeURIComponent(testId)}?q=${encodeURIComponent(query)}`;
+};

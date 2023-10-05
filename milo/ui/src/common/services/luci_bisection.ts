@@ -266,6 +266,7 @@ export interface TestFailure {
  variantHash: string;
  isDiverged: boolean;
  isPrimary: boolean;
+ startHour: string;
 }
 
 
