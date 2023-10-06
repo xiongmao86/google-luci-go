@@ -16,6 +16,213 @@
       "message": "DEMO: https://14310-1f57b5d-tainted-beining-addtf2-dot-luci-milo-dev.appspot.com/ui/bisection/test-analysis/b/5676407057285120",
       "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb954f3f_a0ad9a6f",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T00:15:16Z",
+      "side": 1,
+      "message": "nit: `!testFailures?.length`",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 47
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57b0efc_caa30849",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T00:15:16Z",
+      "side": 1,
+      "message": "q: why is this an error?",
+      "range": {
+        "startLine": 36,
+        "startChar": 41,
+        "endLine": 36,
+        "endChar": 46
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc468d1_2e2df7c1",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T00:15:16Z",
+      "side": 1,
+      "message": "nit: ID",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f8fd28_423b49ba",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T00:15:16Z",
+      "side": 1,
+      "message": "do we need to display the variant info somewhere?",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d730f3_2fcc63b8",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T00:15:16Z",
+      "side": 1,
+      "message": "test ID is a unique identifier of the test but they can also get very long and verbose.\nCan we display test name instead?\nMaybe we can show the full test ID in a tooltip.",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75e6cfb_89489ba8",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T00:15:16Z",
+      "side": 1,
+      "message": "You can use `\u003cTimestamp /\u003e` from `@/common/components/timestamp`\nAlso, since this is starting hour, we probably should not display seconds to the users.",
+      "range": {
+        "startLine": 92,
+        "startChar": 19,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504952c5_050220a8",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.css",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T00:15:16Z",
+      "side": 1,
+      "message": "q: does this give you \"prefer last-of-type\" warning in local development?",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e01b93_a77d28e7",
+        "filename": "milo/ui/src/bisection/pages/test_analysis_details.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T00:15:16Z",
+      "side": 1,
+      "message": "nit: prefer absolute imports (unless both of them are part of a self-contained module).",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d5c2dc_e7116974",
+        "filename": "milo/ui/src/bisection/tools/link_constructors.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T00:15:16Z",
+      "side": 1,
+      "message": "Use `getTestHistoryURLPath` from `@/common/tools/url_utils` so we have share a single implementation.\n\nYou can adapt it to support query.",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
