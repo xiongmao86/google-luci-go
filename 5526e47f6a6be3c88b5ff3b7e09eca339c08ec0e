@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0896a2_acd003be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-06T20:02:41Z",
+      "side": 1,
+      "message": "PTAL; We are working (very slowly) on the replacement for Goconvey; these changes to the BB tests will make them more compatible with the upcoming rewriter tool, but are otherwise isometric with the current tests.",
+      "revId": "5526e47f6a6be3c88b5ff3b7e09eca339c08ec0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
