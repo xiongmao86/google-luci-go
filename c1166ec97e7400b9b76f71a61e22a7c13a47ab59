@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "324e53f5_6666e10c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-06T02:27:05Z",
+      "side": 1,
+      "message": "Hi Patrick, this is not an urgent CL. Feel free to prioritise your own work over this.",
+      "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
