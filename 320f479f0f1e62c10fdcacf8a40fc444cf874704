@@ -16,6 +16,24 @@
       "message": "`left, right, operator string`?",
       "revId": "320f479f0f1e62c10fdcacf8a40fc444cf874704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e282e1f_40e059ef",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-06T06:49:19Z",
+      "side": 1,
+      "message": "Are you supposed to use this abbreviation whenever possible? I generally avoid it and just repeat the type.\n\nDone.",
+      "parentUuid": "37c900bd_5383128d",
+      "revId": "320f479f0f1e62c10fdcacf8a40fc444cf874704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
