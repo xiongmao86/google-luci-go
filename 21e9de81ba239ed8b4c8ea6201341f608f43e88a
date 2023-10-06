@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "daf407d7_c88c45e5",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T03:03:22Z",
+      "side": 1,
+      "message": "I see.\nA marginally better option would be handling this in the parent, since the test failures table itself probably shouldn\u0027t know that there must be at least one test failure.\nBut given that this should never happen, I think it\u0027s fine as is.",
+      "parentUuid": "33756309_bfdddba7",
+      "range": {
+        "startLine": 36,
+        "startChar": 41,
+        "endLine": 36,
+        "endChar": 46
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bc468d1_2e2df7c1",
         "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
         "patchSetId": 3
@@ -208,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7bf3909_ffc055be",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T03:03:22Z",
+      "side": 1,
+      "message": "The amount of text is indeed overwhelming. Maybe showing the variant isn\u0027t a good idea (at least not before we come up with a better design). I\u0027m not sure how much value this can bring to the users (how often do we have a list of failures with similar/same test IDs but different variants?)\nI will let you decide whether to include it in the initial version.",
+      "parentUuid": "713ad8b4_228675d9",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81d730f3_2fcc63b8",
         "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
         "patchSetId": 3
@@ -243,6 +291,30 @@
       "side": 1,
       "message": "I think test id should be used here. \nI agree that test id is verbose. But in the backend test name is not stored for every test failures. \nFor chromium, we store test name to run tests in the recipe. But for other projects which don\u0027t need the test name in the recipe, we won\u0027t store it.",
       "parentUuid": "81d730f3_2fcc63b8",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efbc725d_7f552ff5",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T03:03:22Z",
+      "side": 1,
+      "message": "If the test name is available from the RPC, would you consider that to be a better fit than test ID?\n\nTo reduce the amount of text, a temporary solution would be eliding common prefixes.\nBut I think it\u0027s also Ok to leave it as is until for now.",
+      "parentUuid": "9fb88483_6f3d7093",
       "range": {
         "startLine": 82,
         "startChar": 11,
@@ -337,6 +409,30 @@
       "side": 1,
       "message": "not really. I didn\u0027t get any warning on this.",
       "parentUuid": "504952c5_050220a8",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f03d7ac_840d8628",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.css",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T03:03:22Z",
+      "side": 1,
+      "message": "I see. Maybe that only applies to CSS in JS.",
+      "parentUuid": "cfb08e8c_33923d9f",
       "range": {
         "startLine": 25,
         "startChar": 9,
