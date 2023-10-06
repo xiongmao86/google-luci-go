@@ -16,6 +16,86 @@
       "message": "Hi Patrick, this is not an urgent CL. Feel free to prioritise your own work over this.",
       "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5ff574_26cf6fe7",
+        "filename": "bisection/nthsectionsnapshot/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-06T02:44:59Z",
+      "side": 1,
+      "message": "nit/pre-existing: methods starting with Get...() are not idiomatic go",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a139438_0921f2be",
+        "filename": "bisection/nthsectionsnapshot/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-06T02:44:59Z",
+      "side": 1,
+      "message": "nits: The grammar here could be tweaked, there are some missing full-stops and \u0027(there\u0027 should be \u0027(There\u0027 as it appears after an existing sentence.",
+      "range": {
+        "startLine": 122,
+        "startChar": 69,
+        "endLine": 122,
+        "endChar": 70
+      },
+      "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68390a32_d8cfa95c",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-06T02:44:59Z",
+      "side": 1,
+      "message": "nit: Assuming a method which returns an error can only return one kind of error is a bit contrary to assumptions made in most go development, even if this particular assumption is documented on the method. I would suggest using a more conventional structure to avoid reader surprise.\n\nSuggestions:\n- Instead of an error, return a (commitHashes []string, ok bool). This appears to be all that is needed here and makes clear there is only one kind of \u0027not ok\u0027. OR\n- If you need to convey details about the part of the range that cause the problem, maybe define a custom error type that implements error, e.g. \n```\ntype BadRangeError struct {\n   FirstFailedIndex int\n   LastPassedIndex int\n}\nfunc (b *BadRangeError) Error() string {\n   return fmt.Sprintf(\"invalid regression range - firstFailedIdx \u003e\u003d lastPassedIdx: (%d, %d)\", b.FirstFailedIdx, b.LastPassedIdx\")\n}\n```\nand use `errors.As(err, ...)` here to check the error is of type BadRangeError before going down this path.",
+      "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8df73fe_6261659b",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-06T02:44:59Z",
+      "side": 1,
+      "message": "observation: The method you are including this code into seems to be quite high-level, should this block be refactored out into a helper method to avoid mixing high-level logic with low-level data writes?",
+      "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
