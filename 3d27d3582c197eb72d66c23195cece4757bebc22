@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d686c4d_fc527a92",
+        "filename": "milo/internal/projectconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T03:44:47Z",
+      "side": 1,
+      "message": "\u003e SA1019: b.Name is deprecated: use `id` instead.\n\nWe still need to use it when back filling.",
+      "parentUuid": "c60aca17_d0cbfa5f",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 0
+      },
+      "revId": "3d27d3582c197eb72d66c23195cece4757bebc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761e0b5e_47909dfc",
+        "filename": "milo/internal/projectconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T03:44:47Z",
+      "side": 1,
+      "message": "This is a long existing problem. Not attempting to fix it in this CL.\nAnd we should not couple the API proto and the storage proto in the first place. This issue will naturally be fixed once we fixed that in the future.",
+      "parentUuid": "034e75ff_e622d27d",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 0
+      },
+      "revId": "3d27d3582c197eb72d66c23195cece4757bebc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
