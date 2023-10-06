@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ace89c7_14e8fa7e",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-06T23:47:32Z",
+      "side": 1,
+      "message": "```suggestion\n  // If specified, the Gerrit request will be sent with the notify and attention.\n```",
+      "range": {
+        "startLine": 299,
+        "startChar": 8,
+        "endLine": 299,
+        "endChar": 16
+      },
+      "revId": "74a27f2d99f85686e303186a3603f39ed998995c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3254c0_ef358bf9",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-06T23:47:32Z",
+      "side": 1,
+      "message": "I think it\u0027s also important to call out that specify notification with empty notify and attention will notify no one and add no one to attention.",
+      "revId": "74a27f2d99f85686e303186a3603f39ed998995c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
