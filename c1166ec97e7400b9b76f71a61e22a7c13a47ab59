@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f130f2_c6db1681",
+        "filename": "bisection/nthsectionsnapshot/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-06T06:13:33Z",
+      "side": 1,
+      "message": "Acknowledged. `Get...()` is used not just in this function, all the refactoring of this should be done together in a separate CL.",
+      "parentUuid": "8a5ff574_26cf6fe7",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a139438_0921f2be",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-06T02:44:59Z",
       "side": 1,
       "message": "nits: The grammar here could be tweaked, there are some missing full-stops and \u0027(there\u0027 should be \u0027(There\u0027 as it appears after an existing sentence.",
+      "range": {
+        "startLine": 122,
+        "startChar": 69,
+        "endLine": 122,
+        "endChar": 70
+      },
+      "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ae26d7_3d0462bc",
+        "filename": "bisection/nthsectionsnapshot/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-06T06:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a139438_0921f2be",
       "range": {
         "startLine": 122,
         "startChar": 69,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b88d69_583d295e",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-06T06:13:33Z",
+      "side": 1,
+      "message": "Thanks for the suggestions. The second options is used so that it can log a warning when such scenario happens.",
+      "parentUuid": "68390a32_d8cfa95c",
+      "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8df73fe_6261659b",
@@ -94,6 +160,24 @@
       "writtenOn": "2023-10-06T02:44:59Z",
       "side": 1,
       "message": "observation: The method you are including this code into seems to be quite high-level, should this block be refactored out into a helper method to avoid mixing high-level logic with low-level data writes?",
+      "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c003376b_8e83fc09",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-06T06:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8df73fe_6261659b",
       "revId": "c1166ec97e7400b9b76f71a61e22a7c13a47ab59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
