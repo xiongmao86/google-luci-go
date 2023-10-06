@@ -283,9 +283,14 @@ type InvalidTagged5 struct {
 	V []InvalidTaggedSub
 }
 
-type InvalidTagged6 struct {
-	I int `json:"f" gae:f,noindex`
-}
+// This check is interesting, but go vet complains about it and there's no way
+// to tell go vet that it's a false positive. See the link below for more details.
+//
+// https://github.com/golang/go/issues/17058
+//
+// type InvalidTagged6 struct {
+// 	I int `json:"f" gae:f,noindex`
+// }
 
 type Unexported struct {
 	private string `gae:"Private"`
@@ -1369,11 +1374,6 @@ var testCases = []testCase{
 		desc:   "invalid tagged5",
 		src:    &InvalidTagged5{I: 19, V: []InvalidTaggedSub{{1}}},
 		plsErr: `struct tag has repeated property name: "V.I"`,
-	},
-	{
-		desc:   "invalid tagged6",
-		src:    &InvalidTagged6{I: 19},
-		plsErr: `struct tag is invalid: "json:\"f\" gae:f,noindex" (did you mean` + " `gae:\"...\"`?)",
 	},
 	{
 		desc: "doubler",
