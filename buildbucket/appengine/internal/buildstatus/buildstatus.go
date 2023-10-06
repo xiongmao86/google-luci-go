@@ -17,6 +17,7 @@ package buildstatus
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -49,6 +50,25 @@ type Updater struct {
 	PostProcess func(c context.Context, bld *model.Build) error
 }
 
+func finalStatus(outStatus, taskStatus *StatusWithDetails) *StatusWithDetails {
+	switch {
+	case !outStatus.isSet() || !protoutil.IsEnded(outStatus.Status):
+		// outStatus should have been an ended status since taskStatus is.
+		// Something must be wrong.
+		if taskStatus.Status == pb.Status_SUCCESS {
+			return &StatusWithDetails{Status: pb.Status_INFRA_FAILURE}
+		} else {
+			return &StatusWithDetails{Status: pb.Status_INFRA_FAILURE}
+		}
+	case outStatus.Status == pb.Status_SUCCESS:
+		// Either taskStatus.Status is also SUCCESS or a failure, can use taskStatus
+		// as the final one.
+		return taskStatus
+	default:
+		// outStatus already contains failure, use outStatus as the final one.
+		return outStatus
+	}
+}
 func (u *Updater) calculateBuildStatus() *StatusWithDetails {
 	switch {
 	case u.BuildStatus != nil && u.BuildStatus.Status != pb.Status_STATUS_UNSPECIFIED:
@@ -61,7 +81,10 @@ func (u *Updater) calculateBuildStatus() *StatusWithDetails {
 	case u.OutputStatus.isSet() && u.OutputStatus.Status == pb.Status_STARTED:
 		return &StatusWithDetails{Status: pb.Status_STARTED}
 	case u.TaskStatus.isSet() && protoutil.IsEnded(u.TaskStatus.Status):
-		return u.TaskStatus
+		return finalStatus(&StatusWithDetails{
+			Status:  u.Build.Proto.Output.GetStatus(),
+			Details: u.Build.Proto.Output.GetStatusDetails()},
+			u.TaskStatus)
 	default:
 		// no change.
 		return &StatusWithDetails{Status: u.Build.Proto.Status, Details: u.Build.Proto.StatusDetails}
@@ -113,6 +136,7 @@ func (u *Updater) Do(ctx context.Context) (*model.BuildStatus, error) {
 
 	protoutil.SetStatus(u.UpdateTime, u.Build.Proto, newBuildStatus.Status)
 	u.Build.Proto.StatusDetails = newBuildStatus.Details
+	fmt.Println("u.Build.Proto.StatusDetails", u.Build.Proto.StatusDetails)
 
 	// Update BuildStatus.
 	entities, err := common.GetBuildEntities(ctx, u.Build.ID, model.BuildStatusKind)
