@@ -16,6 +16,30 @@
       "message": "This was part of an early CL that was somehow missed.\nTIL that `git cl upload` locks the change list before you edit the commit message (i.e. amending CL when editing commit message won\u0027t work unless uploaded again).",
       "revId": "64efa5e64d038a5b503c9b0bd7b9be8f8b6e320c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "245ac5e6_44fc0a2d",
+        "filename": "milo/internal/projectconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T05:24:45Z",
+      "side": 1,
+      "message": "\u003e copylocks: literal copies lock value from *pc: go.chromium.org/luci/milo/proto/projectconfig.Console contains google.golang.org/protobuf/internal/impl.MessageState contains sync.Mutex\n\nPre-existing issue. Won\u0027t fix it in this CL.",
+      "parentUuid": "d71880e5_31bfff3b",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 0
+      },
+      "revId": "64efa5e64d038a5b503c9b0bd7b9be8f8b6e320c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
