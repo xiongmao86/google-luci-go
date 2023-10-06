@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0fb9bae_c3c10fa4",
+        "filename": "cv/internal/gerrit/whom.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-06T18:52:04Z",
+      "side": 1,
+      "message": "Technically, this could be defined as a message in storage.proto, but I believe that it\u0027s simpler to use `repeated gerrit.Whom field \u003d 1;` in protos.",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "c81def7481b79e3b8cf72aa4032f1230e091a410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
