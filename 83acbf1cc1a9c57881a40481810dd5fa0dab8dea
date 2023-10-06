@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25413c8_f266982f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-06T23:49:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is the right thing to do. How does our existing `go vet` coverage work, if it exists?",
+      "revId": "83acbf1cc1a9c57881a40481810dd5fa0dab8dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
