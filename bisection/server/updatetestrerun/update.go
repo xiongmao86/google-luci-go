@@ -245,7 +245,7 @@ func processNthSectionUpdate(ctx context.Context, rerun *model.TestSingleRerun, 
 	}
 
 	// Find the next commit to run.
-	commit, err := snapshot.FindNextSingleCommitToRun()
+	commit, err := snapshot.FindNextSingleCommitToRun(ctx)
 	if err != nil {
 		return errors.Annotate(err, "find next nthsection commit to run").Err()
 	}
