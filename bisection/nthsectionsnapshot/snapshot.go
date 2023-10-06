@@ -63,7 +63,7 @@ func (snapshot *Snapshot) HasTooManyInfraFailure() bool {
 // Note: In the snapshot blamelist, index 0 refer to first failed,
 // and index (n-1) refer to the commit after last pass
 // This function will return an error if the regression range is invalid
-// (there was a passed rerun which is more recent that a failed rerun)
+// (there was a passed rerun which is more recent than a failed rerun)
 func (snapshot *Snapshot) GetCurrentRegressionRange() (int, int, error) {
 	firstFailedIdx := 0
 	lastPassedIdx := len(snapshot.BlameList.Commits)
@@ -118,6 +118,8 @@ func (chunk *NthSectionSnapshotChunk) length() int {
 // For example, if the regression is [0..9], and n=3,
 // We can run at indices 2, 5, 8 to break the range into 4 "chunks"
 // [0-1], [3-4], [6-7], [9]. The biggest chunk is of size 2.
+// FindNextIndicesToRun returns error when the regression range is found to be invalid.
+// (there was a passed rerun which is more recent than a failed rerun)
 func (snapshot *Snapshot) FindNextIndicesToRun(n int) ([]int, error) {
 	hasCulprit, _ := snapshot.GetCulprit()
 	// There is a culprit, no need to run anymore
@@ -154,6 +156,8 @@ func (snapshot *Snapshot) FindNextIndicesToRun(n int) ([]int, error) {
 
 // FindNextCommitsToRun is similar to FindNextIndicesToRun,
 // but it returns the commit hashes instead of indices.
+// FindNextCommitsToRun returns error when the regression range is found to be invalid.
+// (there was a passed rerun which is more recent than a failed rerun)
 func (snapshot *Snapshot) FindNextCommitsToRun(n int) ([]string, error) {
 	indices, err := snapshot.FindNextIndicesToRun(n)
 	if err != nil {
@@ -296,7 +300,10 @@ func (snapshot *Snapshot) FindNextSingleCommitToRun() (string, error) {
 	// to replace the finishing one.
 	commits, err := snapshot.FindNextCommitsToRun(1)
 	if err != nil {
-		return "", errors.Annotate(err, "find next commits to run").Err()
+		// FindNextCommitsToRun returns error when the regression range is invalid.
+		// This is not really an error, but more of a indication of no suspect can be found
+		// in this regression range.
+		return "", nil
 	}
 	// There is no commit to run, perhaps we already found a culprit, or we
 	// have already scheduled the necessary build to be run.

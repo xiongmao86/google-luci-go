@@ -183,7 +183,29 @@ func Run(ctx context.Context, analysisID int64, luciAnalysis analysis.AnalysisCl
 
 	commitHashes, err := snapshot.FindNextCommitsToRun(maxRerun)
 	if err != nil {
-		return errors.Annotate(err, "find next commits to run").Err()
+		// FindNextCommitsToRun returns error when the regression range is invalid.
+		// This is not really an error, but more of a indication of no suspect can be found
+		// in this regression range. So we end the analysis with NOTFOUND status here.
+		err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+			if err := datastore.Get(ctx, nsa); err != nil {
+				return errors.Annotate(err, "get nthsection analysis").Err()
+			}
+			nsa.Status = pb.AnalysisStatus_NOTFOUND
+			nsa.RunStatus = pb.AnalysisRunStatus_ENDED
+			nsa.EndTime = clock.Now(ctx)
+			if err = datastore.Put(ctx, nsa); err != nil {
+				return errors.Annotate(err, "save nthsection analysis").Err()
+			}
+			return nil
+		}, nil)
+		if err != nil {
+			return errors.Annotate(err, "update nthsection analysis").Err()
+		}
+		err = testfailureanalysis.UpdateAnalysisStatus(ctx, tfa, pb.AnalysisStatus_NOTFOUND, pb.AnalysisRunStatus_ENDED)
+		if err != nil {
+			return errors.Annotate(err, "update analysis status").Err()
+		}
+		return nil
 	}
 
 	if err = TriggerRerunBuildForCommits(ctx, tfa, nsa, projectBisector, commitHashes); err != nil {
