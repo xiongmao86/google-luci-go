@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb1a652_9c693e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-06T05:24:16Z",
+      "side": 1,
+      "message": "This was part of an early CL that was somehow missed.\nTIL that `git cl upload` locks the change list before you edit the commit message (i.e. amending CL when editing commit message won\u0027t work unless uploaded again).",
+      "revId": "64efa5e64d038a5b503c9b0bd7b9be8f8b6e320c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
