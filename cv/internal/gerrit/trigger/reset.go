@@ -144,6 +144,18 @@ func (in *ResetInput) panicIfInvalid() {
 		err = fmt.Errorf("gerrit factory must be non-nil")
 	case in.CLMutator == nil:
 		err = fmt.Errorf("mutator must be non-nil")
+	case len(in.Notify) > 0:
+		for _, enum := range in.Notify {
+			if _, ok := gerrit.Whom_name[int32(enum)]; !ok {
+				err = fmt.Errorf("Notify: unknown Whom value %d", enum)
+			}
+		}
+	case len(in.AddToAttentionSet) > 0:
+		for _, enum := range in.AddToAttentionSet {
+			if _, ok := gerrit.Whom_name[int32(enum)]; !ok {
+				err = fmt.Errorf("AddToAttention: unknown Whom value %d", enum)
+			}
+		}
 	}
 	if err != nil {
 		panic(err)
