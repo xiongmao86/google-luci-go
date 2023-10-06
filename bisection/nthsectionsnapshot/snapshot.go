@@ -17,6 +17,7 @@
 package nthsectionsnapshot
 
 import (
+	"context"
 	"fmt"
 	"math"
 	"sort"
@@ -24,6 +25,7 @@ import (
 	"go.chromium.org/luci/bisection/model"
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 )
 
 // Snapshot contains the current snapshot of the nth-section run
@@ -58,12 +60,23 @@ func (snapshot *Snapshot) HasTooManyInfraFailure() bool {
 	return snapshot.NumInfraFailed > 1
 }
 
+// BadRangeError suggests the regression range is invalid.
+// For example, if a passed rerun is found that is more recent
+// than a failed rerun, the regression range is invalid.
+type BadRangeError struct {
+	FirstFailedIdx int
+	LastPassedIdx  int
+}
+
+func (b *BadRangeError) Error() string {
+	return fmt.Sprintf("invalid regression range - firstFailedIdx >= lastPassedIdx: (%d, %d)", b.FirstFailedIdx, b.LastPassedIdx)
+}
+
 // GetCurrentRegressionRange will return a pair of indices from the Snapshot
 // that contains the culprit, based on the results of the rerun.
 // Note: In the snapshot blamelist, index 0 refer to first failed,
-// and index (n-1) refer to the commit after last pass
-// This function will return an error if the regression range is invalid
-// (there was a passed rerun which is more recent that a failed rerun)
+// and index (n-1) refer to the commit after last pass.
+// This function will return an error if the regression range is invalid.
 func (snapshot *Snapshot) GetCurrentRegressionRange() (int, int, error) {
 	firstFailedIdx := 0
 	lastPassedIdx := len(snapshot.BlameList.Commits)
@@ -79,7 +92,10 @@ func (snapshot *Snapshot) GetCurrentRegressionRange() (int, int, error) {
 		}
 	}
 	if firstFailedIdx >= lastPassedIdx {
-		return 0, 0, fmt.Errorf("invalid regression range - firstFailedIdx >= lastPassedIdx: (%d, %d)", firstFailedIdx, lastPassedIdx)
+		return 0, 0, &BadRangeError{
+			FirstFailedIdx: firstFailedIdx,
+			LastPassedIdx:  lastPassedIdx,
+		}
 	}
 	return firstFailedIdx, lastPassedIdx - 1, nil
 }
@@ -291,12 +307,20 @@ func breakToSmallerChunks(chunk *NthSectionSnapshotChunk, nDivider int) []int {
 // FindNextSingleCommitToRun returns the next commit to run.
 // Used to get the new rerun when we get the update from recipe.
 // If we cannot find the next commit, we will return empty string.
-func (snapshot *Snapshot) FindNextSingleCommitToRun() (string, error) {
+func (snapshot *Snapshot) FindNextSingleCommitToRun(ctx context.Context) (string, error) {
 	// We pass 1 as argument here because we only need to find one commit
 	// to replace the finishing one.
 	commits, err := snapshot.FindNextCommitsToRun(1)
+	var badRangeError *BadRangeError
 	if err != nil {
-		return "", errors.Annotate(err, "find next commits to run").Err()
+		if errors.As(err, &badRangeError) {
+			// BadRangeError suggests the regression range is invalid.
+			// This is not really an error, but more of a indication of no suspect can be found
+			// in this regression range.
+			logging.Warningf(ctx, "find next single commit to run %s", err.Error())
+			return "", nil
+		}
+		return "", err
 	}
 	// There is no commit to run, perhaps we already found a culprit, or we
 	// have already scheduled the necessary build to be run.
