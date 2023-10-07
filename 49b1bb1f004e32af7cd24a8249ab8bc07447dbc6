@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "240eaa8c_7a6da71b",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-07T01:19:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6c893f_ac586efe",
+      "range": {
+        "startLine": 229,
+        "startChar": 11,
+        "endLine": 229,
+        "endChar": 18
+      },
+      "revId": "49b1bb1f004e32af7cd24a8249ab8bc07447dbc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c373fde2_29a0d94d",
         "filename": "cv/internal/prjmanager/state/handler.go",
         "patchSetId": 12
