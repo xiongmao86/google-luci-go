@@ -50,6 +50,24 @@
       "message": "optional: Not really a problem, just wonder why we don\u0027t do this logging in bisector.go where produce other side-effects?\n\n(This method feels very functional in nature (pure query method), and logging is a type of side-effect...)",
       "revId": "f8a6b4e27197b1ef5a6abf5b9e047699541f0cc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37850902_44b1f5b5",
+        "filename": "bisection/nthsectionsnapshot/snapshot.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-08T23:29:02Z",
+      "side": 1,
+      "message": "You are right, the logging should be in the caller of this function. Updated.",
+      "parentUuid": "9286b312_9259454a",
+      "revId": "f8a6b4e27197b1ef5a6abf5b9e047699541f0cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
