@@ -74,13 +74,14 @@ func TestBugManager(t *testing.T) {
 			},
 		}
 
-		bm := NewBugManager(fakeClient, "https://luci-analysis-test.appspot.com", "chromeos", "email@test.com", projectCfg, false)
+		bm, err := NewBugManager(fakeClient, "https://luci-analysis-test.appspot.com", "chromeos", "email@test.com", projectCfg, false)
+		So(err, ShouldBeNil)
 		now := time.Date(2044, time.April, 4, 4, 4, 4, 4, time.UTC)
 		ctx, tc := testclock.UseTime(ctx, now)
 
 		Convey("Create", func() {
 			createRequest := newCreateRequest()
-			createRequest.ActivePolicyIDs = map[string]struct{}{
+			createRequest.ActivePolicyIDs = map[bugs.PolicyID]struct{}{
 				"policy-a": {}, // P4
 			}
 			expectedIssue := &issuetracker.Issue{
@@ -92,6 +93,14 @@ func TestBugManager(t *testing.T) {
 					Severity:    issuetracker.Issue_S2,
 					Priority:    issuetracker.Issue_P4,
 					Title:       "Tests are failing: Expected equality of these values: \"Expected_Value\" my_expr.evaluate(123) Which is: \"Unexpected_Value\"",
+					Ccs: []*issuetracker.User{
+						{
+							EmailAddress: "testcc1@google.com",
+						},
+						{
+							EmailAddress: "testcc2@google.com",
+						},
+					},
 				},
 				CreatedTime:  timestamppb.New(clock.Now(ctx)),
 				ModifiedTime: timestamppb.New(clock.Now(ctx)),
@@ -121,19 +130,44 @@ func TestBugManager(t *testing.T) {
 						"Was this bug filed in the wrong component? See: https://luci-analysis-test.appspot.com/help#component-selection",
 				}
 
-				Convey("Happy path", func() {
+				Convey("Base case", func() {
 					response := bm.Create(ctx, createRequest)
 					So(response, ShouldResemble, bugs.BugCreateResponse{
 						ID: "1",
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+							"policy-a": {},
+						},
 					})
 					So(len(fakeStore.Issues), ShouldEqual, 1)
 
 					issueData := fakeStore.Issues[1]
 					So(issueData.Issue, ShouldResembleProto, expectedIssue)
+					So(len(issueData.Comments), ShouldEqual, 2)
+					// Expect the policy A activation comment to appear.
+					So(issueData.Comments[1].Comment, ShouldStartWith, "Policy ID: policy-a")
+				})
+				Convey("Policy has no comment template", func() {
+					policyA.BugTemplate.CommentTemplate = ""
+
+					bm, err := NewBugManager(fakeClient, "https://luci-analysis-test.appspot.com", "chromeos", "email@test.com", projectCfg, false)
+					So(err, ShouldBeNil)
+
+					response := bm.Create(ctx, createRequest)
+					So(response, ShouldResemble, bugs.BugCreateResponse{
+						ID: "1",
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+							"policy-a": {},
+						},
+					})
+					So(len(fakeStore.Issues), ShouldEqual, 1)
+
+					issueData := fakeStore.Issues[1]
+					So(issueData.Issue, ShouldResembleProto, expectedIssue)
+					// Expect no comment for policy-a's activation, just the initial issue description.
 					So(len(issueData.Comments), ShouldEqual, 1)
 				})
 				Convey("Multiple policies activated", func() {
-					createRequest.ActivePolicyIDs = map[string]struct{}{
+					createRequest.ActivePolicyIDs = map[bugs.PolicyID]struct{}{
 						"policy-a": {}, // P4
 						"policy-b": {}, // P0
 						"policy-c": {}, // P1
@@ -147,12 +181,21 @@ func TestBugManager(t *testing.T) {
 					// Verify
 					So(response, ShouldResemble, bugs.BugCreateResponse{
 						ID: "1",
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+							"policy-a": {},
+							"policy-b": {},
+							"policy-c": {},
+						},
 					})
 					So(len(fakeStore.Issues), ShouldEqual, 1)
 
 					issueData := fakeStore.Issues[1]
 					So(issueData.Issue, ShouldResembleProto, expectedIssue)
-					So(len(issueData.Comments), ShouldEqual, 1)
+					So(len(issueData.Comments), ShouldEqual, 4)
+					// Policy notifications should be in order of priority.
+					So(issueData.Comments[1].Comment, ShouldStartWith, "Policy ID: policy-b")
+					So(issueData.Comments[2].Comment, ShouldStartWith, "Policy ID: policy-c")
+					So(issueData.Comments[3].Comment, ShouldStartWith, "Policy ID: policy-a")
 				})
 				Convey("Failed to update issue comment (permission denied)", func() {
 					fakeClient.UpdateCommentError = status.Errorf(codes.PermissionDenied, "modification not allowed")
@@ -163,6 +206,9 @@ func TestBugManager(t *testing.T) {
 					// Verify
 					So(response, ShouldResemble, bugs.BugCreateResponse{
 						ID: "1",
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+							"policy-a": {},
+						},
 					})
 					So(len(fakeStore.Issues), ShouldEqual, 1)
 
@@ -172,8 +218,9 @@ func TestBugManager(t *testing.T) {
 
 					issueData := fakeStore.Issues[1]
 					So(issueData.Issue, ShouldResembleProto, expectedIssue)
-					So(len(issueData.Comments), ShouldEqual, 1)
+					So(len(issueData.Comments), ShouldEqual, 2)
 					So(issueData.Comments[0].Comment, ShouldNotContainSubstring, "https://luci-analysis-test.appspot.com/b/1")
+					So(issueData.Comments[1].Comment, ShouldStartWith, "Policy ID: policy-a")
 				})
 				Convey("Failed to update issue comment (other error)", func() {
 					fakeClient.UpdateCommentError = status.Errorf(codes.Internal, "internal server error")
@@ -187,6 +234,7 @@ func TestBugManager(t *testing.T) {
 					So(response.Error, ShouldNotBeNil)
 					So(errors.Is(response.Error, fakeClient.UpdateCommentError), ShouldBeTrue)
 					So(response.Simulated, ShouldBeFalse)
+					So(response.PolicyActivationsNotified, ShouldHaveLength, 0)
 					So(len(fakeStore.Issues), ShouldEqual, 1)
 
 					expectedIssue.Description.Comment = strings.ReplaceAll(expectedIssue.Description.Comment,
@@ -220,21 +268,28 @@ func TestBugManager(t *testing.T) {
 				response := bm.Create(ctx, createRequest)
 				So(response, ShouldResemble, bugs.BugCreateResponse{
 					ID: "1",
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+						"policy-a": {},
+					},
 				})
 				So(len(fakeStore.Issues), ShouldEqual, 1)
 				issue := fakeStore.Issues[1]
 
 				So(issue.Issue, ShouldResembleProto, expectedIssue)
-				So(len(issue.Comments), ShouldEqual, 1)
+				So(len(issue.Comments), ShouldEqual, 2)
 				So(issue.Comments[0].Comment, ShouldContainSubstring, "https://luci-analysis-test.appspot.com/b/1")
+				So(issue.Comments[1].Comment, ShouldStartWith, "Policy ID: policy-a")
 			})
 
 			Convey("Does nothing if in simulation mode", func() {
 				bm.Simulate = true
 				response := bm.Create(ctx, createRequest)
 				So(response, ShouldResemble, bugs.BugCreateResponse{
-					ID:        "123456",
 					Simulated: true,
+					ID:        "123456",
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+						"policy-a": {},
+					},
 				})
 				So(len(fakeStore.Issues), ShouldEqual, 0)
 			})
@@ -244,6 +299,9 @@ func TestBugManager(t *testing.T) {
 				response := bm.Create(ctx, createRequest)
 				So(response, ShouldResemble, bugs.BugCreateResponse{
 					ID: "1",
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+						"policy-a": {},
+					},
 				})
 				So(len(fakeStore.Issues), ShouldEqual, 1)
 				issue := fakeStore.Issues[1]
@@ -256,14 +314,18 @@ func TestBugManager(t *testing.T) {
 				response := bm.Create(ctx, createRequest)
 				So(response, ShouldResemble, bugs.BugCreateResponse{
 					ID: "1",
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+						"policy-a": {},
+					},
 				})
 				So(len(fakeStore.Issues), ShouldEqual, 1)
 				issue := fakeStore.Issues[1]
 				// Should have fallback component ID because no permission to wanted component.
 				So(issue.Issue.IssueState.ComponentId, ShouldEqual, buganizerCfg.DefaultComponent.Id)
 				// No permission to component should appear in comments.
-				So(len(issue.Comments), ShouldEqual, 2)
+				So(len(issue.Comments), ShouldEqual, 3)
 				So(issue.Comments[1].Comment, ShouldContainSubstring, strconv.Itoa(ComponentWithNoAccess))
+				So(issue.Comments[2].Comment, ShouldStartWith, "Policy ID: policy-a")
 			})
 
 			Convey("With Buganizer test mode", func() {
@@ -273,41 +335,58 @@ func TestBugManager(t *testing.T) {
 				response := bm.Create(ctx, createRequest)
 				So(response, ShouldResemble, bugs.BugCreateResponse{
 					ID: "1",
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+						"policy-a": {},
+					},
 				})
 				So(len(fakeStore.Issues), ShouldEqual, 1)
 				issue := fakeStore.Issues[1]
 				// Should have fallback component ID because no permission to wanted component.
 				So(issue.Issue.IssueState.ComponentId, ShouldEqual, buganizerCfg.DefaultComponent.Id)
+				So(len(issue.Comments), ShouldEqual, 3)
+				So(issue.Comments[1].Comment, ShouldContainSubstring, "This bug was filed in the fallback component")
+				So(issue.Comments[2].Comment, ShouldStartWith, "Policy ID: policy-a")
 			})
 		})
 		Convey("Update", func() {
 			c := newCreateRequest()
-			c.ActivePolicyIDs = map[string]struct{}{
+			c.ActivePolicyIDs = map[bugs.PolicyID]struct{}{
 				"policy-a": {}, // P4
 				"policy-c": {}, // P1
 			}
 			response := bm.Create(ctx, c)
 			So(response, ShouldResemble, bugs.BugCreateResponse{
 				ID: "1",
+				PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+					"policy-a": {},
+					"policy-c": {},
+				},
 			})
 			So(len(fakeStore.Issues), ShouldEqual, 1)
 			So(fakeStore.Issues[1].Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P1)
+			So(fakeStore.Issues[1].Comments, ShouldHaveLength, 3)
+
+			originalCommentCount := len(fakeStore.Issues[1].Comments)
 
 			activationTime := time.Date(2025, 1, 1, 1, 0, 0, 0, time.UTC)
 			state := &bugspb.BugManagementState{
+				RuleAssociationNotified: true,
 				PolicyState: map[string]*bugspb.BugManagementState_PolicyState{
 					"policy-a": { // P4
 						IsActive:           true,
 						LastActivationTime: timestamppb.New(activationTime),
+						ActivationNotified: true,
 					},
 					"policy-b": { // P0
 						IsActive:             false,
 						LastActivationTime:   timestamppb.New(activationTime.Add(-time.Hour)),
 						LastDeactivationTime: timestamppb.New(activationTime),
+						ActivationNotified:   false,
 					},
 					"policy-c": { // P1
 						IsActive:           true,
 						LastActivationTime: timestamppb.New(activationTime),
+						ActivationNotified: true,
 					},
 				},
 			}
@@ -323,7 +402,11 @@ func TestBugManager(t *testing.T) {
 				},
 			}
 			expectedResponse := []bugs.BugUpdateResponse{
-				{IsDuplicate: false},
+				{
+					IsDuplicate:               false,
+					ShouldArchive:             false,
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
+				},
 			}
 			verifyUpdateDoesNothing := func() error {
 				oldTime := timestamppb.New(fakeStore.Issues[1].Issue.ModifiedTime.AsTime())
@@ -355,8 +438,9 @@ func TestBugManager(t *testing.T) {
 				}
 				expectedResponse = []bugs.BugUpdateResponse{
 					{
-						IsDuplicate:   false,
-						ShouldArchive: false,
+						IsDuplicate:               false,
+						ShouldArchive:             false,
+						PolicyActivationsNotified: make(map[bugs.PolicyID]struct{}),
 					},
 				}
 				response, err := bm.Update(ctx, bugsToUpdate)
@@ -364,17 +448,71 @@ func TestBugManager(t *testing.T) {
 				So(response, ShouldResemble, expectedResponse)
 			})
 
-			Convey("If active policies unchanged, does nothing", func() {
+			Convey("If active policies unchanged and no rule notification pending, does nothing", func() {
 				So(verifyUpdateDoesNothing(), ShouldBeNil)
+			})
+			Convey("Notifies association between bug and rule", func() {
+				// Setup
+				// When RuleAssociationNotified is false.
+				bugsToUpdate[0].BugManagementState.RuleAssociationNotified = false
+				// Even if ManagingBug is also false.
+				bugsToUpdate[0].IsManagingBug = false
+
+				// Act
+				response, err := bm.Update(ctx, bugsToUpdate)
+
+				// Verify
+				So(err, ShouldBeNil)
+
+				// RuleAssociationNotified is set.
+				expectedResponse[0].RuleAssociationNotified = true
+				So(response, ShouldResemble, expectedResponse)
+
+				// Expect a comment on the bug notifying us about the association.
+				So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+				So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldEqual,
+					"This bug has been associated with failures in LUCI Analysis. "+
+						"To view failure examples or update the association, go to LUCI Analysis at: https://luci-analysis-test.appspot.com/b/1")
 			})
 			Convey("If active policies changed", func() {
 				// De-activates policy-c (P1), leaving only policy-a (P4) active.
 				bugsToUpdate[0].BugManagementState.PolicyState["policy-c"].IsActive = false
 				bugsToUpdate[0].BugManagementState.PolicyState["policy-c"].LastDeactivationTime = timestamppb.New(activationTime.Add(time.Hour))
 
-				Convey("Does not update bug if IsManagingBug false", func() {
+				Convey("Does not update bug priority/verified if IsManagingBug false", func() {
 					bugsToUpdate[0].IsManagingBug = false
 
+					So(verifyUpdateDoesNothing(), ShouldBeNil)
+				})
+				Convey("Notifies policy activation, even if IsManagingBug false", func() {
+					bugsToUpdate[0].IsManagingBug = false
+
+					// Activate policy B (P0).
+					bugsToUpdate[0].BugManagementState.PolicyState["policy-b"].IsActive = true
+					bugsToUpdate[0].BugManagementState.PolicyState["policy-b"].LastActivationTime = timestamppb.New(activationTime.Add(time.Hour))
+
+					expectedResponse[0].PolicyActivationsNotified = map[bugs.PolicyID]struct{}{
+						"policy-b": {},
+					}
+
+					// Act
+					response, err := bm.Update(ctx, bugsToUpdate)
+
+					// Verify
+					So(err, ShouldBeNil)
+					So(response, ShouldResemble, expectedResponse)
+
+					// Bug priority should NOT be increased to P0, because IsManagingBug is false.
+					So(fakeStore.Issues[1].Issue.IssueState.Priority, ShouldNotEqual, issuetracker.Issue_P0)
+
+					// Expect the policy B activation comment to appear.
+					So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+					So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
+						"Policy ID: policy-b")
+
+					// Verify repeated update has no effect.
+					bugsToUpdate[0].BugManagementState.PolicyState["policy-b"].ActivationNotified = true
+					expectedResponse[0].PolicyActivationsNotified = map[bugs.PolicyID]struct{}{}
 					So(verifyUpdateDoesNothing(), ShouldBeNil)
 				})
 				Convey("Reduces priority in response to policies de-activating", func() {
@@ -385,23 +523,27 @@ func TestBugManager(t *testing.T) {
 					So(err, ShouldBeNil)
 					So(response, ShouldResemble, expectedResponse)
 					So(fakeStore.Issues[1].Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P4)
-					So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
-					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+					So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+					So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 						"Because the following problem(s) have stopped:\n"+
 							"- Problem C (P1)\n"+
 							"The bug priority has been decreased from P1 to P4.")
-					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+					So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 						"https://luci-analysis-test.appspot.com/help#priority-update")
-					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+					So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 						"https://luci-analysis-test.appspot.com/b/1")
 
 					// Verify repeated update has no effect.
 					So(verifyUpdateDoesNothing(), ShouldBeNil)
 				})
 				Convey("Increases priority in response to priority policies activating", func() {
-					// Activates policy B (P0).
+					// Activate policy B (P0).
 					bugsToUpdate[0].BugManagementState.PolicyState["policy-b"].IsActive = true
 					bugsToUpdate[0].BugManagementState.PolicyState["policy-b"].LastActivationTime = timestamppb.New(activationTime.Add(time.Hour))
+
+					expectedResponse[0].PolicyActivationsNotified = map[bugs.PolicyID]struct{}{
+						"policy-b": {},
+					}
 
 					// Act
 					response, err := bm.Update(ctx, bugsToUpdate)
@@ -410,14 +552,17 @@ func TestBugManager(t *testing.T) {
 					So(err, ShouldBeNil)
 					So(response, ShouldResemble, expectedResponse)
 					So(fakeStore.Issues[1].Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P0)
-					So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
-					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+					So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+2)
+					// Expect the policy B activation comment to appear, followed by the priority update comment.
+					So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
+						"Policy ID: policy-b")
+					So(fakeStore.Issues[1].Comments[originalCommentCount+1].Comment, ShouldContainSubstring,
 						"Because the following problem(s) have started:\n"+
 							"- Problem B (P0)\n"+
 							"The bug priority has been increased from P1 to P0.")
-					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+					So(fakeStore.Issues[1].Comments[originalCommentCount+1].Comment, ShouldContainSubstring,
 						"https://luci-analysis-test.appspot.com/help#priority-update")
-					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+					So(fakeStore.Issues[1].Comments[originalCommentCount+1].Comment, ShouldContainSubstring,
 						"https://luci-analysis-test.appspot.com/b/1")
 
 					// Verify repeated update has no effect.
@@ -442,8 +587,8 @@ func TestBugManager(t *testing.T) {
 					So(fakeStore.Issues[1].Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P0)
 					expectedResponse[0].DisableRulePriorityUpdates = true
 					So(response[0].DisableRulePriorityUpdates, ShouldBeTrue)
-					So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
-					So(fakeStore.Issues[1].Comments[1].Comment, ShouldEqual,
+					So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+					So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldEqual,
 						"The bug priority has been manually set. To re-enable automatic priority updates by LUCI Analysis,"+
 							" enable the update priority flag on the rule.\n\nSee failure impact and configure the failure"+
 							" association rule for this bug at: https://luci-analysis-test.appspot.com/b/1")
@@ -470,15 +615,15 @@ func TestBugManager(t *testing.T) {
 						So(response, ShouldResemble, expectedResponse)
 						So(err, ShouldBeNil)
 						So(fakeStore.Issues[1].Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P4)
-						So(fakeStore.Issues[1].Comments, ShouldHaveLength, 3)
-						So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
+						So(fakeStore.Issues[1].Comments, ShouldHaveLength, initialComments+1)
+						So(fakeStore.Issues[1].Comments[initialComments].Comment, ShouldContainSubstring,
 							"Because the following problem(s) are active:\n"+
 								"- Problem A (P4)\n"+
 								"\n"+
 								"The bug priority has been set to P4.")
-						So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
+						So(fakeStore.Issues[1].Comments[initialComments].Comment, ShouldContainSubstring,
 							"https://luci-analysis-test.appspot.com/help#priority-update")
-						So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
+						So(fakeStore.Issues[1].Comments[initialComments].Comment, ShouldContainSubstring,
 							"https://luci-analysis-test.appspot.com/b/1")
 
 						// Verify repeated update has no effect.
@@ -539,14 +684,14 @@ func TestBugManager(t *testing.T) {
 					So(fakeStore.Issues[1].Issue.IssueState.Status, ShouldEqual, issuetracker.Issue_VERIFIED)
 
 					expectedComment := "Because the following problem(s) have stopped:\n" +
-						"- Problem A (P4)\n" +
 						"- Problem C (P1)\n" +
+						"- Problem A (P4)\n" +
 						"The bug has been verified."
-					So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
-					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring, expectedComment)
-					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+					So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+					So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring, expectedComment)
+					So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 						"https://luci-analysis-test.appspot.com/help#bug-verified")
-					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+					So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 						"https://luci-analysis-test.appspot.com/b/1")
 
 					// Verify repeated update has no effect.
@@ -557,7 +702,8 @@ func TestBugManager(t *testing.T) {
 
 						expectedResponse := []bugs.BugUpdateResponse{
 							{
-								ShouldArchive: true,
+								ShouldArchive:             true,
+								PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 							},
 						}
 						tc.Add(time.Minute * 2)
@@ -571,6 +717,9 @@ func TestBugManager(t *testing.T) {
 						// policy-b has priority P0.
 						bugsToUpdate[0].BugManagementState.PolicyState["policy-b"].IsActive = true
 						bugsToUpdate[0].BugManagementState.PolicyState["policy-b"].LastActivationTime = timestamppb.New(activationTime.Add(2 * time.Hour))
+						bugsToUpdate[0].BugManagementState.PolicyState["policy-b"].ActivationNotified = true
+
+						originalCommentCount := len(fakeStore.Issues[1].Comments)
 
 						Convey("Issue has owner", func() {
 							fakeStore.Issues[1].Issue.IssueState.Assignee = &issuetracker.User{
@@ -587,11 +736,11 @@ func TestBugManager(t *testing.T) {
 							expectedComment := "Because the following problem(s) have started:\n" +
 								"- Problem B (P0)\n" +
 								"The bug has been re-opened as P0."
-							So(fakeStore.Issues[1].Comments, ShouldHaveLength, 3)
-							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring, expectedComment)
-							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
+							So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+							So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring, expectedComment)
+							So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 								"https://luci-analysis-test.appspot.com/help#bug-reopened")
-							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
+							So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 								"https://luci-analysis-test.appspot.com/b/1")
 
 							// Verify repeated update has no effect.
@@ -610,13 +759,13 @@ func TestBugManager(t *testing.T) {
 							expectedComment := "Because the following problem(s) have started:\n" +
 								"- Problem B (P0)\n" +
 								"The bug has been re-opened as P0."
-							So(fakeStore.Issues[1].Comments, ShouldHaveLength, 3)
-							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring, expectedComment)
-							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
+							So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+							So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring, expectedComment)
+							So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 								"https://luci-analysis-test.appspot.com/help#priority-update")
-							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
+							So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 								"https://luci-analysis-test.appspot.com/help#bug-reopened")
-							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
+							So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 								"https://luci-analysis-test.appspot.com/b/1")
 
 							// Verify repeated update has no effect.
@@ -629,7 +778,8 @@ func TestBugManager(t *testing.T) {
 				fakeStore.Issues[1].Issue.IssueState.Status = issuetracker.Issue_DUPLICATE
 				expectedResponse := []bugs.BugUpdateResponse{
 					{
-						IsDuplicate: true,
+						IsDuplicate:               true,
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 					},
 				}
 
@@ -649,7 +799,8 @@ func TestBugManager(t *testing.T) {
 
 				expectedResponse := []bugs.BugUpdateResponse{
 					{
-						ShouldArchive: true,
+						ShouldArchive:             true,
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 					},
 				}
 				originalTime := timestamppb.New(fakeStore.Issues[1].Issue.ModifiedTime.AsTime())
@@ -679,7 +830,8 @@ func TestBugManager(t *testing.T) {
 
 				expectedResponse := []bugs.BugUpdateResponse{
 					{
-						ShouldArchive: true,
+						ShouldArchive:             true,
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 					},
 				}
 
@@ -701,9 +853,13 @@ func TestBugManager(t *testing.T) {
 		Convey("GetMergedInto", func() {
 			c := newCreateRequest()
 			c.Metrics = bugs.P2Impact()
+			c.ActivePolicyIDs = map[bugs.PolicyID]struct{}{"policy-a": {}}
 			response := bm.Create(ctx, c)
 			So(response, ShouldResemble, bugs.BugCreateResponse{
 				ID: "1",
+				PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+					"policy-a": {},
+				},
 			})
 			So(len(fakeStore.Issues), ShouldEqual, 1)
 
@@ -733,12 +889,17 @@ func TestBugManager(t *testing.T) {
 		Convey("UpdateDuplicateSource", func() {
 			c := newCreateRequest()
 			c.Metrics = bugs.P2Impact()
+			c.ActivePolicyIDs = map[bugs.PolicyID]struct{}{"policy-a": {}}
 			response := bm.Create(ctx, c)
 			So(response, ShouldResemble, bugs.BugCreateResponse{
 				ID: "1",
+				PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+					"policy-a": {},
+				},
 			})
 			So(fakeStore.Issues, ShouldHaveLength, 1)
-			So(fakeStore.Issues[1].Comments, ShouldHaveLength, 1)
+			So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
+			originalCommentCount := len(fakeStore.Issues[1].Comments)
 
 			fakeStore.Issues[1].Issue.IssueState.Status = issuetracker.Issue_DUPLICATE
 			fakeStore.Issues[1].Issue.IssueState.CanonicalIssueId = 2
@@ -754,9 +915,9 @@ func TestBugManager(t *testing.T) {
 				So(err, ShouldBeNil)
 
 				So(fakeStore.Issues[1].Issue.IssueState.Status, ShouldEqual, issuetracker.Issue_NEW)
-				So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
-				So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring, "Some error.")
-				So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+				So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+				So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring, "Some error.")
+				So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 					"https://luci-analysis-test.appspot.com/b/1")
 			})
 			Convey("With ErrorMessage and IsAssigned is true", func() {
@@ -771,9 +932,9 @@ func TestBugManager(t *testing.T) {
 				So(err, ShouldBeNil)
 
 				So(fakeStore.Issues[1].Issue.IssueState.Status, ShouldEqual, issuetracker.Issue_ASSIGNED)
-				So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
-				So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring, "Some error.")
-				So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+				So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+				So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring, "Some error.")
+				So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 					"https://luci-analysis-test.appspot.com/b/1")
 			})
 			Convey("Without ErrorMessage", func() {
@@ -787,30 +948,37 @@ func TestBugManager(t *testing.T) {
 				So(err, ShouldBeNil)
 
 				So(fakeStore.Issues[1].Issue.IssueState.Status, ShouldEqual, issuetracker.Issue_DUPLICATE)
-				So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
-				So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring, "merged the failure association rule for this bug into the rule for the canonical bug.")
-				So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+				So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+				So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring, "merged the failure association rule for this bug into the rule for the canonical bug.")
+				So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 					"https://luci-analysis-test.appspot.com/p/chromeos/rules/12345abcdef")
 			})
 		})
 		Convey("UpdateDuplicateDestination", func() {
 			c := newCreateRequest()
 			c.Metrics = bugs.P2Impact()
+			c.ActivePolicyIDs = map[bugs.PolicyID]struct{}{
+				"policy-a": {},
+			}
 			response := bm.Create(ctx, c)
 			So(response, ShouldResemble, bugs.BugCreateResponse{
 				ID: "1",
+				PolicyActivationsNotified: map[bugs.PolicyID]struct{}{
+					"policy-a": {},
+				},
 			})
 			So(fakeStore.Issues, ShouldHaveLength, 1)
-			So(fakeStore.Issues[1].Comments, ShouldHaveLength, 1)
+			So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
+			originalCommentCount := len(fakeStore.Issues[1].Comments)
 
 			bugID := bugs.BugID{System: bugs.BuganizerSystem, ID: "1"}
 			err := bm.UpdateDuplicateDestination(ctx, bugID)
 			So(err, ShouldBeNil)
 
 			So(fakeStore.Issues[1].Issue.IssueState.Status, ShouldNotEqual, issuetracker.Issue_DUPLICATE)
-			So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
-			So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring, "merged the failure association rule for that bug into the rule for this bug.")
-			So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
+			So(fakeStore.Issues[1].Comments, ShouldHaveLength, originalCommentCount+1)
+			So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring, "merged the failure association rule for that bug into the rule for this bug.")
+			So(fakeStore.Issues[1].Comments[originalCommentCount].Comment, ShouldContainSubstring,
 				"https://luci-analysis-test.appspot.com/b/1")
 		})
 	})

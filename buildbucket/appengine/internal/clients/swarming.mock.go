@@ -8,7 +8,7 @@ import (
 	reflect "reflect"
 
 	gomock "github.com/golang/mock/gomock"
-	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // MockSwarmingClient is a mock of SwarmingClient interface.
@@ -35,25 +35,25 @@ func (m *MockSwarmingClient) EXPECT() *MockSwarmingClientMockRecorder {
 }
 
 // CancelTask mocks base method.
-func (m *MockSwarmingClient) CancelTask(ctx context.Context, taskID string, req *swarming.SwarmingRpcsTaskCancelRequest) (*swarming.SwarmingRpcsCancelResponse, error) {
+func (m *MockSwarmingClient) CancelTask(ctx context.Context, req *apipb.TaskCancelRequest) (*apipb.CancelResponse, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CancelTask", ctx, taskID, req)
-	ret0, _ := ret[0].(*swarming.SwarmingRpcsCancelResponse)
+	ret := m.ctrl.Call(m, "CancelTask", ctx, req)
+	ret0, _ := ret[0].(*apipb.CancelResponse)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // CancelTask indicates an expected call of CancelTask.
-func (mr *MockSwarmingClientMockRecorder) CancelTask(ctx, taskID, req interface{}) *gomock.Call {
+func (mr *MockSwarmingClientMockRecorder) CancelTask(ctx, req interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CancelTask", reflect.TypeOf((*MockSwarmingClient)(nil).CancelTask), ctx, taskID, req)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CancelTask", reflect.TypeOf((*MockSwarmingClient)(nil).CancelTask), ctx, req)
 }
 
 // CreateTask mocks base method.
-func (m *MockSwarmingClient) CreateTask(c context.Context, createTaskReq *swarming.SwarmingRpcsNewTaskRequest) (*swarming.SwarmingRpcsTaskRequestMetadata, error) {
+func (m *MockSwarmingClient) CreateTask(c context.Context, createTaskReq *apipb.NewTaskRequest) (*apipb.TaskRequestMetadataResponse, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "CreateTask", c, createTaskReq)
-	ret0, _ := ret[0].(*swarming.SwarmingRpcsTaskRequestMetadata)
+	ret0, _ := ret[0].(*apipb.TaskRequestMetadataResponse)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -65,10 +65,10 @@ func (mr *MockSwarmingClientMockRecorder) CreateTask(c, createTaskReq interface{
 }
 
 // GetTaskResult mocks base method.
-func (m *MockSwarmingClient) GetTaskResult(ctx context.Context, taskID string) (*swarming.SwarmingRpcsTaskResult, error) {
+func (m *MockSwarmingClient) GetTaskResult(ctx context.Context, taskID string) (*apipb.TaskResultResponse, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetTaskResult", ctx, taskID)
-	ret0, _ := ret[0].(*swarming.SwarmingRpcsTaskResult)
+	ret0, _ := ret[0].(*apipb.TaskResultResponse)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }

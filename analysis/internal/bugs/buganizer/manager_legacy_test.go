@@ -54,7 +54,8 @@ func TestBugManagerLegacy(t *testing.T) {
 			},
 		}
 
-		bm := NewBugManager(fakeClient, "https://luci-analysis-test.appspot.com", "chromeos", "email@test.com", projectCfg, false)
+		bm, err := NewBugManager(fakeClient, "https://luci-analysis-test.appspot.com", "chromeos", "email@test.com", projectCfg, false)
+		So(err, ShouldBeNil)
 		now := time.Date(2044, time.April, 4, 4, 4, 4, 4, time.UTC)
 		ctx, tc := testclock.UseTime(ctx, now)
 
@@ -70,6 +71,14 @@ func TestBugManagerLegacy(t *testing.T) {
 					Severity:    issuetracker.Issue_S2,
 					Priority:    issuetracker.Issue_P1,
 					Title:       "Tests are failing: Expected equality of these values: \"Expected_Value\" my_expr.evaluate(123) Which is: \"Unexpected_Value\"",
+					Ccs: []*issuetracker.User{
+						{
+							EmailAddress: "testcc1@google.com",
+						},
+						{
+							EmailAddress: "testcc2@google.com",
+						},
+					},
 				},
 				CreatedTime:  timestamppb.New(clock.Now(ctx)),
 				ModifiedTime: timestamppb.New(clock.Now(ctx)),
@@ -104,7 +113,8 @@ func TestBugManagerLegacy(t *testing.T) {
 				Convey("Happy path", func() {
 					response := bm.Create(ctx, createRequest)
 					So(response, ShouldResemble, bugs.BugCreateResponse{
-						ID: "1",
+						ID:                        "1",
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 					})
 					So(len(fakeStore.Issues), ShouldEqual, 1)
 
@@ -118,7 +128,8 @@ func TestBugManagerLegacy(t *testing.T) {
 					fakeClient.UpdateCommentError = status.Errorf(codes.PermissionDenied, "modification not allowed")
 					response := bm.Create(ctx, createRequest)
 					So(response, ShouldResemble, bugs.BugCreateResponse{
-						ID: "1",
+						ID:                        "1",
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 					})
 					So(len(fakeStore.Issues), ShouldEqual, 1)
 
@@ -154,7 +165,8 @@ func TestBugManagerLegacy(t *testing.T) {
 
 				response := bm.Create(ctx, createRequest)
 				So(response, ShouldResemble, bugs.BugCreateResponse{
-					ID: "1",
+					ID:                        "1",
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 				})
 				So(len(fakeStore.Issues), ShouldEqual, 1)
 				issue := fakeStore.Issues[1]
@@ -168,8 +180,9 @@ func TestBugManagerLegacy(t *testing.T) {
 				bm.Simulate = true
 				response := bm.Create(ctx, createRequest)
 				So(response, ShouldResemble, bugs.BugCreateResponse{
-					ID:        "123456",
-					Simulated: true,
+					Simulated:                 true,
+					ID:                        "123456",
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 				})
 				So(len(fakeStore.Issues), ShouldEqual, 0)
 			})
@@ -178,7 +191,8 @@ func TestBugManagerLegacy(t *testing.T) {
 				createRequest.BuganizerComponent = 7890
 				response := bm.Create(ctx, createRequest)
 				So(response, ShouldResemble, bugs.BugCreateResponse{
-					ID: "1",
+					ID:                        "1",
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 				})
 				So(len(fakeStore.Issues), ShouldEqual, 1)
 				issue := fakeStore.Issues[1]
@@ -190,7 +204,8 @@ func TestBugManagerLegacy(t *testing.T) {
 				// TODO: Mock permission call to fail.
 				response := bm.Create(ctx, createRequest)
 				So(response, ShouldResemble, bugs.BugCreateResponse{
-					ID: "1",
+					ID:                        "1",
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 				})
 				So(len(fakeStore.Issues), ShouldEqual, 1)
 				issue := fakeStore.Issues[1]
@@ -207,7 +222,8 @@ func TestBugManagerLegacy(t *testing.T) {
 				ctx = context.WithValue(ctx, &BuganizerTestModeKey, true)
 				response := bm.Create(ctx, createRequest)
 				So(response, ShouldResemble, bugs.BugCreateResponse{
-					ID: "1",
+					ID:                        "1",
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 				})
 				So(len(fakeStore.Issues), ShouldEqual, 1)
 				issue := fakeStore.Issues[1]
@@ -220,7 +236,8 @@ func TestBugManagerLegacy(t *testing.T) {
 			c.Metrics = bugs.P2Impact()
 			response := bm.Create(ctx, c)
 			So(response, ShouldResemble, bugs.BugCreateResponse{
-				ID: "1",
+				ID:                        "1",
+				PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 			})
 			So(len(fakeStore.Issues), ShouldEqual, 1)
 			So(fakeStore.Issues[1].Issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P2)
@@ -235,7 +252,10 @@ func TestBugManagerLegacy(t *testing.T) {
 				},
 			}
 			expectedResponse := []bugs.BugUpdateResponse{
-				{IsDuplicate: false},
+				{
+					IsDuplicate:               false,
+					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
+				},
 			}
 			updateDoesNothing := func() {
 				oldTime := timestamppb.New(fakeStore.Issues[1].Issue.ModifiedTime.AsTime())
@@ -259,14 +279,14 @@ func TestBugManagerLegacy(t *testing.T) {
 				}
 				expectedResponse = []bugs.BugUpdateResponse{
 					{
-						IsDuplicate:   false,
-						ShouldArchive: false,
+						IsDuplicate:               false,
+						ShouldArchive:             false,
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 					},
 				}
 				response, err := bm.Update(ctx, bugsToUpdate)
 				So(err, ShouldBeNil)
 				So(response, ShouldResemble, expectedResponse)
-
 			})
 
 			Convey("If impact unchanged, does nothing", func() {
@@ -462,7 +482,8 @@ func TestBugManagerLegacy(t *testing.T) {
 
 						expectedResponse := []bugs.BugUpdateResponse{
 							{
-								ShouldArchive: true,
+								ShouldArchive:             true,
+								PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 							},
 						}
 						tc.Add(time.Minute * 2)
@@ -543,8 +564,9 @@ func TestBugManagerLegacy(t *testing.T) {
 				Convey("Unassigned", func() {
 					expectedResponse := []bugs.BugUpdateResponse{
 						{
-							IsDuplicate:            true,
-							IsDuplicateAndAssigned: false,
+							IsDuplicate:               true,
+							IsDuplicateAndAssigned:    false,
+							PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 						},
 					}
 					response, err := bm.Update(ctx, bugsToUpdate)
@@ -558,8 +580,9 @@ func TestBugManagerLegacy(t *testing.T) {
 					}
 					expectedResponse := []bugs.BugUpdateResponse{
 						{
-							IsDuplicate:            true,
-							IsDuplicateAndAssigned: true,
+							IsDuplicate:               true,
+							IsDuplicateAndAssigned:    true,
+							PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 						},
 					}
 					response, err := bm.Update(ctx, bugsToUpdate)
@@ -576,7 +599,8 @@ func TestBugManagerLegacy(t *testing.T) {
 
 				expectedResponse := []bugs.BugUpdateResponse{
 					{
-						ShouldArchive: true,
+						ShouldArchive:             true,
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 					},
 				}
 				originalTime := timestamppb.New(fakeStore.Issues[1].Issue.ModifiedTime.AsTime())
@@ -602,7 +626,8 @@ func TestBugManagerLegacy(t *testing.T) {
 
 				expectedResponse := []bugs.BugUpdateResponse{
 					{
-						ShouldArchive: true,
+						ShouldArchive:             true,
+						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
 					},
 				}
 				response, err := bm.Update(ctx, bugsToUpdate)

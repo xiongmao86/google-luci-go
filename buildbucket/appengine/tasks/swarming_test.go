@@ -30,7 +30,6 @@ import (
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/filter/txndefer"
@@ -41,6 +40,7 @@ import (
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/secrets/testsecrets"
 	"go.chromium.org/luci/server/tq"
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
@@ -103,11 +103,11 @@ func TestTaskDef(t *testing.T) {
 			slices, err := computeTaskSlice(b)
 			So(err, ShouldBeNil)
 			So(len(slices), ShouldEqual, 1)
-			So(slices[0].Properties.Caches, ShouldResemble, []*swarming.SwarmingRpcsCacheEntry{{
+			So(slices[0].Properties.Caches, ShouldResemble, []*apipb.CacheEntry{{
 				Path: filepath.Join("cache", "builder"),
 				Name: "shared_builder_cache",
 			}})
-			So(slices[0].Properties.Dimensions, ShouldResemble, []*swarming.SwarmingRpcsStringPair{
+			So(slices[0].Properties.Dimensions, ShouldResemble, []*apipb.StringPair{
 				{
 					Key:   "pool",
 					Value: "Chrome",
@@ -141,18 +141,18 @@ func TestTaskDef(t *testing.T) {
 			for _, tSlice := range slices {
 				So(tSlice.Properties.ExecutionTimeoutSecs, ShouldEqual, 4800)
 				So(tSlice.Properties.GracePeriodSecs, ShouldEqual, 240)
-				So(tSlice.Properties.Caches, ShouldResemble, []*swarming.SwarmingRpcsCacheEntry{
+				So(tSlice.Properties.Caches, ShouldResemble, []*apipb.CacheEntry{
 					{Path: filepath.Join("cache", "builder"), Name: "shared_builder_cache"},
 					{Path: filepath.Join("cache", "second"), Name: "second_cache"},
 				})
-				So(tSlice.Properties.Env, ShouldResemble, []*swarming.SwarmingRpcsStringPair{
+				So(tSlice.Properties.Env, ShouldResemble, []*apipb.StringPair{
 					{Key: "BUILDBUCKET_EXPERIMENTAL", Value: "FALSE"},
 				})
 			}
 
 			So(slices[0].ExpirationSecs, ShouldEqual, 60)
 			// The dimensions are different. 'a' and 'caches' are injected.
-			So(slices[0].Properties.Dimensions, ShouldResemble, []*swarming.SwarmingRpcsStringPair{
+			So(slices[0].Properties.Dimensions, ShouldResemble, []*apipb.StringPair{
 				{Key: "a", Value: "1"},
 				{Key: "a", Value: "2"},
 				{Key: "caches", Value: "second_cache"},
@@ -163,7 +163,7 @@ func TestTaskDef(t *testing.T) {
 			// 120 - 60
 			So(slices[1].ExpirationSecs, ShouldEqual, 60)
 			// The dimensions are different. 'a' and 'caches' are injected.
-			So(slices[1].Properties.Dimensions, ShouldResemble, []*swarming.SwarmingRpcsStringPair{
+			So(slices[1].Properties.Dimensions, ShouldResemble, []*apipb.StringPair{
 				{Key: "a", Value: "1"},
 				{Key: "a", Value: "2"},
 				{Key: "caches", Value: "second_cache"},
@@ -173,7 +173,7 @@ func TestTaskDef(t *testing.T) {
 			// 360 - 120
 			So(slices[2].ExpirationSecs, ShouldEqual, 240)
 			// 'a' expired, one 'caches' remains.
-			So(slices[2].Properties.Dimensions, ShouldResemble, []*swarming.SwarmingRpcsStringPair{
+			So(slices[2].Properties.Dimensions, ShouldResemble, []*apipb.StringPair{
 				{Key: "caches", Value: "second_cache"},
 				{Key: "pool", Value: "Chrome"},
 			})
@@ -181,7 +181,7 @@ func TestTaskDef(t *testing.T) {
 			// 3600-360
 			So(slices[3].ExpirationSecs, ShouldEqual, 3240)
 			// # The cold fallback; the last 'caches' expired.
-			So(slices[3].Properties.Dimensions, ShouldResemble, []*swarming.SwarmingRpcsStringPair{
+			So(slices[3].Properties.Dimensions, ShouldResemble, []*apipb.StringPair{
 				{Key: "pool", Value: "Chrome"},
 			})
 		})
@@ -240,7 +240,7 @@ func TestTaskDef(t *testing.T) {
 		}
 		Convey("empty swarming cache", func() {
 			prefixes := computeEnvPrefixes(b)
-			So(prefixes, ShouldResemble, []*swarming.SwarmingRpcsStringListPair{})
+			So(prefixes, ShouldResemble, []*apipb.StringListPair{})
 		})
 
 		Convey("normal", func() {
@@ -249,7 +249,7 @@ func TestTaskDef(t *testing.T) {
 				{Path: "abc", Name: "abc", EnvVar: "ABC"},
 			}
 			prefixes := computeEnvPrefixes(b)
-			So(prefixes, ShouldResemble, []*swarming.SwarmingRpcsStringListPair{
+			So(prefixes, ShouldResemble, []*apipb.StringListPair{
 				{Key: "ABC", Value: []string{filepath.Join("cache", "abc")}},
 				{Key: "VPYTHON_VIRTUALENV_ROOT", Value: []string{filepath.Join("cache", "vpython")}},
 			})
@@ -299,19 +299,19 @@ func TestTaskDef(t *testing.T) {
 
 		req, err := computeSwarmingNewTaskReq(ctx, b)
 		// Strip out TaskSlices. It has been tested in other tests
-		req.TaskSlices = []*swarming.SwarmingRpcsTaskSlice(nil)
+		req.TaskSlices = []*apipb.TaskSlice(nil)
 		So(err, ShouldBeNil)
 		ud, _ := json.Marshal(&userdata{
 			BuildID:          123,
 			CreatedTS:        1444945245000000,
 			SwarmingHostname: "swarm.com",
 		})
-		expected := &swarming.SwarmingRpcsNewTaskRequest{
+		expected := &apipb.NewTaskRequest{
 			RequestUuid:    "203882df-ce4b-5012-b32a-2c1d29c321a7",
 			Name:           "bb-123-builder-1",
 			Realm:          "project:bucket",
 			Tags:           []string{"buildbucket_bucket:bucket", "buildbucket_build_id:123", "buildbucket_hostname:app-id.appspot.com", "buildbucket_template_canary:0", "luci_project:project"},
-			Priority:       int64(20),
+			Priority:       int32(20),
 			PubsubTopic:    "projects/app-id/topics/swarming-go",
 			PubsubUserdata: string(ud),
 			ServiceAccount: "abc",
@@ -448,7 +448,7 @@ func TestSyncBuild(t *testing.T) {
 			})
 
 			Convey("create swarming success", func() {
-				mockSwarm.EXPECT().CreateTask(gomock.Any(), gomock.Any()).Return(&swarming.SwarmingRpcsTaskRequestMetadata{
+				mockSwarm.EXPECT().CreateTask(gomock.Any(), gomock.Any()).Return(&apipb.TaskRequestMetadataResponse{
 					TaskId: "task123",
 				}, nil)
 				err := SyncBuild(ctx, 123, 0)
@@ -500,11 +500,11 @@ func TestSyncBuild(t *testing.T) {
 			})
 
 			Convey("swarming task creation success but update build fail", func() {
-				mockSwarm.EXPECT().CreateTask(gomock.Any(), gomock.Any()).DoAndReturn(func(ctx context.Context, req *swarming.SwarmingRpcsNewTaskRequest) (*swarming.SwarmingRpcsTaskRequestMetadata, error) {
+				mockSwarm.EXPECT().CreateTask(gomock.Any(), gomock.Any()).DoAndReturn(func(ctx context.Context, req *apipb.NewTaskRequest) (*apipb.TaskRequestMetadataResponse, error) {
 					// Hack to make the build update fail when trying to update build with the new task ID.
 					inf.Proto.Swarming.TaskId = "old task ID"
 					So(datastore.Put(ctx, inf), ShouldBeNil)
-					return &swarming.SwarmingRpcsTaskRequestMetadata{TaskId: "new task ID"}, nil
+					return &apipb.TaskRequestMetadataResponse{TaskId: "new task ID"}, nil
 				})
 
 				err := SyncBuild(ctx, 123, 0)
@@ -550,7 +550,7 @@ func TestSyncBuild(t *testing.T) {
 
 			Convey("invalid task result state", func() {
 				// syncBuildWithTaskResult should return Fatal error
-				mockSwarm.EXPECT().GetTaskResult(ctx, "task_id").Return(&swarming.SwarmingRpcsTaskResult{State: "INVALID"}, nil)
+				mockSwarm.EXPECT().GetTaskResult(ctx, "task_id").Return(&apipb.TaskResultResponse{State: apipb.TaskState_INVALID}, nil)
 				err := syncBuildWithTaskResult(ctx, 123, "task_id", mockSwarm)
 				So(tq.Fatal.In(err), ShouldBeTrue)
 				bb := &model.Build{ID: 123}
@@ -559,7 +559,7 @@ func TestSyncBuild(t *testing.T) {
 
 				// The swarming-build-sync flow shouldn't bubble up the Fatal error.
 				// It should ignore and enqueue the next generation of sync task.
-				mockSwarm.EXPECT().GetTaskResult(ctx, "task_id").Return(&swarming.SwarmingRpcsTaskResult{State: "INVALID"}, nil)
+				mockSwarm.EXPECT().GetTaskResult(ctx, "task_id").Return(&apipb.TaskResultResponse{State: apipb.TaskState_INVALID}, nil)
 				err = SyncBuild(ctx, 123, 1)
 				So(err, ShouldBeNil)
 				bb = &model.Build{ID: 123}
@@ -573,10 +573,11 @@ func TestSyncBuild(t *testing.T) {
 			})
 
 			Convey("cancel incomplete steps for an ended build", func() {
-				mockSwarm.EXPECT().GetTaskResult(ctx, "task_id").Return(&swarming.SwarmingRpcsTaskResult{
-					State:       "BOT_DIED",
-					StartedTs:   "2018-01-29T21:15:02.649750",
-					CompletedTs: "2018-01-30T00:15:18.162860"}, nil)
+				mockSwarm.EXPECT().GetTaskResult(ctx, "task_id").Return(&apipb.TaskResultResponse{
+					State:       apipb.TaskState_BOT_DIED,
+					StartedTs:   &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000},
+					CompletedTs: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
+				}, nil)
 				steps := model.BuildSteps{
 					ID:    1,
 					Build: datastore.KeyForObj(ctx, &model.Build{ID: 123}),
@@ -612,20 +613,62 @@ func TestSyncBuild(t *testing.T) {
 				})
 			})
 
+			Convey("build has output status", func() {
+				fakeTaskResult := &apipb.TaskResultResponse{
+					State:   apipb.TaskState_COMPLETED,
+					Failure: true,
+				}
+				mockSwarm.EXPECT().GetTaskResult(ctx, "task567").Return(fakeTaskResult, nil)
+				b := &model.Build{
+					ID: 567,
+					Proto: &pb.Build{
+						Builder: &pb.BuilderID{
+							Project: "proj",
+							Bucket:  "bucket",
+							Builder: "builder",
+						},
+						CreateTime: &timestamppb.Timestamp{Seconds: now.UnixNano() / 1000000000},
+						Status:     pb.Status_STARTED,
+						Output: &pb.Build_Output{
+							Status: pb.Status_FAILURE,
+						},
+					},
+				}
+				inf := &model.BuildInfra{
+					ID:    1,
+					Build: datastore.KeyForObj(ctx, &model.Build{ID: 567}),
+					Proto: &pb.BuildInfra{
+						Swarming: &pb.BuildInfra_Swarming{
+							Hostname: "swarm",
+							TaskId:   "task567",
+						},
+					},
+				}
+				bs := &model.BuildStatus{
+					Build:  datastore.KeyForObj(ctx, b),
+					Status: b.Proto.Status,
+				}
+				So(datastore.Put(ctx, b, inf, bs), ShouldBeNil)
+				err := SyncBuild(ctx, 567, 1)
+				So(err, ShouldBeNil)
+				So(datastore.Get(ctx, b), ShouldBeNil)
+				So(b.Proto.Status, ShouldEqual, pb.Status_FAILURE)
+			})
+
 			var cases = []struct {
-				fakeTaskResult *swarming.SwarmingRpcsTaskResult
+				fakeTaskResult *apipb.TaskResultResponse
 				expected       *expectedBuildFields
 			}{
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{State: "PENDING"},
+					fakeTaskResult: &apipb.TaskResultResponse{State: apipb.TaskState_PENDING},
 					expected: &expectedBuildFields{
 						status: pb.Status_SCHEDULED,
 					},
 				},
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:     "RUNNING",
-						StartedTs: "2018-01-29T21:15:02.649750",
+					fakeTaskResult: &apipb.TaskResultResponse{
+						State:     apipb.TaskState_RUNNING,
+						StartedTs: &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000},
 					},
 					expected: &expectedBuildFields{
 						status: pb.Status_STARTED,
@@ -633,10 +676,10 @@ func TestSyncBuild(t *testing.T) {
 					},
 				},
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:       "COMPLETED",
-						StartedTs:   "2018-01-29T21:15:02.649750",
-						CompletedTs: "2018-01-30T00:15:18.162860",
+					fakeTaskResult: &apipb.TaskResultResponse{
+						State:       apipb.TaskState_COMPLETED,
+						StartedTs:   &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000},
+						CompletedTs: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
 					},
 					expected: &expectedBuildFields{
 						status: pb.Status_SUCCESS,
@@ -645,11 +688,11 @@ func TestSyncBuild(t *testing.T) {
 					},
 				},
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:       "COMPLETED",
-						StartedTs:   "2018-01-29T21:15:02.649750",
-						CompletedTs: "2018-01-30T00:15:18.162860",
-						BotDimensions: []*swarming.SwarmingRpcsStringListPair{
+					fakeTaskResult: &apipb.TaskResultResponse{
+						State:       apipb.TaskState_COMPLETED,
+						StartedTs:   &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000},
+						CompletedTs: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
+						BotDimensions: []*apipb.StringListPair{
 							{
 								Key:   "os",
 								Value: []string{"Ubuntu", "Trusty"},
@@ -680,11 +723,11 @@ func TestSyncBuild(t *testing.T) {
 					},
 				},
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:       "COMPLETED",
+					fakeTaskResult: &apipb.TaskResultResponse{
+						State:       apipb.TaskState_COMPLETED,
 						Failure:     true,
-						StartedTs:   "2018-01-29T21:15:02.649750",
-						CompletedTs: "2018-01-30T00:15:18.162860",
+						StartedTs:   &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000},
+						CompletedTs: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
 					},
 					expected: &expectedBuildFields{
 						status: pb.Status_INFRA_FAILURE,
@@ -693,10 +736,10 @@ func TestSyncBuild(t *testing.T) {
 					},
 				},
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:       "BOT_DIED",
-						StartedTs:   "2018-01-29T21:15:02.649750",
-						CompletedTs: "2018-01-30T00:15:18.162860",
+					fakeTaskResult: &apipb.TaskResultResponse{
+						State:       apipb.TaskState_BOT_DIED,
+						StartedTs:   &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000},
+						CompletedTs: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
 					},
 					expected: &expectedBuildFields{
 						status: pb.Status_INFRA_FAILURE,
@@ -705,23 +748,10 @@ func TestSyncBuild(t *testing.T) {
 					},
 				},
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:       "BOT_DIED",
-						StartedTs:   "2018-01-29T21:15:02.649750",
-						CompletedTs: "2018-01-30T00:15:17Z07:00", // invalid format, So sync flow fallbacks to use AbandonedTs
-						AbandonedTs: "2018-01-30T00:15:18.162860",
-					},
-					expected: &expectedBuildFields{
-						status: pb.Status_INFRA_FAILURE,
-						startT: &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000},
-						endT:   &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
-					},
-				},
-				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:       "TIMED_OUT",
-						StartedTs:   "2018-01-29T21:15:02.649750",
-						CompletedTs: "2018-01-30T00:15:18.162860",
+					fakeTaskResult: &apipb.TaskResultResponse{
+						State:       apipb.TaskState_TIMED_OUT,
+						StartedTs:   &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000},
+						CompletedTs: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
 					},
 					expected: &expectedBuildFields{
 						status:    pb.Status_INFRA_FAILURE,
@@ -731,9 +761,9 @@ func TestSyncBuild(t *testing.T) {
 					},
 				},
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:       "EXPIRED",
-						AbandonedTs: "2018-01-30T00:15:18.162860",
+					fakeTaskResult: &apipb.TaskResultResponse{
+						State:       apipb.TaskState_EXPIRED,
+						AbandonedTs: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
 					},
 					expected: &expectedBuildFields{
 						status:               pb.Status_INFRA_FAILURE,
@@ -743,9 +773,9 @@ func TestSyncBuild(t *testing.T) {
 					},
 				},
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:       "KILLED",
-						AbandonedTs: "2018-01-30T00:15:18.162860",
+					fakeTaskResult: &apipb.TaskResultResponse{
+						State:       apipb.TaskState_KILLED,
+						AbandonedTs: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
 					},
 					expected: &expectedBuildFields{
 						status: pb.Status_CANCELED,
@@ -753,9 +783,9 @@ func TestSyncBuild(t *testing.T) {
 					},
 				},
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:       "NO_RESOURCE",
-						AbandonedTs: "2018-01-30T00:15:18.162860",
+					fakeTaskResult: &apipb.TaskResultResponse{
+						State:       apipb.TaskState_NO_RESOURCE,
+						AbandonedTs: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
 					},
 					expected: &expectedBuildFields{
 						status:               pb.Status_INFRA_FAILURE,
@@ -764,9 +794,9 @@ func TestSyncBuild(t *testing.T) {
 					},
 				},
 				{
-					fakeTaskResult: &swarming.SwarmingRpcsTaskResult{
-						State:       "NO_RESOURCE",
-						AbandonedTs: "2015-11-29T00:15:18.162860",
+					fakeTaskResult: &apipb.TaskResultResponse{
+						State:       apipb.TaskState_NO_RESOURCE,
+						AbandonedTs: &timestamppb.Timestamp{Seconds: now.UnixNano() / 1000000000},
 					},
 					expected: &expectedBuildFields{
 						status:               pb.Status_INFRA_FAILURE,
@@ -856,7 +886,7 @@ func TestHandleCancelSwarmingTask(t *testing.T) {
 			})
 
 			Convey("swarming http 500", func() {
-				mockSwarm.EXPECT().CancelTask(ctx, "task123", gomock.Any()).Return(nil, &googleapi.Error{Code: 500, Message: "swarming internal error"})
+				mockSwarm.EXPECT().CancelTask(ctx, gomock.Any()).Return(nil, &googleapi.Error{Code: 500, Message: "swarming internal error"})
 				err := HandleCancelSwarmingTask(ctx, "hostname", "task123", "project:bucket")
 
 				So(err, ShouldErrLike, "transient error in cancelling the task task123")
@@ -864,7 +894,7 @@ func TestHandleCancelSwarmingTask(t *testing.T) {
 			})
 
 			Convey("swarming http <500", func() {
-				mockSwarm.EXPECT().CancelTask(ctx, "task123", gomock.Any()).Return(nil, &googleapi.Error{Code: 400, Message: "bad request"})
+				mockSwarm.EXPECT().CancelTask(ctx, gomock.Any()).Return(nil, &googleapi.Error{Code: 400, Message: "bad request"})
 				err := HandleCancelSwarmingTask(ctx, "hostname", "task123", "project:bucket")
 
 				So(err, ShouldErrLike, "fatal error in cancelling the task task123")
@@ -874,12 +904,12 @@ func TestHandleCancelSwarmingTask(t *testing.T) {
 
 		Convey("success", func() {
 			Convey("response.ok", func() {
-				mockSwarm.EXPECT().CancelTask(ctx, "task123", gomock.Any()).Return(&swarming.SwarmingRpcsCancelResponse{Ok: true}, nil)
+				mockSwarm.EXPECT().CancelTask(ctx, gomock.Any()).Return(&apipb.CancelResponse{Canceled: true}, nil)
 				So(HandleCancelSwarmingTask(ctx, "hostname", "task123", "project:bucket"), ShouldBeNil)
 			})
 
 			Convey("!response.ok", func() {
-				mockSwarm.EXPECT().CancelTask(ctx, "task123", gomock.Any()).Return(&swarming.SwarmingRpcsCancelResponse{Ok: false, WasRunning: false}, nil)
+				mockSwarm.EXPECT().CancelTask(ctx, gomock.Any()).Return(&apipb.CancelResponse{Canceled: false, WasRunning: false}, nil)
 				So(HandleCancelSwarmingTask(ctx, "hostname", "task123", "project:bucket"), ShouldBeNil)
 			})
 		})
@@ -1094,11 +1124,11 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1517260502000000,
 				SwarmingHostname: "swarm",
 			}, "task123", "msg1")
-			mockSwarm.EXPECT().GetTaskResult(ctx, "task123").Return(&swarming.SwarmingRpcsTaskResult{
-				State:       "COMPLETED",
-				StartedTs:   "2018-01-29T21:15:02.649750",
-				CompletedTs: "2018-01-30T00:15:18.162860",
-				BotDimensions: []*swarming.SwarmingRpcsStringListPair{
+			mockSwarm.EXPECT().GetTaskResult(ctx, "task123").Return(&apipb.TaskResultResponse{
+				State:       apipb.TaskState_COMPLETED,
+				StartedTs:   &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000},
+				CompletedTs: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
+				BotDimensions: []*apipb.StringListPair{
 					{
 						Key:   "new_key",
 						Value: []string{"new_val"},
@@ -1143,10 +1173,10 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1517260502000000,
 				SwarmingHostname: "swarm",
 			}, "task123", "msg1")
-			mockSwarm.EXPECT().GetTaskResult(ctx, "task123").Return(&swarming.SwarmingRpcsTaskResult{
-				State:     "RUNNING",
-				StartedTs: "2018-01-29T21:15:02.649750",
-				BotDimensions: []*swarming.SwarmingRpcsStringListPair{
+			mockSwarm.EXPECT().GetTaskResult(ctx, "task123").Return(&apipb.TaskResultResponse{
+				State:     apipb.TaskState_RUNNING,
+				StartedTs: &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000},
+				BotDimensions: []*apipb.StringListPair{
 					{
 						Key:   "new_key",
 						Value: []string{"new_val"},
@@ -1181,9 +1211,9 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1517260502000000,
 				SwarmingHostname: "swarm",
 			}, "task123", "msg1")
-			mockSwarm.EXPECT().GetTaskResult(ctx, "task123").Return(&swarming.SwarmingRpcsTaskResult{
-				State: "PENDING",
-				BotDimensions: []*swarming.SwarmingRpcsStringListPair{
+			mockSwarm.EXPECT().GetTaskResult(ctx, "task123").Return(&apipb.TaskResultResponse{
+				State: apipb.TaskState_PENDING,
+				BotDimensions: []*apipb.StringListPair{
 					{
 						Key:   "new_key",
 						Value: []string{"new_val"},
@@ -1217,7 +1247,7 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1517260502000000,
 				SwarmingHostname: "swarm",
 			}, "task123", "msg123")
-			mockSwarm.EXPECT().GetTaskResult(ctx, gomock.Any()).Times(0)
+			mockSwarm.EXPECT().GetTaskResult(ctx, "task_id").Times(0)
 			err = SubNotify(ctx, body)
 			So(err, ShouldBeNil)
 		})

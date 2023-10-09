@@ -111,14 +111,18 @@ type BugManager struct {
 func NewBugManager(client Client,
 	uiBaseURL, project, selfEmail string,
 	projectCfg *configpb.ProjectConfig,
-	simulate bool) *BugManager {
-	requestGenerator := NewRequestGenerator(
+	simulate bool) (*BugManager, error) {
+	requestGenerator, err := NewRequestGenerator(
 		client,
 		project,
 		uiBaseURL,
 		selfEmail,
 		projectCfg,
 	)
+	if err != nil {
+		return nil, errors.Annotate(err, "create request generator").Err()
+	}
+
 	return &BugManager{
 		client:           client,
 		projectCfg:       projectCfg,
@@ -126,11 +130,15 @@ func NewBugManager(client Client,
 		selfEmail:        selfEmail,
 		requestGenerator: *requestGenerator,
 		Simulate:         simulate,
-	}
+	}, nil
 }
 
 // Create creates an issue in Buganizer and returns the issue ID.
 func (bm *BugManager) Create(ctx context.Context, createRequest bugs.BugCreateRequest) bugs.BugCreateResponse {
+	var response bugs.BugCreateResponse
+	response.Simulated = bm.Simulate
+	response.PolicyActivationsNotified = make(map[bugs.PolicyID]struct{})
+
 	componentID := bm.projectCfg.Buganizer.DefaultComponent.Id
 	buganizerTestMode := ctx.Value(&BuganizerTestModeKey)
 	wantedComponentID := createRequest.BuganizerComponent
@@ -139,9 +147,8 @@ func (bm *BugManager) Create(ctx context.Context, createRequest bugs.BugCreateRe
 		if wantedComponentID != componentID && wantedComponentID > 0 {
 			permissions, err := bm.checkComponentPermissions(ctx, wantedComponentID)
 			if err != nil {
-				return bugs.BugCreateResponse{
-					Error: errors.Annotate(err, "check permissions to create Buganizer issue").Err(),
-				}
+				response.Error = errors.Annotate(err, "check permissions to create Buganizer issue").Err()
+				return response
 			}
 			if permissions.appender && permissions.issueDefaultsAppender {
 				componentID = createRequest.BuganizerComponent
@@ -161,9 +168,8 @@ func (bm *BugManager) Create(ctx context.Context, createRequest bugs.BugCreateRe
 			componentID,
 		)
 		if err != nil {
-			return bugs.BugCreateResponse{
-				Error: errors.Annotate(err, "prepare new issue").Err(),
-			}
+			response.Error = errors.Annotate(err, "prepare new issue").Err()
+			return response
 		}
 	} else {
 		createIssueRequest = bm.requestGenerator.PrepareNewLegacy(
@@ -183,14 +189,14 @@ func (bm *BugManager) Create(ctx context.Context, createRequest bugs.BugCreateRe
 	} else {
 		issue, err = bm.client.CreateIssue(ctx, createIssueRequest)
 		if err != nil {
-			return bugs.BugCreateResponse{
-				Error: errors.Annotate(err, "create Buganizer issue").Err(),
-			}
+			response.Error = errors.Annotate(err, "create Buganizer issue").Err()
+			return response
 		}
 		issueID = issue.IssueId
+		bugs.BugsCreatedCounter.Add(ctx, 1, bm.project, "buganizer")
 	}
-
-	bugID := strconv.Itoa(int(issueID))
+	// A bug was filed.
+	response.ID = strconv.Itoa(int(issueID))
 
 	var issueCommentReq *issuetracker.UpdateIssueCommentRequest
 	if isUsingPolicyBasedManagement {
@@ -216,33 +222,58 @@ func (bm *BugManager) Create(ctx context.Context, createRequest bugs.BugCreateRe
 				// that uses the rule ID instead of the bug ID.
 				logging.Warningf(ctx, "Failed to update issue comment: %v", statusError)
 			} else {
-				return bugs.BugCreateResponse{
-					Error: errors.Annotate(err, "add issue link to issue comment").Err(),
-					ID:    bugID,
-				}
+				response.Error = errors.Annotate(err, "add issue link to issue comment").Err()
+				return response
 			}
 		}
 	}
 
 	if wantedComponentID > 0 && wantedComponentID != componentID {
-		issueCommentReq := bm.requestGenerator.PrepareNoPermissionComment(issueID, wantedComponentID)
+		commentRequest := bm.requestGenerator.PrepareNoPermissionComment(issueID, wantedComponentID)
 		if bm.Simulate {
-			logging.Debugf(ctx, "Would update Buganizer issue: %s", textPBMultiline.Format(issueCommentReq))
+			logging.Debugf(ctx, "Would post comment on Buganizer issue: %s", textPBMultiline.Format(commentRequest))
 		} else {
-			if _, err := bm.client.CreateIssueComment(ctx, issueCommentReq); err != nil {
-				return bugs.BugCreateResponse{
-					Error: errors.Annotate(err, "create issue link comment").Err(),
-					ID:    bugID,
-				}
+			if _, err := bm.client.CreateIssueComment(ctx, commentRequest); err != nil {
+				response.Error = errors.Annotate(err, "create issue link comment").Err()
+				return response
 			}
 		}
 	}
 
-	bugs.BugsCreatedCounter.Add(ctx, 1, bm.project, "buganizer")
-	return bugs.BugCreateResponse{
-		Simulated: bm.Simulate,
-		ID:        bugID,
+	response.PolicyActivationsNotified, err = bm.notifyPolicyActivation(ctx, issueID, createRequest.ActivePolicyIDs)
+	if err != nil {
+		response.Error = errors.Annotate(err, "notify policy activations").Err()
+		return response
 	}
+
+	return response
+}
+
+// notifyPolicyActivation notifies that the given policies have activated.
+//
+// This method supports partial success; it returns the set of policies
+// which were successfully notified even if an error is encountered and
+// returned.
+func (bm *BugManager) notifyPolicyActivation(ctx context.Context, issueID int64, policyIDsToNotify map[bugs.PolicyID]struct{}) (map[bugs.PolicyID]struct{}, error) {
+	policiesNotified := make(map[bugs.PolicyID]struct{})
+
+	// Notify policies which have activated in descending priority order.
+	sortedPolicyIDToNotify := bm.requestGenerator.SortPolicyIDsByPriorityDescending(policyIDsToNotify)
+	for _, policyID := range sortedPolicyIDToNotify {
+		commentRequest, err := bm.requestGenerator.PreparePolicyActivatedComment(issueID, policyID)
+		if err != nil {
+			return policiesNotified, errors.Annotate(err, "prepare comment for policy %q", policyID).Err()
+		}
+		// Only post a comment if the policy has specified one.
+		if commentRequest != nil {
+			if err := bm.createIssueComment(ctx, commentRequest); err != nil {
+				return policiesNotified, errors.Annotate(err, "post comment for policy %q", policyID).Err()
+			}
+		}
+		// Policy activation successfully notified.
+		policiesNotified[policyID] = struct{}{}
+	}
+	return policiesNotified, nil
 }
 
 // Update updates the issues in Buganizer.
@@ -271,9 +302,10 @@ func (bm *BugManager) Update(ctx context.Context, requests []bugs.BugUpdateReque
 			// or we have no permission to access it.
 			// Take no action.
 			responses = append(responses, bugs.BugUpdateResponse{
-				IsDuplicate:            false,
-				IsDuplicateAndAssigned: false,
-				ShouldArchive:          false,
+				IsDuplicate:               false,
+				IsDuplicateAndAssigned:    false,
+				ShouldArchive:             false,
+				PolicyActivationsNotified: make(map[bugs.PolicyID]struct{}),
 			})
 			logging.Warningf(ctx, "Buganizer issue %s not found or we don't have permission to access it, skipping.", request.Bug.ID)
 			continue
@@ -294,6 +326,9 @@ func (bm *BugManager) Update(ctx context.Context, requests []bugs.BugUpdateReque
 // updateIssue updates the given issue, adjusting its priority,
 // and verify or unverifying it.
 func (bm *BugManager) updateIssue(ctx context.Context, request bugs.BugUpdateRequest, issue *issuetracker.Issue) bugs.BugUpdateResponse {
+	var response bugs.BugUpdateResponse
+	response.PolicyActivationsNotified = map[bugs.PolicyID]struct{}{}
+
 	// If the context times out part way through an update, we do
 	// not know if our bug update succeeded (but we have not received the
 	// success response back from Buganizer yet) or the bug update failed.
@@ -317,24 +352,42 @@ func (bm *BugManager) updateIssue(ctx context.Context, request bugs.BugUpdateReq
 	// likelihood of either happening by ensuring we have at least one minute
 	// of time available.
 	if err := bugs.EnsureTimeToDeadline(ctx, time.Minute); err != nil {
-		return bugs.BugUpdateResponse{
-			Error: err,
-		}
+		response.Error = err
+		return response
 	}
 
-	updateResponse := bugs.BugUpdateResponse{
-		ShouldArchive:              shouldArchiveRule(ctx, issue, request.IsManagingBug),
-		DisableRulePriorityUpdates: false,
-	}
+	response.ShouldArchive = shouldArchiveRule(ctx, issue, request.IsManagingBug)
 	if issue.IssueState.Status == issuetracker.Issue_DUPLICATE {
-		updateResponse.IsDuplicate = true
-		updateResponse.IsDuplicateAndAssigned = issue.IssueState.Assignee != nil
+		response.IsDuplicate = true
+		response.IsDuplicateAndAssigned = issue.IssueState.Assignee != nil
 	}
 
-	if !updateResponse.IsDuplicate &&
-		!updateResponse.ShouldArchive &&
-		request.IsManagingBug {
-		if bm.requestGenerator.NeedsPriorityOrVerifiedUpdate(request.BugManagementState, issue, request.IsManagingBugPriority) {
+	if !response.IsDuplicate && !response.ShouldArchive {
+		if !request.BugManagementState.RuleAssociationNotified {
+			commentRequest, err := bm.requestGenerator.PrepareRuleAssociatedComment(issue.IssueId)
+			if err != nil {
+				response.Error = errors.Annotate(err, "prepare rule associated comment").Err()
+				return response
+			}
+			if err := bm.createIssueComment(ctx, commentRequest); err != nil {
+				response.Error = errors.Annotate(err, "create rule associated comment").Err()
+				return response
+			}
+			response.RuleAssociationNotified = true
+		}
+
+		// Identify which policies have activated for the first time and notify them.
+		policyIDsToNotify := bugs.ActivePoliciesPendingNotification(request.BugManagementState)
+
+		var err error
+		response.PolicyActivationsNotified, err = bm.notifyPolicyActivation(ctx, issue.IssueId, policyIDsToNotify)
+		if err != nil {
+			response.Error = errors.Annotate(err, "notify policy activations").Err()
+			return response
+		}
+
+		// Apply priority/verified updates.
+		if request.IsManagingBug && bm.requestGenerator.NeedsPriorityOrVerifiedUpdate(request.BugManagementState, issue, request.IsManagingBugPriority) {
 			// List issue updates.
 			listUpdatesRequest := &issuetracker.ListIssueUpdatesRequest{
 				IssueId: issue.IssueId,
@@ -344,9 +397,8 @@ func (bm *BugManager) updateIssue(ctx context.Context, request bugs.BugUpdateReq
 			// Determine if bug priority manually set. This involves listing issue comments.
 			hasManuallySetPriority, err := bm.hasManuallySetPriority(it, bm.selfEmail, request.IsManagingBugPriorityLastUpdated)
 			if err != nil {
-				return bugs.BugUpdateResponse{
-					Error: errors.Annotate(err, "determine if priority manually set").Err(),
-				}
+				response.Error = errors.Annotate(err, "determine if priority manually set").Err()
+				return response
 			}
 			mur, err := bm.requestGenerator.MakePriorityOrVerifiedUpdate(ctx, MakeUpdateOptions{
 				BugManagementState:     request.BugManagementState,
@@ -355,24 +407,23 @@ func (bm *BugManager) updateIssue(ctx context.Context, request bugs.BugUpdateReq
 				HasManuallySetPriority: hasManuallySetPriority,
 			})
 			if err != nil {
-				return bugs.BugUpdateResponse{
-					Error: errors.Annotate(err, "create update request for issue").Err(),
-				}
+				response.Error = errors.Annotate(err, "create update request for issue").Err()
+				return response
 			}
 			if bm.Simulate {
 				logging.Debugf(ctx, "Would update Buganizer issue: %s", textPBMultiline.Format(mur.request))
 			} else {
 				if _, err := bm.client.ModifyIssue(ctx, mur.request); err != nil {
-					return bugs.BugUpdateResponse{
-						Error: errors.Annotate(err, "update Buganizer issue").Err(),
-					}
+					response.Error = errors.Annotate(err, "update Buganizer issue").Err()
+					return response
 				}
 				bugs.BugsUpdatedCounter.Add(ctx, 1, bm.project, "buganizer")
 			}
-			updateResponse.DisableRulePriorityUpdates = mur.disablePriorityUpdates
+			response.DisableRulePriorityUpdates = mur.disablePriorityUpdates
 		}
 	}
-	return updateResponse
+
+	return response
 }
 
 // updateIssueLegacy updates the given issue, adjusting its priority,
@@ -383,6 +434,7 @@ func (bm *BugManager) updateIssueLegacy(ctx context.Context, request bugs.BugUpd
 	updateResponse := bugs.BugUpdateResponse{
 		ShouldArchive:              shouldArchiveRule(ctx, issue, request.IsManagingBug),
 		DisableRulePriorityUpdates: false,
+		PolicyActivationsNotified:  map[bugs.PolicyID]struct{}{},
 	}
 	if issue.IssueState.Status == issuetracker.Issue_DUPLICATE {
 		updateResponse.IsDuplicate = true
@@ -419,6 +471,19 @@ func (bm *BugManager) updateIssueLegacy(ctx context.Context, request bugs.BugUpd
 		}
 	}
 	return updateResponse
+}
+
+func (bm *BugManager) createIssueComment(ctx context.Context, commentRequest *issuetracker.CreateIssueCommentRequest) error {
+	// Only post a comment if the policy has specified one.
+	if bm.Simulate {
+		logging.Debugf(ctx, "Would post comment on Buganizer issue: %s", textPBMultiline.Format(commentRequest))
+	} else {
+		if _, err := bm.client.CreateIssueComment(ctx, commentRequest); err != nil {
+			return errors.Annotate(err, "create comment").Err()
+		}
+		bugs.BugsUpdatedCounter.Add(ctx, 1, bm.project, "buganizer")
+	}
+	return nil
 }
 
 // hasManuallySetPriority checks whether this issue's priority was last modified by

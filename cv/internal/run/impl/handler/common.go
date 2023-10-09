@@ -204,9 +204,9 @@ func scheduleTriggersReset(ctx context.Context, rs *state.RunState, metas map[co
 	for clid, meta := range metas {
 		reqs = append(reqs, &run.OngoingLongOps_Op_ResetTriggers_Request{
 			Clid:                 int64(clid),
-			Notify:               fromGerritWhoms(meta.notify),
+			Notify:               meta.notify,
 			Message:              meta.message,
-			AddToAttention:       fromGerritWhoms(meta.addToAttention),
+			AddToAttention:       meta.addToAttention,
 			AddToAttentionReason: meta.reason,
 		})
 	}
@@ -229,28 +229,6 @@ func isCurrentlyResettingTriggers(rs *state.RunState) bool {
 		}
 	}
 	return false
-}
-
-func fromGerritWhoms(whoms gerrit.Whoms) []run.OngoingLongOps_Op_ResetTriggers_Whom {
-	if len(whoms) == 0 {
-		return nil
-	}
-	ret := make([]run.OngoingLongOps_Op_ResetTriggers_Whom, len(whoms))
-	for i, whom := range whoms {
-		switch whom {
-		case gerrit.Owner:
-			ret[i] = run.OngoingLongOps_Op_ResetTriggers_OWNER
-		case gerrit.Reviewers:
-			ret[i] = run.OngoingLongOps_Op_ResetTriggers_REVIEWERS
-		case gerrit.CQVoters:
-			ret[i] = run.OngoingLongOps_Op_ResetTriggers_CQ_VOTERS
-		case gerrit.PSUploader:
-			ret[i] = run.OngoingLongOps_Op_ResetTriggers_PS_UPLOADER
-		default:
-			panic(fmt.Errorf("unknown gerrit.Whom; got %s", whom))
-		}
-	}
-	return ret
 }
 
 func min(i, j int) int {
@@ -328,8 +306,8 @@ func checkRunCreate(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGr
 			case run.DryRun, run.QuickDryRun, run.FullRun:
 				metas[cl.ID] = reviewInputMeta{
 					message:        aclResult.Failure(cl),
-					notify:         gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
-					addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+					notify:         gerrit.Whoms{gerrit.Whom_OWNER, gerrit.Whom_CQ_VOTERS},
+					addToAttention: gerrit.Whoms{gerrit.Whom_OWNER, gerrit.Whom_CQ_VOTERS},
 					reason:         "CQ/CV Run failed",
 				}
 			default:
