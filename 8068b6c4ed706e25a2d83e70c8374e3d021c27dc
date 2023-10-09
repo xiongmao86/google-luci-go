@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0461525f_57fbeb9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-09T22:32:20Z",
+      "side": 1,
+      "message": "Demo: https://14339-068ef6b-weiweilin-new-console-list-page-dot-luci-milo-dev.appspot.com/ui/p/chromium",
+      "revId": "8068b6c4ed706e25a2d83e70c8374e3d021c27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
