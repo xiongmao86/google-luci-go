@@ -37,6 +37,7 @@ import {
 } from '@/common/services/luci_bisection';
 
 import { TestAnalysisTableRow } from './analysis_table_row/test_analysis_table_row';
+import { TEST_ANALYSES_HEADERS } from './constants';
 
 export const ListTestAnalysesTable = () => {
   // TODO: implement sorting & filtering for certain columns
@@ -137,13 +138,9 @@ export const ListTestAnalysesTable = () => {
         <Table className="analyses-table" size="small">
           <TableHead>
             <TableRow>
-              <TableCell>Analysis ID</TableCell>
-              <TableCell>Created time</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell>Failure type</TableCell>
-              <TableCell>Duration</TableCell>
-              <TableCell>Builder</TableCell>
-              <TableCell>Culprit CL</TableCell>
+              {TEST_ANALYSES_HEADERS.map((header) => (
+                <TableCell key={header}>{header}</TableCell>
+              ))}
             </TableRow>
           </TableHead>
           <TableBody>
