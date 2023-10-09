@@ -1208,7 +1208,28 @@ func TestOnPurgesCompleted(t *testing.T) {
 						ApplyTo: &prjpb.PurgingCL_AllActiveTriggers{AllActiveTriggers: true},
 					},
 				},
-				// Components require PCLs, but in this test it doesn't matter.
+				Pcls: []*prjpb.PCL{
+					{
+						Clid:     1,
+						Eversion: 1,
+						Status:   prjpb.PCL_OK,
+					},
+					{
+						Clid:     2,
+						Eversion: 1,
+						Status:   prjpb.PCL_OK,
+					},
+					{
+						Clid:     3,
+						Eversion: 1,
+						Status:   prjpb.PCL_OK,
+					},
+					{
+						Clid:     9,
+						Eversion: 1,
+						Status:   prjpb.PCL_OK,
+					},
+				},
 				Components: []*prjpb.Component{
 					{Clids: []int64{9}}, // for unconfusing indexes below.
 					{Clids: []int64{1}},
@@ -1219,11 +1240,16 @@ func TestOnPurgesCompleted(t *testing.T) {
 			pb := backupPB(s1)
 
 			Convey("Expires and removed", func() {
+				// simulate that cl-2 has not been purged yet.
+				s1.PB.Pcls[1].Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
+					Mode: string(run.FullRun),
+					Time: timestamppb.New(now.Add(-10 * time.Minute)),
+				}}
+				pb = backupPB(s1)
 				s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{{OperationId: "1"}})
 				So(err, ShouldBeNil)
 				So(sideEffect, ShouldBeNil)
 				So(s1.PB, ShouldResembleProto, pb)
-
 				pb.PurgingCls = []*prjpb.PurgingCL{
 					{
 						Clid: 2, OperationId: "2", Deadline: timestamppb.New(now),
@@ -1243,7 +1269,7 @@ func TestOnPurgesCompleted(t *testing.T) {
 				s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
 					{OperationId: "3"},
 					{OperationId: "1"},
-					{OperationId: "5"},
+					{OperationId: "9"},
 					{OperationId: "2"},
 				})
 				So(err, ShouldBeNil)
@@ -1255,6 +1281,33 @@ func TestOnPurgesCompleted(t *testing.T) {
 					pb.Components[0],
 					{Clids: []int64{1}, TriageRequired: true},
 					pb.Components[2], // it was waiting for triage already
+					{Clids: []int64{3}, TriageRequired: true},
+				}
+				So(s2.PB, ShouldResembleProto, pb)
+			})
+
+			Convey("Keep if the PCL has not been updated", func() {
+				s1.PB.Pcls[0].Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
+					Mode: string(run.FullRun),
+					Time: timestamppb.New(now.Add(-10 * time.Minute)),
+				}}
+				pb = backupPB(s1)
+				s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
+					{OperationId: "3"},
+					{OperationId: "1"},
+					{OperationId: "5"},
+					{OperationId: "2"},
+				})
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(s1.PB, ShouldResembleProto, pb)
+				pb.PurgingCls = []*prjpb.PurgingCL{s1.PB.PurgingCls[0]}
+				pb.Components = []*prjpb.Component{
+					pb.Components[0],
+					// This op was not deleted, so no triage is required.
+					{Clids: []int64{1}, TriageRequired: false},
+					pb.Components[2],
+					// It was waiting for triage already
 					{Clids: []int64{3}, TriageRequired: true},
 				}
 				So(s2.PB, ShouldResembleProto, pb)
@@ -1315,7 +1368,6 @@ func TestOnTriggeringCLsCompleted(t *testing.T) {
 					}},
 				},
 			},
-			// Components require PCLs, but in this test it doesn't matter.
 			Components: []*prjpb.Component{
 				{Clids: []int64{clid1}}, // for unconfusing indexes below.
 				{Clids: []int64{clid2}},

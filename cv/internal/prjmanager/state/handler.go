@@ -293,7 +293,7 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 
 	deleted := map[int64]struct{}{}
 	out, mutated := s.PB.COWPurgingCLs(func(p *prjpb.PurgingCL) *prjpb.PurgingCL {
-		if opIDs.Has(p.GetOperationId()) {
+		if pcl := s.PB.GetPCL(p.GetClid()); shouldRemovePurgingCLOp(ctx, p, pcl) {
 			deleted[p.GetClid()] = struct{}{}
 			return nil // delete
 		}
@@ -457,7 +457,7 @@ func (h *Handler) OnTriggeringCLsCompleted(ctx context.Context, s *State, succee
 		// the CL author manualy voted the CQ label before cltriggerer executes
 		// the task. In any cases, this function should remove the TriggeringCL
 		// tasks of all the PCLs that already have the intended CQ vote.
-		if pcl := s.PB.GetPCL(tcl.GetClid()); shouldRemoveOp(tcl, pcl) {
+		if pcl := s.PB.GetPCL(tcl.GetClid()); shouldRemoveTriggeringCLOp(tcl, pcl) {
 			deleted[tcl.GetClid()] = struct{}{}
 			return nil // delete
 		}
@@ -494,7 +494,7 @@ func (h *Handler) OnTriggeringCLsCompleted(ctx context.Context, s *State, succee
 	return s, se, nil
 }
 
-func shouldRemoveOp(tcl *prjpb.TriggeringCL, pcl *prjpb.PCL) bool {
+func shouldRemoveTriggeringCLOp(tcl *prjpb.TriggeringCL, pcl *prjpb.PCL) bool {
 	if pcl == nil {
 		// Delete the Op if the PCL is no longer tracked.
 		return true
@@ -697,4 +697,25 @@ func shouldPurgeNotify(clid int64, children []*prjpb.PCL, tasks map[int64]*prjpb
 		}
 	}
 	return true
+}
+
+func shouldRemovePurgingCLOp(ctx context.Context, p *prjpb.PurgingCL, pcl *prjpb.PCL) bool {
+	if pcl == nil {
+		// Delete the Op if the PCL is no longer tracked.
+		return true
+	}
+	currentTriggers := pcl.GetTriggers()
+	if p.GetAllActiveTriggers() {
+		return currentTriggers.GetCqVoteTrigger().GetMode() == "" &&
+			currentTriggers.GetNewPatchsetRunTrigger().GetMode() == ""
+	}
+	taskNPRTrigger := p.GetTriggers().GetNewPatchsetRunTrigger()
+	if taskNPRTrigger != nil && taskNPRTrigger.GetMode() != "" {
+		return currentTriggers.GetNewPatchsetRunTrigger().GetMode() == ""
+	}
+	taskCQVTrigger := p.GetTriggers().GetCqVoteTrigger()
+	if taskCQVTrigger != nil && taskCQVTrigger.GetMode() != "" {
+		return currentTriggers.GetCqVoteTrigger().GetMode() == ""
+	}
+	panic(fmt.Errorf("invalid PurgingCL: missing Triggers %v", currentTriggers))
 }
