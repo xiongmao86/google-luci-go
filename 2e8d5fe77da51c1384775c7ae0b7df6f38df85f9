@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6ff33fd_558f903b",
+        "filename": "buildbucket/appengine/internal/buildstatus/buildstatus.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-09T20:41:52Z",
+      "side": 1,
+      "message": "I think it may be OK since it\u0027s a private function in the buildstatus package.\n\nChange the function name to buildEndStatus, I hope this could make it clear on the purpose.",
+      "parentUuid": "847198d6_b60abf0f",
+      "revId": "2e8d5fe77da51c1384775c7ae0b7df6f38df85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6deda343_470e04b2",
         "filename": "buildbucket/appengine/internal/buildstatus/buildstatus.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-07T01:37:54Z",
       "side": 1,
       "message": "why these two branches return the same value? Do you mean that 2nd one return taskStatus.Status?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 61
+      },
+      "revId": "2e8d5fe77da51c1384775c7ae0b7df6f38df85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb0d887_b71627fa",
+        "filename": "buildbucket/appengine/internal/buildstatus/buildstatus.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-09T20:41:52Z",
+      "side": 1,
+      "message": "Ah yes... Done.",
+      "parentUuid": "6deda343_470e04b2",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -54,6 +96,30 @@
       "writtenOn": "2023-10-07T01:37:54Z",
       "side": 1,
       "message": "forgot to del ?",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 12
+      },
+      "revId": "2e8d5fe77da51c1384775c7ae0b7df6f38df85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58051d09_550c1b1c",
+        "filename": "buildbucket/appengine/internal/buildstatus/buildstatus.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-09T20:41:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb21cbc7_758cfda5",
       "range": {
         "startLine": 139,
         "startChar": 1,
