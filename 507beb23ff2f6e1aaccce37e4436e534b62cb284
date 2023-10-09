@@ -22,6 +22,30 @@
       },
       "revId": "507beb23ff2f6e1aaccce37e4436e534b62cb284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f17aff_7612b8d6",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-09T02:33:40Z",
+      "side": 1,
+      "message": "Generally untrusted inputs should be validated to only allow content that is known to be safe, rather than only exclude data that is known to be unsafe.\n\nThis method does rule out control characters other than \\n - for which there is no need and for which I do not know buganizer or the browser\u0027s response.",
+      "parentUuid": "e26907e1_e6fb7448",
+      "range": {
+        "startLine": 1019,
+        "startChar": 14,
+        "endLine": 1019,
+        "endChar": 23
+      },
+      "revId": "507beb23ff2f6e1aaccce37e4436e534b62cb284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
