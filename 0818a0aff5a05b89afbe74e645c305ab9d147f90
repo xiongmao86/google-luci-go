@@ -22,6 +22,30 @@
       },
       "revId": "0818a0aff5a05b89afbe74e645c305ab9d147f90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "860dc0f3_f4b9f7a0",
+        "filename": "milo/rpc/query_console_snapshots_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-09T04:06:37Z",
+      "side": 1,
+      "message": "\u003e copylocks: assignment copies lock value to console.Def: go.chromium.org/luci/milo/proto/projectconfig.Console contains google.golang.org/protobuf/internal/impl.MessageState contains sync.Mutex\n\nPre-existing issue. Not fixing it in this Cl.",
+      "parentUuid": "01051c11_7ce7e324",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "0818a0aff5a05b89afbe74e645c305ab9d147f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
