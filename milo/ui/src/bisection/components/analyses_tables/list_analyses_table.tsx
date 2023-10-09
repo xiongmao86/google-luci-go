@@ -36,6 +36,7 @@ import {
 } from '@/common/services/luci_bisection';
 
 import { AnalysisTableRow } from './analysis_table_row/analysis_table_row';
+import { COMPILE_ANALYSES_HEADERS } from './constants';
 
 interface DisplayedRowsLabelProps {
   from: number;
@@ -146,13 +147,9 @@ export const ListAnalysesTable = () => {
         <Table className="analyses-table" size="small">
           <TableHead>
             <TableRow>
-              <TableCell>Buildbucket ID</TableCell>
-              <TableCell>Created time</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell>Failure type</TableCell>
-              <TableCell>Duration</TableCell>
-              <TableCell>Builder</TableCell>
-              <TableCell>Culprit CL</TableCell>
+              {COMPILE_ANALYSES_HEADERS.map((header) => (
+                <TableCell key={header}>{header}</TableCell>
+              ))}
             </TableRow>
           </TableHead>
           <TableBody>
