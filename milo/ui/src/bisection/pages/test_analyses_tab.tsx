@@ -13,16 +13,88 @@
 // limitations under the License.
 
 import './analyses_page.css';
+import { Search } from '@mui/icons-material';
+import { Box, Button, TextField } from '@mui/material';
+import { useState } from 'react';
+
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { useTabId } from '@/generic_libs/components/routed_tabs';
 
 import { ListTestAnalysesTable } from '../components/analyses_tables/list_test_analyses_table';
+import { SearchTestAnalysisTable } from '../components/analyses_tables/search_test_analysis_table';
 
 export const TestAnalysesTab = () => {
+  const [analysisID, setAnalysisID] = useState<string>('');
+  const [idToSearch, setIDToSearch] = useState<string>('');
+  const digitsRegex = new RegExp('^([0-9]*)$');
+
+  const isValidID = (id: string): boolean => {
+    return digitsRegex.test(id);
+  };
+  const searchForAnalysis = () => {
+    if (isValidID(analysisID)) {
+      setIDToSearch(analysisID);
+    }
+  };
   return (
     <div className="analyses-tab">
-      {/* TODO: implement searching. */}
-      <ListTestAnalysesTable />
+      <Box
+        justifyContent="center"
+        sx={{
+          paddingBottom: '1rem',
+        }}
+      >
+        <TextField
+          fullWidth
+          size="small"
+          variant="outlined"
+          label="Analysis ID"
+          onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+            const cleansedId = event.target.value.replace(/\s/g, '');
+            setAnalysisID(cleansedId);
+          }}
+          onKeyDown={(e) => {
+            if (['Tab', 'Enter'].includes(e.key)) {
+              searchForAnalysis();
+            }
+          }}
+          error={!isValidID(analysisID)}
+          helperText={
+            !isValidID(analysisID)
+              ? 'Invalid Analysis ID - enter digits only'
+              : ''
+          }
+          InputProps={{
+            endAdornment: (
+              <Button
+                color="primary"
+                disabled={!isValidID(analysisID) || analysisID === idToSearch}
+                onClick={(_) => {
+                  searchForAnalysis;
+                }}
+                startIcon={<Search />}
+                sx={{
+                  paddingLeft: '2rem',
+                  paddingRight: '2rem',
+                  borderRadius: 'none',
+                }}
+              >
+                Search
+              </Button>
+            ),
+          }}
+          sx={{
+            '& .MuiOutlinedInput-root': {
+              paddingRight: '0',
+            },
+          }}
+        />
+      </Box>
+      {idToSearch !== '' ? (
+        <SearchTestAnalysisTable analysisId={parseInt(idToSearch)} />
+      ) : (
+        <ListTestAnalysesTable />
+      )}
     </div>
   );
 };
