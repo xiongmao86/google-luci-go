@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953ce3c1_3270945a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-09T20:47:18Z",
+      "side": 1,
+      "message": "I don\u0027t have enough context on this. +Vadim to take a look.",
+      "revId": "cc7abe79a2420bd773f3d8d6533e7e48c8d69685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
