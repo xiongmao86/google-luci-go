@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7e5067_8cb733d3",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-09T00:17:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "daf407d7_c88c45e5",
+      "range": {
+        "startLine": 36,
+        "startChar": 41,
+        "endLine": 36,
+        "endChar": 46
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bc468d1_2e2df7c1",
@@ -254,6 +278,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c7839a_41b5b631",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-09T00:17:07Z",
+      "side": 1,
+      "message": "Since the test suite is only thing that is likely to be different between test failures (as far as I know). I will just display the test suite here.",
+      "parentUuid": "a7bf3909_ffc055be",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81d730f3_2fcc63b8",
@@ -315,6 +363,30 @@
       "side": 1,
       "message": "If the test name is available from the RPC, would you consider that to be a better fit than test ID?\n\nTo reduce the amount of text, a temporary solution would be eliding common prefixes.\nBut I think it\u0027s also Ok to leave it as is until for now.",
       "parentUuid": "9fb88483_6f3d7093",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "21e9de81ba239ed8b4c8ea6201341f608f43e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a5b48c_8f718123",
+        "filename": "milo/ui/src/bisection/components/test_table/test_failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-09T00:17:07Z",
+      "side": 1,
+      "message": "\u003e If the test name is available from the RPC, would you consider that to be a better fit than test ID?\n\nYes. But we won\u0027t have the test name always available in the backend.\n\n\u003e To reduce the amount of text, a temporary solution would be eliding common prefixes.\n\nIs this format of display test id is used anywhere else? It can be confusing if this is not used anywhere else. \n\nI will keep using test id here for now.",
+      "parentUuid": "efbc725d_7f552ff5",
       "range": {
         "startLine": 82,
         "startChar": 11,
