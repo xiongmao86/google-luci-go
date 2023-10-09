@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90d3f0c_064caa80",
+        "filename": "milo/rpc/query_console_snapshots_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-09T04:06:02Z",
+      "side": 1,
+      "message": "\u003e copylocks: assignment copies lock value to console.Def: go.chromium.org/luci/milo/proto/projectconfig.Console contains google.golang.org/protobuf/internal/impl.MessageState contains sync.Mutex\n\nThis is a pre-existing issue. Not going to fix it in this CL.",
+      "parentUuid": "9b801b83_73c31996",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "4664273d20fcf3138f4614b4ee771a0ab26c07fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

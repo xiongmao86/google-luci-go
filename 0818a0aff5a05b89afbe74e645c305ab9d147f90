@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26ecebc_507f2e6e",
+        "filename": "milo/proto/v1/rpc.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-09T04:06:02Z",
+      "side": 1,
+      "message": "In the datastore, this is called \"BuilderSummary\". But \"Summary\" is overused. I think snapshot matches the content better, since its keeping the latest record.",
+      "range": {
+        "startLine": 370,
+        "startChar": 8,
+        "endLine": 370,
+        "endChar": 23
+      },
+      "revId": "0818a0aff5a05b89afbe74e645c305ab9d147f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
