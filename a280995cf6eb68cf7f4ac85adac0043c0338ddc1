@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5df91fc_81c3b07b",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-10-10T23:31:38Z",
+      "side": 1,
+      "message": "I am not sure I agree with this refactor:\n\n1. We already had a place to understand which sections are included which is the `generateSidebarSections` function.\n2. Inside each function you can check what will be included\n3. We now need to check if the project exists everywhere, even in areas where we should not have executed at all if the project doesn\u0027t exist.\n4. We now also don\u0027t know why a section was filtered out or why does it not have any pages, we still need to look at their implementation to understand that they rely on the project\u0027s existence.\n\nHowever, I do agree with how we implemented the SoM part.",
+      "revId": "a280995cf6eb68cf7f4ac85adac0043c0338ddc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
