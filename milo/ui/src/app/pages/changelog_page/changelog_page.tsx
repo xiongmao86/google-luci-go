@@ -18,6 +18,7 @@ import { useEffect, useMemo } from 'react';
 import { renderChangelog, useChangelog } from '@/app/components/changelog';
 import { useMarkChangelogAsRead } from '@/app/components/changelog';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
+import { PageMeta } from '@/common/components/page_meta';
 import { SanitizedHtml } from '@/common/components/sanitized_html';
 
 const ChangelogContainer = styled(SanitizedHtml)({
@@ -37,21 +38,24 @@ export function ChangelogPage() {
   );
 
   return (
-    <div
-      css={{
-        padding: '30px',
-        marginLeft: 'auto',
-        marginRight: 'auto',
-        maxWidth: '1000px',
-      }}
-    >
-      <Typography variant="h4">{"What's new?"}</Typography>
-      <ChangelogContainer html={latestHtml} />
-      <Typography variant="h4" sx={{ mt: 15 }}>
-        {'Past changes'}
-      </Typography>
-      <ChangelogContainer html={pastHtml} />
-    </div>
+    <>
+      <PageMeta title="What's new" />
+      <div
+        css={{
+          padding: '30px',
+          marginLeft: 'auto',
+          marginRight: 'auto',
+          maxWidth: '1000px',
+        }}
+      >
+        <Typography variant="h4">{"What's new?"}</Typography>
+        <ChangelogContainer html={latestHtml} />
+        <Typography variant="h4" sx={{ mt: 15 }}>
+          {'Past changes'}
+        </Typography>
+        <ChangelogContainer html={pastHtml} />
+      </div>
+    </>
   );
 }
 
