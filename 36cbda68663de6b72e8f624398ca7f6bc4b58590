@@ -46,6 +46,30 @@
       },
       "revId": "36cbda68663de6b72e8f624398ca7f6bc4b58590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32feab2_ea4d57fd",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-10T22:09:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "962a2ef5_3ab23771",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "36cbda68663de6b72e8f624398ca7f6bc4b58590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
