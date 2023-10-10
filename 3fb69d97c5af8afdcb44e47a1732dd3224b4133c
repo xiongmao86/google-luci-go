@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d811bd_0967d2db",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_test_analysis_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T06:07:17Z",
+      "side": 1,
+      "message": "instead of extracting this to a constant, why not extract the whole table to a `TestAnalysesTable` component?",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acd2df8_da5f98cc",
+        "filename": "milo/ui/src/bisection/pages/test_analyses_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T06:07:17Z",
+      "side": 1,
+      "message": "Maybe `pendingSearchQuery` and `searchQuery`? or something similar.\nIt\u0027s a bit hard to tell from the variable name that `analysisID` is simply a pending input string.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 59
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4cd318_168e9f7d",
+        "filename": "milo/ui/src/bisection/pages/test_analyses_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T06:07:17Z",
+      "side": 1,
+      "message": "nit: move out of the component.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 4
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383f9166_f9e010a0",
+        "filename": "milo/ui/src/bisection/pages/test_analyses_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T06:07:17Z",
+      "side": 1,
+      "message": "I find it a bit surprising that \u002712 34\u0027 is treated the same as \u00271234\u0027.\nWould it be better to only trim the white space (prefix and suffix) and leave the rest for `isValidId`?",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 69
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf1b887_414a6c18",
+        "filename": "milo/ui/src/bisection/pages/test_analyses_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T06:07:17Z",
+      "side": 1,
+      "message": "nit: I think you can simply omit this.",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab0c70c_89ccbc25",
+        "filename": "milo/ui/src/bisection/pages/test_analyses_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T06:07:17Z",
+      "side": 1,
+      "message": "should this be a function call?",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
