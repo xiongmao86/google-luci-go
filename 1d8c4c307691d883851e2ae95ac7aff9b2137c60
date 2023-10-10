@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1910928_9829d25d",
+        "filename": "milo/proto/v1/rpc.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T05:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65cdb708_d1c18337",
+      "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a631a0b_a3387581",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-10T05:14:59Z",
       "side": 1,
       "message": "nit: this function is quite long, can we break it down?",
+      "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45580c59_fa272fc2",
+        "filename": "milo/rpc/query_console_snapshots.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T05:42:41Z",
+      "side": 1,
+      "message": "I also want to do a bit of de-duplication.\nLet\u0027s address this in a follow up CL.",
+      "parentUuid": "0a631a0b_a3387581",
       "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fec5f49_54182760",
+        "filename": "milo/rpc/query_console_snapshots.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T05:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e915b871_469ae4da",
+      "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ad7b706_b6bbb446",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef41cad_8327a561",
+        "filename": "milo/rpc/query_console_snapshots.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T05:42:41Z",
+      "side": 1,
+      "message": "Yes. But I think adding it here make it consistent with the check below. Making it easier to swap/add/remove checks if needed.",
+      "parentUuid": "4ad7b706_b6bbb446",
+      "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee42968b_7bb0c8cb",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-10-10T05:14:59Z",
       "side": 1,
       "message": "```suggestion\nfunc validateQueryConsoleSnapshotsRequest(req *milopb.QueryConsoleSnapshotsRequest) error {\n```",
+      "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbe36d8_7eeacd47",
+        "filename": "milo/rpc/query_console_snapshots.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T05:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee42968b_7bb0c8cb",
       "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
