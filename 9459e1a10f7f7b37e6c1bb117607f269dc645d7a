@@ -16,6 +16,24 @@
       "message": "I can\u0027t remember but did we say that we will remove this one?",
       "revId": "9459e1a10f7f7b37e6c1bb117607f269dc645d7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80329b33_5ef064fa",
+        "filename": "milo/ui/src/build/pages/console_list_page/console_list_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-10T06:10:03Z",
+      "side": 1,
+      "message": "I think we decided to keep this to maintain consistency across build-related pages.\nIn either case, it will be very easy to adjust in the future anyway. Let\u0027s leave it there for now.",
+      "parentUuid": "3cb1a6f1_1272b773",
+      "revId": "9459e1a10f7f7b37e6c1bb117607f269dc645d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
