@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb1a6f1_1272b773",
+        "filename": "milo/ui/src/build/pages/console_list_page/console_list_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-10-10T04:23:29Z",
+      "side": 1,
+      "message": "I can\u0027t remember but did we say that we will remove this one?",
+      "revId": "9459e1a10f7f7b37e6c1bb117607f269dc645d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
