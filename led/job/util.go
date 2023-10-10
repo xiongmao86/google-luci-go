@@ -73,13 +73,17 @@ var (
 	swarmingHostRx = regexp.MustCompile(`(.*)\.appspot\.com`)
 )
 
+func toCasInstance(casInstance string) string {
+	return fmt.Sprintf(casInstanceTemplate, casInstance)
+}
+
 // ToCasInstance converts a swarming host name to cas instance name.
 func ToCasInstance(swarmingHost string) (string, error) {
 	match := swarmingHostRx.FindStringSubmatch(swarmingHost)
 	if match == nil {
 		return "", errors.New("invalid swarming host in job definition")
 	}
-	return fmt.Sprintf(casInstanceTemplate, match[1]), nil
+	return toCasInstance(match[1]), nil
 }
 
 // ToCasDigest converts a string (in the format of "hash/size", e.g. "dead...beef/1234") to cas digest.
