@@ -16,6 +16,23 @@
       "message": "ping of friendliness",
       "revId": "d8cbbe78a1307b4a8ce34f2bdfdbd6ce7d34977b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474d03f1_62574748",
+        "filename": "gce/appengine/model/model_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-10T21:36:47Z",
+      "side": 1,
+      "message": "I thought you were going to use GetPLS directly for this rather than datastore put/get?",
+      "revId": "d8cbbe78a1307b4a8ce34f2bdfdbd6ce7d34977b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
