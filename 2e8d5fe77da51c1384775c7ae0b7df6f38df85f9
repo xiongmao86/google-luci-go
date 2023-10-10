@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd42bfb_17d21518",
+        "filename": "buildbucket/appengine/internal/buildstatus/buildstatus.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-10-10T18:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6ff33fd_558f903b",
+      "revId": "2e8d5fe77da51c1384775c7ae0b7df6f38df85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6deda343_470e04b2",
