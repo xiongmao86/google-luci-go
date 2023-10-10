@@ -22,6 +22,30 @@
       },
       "revId": "38dee0cf9288eb211a22bbbb6d81ef20ff36922d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1308854_5f4e248c",
+        "filename": "cv/internal/prjmanager/state/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-10T01:06:56Z",
+      "side": 1,
+      "message": "oh, it\u0027s from my stale memory 😞\nIn my local changes, this function was assuming that len(s.configGroup()) is always \u003e 0, but I just realized that I added case L223. Hm...I think this claim still makes sense....sorta. Unless you have an opinion, this change may be ok?",
+      "parentUuid": "1775c1c9_8f733e43",
+      "range": {
+        "startLine": 224,
+        "startChar": 37,
+        "endLine": 225,
+        "endChar": 13
+      },
+      "revId": "38dee0cf9288eb211a22bbbb6d81ef20ff36922d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
