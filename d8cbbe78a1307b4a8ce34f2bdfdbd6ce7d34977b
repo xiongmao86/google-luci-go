@@ -33,6 +33,24 @@
       "message": "I thought you were going to use GetPLS directly for this rather than datastore put/get?",
       "revId": "d8cbbe78a1307b4a8ce34f2bdfdbd6ce7d34977b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0801b093_d4532906",
+        "filename": "gce/appengine/model/model_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-10T21:55:33Z",
+      "side": 1,
+      "message": "I thought the consensus was that both options are viable?\n\nThis CL as it stands now gets us past the `copylocks` issue at least.",
+      "parentUuid": "474d03f1_62574748",
+      "revId": "d8cbbe78a1307b4a8ce34f2bdfdbd6ce7d34977b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
