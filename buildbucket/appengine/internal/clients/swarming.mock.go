@@ -8,6 +8,7 @@ import (
 	reflect "reflect"
 
 	gomock "github.com/golang/mock/gomock"
+	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
@@ -50,10 +51,10 @@ func (mr *MockSwarmingClientMockRecorder) CancelTask(ctx, req interface{}) *gomo
 }
 
 // CreateTask mocks base method.
-func (m *MockSwarmingClient) CreateTask(c context.Context, createTaskReq *apipb.NewTaskRequest) (*apipb.TaskRequestMetadataResponse, error) {
+func (m *MockSwarmingClient) CreateTask(c context.Context, createTaskReq *swarming.SwarmingRpcsNewTaskRequest) (*swarming.SwarmingRpcsTaskRequestMetadata, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "CreateTask", c, createTaskReq)
-	ret0, _ := ret[0].(*apipb.TaskRequestMetadataResponse)
+	ret0, _ := ret[0].(*swarming.SwarmingRpcsTaskRequestMetadata)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
