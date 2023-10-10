@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65cdb708_d1c18337",
+        "filename": "milo/proto/v1/rpc.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-10-10T05:14:59Z",
+      "side": 1,
+      "message": "nit: typo in `ListBuilders` should this be QueryConsoleSnapshots`? Ditto below",
+      "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a631a0b_a3387581",
+        "filename": "milo/rpc/query_console_snapshots.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-10-10T05:14:59Z",
+      "side": 1,
+      "message": "nit: this function is quite long, can we break it down?",
+      "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e915b871_469ae4da",
+        "filename": "milo/rpc/query_console_snapshots.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-10-10T05:14:59Z",
+      "side": 1,
+      "message": "```suggestion\n\t// we filter out forbidden projects in the datastore query below. Checking it\n```",
+      "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad7b706_b6bbb446",
+        "filename": "milo/rpc/query_console_snapshots.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-10-10T05:14:59Z",
+      "side": 1,
+      "message": "nit: `allowed` here is always true",
+      "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee42968b_7bb0c8cb",
+        "filename": "milo/rpc/query_console_snapshots.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-10-10T05:14:59Z",
+      "side": 1,
+      "message": "```suggestion\nfunc validateQueryConsoleSnapshotsRequest(req *milopb.QueryConsoleSnapshotsRequest) error {\n```",
+      "revId": "1d8c4c307691d883851e2ae95ac7aff9b2137c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
