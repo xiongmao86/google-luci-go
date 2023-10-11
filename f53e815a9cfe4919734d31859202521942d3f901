@@ -63,6 +63,30 @@
       },
       "revId": "f53e815a9cfe4919734d31859202521942d3f901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f5a681_584ad9e6",
+        "filename": "led/job/info_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-11T17:22:57Z",
+      "side": 1,
+      "message": "Oh sorry misread the description! SGTM!",
+      "parentUuid": "c74d7945_4c0f3770",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 88
+      },
+      "revId": "f53e815a9cfe4919734d31859202521942d3f901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
