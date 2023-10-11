@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c621f3e_1d60aff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-11T20:27:02Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "a961bb05a1a1345c69bfceed463e3cab05999e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3255886_9242a05a",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-11T20:27:02Z",
+      "side": 1,
+      "message": "Can we also include the index here?",
+      "revId": "a961bb05a1a1345c69bfceed463e3cab05999e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0f7eeb_95638d23",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-11T20:27:02Z",
+      "side": 1,
+      "message": "Maybe\n\nif errs.First() !\u003d nil {\n  logging.Errorf(ctx, errs.AsError())\n}",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 3
+      },
+      "revId": "a961bb05a1a1345c69bfceed463e3cab05999e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
