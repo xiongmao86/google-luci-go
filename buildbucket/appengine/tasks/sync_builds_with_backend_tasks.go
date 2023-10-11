@@ -185,6 +185,35 @@ func updateEntities(ctx context.Context, bks []*datastore.Key, now time.Time, ta
 	return endedBld, err
 }
 
+// validateResponses iterates through FetchTaskResponse.Responses and logs the
+// taskIDs that returned with errors and returns a map of taskIDs to valid tasks.
+func validateResponses(ctx context.Context, responses []*pb.FetchTasksResponse_Response, numTaskIDsRequsted int) (map[string]*pb.Task, error) {
+	if len(responses) != numTaskIDsRequsted {
+		return nil, errors.New(fmt.Sprintf("FetchTasksResponse returned with %d responses when %d were requested", len(responses), numTaskIDsRequsted))
+	}
+	var err error
+	taskMap := map[string]*pb.Task{}
+	for _, resp := range responses {
+		switch r := resp.Response.(type) {
+		case *pb.FetchTasksResponse_Response_Task:
+			if e := validateTask(r.Task); e != nil {
+				err = errors.Join(err, e)
+				continue
+			}
+			taskMap[resp.GetTask().Id.GetId()] = resp.GetTask()
+		case *pb.FetchTasksResponse_Response_Error:
+			logging.Errorf(ctx, fmt.Sprintf("Got error response: %v", resp.Response))
+		}
+	}
+	if err != nil {
+		return nil, err
+	}
+	if len(taskMap) == 0 {
+		return nil, errors.New("FetchTasks did not return with any vaild tasks")
+	}
+	return taskMap, nil
+}
+
 // syncBuildsWithBackendTasks fetches backend tasks for the builds of a project,
 // then updates the builds.
 //
@@ -214,14 +243,10 @@ func syncBuildsWithBackendTasks(ctx context.Context, mr parallel.MultiRunner, bc
 		return errors.Annotate(err, "failed to fetch backend tasks").Err()
 	}
 
-	// Validate fetched tasks.
-	taskMap := make(map[string]*pb.Task, len(resp.Tasks))
-	for _, t := range resp.Tasks {
-		if err := validateTask(t); err != nil {
-			logging.Errorf(ctx, "invalid task in FetchTasks response: %s", err)
-			continue
-		}
-		taskMap[t.Id.GetId()] = t
+	// Validate fetched tasks and create a task map with validated tasks.
+	taskMap, err := validateResponses(ctx, resp.Responses, len(taskIDs))
+	if err != nil {
+		return errors.Annotate(err, "invalid task in FetchTasks response").Err()
 	}
 
 	// Update entities for the builds that need to sync.
