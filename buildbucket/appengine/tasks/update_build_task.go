@@ -183,6 +183,7 @@ func prepareUpdate(ctx context.Context, build *model.Build, infra *model.BuildIn
 	}
 	// Required fields to change
 	now := clock.Now(ctx)
+	fmt.Printf(fmt.Sprintf("made it here with task id: %s", task.Id.Id))
 	build.Proto.UpdateTime = timestamppb.New(now)
 	proto.Merge(infra.Proto.Backend.Task, task)
 
