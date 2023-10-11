@@ -16,6 +16,24 @@
       "message": "I am not sure I agree with this refactor:\n\n1. We already had a place to understand which sections are included which is the `generateSidebarSections` function.\n2. Inside each function you can check what will be included\n3. We now need to check if the project exists everywhere, even in areas where we should not have executed at all if the project doesn\u0027t exist.\n4. We now also don\u0027t know why a section was filtered out or why does it not have any pages, we still need to look at their implementation to understand that they rely on the project\u0027s existence.\n\nHowever, I do agree with how we implemented the SoM part.",
       "revId": "a280995cf6eb68cf7f4ac85adac0043c0338ddc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dcf2a28_fd5ddb3b",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-11T01:02:39Z",
+      "side": 1,
+      "message": "I see. I think there are two different ways to look at this.\n\nIf I understand correctly, in your view,\n1. The project decides whether a section should be included.\n2. The project then decides whether a page should be included.\n\nIn my view,\n1. All non-empty sections will be included.\n2. The project only decides whether a page should be included.\n\nSo the key question is, what decides whether a section should be excluded?\nIs it the project? Or the emptiness of the section? I\u0027d argue its the later. Because we never want a section with content to be excluded, and never want a section without content to be included.\n\nLet\u0027s explore some scenarios.\n\nLet say fuchsia added a release page. So we add a new page in the release section if the project is fuchsia. In the old model, we must then change the criteria of the release section to be rendered when the project is fuchsia. Are we changing this because we want fuchsia to have the release section, or because now the release section is no-longer empty?\n\nTo give a more concrete example, in the follow up CL, I\u0027m renaming consoles to builder groups and move it from the monitoring section to the builds section. Now the monitoring section will no longer have a page if it\u0027s not chromeos or does not have an associated SOM project. In the old model, we must then change the criteria of the monitoring section to be rendered when SOM project is found or the project is chromeos. Are we changing this because we specifially want those projects to have the monitoring section, or because we want to avoid empty monitoring section?\n\n\n\u003e We now need to check if the project exists everywhere, even in areas where we should not have executed at all if the project doesn\u0027t exist.\n\nI think the only reason a section function doesn\u0027t need to check the project exist is only because all the pages happens to need the presence of a project, therefore the check can be lifted to the parent function. But such condition is merely a coincidence not a rule. It\u0027s very possible that we add a page (e.g. global test search) to a section where project is currently required (e.g. tests section) in the future. And vice versa (e.g. remove the builder search and consolidate it to the global search and therefore makes the rest of builds section requires project)",
+      "parentUuid": "a5df91fc_81c3b07b",
+      "revId": "a280995cf6eb68cf7f4ac85adac0043c0338ddc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
