@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cd763df_f29814ae",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-11T14:58:08Z",
+      "side": 1,
+      "message": "`errors.MultiError` does not discard nil errors but `errors.Join` does. That way when we append all errors it via `err \u003d errors.Join(err, e)`, `err` will be nil if `e` is nil (and previous `err` is nil). \n\nActually after looking, if we use MultiError `MaybeAdd` is available, so the same behavior can happen. \n\nI think this boils down to a personal preference unless you can think of a reason we need to use MultiError?",
+      "parentUuid": "9095d50a_8f5c2124",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 14
+      },
+      "revId": "7857373d0ff6a626f8b8a7cb043e189e992b9e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ce219c1_d0287652",
         "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
         "patchSetId": 2
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3baaa19_30f74713",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-11T14:58:08Z",
+      "side": 1,
+      "message": "I don\u0027t think so. We don\u0027t want the entire function to fail of there were errors in some of the task fetches. I think we\u0027d want to do most of the work to update with what we got and silently fail for tasks that we could not update (and retry in the future?)\n\nBut on the other hand we could retry those forever so maybe adding these to error so that the whole function throws an error might be a good idea so we are aware of them.\n\nWDYT?",
+      "parentUuid": "9ce219c1_d0287652",
+      "range": {
+        "startLine": 205,
+        "startChar": 3,
+        "endLine": 205,
+        "endChar": 76
+      },
+      "revId": "7857373d0ff6a626f8b8a7cb043e189e992b9e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4afd2ecb_76ca5dc2",
         "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-02T19:22:53Z",
       "side": 1,
       "message": "I feel these lines could be merged into `return taskMap, err`",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 20
+      },
+      "revId": "7857373d0ff6a626f8b8a7cb043e189e992b9e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b860a3_7307d3da",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-11T14:58:08Z",
+      "side": 1,
+      "message": "The idea with this is to keep the `if len(taskMap) \u003d\u003d 0` logic within the `validateResponses` function. That way: \n1. We don\u0027t have to do a check outside the function\n2. We can exit the entire process early and not do any of the logic that happens between the `validateResponses` call and when `taskMap` is iterated through.\n3. We know that `len(taskIDs) !\u003d0` at this point, so we should expect `len(taskMap) !\u003d 0` and if it does `\u003d\u003d 0`, then there is a problem.",
+      "parentUuid": "4afd2ecb_76ca5dc2",
       "range": {
         "startLine": 208,
         "startChar": 0,
