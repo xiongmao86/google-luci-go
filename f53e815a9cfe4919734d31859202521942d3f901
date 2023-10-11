@@ -39,6 +39,30 @@
       },
       "revId": "f53e815a9cfe4919734d31859202521942d3f901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74d7945_4c0f3770",
+        "filename": "led/job/info_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-11T17:02:20Z",
+      "side": 1,
+      "message": "Yeah that\u0027s why I mentioned it\u0027s a temporary solution.\n\nIn long term I think maybe we should add cas instance in backend configs as discussed in chat.",
+      "parentUuid": "55aa943b_3a328e86",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 88
+      },
+      "revId": "f53e815a9cfe4919734d31859202521942d3f901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
