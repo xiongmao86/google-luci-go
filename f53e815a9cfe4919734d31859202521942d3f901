@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f53e815a9cfe4919734d31859202521942d3f901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55aa943b_3a328e86",
+        "filename": "led/job/info_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-11T14:15:47Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be more safe to access BB service config for the hostname? Or maybe pass the `backend_hostname` as a field in `Build.Infra.Backend`? \n\nString manipulation is probably OK in this case, but could be buggy if we forget about it.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 88
+      },
+      "revId": "f53e815a9cfe4919734d31859202521942d3f901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
