@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b01dc61_39d28b89",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-11T20:07:08Z",
+      "side": 1,
+      "message": "OK sg. Changed it to use MultiError!",
+      "parentUuid": "70b679ff_1c24cd05",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 14
+      },
+      "revId": "7857373d0ff6a626f8b8a7cb043e189e992b9e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ce219c1_d0287652",
@@ -143,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec0b63d_5d3ff2fa",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-11T20:07:08Z",
+      "side": 1,
+      "message": "SGTM. I added the logging + a return early if `len(errs) \u003d\u003d len(taskIDs)` (which implies that `taskMap` is empty).",
+      "parentUuid": "b0602d6f_e23df177",
+      "range": {
+        "startLine": 205,
+        "startChar": 3,
+        "endLine": 205,
+        "endChar": 76
+      },
+      "revId": "7857373d0ff6a626f8b8a7cb043e189e992b9e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4afd2ecb_76ca5dc2",
@@ -180,6 +228,30 @@
       "side": 1,
       "message": "The idea with this is to keep the `if len(taskMap) \u003d\u003d 0` logic within the `validateResponses` function. That way: \n1. We don\u0027t have to do a check outside the function\n2. We can exit the entire process early and not do any of the logic that happens between the `validateResponses` call and when `taskMap` is iterated through.\n3. We know that `len(taskIDs) !\u003d0` at this point, so we should expect `len(taskMap) !\u003d 0` and if it does `\u003d\u003d 0`, then there is a problem.",
       "parentUuid": "4afd2ecb_76ca5dc2",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 20
+      },
+      "revId": "7857373d0ff6a626f8b8a7cb043e189e992b9e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4dc050_9f7dcea5",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-11T20:07:08Z",
+      "side": 1,
+      "message": "I ended up returning this 😅",
+      "parentUuid": "b3b860a3_7307d3da",
       "range": {
         "startLine": 208,
         "startChar": 0,
