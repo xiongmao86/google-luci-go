@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa67edef_7ef57e20",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/constants.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-11T23:28:30Z",
+      "side": 1,
+      "message": "I think we should not show Failure Type here, since each type is in its separate tab. But we may do it in another CL.",
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50d811bd_0967d2db",
         "filename": "milo/ui/src/bisection/components/analyses_tables/search_test_analysis_table.tsx",
         "patchSetId": 3
