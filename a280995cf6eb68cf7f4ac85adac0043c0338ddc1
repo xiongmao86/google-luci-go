@@ -34,6 +34,24 @@
       "parentUuid": "a5df91fc_81c3b07b",
       "revId": "a280995cf6eb68cf7f4ac85adac0043c0338ddc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6259f61c_68385242",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-10-11T01:06:52Z",
+      "side": 1,
+      "message": "hmm ok, so you want to decouple the existence of a project from the existence of a section, that makes sense.",
+      "parentUuid": "4dcf2a28_fd5ddb3b",
+      "revId": "a280995cf6eb68cf7f4ac85adac0043c0338ddc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
