@@ -763,6 +763,10 @@ type WithProtoIndirectSlice struct {
 	Inner []WithProtoDefault
 }
 
+type WithAnonymousProto struct {
+	*testprotos.Msg
+}
+
 func (*WithProtoDefault) embedsProtos()       {}
 func (*WithProtoCompress) embedsProtos()      {}
 func (*WithProtoLegacy) embedsProtos()        {}
@@ -770,6 +774,7 @@ func (*WithProtoOmitted) embedsProtos()       {}
 func (*WithProtoMeta) embedsProtos()          {}
 func (*WithProtoIndirect) embedsProtos()      {}
 func (*WithProtoIndirectSlice) embedsProtos() {}
+func (*WithAnonymousProto) embedsProtos()     {}
 
 type testCase struct {
 	desc       string
@@ -1958,6 +1963,11 @@ var testCases = []testCase{
 		}},
 	},
 	{
+		desc:   "protos: embedding anonymous proto is not allowed",
+		src:    &WithAnonymousProto{&testprotos.Msg{Str: "xyz"}},
+		plsErr: `non-struct embedded field: "Msg"`,
+	},
+	{
 		desc: "resets structs before loading",
 		src: &N0{
 			X0: X0{S: "one", I: 2},
@@ -2123,6 +2133,7 @@ func TestRoundTrip(t *testing.T) {
 							So(err, ShouldErrLike, tc.plsLoadErr)
 							return
 						}
+						So(err, ShouldBeNil)
 					}
 				}
 

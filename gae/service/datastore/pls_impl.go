@@ -610,8 +610,11 @@ func getStructCodecLocked(t reflect.Type) (c *structCodec) {
 		f := t.Field(i)
 		ft := f.Type
 
-		name := f.Tag.Get("gae")
-		if t := string(f.Tag); name == "" && strings.Contains(t, `gae:`) && !strings.Contains(t, `gae:"`) {
+		exported := f.PkgPath == "" // true for UpperCasePublicFields
+		st.canSet = exported
+
+		tag := f.Tag.Get("gae")
+		if t := string(f.Tag); tag == "" && strings.Contains(t, `gae:`) && !strings.Contains(t, `gae:"`) {
 			// Catch typos like
 			//   struct { F int `gae:f,noindex` }
 			// which should be
@@ -619,30 +622,33 @@ func getStructCodecLocked(t reflect.Type) (c *structCodec) {
 			c.problem = me("struct tag is invalid: %q (did you mean `gae:\"...\"`?)", f.Tag)
 			return
 		}
-		opts := ""
-		if i := strings.Index(name, ","); i != -1 {
-			name, opts = name[:i], name[i+1:]
-		}
-		st.canSet = f.PkgPath == "" // blank == exported
+
+		opts := "" // statements like "noindex"
+		st.name, opts, _ = strings.Cut(tag, ",")
+
+		// The field tagged as "extra" is special, it must be a PropertyMap. It is
+		// representing a bunch of pre-serialized properties and thus it doesn't
+		// need its own codec.
 		if opts == "extra" {
 			if _, ok := c.bySpecial["extra"]; ok {
 				c.problem = me("struct has multiple fields tagged as 'extra'")
 				return
 			}
-			if name != "" && name != "-" {
-				c.problem = me("struct 'extra' field has invalid name %s, expecing `` or `-`", name)
+			if st.name != "" && st.name != "-" {
+				c.problem = me("struct 'extra' field has invalid name %s, expecting `` or `-`", st.name)
 				return
 			}
 			if ft != typeOfPropertyMap {
-				c.problem = me("struct 'extra' field has invalid type %s, expecing PropertyMap", ft)
+				c.problem = me("struct 'extra' field has invalid type %s, expecting PropertyMap", ft)
 				return
 			}
 			st.isExtra = true
-			st.name = name
 			c.bySpecial["extra"] = i
 			continue
 		}
 
+		// Detect strategy of how to convert this field into a property. It will be
+		// refined later based on more thorough reflection over `ft`.
 		switch {
 		case reflect.PtrTo(ft).Implements(typeOfPropertyConverter):
 			st.convertMethod = convertProp
@@ -666,118 +672,140 @@ func getStructCodecLocked(t reflect.Type) (c *structCodec) {
 			st.convertMethod = convertDefault
 		}
 
-		switch {
-		case name == "":
+		// Default the property name to the struct field name. Note that we still
+		// may end up with an empty name in case this struct embeds a field. Such
+		// fields are `f.Anonymous == true` and this case is handled later, when
+		// recusing into substructs.
+		if st.name == "" {
 			if !f.Anonymous {
-				name = f.Name
+				st.name = f.Name
 			}
-		case name[0] == '$':
-			name = name[1:]
-			if _, ok := c.byMeta[name]; ok {
-				c.problem = me("meta field %q set multiple times", "$"+name)
+		}
+
+		// Deal with meta fields. They are not serialized into properties.
+		if strings.HasPrefix(st.name, "$") {
+			metaName := st.name[1:]
+			if _, ok := c.byMeta[metaName]; ok {
+				c.problem = me("meta field %q set multiple times", st.name)
 				return
 			}
-			c.byMeta[name] = i
+			c.byMeta[metaName] = i
+			// If this is some elementary type, parse the default value.
 			if st.convertMethod == convertDefault {
 				mv, err := convertMeta(opts, ft)
 				if err != nil {
-					c.problem = me("meta field %q has bad type: %s", "$"+name, err)
+					c.problem = me("meta field %q has bad type: %s", st.name, err)
 					return
 				}
 				st.metaVal = mv
 			}
-			fallthrough
-		case name == "-":
-			st.name = "-"
-			continue
-		default:
-			if !validPropertyName(name) {
-				c.problem = me("struct tag has invalid property name: %q", name)
-				return
-			}
+			st.name = "-" // not exported as a property
 		}
-		if !st.canSet {
+
+		// Skip unexported and explicitly omitted fields.
+		if !exported || st.name == "-" {
 			st.name = "-"
 			continue
 		}
 
-		substructType := reflect.Type(nil)
+		// This must be a valid property name by now.
+		if st.name != "" && !validPropertyName(st.name) {
+			c.problem = me("struct tag has invalid property name: %q", st.name)
+			return
+		}
+
+		// Recognize index opt-out. Note this applies only to elementary properties.
+		if opts == "noindex" {
+			st.idxSetting = NoIndex
+		}
+
+		// If using a built-in converted, get a codec for fields that are structs or
+		// slices of structs. Non built-in converters may deal with structs very
+		// differently (e.g. convertProto serializes them as big blobs instead of
+		// recursing).
+		var sub *structCodec
 		if st.convertMethod == convertDefault {
 			switch ft.Kind() {
 			case reflect.Struct:
 				if ft != typeOfTime && ft != typeOfGeoPoint {
-					substructType = ft
+					sub = getStructCodecLocked(ft)
 				}
 			case reflect.Slice:
 				if reflect.PtrTo(ft.Elem()).Implements(typeOfPropertyConverter) {
 					st.convertMethod = convertProp
 				} else if ft.Elem().Kind() == reflect.Struct && ft.Elem() != typeOfTime && ft.Elem() != typeOfGeoPoint {
-					substructType = ft.Elem()
+					sub = getStructCodecLocked(ft.Elem())
 				}
 				st.isSlice = ft.Elem().Kind() != reflect.Uint8
 				c.hasSlice = c.hasSlice || st.isSlice
-
 			case reflect.Interface:
-				c.problem = me("field %q has non-concrete interface type %s",
-					f.Name, ft)
+				c.problem = me("field %q has non-concrete interface type %s", f.Name, ft)
 				return
 			}
 		}
 
-		if substructType != nil {
-			sub := getStructCodecLocked(substructType)
-			if sub.problem != nil {
-				if sub.problem == errRecursiveStruct {
-					c.problem = me("field %q is recursively defined", f.Name)
-				} else {
-					c.problem = me("field %q has problem: %s", f.Name, sub.problem)
-				}
+		// Finish dealing with the nested struct.
+		if sub != nil {
+			// Check the nested field can be flattened correctly.
+			switch {
+			case sub.problem == errRecursiveStruct:
+				c.problem = me("field %q is recursively defined", f.Name)
+				return
+			case sub.problem != nil:
+				c.problem = me("field %q has problem: %s", f.Name, sub.problem)
+				return
+			case st.isSlice && sub.hasSlice:
+				c.problem = me("flattening nested structs leads to a slice of slices: field %q", f.Name)
 				return
 			}
-			st.substructCodec = sub
-			if st.isSlice && sub.hasSlice {
-				c.problem = me(
-					"flattening nested structs leads to a slice of slices: field %q",
-					f.Name)
-				return
-			}
+			// Flatten the struct-valued field.
 			c.hasSlice = c.hasSlice || sub.hasSlice
-			if name != "" {
-				name += "."
+			st.substructCodec = sub
+			// Here st.name is empty if `f` is embedded into the parent struct. Its
+			// fields will end up nested directly under `f`.
+			if st.name != "" {
+				st.name += "."
 			}
 			for relName := range sub.byName {
-				absName := name + relName
+				absName := st.name + relName
 				if _, ok := c.byName[absName]; ok {
 					c.problem = me("struct tag has repeated property name: %q", absName)
 					return
 				}
 				c.byName[absName] = i
 			}
-		} else {
-			if st.convertMethod == convertDefault { // check the underlying static type of the field
-				t := ft
-				if st.isSlice {
-					t = t.Elem()
-				}
-				v := UpconvertUnderlyingType(reflect.New(t).Elem().Interface())
-				if _, err := PropertyTypeOf(v, false); err != nil {
-					c.problem = me("field %q has invalid type: %s", name, ft)
-					return
-				}
-			}
+			// We are done with this field.
+			continue
+		}
 
-			if _, ok := c.byName[name]; ok {
-				c.problem = me("struct tag has repeated property name: %q", name)
+		// This field will be represented by a single property. It must have a name.
+		if st.name == "" {
+			c.problem = me("non-struct embedded field: %q", f.Name)
+			return
+		}
+
+		// This is a scalar or a slice of scalars. Check the underlying static type.
+		// This is just a type assertion, we don't store the resolved type anywhere.
+		if st.convertMethod == convertDefault {
+			t := ft
+			if st.isSlice {
+				t = t.Elem()
+			}
+			v := UpconvertUnderlyingType(reflect.New(t).Elem().Interface())
+			if _, err := PropertyTypeOf(v, false); err != nil {
+				c.problem = me("field %q has invalid type: %s", st.name, ft)
 				return
 			}
-			c.byName[name] = i
 		}
-		st.name = name
 
-		if opts == "noindex" {
-			st.idxSetting = NoIndex
+		// We are done with this field.
+		if _, ok := c.byName[st.name]; ok {
+			c.problem = me("struct tag has repeated property name: %q", st.name)
+			return
 		}
+		c.byName[st.name] = i
 	}
+
 	if c.problem == errRecursiveStruct {
 		c.problem = nil
 	}
