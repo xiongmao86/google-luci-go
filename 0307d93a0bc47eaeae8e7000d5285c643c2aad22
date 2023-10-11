@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8218292e_78622652",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-11T03:44:53Z",
+      "side": 1,
+      "message": "PTAL\n\nThis is in preparation for adding another converted kind.",
+      "revId": "0307d93a0bc47eaeae8e7000d5285c643c2aad22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a5c718_5942f5a2",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-11T03:44:53Z",
+      "side": 1,
+      "message": "this was very non-obvious, at least to me",
+      "range": {
+        "startLine": 675,
+        "startChar": 57,
+        "endLine": 678,
+        "endChar": 30
+      },
+      "revId": "0307d93a0bc47eaeae8e7000d5285c643c2aad22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad18ed6_cd0bceb3",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-11T03:44:53Z",
+      "side": 1,
+      "message": "this check was missing, which was resulting in properties with empty names",
+      "range": {
+        "startLine": 782,
+        "startChar": 2,
+        "endLine": 785,
+        "endChar": 3
+      },
+      "revId": "0307d93a0bc47eaeae8e7000d5285c643c2aad22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

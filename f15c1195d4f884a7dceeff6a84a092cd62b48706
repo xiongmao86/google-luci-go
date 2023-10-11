@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbf1c70_c80a7aab",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-11T03:44:53Z",
+      "side": 0,
+      "message": "this is pure evil\n\nI keep forgetting that \n\n```\nswitch {\n  case cond1:\n    \u003cblock1\u003e\n    fallthrough\n  case cond2:\n    \u003cblock2\u003e\n}\n```\n\nis executed as:\n\n```\nif cond1 {\n  \u003cblock1\u003e\n  \u003cblock2\u003e\n} else if cond2 {\n  \u003cblock2\u003e\n}\n```\n\nI expected it to execute as \n\n```\nif cond1 {\n  \u003cblock1\u003e\n} \nif cond2 {\n  \u003cblock2\u003e\n}\n```\n\nSpent 2h debugging why meta properties are mysteriously serialized with the normal ones.",
+      "range": {
+        "startLine": 689,
+        "startChar": 3,
+        "endLine": 689,
+        "endChar": 14
+      },
+      "revId": "f15c1195d4f884a7dceeff6a84a092cd62b48706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
