@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53265286_851075cf",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-12T17:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3255886_9242a05a",
+      "revId": "a961bb05a1a1345c69bfceed463e3cab05999e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0f7eeb_95638d23",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-10-11T20:27:02Z",
       "side": 1,
       "message": "Maybe\n\nif errs.First() !\u003d nil {\n  logging.Errorf(ctx, errs.AsError())\n}",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 3
+      },
+      "revId": "a961bb05a1a1345c69bfceed463e3cab05999e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8f4ebb_4c2ff544",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-12T17:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c0f7eeb_95638d23",
       "range": {
         "startLine": 243,
         "startChar": 1,
