@@ -16,6 +16,24 @@
       "message": "Could you add a time range as well?\n\nThat table is partitioned by create_time",
       "revId": "612b21a141acb4837726cc57395484268449da18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a0a3a8_92a8e233",
+        "filename": "buildbucket/scripts/fix_affected_build_ids.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-12T18:26:41Z",
+      "side": 1,
+      "message": "Done. And added an upper bound per conversation in chat.",
+      "parentUuid": "3b4fa3e9_174db685",
+      "revId": "612b21a141acb4837726cc57395484268449da18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
