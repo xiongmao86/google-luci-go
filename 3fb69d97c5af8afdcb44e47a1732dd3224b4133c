@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c85aada_5316b26c",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/constants.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-12T23:19:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa67edef_7ef57e20",
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50d811bd_0967d2db",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-10T06:07:17Z",
       "side": 1,
       "message": "instead of extracting this to a constant, why not extract the whole table to a `TestAnalysesTable` component?",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e165bd_fdf141e7",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_test_analysis_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-12T23:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d811bd_0967d2db",
       "range": {
         "startLine": 93,
         "startChar": 15,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "373d7b90_1563526b",
+        "filename": "milo/ui/src/bisection/pages/test_analyses_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-12T23:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acd2df8_da5f98cc",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 59
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c4cd318_168e9f7d",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-10-10T06:07:17Z",
       "side": 1,
       "message": "nit: move out of the component.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 4
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d1c84d_f1b99c23",
+        "filename": "milo/ui/src/bisection/pages/test_analyses_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-12T23:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4cd318_168e9f7d",
       "range": {
         "startLine": 29,
         "startChar": 2,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "385055e0_ce886b1b",
+        "filename": "milo/ui/src/bisection/pages/test_analyses_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-12T23:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383f9166_f9e010a0",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 69
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abf1b887_414a6c18",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2388e720_bf8740ec",
+        "filename": "milo/ui/src/bisection/pages/test_analyses_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-12T23:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abf1b887_414a6c18",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ab0c70c_89ccbc25",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-10-10T06:07:17Z",
       "side": 1,
       "message": "should this be a function call?",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "3fb69d97c5af8afdcb44e47a1732dd3224b4133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770ce7d7_6e6810c9",
+        "filename": "milo/ui/src/bisection/pages/test_analyses_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-12T23:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab0c70c_89ccbc25",
       "range": {
         "startLine": 73,
         "startChar": 18,
