@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6e3540_644e8c59",
+        "filename": "milo/frontend/ui/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-12T02:18:33Z",
+      "side": 1,
+      "message": "Nits: Perhaps \"Aug 24, 2023 (timezone)\"?",
+      "range": {
+        "startLine": 137,
+        "startChar": 38,
+        "endLine": 137,
+        "endChar": 48
+      },
+      "revId": "3223f8d3682c85049b85575e6e18956bf4108410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
