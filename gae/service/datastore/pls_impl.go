@@ -51,9 +51,9 @@ type structTag struct {
 	substructCodec *structCodec
 	convertMethod  convertMethod
 
-	metaVal any
-	isExtra bool
-	canSet  bool
+	metaVal  any
+	isExtra  bool
+	exported bool
 
 	protoOption   protoOption
 	lspCompressed bool
@@ -94,7 +94,7 @@ func (p *structPLS) Load(propMap PropertyMap) error {
 	if i, ok := p.c.bySpecial["extra"]; ok {
 		useExtra = true
 		f := p.c.byIndex[i]
-		if f.canSet {
+		if f.exported {
 			extra = p.o.Field(i).Addr().Interface().(*PropertyMap)
 		}
 	}
@@ -141,7 +141,7 @@ func (p *structPLS) resetBeforeLoad() {
 		for fieldIndex, tag := range codec.byIndex {
 			field := structValue.Field(fieldIndex)
 			switch {
-			case !tag.canSet || tag.name == "-":
+			case !tag.exported || tag.name == "-":
 				// Either not exported field of a struct,
 				// or not exported to Datastore (e.g. `gae:"-"`),
 				// or special $id or $parent, whose codec's tag.name is also "-".
@@ -507,40 +507,45 @@ func (p *structPLS) GetMeta(key string) (any, bool) {
 func (p *structPLS) getMetaFor(idx int) (any, bool) {
 	st := p.c.byIndex[idx]
 	val := st.metaVal
-	if st.canSet {
-		f := p.o.Field(idx)
-		switch st.convertMethod {
-		case convertProp:
-			prop, err := f.Addr().Interface().(PropertyConverter).ToProperty()
-			if err != nil {
-				return nil, false
-			}
-			return prop.Value(), true
-		case convertProto:
-			if f.IsNil() {
-				return nil, false
-			}
-			prop, err := protoToProperty(f.Interface().(proto.Message), st.protoOption)
-			if err != nil {
-				return nil, false
-			}
-			return prop.Value(), true
-		}
+	if !st.exported {
+		return val, true
+	}
 
-		if !reflect.DeepEqual(reflect.Zero(f.Type()).Interface(), f.Interface()) {
-			val = f.Interface()
-			if bf, ok := val.(Toggle); ok {
-				val = bf == On // true if On, otherwise false
-			} else {
-				val = UpconvertUnderlyingType(val)
-			}
+	f := p.o.Field(idx)
+	switch st.convertMethod {
+	case convertDefault:
+		// Carry on.
+	case convertProp:
+		prop, err := f.Addr().Interface().(PropertyConverter).ToProperty()
+		if err != nil {
+			return nil, false
+		}
+		return prop.Value(), true
+	case convertProto:
+		if f.IsNil() {
+			return nil, false
+		}
+		prop, err := protoToProperty(f.Interface().(proto.Message), st.protoOption)
+		if err != nil {
+			return nil, false
+		}
+		return prop.Value(), true
+	default:
+		panic(fmt.Errorf("impossible convertMethod: %d", st.convertMethod))
+	}
+
+	if !reflect.DeepEqual(reflect.Zero(f.Type()).Interface(), f.Interface()) {
+		val = f.Interface()
+		if bf, ok := val.(Toggle); ok {
+			val = bf == On // true if On, otherwise false
+		} else {
+			val = UpconvertUnderlyingType(val)
 		}
 	}
 	return val, true
 }
 
 func (p *structPLS) GetAllMeta() PropertyMap {
-	needKind := true
 	ret := make(PropertyMap, len(p.c.byMeta)+1)
 	for k, idx := range p.c.byMeta {
 		if val, ok := p.getMetaFor(idx); ok {
@@ -551,10 +556,8 @@ func (p *structPLS) GetAllMeta() PropertyMap {
 			ret["$"+k] = p
 		}
 	}
-	if needKind {
-		if _, ok := p.c.byMeta["kind"]; !ok {
-			ret["$kind"] = MkPropertyNI(p.getDefaultKind())
-		}
+	if _, ok := p.c.byMeta["kind"]; !ok {
+		ret["$kind"] = MkPropertyNI(p.getDefaultKind())
 	}
 	return ret
 }
@@ -565,10 +568,13 @@ func (p *structPLS) SetMeta(key string, val any) bool {
 		return false
 	}
 	st := p.c.byIndex[idx]
-	if !st.canSet {
+	if !st.exported {
 		return false
 	}
+
 	switch st.convertMethod {
+	case convertDefault:
+		// Carry on.
 	case convertProp:
 		err := p.o.Field(idx).Addr().Interface().(PropertyConverter).FromProperty(
 			MkPropertyNI(val))
@@ -576,6 +582,8 @@ func (p *structPLS) SetMeta(key string, val any) bool {
 	case convertProto:
 		err := protoFromProperty(p.o.Field(idx), MkPropertyNI(val), st.protoOption)
 		return err == nil
+	default:
+		panic(fmt.Errorf("impossible convertMethod: %d", st.convertMethod))
 	}
 
 	val = UpconvertUnderlyingType(val)
@@ -689,8 +697,7 @@ func getStructCodecLocked(t reflect.Type) (c *structCodec) {
 		f := t.Field(i)
 		ft := f.Type
 
-		exported := f.PkgPath == "" // true for UpperCasePublicFields
-		st.canSet = exported
+		st.exported = f.PkgPath == "" // true for UpperCasePublicFields
 
 		tag := f.Tag.Get("gae")
 		if t := string(f.Tag); tag == "" && strings.Contains(t, `gae:`) && !strings.Contains(t, `gae:"`) {
@@ -773,20 +780,30 @@ func getStructCodecLocked(t reflect.Type) (c *structCodec) {
 				return
 			}
 			c.byMeta[metaName] = i
-			// If this is some elementary type, parse the default value.
-			if st.convertMethod == convertDefault {
+			switch st.convertMethod {
+			case convertDefault:
+				// If this is some elementary type, parse the default value. This also
+				// verifies the field has expected type for a meta (e.g. not a slice).
 				mv, err := convertMeta(opts, ft)
 				if err != nil {
 					c.problem = me("meta field %q has bad type: %s", st.name, err)
 					return
 				}
 				st.metaVal = mv
+			case convertProp, convertProto:
+				// This is a singular field that can be serialized into a property. This
+				// is weird, but fine.
+			default:
+				// All other kinds of fields can't be used as meta properties. This is
+				// unnecessary and just adds complexity.
+				c.problem = me("meta field %q is not supported", st.name)
+				return
 			}
 			st.name = "-" // not exported as a property
 		}
 
 		// Skip unexported and explicitly omitted fields.
-		if !exported || st.name == "-" {
+		if !st.exported || st.name == "-" {
 			st.name = "-"
 			continue
 		}
