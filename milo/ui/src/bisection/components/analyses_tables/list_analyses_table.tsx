@@ -25,7 +25,7 @@ import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TablePagination from '@mui/material/TablePagination';
-import TableRow from '@mui/material/TableRow';
+import { TableRow } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 
