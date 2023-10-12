@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55845601_d0680df2",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-12T04:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a04dd2f_f119eac1",
+      "revId": "ef7af4a7257623f1758f9e1a6e11ed34ca73a995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6105adbe_76c2f85e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-12T04:23:25Z",
       "side": 1,
       "message": "nit: I don\u0027t feel strong about this but I think it might be clearer to not making the separate `task` package and just put the old `RegisterTaskClass` function in the `task.go` file.",
+      "revId": "ef7af4a7257623f1758f9e1a6e11ed34ca73a995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88346b9_722f08c6",
+        "filename": "bisection/culpritverification/verify_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-12T04:41:35Z",
+      "side": 1,
+      "message": "I did it to avoid the circular dependencies.\n\ngo.chromium.org/luci/bisection/culpritverification \u003c-\u003e go.chromium.org/luci/bisection/testfailureanalysis/bisection",
+      "parentUuid": "6105adbe_76c2f85e",
       "revId": "ef7af4a7257623f1758f9e1a6e11ed34ca73a995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
