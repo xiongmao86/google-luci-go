@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8468bfd1_a16c2be0",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-12T08:51:25Z",
+      "side": 1,
+      "message": "pre-existing: If we failed to schedule the task here, the suspect will never be verified, leaving the analysis never finish. \nThis rarely happens so maybe just add a TODO here and resolve it later.",
+      "revId": "ba55e239beae9681012477061c063d86d851f53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
