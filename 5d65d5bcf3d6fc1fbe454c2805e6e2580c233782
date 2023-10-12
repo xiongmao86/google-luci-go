@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bc0997_b2a48ec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-12T17:37:24Z",
+      "side": 1,
+      "message": "PTAL \n\nA sample led job with this change in: https://luci-milo-dev.appspot.com/ui/p/chromium/builders/ci.shadow/linux-rel-jammy-dev/3/overview",
+      "revId": "5d65d5bcf3d6fc1fbe454c2805e6e2580c233782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
