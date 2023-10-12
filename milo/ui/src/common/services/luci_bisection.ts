@@ -179,7 +179,7 @@ export interface GitilesCommit {
   project: string;
   id: string;
   ref: string;
-  position?: string;
+  position: number;
 }
 
 export interface RegressionRange {

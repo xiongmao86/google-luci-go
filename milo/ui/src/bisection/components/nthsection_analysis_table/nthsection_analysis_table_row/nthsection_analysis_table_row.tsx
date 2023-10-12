@@ -32,6 +32,7 @@ interface Props {
 const DEFAULT_RERUN_TYPE = 'Nthsection';
 
 export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
+  console.log(rerun)
   const { startTime, endTime, bbid, commit, index, type } = rerun;
 
   const buildLink = linkToBuild(bbid);
@@ -39,7 +40,7 @@ export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
   return (
     <>
       <TableRow data-testid="nthsection_analysis_table_row">
-        <TableCell>{index}</TableCell>
+        <TableCell>{commit.position}</TableCell>
         <TableCell>
           {/* TODO (nqmtuan): Show review title instead */}
           <Link

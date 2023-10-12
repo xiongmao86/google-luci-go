@@ -150,7 +150,7 @@ export const routes: RouteObject[] = [
     lazy: () => import('@/app/pages/test_history_page'),
   },
   {
-    path: 'bisection',
+    path: 'p/:project/bisection',
     lazy: () => import('@/bisection/layouts/base'),
     children: [
       {
