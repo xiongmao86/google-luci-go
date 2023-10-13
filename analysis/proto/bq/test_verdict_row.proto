@@ -147,6 +147,12 @@ message TestVerdictRow {
     // buffer type that maps to the JSON BigQuery type:
     // https://cloud.google.com/bigquery/docs/write-api#data_type_conversions
     string properties = 10 [(bqschema.options).bq_type = "JSON"];
+
+    // Invocation ID is the ID of the invocation that directly contains
+    // the test result.
+    // The name of the test result can be constructed by:
+	  // "invocations/{INVOCATION_ID}/tests/{URL_ESCAPED_TEST_ID}/results/{RESULT_ID}".
+    string invocation_id = 11;
   }
 
   // The test results that are part of the verdict. Usually there is
