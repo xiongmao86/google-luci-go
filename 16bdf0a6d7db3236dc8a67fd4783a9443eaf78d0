@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c481e4_547be4a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-13T01:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "876373b2_24d8e449",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "16bdf0a6d7db3236dc8a67fd4783a9443eaf78d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f71853_a40a283f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-12T23:30:25Z",
       "side": 1,
       "message": "nit: `analyses`?",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "16bdf0a6d7db3236dc8a67fd4783a9443eaf78d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc093d7_8bf576f4",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_test_analysis_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-13T01:11:16Z",
+      "side": 1,
+      "message": "Thanks! Updated.",
+      "parentUuid": "17f71853_a40a283f",
       "range": {
         "startLine": 26,
         "startChar": 42,
