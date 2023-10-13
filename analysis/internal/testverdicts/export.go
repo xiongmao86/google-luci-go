@@ -21,6 +21,7 @@ import (
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
+	"go.chromium.org/luci/analysis/internal/ingestion/resultdb"
 	"go.chromium.org/luci/analysis/internal/perms"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	"go.chromium.org/luci/analysis/pbutil"
@@ -222,6 +223,10 @@ func result(result *rdbpb.TestResult) (*bqpb.TestVerdictRow_TestResult, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "marshal properties").Err()
 	}
+	invID, err := resultdb.InvocationFromTestResultName(result.Name)
+	if err != nil {
+		return nil, errors.Annotate(err, "invocation from test result name").Err()
+	}
 	return &bqpb.TestVerdictRow_TestResult{
 		ResultId:    result.ResultId,
 		Expected:    result.Expected,
@@ -235,6 +240,7 @@ func result(result *rdbpb.TestResult) (*bqpb.TestVerdictRow_TestResult, error) {
 		Tags:          pbutil.StringPairFromResultDB(result.Tags),
 		FailureReason: pbutil.FailureReasonFromResultDB(result.FailureReason),
 		Properties:    propertiesJSON,
+		InvocationId:  invID,
 	}, nil
 }
 
