@@ -800,10 +800,11 @@ func TestScheduleNewRerun(t *testing.T) {
 				BuildNumber: 10,
 				Status:      bbpb.Status_SCHEDULED,
 				GitilesCommit: &bbpb.GitilesCommit{
-					Host:    "chromium.googlesource.com",
-					Project: "chromium/src",
-					Ref:     "refs/heads/main",
-					Id:      "hash",
+					Host:     "chromium.googlesource.com",
+					Project:  "chromium/src",
+					Ref:      "refs/heads/main",
+					Id:       "commit1",
+					Position: uint32(4),
 				},
 				CreateTime: time.Unix(1000, 0),
 			},
@@ -858,6 +859,8 @@ func setupTestAnalysisForTesting(ctx context.Context, numTest int) (*model.TestF
 					},
 				},
 			},
+			StartPosition: 1,
+			EndPosition:   5,
 		})
 		results[i] = model.RerunSingleTestResult{
 			TestFailureKey: datastore.KeyForObj(ctx, tfs[i]),
@@ -934,7 +937,7 @@ func mockBuildBucket(mc *buildbucket.MockedClient) {
 				Host:    "chromium.googlesource.com",
 				Project: "chromium/src",
 				Ref:     "refs/heads/main",
-				Id:      "hash",
+				Id:      "commit1",
 			},
 		},
 	}

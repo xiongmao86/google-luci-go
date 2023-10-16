@@ -155,7 +155,7 @@ func TestRunBisector(t *testing.T) {
 				Host:    "chromium.googlesource.com",
 				Project: "chromium/src",
 				Ref:     "refs/heads/main",
-				Id:      "hash",
+				Id:      "3426",
 			},
 		},
 	}
@@ -175,7 +175,7 @@ func TestRunBisector(t *testing.T) {
 				Host:    "chromium.googlesource.com",
 				Project: "chromium/src",
 				Ref:     "refs/heads/main",
-				Id:      "hash1",
+				Id:      "3425",
 			},
 		},
 	}
@@ -247,6 +247,8 @@ func TestRunBisector(t *testing.T) {
 					},
 				},
 			},
+			StartPosition: 1,
+			EndPosition:   3,
 		})
 		tfa := testutil.CreateTestFailureAnalysis(ctx, &testutil.TestFailureAnalysisCreationOption{
 			ID:              1002,
@@ -338,10 +340,11 @@ func TestRunBisector(t *testing.T) {
 				BuildNumber: 10,
 				CreateTime:  time.Unix(1000, 0),
 				GitilesCommit: &bbpb.GitilesCommit{
-					Host:    "chromium.googlesource.com",
-					Project: "chromium/src",
-					Ref:     "refs/heads/main",
-					Id:      "hash",
+					Host:     "chromium.googlesource.com",
+					Project:  "chromium/src",
+					Ref:      "refs/heads/main",
+					Id:       "3426",
+					Position: uint32(3),
 				},
 				Status: bbpb.Status_SCHEDULED,
 			},
@@ -378,10 +381,11 @@ func TestRunBisector(t *testing.T) {
 				BuildNumber: 11,
 				CreateTime:  time.Unix(1001, 0),
 				GitilesCommit: &bbpb.GitilesCommit{
-					Host:    "chromium.googlesource.com",
-					Project: "chromium/src",
-					Ref:     "refs/heads/main",
-					Id:      "hash1",
+					Host:     "chromium.googlesource.com",
+					Project:  "chromium/src",
+					Ref:      "refs/heads/main",
+					Id:       "3425",
+					Position: uint32(2),
 				},
 				Status: bbpb.Status_SCHEDULED,
 			},
@@ -413,6 +417,8 @@ func TestRunBisector(t *testing.T) {
 					},
 				},
 			},
+			StartPosition: 1,
+			EndPosition:   2,
 		})
 		tfa := testutil.CreateTestFailureAnalysis(ctx, &testutil.TestFailureAnalysisCreationOption{
 			ID:              1003,
