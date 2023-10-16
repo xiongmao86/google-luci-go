@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece7bb87_d073bcda",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-16T23:53:56Z",
+      "side": 1,
+      "message": "Can we implement this comment ^?\n\nAs obtaining all parent invocation fields may be more than what you want to bite off for this CL, maybe define a `ParentInvocationRecord parent \u003d 1;` where `id` is the only field defined for now, i.e.\n\n```\n// ...\nmessage ParentInvocationRecord {\n   // ...\n   string id \u003d 1;\n}\n```\n\n\nThe parent invocation realm is something we will want in future, and it would be nice to be able to group this with invocation ID in the same struct.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "bc2f722f3f2f343aadbe117e9c200e6de0cbeab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
