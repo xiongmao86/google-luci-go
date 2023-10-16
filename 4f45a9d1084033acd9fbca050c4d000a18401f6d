@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7ff379_8e9365ba",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-16T23:05:58Z",
+      "side": 1,
+      "message": "(I know it\u0027s not the style in this file (🙈) but some additional doctstrings would be helpful)",
+      "revId": "4f45a9d1084033acd9fbca050c4d000a18401f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
