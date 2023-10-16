@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/bisection/model"
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/testfailureanalysis/bisection"
+	"go.chromium.org/luci/bisection/util"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
@@ -299,7 +300,7 @@ func testSingleRerunToPb(ctx context.Context, rerun *model.TestSingleRerun, nsa 
 		result.ReportTime = timestamppb.New(rerun.ReportTime)
 	}
 
-	index := findTestRerunIndexInBlameList(rerun, nsa.BlameList)
+	index := util.FindCommitIndexInBlameList(rerun.GitilesCommit, nsa.BlameList)
 	// There is only one case where we cannot find the rerun in blamelist
 	// It is when the rerun is part of the culprit verification and is
 	// the "last pass" revision.
@@ -315,17 +316,6 @@ func testSingleRerunToPb(ctx context.Context, rerun *model.TestSingleRerun, nsa 
 	}
 	result.RerunResult = pbRerunResults
 	return result, nil
-}
-
-// findTestRerunIndexInBlameList find the index of TestSingleRerun in blamelist
-// It returns -1 if it couldn't find.
-func findTestRerunIndexInBlameList(rerun *model.TestSingleRerun, blamelist *pb.BlameList) int {
-	for i, commit := range blamelist.Commits {
-		if commit.Commit == rerun.GitilesCommit.Id {
-			return i
-		}
-	}
-	return -1
 }
 
 func rerunResultsToPb(ctx context.Context, testResults model.RerunTestResults, status pb.RerunStatus) (*pb.RerunTestResults, error) {

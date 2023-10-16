@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/bisection/testfailureanalysis/bisection/analysis"
 	"go.chromium.org/luci/bisection/testfailureanalysis/bisection/chromium"
 	"go.chromium.org/luci/bisection/testfailureanalysis/bisection/projectbisector"
+	"go.chromium.org/luci/bisection/util"
 	"go.chromium.org/luci/bisection/util/changelogutil"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 	"go.chromium.org/luci/bisection/util/loggingutil"
@@ -331,11 +332,11 @@ func TriggerRerunBuildForCommits(ctx context.Context, tfa *model.TestFailureAnal
 			return errors.Annotate(err, "trigger rerun for commit %s", commitHash).Err()
 		}
 		_, err = CreateTestRerunModel(ctx, CreateRerunModelOptions{
-			TestFailureAnalysis:   tfa,
-			NthSectionAnalysisKey: datastore.KeyForObj(ctx, nsa),
-			TestFailures:          tfs,
-			Build:                 build,
-			RerunType:             model.RerunBuildType_NthSection,
+			TestFailureAnalysis:    tfa,
+			TestNthSectionAnalysis: nsa,
+			TestFailures:           tfs,
+			Build:                  build,
+			RerunType:              model.RerunBuildType_NthSection,
 		})
 		if err != nil {
 			return errors.Annotate(err, "create test rerun model for build %d", build.GetId()).Err()
@@ -345,12 +346,12 @@ func TriggerRerunBuildForCommits(ctx context.Context, tfa *model.TestFailureAnal
 }
 
 type CreateRerunModelOptions struct {
-	TestFailureAnalysis   *model.TestFailureAnalysis
-	NthSectionAnalysisKey *datastore.Key
-	SuspectKey            *datastore.Key
-	TestFailures          []*model.TestFailure
-	Build                 *bbpb.Build
-	RerunType             model.RerunBuildType
+	TestFailureAnalysis    *model.TestFailureAnalysis
+	TestNthSectionAnalysis *model.TestNthSectionAnalysis
+	SuspectKey             *datastore.Key
+	TestFailures           []*model.TestFailure
+	Build                  *bbpb.Build
+	RerunType              model.RerunBuildType
 }
 
 func CreateTestRerunModel(ctx context.Context, options CreateRerunModelOptions) (*model.TestSingleRerun, error) {
@@ -366,6 +367,21 @@ func CreateTestRerunModel(ctx context.Context, options CreateRerunModelOptions) 
 		})
 	}
 
+	var commitPosition uint32 = 0
+	var NthSectionAnalysisKey *datastore.Key
+	if options.TestNthSectionAnalysis != nil {
+		index := util.FindCommitIndexInBlameList(build.Input.GitilesCommit, options.TestNthSectionAnalysis.BlameList)
+		if index == -1 {
+			return nil, errors.New(fmt.Sprintf("Cannot find the nthsection rerun in the blamelist. commit id: %s", build.Input.GitilesCommit.Id))
+		}
+		// Compute the commit position for Nthsection analysis reruns.
+		// Index 0 refers to the latest commit in the regression range, with has the commit position same as regression end position.
+		// Index n-1 refers to the earliest commit in the regression range.
+		// We can find the commit position of all commits in between.
+		commitPosition = uint32(int(options.TestFailures[0].RegressionEndPosition) - index)
+		NthSectionAnalysisKey = datastore.KeyForObj(ctx, options.TestNthSectionAnalysis)
+	}
+
 	rerun := &model.TestSingleRerun{
 		ID: build.GetId(),
 		LUCIBuild: model.LUCIBuild{
@@ -379,7 +395,7 @@ func CreateTestRerunModel(ctx context.Context, options CreateRerunModelOptions) 
 				Project:  build.Input.GitilesCommit.Project,
 				Id:       build.Input.GitilesCommit.Id,
 				Ref:      build.Input.GitilesCommit.Ref,
-				Position: build.Input.GitilesCommit.Position,
+				Position: commitPosition,
 			},
 			Status:     build.Status,
 			CreateTime: build.CreateTime.AsTime(),
@@ -388,7 +404,7 @@ func CreateTestRerunModel(ctx context.Context, options CreateRerunModelOptions) 
 		Type:                  options.RerunType,
 		AnalysisKey:           datastore.KeyForObj(ctx, options.TestFailureAnalysis),
 		CulpritKey:            options.SuspectKey,
-		NthSectionAnalysisKey: options.NthSectionAnalysisKey,
+		NthSectionAnalysisKey: NthSectionAnalysisKey,
 		Status:                pb.RerunStatus_RERUN_STATUS_IN_PROGRESS,
 		Dimensions:            dimensions,
 		Priority:              options.TestFailureAnalysis.Priority,

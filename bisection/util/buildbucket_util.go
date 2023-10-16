@@ -58,3 +58,14 @@ func ToDimensionsPB(dimensions []*bbpb.RequestedDimension) *pb.Dimensions {
 	}
 	return &pb.Dimensions{Dimensions: dims}
 }
+
+// FindCommitIndexInBlameList find the index of the gitiles commit in blamelist
+// It returns -1 if it couldn't find.
+func FindCommitIndexInBlameList(gitilesCommit *bbpb.GitilesCommit, blamelist *pb.BlameList) int {
+	for i, commit := range blamelist.Commits {
+		if commit.Commit == gitilesCommit.Id {
+			return i
+		}
+	}
+	return -1
+}
