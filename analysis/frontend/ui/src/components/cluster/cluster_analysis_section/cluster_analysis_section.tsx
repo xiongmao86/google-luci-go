@@ -89,7 +89,7 @@ const ClusterAnalysisSection = () => {
               }
             </TabList>
           </Box>
-          <OverviewTab value='overview'/>
+          <OverviewTab value='overview' policyBasedBugManagementEnabled={true}/>
           <FailuresTab value='recent-failures'/>
           {
             exonerationsAvailable && (
