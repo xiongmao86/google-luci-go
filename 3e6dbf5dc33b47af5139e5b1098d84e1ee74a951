@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea3a8d23_e0754160",
+        "filename": "cv/internal/rpc/v0/get_cl_run_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-16T15:00:47Z",
+      "side": 1,
+      "message": "can we combine this check with the previous one. ie.\n\n```\nswitch gerritInfo :\u003d gerritauth.GetAssertedInfo(ctx); {\ncase gerritInfo \u003d\u003d nil:\n  if err :\u003d checkCanUseAPI(ctx, \"GetCLRunInfo\"); err !\u003d nil {\n    return nil, err\n  }\ncase gerritInfo.Change !\u003d nil:\n  jwtChange :\u003d gerritInfo.Change\n  if jwtChange.Host !\u003d gc.GetHost() || jwtChange.ChangeNumber !\u003d gc.GetChange() {\n    return nil, appstatus.Errorf(codes.InvalidArgument, \"invalid GerritChange %v: expected %s/%d\", gc, jwtChange.Host, jwtChange.ChangeNumber)\n  }\n}\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "3e6dbf5dc33b47af5139e5b1098d84e1ee74a951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
