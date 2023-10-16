@@ -18,7 +18,9 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"mime"
+	"strings"
 
 	"cloud.google.com/go/spanner"
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
@@ -29,13 +31,16 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/resultdb/internal/artifacts"
+	"go.chromium.org/luci/resultdb/internal/config"
+	"go.chromium.org/luci/resultdb/internal/gsutil"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/pbutil"
+	configpb "go.chromium.org/luci/resultdb/proto/config"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/auth/realms"
+	"go.chromium.org/luci/server/span"
 )
 
 // TODO(crbug.com/1177213) - make this configurable.
@@ -299,6 +304,61 @@ func uploadArtifactBlobs(ctx context.Context, rbeIns string, casClient repb.Cont
 	return nil
 }
 
+type bucketPrefixChecker struct {
+	// allowList is the list of buckets and prefixes that are allowed for this realm.
+	// Note that this is null if there is no access allowed at all for this realm.
+	allowList *configpb.RealmGcsAllowList
+}
+
+// isAllowedBucketPrefix returns true if the requested object in bucket is allowed to be accessed by all the given
+// globalRealms. Everything accessed is cached, so this should be fast on average.
+func bucketPrefixCheckerForRealm(ctx context.Context, realm string) (*bucketPrefixChecker, error) {
+	project, subrealm := realms.Split(realm)
+	// This is cached for 1 minute, so no need to re-optimize here.
+	cfg, err := config.Project(ctx, project)
+	if err != nil {
+		if errors.Is(err, config.ErrNotFoundProjectConfig) {
+			return &bucketPrefixChecker{allowList: nil}, nil
+		}
+		return nil, err
+	}
+
+	var allowList *configpb.RealmGcsAllowList
+	for _, list := range cfg.RealmGcsAllowlist {
+		if list.Realm == subrealm {
+			allowList = list
+			break
+		}
+	}
+	return &bucketPrefixChecker{allowList: allowList}, nil
+}
+
+func (c *bucketPrefixChecker) IsAllowed(bucket, object string) bool {
+	if c.allowList == nil {
+		return false
+	}
+	var allowedPrefixes *configpb.GcsBucketPrefixes
+	for _, prefixes := range c.allowList.GcsBucketPrefixes {
+		if prefixes.Bucket == bucket {
+			allowedPrefixes = prefixes
+			break
+		}
+	}
+	if allowedPrefixes == nil {
+		return false
+	}
+
+	for _, prefix := range allowedPrefixes.AllowedPrefixes {
+		if prefix == "*" {
+			return true
+		}
+		if ok := strings.HasPrefix(object, prefix); ok {
+			return true
+		}
+	}
+	return false
+}
+
 // BatchCreateArtifacts implements pb.RecorderServer.
 func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchCreateArtifactsRequest) (*pb.BatchCreateArtifactsResponse, error) {
 	token, err := extractUpdateToken(ctx)
@@ -332,11 +392,23 @@ func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchC
 		return &pb.BatchCreateArtifactsResponse{}, nil
 	}
 
+	var checker *bucketPrefixChecker = nil
 	artsToUpload := make([]*artifactCreationRequest, 0, len(artsToCreate))
 	for _, a := range artsToCreate {
 		// Only upload to RBE CAS the ones that are not in GCS
 		if a.gcsURI == "" {
 			artsToUpload = append(artsToUpload, a)
+		} else {
+			if checker == nil {
+				checker, err = bucketPrefixCheckerForRealm(ctx, realm)
+				if err != nil {
+					return nil, errors.Annotate(err, "cerating bucketPrefixChecker for realm %s", realm).Err()
+				}
+			}
+			bucket, object := gsutil.Split(a.gcsURI)
+			if !checker.IsAllowed(bucket, object) {
+				return nil, errors.New(fmt.Sprintf("the realm %s does not have permission to reference GCS objects in bucket %s, or no prefix matches the path %s", realm, bucket, object))
+			}
 		}
 	}
 

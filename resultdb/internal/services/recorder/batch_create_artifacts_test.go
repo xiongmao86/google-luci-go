@@ -24,22 +24,20 @@ import (
 	"time"
 
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+	. "github.com/smartystreets/goconvey/convey"
 	spb "google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/common/tsmon"
-
 	"go.chromium.org/luci/resultdb/internal/artifacts"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 // fakeRBEClient mocks BatchUpdateBlobs.
@@ -139,6 +137,7 @@ func TestBatchCreateArtifacts(t *testing.T) {
 
 	Convey("TestBatchCreateArtifacts", t, func() {
 		ctx := testutil.SpannerTestContext(t)
+		ctx = testutil.TestProjectConfigContext(ctx, "testproject", "testrealm", "testbucket", "*")
 		token, err := generateInvocationToken(ctx, "inv")
 		So(err, ShouldBeNil)
 		ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(pb.UpdateTokenMetadataKey, token))
@@ -184,6 +183,14 @@ func TestBatchCreateArtifacts(t *testing.T) {
 			return hex.EncodeToString(h[:])
 		}
 
+		Convey("rejects disllowed GCS reference", func() {
+			testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_ACTIVE, nil))
+			appendGcsArtReq("art1", 0, "text/plain", "gs://disallowedbucket/art1")
+
+			_, err := recorder.BatchCreateArtifacts(ctx, bReq)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "disallowedbucket")
+		})
 		Convey("works", func() {
 			testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_ACTIVE, nil))
 			appendArtReq("art1", "c0ntent", "text/plain")
