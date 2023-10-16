@@ -16,6 +16,52 @@
       "message": "PTAL \n\nA sample led job with this change in: https://luci-milo-dev.appspot.com/ui/p/chromium/builders/ci.shadow/linux-rel-jammy-dev/3/overview",
       "revId": "5d65d5bcf3d6fc1fbe454c2805e6e2580c233782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4251c4_526ca317",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-16T15:11:08Z",
+      "side": 1,
+      "message": "can this be removed now?",
+      "range": {
+        "startLine": 791,
+        "startChar": 1,
+        "endLine": 792,
+        "endChar": 66
+      },
+      "revId": "5d65d5bcf3d6fc1fbe454c2805e6e2580c233782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fdfb2c_850a4063",
+        "filename": "luciexe/build/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-10-16T15:11:08Z",
+      "side": 1,
+      "message": "this too? Also is there a recipes CL out that can be linked in the commit message?",
+      "range": {
+        "startLine": 184,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 51
+      },
+      "revId": "5d65d5bcf3d6fc1fbe454c2805e6e2580c233782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
