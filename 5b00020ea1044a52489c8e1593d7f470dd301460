@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaab2ec7_f5a02877",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-16T22:34:36Z",
+      "side": 1,
+      "message": "this seems not really a refactor?",
+      "revId": "5b00020ea1044a52489c8e1593d7f470dd301460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e42149d_d65b9181",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-16T22:34:36Z",
+      "side": 1,
+      "message": "should we include `ft` here?",
+      "range": {
+        "startLine": 720,
+        "startChar": 68,
+        "endLine": 720,
+        "endChar": 75
+      },
+      "revId": "5b00020ea1044a52489c8e1593d7f470dd301460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fc22f5_dde8b18a",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-16T22:34:36Z",
+      "side": 1,
+      "message": "sidenote: actually, this is maybe a correct lint error - if the recursion happens multiple levels down, it will switch to the other case... however I think maybe we should just turn `problem` into a normal chained error, and then `errRecursiveStruct` could be like \u0027recursively defined\u0027",
+      "revId": "5b00020ea1044a52489c8e1593d7f470dd301460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fcd9f0_6ceb3780",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-16T22:34:36Z",
+      "side": 1,
+      "message": "sidenote: this also seems excessively verbose",
+      "range": {
+        "startLine": 756,
+        "startChar": 29,
+        "endLine": 756,
+        "endChar": 40
+      },
+      "revId": "5b00020ea1044a52489c8e1593d7f470dd301460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
