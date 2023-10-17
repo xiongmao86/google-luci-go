@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e61ea04f_6bd01f54",
+        "filename": "analysis/frontend/ui/src/components/sanitized_html/sanitized_html.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-10-17T05:13:57Z",
+      "side": 1,
+      "message": "You can still inject HTML but certain HTML will not be allowed, that is what the trusted types policy does.\nThe sanitization policy removes certain tags such as script and other forms of attack tags.",
+      "parentUuid": "72ed81f1_171724ba",
+      "revId": "e78b985f8224d570851e6bf5cb063e5e31f8617f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b57e5b2_7b83f405",
         "filename": "analysis/frontend/ui/src/components/sanitized_html/sanitized_html.tsx",
         "patchSetId": 2
