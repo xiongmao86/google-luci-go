@@ -17,6 +17,7 @@ package changelogutil
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"go.chromium.org/luci/bisection/internal/gitiles"
@@ -73,4 +74,22 @@ func changelogToCommit(ctx context.Context, cl *model.ChangeLog) *pb.BlameListSi
 		ReviewUrl:   reviewURL,
 		ReviewTitle: reviewTitle,
 	}
+}
+
+// SetCommitPositionInBlamelist sets the position field in BlameListSingleCommits of this blamelist.
+// Commits in the blamelist is ordered in the commit position descending order.
+// Index 0 refers to the latest commit in the regression range, with has the commit position same as regression end position.
+// Index n-1 refers to the earliest commit in the regression range.
+// We can find the commit position of all commits in between.
+func SetCommitPositionInBlamelist(blamelist *pb.BlameList, regressionStartPosition, regressionEndPosition int64) error {
+	if int(regressionEndPosition-regressionStartPosition) != len(blamelist.Commits) {
+		msg := fmt.Sprintf("Number of changelog in the regression range (%d) doesn't match the regression commit position (%d)-(%d)",
+			len(blamelist.Commits), regressionStartPosition, regressionEndPosition)
+		return errors.New(msg)
+	}
+	for i, c := range blamelist.Commits {
+		c.Position = regressionEndPosition - int64(i)
+	}
+	blamelist.LastPassCommit.Position = regressionStartPosition
+	return nil
 }
