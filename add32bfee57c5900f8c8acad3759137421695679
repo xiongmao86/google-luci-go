@@ -256,6 +256,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ef1b46c_e7e6e866",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-17T19:44:59Z",
+      "side": 1,
+      "message": "Could this module use ApplyOps() instead of issuing a Redis command directly?\n\n1. Op{} with `delta\u003d0` is legitimate [1], and the response will contain the current balance [2].\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/op.proto;l\u003d92-100\n[2]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/service.proto;l\u003d80-104?q\u003dApplyOpsResponse\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fserver%2Fquota%2Fquotapb%2F\n\n2. Using the Op() is safer because that\u0027s the API that CV business logic uses. As you can see in the lua script, it is not just MGET-ing. It actually performs other operations. Maybe, MGET will give CV the same result that the ApplyOps() would have return as of now. However, if server/quota changes the LUA script in the future, it\u0027s possible that MGET won\u0027t return the same result as ApplyOps() would have. Here, the goal of this API is to provide the same Quota view with the CV business logic has. It\u0027s safer to use the ApplyOps(), instead of issuing a Redis command directly, assuming that the LUA script would perform the effectively equivalent same Redis ops.\n3. ApplyOps() accepts multiple ops. Hence, this API can simply construct Op{}s for each of the requested accounts and call ApplyOps() with all.",
+      "range": {
+        "startLine": 79,
+        "startChar": 45,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6cffb7e_5fef004b",
         "filename": "server/quota/admin.go",
         "patchSetId": 6
