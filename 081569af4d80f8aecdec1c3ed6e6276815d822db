@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3570d07_b8324455",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-10-17T04:08:26Z",
+      "side": 1,
+      "message": "typoL creating",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
