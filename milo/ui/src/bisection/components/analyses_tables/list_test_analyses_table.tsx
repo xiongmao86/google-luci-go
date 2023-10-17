@@ -127,7 +127,6 @@ export const ListTestAnalysesTable = () => {
       </span>
     );
   }
-
   const nextPageToken = pageTokens.get((page + 1) * pageSize);
   const isLastPage = !nextPageToken;
   return (

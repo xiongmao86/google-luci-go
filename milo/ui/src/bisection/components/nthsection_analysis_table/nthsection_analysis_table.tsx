@@ -127,6 +127,10 @@ export const NthSectionAnalysisRerunsTable = ({ reruns }: RerunProps) => {
   if (!reruns || reruns.length == 0) {
     return <span className="data-placeholder">No reruns found</span>;
   }
+  const commitPositionExistForAll = reruns.reduce(
+    (prev, rerun) => prev && !!rerun.commit.position,
+    true,
+  );
   return (
     <TableContainer
       component={Paper}
@@ -139,7 +143,11 @@ export const NthSectionAnalysisRerunsTable = ({ reruns }: RerunProps) => {
       >
         <TableHead>
           <TableRow>
-            <TableCell>Index</TableCell>
+            {commitPositionExistForAll ? (
+              <TableCell>Commit position</TableCell>
+            ) : (
+              <TableCell>Index</TableCell>
+            )}
             <TableCell>Commit</TableCell>
             <TableCell>Status</TableCell>
             <TableCell>Run</TableCell>
