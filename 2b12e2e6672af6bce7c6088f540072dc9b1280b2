@@ -22,6 +22,30 @@
       },
       "revId": "2b12e2e6672af6bce7c6088f540072dc9b1280b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9967cec1_c0a4c9a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-17T01:02:05Z",
+      "side": 1,
+      "message": "The test I\u0027ve added covers the fix. Without the fix this was incorrectly failing with `non-slice property adding multiple PropertyMap entries` (it happened when deserializing DeeperB.C, since it didn\u0027t realize this property is part of a repeated \"subtree\" of properties, since the immediate parent was not repeated).",
+      "parentUuid": "3c1d4efc_614e0c6c",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 65
+      },
+      "revId": "2b12e2e6672af6bce7c6088f540072dc9b1280b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
