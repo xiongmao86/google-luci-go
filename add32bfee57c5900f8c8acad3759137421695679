@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ebf5aa_4a79a474",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T16:42:23Z",
+      "side": 1,
+      "message": "I see other server admin APIs such as redisconn using the `administrators` group here but I\u0027m not a part of that. Is there a better group that I should be using here or is this fine for now since quota is in the testing phase for CV.",
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
