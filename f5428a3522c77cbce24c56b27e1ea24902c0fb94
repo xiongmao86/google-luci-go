@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f55e812_f6c1c5a4",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "523c109a_18872469",
+      "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f31e991_fe1f0c4c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-17T05:13:57Z",
       "side": 1,
       "message": "```suggestion\n                \u003c/\u003e)\n```",
+      "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfef62cb_d1213f8f",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f31e991_fe1f0c4c",
       "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca1196d_f3d8fb58",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c143323a_4febe0b5",
+      "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8898b0c9_72323d07",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-10-17T05:13:57Z",
       "side": 1,
       "message": "```suggestion\n                \u003c/\u003e)\n```",
+      "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4bd15f_cf67f180",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8898b0c9_72323d07",
       "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8248baef_9e581794",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/problems_section/priority_chip/priority_chip.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68de7e1b_3c57e80b",
+      "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47358574_14403b64",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-10-17T05:13:57Z",
       "side": 1,
       "message": "nit: I would recommend moving the error handling and loading to an early return, we often use the format of including error handling here if we have a common styling that we want to apply or a wrapper component we want to use, but here we are just wrapping them in `\u003c\u003e\u003c/\u003e`",
+      "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9452da_8786814f",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/problems_section/problems_explanation_section/problems_explanation_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47358574_14403b64",
       "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94b29af_0e613672",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/problems_section/problems_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a423bc_a191c935",
+      "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f3e3fe7_72360833",
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f588a8_bdc5ff80",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/problems_section/problems_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3e3fe7_72360833",
+      "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "857ff9a1_f099d2a2",
@@ -150,6 +294,24 @@
       "writtenOn": "2023-10-17T05:13:57Z",
       "side": 1,
       "message": "nit: there is no need for a function here, it might also cause unnecessary rerenders of this component",
+      "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c42d166_34504764",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/problems_section/status_chip/status_chip.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "857ff9a1_f099d2a2",
       "revId": "f5428a3522c77cbce24c56b27e1ea24902c0fb94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

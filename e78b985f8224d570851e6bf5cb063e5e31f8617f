@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a566dce1_0396f2f1",
+        "filename": "analysis/frontend/ui/src/components/sanitized_html/sanitized_html.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e61ea04f_6bd01f54",
+      "revId": "e78b985f8224d570851e6bf5cb063e5e31f8617f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b57e5b2_7b83f405",
@@ -49,6 +67,30 @@
       "writtenOn": "2023-10-17T02:40:01Z",
       "side": 1,
       "message": "note to self: from MILO implementation, delete or reintroduce if trusted types policy set up.",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 66
+      },
+      "revId": "e78b985f8224d570851e6bf5cb063e5e31f8617f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197c7ad1_5a887ba1",
+        "filename": "analysis/frontend/ui/src/components/sanitized_html/sanitized_html.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b57e5b2_7b83f405",
       "range": {
         "startLine": 39,
         "startChar": 32,
