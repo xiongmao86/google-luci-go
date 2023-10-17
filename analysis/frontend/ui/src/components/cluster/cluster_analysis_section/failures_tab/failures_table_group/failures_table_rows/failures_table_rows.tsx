@@ -31,6 +31,7 @@ import DoneIcon from '@mui/icons-material/Done';
 import RampLeftIcon from '@mui/icons-material/RampLeft';
 import CloseIcon from '@mui/icons-material/Close';
 import RemoveIcon from '@mui/icons-material/Remove';
+import HistoryIcon from '@mui/icons-material/History';
 
 import {
   DistinctClusterFailure,
@@ -49,6 +50,7 @@ import {
 } from '@/tools/urlHandling/links';
 
 import CLList from '@/components/cl_list/cl_list';
+import { Box, Tooltip } from '@mui/material';
 
 interface Props {
   project: string;
@@ -83,9 +85,9 @@ const FailuresTableRows = ({
 
   const ungroupedVariants = (failure: DistinctClusterFailure): VariantPair[] => {
     const unselectedVariants = variantGroups
-        .filter((v) => !v.isSelected)
-        .map((v) => v.key);
-    const unselectedVariantPairs: (VariantPair|null)[] =
+      .filter((v) => !v.isSelected)
+      .map((v) => v.key);
+    const unselectedVariantPairs: (VariantPair | null)[] =
       unselectedVariants.map((key) => {
         const value = failure.variant?.def[key];
         if (value !== undefined) {
@@ -100,14 +102,14 @@ const FailuresTableRows = ({
   const presubmitRunIcon = (run: PresubmitRun) => {
     if (run.status == 'PRESUBMIT_RUN_STATUS_SUCCEEDED') {
       if (run.mode == 'FULL_RUN') {
-        return <RampLeftIcon/>;
+        return <RampLeftIcon />;
       } else {
-        return <DoneIcon/>;
+        return <DoneIcon />;
       }
     } else if (run.status == 'PRESUBMIT_RUN_STATUS_FAILED') {
-      return <CloseIcon/>;
+      return <CloseIcon />;
     } else {
-      return <RemoveIcon/>;
+      return <RemoveIcon />;
     }
   };
 
@@ -185,9 +187,9 @@ const FailuresTableRows = ({
             >
               <small data-testid="ungrouped_variants">
                 {ungroupedVariants(group.failure)
-                    .map((v) => v && `${v.key}: ${v.value}`)
-                    .filter((v) => v)
-                    .join(', ')}
+                  .map((v) => v && `${v.key}: ${v.value}`)
+                  .filter((v) => v)
+                  .join(', ')}
               </small>
             </NarrowTableCell>
             <NarrowTableCell
@@ -213,47 +215,40 @@ const FailuresTableRows = ({
               )}
             </NarrowTableCell>
           </>
-          ) : (
+        ) : (
           <NarrowTableCell
             key={group.id}
-            sx={{
-              paddingLeft: `${20 * group.level}px`,
-              width: '60%',
-            }}
             data-testid="failures_table_group_cell"
             colSpan={6}
           >
-            <Grid
-              container
-              justifyContent="start"
-              alignItems="baseline"
-              columnGap={2}
-              flexWrap="nowrap"
-            >
-              <Grid item>
-                <IconButton
-                  aria-label="Expand group"
-                  onClick={() => toggleExpand()}
-                >
-                  {expanded ? <ExpandMoreIcon /> : <ChevronRightIcon />}
-                </IconButton>
-              </Grid>
-              <Grid item sx={{ overflowWrap: 'anywhere' }}>
-                {/** Place test name or variant value in a separate span to allow better testability */}
-                <span>{group.key.value || 'none'}</span>
-                {group.key.type == 'test' ? (
-                <>
-                  &nbsp;-&nbsp;
-                  <Link
-                    sx={{ display: 'inline-flex' }}
-                    aria-label='Test history link'
-                    href={testHistoryLink(project, group.key.value, group.commonVariant)}
-                    target="_blank">
-                      History
-                  </Link>
-                </>) : null}
-              </Grid>
-            </Grid>
+            <div style={{
+              display: "flex",
+              alignItems: "center",
+              flexWrap: "nowrap",
+              width: '100%',
+            }}>
+              <div style={{ flexGrow: 0, width: 20 * group.level }} />
+              <IconButton
+                sx={{ flexGrow: 0 }}
+                aria-label="Expand group"
+                onClick={() => toggleExpand()}
+              >
+                {expanded ? <ExpandMoreIcon /> : <ChevronRightIcon />}
+              </IconButton>
+              {/** Place test name or variant value in a separate span to allow better testability */}
+              <div style={{ flexGrow: 1, cursor: 'pointer', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden', direction: 'rtl', textAlign: 'left' }} onClick={e => { e.preventDefault(); toggleExpand(); }}>{group.key.value || 'none'}</div>
+              <div style={{ flexGrow: 0, minWidth: '40px', textAlign: 'center' }}>
+                {group.key.type == 'test' &&
+                  <Tooltip title={<><b>Test History</b><br/>View all recent results of this test including passes and failures in other clusters. Results are filtered by the selected 'Group By' fields.</>}>
+                    <Link
+                      aria-label='Test history link'
+                      href={testHistoryLink(project, group.key.value, group.commonVariant)}
+                      target="_blank">
+                      <HistoryIcon />
+                    </Link>
+                  </Tooltip>}
+              </div>
+            </div>
           </NarrowTableCell>
         )}
         <NarrowTableCell data-testid="failure_table_group_presubmitrejects">
