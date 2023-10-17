@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "075689a0_c0a2bb2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-17T02:08:37Z",
+      "side": 1,
+      "message": "This is to support bisection for different LUCI project. \nWe want to include \"project\" in the url path, just like the builder page. \nAlso, change /analysis/* to /compile-analysis/* for better clarity.",
+      "parentUuid": "352e7c7c_c5a5c757",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "3ed154880faa1d1d16edf957ff5bd287d847717b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c6afb9f_311179a0",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "297fd77d_57900db2",
+        "filename": "milo/ui/src/bisection/pages/redirection_loader.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-17T02:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6afb9f_311179a0",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "3ed154880faa1d1d16edf957ff5bd287d847717b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0e80dd5_9c9e0c1d",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-16T23:16:50Z",
       "side": 1,
       "message": "do we need this check?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "revId": "3ed154880faa1d1d16edf957ff5bd287d847717b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ef149f_36dcefe7",
+        "filename": "milo/ui/src/bisection/pages/redirection_loader.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-17T02:08:37Z",
+      "side": 1,
+      "message": "you are right. this is not needed.",
+      "parentUuid": "e0e80dd5_9c9e0c1d",
       "range": {
         "startLine": 33,
         "startChar": 2,
