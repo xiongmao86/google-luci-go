@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d969c6fe_634eed11",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T18:29:41Z",
+      "side": 1,
+      "message": "I agree with you, quota should be a per-service thing. The goal here was to spin up a quick API to unblock my CV quota rollout. And I didn\u0027t want to make direct redis calls outside of server/quota.\n\nWould you mind if I added this and a TODO here and follow up with this later? I would rather have quota to GA before over-engineering an API that\u0027s purely for us to validate the rollout.",
+      "parentUuid": "31e634ed_119ac6c2",
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "065ee213_730144ff",
         "filename": "server/quota/admin.go",
         "patchSetId": 6
@@ -49,6 +67,30 @@
       "writtenOn": "2023-10-17T18:13:33Z",
       "side": 1,
       "message": "why is this a warning? Infof sounds more appropriate here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4fc624_79473a24",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T18:29:41Z",
+      "side": 1,
+      "message": "This logic was copied from CV: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/rpc/admin/server.go;l\u003d575-585;drc\u003d56b6acbfc597c4793d737d5a39b286e32e6fa96a\n\nI will update this to info.",
+      "parentUuid": "065ee213_730144ff",
       "range": {
         "startLine": 51,
         "startChar": 10,
@@ -118,6 +160,24 @@
       "writtenOn": "2023-10-17T18:13:33Z",
       "side": 1,
       "message": "I\u0027m not a big fan of this behavior. I think it\u0027s better to fail hard rather than swallow the error. If we do want to allow partial success, the response message should clearly indicate we don\u0027t find an corresponding account for account X. Since this is mostly for debug purpose. I think we can just return invalid argument if we don\u0027t find the corresponding entry for any given account. WDYT?",
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194122f1_f05ac8e1",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T18:29:41Z",
+      "side": 1,
+      "message": "I designed this based on the endpoint\u0027s spec: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/service.proto;l\u003d37;drc\u003ddd37afdbaa0752a32a8f80af733be666d2d9435d\n\nTechincally, `MGET` doesn\u0027t fail but return empty value for the keys that doesn\u0027t exist. Are you suggesting to programmatically fail on those responses or ignore those fields?",
+      "parentUuid": "37017cf2_600361c7",
       "revId": "add32bfee57c5900f8c8acad3759137421695679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
