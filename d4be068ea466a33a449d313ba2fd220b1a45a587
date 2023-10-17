@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8212c8f3_c0c8d070",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-17T01:00:11Z",
+      "side": 1,
+      "message": "Nits: may be \"lastest (first failed)\"",
+      "range": {
+        "startLine": 378,
+        "startChar": 27,
+        "endLine": 378,
+        "endChar": 33
+      },
+      "revId": "d4be068ea466a33a449d313ba2fd220b1a45a587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ccca3e_7f8e9521",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-17T01:00:11Z",
+      "side": 1,
+      "message": "WDYT about adding a commit position field in blamelist?https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/proto/v1/nthsection.proto;l\u003d62\n\nSo when we populate the blamelist, we can actually check if the range makes sense (i.e. the number of commits in between \u003d\u003d the diff in range)?",
+      "revId": "d4be068ea466a33a449d313ba2fd220b1a45a587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
