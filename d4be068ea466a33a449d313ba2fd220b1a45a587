@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77dccd15_d43d2df3",
+        "filename": "bisection/testfailureanalysis/bisection/bisector.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-17T05:04:42Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t notice that it can be interpreted that way. \"Highest-position commit\" (with a hyphen) sounds good to me.",
+      "parentUuid": "7723736c_a18dbd28",
+      "range": {
+        "startLine": 378,
+        "startChar": 27,
+        "endLine": 378,
+        "endChar": 33
+      },
+      "revId": "d4be068ea466a33a449d313ba2fd220b1a45a587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2ccca3e_7f8e9521",
         "filename": "bisection/testfailureanalysis/bisection/bisector.go",
         "patchSetId": 2
