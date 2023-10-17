@@ -96,6 +96,20 @@ func (s *MiloInternalService) QueryConsoleSnapshots(ctx context.Context, req *mi
 	pageSize := int(queryConsoleSnapshotsPageSize.Adjust(req.PageSize))
 
 	isProjectAllowed := make(map[string]bool)
+	checkProjectIsAllowed := func(proj string) (bool, error) {
+		isAllowed, ok := isProjectAllowed[proj]
+		if !ok {
+			var err error
+			isAllowed, err = projectconfig.IsAllowed(ctx, proj)
+			if err != nil {
+				return isAllowed, err
+			}
+			isProjectAllowed[proj] = isAllowed
+		}
+
+		return isAllowed, nil
+	}
+
 	allowedRealms, err := auth.QueryRealms(ctx, bbperms.BuildsList, "", nil)
 	if err != nil {
 		return nil, err
@@ -113,7 +127,26 @@ func (s *MiloInternalService) QueryConsoleSnapshots(ctx context.Context, req *mi
 	consoles := make([]*projectconfigpb.Console, 0, pageSize)
 	var nextCursor datastore.Cursor
 	err = datastore.Run(ctx, q, func(con *projectconfig.Console, getCursor datastore.CursorCB) error {
+		// Resolve external console.
+		if con.Def.ExternalId != "" {
+			// If the user doesn't have access to the original project, skip the
+			// external console.
+			sourceProj := con.ProjectID()
+			if allowed, err := checkProjectIsAllowed(sourceProj); err != nil || !allowed {
+				return err
+			}
+
+			con.Parent = datastore.MakeKey(ctx, "Project", con.Def.ExternalProject)
+			con.ID = con.Def.ExternalId
+			if err = datastore.Get(ctx, con); err != nil {
+				return err
+			}
+		}
+
 		proj := con.ProjectID()
+		if allowed, err := checkProjectIsAllowed(proj); err != nil || !allowed {
+			return err
+		}
 
 		isAllowed, ok := isProjectAllowed[proj]
 		if !ok {
