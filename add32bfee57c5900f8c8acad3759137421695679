@@ -101,6 +101,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33adece8_c5fe006a",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T18:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4fc624_79473a24",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c762ba0e_53ddab0a",
@@ -124,6 +148,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d84a6e1_68a47155",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T18:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c762ba0e_53ddab0a",
+      "range": {
+        "startLine": 59,
+        "startChar": 29,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c10afd1_3f7eae00",
@@ -137,6 +185,30 @@
       "writtenOn": "2023-10-17T18:13:33Z",
       "side": 1,
       "message": "nit:\n```suggestion\n\t\treturn err\n```\n\nReason: https://screenshot.googleplex.com/3FotofgTdBU6Zme",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76095e9d_356e2731",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T18:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c10afd1_3f7eae00",
       "range": {
         "startLine": 60,
         "startChar": 2,
@@ -195,6 +267,30 @@
       "writtenOn": "2023-10-17T18:13:33Z",
       "side": 1,
       "message": "should we also return a grpc status here?",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 7
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60634a29_f59ec007",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T18:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6cffb7e_5fef004b",
       "range": {
         "startLine": 101,
         "startChar": 1,
