@@ -12,16 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import LogoutIcon from '@mui/icons-material/Logout';
-import { IconButton } from '@mui/material';
 import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
-import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import { useLocation } from 'react-router-dom';
 
 import { ANONYMOUS_IDENTITY } from '@/common/api/auth_state';
-import { getLoginUrl, getLogoutUrl } from '@/common/tools/url_utils';
+
+import { LoginButton } from './login_button';
+import { LogoutButton } from './logout_button';
 
 export interface LoginStatusProps {
   readonly identity?: string;
@@ -30,35 +27,15 @@ export interface LoginStatusProps {
 }
 
 export const LoginStatus = ({ identity, email, picture }: LoginStatusProps) => {
-  const location = useLocation();
-
   if (!identity || identity === ANONYMOUS_IDENTITY) {
-    return (
-      <Button
-        variant="text"
-        sx={{ color: 'white' }}
-        href={getLoginUrl(location.pathname + location.search + location.hash)}
-      >
-        Login
-      </Button>
-    );
+    return <LoginButton />;
   }
 
   return (
     <>
       <Typography sx={{ ml: 1 }}>{email}</Typography>
       <Avatar aria-label="avatar" sx={{ mx: 1 }} alt={email} src={picture} />
-      <Tooltip title="Logout">
-        <IconButton
-          aria-label="Logout button"
-          color="inherit"
-          href={getLogoutUrl(
-            location.pathname + location.search + location.hash,
-          )}
-        >
-          <LogoutIcon />
-        </IconButton>
-      </Tooltip>
+      <LogoutButton />
     </>
   );
 };
