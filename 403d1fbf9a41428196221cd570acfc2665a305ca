@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab805fa_a7abab23",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-17T23:02:12Z",
+      "side": 1,
+      "message": "!!! I don\u0027t think we should need such a group... realms permission checks should be entirely sufficient... no?\n\nWill review this CL in depth (hopefully later today)",
+      "revId": "403d1fbf9a41428196221cd570acfc2665a305ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
