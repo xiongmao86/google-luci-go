@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "317d634f_91eb84bd",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-17T00:37:29Z",
+      "side": 1,
+      "message": "It was when I started. Multiple rebases later some future stuff sneaked in. But it is still 90% refactoring. This future stuff helps to justify why the refactoring is happening, so I kept it.",
+      "parentUuid": "eaab2ec7_f5a02877",
+      "revId": "5b00020ea1044a52489c8e1593d7f470dd301460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "556f781c_17ccb810",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeedbf8e_acf80867",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-17T00:37:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "556f781c_17ccb810",
+      "revId": "5b00020ea1044a52489c8e1593d7f470dd301460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e42149d_d65b9181",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-10-16T22:34:36Z",
       "side": 1,
       "message": "should we include `ft` here?",
+      "range": {
+        "startLine": 720,
+        "startChar": 68,
+        "endLine": 720,
+        "endChar": 75
+      },
+      "revId": "5b00020ea1044a52489c8e1593d7f470dd301460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4ed520_307a6754",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-17T00:37:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure it prints nicely. I think just naming the field is good enough, the developer can look at the code to see its type. This is also how it already works for other errors.",
+      "parentUuid": "0e42149d_d65b9181",
       "range": {
         "startLine": 720,
         "startChar": 68,
