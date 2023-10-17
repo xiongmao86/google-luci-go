@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7960827_a2e2d270",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T06:19:08Z",
+      "side": 1,
+      "message": "optional (not this CL): Should we impose some validation on the allowed prefixes (on the config validation side) to ensure the end with a trailing \u0027/\u0027, to prevent path extension attacks?\n\ne.g. grant prefix\ngs://my-bucket/atlas\n\nbut accidentally allows\ngs://my-bucket/atlas-secret",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3570d07_b8324455",
         "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
         "patchSetId": 3
@@ -48,6 +65,23 @@
       "writtenOn": "2023-10-17T04:08:26Z",
       "side": 1,
       "message": "typoL creating",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350c1e8f_12add6dd",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T06:19:08Z",
+      "side": 1,
+      "message": "We may need to enforce GCS URLs specified in the request are in canonical form to mitigate potential directory traversal attacks.",
       "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
