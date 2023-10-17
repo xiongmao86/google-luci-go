@@ -71,6 +71,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a15c740_aff5d30a",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T06:12:06Z",
+      "side": 1,
+      "message": "The threat I am concerned about is a rogue uploader guessing GCS urls it should not have access to and uploading them as artifacts, to then use ResultDB to proxy access to those resources.",
+      "parentUuid": "b80f4c39_a804b3f6",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cdb2b20_eef54857",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T06:12:06Z",
+      "side": 1,
+      "message": "Can we add test case(s) to verify we are protected against path traversal attacks?\nhttps://owasp.org/www-community/attacks/Path_Traversal\n\nE.g.\ngs://some-bucket/some-path-I-have-access-to/../some-path-I-cant-access/\ndoes not work?",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "846b8170_666c7579",
         "filename": "resultdb/internal/services/resultdb/get_artifact.go",
         "patchSetId": 3
