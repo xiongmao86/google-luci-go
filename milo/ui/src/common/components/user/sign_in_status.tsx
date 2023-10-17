@@ -29,7 +29,7 @@ export interface SignInProps {
   readonly picture?: string;
 }
 
-export const SignIn = ({ identity, email, picture }: SignInProps) => {
+export const SignInStatus = ({ identity, email, picture }: SignInProps) => {
   const location = useLocation();
 
   if (!identity || identity === ANONYMOUS_IDENTITY) {

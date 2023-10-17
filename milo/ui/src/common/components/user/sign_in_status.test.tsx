@@ -17,20 +17,20 @@ import { render, screen } from '@testing-library/react';
 import { ANONYMOUS_IDENTITY } from '@/common/api/auth_state';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
-import { SignIn } from './signin';
+import { SignInStatus } from './sign_in_status';
 
-describe('SignIn', () => {
+describe('SignInStatus', () => {
   it('given no identity or anonymouse identity, should display login button', async () => {
     const { rerender } = render(
       <FakeContextProvider>
-        <SignIn />
+        <SignInStatus />
       </FakeContextProvider>,
     );
     expect(screen.getByText('Login')).toBeInTheDocument();
 
     rerender(
       <FakeContextProvider>
-        <SignIn identity={ANONYMOUS_IDENTITY} />
+        <SignInStatus identity={ANONYMOUS_IDENTITY} />
       </FakeContextProvider>,
     );
     expect(screen.getByText('Login')).toBeInTheDocument();
@@ -39,7 +39,7 @@ describe('SignIn', () => {
   it('given an identity, should display email and logout button', async () => {
     render(
       <FakeContextProvider>
-        <SignIn
+        <SignInStatus
           email="googler@google.com"
           identity="id:123456"
           picture="avatar_url"
