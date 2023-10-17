@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f89f464e_1e8dd9a2",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T06:06:15Z",
+      "side": 1,
+      "message": "Can we clarify the Artifact proto docs what the behaviour of the size field is in case of GCS artifacts?\n\nE.g. we prefer clients set it to help the UI, but we will not validate it?",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819ff15e_0b6514d6",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T06:06:15Z",
+      "side": 1,
+      "message": "clar: It looks to me like we are hashing the data field even if a GCS URI is specified on the artifact. Is this correct? It looks erroneous to me.",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3570d07_b8324455",
         "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
         "patchSetId": 3
@@ -14,6 +48,40 @@
       "writtenOn": "2023-10-17T04:08:26Z",
       "side": 1,
       "message": "typoL creating",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b80f4c39_a804b3f6",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T06:06:15Z",
+      "side": 1,
+      "message": "clar: The design of the ACL checks here seems a bit odd to me.\n\nIf I am skylab uploader uploading to a board-model realm, I should be able to put any GCS artifact into this invocation, right?\n\nBut if I am a partner uploader, and I upload to the same board-model realm, I should not be able to refer to any GCS artifact -- only my own buckets?",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846b8170_666c7579",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T06:06:15Z",
+      "side": 1,
+      "message": "optional: capture now at only one point in time to remove smearing of expiry times in the response. Consider moving exp declaration next to `now` or merging `exp` declaration with `now`.",
       "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
