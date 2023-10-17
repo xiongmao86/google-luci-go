@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d976759f_45e97183",
+        "filename": "bisection/testfailureanalysis/bisection/bisector_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-17T05:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "247b7b44_d15f6efc",
+      "range": {
+        "startLine": 233,
+        "startChar": 9,
+        "endLine": 233,
+        "endChar": 16
+      },
+      "revId": "7692dcb47ee79a6f477d7c8e787e9c0e59aec8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3b31581_682ba598",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f65c579_3c5b66a1",
+        "filename": "bisection/util/buildbucket_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-17T05:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b31581_682ba598",
+      "revId": "7692dcb47ee79a6f477d7c8e787e9c0e59aec8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8005ded_d303c80a",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-10-17T05:04:42Z",
       "side": 1,
       "message": "Nits: Maybe \"are ordered by commit position in descending order\"?",
+      "range": {
+        "startLine": 80,
+        "startChar": 28,
+        "endLine": 80,
+        "endChar": 78
+      },
+      "revId": "7692dcb47ee79a6f477d7c8e787e9c0e59aec8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e351e21e_fbe8b1ae",
+        "filename": "bisection/util/changelogutil/changelogutil.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-17T05:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8005ded_d303c80a",
       "range": {
         "startLine": 80,
         "startChar": 28,
