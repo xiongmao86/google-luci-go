@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779a4b2c_b840efa5",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-17T20:19:34Z",
+      "side": 1,
+      "message": "You probably want to return nil response when you return error unless it\u0027s intentional. I\u0027d change it to\n\n```\nif err !\u003d nil {\n return nil, status.Errorf(codes.Internal, \"failed to query accounts: %s\", err)\n}\n  return resp, nil\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "3372a5833b95a999c6c06fc8b7609376cb98a716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

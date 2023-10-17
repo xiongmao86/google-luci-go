@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac66c22b_d80c5a65",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-17T20:19:34Z",
+      "side": 1,
+      "message": "I don\u0027t mind following up with a TODO. But I think we should have a better default group instead of (cv-admin) in the intermediate term. I\u0027d just take 2 min. to create a group (i.e. `quota-admin`) and use that as default. You can change the group name in this CL now while the group is being created.",
+      "parentUuid": "d969c6fe_634eed11",
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "065ee213_730144ff",
         "filename": "server/quota/admin.go",
         "patchSetId": 6
@@ -250,6 +268,24 @@
       "side": 1,
       "message": "I designed this based on the endpoint\u0027s spec: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/service.proto;l\u003d37;drc\u003ddd37afdbaa0752a32a8f80af733be666d2d9435d\n\nTechincally, `MGET` doesn\u0027t fail but return empty value for the keys that doesn\u0027t exist. Are you suggesting to programmatically fail on those responses or ignore those fields?",
       "parentUuid": "37017cf2_600361c7",
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd2ca7e_2fec4d13",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-17T20:19:34Z",
+      "side": 1,
+      "message": "I see. I didn\u0027t check the proto file. If it is clearly documented in the API. I\u0027m totally okay with that.",
+      "parentUuid": "194122f1_f05ac8e1",
       "revId": "add32bfee57c5900f8c8acad3759137421695679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
