@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08eaee3c_437667a2",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T22:19:33Z",
+      "side": 1,
+      "message": "I\u0027ve added a TODO, updated the group name, and created a request for the new admin group: https://crbug.com/1493527",
+      "parentUuid": "ac66c22b_d80c5a65",
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "065ee213_730144ff",
@@ -286,6 +304,24 @@
       "side": 1,
       "message": "I see. I didn\u0027t check the proto file. If it is clearly documented in the API. I\u0027m totally okay with that.",
       "parentUuid": "194122f1_f05ac8e1",
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fc3bd4_73c75a26",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T22:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cd2ca7e_2fec4d13",
       "revId": "add32bfee57c5900f8c8acad3759137421695679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
