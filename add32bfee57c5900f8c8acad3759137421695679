@@ -279,6 +279,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43c4cf6c_eaff7df7",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-17T19:54:50Z",
+      "side": 1,
+      "message": "\u003e Op{} with delta\u003d0 is legitimate 1, and the response will contain the current balance 2.\n\nYes, but ApplyOps would not contain any other metadata about the account[1]. Whereas this implementation includes metadata such as the policy applied[2].\n\n\u003e As you can see in the lua script, it is not just MGET-ing\n\nNot really, the lua script literally runs a `GET` command[3] and does some additional stuff when the account is not present. For this case, we aren\u0027t worried about modifying the store so running `GET` should be enough.\n\nI discussed with @iannucci on reading directly from redis and unmarshalling it. I seems to be accepted way to read the account from redis.\n\nI do agree that `ApplyOps(delta\u003d0)` is good enough to find the balance for a given user but it doesn\u0027t show what policy was applied for this user, when it was last updated, etc. Having all that information for debugging would be very resourceful over simply knowing the balance imo.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/service.proto;l\u003d77-106;drc\u003ddd37afdbaa0752a32a8f80af733be666d2d9435d\n[2] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/account.proto;drc\u003dc3345ef6857f094e9260c94923bf20a8d3492794\n[3] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/internal/lua/account.lua;l\u003d45;drc\u003ddd37afdbaa0752a32a8f80af733be666d2d9435d",
+      "parentUuid": "5ef1b46c_e7e6e866",
+      "range": {
+        "startLine": 79,
+        "startChar": 45,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6cffb7e_5fef004b",
         "filename": "server/quota/admin.go",
         "patchSetId": 6
