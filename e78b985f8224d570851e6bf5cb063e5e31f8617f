@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ed81f1_171724ba",
+        "filename": "analysis/frontend/ui/src/components/sanitized_html/sanitized_html.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T02:40:01Z",
+      "side": 1,
+      "message": "Can you review the sanitisation here and the trusted types setup?\n\nAs far as I can see, there is no trusted types policy set up at all as I had no problems injecting HTML into the page via dangerouslySetInnerHTML.\n\nI also don\u0027t know what sanitisation policy is applied to the HTML and what risk profile this exposes us to. For example, can the injected HTML still include links to other sites?",
+      "revId": "e78b985f8224d570851e6bf5cb063e5e31f8617f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b57e5b2_7b83f405",
+        "filename": "analysis/frontend/ui/src/components/sanitized_html/sanitized_html.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-17T02:40:01Z",
+      "side": 1,
+      "message": "note to self: from MILO implementation, delete or reintroduce if trusted types policy set up.",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 66
+      },
+      "revId": "e78b985f8224d570851e6bf5cb063e5e31f8617f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
