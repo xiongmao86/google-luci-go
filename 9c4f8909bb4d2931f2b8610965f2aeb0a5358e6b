@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53683f8f_038da58c",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-17T02:43:07Z",
+      "side": 1,
+      "message": "Update the bisection layout to stop hard coding project.",
+      "range": {
+        "startLine": 158,
+        "startChar": 24,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "9c4f8909bb4d2931f2b8610965f2aeb0a5358e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
