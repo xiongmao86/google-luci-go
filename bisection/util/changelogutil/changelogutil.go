@@ -17,6 +17,7 @@ package changelogutil
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"go.chromium.org/luci/bisection/internal/gitiles"
@@ -73,4 +74,17 @@ func changelogToCommit(ctx context.Context, cl *model.ChangeLog) *pb.BlameListSi
 		ReviewUrl:   reviewURL,
 		ReviewTitle: reviewTitle,
 	}
+}
+
+func SetCommitPositionInBlamelist(blamelist *pb.BlameList, regressionStartPosition, regressionEndPosition int64) error {
+	if int(regressionEndPosition-regressionStartPosition) != len(blamelist.Commits) {
+		msg := fmt.Sprintf("Number of changelog in the regression range (%d) doesn't match the regression commit position (%d)-(%d)",
+			len(blamelist.Commits), regressionStartPosition, regressionEndPosition)
+		return errors.New(msg)
+	}
+	for i, c := range blamelist.Commits {
+		c.Position = regressionEndPosition - int64(i)
+	}
+	blamelist.LastPassCommit.Position = regressionStartPosition
+	return nil
 }
