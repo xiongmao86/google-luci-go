@@ -16,6 +16,133 @@
       "message": "I see other server admin APIs such as redisconn using the `administrators` group here but I\u0027m not a part of that. Is there a better group that I should be using here or is this fine for now since quota is in the testing phase for CV.",
       "revId": "add32bfee57c5900f8c8acad3759137421695679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e634ed_119ac6c2",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-17T18:13:33Z",
+      "side": 1,
+      "message": "My 2c is this should be a per-service thing. Me being able to see the LUCI CV quota doesn\u0027t mean I should be able see the quota for some other services(e.g. buildbucket). Therefore, I purpose introducing a new field in quotaAdmin struct. The field defines the allowlist group, the value is assigned by passing a cli flag (e.g. `-redis-admin-group service-luci-cv-admins`). If the cli flag is not provided, default to `administrators`. WDYT?",
+      "parentUuid": "d6ebf5aa_4a79a474",
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065ee213_730144ff",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-17T18:13:33Z",
+      "side": 1,
+      "message": "why is this a warning? Infof sounds more appropriate here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c762ba0e_53ddab0a",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-17T18:13:33Z",
+      "side": 1,
+      "message": "```suggestion\n\tif err :\u003d checkAllowed(ctx, \"GetAccounts\"); err !\u003d nil {\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 29,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c10afd1_3f7eae00",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-17T18:13:33Z",
+      "side": 1,
+      "message": "nit:\n```suggestion\n\t\treturn err\n```\n\nReason: https://screenshot.googleplex.com/3FotofgTdBU6Zme",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37017cf2_600361c7",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-17T18:13:33Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of this behavior. I think it\u0027s better to fail hard rather than swallow the error. If we do want to allow partial success, the response message should clearly indicate we don\u0027t find an corresponding account for account X. Since this is mostly for debug purpose. I think we can just return invalid argument if we don\u0027t find the corresponding entry for any given account. WDYT?",
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cffb7e_5fef004b",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-17T18:13:33Z",
+      "side": 1,
+      "message": "should we also return a grpc status here?",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 7
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
