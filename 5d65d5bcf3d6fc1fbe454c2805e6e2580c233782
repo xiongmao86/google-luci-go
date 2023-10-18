@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "701ef66e_d5d26f5a",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-18T00:39:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4251c4_526ca317",
+      "range": {
+        "startLine": 791,
+        "startChar": 1,
+        "endLine": 792,
+        "endChar": 66
+      },
+      "revId": "5d65d5bcf3d6fc1fbe454c2805e6e2580c233782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37fdfb2c_850a4063",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-16T15:11:08Z",
       "side": 1,
       "message": "this too? Also is there a recipes CL out that can be linked in the commit message?",
+      "range": {
+        "startLine": 184,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 51
+      },
+      "revId": "5d65d5bcf3d6fc1fbe454c2805e6e2580c233782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011509f7_8bc7914b",
+        "filename": "luciexe/build/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-18T00:39:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37fdfb2c_850a4063",
       "range": {
         "startLine": 184,
         "startChar": 1,
