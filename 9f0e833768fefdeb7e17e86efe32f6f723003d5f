@@ -16,6 +16,24 @@
       "message": "Do we still need this block?",
       "revId": "9f0e833768fefdeb7e17e86efe32f6f723003d5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcfd31e6_f829467d",
+        "filename": "milo/rpc/query_console_snapshots.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-18T00:23:44Z",
+      "side": 1,
+      "message": "Oops. Removed.",
+      "parentUuid": "f20cc23c_8432c695",
+      "revId": "9f0e833768fefdeb7e17e86efe32f6f723003d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
