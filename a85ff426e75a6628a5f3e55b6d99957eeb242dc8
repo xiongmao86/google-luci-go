@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3022500a_ce772006",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-18T22:26:51Z",
+      "side": 1,
+      "message": "Updated this bit to reflect our conversation re: conditional bindings. For whenever this RPC interface gets implemented 😄",
+      "revId": "a85ff426e75a6628a5f3e55b6d99957eeb242dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081c83b4_2e2e16a9",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-18T22:26:51Z",
+      "side": 1,
+      "message": "(So with this change the RPC interface will be able to set `self\u003d1` correctly for such accounts. It also means that we can scan account keys belonging to a specific user w/ confidence.)",
+      "revId": "a85ff426e75a6628a5f3e55b6d99957eeb242dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
