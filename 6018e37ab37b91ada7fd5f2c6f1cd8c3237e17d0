@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae101a8_77b5d8e8",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-18T00:25:46Z",
+      "side": 1,
+      "message": "Do we have a case where we have commit position for one rerun but not others?\n\n(i.e. I wonder we can just check reruns[0])",
+      "revId": "6018e37ab37b91ada7fd5f2c6f1cd8c3237e17d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
