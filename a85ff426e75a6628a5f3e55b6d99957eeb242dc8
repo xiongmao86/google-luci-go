@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31a7e3b6_75e5fe24",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-18T22:46:25Z",
+      "side": 1,
+      "message": "nice 👍",
+      "parentUuid": "3022500a_ce772006",
+      "revId": "a85ff426e75a6628a5f3e55b6d99957eeb242dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "081c83b4_2e2e16a9",
         "filename": "server/quota/quotapb/ids.proto",
         "patchSetId": 1
