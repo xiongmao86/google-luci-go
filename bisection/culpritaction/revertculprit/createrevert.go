@@ -125,7 +125,7 @@ func generateRevertDescription(ctx context.Context, culpritModel *model.Suspect,
 	if err != nil {
 		return "", err
 	}
-	analysisURL := util.ConstructAnalysisURL(ctx, bbid)
+	analysisURL := util.ConstructCompileAnalysisURL("chromium", bbid)
 	buildURL := util.ConstructBuildURL(ctx, bbid)
 
 	paragraphs = append(paragraphs, fmt.Sprintf("Reason for revert:\n"+
