@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbeb8502_284196e2",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-18T04:32:12Z",
+      "side": 1,
+      "message": "Do you think it worths to display the duration even when the analysis is running (i.e. not ended)?",
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5830f4c4_67956076",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-18T04:32:12Z",
+      "side": 1,
+      "message": "I am curious how \"\u0026\u0026\" got evaluated? Does the DurationBadge only get displayed when `runDuration`!\u003d null, but then it only display the DurationBadge, not runDuration?",
+      "range": {
+        "startLine": 63,
+        "startChar": 21,
+        "endLine": 63,
+        "endChar": 23
+      },
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c91c573_ebd238d7",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-18T04:32:12Z",
+      "side": 1,
+      "message": "In the details page, I think perhaps we also want to display the time (not the duration) when failure starts as well.",
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7808743_0a92fbee",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-18T04:32:12Z",
+      "side": 1,
+      "message": "Perhaps a bug: https://screenshot.googleplex.com/3DGUkC3R55mZj4m seems to display the end time, not the duration",
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e9d092_624239cb",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-18T04:32:12Z",
+      "side": 1,
+      "message": "Should we use DurationBadge here?",
+      "range": {
+        "startLine": 97,
+        "startChar": 16,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
