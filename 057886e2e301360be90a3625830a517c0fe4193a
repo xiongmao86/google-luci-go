@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "934d9988_27b16acd",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-18T05:44:53Z",
+      "side": 1,
+      "message": "Agreed, let\u0027s skip it for now.",
+      "parentUuid": "d6a653ca_1ca06b51",
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5830f4c4_67956076",
@@ -114,6 +132,24 @@
       "side": 1,
       "message": "The failure start hour can be found in the Test Failure table.",
       "parentUuid": "0c91c573_ebd238d7",
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34940ef6_e1335e6a",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-18T05:44:53Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "5dc6ef34_a28d15b9",
       "revId": "057886e2e301360be90a3625830a517c0fe4193a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -250,6 +286,30 @@
       "side": 1,
       "message": "I updated a new version to the DEMO which uses badge here. You can have a look.",
       "parentUuid": "0b2feefe_6114d5fc",
+      "range": {
+        "startLine": 97,
+        "startChar": 16,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7190c7e_f8e330ec",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-18T05:44:53Z",
+      "side": 1,
+      "message": "I think the badge looks better and more consistent. Let\u0027s use it 😄",
+      "parentUuid": "447ffcc0_6b7a9672",
       "range": {
         "startLine": 97,
         "startChar": 16,
