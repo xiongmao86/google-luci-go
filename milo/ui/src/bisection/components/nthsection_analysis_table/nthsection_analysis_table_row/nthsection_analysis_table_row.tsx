@@ -39,7 +39,7 @@ export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
   return (
     <>
       <TableRow data-testid="nthsection_analysis_table_row">
-        <TableCell>{index}</TableCell>
+        <TableCell>{commit.position || index}</TableCell>
         <TableCell>
           {/* TODO (nqmtuan): Show review title instead */}
           <Link
