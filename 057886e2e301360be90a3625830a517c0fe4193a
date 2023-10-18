@@ -171,6 +171,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b124ec4e_db61cd99",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-18T05:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "433131f4_d21120c3",
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71e9d092_624239cb",
@@ -208,6 +226,30 @@
       "side": 1,
       "message": "I don\u0027t mind either way, I just think displaying the raw text make it looks more consistent.",
       "parentUuid": "71e9d092_624239cb",
+      "range": {
+        "startLine": 97,
+        "startChar": 16,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447ffcc0_6b7a9672",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-18T05:35:49Z",
+      "side": 1,
+      "message": "I updated a new version to the DEMO which uses badge here. You can have a look.",
+      "parentUuid": "0b2feefe_6114d5fc",
       "range": {
         "startLine": 97,
         "startChar": 16,
