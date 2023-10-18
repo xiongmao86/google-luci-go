@@ -16,6 +16,24 @@
       "message": "Nits: Perhaps bring this to line 55 where it is near where it is used?",
       "revId": "e51828037937029c578ef8783e054c8213c28231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c130748_a328eb65",
+        "filename": "milo/ui/src/common/components/error_handling/recoverable_error_fallback.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-18T00:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67cc5b2a_888660ff",
+      "revId": "e51828037937029c578ef8783e054c8213c28231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
