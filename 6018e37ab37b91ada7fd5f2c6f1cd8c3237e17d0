@@ -52,6 +52,24 @@
       "parentUuid": "8fcc71c3_518645f5",
       "revId": "6018e37ab37b91ada7fd5f2c6f1cd8c3237e17d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb765d2_316fdb2a",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-18T04:18:43Z",
+      "side": 1,
+      "message": "That make sense thanks. updated. just check the first element and put a comment to explain.",
+      "parentUuid": "4c8eba71_d93472f0",
+      "revId": "6018e37ab37b91ada7fd5f2c6f1cd8c3237e17d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
