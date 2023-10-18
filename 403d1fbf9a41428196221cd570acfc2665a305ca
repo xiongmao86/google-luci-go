@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d54f5e_f075e928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-18T21:53:42Z",
+      "side": 1,
+      "message": "I have the same concern in my other comment that if we are going with this model, the user will have read/write permission across all LUCI services that have server/quota module enabled. However, quota is not a standalone resources but a resources scoped to the service. Maybe, the permission should just be\n\n* cv.quota.accounts.read // allows reading Account\n* cv.quota.accounts.update // allows ApplyOp targeting this account\n* cv.quota.accounts.list // allows enumerating accounts in this realm\n* cv.quota.policy.read // allows reading raw policy configs\n* cv.quota.policy.write // allows writing new policy configs",
+      "parentUuid": "688c6e8c_0fc3abc9",
+      "revId": "403d1fbf9a41428196221cd570acfc2665a305ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab805fa_a7abab23",
