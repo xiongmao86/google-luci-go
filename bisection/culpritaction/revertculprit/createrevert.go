@@ -37,10 +37,18 @@ import (
 //   - the error if one occurred.
 func isCulpritRevertible(ctx context.Context, gerritClient *gerrit.Client,
 	culprit *gerritpb.ChangeInfo, culpritModel *model.Suspect) (bool, string, error) {
-	// TODO(beining@): remove this when create CL support has been added for test failure.
+	// If it is test failure, we only create revert if it belongs to a builder being watched
+	// by sheriffs.
 	if culpritModel.AnalysisType == bisectionpb.AnalysisType_TEST_FAILURE_ANALYSIS {
-		return false, "LUCI Bisection has not yet support create/revert CL for test failure", nil
+		tfa, err := datastoreutil.GetTestFailureAnalysisForSuspect(ctx, culpritModel)
+		if err != nil {
+			return false, "", errors.Annotate(err, "get test failure analysis for suspect").Err()
+		}
+		if len(tfa.SheriffRotations) == 0 {
+			return false, "the builder is not being watched by gardeners", nil
+		}
 	}
+
 	// Check if the culprit's description has disabled autorevert
 	hasFlag, err := gerrit.HasAutoRevertOffFlagSet(ctx, culprit)
 	if err != nil {
@@ -72,7 +80,7 @@ func isCulpritRevertible(ctx context.Context, gerritClient *gerrit.Client,
 	if err != nil {
 		return false, "", errors.Annotate(err, "error fetching configs").Err()
 	}
-	canCreate, reason, err := config.CanCreateRevert(ctx, gerritCfg)
+	canCreate, reason, err := config.CanCreateRevert(ctx, gerritCfg, culpritModel.AnalysisType)
 	if err != nil {
 		return false, "", errors.Annotate(err, "error checking Create Revert configs").Err()
 	}
