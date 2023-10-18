@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8639195_4435813a",
+        "filename": "analysis/internal/bugs/buganizer/request_generation_legacy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-18T05:48:12Z",
+      "side": 1,
+      "message": "(This is a copy of the old request_generation.go file with some items deleted and a few items renamed.)",
+      "revId": "19f56c02337905f4ad580431770f03e81fc3ce63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e34ff6_52f3b160",
+        "filename": "analysis/internal/bugs/monorail/definition_legacy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-18T05:48:12Z",
+      "side": 1,
+      "message": "(This is a copy of the old definition.go file with some items deleted and a few items renamed.)",
+      "revId": "19f56c02337905f4ad580431770f03e81fc3ce63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
