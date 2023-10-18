@@ -25,7 +25,10 @@ import {
   linkToBuilder,
   linkToCommit,
 } from '@/bisection/tools/link_constructors';
-import { getFormattedTimestamp } from '@/bisection/tools/timestamp_formatters';
+import {
+  getFormattedDuration,
+  getFormattedTimestamp,
+} from '@/bisection/tools/timestamp_formatters';
 import { TestAnalysis } from '@/common/services/luci_bisection';
 
 import { nthsectionSuspectRange } from './common';
@@ -46,14 +49,15 @@ interface Props {
 export const TestAnalysisOverview = ({ analysis }: Props) => {
   const builderLink = linkToBuilder(analysis.builder);
   const suspectRange = getSuspectRange(analysis);
+
   return (
     <TableContainer>
       <PlainTable>
         <colgroup>
-          <col style={{ width: '15%' }} />
-          <col style={{ width: '35%' }} />
-          <col style={{ width: '15%' }} />
-          <col style={{ width: '35%' }} />
+          <col style={{ width: '20%' }} />
+          <col style={{ width: '30%' }} />
+          <col style={{ width: '20%' }} />
+          <col style={{ width: '30%' }} />
         </colgroup>
         <TableBody data-testid="analysis_overview_table_body">
           <TableRow>
@@ -85,6 +89,13 @@ export const TestAnalysisOverview = ({ analysis }: Props) => {
             <TableCell variant="head">Status</TableCell>
             <TableCell>
               <AnalysisStatusInfo status={analysis.status}></AnalysisStatusInfo>
+            </TableCell>
+            <TableCell variant="head">Duration since failure start</TableCell>
+            <TableCell>
+              {getFormattedDuration(
+                analysis.testFailures[0].startHour,
+                analysis.endTime,
+              )}
             </TableCell>
           </TableRow>
           <TableRow>
