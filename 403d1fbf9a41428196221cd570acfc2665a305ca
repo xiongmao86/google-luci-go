@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "688c6e8c_0fc3abc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-18T21:02:09Z",
+      "side": 1,
+      "message": "I think we should maybe make the following permissions (http://go/realms-permissions):\n\n  * quota.accounts.read    // allows reading Account\n  * quota.accounts.update  // allows ApplyOp targeting this account\n  * quota.accounts.list    // allows enumerating accounts in this realm\n  * quota.policy.read      // allows reading raw policy configs\n  * quota.policy.write     // allows writing new policy configs\n\nOr something like this?",
+      "revId": "403d1fbf9a41428196221cd570acfc2665a305ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab805fa_a7abab23",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-10-17T23:02:12Z",
       "side": 1,
       "message": "!!! I don\u0027t think we should need such a group... realms permission checks should be entirely sufficient... no?\n\nWill review this CL in depth (hopefully later today)",
+      "revId": "403d1fbf9a41428196221cd570acfc2665a305ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579e544d_f9d7b6ed",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-18T21:02:09Z",
+      "side": 1,
+      "message": "IMO we shouldn\u0027t do this - we should entirely rely on the realms of the policy/accounts in question. We need to define additional permissions in this CL for the various quota interactions which are allowed.",
       "revId": "403d1fbf9a41428196221cd570acfc2665a305ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

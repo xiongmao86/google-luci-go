@@ -375,6 +375,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b405eb2a_39c22726",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-18T21:02:09Z",
+      "side": 1,
+      "message": "Yep, running a raw redis command and directly decoding the values is what I had in mind here. It\u0027s OK because all this implementation is contained within the server/quota library.",
+      "parentUuid": "43c4cf6c_eaff7df7",
+      "range": {
+        "startLine": 79,
+        "startChar": 45,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6cffb7e_5fef004b",
         "filename": "server/quota/admin.go",
         "patchSetId": 6
