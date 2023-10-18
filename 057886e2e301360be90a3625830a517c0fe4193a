@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6a653ca_1ca06b51",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-18T04:47:39Z",
+      "side": 1,
+      "message": "Do you mean the duration from the failure start until the current time? \nI think it can be an interesting thing to look at. But I am not sure how it can be used  to track the effectivenss of bisection, and user barely look at the listing page. Also, switching between (end time - failure start duration) and (current time - failure start duration ) might be confusing. \nSo my take is to not show it when analysis is still running.",
+      "parentUuid": "cbeb8502_284196e2",
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5830f4c4_67956076",
         "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-18T04:32:12Z",
       "side": 1,
       "message": "I am curious how \"\u0026\u0026\" got evaluated? Does the DurationBadge only get displayed when `runDuration`!\u003d null, but then it only display the DurationBadge, not runDuration?",
+      "range": {
+        "startLine": 63,
+        "startChar": 21,
+        "endLine": 63,
+        "endChar": 23
+      },
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9011b1_718289af",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/analysis_table_row/test_analysis_table_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-18T04:47:39Z",
+      "side": 1,
+      "message": "According to https://legacy.reactjs.org/docs/conditional-rendering.html#inline-if-with-logical--operator,\n\u003e if the condition is true, the element right after \u0026\u0026 will appear in the output. If it is false, React will ignore and skip it.",
+      "parentUuid": "5830f4c4_67956076",
       "range": {
         "startLine": 63,
         "startChar": 21,
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5dc6ef34_a28d15b9",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-18T04:47:39Z",
+      "side": 1,
+      "message": "The failure start hour can be found in the Test Failure table.",
+      "parentUuid": "0c91c573_ebd238d7",
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7808743_0a92fbee",
         "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
         "patchSetId": 5
@@ -71,6 +131,24 @@
       "writtenOn": "2023-10-18T04:32:12Z",
       "side": 1,
       "message": "Perhaps a bug: https://screenshot.googleplex.com/3DGUkC3R55mZj4m seems to display the end time, not the duration",
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d181fc8_67917da6",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-18T04:47:39Z",
+      "side": 1,
+      "message": "I think this is not a bug. It\u0027s just because the failure start hour is 00:00 of the day.",
+      "parentUuid": "d7808743_0a92fbee",
       "revId": "057886e2e301360be90a3625830a517c0fe4193a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +166,30 @@
       "writtenOn": "2023-10-18T04:32:12Z",
       "side": 1,
       "message": "Should we use DurationBadge here?",
+      "range": {
+        "startLine": 97,
+        "startChar": 16,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "057886e2e301360be90a3625830a517c0fe4193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2feefe_6114d5fc",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/test_analysis_overview.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-18T04:47:39Z",
+      "side": 1,
+      "message": "I don\u0027t mind either way, I just think displaying the raw text make it looks more consistent.",
+      "parentUuid": "71e9d092_624239cb",
       "range": {
         "startLine": 97,
         "startChar": 16,
