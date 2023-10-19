@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba1190d0_24cc40d1",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-19T20:37:00Z",
+      "side": 1,
+      "message": "\u003e What the endpoint\u0027s spec means is that AccountState{}.account will be unset, which is nil in Go.\n\nMaybe I misunderstood the comment. I will update this to keep nil when account does not exist. @iannucci@chromium.org Correct me if this change is not necessary.",
+      "parentUuid": "ab48f79f_be33c4dc",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 63
+      },
+      "revId": "9a8f2b73db891ae7e8bf9f8d473061511f997aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c751db51_8b5b8ecc",
         "filename": "server/quota/quota.go",
         "patchSetId": 11
