@@ -16,6 +16,24 @@
       "message": "DEMO:https://14386-a1b553b-beining-failurestarttime-dot-luci-milo-dev.appspot.com/ui/p/chromium/bisection/test-analysis",
       "revId": "caf7b7616a325e68f640cb7a913b1ce94668e3b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e526f0_1f3d3d33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-19T00:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3f24120_a1cc5cb7",
+      "revId": "caf7b7616a325e68f640cb7a913b1ce94668e3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
