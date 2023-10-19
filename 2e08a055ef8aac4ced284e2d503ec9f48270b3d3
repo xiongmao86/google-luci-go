@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d9b980_07993625",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-19T04:18:36Z",
+      "side": 1,
+      "message": "Updated. The legacy config field dependency can\u0027t be removed entirely until the recommended priority section is deleted from the UI as some config fields do not have a place in the new schema.",
+      "parentUuid": "63c6e8da_32dd3e3d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "2e08a055ef8aac4ced284e2d503ec9f48270b3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f767c4a3_532dd8f2",
