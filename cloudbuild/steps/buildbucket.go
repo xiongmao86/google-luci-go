@@ -26,7 +26,7 @@ const (
 	DownloadAgentStepID = "download_agent"
 )
 
-func RunStartBuildTaskScript(buildID string) *cloudbuildpb.BuildStep {
+func RunStartBuildTaskScript(buildID, luciProject, secretName, bbHost string) *cloudbuildpb.BuildStep {
 	return &cloudbuildpb.BuildStep{
 		Name: "gcr.io/cloud-builders/gcloud",
 		Id:   "Run_StartBuildTask_Script",
@@ -35,6 +35,9 @@ func RunStartBuildTaskScript(buildID string) *cloudbuildpb.BuildStep {
 		},
 		Env: []string{
 			fmt.Sprintf("BUILDBUCKET_ID=%s", buildID),
+			fmt.Sprintf("BUILDBUCKET_HOST=%s", bbHost),
+			fmt.Sprintf("START_BUILD_TASK_TOKEN_SECRET_NAME=%s", secretName),
+			fmt.Sprintf("LUCI_PROJECT=%s", luciProject),
 		},
 	}
 }
@@ -58,7 +61,6 @@ func RunAgent(agentArgs []string) *cloudbuildpb.BuildStep {
 			agentArgs[idx] = strings.Replace(arg, "${BUILDBUCKET_AGENT_CONTEXT_FILE}", "/workspace/BUILDBUCKET_AGENT_CONTEXT_FILE", 1)
 		}
 	}
-	fmt.Println(agentArgs)
 	return &cloudbuildpb.BuildStep{
 		Name:    "gcr.io/cloud-builders/gcloud",
 		Args:    agentArgs,

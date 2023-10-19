@@ -22,7 +22,6 @@ import (
 	cloudbuild "cloud.google.com/go/cloudbuild/apiv1"
 	"cloud.google.com/go/cloudbuild/apiv1/v2/cloudbuildpb"
 	secretmanager "cloud.google.com/go/secretmanager/apiv1"
-	"cloud.google.com/go/secretmanager/apiv1/secretmanagerpb"
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/auth/identity"
@@ -66,14 +65,15 @@ func validateRunTaskRequest(ctx context.Context, req *bbpb.RunTaskRequest) error
 }
 
 // createCloudBuildFromRequest builds a cloudbuildpb.Build object based on the bbpb.RunTaskRequest.
-func CreateCloudBuildFromRequest(ctx context.Context, req *bbpb.RunTaskRequest) (*cloudbuildpb.Build, error) {
+func CreateCloudBuildFromRequest(ctx context.Context, req *bbpb.RunTaskRequest, secretName string) (*cloudbuildpb.Build, error) {
+	luciProject := strings.Split(req.Realm, ":")[1]
 	buildSteps := []*cloudbuildpb.BuildStep{steps.DownloadDepotToolsStep}
 	cipdSteps := steps.CreateCIPDSteps()
 	for _, step := range cipdSteps {
 		buildSteps = append(buildSteps, step)
 	}
 	buildSteps = append(buildSteps, steps.DownloadAgent(req.Agent))
-	buildSteps = append(buildSteps, steps.RunStartBuildTaskScript(req.BuildId))
+	buildSteps = append(buildSteps, steps.RunStartBuildTaskScript(req.BuildId, luciProject, secretName, req.BuildbucketHost))
 	buildSteps = append(buildSteps, steps.RunCreateBuildbucketAgentContextScript(req.BuildId))
 	buildSteps = append(buildSteps, steps.RunAgent(req.AgentArgs))
 	buildSteps = append(buildSteps, steps.SendUpdatePubsubScript(req.BuildId))
@@ -117,31 +117,14 @@ func (*TaskBackend) RunTask(ctx context.Context, req *bbpb.RunTaskRequest) (*bbp
 
 	projectID := info.AppID(ctx)
 	// Create a  StartBuildTaskToken secret for this build in Secret Manager
-	createSecretReq := &secretmanagerpb.CreateSecretRequest{
-		Parent:   fmt.Sprintf("projects/%s", projectID),
-		SecretId: fmt.Sprintf("start_build_task_token_%s", req.BuildId),
-		Secret: &secretmanagerpb.Secret{
-			Replication: &secretmanagerpb.Replication{
-				Replication: &secretmanagerpb.Replication_Automatic_{
-					Automatic: &secretmanagerpb.Replication_Automatic{},
-				},
-			},
-		},
-	}
-	createSecretResp, err := secretClient.CreateSecret(ctx, createSecretReq)
+	createSecretResp, err := common.CreateSecret(ctx, secretClient, "start_build_task_token", projectID, req.BuildId)
 	if err != nil || createSecretResp == nil {
 		return nil, appstatus.Errorf(
 			codes.Internal, "failed to create StartBuildTaskToken secret in cloud secret manager: %s", err)
 	}
 
 	// Now actually store the token with the newly created secret
-	addSecretVersionReq := &secretmanagerpb.AddSecretVersionRequest{
-		Parent: createSecretResp.Name,
-		Payload: &secretmanagerpb.SecretPayload{
-			Data: []byte(req.RegisterBackendTaskToken),
-		},
-	}
-	_, err = secretClient.AddSecretVersion(ctx, addSecretVersionReq)
+	err = common.StoreSecretInCloudSecret(ctx, secretClient, createSecretResp.Name, []byte(req.RegisterBackendTaskToken))
 	if err != nil {
 		return nil, appstatus.Errorf(
 			codes.Internal, "failed to store StartBuildTaskToken in cloud secret manager: %s", err)
@@ -155,7 +138,7 @@ func (*TaskBackend) RunTask(ctx context.Context, req *bbpb.RunTaskRequest) (*bbp
 	defer client.Close()
 
 	// Create and run a Build based on the RunTaskRequest.
-	cloudBuild, err := CreateCloudBuildFromRequest(ctx, req)
+	cloudBuild, err := CreateCloudBuildFromRequest(ctx, req, createSecretResp.Name)
 	if err != nil {
 		return nil, appstatus.Errorf(codes.Internal, "failed to format build on from request: %s", err)
 	}
@@ -177,7 +160,7 @@ func (*TaskBackend) RunTask(ctx context.Context, req *bbpb.RunTaskRequest) (*bbp
 				Id:     buildOpMetadata.Build.Id,
 				Target: fmt.Sprintf("cloudbuild://%s", projectID),
 			},
-			Link:     common.GenerateTaskLink(buildOpMetadata),
+			Link:     common.GenerateTaskLink(buildOpMetadata.Build.Id, projectID),
 			UpdateId: clock.GetSystemClock().Now().UnixMicro(),
 			Status:   common.ConvertStatus(buildOpMetadata.Build.Status),
 		},
