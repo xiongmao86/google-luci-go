@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a6ae3c_7152ee18",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-19T02:39:44Z",
+      "side": 1,
+      "message": "I found it weird that we check whether monorail is configured before returning the buganizer route, instead of checking buganizer itself.\n\nUntil I realized that the code below is basically picking one of them when both are configured.\nMaybe it worth adding a line explaining this below e.g. \"When both are configured, pick the most suitable one\"",
+      "range": {
+        "startLine": 1311,
+        "startChar": 4,
+        "endLine": 1311,
+        "endChar": 16
+      },
+      "revId": "9901ac3734a7a86ab9ff96e961fe31e59aebfb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
