@@ -108,9 +108,23 @@ func main() {
 		})
 
 		srv.SetRPCAuthMethods([]auth.Method{
-			// The default method used by majority of clients.
+			// This method is ~deprecated, but is still used by the majority of
+			// clients as of this CL.
+			//
+			// This is because the OAuth2/OpenID split complicates clients because
+			// they need to know when to use OAuth2 vs OpenID. See additional details:
+			// https://pkg.go.dev/go.chromium.org/luci/server/auth#GoogleOAuth2Method
 			&auth.GoogleOAuth2Method{
 				Scopes: []string{"https://www.googleapis.com/auth/userinfo.email"},
+			},
+			// OpenID Connect tokens are the prefered auth method.
+			//
+			&openid.GoogleIDTokenAuthMethod{
+				AudienceCheck: openid.AudienceMatchesHost,
+
+				// This is true because we also allow gerritauth.Method which uses
+				// a JWT, so OpenID needs to allow this to pass down the chain.
+				SkipNonJWT: true,
 			},
 			// For authenticating calls from Gerrit plugins.
 			&gerritauth.Method,
