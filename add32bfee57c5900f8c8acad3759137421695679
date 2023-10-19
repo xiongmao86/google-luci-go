@@ -397,6 +397,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3b187c_1c15940c",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-19T03:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b405eb2a_39c22726",
+      "range": {
+        "startLine": 79,
+        "startChar": 45,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "add32bfee57c5900f8c8acad3759137421695679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6cffb7e_5fef004b",

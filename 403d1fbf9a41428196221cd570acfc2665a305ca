@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4001f94_3af0a8f4",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-19T03:39:45Z",
+      "side": 1,
+      "message": "Discussed on chat and decided to move `GetAccounts(...)` as a library fn for now.",
+      "parentUuid": "aab805fa_a7abab23",
+      "revId": "403d1fbf9a41428196221cd570acfc2665a305ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "579e544d_f9d7b6ed",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-10-18T21:02:09Z",
       "side": 1,
       "message": "IMO we shouldn\u0027t do this - we should entirely rely on the realms of the policy/accounts in question. We need to define additional permissions in this CL for the various quota interactions which are allowed.",
+      "revId": "403d1fbf9a41428196221cd570acfc2665a305ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c50872_ef7d5863",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-19T03:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "579e544d_f9d7b6ed",
       "revId": "403d1fbf9a41428196221cd570acfc2665a305ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
