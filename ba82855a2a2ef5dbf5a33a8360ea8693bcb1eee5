@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58544cb_ea04ad24",
+        "filename": "bisection/culpritaction/revertculprit/createrevert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-19T04:36:14Z",
+      "side": 1,
+      "message": "nits: the builder of the failed test(s) is not being watched by gardeners.",
+      "revId": "ba82855a2a2ef5dbf5a33a8360ea8693bcb1eee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c96a43d_cab5158f",
+        "filename": "bisection/index.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-19T04:36:14Z",
+      "side": 1,
+      "message": "Is adding a new property of the original index going to work?  \n```\n- kind: Suspect\n  properties:\n  - name: analysis_type\n  - name: is_revert_created\n  - name: revert_create_time\n \n```",
+      "revId": "ba82855a2a2ef5dbf5a33a8360ea8693bcb1eee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
