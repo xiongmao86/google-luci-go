@@ -20,7 +20,8 @@ import (
 	"cloud.google.com/go/cloudbuild/apiv1/v2/cloudbuildpb"
 )
 
-func SendUpdatePubsubScript(buildID string) *cloudbuildpb.BuildStep {
+func SendUpdatePubsubScript(buildID, project string) *cloudbuildpb.BuildStep {
+	pubsubTopic := fmt.Sprintf("projects/%s/topics/update-build", project)
 	return &cloudbuildpb.BuildStep{
 		Name: "gcr.io/cloud-builders/wget",
 		Args: []string{
@@ -28,6 +29,7 @@ func SendUpdatePubsubScript(buildID string) *cloudbuildpb.BuildStep {
 		},
 		Env: []string{
 			fmt.Sprintf("BUILDBUCKET_ID=%s", buildID),
+			fmt.Sprintf("UPDATE_PUBSUB_TOPIC=%s", pubsubTopic),
 		},
 	}
 }

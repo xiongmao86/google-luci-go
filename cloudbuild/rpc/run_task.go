@@ -65,7 +65,7 @@ func validateRunTaskRequest(ctx context.Context, req *bbpb.RunTaskRequest) error
 }
 
 // createCloudBuildFromRequest builds a cloudbuildpb.Build object based on the bbpb.RunTaskRequest.
-func CreateCloudBuildFromRequest(ctx context.Context, req *bbpb.RunTaskRequest, secretName string) (*cloudbuildpb.Build, error) {
+func CreateCloudBuildFromRequest(ctx context.Context, req *bbpb.RunTaskRequest, secretName, projectID string) (*cloudbuildpb.Build, error) {
 	luciProject := strings.Split(req.Realm, ":")[1]
 	buildSteps := []*cloudbuildpb.BuildStep{steps.DownloadDepotToolsStep}
 	cipdSteps := steps.CreateCIPDSteps()
@@ -76,7 +76,7 @@ func CreateCloudBuildFromRequest(ctx context.Context, req *bbpb.RunTaskRequest, 
 	buildSteps = append(buildSteps, steps.RunStartBuildTaskScript(req.BuildId, luciProject, secretName, req.BuildbucketHost))
 	buildSteps = append(buildSteps, steps.RunCreateBuildbucketAgentContextScript(req.BuildId))
 	buildSteps = append(buildSteps, steps.RunAgent(req.AgentArgs))
-	buildSteps = append(buildSteps, steps.SendUpdatePubsubScript(req.BuildId))
+	buildSteps = append(buildSteps, steps.SendUpdatePubsubScript(req.BuildId, projectID))
 
 	build := &cloudbuildpb.Build{
 		Source: &cloudbuildpb.Source{
@@ -138,7 +138,7 @@ func (*TaskBackend) RunTask(ctx context.Context, req *bbpb.RunTaskRequest) (*bbp
 	defer client.Close()
 
 	// Create and run a Build based on the RunTaskRequest.
-	cloudBuild, err := CreateCloudBuildFromRequest(ctx, req, createSecretResp.Name)
+	cloudBuild, err := CreateCloudBuildFromRequest(ctx, req, createSecretResp.Name, projectID)
 	if err != nil {
 		return nil, appstatus.Errorf(codes.Internal, "failed to format build on from request: %s", err)
 	}
