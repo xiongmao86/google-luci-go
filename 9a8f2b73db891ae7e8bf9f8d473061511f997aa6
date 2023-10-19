@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5ec867c_217c5bab",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-19T21:12:56Z",
+      "side": 1,
+      "message": "ah. I\u0027m sorry. I misread the code. 😞 `resp.Accounts` is not a slice of `Account{}s`. It\u0027s actually a slice of `AccountState{}s`. Yes, your initial code is right. please revert the change that I suggested.",
+      "parentUuid": "ba1190d0_24cc40d1",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 63
+      },
+      "revId": "9a8f2b73db891ae7e8bf9f8d473061511f997aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c751db51_8b5b8ecc",
         "filename": "server/quota/quota.go",
         "patchSetId": 11
