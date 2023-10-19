@@ -127,5 +127,56 @@ func TestFullFlow(t *testing.T) {
 			})
 		})
 
+		Convey(`GetAccounts`, func() {
+			validAccountID := &quotapb.AccountID{
+				AppId:        "foo",
+				Realm:        "bar",
+				Namespace:    "baz",
+				Name:         "qux",
+				ResourceType: "quux",
+			}
+
+			invalidAccountID := &quotapb.AccountID{
+				AppId:        "foo1",
+				Realm:        "bar1",
+				Namespace:    "baz1",
+				Name:         "qux1",
+				ResourceType: "quux1",
+			}
+
+			// Add test value to retrieve.
+			_, err := quota.ApplyOps(ctx, "", []*quotapb.Op{
+				{
+					AccountId:  validAccountID,
+					RelativeTo: quotapb.Op_ZERO,
+					Delta:      1,
+					Options:    uint32(quotapb.Op_IGNORE_POLICY_BOUNDS),
+				},
+			})
+			So(err, ShouldBeNil)
+
+			request := &quotapb.GetAccountsRequest{
+				Account: []*quotapb.AccountID{validAccountID, invalidAccountID},
+			}
+
+			res, err := quota.GetAccounts(ctx, request)
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, &quotapb.GetAccountsResponse{
+				Accounts: []*quotapb.GetAccountsResponse_AccountState{
+					{
+						Id: validAccountID,
+						Account: &quotapb.Account{
+							Balance:   1,
+							UpdatedTs: timestamppb.New(clock.Now(ctx)),
+						},
+						ProjectedBalance: 1,
+					},
+					{
+						Id: invalidAccountID,
+					},
+				},
+			})
+		})
+
 	})
 }
