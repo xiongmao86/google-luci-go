@@ -127,5 +127,72 @@ func TestFullFlow(t *testing.T) {
 			})
 		})
 
+		Convey(`GetAccounts`, func() {
+			existingAccountID1 := &quotapb.AccountID{
+				AppId:        "foo",
+				Realm:        "bar",
+				Namespace:    "baz",
+				Name:         "qux",
+				ResourceType: "quux",
+			}
+
+			existingAccountID2 := &quotapb.AccountID{
+				AppId:        "foo1",
+				Realm:        "bar1",
+				Namespace:    "baz1",
+				Name:         "qux1",
+				ResourceType: "quux1",
+			}
+
+			nonExistingAccountID := &quotapb.AccountID{
+				AppId:        "foo2",
+				Realm:        "bar2",
+				Namespace:    "baz2",
+				Name:         "qux2",
+				ResourceType: "quux2",
+			}
+
+			// Add test value to retrieve.
+			_, err := quota.ApplyOps(ctx, "", []*quotapb.Op{
+				{
+					AccountId:  existingAccountID1,
+					RelativeTo: quotapb.Op_ZERO,
+					Delta:      1,
+					Options:    uint32(quotapb.Op_IGNORE_POLICY_BOUNDS),
+				},
+				{
+					AccountId:  existingAccountID2,
+					RelativeTo: quotapb.Op_ZERO,
+					Delta:      5,
+					Options:    uint32(quotapb.Op_IGNORE_POLICY_BOUNDS),
+				},
+			})
+			So(err, ShouldBeNil)
+
+			res, err := quota.GetAccounts(ctx, []*quotapb.AccountID{existingAccountID1, nonExistingAccountID, existingAccountID2})
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, &quotapb.GetAccountsResponse{
+				Accounts: []*quotapb.GetAccountsResponse_AccountState{
+					{
+						Id: existingAccountID1,
+						Account: &quotapb.Account{
+							Balance:   1,
+							UpdatedTs: timestamppb.New(clock.Now(ctx)),
+						},
+						ProjectedBalance: 1,
+					},
+					nil,
+					{
+						Id: existingAccountID2,
+						Account: &quotapb.Account{
+							Balance:   5,
+							UpdatedTs: timestamppb.New(clock.Now(ctx)),
+						},
+						ProjectedBalance: 5,
+					},
+				},
+			})
+		})
+
 	})
 }
