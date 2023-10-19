@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cb3a4c_83e7dbe8",
+        "filename": "server/quota/integration_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-19T18:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f707e410_2e01ec07",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 17
+      },
+      "revId": "9a8f2b73db891ae7e8bf9f8d473061511f997aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e056298f_8de53032",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-19T17:42:26Z",
       "side": 1,
       "message": "First of all, the account object for a missing account is not unset. The account object is set with the ID, at least.\n\nThis also gives a readability issue to the callsite. It\u0027s because the callsite will have to understand the meaning of an object with a valid ID, but the rest fields are unset.\n\nI\u0027d recommend setting a nil instead of a pointer to an nearly empty object for a non-existing account.",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 63
+      },
+      "revId": "9a8f2b73db891ae7e8bf9f8d473061511f997aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5604f53_df12188a",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-19T18:38:13Z",
+      "side": 1,
+      "message": "I designed this based on the endpoint\u0027s spec: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/service.proto;l\u003d37;drc\u003ddd37afdbaa0752a32a8f80af733be666d2d9435d\n\n\u003e the account object for a missing account is not unset\n\nThe `Account` object within the response is unset.\n\n\u003e I\u0027d recommend setting a nil instead of a pointer to an nearly empty object for a non-existing\n\nAnd have positional response? I\u0027d rather prefer only returning results for the accounts that exist. As in, if no accounts exist, `len(GetAccountsResponse.Account) \u003d\u003d 0`. I just went with this result given that\u0027s basically the API spec written in service.proto.",
+      "parentUuid": "e056298f_8de53032",
       "range": {
         "startLine": 174,
         "startChar": 9,
