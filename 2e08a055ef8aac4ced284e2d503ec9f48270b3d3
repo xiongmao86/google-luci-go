@@ -69,6 +69,30 @@
       },
       "revId": "2e08a055ef8aac4ced284e2d503ec9f48270b3d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9cc57e_14d1942e",
+        "filename": "analysis/frontend/ui/src/services/project.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-19T04:22:54Z",
+      "side": 1,
+      "message": "Good spot, the field is not needed with the new design. Updated.",
+      "parentUuid": "f767c4a3_532dd8f2",
+      "range": {
+        "startLine": 191,
+        "startChar": 21,
+        "endLine": 191,
+        "endChar": 44
+      },
+      "revId": "2e08a055ef8aac4ced284e2d503ec9f48270b3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
