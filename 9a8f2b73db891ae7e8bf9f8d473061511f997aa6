@@ -16,6 +16,52 @@
       "message": "I\u0027m making a separate CL for CV to add RPC wrappers around this as a CV admin API",
       "revId": "9a8f2b73db891ae7e8bf9f8d473061511f997aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f707e410_2e01ec07",
+        "filename": "server/quota/integration_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-19T17:42:26Z",
+      "side": 1,
+      "message": "I\u0027d call `existing` `nonExisting` instead of `validAccountID` and `invalidAccountID`. I think validity !\u003d existence?",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 17
+      },
+      "revId": "9a8f2b73db891ae7e8bf9f8d473061511f997aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e056298f_8de53032",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-19T17:42:26Z",
+      "side": 1,
+      "message": "First of all, the account object for a missing account is not unset. The account object is set with the ID, at least.\n\nThis also gives a readability issue to the callsite. It\u0027s because the callsite will have to understand the meaning of an object with a valid ID, but the rest fields are unset.\n\nI\u0027d recommend setting a nil instead of a pointer to an nearly empty object for a non-existing account.",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 63
+      },
+      "revId": "9a8f2b73db891ae7e8bf9f8d473061511f997aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
