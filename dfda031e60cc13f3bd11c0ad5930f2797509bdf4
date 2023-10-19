@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee41c26_3af931d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-10-19T22:34:16Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "dfda031e60cc13f3bd11c0ad5930f2797509bdf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd95a157_78b70de1",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-10-19T22:34:16Z",
+      "side": 1,
+      "message": "nit: probably it\u0027s better to also log how many tasks it\u0027s fetching?",
+      "range": {
+        "startLine": 239,
+        "startChar": 30,
+        "endLine": 239,
+        "endChar": 37
+      },
+      "revId": "dfda031e60cc13f3bd11c0ad5930f2797509bdf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf8a006_ca465493",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-10-19T22:34:16Z",
+      "side": 1,
+      "message": "miss `%s`",
+      "range": {
+        "startLine": 239,
+        "startChar": 52,
+        "endLine": 239,
+        "endChar": 53
+      },
+      "revId": "dfda031e60cc13f3bd11c0ad5930f2797509bdf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
