@@ -22,6 +22,30 @@
       },
       "revId": "d2cd8be0d0428b049e8a97209754b7a561172b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001a3f2b_983d298a",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-19T19:44:32Z",
+      "side": 1,
+      "message": "Ah ok, got it... So I think SkipNonJWT still needs to be true then to allow the oauth2 bearer tokens?",
+      "parentUuid": "89c02bf6_a3c8a710",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 128,
+        "endChar": 5
+      },
+      "revId": "d2cd8be0d0428b049e8a97209754b7a561172b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
