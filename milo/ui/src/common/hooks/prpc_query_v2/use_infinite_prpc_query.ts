@@ -103,14 +103,14 @@ export function useInfinitePrpcQuery<
   const queryKey = genPrpcQueryKey(identity, opts);
   return useInfiniteQuery({
     queryKey,
-    queryFn: async ({ pageParam }) => {
+    queryFn: async ({ pageParam = '' }) => {
       const client = new ClientImpl(
         new BinaryPrpcClient({ host, insecure, getAccessToken }),
       );
 
       const req = {
         ...request,
-        pageToken: pageParam as string | undefined,
+        pageToken: pageParam as string,
         // We added the pageToken back to the request that omits pageToken.
         // But TSC isn't smart enough to know the final object is a full
         // request.

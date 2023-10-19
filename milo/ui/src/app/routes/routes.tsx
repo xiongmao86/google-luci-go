@@ -41,7 +41,7 @@ export const routes: RouteObject[] = [
   },
   {
     path: 'p/:project/builders',
-    lazy: () => import('@/app/pages/builders_page'),
+    lazy: () => import('@/build/pages/builders_page'),
   },
   {
     path: 'p/:project/g/:group/builders',
