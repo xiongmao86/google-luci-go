@@ -22,7 +22,7 @@ import (
 
 // Please excuse this hardcoding. Just for demo purposes.
 const (
-	CallStartBuildTaskScriptCIPDPath            = "experimental/randymaldonado_at_google.com/luci/bbagent/linux-amd64"
+	CallStartBuildTaskScriptCIPDPath            = "experimental/randymaldonado_at_google.com/tools/luci/cloudbuildbackend/call_start_build_task/linux-amd64"
 	CreateBuildbucketAgentContextScriptCIPDPath = "experimental/randymaldonado_at_google.com/luci/bbagent/linux-amd64"
 	SendUpdatePubsubScriptCIPDPath              = "experimental/randymaldonado_at_google.com/luci/bbagent/linux-amd64"
 )
