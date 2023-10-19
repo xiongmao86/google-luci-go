@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1054fd4e_6d335552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-19T22:18:44Z",
+      "side": 1,
+      "message": "sorry I didn\u0027t publish this in time",
+      "revId": "894051c90aa4cc0ceaafdafd712726967ac01b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00324951_86f2bc28",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-19T22:18:44Z",
+      "side": 1,
+      "message": "this is not actually correct: projected balance is meant to be the balance if the policy refill applied - since this is a raw MGET, that refill is not applied. This field should be left blank and documented as such on this method as a TODO",
+      "revId": "894051c90aa4cc0ceaafdafd712726967ac01b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
