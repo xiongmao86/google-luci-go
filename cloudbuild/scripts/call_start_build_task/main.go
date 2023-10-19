@@ -93,7 +93,7 @@ func mainImp(ctx context.Context) error {
 	}
 	defer secretClient.Close()
 
-	// Extract StartBuildToken from secret manager. To do so, move some secret manager I/O to common/common.go.
+	// Extract StartBuildTaskToken from secret manager. To do so, move some secret manager I/O to common/common.go.
 	secretName := os.Getenv("START_BUILD_TASK_TOKEN_SECRET_NAME")
 	secretPayload, err := common.AccessSecretFromCloudSecret(ctx, secretClient, secretName)
 	if err != nil {

@@ -23,8 +23,8 @@ import (
 // Please excuse this hardcoding. Just for demo purposes.
 const (
 	CallStartBuildTaskScriptCIPDPath            = "experimental/randymaldonado_at_google.com/tools/luci/cloudbuildbackend/call_start_build_task/linux-amd64"
-	CreateBuildbucketAgentContextScriptCIPDPath = "experimental/randymaldonado_at_google.com/luci/bbagent/linux-amd64"
-	SendUpdatePubsubScriptCIPDPath              = "experimental/randymaldonado_at_google.com/luci/bbagent/linux-amd64"
+	CreateBuildbucketAgentContextScriptCIPDPath = "experimental/randymaldonado_at_google.com/tools/luci/cloudbuildbackend/create_bb_agent_context/linux-amd64"
+	SendUpdatePubsubScriptCIPDPath              = "experimental/randymaldonado_at_google.com/tools/luci/cloudbuildbackend/send_pubsub_update/linux-amd64"
 )
 
 func CreateCIPDSteps() []*cloudbuildpb.BuildStep {
