@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c6e8da_32dd3e3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-19T04:12:30Z",
+      "side": 1,
+      "message": "When reading this. I thought this CL was going to remove all the reference to legacy config fields. And expected the RPC to backfill all the new config. But it seems like only bug_management.monorail is backfilled and used. Maybe make that clear in the commit msg.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "2e08a055ef8aac4ced284e2d503ec9f48270b3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f767c4a3_532dd8f2",
+        "filename": "analysis/frontend/ui/src/services/project.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-19T04:12:30Z",
+      "side": 1,
+      "message": "I don\u0027t see this field anywhere?",
+      "range": {
+        "startLine": 191,
+        "startChar": 21,
+        "endLine": 191,
+        "endChar": 44
+      },
+      "revId": "2e08a055ef8aac4ced284e2d503ec9f48270b3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
