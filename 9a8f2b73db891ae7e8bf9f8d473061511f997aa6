@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab48f79f_be33c4dc",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-19T20:23:30Z",
+      "side": 1,
+      "message": "\u003e  designed this based on the endpoint\u0027s spec:\n\nWhat the endpoint\u0027s spec means is that `AccountState{}.account` will be unset, which is nil in Go. That also matches what I suggested. However, this CL sets `AccountState{}.account` with an Account object that only has the ID field set.\n\n\u003e And have positional response? \n\n[] is an ordered list, and accessing the responses by positions is the expected usage. That\u0027s why the following AIP requires the responses of batch get methods to be ordered in the same order as the requested objects are.\nhttps://google.aip.dev/231#response-message\n\n\u003e  I\u0027d rather prefer only returning results for the accounts that exist\n\nThen, it will make it harder to map the retrieved accounts to the corresponding requested accounts, when there are partial returns.",
+      "parentUuid": "f5604f53_df12188a",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 63
+      },
+      "revId": "9a8f2b73db891ae7e8bf9f8d473061511f997aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c751db51_8b5b8ecc",
         "filename": "server/quota/quota.go",
         "patchSetId": 11
