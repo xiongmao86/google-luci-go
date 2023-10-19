@@ -127,6 +127,24 @@
       "message": "this is a bit awkward; I think for the go function I would recommend just passing []*quotapb.AccountID? The response message may be OK, but there may be a more natural way to specify that too.",
       "revId": "9a8f2b73db891ae7e8bf9f8d473061511f997aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1554c2_ce5d322a",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-19T19:14:02Z",
+      "side": 1,
+      "message": "I think I would also put this as a method on Application, too, to fill in the application ID of the passed-in account IDs?",
+      "parentUuid": "c751db51_8b5b8ecc",
+      "revId": "9a8f2b73db891ae7e8bf9f8d473061511f997aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
