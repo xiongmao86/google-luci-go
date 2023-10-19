@@ -491,7 +491,8 @@ func updateBuildStatusFromTaskResult(ctx context.Context, bld *model.Build, task
 		setEndStatus(pb.Status_INFRA_FAILURE, nil)
 	case apipb.TaskState_COMPLETED:
 		if taskResult.Failure {
-			if bld.Proto.Output.GetStatus() == pb.Status_FAILURE {
+			if protoutil.IsEnded(bld.Proto.Output.GetStatus()) && bld.Proto.Output.GetStatus() != pb.Status_SUCCESS {
+				// bbagent has cancelled the build, or caught the failure in the build.
 				setEndStatus(pb.Status_FAILURE, nil)
 			} else {
 				//If this truly was a non-infra failure, bbagent would catch that and
