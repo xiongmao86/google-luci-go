@@ -83,8 +83,8 @@ func main() {
 	ctx := context.Background()
 	err := mainImp(ctx)
 	if err != nil {
-		logging.Errorf(ctx, err.Error())
+		fmt.Println(ctx, err.Error())
 	} else {
-		logging.Infof(ctx, "Success")
+		fmt.Println(ctx, "Success")
 	}
 }

@@ -28,43 +28,49 @@ const (
 
 func RunStartBuildTaskScript(buildID, luciProject, secretName, bbHost string) *cloudbuildpb.BuildStep {
 	return &cloudbuildpb.BuildStep{
-		Name: "gcr.io/cloud-builders/gcloud",
-		Id:   "Run_StartBuildTask_Script",
-		Args: []string{
-			"./workspace/call_start_build_task",
-		},
+		Name:       "ubuntu",
+		Entrypoint: "/workspace/CallStartBuildTaskScript/call_start_build_task",
+		Id:         "Run_StartBuildTask_Script",
 		Env: []string{
 			fmt.Sprintf("BUILDBUCKET_ID=%s", buildID),
 			fmt.Sprintf("BUILDBUCKET_HOST=%s", bbHost),
 			fmt.Sprintf("START_BUILD_TASK_TOKEN_SECRET_NAME=%s", secretName),
 			fmt.Sprintf("LUCI_PROJECT=%s", luciProject),
 		},
+		WaitFor: []string{
+			DownloadAgentStepID,
+			"cipd_ensure_SendUpdatePubsubScript",
+			"cipd_ensure_CallStartBuildTaskScript",
+			"cipd_ensure_CreateBuildbucketAgentContextScript",
+		},
 	}
 }
 
 func RunCreateBuildbucketAgentContextScript(buildID string) *cloudbuildpb.BuildStep {
 	return &cloudbuildpb.BuildStep{
-		Name: "gcr.io/cloud-builders/gcloud",
-		Id:   "Run_Create_BuildbucketAgentContext_Script",
-		Args: []string{
-			"./workspace/create_bb_agent_context",
-		},
+		Name:       "ubuntu",
+		Entrypoint: "/workspace/CreateBuildbucketAgentContextScript/create_bb_agent_context",
+		Id:         "Run_Create_BuildbucketAgentContext_Script",
 		Env: []string{
 			fmt.Sprintf("BUILDBUCKET_ID=%s", buildID),
 		},
+		WaitFor: []string{"Run_StartBuildTask_Script"},
 	}
 }
 
 func RunAgent(agentArgs []string) *cloudbuildpb.BuildStep {
+	entrypoint := fmt.Sprintf("/workplace/%s", agentArgs[0])
 	for idx, arg := range agentArgs {
 		if strings.Contains(arg, "${BUILDBUCKET_AGENT_CONTEXT_FILE}") {
 			agentArgs[idx] = strings.Replace(arg, "${BUILDBUCKET_AGENT_CONTEXT_FILE}", "/workspace/BuildbucketAgentContext.json", 1)
 		}
 	}
 	return &cloudbuildpb.BuildStep{
-		Name:    "gcr.io/cloud-builders/gcloud",
-		Args:    agentArgs,
-		WaitFor: []string{DownloadAgentStepID},
+		Name:       "ubuntu",
+		Id:         "run_bbagent",
+		Entrypoint: entrypoint,
+		Args:       agentArgs[1:],
+		WaitFor:    []string{DownloadAgentStepID, "Run_Create_BuildbucketAgentContext_Script"},
 	}
 }
 
@@ -73,6 +79,8 @@ func DownloadAgent(agent *bbpb.RunTaskRequest_AgentExecutable) *cloudbuildpb.Bui
 	return &cloudbuildpb.BuildStep{
 		Name: "gcr.io/cloud-builders/wget",
 		Args: []string{
+			"-O",
+			"/workspace/bbagent",
 			agentUrl,
 		},
 		Id: DownloadAgentStepID,

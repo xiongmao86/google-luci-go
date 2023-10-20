@@ -22,7 +22,6 @@ import (
 	secretmanager "cloud.google.com/go/secretmanager/apiv1"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/cloudbuild/common"
-	"go.chromium.org/luci/common/logging"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -76,8 +75,8 @@ func main() {
 	ctx := context.Background()
 	err := mainImp(ctx)
 	if err != nil {
-		logging.Errorf(ctx, err.Error())
+		fmt.Println(ctx, err.Error())
 	} else {
-		logging.Infof(ctx, "Success")
+		fmt.Println(ctx, "Success")
 	}
 }

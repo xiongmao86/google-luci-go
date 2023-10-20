@@ -56,6 +56,7 @@ func CreateEnsureFile(name, cipdPath, version string) *cloudbuildpb.BuildStep {
 func EnsureCIPDPackage(name, cipdPath string) *cloudbuildpb.BuildStep {
 	return &cloudbuildpb.BuildStep{
 		Name:       "gcr.io/cloud-builders/gcloud",
+		Id:         fmt.Sprintf("cipd_ensure_%s", name),
 		Entrypoint: bash,
 		Args: []string{
 			"/workspace/depot_tools/cipd",
@@ -63,8 +64,13 @@ func EnsureCIPDPackage(name, cipdPath string) *cloudbuildpb.BuildStep {
 			"-ensure-file",
 			fmt.Sprintf("/workspace/%s.txt", name),
 			"-root",
-			"/workspace/",
+			fmt.Sprintf("/workspace/%s/", name),
 		},
 		WaitFor: []string{fmt.Sprintf("%s_create_ensure_file", name)},
 	}
+}
+
+var PrintCPU = &cloudbuildpb.BuildStep{
+	Name: "ubuntu",
+	Args: []string{"lscpu"},
 }

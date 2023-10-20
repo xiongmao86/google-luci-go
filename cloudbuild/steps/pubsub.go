@@ -23,13 +23,12 @@ import (
 func SendUpdatePubsubScript(buildID, project string) *cloudbuildpb.BuildStep {
 	pubsubTopic := fmt.Sprintf("projects/%s/topics/update-build", project)
 	return &cloudbuildpb.BuildStep{
-		Name: "gcr.io/cloud-builders/wget",
-		Args: []string{
-			"./workspace/send_update_pubsub",
-		},
+		Name:       "ubuntu",
+		Entrypoint: "/workspace/SendUpdatePubsubScript/send_update_pubsub",
 		Env: []string{
 			fmt.Sprintf("BUILDBUCKET_ID=%s", buildID),
 			fmt.Sprintf("UPDATE_PUBSUB_TOPIC=%s", pubsubTopic),
 		},
+		WaitFor: []string{"run_bbagent"},
 	}
 }

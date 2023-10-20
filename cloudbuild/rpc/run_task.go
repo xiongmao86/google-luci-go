@@ -67,7 +67,7 @@ func validateRunTaskRequest(ctx context.Context, req *bbpb.RunTaskRequest) error
 // createCloudBuildFromRequest builds a cloudbuildpb.Build object based on the bbpb.RunTaskRequest.
 func CreateCloudBuildFromRequest(ctx context.Context, req *bbpb.RunTaskRequest, secretName, projectID string) (*cloudbuildpb.Build, error) {
 	luciProject := strings.Split(req.Realm, ":")[1]
-	buildSteps := []*cloudbuildpb.BuildStep{steps.DownloadDepotToolsStep}
+	buildSteps := []*cloudbuildpb.BuildStep{steps.PrintCPU, steps.DownloadDepotToolsStep}
 	cipdSteps := steps.CreateCIPDSteps()
 	for _, step := range cipdSteps {
 		buildSteps = append(buildSteps, step)
@@ -88,7 +88,7 @@ func CreateCloudBuildFromRequest(ctx context.Context, req *bbpb.RunTaskRequest, 
 			},
 		},
 		Steps: buildSteps,
-		Tags:  []string{fmt.Sprintf("build_id_%s", req.BuildId)},
+		Tags:  []string{fmt.Sprintf("buildbucket_id_%s", req.BuildId)},
 		Options: &cloudbuildpb.BuildOptions{
 			MachineType: cloudbuildpb.BuildOptions_E2_HIGHCPU_8,
 		},
