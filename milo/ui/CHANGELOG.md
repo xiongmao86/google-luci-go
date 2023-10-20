@@ -47,6 +47,10 @@ release tag numbers.
 
 <!-- Add new changes here. See the instruction above for more details. -->
 
+<!-- __RELEASE__: 2 -->
+## 2023-10-20
+ * [LUCI Bisection](/ui/p/chromium/bisection/test-analysis) is now supporting analyzing test failures.
+
 <!-- __RELEASE__: 1 -->
 ## 2023-09-20
  * A brand new [project selector page](/ui/).
