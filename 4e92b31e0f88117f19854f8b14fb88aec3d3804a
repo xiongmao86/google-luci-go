@@ -16,6 +16,29 @@
       "message": "Hi Weiwei, is this the only change I need to make for adding this to what\u0027s new?",
       "revId": "4e92b31e0f88117f19854f8b14fb88aec3d3804a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fce8971_0dbeade9",
+        "filename": "milo/ui/CHANGELOG.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-20T04:42:48Z",
+      "side": 1,
+      "message": "maybe `now supports`?",
+      "range": {
+        "startLine": 52,
+        "startChar": 60,
+        "endLine": 52,
+        "endChar": 77
+      },
+      "revId": "4e92b31e0f88117f19854f8b14fb88aec3d3804a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
