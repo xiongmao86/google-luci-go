@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b17543_e00538fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-20T05:11:58Z",
+      "side": 1,
+      "message": "Hi Weiwei, thanks for approving this CL. But I will abandon this CL because as discussed in the chat, we want to add more description on this update in the changelog, and I will create a CL to add that once we support the summary and detail section ready.",
+      "revId": "4e92b31e0f88117f19854f8b14fb88aec3d3804a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fce8971_0dbeade9",
