@@ -159,9 +159,9 @@ func TestConsumerServer(t *testing.T) {
 		}
 		ctx := auth.WithState(context.Background(), authState)
 		rules := validation.NewRuleSet()
-		srv := consumerServer{
-			rules: rules,
-			getConfigServiceAccountFn: func(ctx context.Context) (string, error) {
+		srv := ConsumerServer{
+			Rules: rules,
+			GetConfigServiceAccountFn: func(ctx context.Context) (string, error) {
 				return configSA, nil
 			},
 		}
