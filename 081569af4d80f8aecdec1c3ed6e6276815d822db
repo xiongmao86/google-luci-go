@@ -267,6 +267,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c022384b_e5784d18",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-23T05:04:03Z",
+      "side": 1,
+      "message": "I\u0027ve added a few comments on the design doc, may be the best place for this discussion.",
+      "parentUuid": "f19994ea_cf9425d1",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cdb2b20_eef54857",
         "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
         "patchSetId": 3
