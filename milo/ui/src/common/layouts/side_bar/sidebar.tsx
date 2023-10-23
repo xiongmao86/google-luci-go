@@ -34,7 +34,7 @@ import {
 
 import { drawerWidth } from '../constants';
 
-import { generateSidebarSections as generateSidebarSections } from './pages';
+import { PAGE_LABEL_MAP, generateSidebarSections } from './pages';
 
 interface Props {
   open: boolean;
@@ -94,7 +94,7 @@ export const Sidebar = ({ open }: Props) => {
                   >
                     {sidebarPage.icon}
                   </ListItemIcon>
-                  <ListItemText primary={sidebarPage.page} />
+                  <ListItemText primary={PAGE_LABEL_MAP[sidebarPage.page]} />
 
                   {sidebarPage.external && (
                     <ListItemIcon

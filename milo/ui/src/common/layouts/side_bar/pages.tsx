@@ -30,6 +30,24 @@ import React from 'react';
 import { UiPage } from '@/common/constants';
 import { getProjectURLPath } from '@/common/tools/url_utils';
 
+export const PAGE_LABEL_MAP = Object.freeze({
+  [UiPage.BuilderSearch]: 'Builder search',
+  [UiPage.ProjectSearch]: 'Projects',
+  [UiPage.Builders]: 'Builders',
+  [UiPage.Scheduler]: 'Scheduler',
+  [UiPage.Bisection]: 'Bisection',
+  [UiPage.TestHistory]: 'Test history',
+  [UiPage.FailureClusters]: 'Failure clusters',
+  [UiPage.Testhaus]: 'Testhaus',
+  [UiPage.Crosbolt]: 'Crosbolt',
+  [UiPage.BuilderGroups]: 'Builder groups',
+  [UiPage.SoM]: 'Sheriff-o-Matic',
+  [UiPage.CQStatus]: 'CQ Status Dashboard',
+  [UiPage.Goldeneye]: 'Goldeneye',
+  [UiPage.ChromiumDash]: 'ChromiumDash',
+  [UiPage.WHATS_NEW]: "What's new",
+});
+
 export interface SidebarPage {
   readonly page: UiPage;
   readonly url: string;
