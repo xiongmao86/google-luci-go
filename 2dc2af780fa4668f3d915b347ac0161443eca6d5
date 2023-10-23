@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64897479_cb26bdc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-23T19:40:56Z",
+      "side": 1,
+      "message": "please resolve this comment before submission",
+      "parentUuid": "a793333e_e09f3eef",
+      "revId": "2dc2af780fa4668f3d915b347ac0161443eca6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26770192_74a0e93b",
         "filename": "cv/internal/rpc/admin/server.go",
         "patchSetId": 6
