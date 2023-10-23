@@ -52,5 +52,9 @@ message GcsBucketPrefixes {
 
   // Object prefixes that are allowed for the bucket.
   // Wildcard can be used to indicate everything e.g. '*'.
+  // Note that these are string prefixes, not directory prefixes, so
+  // 'atlas' will allow both 'atlas/1234' and 'atlas-secret/1234'.
+  // If you want to limit to a directory, make sure to include the
+  // trailing /, e.g. 'atlas/'
   repeated string allowed_prefixes = 2;
 }

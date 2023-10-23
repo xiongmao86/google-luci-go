@@ -18,7 +18,9 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"mime"
+	"strings"
 
 	"cloud.google.com/go/spanner"
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
@@ -29,13 +31,16 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/resultdb/internal/artifacts"
+	"go.chromium.org/luci/resultdb/internal/config"
+	"go.chromium.org/luci/resultdb/internal/gsutil"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/pbutil"
+	configpb "go.chromium.org/luci/resultdb/proto/config"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/auth/realms"
+	"go.chromium.org/luci/server/span"
 )
 
 // TODO(crbug.com/1177213) - make this configurable.
@@ -156,8 +161,9 @@ func findNewArtifacts(ctx context.Context, invID invocations.ID, arts []*artifac
 	// artifacts are not expected to exist in most cases, and this map would likely
 	// be empty.
 	type state struct {
-		hash string
-		size int64
+		hash   string
+		size   int64
+		gcsURI string
 	}
 	var states map[string]state
 	ks := spanner.KeySets()
@@ -165,19 +171,24 @@ func findNewArtifacts(ctx context.Context, invID invocations.ID, arts []*artifac
 		ks = spanner.KeySets(invID.Key(a.parentID(), a.artifactID), ks)
 	}
 	var b spanutil.Buffer
-	err := span.Read(ctx, "Artifacts", ks, []string{"ParentId", "ArtifactId", "RBECASHash", "Size"}).Do(
+	err := span.Read(ctx, "Artifacts", ks, []string{"ParentId", "ArtifactId", "RBECASHash", "Size", "GcsURI"}).Do(
 		func(row *spanner.Row) (err error) {
 			var pid, aid string
 			var hash string
-			var size int64
-			if err = b.FromSpanner(row, &pid, &aid, &hash, &size); err != nil {
+			var size *int64 = new(int64)
+			var gcsURI string
+			if err = b.FromSpanner(row, &pid, &aid, &hash, &size, &gcsURI); err != nil {
 				return
 			}
 			if states == nil {
 				states = make(map[string]state)
 			}
+			// treat non-existing size as 0.
+			if size == nil {
+				size = new(int64)
+			}
 			// The artifact exists.
-			states[invID.Key(pid, aid).String()] = state{hash, size}
+			states[invID.Key(pid, aid).String()] = state{hash, *size, gcsURI}
 			return
 		},
 	)
@@ -187,25 +198,32 @@ func findNewArtifacts(ctx context.Context, invID invocations.ID, arts []*artifac
 
 	newArts := make([]*artifactCreationRequest, 0, len(arts)-len(states))
 	for _, a := range arts {
-		st, ok := states[invID.Key(a.parentID(), a.artifactID).String()]
-		if ok && a.size != st.size {
-			return nil, appstatus.Errorf(codes.AlreadyExists, `%q: exists w/ different size: %d != %d`, a.name(invID), a.size, st.size)
-		}
-
 		// Save the hash, so that it can be reused in the post-verification
 		// after rbecase.UpdateBlob().
 		if a.hash == "" {
 			h := sha256.Sum256(a.data)
 			a.hash = artifacts.AddHashPrefix(hex.EncodeToString(h[:]))
 		}
-
-		switch {
-		case !ok:
+		st, ok := states[invID.Key(a.parentID(), a.artifactID).String()]
+		if !ok {
 			newArts = append(newArts, a)
-		case a.hash != st.hash:
-			return nil, appstatus.Errorf(codes.AlreadyExists, `%q: exists w/ different hash`, a.name(invID))
-		default:
-			// artifact exists
+			continue
+		}
+		if (a.gcsURI == "") != (st.gcsURI == "") {
+			// Can't change from GCS to non-GCS and vice-versa
+			return nil, appstatus.Errorf(codes.AlreadyExists, `%q: exists w/ different storage scheme`, a.name(invID))
+		} else if a.gcsURI != "" {
+			if a.gcsURI != st.gcsURI {
+				return nil, appstatus.Errorf(codes.AlreadyExists, `%q: exists w/ different GCS URI: %s != %s`, a.name(invID), a.gcsURI, st.gcsURI)
+			}
+		} else {
+			if a.size != st.size {
+				return nil, appstatus.Errorf(codes.AlreadyExists, `%q: exists w/ different size: %d != %d`, a.name(invID), a.size, st.size)
+			}
+
+			if a.hash != st.hash {
+				return nil, appstatus.Errorf(codes.AlreadyExists, `%q: exists w/ different hash`, a.name(invID))
+			}
 		}
 	}
 	return newArts, nil
@@ -299,6 +317,72 @@ func uploadArtifactBlobs(ctx context.Context, rbeIns string, casClient repb.Cont
 	return nil
 }
 
+// bucketPrefixChecker checks whether a GCS path is allowed to be referenced from the
+// project and realm used to create the bucketPrefixChecker.
+// It is essentially a convenience wrapper around the RealmGcsAllowList from the project config.
+//
+// This allow list checking of GCS reference paths is to prevent a confused deputy problem
+// where clients could upload references to GCS paths they cannot access themselves and use
+// ResultDB's broader permissions to read the content.
+type bucketPrefixChecker struct {
+	// allowList is the list of buckets and prefixes that are allowed for this realm.
+	// Note that this is null if there is no access allowed at all for this realm.
+	allowList *configpb.RealmGcsAllowList
+}
+
+// bucketPrefixCheckerForRealm constructs a new bucketPrefixChecker for the given realm by reading
+// the project config.
+// If no config exists for the realm, a checker that always returns false will be returned, rather
+// than an error.
+func bucketPrefixCheckerForRealm(ctx context.Context, realm string) (*bucketPrefixChecker, error) {
+	project, subrealm := realms.Split(realm)
+	// This is cached for 1 minute, so no need to re-optimize here.
+	cfg, err := config.Project(ctx, project)
+	if err != nil {
+		if errors.Is(err, config.ErrNotFoundProjectConfig) {
+			return &bucketPrefixChecker{allowList: nil}, nil
+		}
+		return nil, err
+	}
+
+	var allowList *configpb.RealmGcsAllowList
+	for _, list := range cfg.RealmGcsAllowlist {
+		if list.Realm == subrealm {
+			allowList = list
+			break
+		}
+	}
+	return &bucketPrefixChecker{allowList: allowList}, nil
+}
+
+// IsAllowed returns whether the given object path in the given bucket is
+// allowed to be referenced.
+func (c *bucketPrefixChecker) IsAllowed(bucket, object string) bool {
+	if c.allowList == nil {
+		return false
+	}
+	var allowedPrefixes *configpb.GcsBucketPrefixes
+	for _, prefixes := range c.allowList.GcsBucketPrefixes {
+		if prefixes.Bucket == bucket {
+			allowedPrefixes = prefixes
+			break
+		}
+	}
+	if allowedPrefixes == nil {
+		return false
+	}
+
+	for _, prefix := range allowedPrefixes.AllowedPrefixes {
+		if prefix == "*" {
+			return true
+		}
+		if ok := strings.HasPrefix(object, prefix); ok {
+			return true
+		}
+	}
+	return false
+}
+
 // BatchCreateArtifacts implements pb.RecorderServer.
 func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchCreateArtifactsRequest) (*pb.BatchCreateArtifactsResponse, error) {
 	token, err := extractUpdateToken(ctx)
@@ -332,11 +416,26 @@ func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchC
 		return &pb.BatchCreateArtifactsResponse{}, nil
 	}
 
+	var checker *bucketPrefixChecker = nil
 	artsToUpload := make([]*artifactCreationRequest, 0, len(artsToCreate))
 	for _, a := range artsToCreate {
 		// Only upload to RBE CAS the ones that are not in GCS
 		if a.gcsURI == "" {
 			artsToUpload = append(artsToUpload, a)
+		} else {
+			// Check this GCS reference is allowed by the project config.
+			// Delay construction of the checker (which may occasionally involve an RPC) until we know we
+			// actually need it.
+			if checker == nil {
+				checker, err = bucketPrefixCheckerForRealm(ctx, realm)
+				if err != nil {
+					return nil, errors.Annotate(err, "creating bucketPrefixChecker for realm %s", realm).Err()
+				}
+			}
+			bucket, object := gsutil.Split(a.gcsURI)
+			if !checker.IsAllowed(bucket, object) {
+				return nil, errors.New(fmt.Sprintf("the realm %s does not have permission to reference GCS objects in bucket %s, or no prefix matches the path %s", realm, bucket, object))
+			}
 		}
 	}
 
