@@ -22,6 +22,47 @@
       },
       "revId": "db3ec3d21ed250d2b18f4152a8604e652874e4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6304912_1297163d",
+        "filename": "gae/impl/cloud/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-23T22:09:31Z",
+      "side": 1,
+      "message": "I... am really not sure why it was the other way lol",
+      "parentUuid": "a430b767_62507800",
+      "range": {
+        "startLine": 476,
+        "startChar": 4,
+        "endLine": 476,
+        "endChar": 52
+      },
+      "revId": "db3ec3d21ed250d2b18f4152a8604e652874e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b91c18_d14012d3",
+        "filename": "gae/impl/cloud/datastore_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-23T22:09:31Z",
+      "side": 1,
+      "message": "Ah yes the best kind of test, where you read the comments and run things manually 🤢",
+      "revId": "db3ec3d21ed250d2b18f4152a8604e652874e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
