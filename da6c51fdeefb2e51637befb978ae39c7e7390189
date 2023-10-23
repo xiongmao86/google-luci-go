@@ -16,6 +16,24 @@
       "message": "Demo: https://screenshot.googleplex.com/76p9gCSGMttuFBv.png",
       "revId": "da6c51fdeefb2e51637befb978ae39c7e7390189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdf3493_b282fb0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-23T03:48:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a39918e2_cf6bcaea",
+      "revId": "da6c51fdeefb2e51637befb978ae39c7e7390189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
