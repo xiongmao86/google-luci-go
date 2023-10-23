@@ -16,6 +16,23 @@
       "message": "LGTM % the design question to be clarified",
       "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adddbe07_f7b4c91c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-10-23T22:31:42Z",
+      "side": 1,
+      "message": "Thanks for implementing the check, Matthew!\n\nWhat\u0027s the plan to test the configuration? Can we deploy a testing instance and run a couple of test runs against it to check that the ACL is being applied?\n\nAlso, I think the current [luci-resultdb.cfg](https://chrome-internal.googlesource.com/chromeos/infra/config/+/refs/heads/main/luci-resultdb.cfg) is out of sync. Please wait until we update it before deploying the new changes to prod. Thanks",
+      "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
