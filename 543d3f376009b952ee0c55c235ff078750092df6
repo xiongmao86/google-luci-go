@@ -39,6 +39,24 @@
       "message": "You can check the incoming request validity using pgv.\nhttps://github.com/bufbuild/protoc-gen-validate\n\nquotapb protos are already written with pgv validation rules, and you can call `req.Validate()` to check the validty.\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/service.proto;l\u003d62-63\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/gen.go;l\u003d18  (-enable-pgv is the option)\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/service.pb.validate.go;l\u003d41\n\n```\nif err :\u003d req.Validate(); err !\u003d nil {\n    ...\n}\n```",
       "revId": "543d3f376009b952ee0c55c235ff078750092df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91888a07_0b539c15",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-23T18:44:54Z",
+      "side": 1,
+      "message": "oh, err shouldn\u0027t be redeclared.\n```\nif err \u003d req.Validate()\u0027 err !\u003d nil {\n\n```",
+      "parentUuid": "8318b7e1_81a65ef7",
+      "revId": "543d3f376009b952ee0c55c235ff078750092df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
