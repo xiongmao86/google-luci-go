@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbfee02_4ad8f1c4",
+        "filename": "config/appengine/gaeconfig/default.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-23T23:54:21Z",
+      "side": 1,
+      "message": "Context is guaranteed to be cancelled after request is handler here: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/appengine/gaemiddleware/context.go;l\u003d230-236;drc\u003dcf3a9a9447232ed381f80165ae73327ea15e1720",
+      "revId": "16de67a673331b9fc3e13a15dd6d332a5c6736c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
