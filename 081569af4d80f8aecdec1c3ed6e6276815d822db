@@ -176,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4ca9c4_93e9c193",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-23T02:22:15Z",
+      "side": 1,
+      "message": "You\u0027re probably right. This is what tipped me off to the idea there may be path traversal issue:\nhttps://console.cloud.google.com/storage/browser/chromeos-test-logs/test-runner/prod/2023-10-22/../2023-10-21/\nworks\n\nBut upon closer inspection now I think this is because the browser is interpreting the path, not because Google storage is.",
+      "parentUuid": "aa691b44_f9a46791",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b80f4c39_a804b3f6",
@@ -225,6 +243,24 @@
       "side": 1,
       "message": "Yes, this is the only threat this configuration is guarding against.",
       "parentUuid": "5a15c740_aff5d30a",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19994ea_cf9425d1",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-23T02:22:15Z",
+      "side": 1,
+      "message": "clar: I don\u0027t understand how the design achieves this, the checks don\u0027t seem to consider the uploader at all?\n\nNote in the scenario above one uploader to realm X shall be able to use a particular Google storage path, but another uploader shall not.",
+      "parentUuid": "d37ba08f_1293e84c",
       "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
