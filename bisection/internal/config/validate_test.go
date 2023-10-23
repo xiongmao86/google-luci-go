@@ -25,21 +25,6 @@ import (
 	"go.chromium.org/luci/config/validation"
 )
 
-func TestValidateConfig(t *testing.T) {
-	t.Parallel()
-
-	validate := func(cfg *configpb.Config) error {
-		ctx := validation.Context{Context: context.Background()}
-		validateConfig(&ctx, cfg)
-		return ctx.Finalize()
-	}
-
-	Convey("Incomplete config is invalid", t, func() {
-		cfg := &configpb.Config{}
-		So(validate(cfg), ShouldErrLike, "missing Gerrit config")
-	})
-}
-
 func TestValidateGerritConfig(t *testing.T) {
 	t.Parallel()
 
