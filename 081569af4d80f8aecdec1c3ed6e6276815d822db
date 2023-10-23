@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02afadbf_811ee5f4",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-23T01:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f89f464e_1e8dd9a2",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "819ff15e_0b6514d6",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-17T06:06:15Z",
       "side": 1,
       "message": "clar: It looks to me like we are hashing the data field even if a GCS URI is specified on the artifact. Is this correct? It looks erroneous to me.",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e009eeb_1fe8368b",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-23T01:35:39Z",
+      "side": 1,
+      "message": "Changed the flow of this code.",
+      "parentUuid": "819ff15e_0b6514d6",
       "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49971c89_41a9c539",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-23T01:35:39Z",
+      "side": 1,
+      "message": "I added documentation to the proto field.  I\u0027m not sure if we want to enforce this though.\n\nIIUC the current plan is just using wildcard for everything anyway.",
+      "parentUuid": "e7960827_a2e2d270",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3570d07_b8324455",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd681889_54bebf06",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-23T01:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3570d07_b8324455",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "350c1e8f_12add6dd",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-10-17T06:19:08Z",
       "side": 1,
       "message": "We may need to enforce GCS URLs specified in the request are in canonical form to mitigate potential directory traversal attacks.",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa691b44_f9a46791",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-23T01:35:39Z",
+      "side": 1,
+      "message": "IIUC there are no actual folders in GCS, so path traversal attacks are not a concern?  reference: https://cloud.google.com/storage/docs/folders#rest-apis\n\nLet me know if you think there is still a problem to adderss here.",
+      "parentUuid": "350c1e8f_12add6dd",
       "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37ba08f_1293e84c",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-23T01:35:39Z",
+      "side": 1,
+      "message": "Yes, this is the only threat this configuration is guarding against.",
+      "parentUuid": "5a15c740_aff5d30a",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cdb2b20_eef54857",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33225ef_1b29a2e6",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-23T01:35:39Z",
+      "side": 1,
+      "message": "As above, I don\u0027t think .. has any special meaning in GCS.",
+      "parentUuid": "2cdb2b20_eef54857",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "846b8170_666c7579",
@@ -151,6 +277,24 @@
       "writtenOn": "2023-10-17T06:06:15Z",
       "side": 1,
       "message": "optional: capture now at only one point in time to remove smearing of expiry times in the response. Consider moving exp declaration next to `now` or merging `exp` declaration with `now`.",
+      "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e46b494_c205a1cb",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-23T01:35:39Z",
+      "side": 1,
+      "message": "I moved now declaration out of the loop.  I think getting the time should be fast enough for this path so I prefer the simplicity, what do you think?",
+      "parentUuid": "846b8170_666c7579",
       "revId": "081569af4d80f8aecdec1c3ed6e6276815d822db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
