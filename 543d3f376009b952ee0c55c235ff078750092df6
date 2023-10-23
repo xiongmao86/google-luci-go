@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf0fe2a_2b3a900d",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-23T19:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d64a7d3_52a35790",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 581,
+        "endChar": 2
+      },
+      "revId": "543d3f376009b952ee0c55c235ff078750092df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8318b7e1_81a65ef7",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "\u003e oh, err shouldn\u0027t be redeclared.\n\nYep, better do \n```\nif err :\u003d checkAllowed(ctx, \"ApplyQuotaOps\"); err !\u003d nil {\n  return err\n}\n```",
       "parentUuid": "91888a07_0b539c15",
+      "revId": "543d3f376009b952ee0c55c235ff078750092df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39780436_df26180f",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-23T19:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3646b2ee_371c68dd",
       "revId": "543d3f376009b952ee0c55c235ff078750092df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
