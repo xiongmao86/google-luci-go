@@ -39,6 +39,30 @@
       },
       "revId": "dd30c8bf8bda0145613ed7288f5120c2da1e0280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedc6dde_74e5c4c3",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/failures_tab/failures_table_head/failures_table_head.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-23T02:46:56Z",
+      "side": 1,
+      "message": "Done, see updated at: https://mwarton-dot-luci-analysis-dev.appspot.com",
+      "parentUuid": "56e5d24c_d204f388",
+      "range": {
+        "startLine": 95,
+        "startChar": 32,
+        "endLine": 95,
+        "endChar": 52
+      },
+      "revId": "dd30c8bf8bda0145613ed7288f5120c2da1e0280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
