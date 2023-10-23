@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26770192_74a0e93b",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-23T19:38:01Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 584,
+        "startChar": 13,
+        "endLine": 584,
+        "endChar": 68
+      },
+      "revId": "2dc2af780fa4668f3d915b347ac0161443eca6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f535ae7_baa64e99",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-23T19:38:01Z",
+      "side": 1,
+      "message": "This should specify the grpc code. Otherwise, this will be turned into codes.Internal and produce error logs in the server log.\n\n```\nappstatus.Errorf(codes.InvalidArgument, \"request validation error: %s\", err)\n```",
+      "range": {
+        "startLine": 597,
+        "startChar": 12,
+        "endLine": 597,
+        "endChar": 68
+      },
+      "revId": "2dc2af780fa4668f3d915b347ac0161443eca6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
