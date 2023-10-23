@@ -80,7 +80,7 @@ describe('RelatedBuildsDisplay', () => {
     render(
       <FakeContextProvider>
         <RelatedBuildsDisplay
-          build={{ tags: [{ key: 'otherkey', value: 'othervalue' }] }}
+          buildTags={[{ key: 'otherkey', value: 'othervalue' }]}
         />
       </FakeContextProvider>,
     );
@@ -120,15 +120,13 @@ describe('RelatedBuildsDisplay', () => {
     render(
       <FakeContextProvider>
         <RelatedBuildsDisplay
-          build={{
-            tags: [
-              { key: 'otherkey', value: 'othervalue' },
-              { key: 'buildset', value: 'commit/git/1234' },
-              { key: 'buildset', value: 'commit/gitiles/1234' },
-              { key: 'buildset', value: 'commit/git/5678' },
-              { key: 'buildset', value: 'commit/gitiles/5678' },
-            ],
-          }}
+          buildTags={[
+            { key: 'otherkey', value: 'othervalue' },
+            { key: 'buildset', value: 'commit/git/1234' },
+            { key: 'buildset', value: 'commit/gitiles/1234' },
+            { key: 'buildset', value: 'commit/git/5678' },
+            { key: 'buildset', value: 'commit/gitiles/5678' },
+          ]}
         />
       </FakeContextProvider>,
     );
@@ -201,15 +199,13 @@ describe('RelatedBuildsDisplay', () => {
     render(
       <FakeContextProvider>
         <RelatedBuildsDisplay
-          build={{
-            tags: [
-              { key: 'otherkey', value: 'othervalue' },
-              { key: 'buildset', value: 'commit/git/1234' },
-              { key: 'buildset', value: 'commit/gitiles/1234' },
-              { key: 'buildset', value: 'commit/git/5678' },
-              { key: 'buildset', value: 'commit/gitiles/5678' },
-            ],
-          }}
+          buildTags={[
+            { key: 'otherkey', value: 'othervalue' },
+            { key: 'buildset', value: 'commit/git/1234' },
+            { key: 'buildset', value: 'commit/gitiles/1234' },
+            { key: 'buildset', value: 'commit/git/5678' },
+            { key: 'buildset', value: 'commit/gitiles/5678' },
+          ]}
         />
       </FakeContextProvider>,
     );

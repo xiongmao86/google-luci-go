@@ -12,8 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { BuilderID } from '@/common/services/buildbucket';
+import { Build } from '@/proto/go.chromium.org/luci/buildbucket/proto/build.pb';
+import { BuilderID } from '@/proto/go.chromium.org/luci/buildbucket/proto/builder_common.pb';
+import { GitilesCommit } from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb';
 
 export function formatBuilderId(builderId: BuilderID) {
   return `${builderId.project}/${builderId.bucket}/${builderId.builder}`;
+}
+
+export function getAssociatedGitilesCommit(build: Build): GitilesCommit | null {
+  return build.output?.gitilesCommit || build.input?.gitilesCommit || null;
 }
