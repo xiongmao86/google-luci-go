@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a430b767_62507800",
+        "filename": "gae/impl/cloud/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-23T22:06:29Z",
+      "side": 1,
+      "message": "as far as I can tell, this is effectively the same thing\n\nif it weren\u0027t `nativeValues :\u003d rv.Interface().([]any)` would have caused panics",
+      "range": {
+        "startLine": 476,
+        "startChar": 4,
+        "endLine": 476,
+        "endChar": 52
+      },
+      "revId": "db3ec3d21ed250d2b18f4152a8604e652874e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
