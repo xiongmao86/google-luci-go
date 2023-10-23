@@ -40,7 +40,10 @@ export const PAGE_LABEL_MAP = Object.freeze({
   [UiPage.FailureClusters]: 'Failure clusters',
   [UiPage.Testhaus]: 'Testhaus',
   [UiPage.Crosbolt]: 'Crosbolt',
-  [UiPage.BuilderGroups]: 'Builder groups',
+  // Add `(Consoles)` to let users know that the "Builder groups" page is the
+  // same as the "Consoles" page but with a new name.
+  // TODO: remove `(Consoles)` once most users are aware of the name change.
+  [UiPage.BuilderGroups]: 'Builder groups (Consoles)',
   [UiPage.SoM]: 'Sheriff-o-Matic',
   [UiPage.CQStatus]: 'CQ Status Dashboard',
   [UiPage.Goldeneye]: 'Goldeneye',
