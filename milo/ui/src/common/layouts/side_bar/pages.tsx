@@ -40,7 +40,7 @@ export const PAGE_LABEL_MAP = Object.freeze({
   [UiPage.FailureClusters]: 'Failure clusters',
   [UiPage.Testhaus]: 'Testhaus',
   [UiPage.Crosbolt]: 'Crosbolt',
-  [UiPage.BuilderGroups]: 'Builder groups',
+  [UiPage.BuilderGroups]: 'Builder groups (Consoles)',
   [UiPage.SoM]: 'Sheriff-o-Matic',
   [UiPage.CQStatus]: 'CQ Status Dashboard',
   [UiPage.Goldeneye]: 'Goldeneye',
