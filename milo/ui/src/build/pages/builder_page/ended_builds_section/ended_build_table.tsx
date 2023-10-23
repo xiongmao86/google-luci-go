@@ -15,6 +15,7 @@
 import { memo } from 'react';
 import { useLocalStorage } from 'react-use';
 
+import { OutputBuild } from '@/build/common';
 import {
   BuildNumContentCell,
   BuildNumHeadCell,
@@ -37,13 +38,12 @@ import {
   SummaryHeadCell,
 } from '@/build/components/build_table';
 import { BuildTableBody } from '@/build/components/build_table/build_table_body';
-import { Build } from '@/common/services/buildbucket';
 
 const ENDED_BUILDS_TABLE_DEFAULT_EXPANDED =
   'ended-builds-table-default-expanded';
 
 interface EndedBuildTableBodyProps {
-  readonly endedBuilds: readonly Build[];
+  readonly endedBuilds: readonly OutputBuild[];
   readonly hasChanges: boolean;
 }
 
@@ -73,7 +73,7 @@ const EndedBuildTableBody = memo(function EndedBuildTableBody({
 });
 
 export interface EndedBuildTableProps {
-  readonly endedBuilds: readonly Build[];
+  readonly endedBuilds: readonly OutputBuild[];
   readonly isLoading: boolean;
 }
 
