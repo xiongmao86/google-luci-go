@@ -25,7 +25,7 @@ import {
   useProject,
 } from '@/common/components/page_meta/page_meta_provider';
 
-import { PAGE_LABEL_MAP } from '../../side_bar/pages';
+import { PAGE_TITLE_MAP } from '../../side_bar/pages';
 
 interface Props {
   open: boolean;
@@ -87,7 +87,7 @@ export const AppDetails = ({ open, handleSidebarChanged }: Props) => {
           <>
             <Divider flexItem orientation="vertical" sx={{ mr: 2 }} />
             <Typography variant="h6" component="div" sx={{ pr: 2 }}>
-              {PAGE_LABEL_MAP[selectedPage]}
+              {PAGE_TITLE_MAP[selectedPage]}
             </Typography>
           </>
         )}

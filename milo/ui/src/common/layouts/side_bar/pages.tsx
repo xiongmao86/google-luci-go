@@ -30,7 +30,7 @@ import React from 'react';
 import { UiPage } from '@/common/constants';
 import { getProjectURLPath } from '@/common/tools/url_utils';
 
-export const PAGE_LABEL_MAP = Object.freeze({
+export const PAGE_TITLE_MAP = Object.freeze({
   [UiPage.BuilderSearch]: 'Builder search',
   [UiPage.ProjectSearch]: 'Projects',
   [UiPage.Builders]: 'Builders',
@@ -46,6 +46,14 @@ export const PAGE_LABEL_MAP = Object.freeze({
   [UiPage.Goldeneye]: 'Goldeneye',
   [UiPage.ChromiumDash]: 'ChromiumDash',
   [UiPage.WHATS_NEW]: "What's new",
+});
+
+export const PAGE_LABEL_MAP = Object.freeze({
+  ...PAGE_TITLE_MAP,
+  // Add `(Consoles)` to let help users find the link if they are looking for
+  // "Consoles" page, which is the old name of the page.
+  // TODO: remove `(Consoles)` once most users are aware of the name change.
+  [UiPage.BuilderGroups]: 'Builder groups (Consoles)',
 });
 
 export interface SidebarPage {
