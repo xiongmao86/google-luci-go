@@ -51,9 +51,15 @@ export function ChangelogPage() {
       >
         <Typography variant="h4">{"What's new?"}</Typography>
         <ChangelogContainer html={latestHtml} />
-        <Typography variant="h4" sx={{ mt: 15 }}>
+        {/* Temporarily move the "Past changes" heading to CHANGELOG.md itself
+         ** so we can create dummy release tag to divide summary and details.
+         **
+         ** TODO: move the "Past changes" heading back once we have a formal
+         ** mechanism for annotating highlights.
+         **/}
+        {/* <Typography variant="h4" sx={{ mt: 15 }}>
           {'Past changes'}
-        </Typography>
+        </Typography> */}
         <ChangelogContainer html={pastHtml} />
       </div>
     </>
