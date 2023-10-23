@@ -343,12 +343,16 @@ func updateSuspectStatus(c context.Context, suspect *model.Suspect, cfa *model.C
 	}
 }
 
-func ShouldRunCulpritVerification(c context.Context) (bool, error) {
-	cfg, err := config.Get(c)
+func ShouldRunCulpritVerification(c context.Context, cfa *model.CompileFailureAnalysis) (bool, error) {
+	project, err := datastoreutil.GetProjectForCompileFailureAnalysis(c, cfa)
 	if err != nil {
 		return false, err
 	}
-	return cfg.AnalysisConfig.CulpritVerificationEnabled, nil
+	cfg, err := config.Project(c, project)
+	if err != nil {
+		return false, err
+	}
+	return cfg.CompileAnalysisConfig.CulpritVerificationEnabled, nil
 }
 
 func getParentCommit(ctx context.Context, commit *buildbucketpb.GitilesCommit) (*buildbucketpb.GitilesCommit, error) {

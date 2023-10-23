@@ -21,20 +21,6 @@ import (
 	"go.chromium.org/luci/config/validation"
 )
 
-// Validates the service-wide configuration for LUCI Bisection
-func validateConfig(ctx *validation.Context, cfg *configpb.Config) {
-	if cfg.GerritConfig == nil {
-		ctx.Errorf("missing Gerrit config")
-		return
-	}
-	if cfg.AnalysisConfig == nil {
-		ctx.Errorf("missing Analysis config")
-		return
-	}
-	validateGerritConfig(ctx, cfg.GerritConfig)
-	// TODO(beining@): validate test analysis config.
-}
-
 func validateTestAnalysisConfig(ctx *validation.Context, testAnalysisConfig *configpb.TestAnalysisConfig) {
 	ctx.Enter("test_analysis_config")
 	defer ctx.Exit()
