@@ -38,6 +38,7 @@ message Event {
 
     PurgeCompleted purge_completed = 6;
     TriggeringCLsCompleted triggering_cls_completed = 8;
+    TriggeringCLDepsCompleted triggering_cl_deps_completed = 9;
   }
 }
 
@@ -86,3 +87,13 @@ message TriggeringCLsCompleted {
   repeated OpResult failed = 2;
   repeated OpResult skipped = 3;
 }
+
+message TriggeringCLDepsCompleted {
+  string operation_id = 1;
+  int64 origin = 2;
+  repeated int64 succeeded = 3;
+  repeated cv.internal.changelist.CLError.TriggerDeps failed = 4;
+  repeated int64 incompleted = 5;
+}
+
+
