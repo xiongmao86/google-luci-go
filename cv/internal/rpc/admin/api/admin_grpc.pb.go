@@ -22,6 +22,7 @@ package adminpb
 
 import (
 	context "context"
+	quotapb "go.chromium.org/luci/server/quota/quotapb"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -48,6 +49,8 @@ const (
 	Admin_SendProjectEvent_FullMethodName    = "/cv.internal.rpc.admin.api.Admin/SendProjectEvent"
 	Admin_SendRunEvent_FullMethodName        = "/cv.internal.rpc.admin.api.Admin/SendRunEvent"
 	Admin_ScheduleTask_FullMethodName        = "/cv.internal.rpc.admin.api.Admin/ScheduleTask"
+	Admin_GetAccounts_FullMethodName         = "/cv.internal.rpc.admin.api.Admin/GetAccounts"
+	Admin_ApplyOps_FullMethodName            = "/cv.internal.rpc.admin.api.Admin/ApplyOps"
 )
 
 // AdminClient is the client API for Admin service.
@@ -115,6 +118,10 @@ type AdminClient interface {
 	// shouldn't be scheduled willy-nilly. However, this API is indispensable when
 	// a bunch of BQ rows failed to be exported, say due to a misconfiguration.
 	ScheduleTask(ctx context.Context, in *ScheduleTaskRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// GetAccounts returns the indicated Accounts.
+	GetAccounts(ctx context.Context, in *quotapb.GetAccountsRequest, opts ...grpc.CallOption) (*quotapb.GetAccountsResponse, error)
+	// ApplyOps updates the available resources with the provided operations.
+	ApplyOps(ctx context.Context, in *quotapb.ApplyOpsRequest, opts ...grpc.CallOption) (*quotapb.ApplyOpsResponse, error)
 }
 
 type adminClient struct {
@@ -251,6 +258,24 @@ func (c *adminClient) ScheduleTask(ctx context.Context, in *ScheduleTaskRequest,
 	return out, nil
 }
 
+func (c *adminClient) GetAccounts(ctx context.Context, in *quotapb.GetAccountsRequest, opts ...grpc.CallOption) (*quotapb.GetAccountsResponse, error) {
+	out := new(quotapb.GetAccountsResponse)
+	err := c.cc.Invoke(ctx, Admin_GetAccounts_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminClient) ApplyOps(ctx context.Context, in *quotapb.ApplyOpsRequest, opts ...grpc.CallOption) (*quotapb.ApplyOpsResponse, error) {
+	out := new(quotapb.ApplyOpsResponse)
+	err := c.cc.Invoke(ctx, Admin_ApplyOps_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AdminServer is the server API for Admin service.
 // All implementations must embed UnimplementedAdminServer
 // for forward compatibility
@@ -316,6 +341,10 @@ type AdminServer interface {
 	// shouldn't be scheduled willy-nilly. However, this API is indispensable when
 	// a bunch of BQ rows failed to be exported, say due to a misconfiguration.
 	ScheduleTask(context.Context, *ScheduleTaskRequest) (*emptypb.Empty, error)
+	// GetAccounts returns the indicated Accounts.
+	GetAccounts(context.Context, *quotapb.GetAccountsRequest) (*quotapb.GetAccountsResponse, error)
+	// ApplyOps updates the available resources with the provided operations.
+	ApplyOps(context.Context, *quotapb.ApplyOpsRequest) (*quotapb.ApplyOpsResponse, error)
 	mustEmbedUnimplementedAdminServer()
 }
 
@@ -364,6 +393,12 @@ func (UnimplementedAdminServer) SendRunEvent(context.Context, *SendRunEventReque
 }
 func (UnimplementedAdminServer) ScheduleTask(context.Context, *ScheduleTaskRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ScheduleTask not implemented")
+}
+func (UnimplementedAdminServer) GetAccounts(context.Context, *quotapb.GetAccountsRequest) (*quotapb.GetAccountsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAccounts not implemented")
+}
+func (UnimplementedAdminServer) ApplyOps(context.Context, *quotapb.ApplyOpsRequest) (*quotapb.ApplyOpsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ApplyOps not implemented")
 }
 func (UnimplementedAdminServer) mustEmbedUnimplementedAdminServer() {}
 
@@ -630,6 +665,42 @@ func _Admin_ScheduleTask_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Admin_GetAccounts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(quotapb.GetAccountsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServer).GetAccounts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Admin_GetAccounts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServer).GetAccounts(ctx, req.(*quotapb.GetAccountsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Admin_ApplyOps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(quotapb.ApplyOpsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServer).ApplyOps(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Admin_ApplyOps_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServer).ApplyOps(ctx, req.(*quotapb.ApplyOpsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Admin_ServiceDesc is the grpc.ServiceDesc for Admin service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -692,6 +763,14 @@ var Admin_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ScheduleTask",
 			Handler:    _Admin_ScheduleTask_Handler,
+		},
+		{
+			MethodName: "GetAccounts",
+			Handler:    _Admin_GetAccounts_Handler,
+		},
+		{
+			MethodName: "ApplyOps",
+			Handler:    _Admin_ApplyOps_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
