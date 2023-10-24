@@ -67,6 +67,7 @@ def source_file_filter(input_api):
     r'.+/jquery/.*',  # third party
     r'.+/pb\.discovery\.go$',
     r'.+/pb\.discovery_test\.go$',
+    r'.+\.pb\.ts$',
     r'.+\.pb\.go$',
     r'.+\.pb\.validate\.go$',
     r'.+\.pb_test\.go$',
