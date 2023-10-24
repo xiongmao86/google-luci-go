@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f0ae7b_657579ad",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "```suggestion\n\tconcurrency :\u003d min(len(task.GetTriggeringClDeps().GetDepClids()), maxConcurrency)\n```",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ffaee6_e2fe1797",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "nit: why not just pass `isCanceled`",
+      "range": {
+        "startLine": 146,
+        "startChar": 66,
+        "endLine": 148,
+        "endChar": 2
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b96bc5_6b9932cc",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "I\u0027d consider add following to ensure the for loop will be broken context cancellation.\n```suggestion\n\t\tcase tr :\u003d \u003c-clock.After(ctx, 4*time.Second):\n\t\t\t\tif tr.Err !\u003d nil{\n\t\t\t\t\t\treturn\n\t\t\t\t}\n```",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 41
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca988ec_f2d395f4",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "```suggestion\n\t\"google.golang.org/grpc\"\n\t\"google.golang.org/grpc/codes\"\n\n\t\"go.chromium.org/luci/common/errors\"\n\t\"go.chromium.org/luci/common/logging\"\n\tgerritpb \"go.chromium.org/luci/common/proto/gerrit\"\n\t\"go.chromium.org/luci/common/retry/transient\"\n\t\"go.chromium.org/luci/grpc/grpcutil\"\n\n\t\"go.chromium.org/luci/cv/internal/changelist\"\n\t\"go.chromium.org/luci/cv/internal/common\"\n\t\"go.chromium.org/luci/cv/internal/common/lease\"\n\t\"go.chromium.org/luci/cv/internal/gerrit\"\n\t\"go.chromium.org/luci/cv/internal/gerrit/trigger\"\n\t\"go.chromium.org/luci/cv/internal/prjmanager/prjpb\"\n\t\"go.chromium.org/luci/cv/internal/run\"\n)\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92842496_9f3696a0",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "nit: originCLURL",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 10
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3732d8ea_cd247a5d",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "|| op.isSucceeded() {",
+      "range": {
+        "startLine": 89,
+        "startChar": 14,
+        "endLine": 89,
+        "endChar": 15
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0aceb5b_1efe9c74",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "It\u0027s counter-intuitive that trigger result succeeds if the operation is cancelled. I\u0027d consider have a separate status to represent cancellation.\n\nAlso, this could be checked much earlier before loading the CL and leasing.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fc9ed3_92e1991b",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "Maybe it\u0027s okay to just have one request to minimize the # of call to Gerrit (i.e. \u003d\u003d less likelihood to fail). I feel like it\u0027s okay if \"Triggering CL A, because FULL_RUN is triggered on CL B\" is posted by the original triggerer. WDYT?",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 68
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155d359a_d000bb78",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "postDone",
+      "range": {
+        "startLine": 192,
+        "startChar": 13,
+        "endLine": 192,
+        "endChar": 21
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ad23cc_cd35520f",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "nit: we may also want to provide tag to hide the old messages.",
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db31b0cb_910391c8",
+        "filename": "cv/internal/prjmanager/state/side_effect.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:53:10Z",
+      "side": 1,
+      "message": "should we revert this change?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 43
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
