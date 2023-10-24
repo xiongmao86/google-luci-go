@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d025b37_305884ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-24T19:24:57Z",
+      "side": 1,
+      "message": "approach lgtm",
+      "revId": "8541eedaabeb2d2d37a8f540fb83ba936ab9f7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27fedf94_453f7cd0",
+        "filename": "gae/impl/cloud/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-24T19:24:57Z",
+      "side": 1,
+      "message": "hm - this will set $parent to PTNull... probably ok but I wouldn\u0027t be surprised if it did something different than not setting $parent at all.",
+      "revId": "8541eedaabeb2d2d37a8f540fb83ba936ab9f7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
