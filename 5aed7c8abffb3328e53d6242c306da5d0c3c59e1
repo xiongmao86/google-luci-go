@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bfb444c_e64a1b5d",
+        "filename": "bisection/internal/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T01:33:53Z",
+      "side": 1,
+      "message": "My plan this \n1. deploy this CL \n2. add the luci-bisection.cfg and luci-bisection-dev.cfg for chromium \n3. land the next CL \n\nWhy do you thing line 47 will fail? After this CL get merged, it is ok if we have no config created. The `fetchLatestProjectConfigs` will simply return an empty list.",
+      "parentUuid": "d9d16c15_3ff219f3",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78ce4cd1_7367b815",
         "filename": "bisection/internal/config/config.go",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e653e28_08911dbe",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T01:33:53Z",
+      "side": 1,
+      "message": "This two fields are needed. According to https://pkg.go.dev/go.chromium.org/luci/gae/service/datastore#GetPLS.\n\n_extra means put anything not in the schema to this field. \n_kind mean defines the name of this kind. \n\nMost of code in the file comes from \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/config/project_config.go;l\u003d44?q\u003dresultdb%2Fproject_config\u0026sq\u003d\u0026ss\u003dchromium",
+      "parentUuid": "ad40f1ba_4465d795",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dde17372_dc0f2af3",
         "filename": "bisection/internal/config/project_config.go",
         "patchSetId": 1
@@ -65,6 +101,24 @@
       "writtenOn": "2023-10-24T01:07:47Z",
       "side": 1,
       "message": "Just curious why we need to remove transaction?",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb92bc9f_3c905ed8",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T01:33:53Z",
+      "side": 1,
+      "message": "I am not sure about this one. This code is from https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/config/project_config.go;l\u003d44?q\u003dresultdb%2Fproject_config\u0026sq\u003d\u0026ss\u003dchromium\n\nI suspect this is to make sure fetching cached config from datastore in a non-transactional operation?",
+      "parentUuid": "dde17372_dc0f2af3",
       "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
