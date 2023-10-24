@@ -303,6 +303,24 @@
       "parentUuid": "4fb04b67_397ee028",
       "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "260021e1_61ecc1fe",
+        "filename": "cv/internal/prjmanager/prjpb/tasks.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T22:56:27Z",
+      "side": 1,
+      "message": "yeah, I later saw queue.yaml but forgot to delete the comment.",
+      "parentUuid": "515a809f_696d1b1f",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
