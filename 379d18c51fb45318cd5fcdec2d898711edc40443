@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f715da4_23cdc4ac",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/failures_tab/failures_table_group/failures_table_rows/failures_table_rows.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-24T02:33:43Z",
+      "side": 0,
+      "message": "why was this needed before?",
+      "range": {
+        "startLine": 239,
+        "startChar": 108,
+        "endLine": 239,
+        "endChar": 127
+      },
+      "revId": "379d18c51fb45318cd5fcdec2d898711edc40443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
