@@ -56,6 +56,30 @@
       },
       "revId": "0d9078a580a4bf36d2ca8e03ba5a8a24233fc410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9c3bb5_1c64f82e",
+        "filename": "config/appengine/gaeconfig/lazy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T21:59:24Z",
+      "side": 1,
+      "message": "Yeah, that is true. I noticed this as well. But since no one is calling close, I didn\u0027t bother to make it fully go-routine safe. I added some comment to call it out explicitly.",
+      "parentUuid": "52402d79_8ff9c6d1",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "0d9078a580a4bf36d2ca8e03ba5a8a24233fc410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
