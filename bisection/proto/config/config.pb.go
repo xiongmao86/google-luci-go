@@ -35,6 +35,7 @@ const (
 )
 
 // Config is the service-wide configuration data for LUCI Bisection
+// TODO(beining): Remove this global config, use the project_config.proto for project-specific config.
 type Config struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache

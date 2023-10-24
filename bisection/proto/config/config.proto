@@ -19,6 +19,7 @@ package luci.bisection.config;
 option go_package = "go.chromium.org/luci/bisection/proto/config;configpb";
 
 // Config is the service-wide configuration data for LUCI Bisection
+// TODO(beining): Remove this global config, use the project_config.proto for project-specific config.
 message Config {
   // Configuration data for Gerrit integration for compile failures.
   // TODO (nqmtuan): Rename this to make clear that this is only used for
