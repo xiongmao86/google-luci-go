@@ -19,7 +19,7 @@ import (
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 )
 
-func GenerateTaskLink(build *cloudbuildpb.BuildOperationMetadata) string {
+func GenerateTaskLink(buildID, project string) string {
 	return ""
 }
 
