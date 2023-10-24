@@ -56,7 +56,7 @@ export function LoginPage() {
       >
         login
       </Link>{' '}
-      to see anything useful.
+      to see anything usefulss.
     </div>
   );
 }
