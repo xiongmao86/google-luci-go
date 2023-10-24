@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33999f14_ba231ebe",
+        "filename": "cv/appengine/queue.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T17:04:38Z",
+      "side": 1,
+      "message": "Let\u0027s make sure we have a follow up change to clean up the old one.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481ae7f6_ad6e6bbc",
+        "filename": "cv/internal/prjmanager/prjpb/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T17:04:38Z",
+      "side": 1,
+      "message": "Let\u0027s add some comment to this message please.",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed29b9b_1b029190",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T17:04:38Z",
+      "side": 1,
+      "message": "Mark this as deprecated?",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7808954d_e8106ac9",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T17:04:38Z",
+      "side": 1,
+      "message": "TriggeringCLDeps may have multiple dep ID so I\u0027m not sure if it is feasible to sort this field by dep id or do you mean to sort it by origin ID or operation ID?",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28934148_200aab1a",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T17:04:38Z",
+      "side": 1,
+      "message": "Please revert",
+      "range": {
+        "startLine": 105,
+        "startChar": 43,
+        "endLine": 105,
+        "endChar": 47
+      },
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da1e69a_777856db",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T17:04:38Z",
+      "side": 1,
+      "message": "doc nit:\n```suggestion\n// TriggeringCLDeps propagates the trigger to the deps of a given CL.\n```",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f75cc4_fce3761d",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T17:04:38Z",
+      "side": 1,
+      "message": "Can we add documentation for all the fields?",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb04b67_397ee028",
+        "filename": "cv/internal/prjmanager/prjpb/tasks.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T17:04:38Z",
+      "side": 1,
+      "message": "are we gonna create a new queue for this?",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
