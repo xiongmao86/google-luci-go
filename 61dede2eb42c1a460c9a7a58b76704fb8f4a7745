@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f059b667_c22322d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T06:21:32Z",
+      "side": 1,
+      "message": "DEMO: https://14434-476a6a8-beining-bisectionreleasenot-dot-luci-milo-dev.appspot.com/ui/doc/changelog",
+      "revId": "61dede2eb42c1a460c9a7a58b76704fb8f4a7745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
