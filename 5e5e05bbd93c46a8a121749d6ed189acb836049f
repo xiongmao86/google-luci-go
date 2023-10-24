@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e26b7f_4eb0ee20",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-24T23:45:54Z",
+      "side": 1,
+      "message": "This is what Cloud Datastore library does when using nested structs and `noindex` field option. I\u0027m not sure what happens if the entity-valued property is unindexed, but some of its inner fields are indexed (I assume they won\u0027t be indexed by Cloud Datastore backend, but I haven\u0027t checked).\n\nHere\u0027s what I used for checking:\n\n```\ntype TestEntity struct {\n\tInner TestEntityInner `datastore:\"inner,noindex\"`\n}\n\ntype TestEntityInner struct {\n\tKey    *datastore.Key `datastore:\"__key__\"`\n\tField  int64\n\tDeeper Deeper\n}\n\ntype Deeper struct {\n\tAnother int64\n}\n```",
+      "range": {
+        "startLine": 448,
+        "startChar": 16,
+        "endLine": 449,
+        "endChar": 25
+      },
+      "revId": "5e5e05bbd93c46a8a121749d6ed189acb836049f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
