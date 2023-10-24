@@ -22,6 +22,8 @@ import TableCell from '@mui/material/TableCell';
 import { Problem } from '../problems';
 import { PriorityChip } from '../priority_chip/priority_chip';
 import { StatusChip } from '../status_chip/status_chip';
+import { useSearchParams } from 'react-router-dom';
+import Tooltip from '@mui/material/Tooltip';
 
 interface Props {
   problem: Problem;
@@ -29,8 +31,23 @@ interface Props {
 }
 
 export const ProblemRow = ({ problem, openProblemDialog }: Props) => {
+  const [_, setSearchParams] = useSearchParams();
+
   const handleOpenClicked = () => {
     openProblemDialog(problem);
+  };
+  const handleShowFailures = () => {
+    // TODO: The data model allows each policy to have multiple metrics.
+    // At time of writing, nobody is using this feature so we are not
+    // yet supporting it here. In future, we should update the button
+    // to display a dropdown so the user can select which metric they
+    // want to drill into.
+    const metricID = problem.policy.metrics[0].metricId;
+    setSearchParams((params) => {
+      params.set('tab', 'recent-failures');
+      params.set('filterToMetric', metricID);
+      return params;
+    })
   };
   return <TableRow key={problem.policy.id} data-testid={'policy-row-' + problem.policy.id}>
     <TableCell sx={{ fontSize: '1rem', paddingLeft: '0px', textDecoration: problem.state.isActive ? 'none' : 'line-through' }}>{problem.policy.humanReadableName}</TableCell>
@@ -46,7 +63,19 @@ export const ProblemRow = ({ problem, openProblemDialog }: Props) => {
         label={
           <Typography variant="button">more info</Typography>
         }
-        sx={{ borderRadius: 1 }} />
+        sx={{ borderRadius: 1, marginRight: '0.5rem' }} />
+
+        <Tooltip title={<>View recent failures, filtered to those which contribute to the problem metric.</>}>
+          <Chip
+            aria-label="View failures related to problem"
+            variant="outlined"
+            color="default"
+            onClick={handleShowFailures}
+            label={
+              <Typography variant="button">show failures</Typography>
+            }
+            sx={{ borderRadius: 1 }} />
+        </Tooltip>
     </TableCell>
   </TableRow>;
 };
