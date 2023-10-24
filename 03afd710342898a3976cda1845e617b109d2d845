@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "956b1034_237680a2",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T23:56:37Z",
+      "side": 1,
+      "message": "nits: Is there a reason that you add the `-`(dash) after the curly bracket? \nhttps://pkg.go.dev/text/template#hdr-Text_and_spaces",
+      "revId": "03afd710342898a3976cda1845e617b109d2d845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c4361c7_64b12dab",
         "filename": "bisection/internal/lucianalysis/client.go",
         "patchSetId": 2
