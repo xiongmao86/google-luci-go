@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9550d01_d8a70f0d",
+        "filename": "cv/internal/prjmanager/prjpb/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-24T21:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "481ae7f6_ad6e6bbc",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ed29b9b_1b029190",
@@ -58,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1cbe11_02d7a4b2",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-24T21:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed29b9b_1b029190",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7808954d_e8106ac9",
@@ -71,6 +107,24 @@
       "writtenOn": "2023-10-24T17:04:38Z",
       "side": 1,
       "message": "TriggeringCLDeps may have multiple dep ID so I\u0027m not sure if it is feasible to sort this field by dep id or do you mean to sort it by origin ID or operation ID?",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7d3984_59c44072",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-24T21:43:37Z",
+      "side": 1,
+      "message": "It will be sorted by the origin ID. \n\n```\nTriggeringCLDeps are the CLs (of which deps are being triggered).\n```\nupdated the comment for clarity.",
+      "parentUuid": "7808954d_e8106ac9",
       "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70b33ec_14505a97",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-24T21:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28934148_200aab1a",
+      "range": {
+        "startLine": 105,
+        "startChar": 43,
+        "endLine": 105,
+        "endChar": 47
+      },
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5da1e69a_777856db",
@@ -111,6 +189,24 @@
       "writtenOn": "2023-10-24T17:04:38Z",
       "side": 1,
       "message": "doc nit:\n```suggestion\n// TriggeringCLDeps propagates the trigger to the deps of a given CL.\n```",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce53eef9_db859bd6",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-24T21:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da1e69a_777856db",
       "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec057c37_3ad3c11f",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-24T21:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f75cc4_fce3761d",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fb04b67_397ee028",
@@ -145,6 +259,24 @@
       "writtenOn": "2023-10-24T17:04:38Z",
       "side": 1,
       "message": "are we gonna create a new queue for this?",
+      "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515a809f_696d1b1f",
+        "filename": "cv/internal/prjmanager/prjpb/tasks.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-24T21:43:37Z",
+      "side": 1,
+      "message": "do you mean the change in queue.yaml? Then, yes.",
+      "parentUuid": "4fb04b67_397ee028",
       "revId": "d855d49e0583edbae9745793bd050a43ac7dd10c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
