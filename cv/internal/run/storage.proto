@@ -424,6 +424,7 @@ message OngoingLongOps {
     oneof work {
       // If true, posts a start message.
       bool post_start_message = 3;
+      string post_gerrit_message = 8;
       ResetTriggers reset_triggers = 6;
       cv.internal.tryjob.ExecuteTryjobsPayload execute_tryjobs = 5;
       // The PostActions from different runs can race each other in case

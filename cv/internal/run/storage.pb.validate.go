@@ -3493,6 +3493,18 @@ func (m *OngoingLongOps_Op) validate(all bool) error {
 			errors = append(errors, err)
 		}
 		// no validation rules for PostStartMessage
+	case *OngoingLongOps_Op_PostGerritMessage:
+		if v == nil {
+			err := OngoingLongOps_OpValidationError{
+				field:  "Work",
+				reason: "oneof value cannot be a typed-nil",
+			}
+			if !all {
+				return err
+			}
+			errors = append(errors, err)
+		}
+		// no validation rules for PostGerritMessage
 	case *OngoingLongOps_Op_ResetTriggers_:
 		if v == nil {
 			err := OngoingLongOps_OpValidationError{
