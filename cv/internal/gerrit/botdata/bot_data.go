@@ -38,6 +38,8 @@ const (
 	Start ActionType = "start"
 	// Cancel indicates that LUCI CV has cancelled a Run for Gerrit Change.
 	Cancel = "cancel"
+	// Msg
+	Message = "message"
 )
 
 const (
