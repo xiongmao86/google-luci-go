@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303952c1_99f46e45",
+        "filename": "bisection/proto/config/project_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:12:47Z",
+      "side": 1,
+      "message": "I think this perhaps should be moved to https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4961978/, otherwise we may have some problems with the sequence of deployment.",
+      "revId": "a4b0ba0a40a514ac26b3be34d8a9924d00f1b271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
