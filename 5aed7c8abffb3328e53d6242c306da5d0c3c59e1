@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a39e4e_2fcb3492",
+        "filename": "bisection/internal/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T04:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ce4cd1_7367b815",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad40f1ba_4465d795",
@@ -158,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab63ed4_d6588cc8",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T04:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fba0c15_c700452d",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cea0d22_b95d537a",
@@ -171,6 +207,30 @@
       "writtenOn": "2023-10-24T01:07:47Z",
       "side": 1,
       "message": "Nits: May be add project here?",
+      "range": {
+        "startLine": 171,
+        "startChar": 30,
+        "endLine": 171,
+        "endChar": 36
+      },
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67e7d99_4443678c",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T04:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cea0d22_b95d537a",
       "range": {
         "startLine": 171,
         "startChar": 30,
@@ -204,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3cf181_51459436",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T04:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "684051b6_8e7fa3b2",
+      "range": {
+        "startLine": 174,
+        "startChar": 38,
+        "endLine": 174,
+        "endChar": 44
+      },
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6211b8b8_66a2c359",
@@ -217,6 +301,30 @@
       "writtenOn": "2023-10-24T01:07:47Z",
       "side": 1,
       "message": "Do we want to log the project name here too?",
+      "range": {
+        "startLine": 317,
+        "startChar": 13,
+        "endLine": 317,
+        "endChar": 37
+      },
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfe2e94_3d7578a4",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T04:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6211b8b8_66a2c359",
       "range": {
         "startLine": 317,
         "startChar": 13,
