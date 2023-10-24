@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8e4cc8_c2d4ef30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T21:35:34Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "0d9078a580a4bf36d2ca8e03ba5a8a24233fc410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0fae81_c23d4ed7",
+        "filename": "config/appengine/gaeconfig/lazy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-24T21:35:34Z",
+      "side": 1,
+      "message": "I didn\u0027t upstream it to common config client package because I think this client will only be used here and will go away after no-one is depending on GAE v1 implementation any more.",
+      "revId": "0d9078a580a4bf36d2ca8e03ba5a8a24233fc410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
