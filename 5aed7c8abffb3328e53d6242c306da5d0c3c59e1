@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a94aeae_1a2d8fa9",
+        "filename": "bisection/internal/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:47:19Z",
+      "side": 1,
+      "message": "I think that\u0027s fine. In the worst case if something goes wrong we can catch it on dev first.",
+      "parentUuid": "9bfb444c_e64a1b5d",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78ce4cd1_7367b815",
