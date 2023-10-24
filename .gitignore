@@ -1,4 +1,8 @@
 # Ignore Visual Studio Code project-specific settings files.
 .vscode/
 
+<<<<<<< HEAD
 cloudbuild/test_script
+=======
+cloudbuild/test_script
+>>>>>>> bde028990 ([cloudbuild] implementing call_start_build_task script)
