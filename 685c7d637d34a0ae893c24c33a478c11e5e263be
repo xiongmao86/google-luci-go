@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1494ea07_41dd5960",
+        "filename": "milo/ui/src/app/pages/changelog_page/changelog_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T00:17:49Z",
+      "side": 1,
+      "message": "Should the \"Past changes\" here be deleted? Since \"Past changes\" text is already in the markdown.",
+      "revId": "685c7d637d34a0ae893c24c33a478c11e5e263be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
