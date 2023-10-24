@@ -58,7 +58,7 @@ func RunCreateBuildbucketAgentContextScript(buildID string) *cloudbuildpb.BuildS
 func RunAgent(agentArgs []string) *cloudbuildpb.BuildStep {
 	for idx, arg := range agentArgs {
 		if strings.Contains(arg, "${BUILDBUCKET_AGENT_CONTEXT_FILE}") {
-			agentArgs[idx] = strings.Replace(arg, "${BUILDBUCKET_AGENT_CONTEXT_FILE}", "/workspace/BUILDBUCKET_AGENT_CONTEXT_FILE", 1)
+			agentArgs[idx] = strings.Replace(arg, "${BUILDBUCKET_AGENT_CONTEXT_FILE}", "/workspace/BuildbucketAgentContext.json", 1)
 		}
 	}
 	return &cloudbuildpb.BuildStep{
