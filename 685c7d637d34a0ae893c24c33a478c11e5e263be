@@ -16,6 +16,24 @@
       "message": "Should the \"Past changes\" here be deleted? Since \"Past changes\" text is already in the markdown.",
       "revId": "685c7d637d34a0ae893c24c33a478c11e5e263be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1266e72c_734240b1",
+        "filename": "milo/ui/src/app/pages/changelog_page/changelog_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-24T00:20:02Z",
+      "side": 1,
+      "message": "It\u0027s commented out. We will likely add it back after we have a formal mechanism for annotating highlights.",
+      "parentUuid": "1494ea07_41dd5960",
+      "revId": "685c7d637d34a0ae893c24c33a478c11e5e263be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
