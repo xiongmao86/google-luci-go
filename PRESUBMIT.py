@@ -70,6 +70,7 @@ def source_file_filter(input_api):
     r'.+\.pb\.go$',
     r'.+\.pb\.validate\.go$',
     r'.+\.pb_test\.go$',
+    r'.+\.pb\.ts$',
     r'.+_dec\.go$',
     r'.+.mock\.go$',
     r'.+_mux\.go$',
