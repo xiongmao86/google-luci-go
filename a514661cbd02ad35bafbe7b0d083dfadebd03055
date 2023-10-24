@@ -22,6 +22,30 @@
       },
       "revId": "a514661cbd02ad35bafbe7b0d083dfadebd03055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad97439f_a15ee0c6",
+        "filename": "milo/ui/CHANGELOG.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-24T06:39:34Z",
+      "side": 1,
+      "message": "I removed the margin before the \"past changes\" section. Because it creates an gap between the summary and the detail of the release note. \nThe empty lines adds back the gap to the top of the actual \"past changes\" section.",
+      "parentUuid": "ce08b813_3626870e",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "a514661cbd02ad35bafbe7b0d083dfadebd03055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
