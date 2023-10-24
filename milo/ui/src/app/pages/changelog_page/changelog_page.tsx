@@ -40,7 +40,6 @@ export function ChangelogPage() {
     () => [renderChangelog(changelog.latest), renderChangelog(changelog.past)],
     [changelog],
   );
-
   return (
     <>
       <PageMeta title="What's new" />
@@ -63,7 +62,7 @@ export function ChangelogPage() {
         {/* <Typography variant="h4" sx={{ mt: 15 }}>
           {'Past changes'}
         </Typography> */}
-        <ChangelogContainer sx={{ mt: 15 }} html={pastHtml} />
+        <ChangelogContainer html={pastHtml} />
       </div>
     </>
   );
