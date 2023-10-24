@@ -578,6 +578,13 @@ func (c *clustersServer) QueryClusterFailures(ctx context.Context, req *pb.Query
 		return nil, err
 	}
 
+	// Fetch a recent project configuration.
+	// (May be a recent value that was cached.)
+	cfg, err := readProjectConfig(ctx, project)
+	if err != nil {
+		return nil, err
+	}
+
 	opts := analysis.ReadClusterFailuresOptions{
 		Project:   project,
 		ClusterID: clusterID,
@@ -590,6 +597,10 @@ func (c *clustersServer) QueryClusterFailures(ctx context.Context, req *pb.Query
 		// not be an appstatus error and the client will get an internal
 		// server error.
 		return nil, err
+	}
+	opts.FilterMetrics, err = metricsByName(project, cfg, req.FilterMetrics)
+	if err != nil {
+		return nil, invalidArgumentError(errors.Annotate(err, "filter_metrics").Err())
 	}
 
 	failures, err := c.analysisClient.ReadClusterFailures(ctx, opts)

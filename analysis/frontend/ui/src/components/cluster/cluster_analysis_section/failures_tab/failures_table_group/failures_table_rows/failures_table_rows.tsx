@@ -38,8 +38,6 @@ import {
 } from '@/services/cluster';
 import {
   FailureGroup,
-  GroupKey,
-  VariantGroup,
 } from '@/tools/failures_tools';
 import {
   invocationName,
@@ -53,9 +51,8 @@ import { Tooltip } from '@mui/material';
 
 interface Props {
   project: string;
-  parentKeys?: GroupKey[];
   group: FailureGroup;
-  variantGroups: VariantGroup[];
+  selectedVariantGroups: string[];
   children?: ReactNode;
 }
 
@@ -73,7 +70,7 @@ const NarrowTableCell = styled(TableCell)(() => ({
 const FailuresTableRows = ({
   project,
   group,
-  variantGroups,
+  selectedVariantGroups,
   children = null,
 }: Props) => {
   const [expanded, setExpanded] = useState(false);
@@ -83,19 +80,19 @@ const FailuresTableRows = ({
   };
 
   const ungroupedVariants = (failure: DistinctClusterFailure): VariantPair[] => {
-    const unselectedVariants = variantGroups
-      .filter((v) => !v.isSelected)
-      .map((v) => v.key);
-    const unselectedVariantPairs: (VariantPair | null)[] =
-      unselectedVariants.map((key) => {
-        const value = failure.variant?.def[key];
-        if (value !== undefined) {
-          return { key: key, value: value };
-        }
-        return null;
-      });
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    return unselectedVariantPairs.filter((vp) => vp != null).map((vp) => vp!);
+    const def = failure.variant?.def;
+    const unselectedVariantPairs: VariantPair[] = [];
+    for (const key in def) {
+      if (!Object.prototype.hasOwnProperty.call(def, key)) {
+        continue;
+      }
+      if (selectedVariantGroups.includes(key)) {
+        continue;
+      }
+      const value = def[key] || '';
+      unselectedVariantPairs.push({ key: key, value: value });
+    }
+    return unselectedVariantPairs;
   };
 
   const presubmitRunIcon = (run: PresubmitRun) => {
@@ -236,7 +233,12 @@ const FailuresTableRows = ({
                 </IconButton>
               </div>
               {/** Place test name or variant value in a separate span to allow better testability */}
-              <div style={{ flex: '1 1 auto', cursor: 'pointer', wordBreak: 'break-word' }} onClick={e => { e.preventDefault(); toggleExpand(); }}>{group.key.value || 'none'}</div>
+              <div style={{ flex: '0 0 auto' }} onClick={e => { e.preventDefault(); toggleExpand(); }}>
+                <Chip label={group.key.key || 'Test'} sx={{cursor: 'pointer'}}/>&nbsp;
+              </div>
+              <div style={{ flex: '1 1 auto', cursor: 'pointer', wordBreak: 'break-word' }} onClick={e => { e.preventDefault(); toggleExpand(); }}>
+                {group.key.value || 'none'}
+              </div>
               <div style={{ flex: '0 0 auto', width: '40px', textAlign: 'center' }}>
                 {group.key.type == 'test' ?
                   <Tooltip title={<><b>Test History</b><br />View all recent results of this test including passes and failures in other clusters. Results are filtered by the selected 'Group By' fields.</>}>

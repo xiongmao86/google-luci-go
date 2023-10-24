@@ -199,6 +199,14 @@ export interface QueryClusterFailuresRequest {
   // The resource name of the cluster failures to retrieve.
   // Format: projects/{project}/clusters/{cluster_algorithm}/{cluster_id}/failures.
   parent: string;
+
+  // The resource name(s) of the metrics for which failures should
+  // be displayed. Multiple values are treated as an 'OR'.
+  // Format: metrics/{metric_id}.
+  //
+  // If no metrics are specified here, then no filtering is performed
+  // and all failures can be returned.
+  filterMetrics?: string[];
 }
 
 export interface QueryClusterFailuresResponse {
