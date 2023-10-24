@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d16c15_3ff219f3",
+        "filename": "bisection/internal/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:07:47Z",
+      "side": 1,
+      "message": "I wonder how are we going to deploy this change? Are we landing this CL first, and create the CL to create the luci-bisection.cfg config, and land https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4961979/?\n\nIn this case, will line 47 fail, because we have no config created?",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ce4cd1_7367b815",
+        "filename": "bisection/internal/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:07:47Z",
+      "side": 1,
+      "message": "Nits: Perhaps put a TODO to remove it?",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad40f1ba_4465d795",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:07:47Z",
+      "side": 1,
+      "message": "Is there a reason that we need this, and \"_kind\"?",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde17372_dc0f2af3",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:07:47Z",
+      "side": 1,
+      "message": "Just curious why we need to remove transaction?",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fba0c15_c700452d",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:07:47Z",
+      "side": 1,
+      "message": "Do we want to add the project here?",
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cea0d22_b95d537a",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:07:47Z",
+      "side": 1,
+      "message": "Nits: May be add project here?",
+      "range": {
+        "startLine": 171,
+        "startChar": 30,
+        "endLine": 171,
+        "endChar": 36
+      },
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684051b6_8e7fa3b2",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:07:47Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 174,
+        "startChar": 38,
+        "endLine": 174,
+        "endChar": 44
+      },
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6211b8b8_66a2c359",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:07:47Z",
+      "side": 1,
+      "message": "Do we want to log the project name here too?",
+      "range": {
+        "startLine": 317,
+        "startChar": 13,
+        "endLine": 317,
+        "endChar": 37
+      },
+      "revId": "5aed7c8abffb3328e53d6242c306da5d0c3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
