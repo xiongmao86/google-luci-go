@@ -33,6 +33,24 @@
       "message": "Thanks for implementing the check, Matthew!\n\nWhat\u0027s the plan to test the configuration? Can we deploy a testing instance and run a couple of test runs against it to check that the ACL is being applied?\n\nAlso, I think the current [luci-resultdb.cfg](https://chrome-internal.googlesource.com/chromeos/infra/config/+/refs/heads/main/luci-resultdb.cfg) is out of sync. Please wait until we update it before deploying the new changes to prod. Thanks",
       "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00587eeb_c7398412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-24T00:26:37Z",
+      "side": 1,
+      "message": "At the moment we are blocked on a design question - do partners ever need to upload to the board-model realms.  Do you know the answer?  If not we will need to wait for Jason to return.\n\nIf this isn\u0027t safe to release to production yet I can\u0027t merge the CL, as we need to keep ResultDB releasable at all times.  My understanding was that this change should be safe to release as nothing is using it yet.  Please let me know when you are happy with the configs, I will not merge this until then (and until the above design question is resolved).",
+      "parentUuid": "adddbe07_f7b4c91c",
+      "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
