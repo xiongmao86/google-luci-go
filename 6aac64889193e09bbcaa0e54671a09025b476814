@@ -46,6 +46,30 @@
       },
       "revId": "6aac64889193e09bbcaa0e54671a09025b476814",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9797a488_a1ce11df",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/failures_tab/failures_table_group/failures_table_rows/failures_table_rows.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-24T06:16:41Z",
+      "side": 1,
+      "message": "I think if there are clickable elements in a container, the container should not be clickable itself.\n\nCurrently there is a small gap where the cursor changes to non-clickable, which lets the user know they can now safely click to go to the history.  It is subtle, but at least I find it useful when navigating interfaces.",
+      "parentUuid": "ae1a18ea_38c219e0",
+      "range": {
+        "startLine": 270,
+        "startChar": 10,
+        "endLine": 271,
+        "endChar": 59
+      },
+      "revId": "6aac64889193e09bbcaa0e54671a09025b476814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

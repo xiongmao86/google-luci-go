@@ -22,6 +22,30 @@
       },
       "revId": "379d18c51fb45318cd5fcdec2d898711edc40443",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e1c6d5_68ef5f1f",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/failures_tab/failures_table_group/failures_table_rows/failures_table_rows.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-24T06:16:41Z",
+      "side": 0,
+      "message": "It wasn\u0027t needed, I missed removing it in the last CL when I changed from a link back to a div.",
+      "parentUuid": "8f715da4_23cdc4ac",
+      "range": {
+        "startLine": 239,
+        "startChar": 108,
+        "endLine": 239,
+        "endChar": 127
+      },
+      "revId": "379d18c51fb45318cd5fcdec2d898711edc40443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
