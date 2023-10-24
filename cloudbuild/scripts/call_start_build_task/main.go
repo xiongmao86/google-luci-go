@@ -25,7 +25,6 @@ import (
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/cloudbuild/common"
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"google.golang.org/grpc"
@@ -139,8 +138,8 @@ func main() {
 	ctx := context.Background()
 	err := mainImp(ctx)
 	if err != nil {
-		logging.Errorf(ctx, err.Error())
+		fmt.Println(ctx, err.Error())
 	} else {
-		logging.Infof(ctx, "Success")
+		fmt.Println(ctx, "Success")
 	}
 }
