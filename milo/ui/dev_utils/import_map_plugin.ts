@@ -1,0 +1,122 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import { createHash } from 'crypto';
+import * as path from 'path';
+
+import { PluginOption } from 'vite';
+
+const SOURCE_MAPPING_URL_RE = /^\/\/# sourceMappingURL=(.+)$/m;
+
+export const HASH_TAG = '<contenthash>';
+
+/**
+ * Given a URL `path` from a URL `base` path, returns the absolute URL path.
+ */
+function absUrlPath(base: string, path: string) {
+  const DUMMY_DOMAIN = 'http://dummy.domain/';
+  const url = new URL(path, DUMMY_DOMAIN + base);
+  return url.toString().slice(DUMMY_DOMAIN.length);
+}
+
+/**
+ * A plugin that use the import map to support adding hashes to the generated
+ * files without adding hashes to the import statements. As a result, updating a
+ * single file won't trigger cascading hash updates and therefore cascading
+ * cache invalidation.
+ *
+ * Use <contenthash> instead of [hash] in the entry and chunk filenames to
+ * ensure that the hash is not resolved by the bundler at build time (and
+ * therefore leading to cascading hash updates).
+ */
+export function importMapPlugin(): PluginOption {
+  let base = '';
+  let importMap: { [key: string]: string } = {};
+  return {
+    name: 'import-map-plugin',
+    configResolved(config) {
+      base = config.base;
+      importMap = {};
+    },
+    generateBundle(_opts, bundle) {
+      // Map old sourcemap filenames (with content hash placeholder) to new
+      // sourcemap filenames (with the real content hash).
+      const smFilenameMap: { [key: string]: string } = {};
+
+      for (const chunk of Object.values(bundle)) {
+        if (chunk.type !== 'chunk') {
+          continue;
+        }
+
+        const contentHash = createHash('md5')
+          .update(chunk.code)
+          .digest('hex')
+          .slice(0, 8);
+        const hashedFilename = chunk.fileName.replace(HASH_TAG, contentHash);
+        importMap[path.join(base, chunk.fileName)] = path.join(
+          base,
+          hashedFilename,
+        );
+
+        // Record the sourcemap URL and fill the content hash placeholder. Store
+        // the mapping so it can be used to update sourcemap chunk filenames
+        // later.
+        const match = SOURCE_MAPPING_URL_RE.exec(chunk.code);
+        if (match) {
+          const resolvedSM = absUrlPath(chunk.fileName, match[1]);
+          smFilenameMap[resolvedSM] = absUrlPath(
+            chunk.fileName,
+            match[1].replace(HASH_TAG, contentHash),
+          );
+        }
+
+        // Populate the content hash placeholder in the filename and the
+        // sourcemap URL.
+        chunk.fileName = hashedFilename;
+        chunk.code = chunk.code.replace(SOURCE_MAPPING_URL_RE, (url) =>
+          url.replace(HASH_TAG, contentHash),
+        );
+      }
+
+      // Fill the content hash placeholder in all the sourcemap filenames.
+      for (const chunk of Object.values(bundle)) {
+        if (chunk.type !== 'asset' || !chunk.fileName.endsWith('.map')) {
+          continue;
+        }
+
+        const newFilename = smFilenameMap[absUrlPath('', chunk.fileName)];
+        if (!newFilename) {
+          continue;
+        }
+
+        chunk.fileName = newFilename;
+      }
+    },
+    transformIndexHtml: (html) => {
+      return {
+        html,
+        tags: [
+          {
+            tag: 'script',
+            attrs: {
+              type: 'importmap',
+            },
+            children: JSON.stringify({ imports: importMap }),
+            injectTo: 'head-prepend',
+          },
+        ],
+      };
+    },
+  };
+}

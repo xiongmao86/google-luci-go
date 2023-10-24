@@ -21,6 +21,7 @@ import { PluginOption, defineConfig, loadEnv } from 'vite';
 import { VitePWA as vitePWA } from 'vite-plugin-pwa';
 import tsconfigPaths from 'vite-tsconfig-paths';
 
+import { importMapPlugin } from './dev_utils/import_map_plugin';
 import { routes } from './src/app/routes';
 import { AuthState, msToExpire } from './src/common/api/auth_state';
 import { regexpsForRoutes } from './src/generic_libs/tools/react_router_utils';
@@ -123,12 +124,13 @@ export default defineConfig(({ mode }) => {
           root_sw: './src/app/root_sw.ts',
         },
         output: {
+          chunkFileNames: 'immutable/[name]-<contenthash>.js',
           // 'root_sw' needs to be referenced by URL therefore cannot have a
           // hash in its filename.
           entryFileNames: (chunkInfo) =>
             chunkInfo.name === 'root_sw'
               ? '[name].js'
-              : 'immutable/[name]-[hash:8].js',
+              : 'immutable/[name]-<contenthash>.js',
         },
       },
       // Set to 8 MB to silence warnings. The files are cached by service worker
@@ -172,7 +174,8 @@ export default defineConfig(({ mode }) => {
       {
         name: 'inject-prefetches-in-html',
         transformIndexHtml: (html, ctx) => {
-          const jsChunks = Object.keys(ctx.bundle || {})
+          const jsChunks = Object.values(ctx.bundle || {})
+            .map((chunk) => chunk.fileName)
             // Prefetch all JS files so users are less likely to run into errors
             // when navigating between views after a new LUCI UI version is
             // deployed.
@@ -187,11 +190,11 @@ export default defineConfig(({ mode }) => {
 
           return {
             html,
-            tags: jsChunks.map((chunkName) => ({
+            tags: jsChunks.map((chunk) => ({
               tag: 'link',
               attrs: {
                 rel: 'prefetch',
-                href: `/ui/${chunkName}`,
+                href: `/ui/${chunk}`,
                 as: 'script',
               },
               injectTo: 'head',
@@ -259,6 +262,7 @@ export default defineConfig(({ mode }) => {
           });
         },
       },
+      importMapPlugin(),
       react({
         babel: {
           configFile: true,
