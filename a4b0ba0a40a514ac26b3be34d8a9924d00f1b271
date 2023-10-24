@@ -34,6 +34,24 @@
       "parentUuid": "303952c1_99f46e45",
       "revId": "a4b0ba0a40a514ac26b3be34d8a9924d00f1b271",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869fcbd4_8339f08b",
+        "filename": "bisection/proto/config/project_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-24T01:55:03Z",
+      "side": 1,
+      "message": "I am not 100% sure on this, I just think there is a possibility that moving files around may affect the marshalling/unmarshalling of the underlying proto object, so the proto that we stored in datastore may have problem in loading.\n\nI am just thinking it may be safer to do this in the other CL.",
+      "parentUuid": "d6357786_06026a29",
+      "revId": "a4b0ba0a40a514ac26b3be34d8a9924d00f1b271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
