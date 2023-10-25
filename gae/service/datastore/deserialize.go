@@ -188,7 +188,7 @@ func (d Deserializer) Property(buf cmpbin.ReadableBytesBuffer) (p Property, err 
 	case PTGeoPoint:
 		val, err = d.GeoPoint(buf)
 	case PTPropertyMap:
-		val, err = d.PropertyMap(buf)
+		val, err = d.propertyMap(buf, true)
 	case PTKey:
 		val, err = d.Key(buf)
 	case PTBlobKey:
@@ -206,9 +206,20 @@ func (d Deserializer) Property(buf cmpbin.ReadableBytesBuffer) (p Property, err 
 	return
 }
 
+// PropertyMap reads a top-level PropertyMap from the buffer. `context` and
+// friends behave the same way that they do for ReadKey.
+func (d Deserializer) PropertyMap(buf cmpbin.ReadableBytesBuffer) (PropertyMap, error) {
+	return d.propertyMap(buf, false)
+}
+
 // PropertyMap reads a PropertyMap from the buffer. `context` and
 // friends behave the same way that they do for ReadKey.
-func (d Deserializer) PropertyMap(buf cmpbin.ReadableBytesBuffer) (pm PropertyMap, err error) {
+//
+// If `allowMeta` is true, will accept meta properties. Otherwise they must not
+// appear. Meta fields are allowed only in nested property maps. The meta info
+// about the top-level property map is usually propagated separately outside of
+// it.
+func (d Deserializer) propertyMap(buf cmpbin.ReadableBytesBuffer, allowMeta bool) (pm PropertyMap, err error) {
 	defer recoverTo(&err)
 
 	numRows := uint64(0)

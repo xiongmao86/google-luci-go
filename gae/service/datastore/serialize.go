@@ -177,7 +177,7 @@ func (s Serializer) indexValue(buf cmpbin.WriteableBytesBuffer, v any) (err erro
 	case GeoPoint:
 		err = s.GeoPoint(buf, t)
 	case PropertyMap:
-		err = s.PropertyMap(buf, t)
+		err = s.propertyMap(buf, t, true)
 	case *Key:
 		err = s.Key(buf, t)
 
@@ -193,14 +193,24 @@ func (s Serializer) indexValue(buf cmpbin.WriteableBytesBuffer, v any) (err erro
 // If WritePropertyMapDeterministic is true, then the rows will be sorted by
 // property name before they're serialized to buf (mostly useful for testing,
 // but also potentially useful if you need to make a hash of the property data).
+func (s Serializer) PropertyMap(buf cmpbin.WriteableBytesBuffer, pm PropertyMap) error {
+	return s.propertyMap(buf, pm, false)
+}
+
+// propertyMap writes an entire PropertyMap to the buffer.
 //
-// Write skips metadata keys.
-func (s Serializer) PropertyMap(buf cmpbin.WriteableBytesBuffer, pm PropertyMap) (err error) {
+// If `withMeta` is true, will serialize meta fields as well. Otherwise will
+// skip them. Meta field are allowed only in nested property maps. Top-level
+// properties maps should not have them.
+func (s Serializer) propertyMap(buf cmpbin.WriteableBytesBuffer, pm PropertyMap, withMeta bool) (err error) {
 	defer recoverTo(&err)
 	rows := make(sort.StringSlice, 0, len(pm))
 	tmpBuf := &bytes.Buffer{}
-	pm, _ = pm.Save(false)
 	for name, pdata := range pm {
+		if !withMeta && isMetaKey(name) {
+			continue
+		}
+
 		tmpBuf.Reset()
 		_, e := cmpbin.WriteString(tmpBuf, name)
 		panicIf(e)
