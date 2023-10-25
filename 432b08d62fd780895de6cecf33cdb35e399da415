@@ -401,6 +401,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b88133c_75efe1a3",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-25T23:55:52Z",
+      "side": 1,
+      "message": "Updated to send a single request.",
+      "parentUuid": "d175b5da_525561fd",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 68
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155d359a_d000bb78",
