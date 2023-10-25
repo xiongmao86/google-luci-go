@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20cbe7a6_cd8477b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-25T05:41:15Z",
+      "side": 1,
+      "message": "Hi Tuan, can you approve this CL again? \nFYI, I am not sure if deleting the config.proto will break anything as the service level config still exists in the config repo. If it does, I will create another CL to add the config.proto back, and delete it afterward.",
+      "revId": "dc4544cf32b4bdc8edf20f86023246526a152776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
