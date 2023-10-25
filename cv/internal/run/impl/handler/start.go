@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -139,6 +140,18 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 	case err == quota.ErrQuotaApply && quotaOp.GetStatus() == quotapb.OpResult_ERR_UNDERFLOW:
 		// run quota isn't currently available for the user; leave the run in pending.
 		logging.Debugf(ctx, "Run quota underflow for %s; leaving the run %s pending", rs.Run.Owner.Email(), rs.Run.ID)
+
+		// Post pending message to all gerrit CLs for this run.
+		rs.EnqueueLongOp(&run.OngoingLongOps_Op{
+			Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxPostStartMessageDuration)),
+			Work: &run.OngoingLongOps_Op_PostGerritMessage{
+				PostGerritMessage: &run.OngoingLongOps_Op_PostGerritMessagePayload{
+					Message: fmt.Sprintf("User %s has exhausted their run quota. This run will start once the quota balance has recovered.", rs.Run.Owner.Email()),
+					Notify:  gerritpb.Notify_NOTIFY_NONE,
+				},
+			},
+		})
+
 		return &Result{State: rs}, nil
 	case err == quota.ErrQuotaApply:
 		return nil, errors.Annotate(err, "QM.DebitRunQuota: unexpected quotaOp Status %s", quotaOp.GetStatus()).Tag(transient.Tag).Err()
