@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9622aafe_2171cc86",
+        "filename": "gae/service/datastore/pls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-25T21:50:25Z",
+      "side": 1,
+      "message": "No pointers, just \"struct\". Also you reminded me I wanted to add a check to skip storing empty PropertyMap.",
+      "parentUuid": "5029bc89_b6617029",
+      "range": {
+        "startLine": 92,
+        "startChar": 50,
+        "endLine": 92,
+        "endChar": 56
+      },
+      "revId": "f627a7656f0bbd795d6eb91ecdf68f1d8dd29ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5793243d_f26534fa",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f50d91_6ee721ce",
+        "filename": "gae/service/datastore/pls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-25T21:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5793243d_f26534fa",
+      "range": {
+        "startLine": 104,
+        "startChar": 51,
+        "endLine": 104,
+        "endChar": 54
+      },
+      "revId": "f627a7656f0bbd795d6eb91ecdf68f1d8dd29ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98aa7ee7_a95e6a94",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-25T20:43:10Z",
       "side": 1,
       "message": "I would phrase this as a \u0027NOTE: Python ...\u0027. It may actually be an intentional choice to turn them on, the reader just needs to be aware that python will not be indexing them, so they will have spotty indexes while python is still writing them.",
+      "range": {
+        "startLine": 108,
+        "startChar": 26,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "f627a7656f0bbd795d6eb91ecdf68f1d8dd29ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08be6cc8_27ff4617",
+        "filename": "gae/service/datastore/pls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-25T21:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98aa7ee7_a95e6a94",
       "range": {
         "startLine": 108,
         "startChar": 26,
