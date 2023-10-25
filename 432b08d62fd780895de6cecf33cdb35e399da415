@@ -379,6 +379,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d175b5da_525561fd",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-25T16:27:43Z",
+      "side": 1,
+      "message": "aha, clearly the today me disagree with the yesterday me. I\u0027m fine either way, but if we are going with 2 request way, I\u0027d consider ignore the error completely for post message failure which you kinda did it in `isSucceeded` function, but I\u0027d go above and beyond to ignore the error of post message so that LUCI CV don\u0027t spend time on retrying the failed post at all.",
+      "parentUuid": "453376f8_77e6a697",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 68
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "155d359a_d000bb78",
         "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
         "patchSetId": 6
@@ -496,6 +520,30 @@
       "side": 1,
       "message": "No. This CL is mainly to avoid having to include changes for `state/*` in this CL.\n\n`p` is from the old message `TriggeringCL`. If I change side_effect.go to use the new proto message, `TriggeringCLDeps`, then I would have to include changes for state/{handlers,component.go}.",
       "parentUuid": "db31b0cb_910391c8",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 43
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b877a1_4e2f9cf4",
+        "filename": "cv/internal/prjmanager/state/side_effect.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-25T16:27:43Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "31aebfbf_a989f41c",
       "range": {
         "startLine": 161,
         "startChar": 0,
