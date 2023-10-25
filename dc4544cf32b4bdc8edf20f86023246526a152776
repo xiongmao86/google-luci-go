@@ -52,6 +52,24 @@
       "parentUuid": "65c63897_ca6b46a6",
       "revId": "dc4544cf32b4bdc8edf20f86023246526a152776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1224e2_ab8f1880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-25T06:18:21Z",
+      "side": 1,
+      "message": "\u003e I think it can make some random change and run git cl presubmit in the config repo\n\nJust FYI, the presubmit didn\u0027t work for me last time, it was supposed to catch the config error, but it didn\u0027t https://chrome-internal-review.googlesource.com/c/infradata/config/+/6553255.\n\nI only knew about it when I received an email later\n\n```\nHi nqmtuan,\n\nSome configs in revision 49d1e1e in infradata/config repo have validation errors. luci-config had to reject all configs in this revision.\n\nERROR: config.cfg: in \"config.cfg\": failed to unmarshal as text proto: line 57: unknown field name \"excluded_test_pools\" in configpb.TestAnalysisConfig\nERROR: config.cfg: in \"config.cfg\": invalid Config proto message: proto: (line 57:3): unknown field: excluded_test_pools\nPlease correct these errors. If you have questions, ask CCed people.\n\nIf a .proto file was updated recently, the service performing validation of \"invalid\" file(s) may need to be redeployed.\n\nConfigs in revision 6ca11f0 will remain active until new valid ones are committed.\n```",
+      "parentUuid": "f9c6ddf5_f260d4c4",
+      "revId": "dc4544cf32b4bdc8edf20f86023246526a152776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
