@@ -69,6 +69,24 @@
       "parentUuid": "5c4361c7_64b12dab",
       "revId": "03afd710342898a3976cda1845e617b109d2d845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc4e97c_dbd9120b",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-25T01:02:13Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1495575",
+      "parentUuid": "53a0cd12_bfde019e",
+      "revId": "03afd710342898a3976cda1845e617b109d2d845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
