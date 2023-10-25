@@ -16,6 +16,24 @@
       "message": "Hi Tuan, can you approve this CL again? \nFYI, I am not sure if deleting the config.proto will break anything as the service level config still exists in the config repo. If it does, I will create another CL to add the config.proto back, and delete it afterward.",
       "revId": "dc4544cf32b4bdc8edf20f86023246526a152776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c63897_ca6b46a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-25T05:51:41Z",
+      "side": 1,
+      "message": "SGTM.\n\nJust wonder how can we check if it breaks something? Is it possible that it may break on the next CL that touch LUCI config?\n\nIn this case, would it make sense to:\n1. Do not delete the config.proto from this CL\n2. Delete the service level config\n3. Delete the config.proto in a separate CL?\n\nBy the way, just double check if you added the chromium project config?",
+      "parentUuid": "20cbe7a6_cd8477b3",
+      "revId": "dc4544cf32b4bdc8edf20f86023246526a152776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
