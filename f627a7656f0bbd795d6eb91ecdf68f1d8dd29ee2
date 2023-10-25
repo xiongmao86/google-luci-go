@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5029bc89_b6617029",
+        "filename": "gae/service/datastore/pls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-25T20:43:10Z",
+      "side": 1,
+      "message": "struct? or *struct?",
+      "range": {
+        "startLine": 92,
+        "startChar": 50,
+        "endLine": 92,
+        "endChar": 56
+      },
+      "revId": "f627a7656f0bbd795d6eb91ecdf68f1d8dd29ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5793243d_f26534fa",
+        "filename": "gae/service/datastore/pls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-25T20:43:10Z",
+      "side": 1,
+      "message": "I would maybe make this \"ALL\" to be extra clear",
+      "range": {
+        "startLine": 104,
+        "startChar": 51,
+        "endLine": 104,
+        "endChar": 54
+      },
+      "revId": "f627a7656f0bbd795d6eb91ecdf68f1d8dd29ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98aa7ee7_a95e6a94",
+        "filename": "gae/service/datastore/pls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-25T20:43:10Z",
+      "side": 1,
+      "message": "I would phrase this as a \u0027NOTE: Python ...\u0027. It may actually be an intentional choice to turn them on, the reader just needs to be aware that python will not be indexing them, so they will have spotty indexes while python is still writing them.",
+      "range": {
+        "startLine": 108,
+        "startChar": 26,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "f627a7656f0bbd795d6eb91ecdf68f1d8dd29ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
