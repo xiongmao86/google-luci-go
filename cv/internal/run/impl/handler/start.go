@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -43,9 +44,9 @@ import (
 )
 
 const (
-	// maxPostStartMessageDuration is the max time that a Run will be waiting for
-	// the starting message to be posted on every CL.
-	maxPostStartMessageDuration = 8 * time.Minute
+	// maxPostMessageDuration is the max time that a Run will be waiting for
+	// a message to be posted on every CL.
+	maxPostMessageDuration = 8 * time.Minute
 
 	logEntryLabelPostStartMessage = "Posting Starting Message"
 )
@@ -139,6 +140,18 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 	case err == quota.ErrQuotaApply && quotaOp.GetStatus() == quotapb.OpResult_ERR_UNDERFLOW:
 		// run quota isn't currently available for the user; leave the run in pending.
 		logging.Debugf(ctx, "Run quota underflow for %s; leaving the run %s pending", rs.Run.Owner.Email(), rs.Run.ID)
+
+		// Post pending message to all gerrit CLs for this run.
+		rs.EnqueueLongOp(&run.OngoingLongOps_Op{
+			Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxPostMessageDuration)),
+			Work: &run.OngoingLongOps_Op_PostGerritMessage{
+				PostGerritMessage: &run.OngoingLongOps_Op_PostGerritMessagePayload{
+					Message: fmt.Sprintf("User %s has exhausted their run quota. This run will start once the quota balance has recovered.", rs.Run.Owner.Email()),
+					Notify:  gerritpb.Notify_NOTIFY_NONE,
+				},
+			},
+		})
+
 		return &Result{State: rs}, nil
 	case err == quota.ErrQuotaApply:
 		return nil, errors.Annotate(err, "QM.DebitRunQuota: unexpected quotaOp Status %s", quotaOp.GetStatus()).Tag(transient.Tag).Err()
@@ -183,7 +196,7 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 	// New patchset runs should be quiet.
 	if rs.Mode != run.NewPatchsetRun {
 		rs.EnqueueLongOp(&run.OngoingLongOps_Op{
-			Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxPostStartMessageDuration)),
+			Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxPostMessageDuration)),
 			Work: &run.OngoingLongOps_Op_PostStartMessage{
 				PostStartMessage: true,
 			},
@@ -247,7 +260,7 @@ func (impl *Impl) onCompletedPostStartMessage(ctx context.Context, rs *state.Run
 		// post starting message.
 		rs.LogInfo(ctx, logEntryLabelPostStartMessage, "Failed to post the starting message")
 	case eventpb.LongOpCompleted_EXPIRED:
-		rs.LogInfo(ctx, logEntryLabelPostStartMessage, fmt.Sprintf("Failed to post the starting message within the %s deadline", maxPostStartMessageDuration))
+		rs.LogInfo(ctx, logEntryLabelPostStartMessage, fmt.Sprintf("Failed to post the starting message within the %s deadline", maxPostMessageDuration))
 	case eventpb.LongOpCompleted_SUCCEEDED:
 		// TODO(tandrii): simplify once all such events have timestamp.
 		if t := result.GetPostStartMessage().GetTime(); t != nil {
