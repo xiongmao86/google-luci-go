@@ -69,6 +69,24 @@
       "parentUuid": "00587eeb_c7398412",
       "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1f4cba_55b78926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-25T05:46:46Z",
+      "side": 1,
+      "message": "Is the parter write access to board/model realms something that is still in progress?  From what I can see only the lab account is currently configured to have write access: https://source.corp.google.com/h/chrome-internal/chromeos/codesearch/+/main:infra/config/luci/realms.cfg;l\u003d3115?q\u003drealms.cfg",
+      "parentUuid": "b5890e58_859a7c7f",
+      "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
