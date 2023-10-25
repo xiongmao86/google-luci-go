@@ -27,10 +27,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
-	"go.chromium.org/luci/gae/filter/txndefer"
-	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/quota"
-
 	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -40,7 +36,15 @@ import (
 	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/cv/internal/rpc/versioning"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
+	"go.chromium.org/luci/gae/filter/txndefer"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/quota"
+)
+
+const (
+	logEntryLabelPostGerritMessage = "Posting Gerrit Message"
 )
 
 // endRun sets Run to the provided status and populates `EndTime`.
@@ -149,6 +153,41 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status,
 			return nil
 		},
 	)
+}
+
+func (impl *Impl) onCompletedPostGerritMessage(ctx context.Context, rs *state.RunState, op *run.OngoingLongOps_Op, result *eventpb.LongOpCompleted) (*Result, error) {
+	opID := result.GetOperationId()
+	rs = rs.ShallowCopy()
+	rs.RemoveCompletedLongOp(opID)
+	if rs.Status != run.Status_RUNNING {
+		logging.Warningf(ctx, "Long operation to post gerrit message completed but Run is %s: %s", rs.Status, result)
+		return &Result{State: rs}, nil
+	}
+
+	switch result.GetStatus() {
+	case eventpb.LongOpCompleted_FAILED:
+		// NOTE: if there are several CLs across different projects, detailed
+		// failure may have sensitive info which shouldn't be shared elsewhere.
+		// Future improvement: if posting gerrit message is a common problem,
+		// record `result` message and render links to CLs on which CV failed to
+		// post gerrit message.
+		rs.LogInfof(ctx, logEntryLabelPostGerritMessage, "Failed to post gerrit message: %s", result.GetPostGerritMessage().GetMessage())
+	case eventpb.LongOpCompleted_EXPIRED:
+		rs.LogInfo(ctx, logEntryLabelPostGerritMessage, fmt.Sprintf("Failed to post the message to gerrit within the %s deadline", maxPostMessageDuration))
+	case eventpb.LongOpCompleted_SUCCEEDED:
+		// TODO(tandrii): simplify once all such events have timestamp.
+		if t := result.GetPostGerritMessage().GetTime(); t != nil {
+			rs.LogInfofAt(t.AsTime(), logEntryLabelPostGerritMessage, "posted the gerrit message on each CL: %s", result.GetPostGerritMessage().GetMessage())
+		} else {
+			rs.LogInfof(ctx, logEntryLabelPostGerritMessage, "posted the gerrit message on each CL: %s", result.GetPostGerritMessage().GetMessage())
+		}
+	case eventpb.LongOpCompleted_CANCELLED:
+		rs.LogInfo(ctx, logEntryLabelPostGerritMessage, "cancelled posting gerrit message on CL(s)")
+	default:
+		panic(fmt.Errorf("unexpected LongOpCompleted status: %s", result.GetStatus()))
+	}
+
+	return &Result{State: rs}, nil
 }
 
 // removeRunFromCLs atomically updates state of CL entities involved in this
