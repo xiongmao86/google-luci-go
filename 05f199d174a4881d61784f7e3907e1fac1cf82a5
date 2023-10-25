@@ -22,6 +22,30 @@
       },
       "revId": "05f199d174a4881d61784f7e3907e1fac1cf82a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0eb0ef4_e8d1bbe3",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-25T23:09:40Z",
+      "side": 1,
+      "message": "```\ngo.chromium.org/luci/cv/internal/run/storage.proto:435:7: \"gerrit.Notify\" is resolved to \"cv.internal.gerrit.Notify\", which is not defined. The innermost scope is searched first in name resolution. Consider using a leading \u0027.\u0027(i.e., \".gerrit.Notify\") to start from the outermost scope.\n```\n\ncproto resolves `gerrit.Notify` as `cv.internal.gerrit.Notify` given `message Op {...}`.",
+      "parentUuid": "0dbb2ee0_c31f6ed2",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 8
+      },
+      "revId": "05f199d174a4881d61784f7e3907e1fac1cf82a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
