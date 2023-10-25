@@ -148,7 +148,7 @@ func main() {
 
 		// Task queues
 		compilefailuredetection.RegisterTaskClass()
-		revertculprit.RegisterTaskClass()
+		revertculprit.RegisterTaskClass(srv, luciAnalysisProject)
 		cancelanalysis.RegisterTaskClass()
 		culpritverification.RegisterTaskClass()
 		if err := testfailuredetection.RegisterTaskClass(srv, luciAnalysisProject); err != nil {
