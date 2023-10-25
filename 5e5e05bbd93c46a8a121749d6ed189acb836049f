@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "55eda908_0029ec8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-25T00:34:38Z",
+      "side": 1,
+      "message": "\u003e Wrote something. I still need to verify querying actually works as I described in the doc (it does in Cloud Datastore, but I wonder if our wrapper does something extra to make it not work).\n\nSeems to be working as expected with no changes ^_^, e.g. I tried\n\n```\nq :\u003d datastore.NewQuery(\"TestEntity\").Eq(\n\t\"inner.__key__\", datastore.NewKey(ctx, \"TestEntityInner\", \"blah\", 0, nil),\n)\n```",
+      "parentUuid": "5cb5f59a_28f236e5",
+      "revId": "5e5e05bbd93c46a8a121749d6ed189acb836049f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "22e26b7f_4eb0ee20",
         "filename": "gae/service/datastore/pls_impl.go",
         "patchSetId": 1
