@@ -34,6 +34,24 @@
       "parentUuid": "20cbe7a6_cd8477b3",
       "revId": "dc4544cf32b4bdc8edf20f86023246526a152776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c6ddf5_f260d4c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-25T06:03:19Z",
+      "side": 1,
+      "message": "\u003e Just wonder how can we check if it breaks something\n\nI think it can make some random change and run `git cl presubmit` in the config repo. \n\n\u003e  just double check if you added the chromium project config?\n\nyes. https://chromium-review.googlesource.com/c/chromium/src/+/4975636",
+      "parentUuid": "65c63897_ca6b46a6",
+      "revId": "dc4544cf32b4bdc8edf20f86023246526a152776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
