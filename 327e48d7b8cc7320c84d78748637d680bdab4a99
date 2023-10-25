@@ -22,6 +22,30 @@
       },
       "revId": "327e48d7b8cc7320c84d78748637d680bdab4a99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb20db7_51bd1638",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/failures_tab/failures_tab.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-25T02:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e1877c_7fdfe0d2",
+      "range": {
+        "startLine": 176,
+        "startChar": 45,
+        "endLine": 176,
+        "endChar": 51
+      },
+      "revId": "327e48d7b8cc7320c84d78748637d680bdab4a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
