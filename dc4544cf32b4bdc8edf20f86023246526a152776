@@ -70,6 +70,24 @@
       "parentUuid": "f9c6ddf5_f260d4c4",
       "revId": "dc4544cf32b4bdc8edf20f86023246526a152776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3d5b4e_0e6e50b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-25T06:31:12Z",
+      "side": 1,
+      "message": "Oh weird, adding back the config.proto then.",
+      "parentUuid": "ee1224e2_ab8f1880",
+      "revId": "dc4544cf32b4bdc8edf20f86023246526a152776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
