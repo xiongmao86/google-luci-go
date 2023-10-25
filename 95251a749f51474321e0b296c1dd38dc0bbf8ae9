@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e756b920_296380fc",
+        "filename": "cv/internal/run/impl/longops/postgerritmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-25T22:56:53Z",
+      "side": 1,
+      "message": "This check is custom to \"post_gerrit_message\".",
+      "revId": "95251a749f51474321e0b296c1dd38dc0bbf8ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9d9481_b08000ff",
+        "filename": "cv/internal/run/impl/longops/postgerritmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-25T22:56:53Z",
+      "side": 1,
+      "message": "\"post_gerrit_message\" does not have botdata like \"post_start_message\".",
+      "revId": "95251a749f51474321e0b296c1dd38dc0bbf8ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
