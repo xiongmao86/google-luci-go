@@ -51,6 +51,24 @@
       "parentUuid": "adddbe07_f7b4c91c",
       "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5890e58_859a7c7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-10-25T00:10:46Z",
+      "side": 1,
+      "message": "Yes, last thing I heard of, partners need access to board model realms in order to share their results with other partners with access to the same device realms.\n\nI think you are right about this CL\u0027s safety. I thought RDB was in charge of uploading all artifacts but seems like we are uploading the GCS ones ourselves in the recipe. Feel free to submit",
+      "parentUuid": "00587eeb_c7398412",
+      "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
