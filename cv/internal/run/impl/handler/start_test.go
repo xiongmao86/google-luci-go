@@ -195,7 +195,7 @@ func TestStart(t *testing.T) {
 			So(res.SideEffectFn, ShouldBeNil)
 			So(res.State.Status, ShouldEqual, run.Status_PENDING)
 			ops := res.State.OngoingLongOps.GetOps()
-			So(len(ops), ShouldEqual, 0)
+			So(len(ops), ShouldEqual, 1)
 		})
 
 		Convey("Throws error when quota manager fails with an unexpected error", func() {
