@@ -17,14 +17,21 @@ package revertculprit
 
 import (
 	"context"
+	"fmt"
 
+	"go.chromium.org/luci/bisection/internal/lucianalysis"
+	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 	"go.chromium.org/luci/bisection/util/loggingutil"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 )
 
-func processTestFailureCulpritTask(ctx context.Context, analysisID int64) error {
+type AnalysisClient interface {
+	ReadLatestVerdict(ctx context.Context, project string, keys []lucianalysis.TestVerdictKey) (map[lucianalysis.TestVerdictKey]lucianalysis.TestVerdictResult, error)
+}
+
+func processTestFailureCulpritTask(ctx context.Context, analysisID int64, luciAnalysis AnalysisClient) error {
 	ctx = loggingutil.SetAnalysisID(ctx, analysisID)
 	logging.Infof(ctx, "Processing test failure culprit action")
 
@@ -38,6 +45,32 @@ func processTestFailureCulpritTask(ctx context.Context, analysisID int64) error 
 	if err != nil {
 		return errors.Annotate(err, "get suspect").Err()
 	}
+
+	// Check if primary test is still failing.
+	primaryTestFailure, err := datastoreutil.GetPrimaryTestFailure(ctx, tfa)
+	if err != nil {
+		return errors.Annotate(err, "get primary test failure").Err()
+	}
+	key := lucianalysis.TestVerdictKey{
+		TestID:      primaryTestFailure.TestID,
+		VariantHash: primaryTestFailure.VariantHash,
+		RefHash:     primaryTestFailure.RefHash,
+	}
+	keys := []lucianalysis.TestVerdictKey{key}
+	resultsMap, err := luciAnalysis.ReadLatestVerdict(ctx, tfa.Project, keys)
+	if err != nil {
+		return errors.Annotate(err, "read latest verdict").Err()
+	}
+	verdictResult, ok := resultsMap[key]
+	if !ok {
+		return fmt.Errorf("couldn't find verdict result for test (%s, %s, %s)", key.TestID, key.VariantHash, key.RefHash)
+	}
+	// If the latest verdict is not unexpected anymore, do not perform any action.
+	if verdictResult.Status == pb.TestVerdictStatus_EXPECTED || verdictResult.Status == pb.TestVerdictStatus_FLAKY {
+		saveInactionReason(ctx, culpritModel, pb.CulpritInactionReason_TEST_NO_LONGER_UNEXPECTED)
+		return nil
+	}
+
 	if err := TakeCulpritAction(ctx, culpritModel); err != nil {
 		return errors.Annotate(err, "revert culprit suspect_id %d", culpritModel.Id).Err()
 	}

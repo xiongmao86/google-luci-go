@@ -25,6 +25,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/gerrit"
+	"go.chromium.org/luci/bisection/internal/lucianalysis"
 	"go.chromium.org/luci/bisection/model"
 	configpb "go.chromium.org/luci/bisection/proto/config"
 	pb "go.chromium.org/luci/bisection/proto/v1"
@@ -43,6 +44,9 @@ import (
 
 func TestProcessTestFailureCulpritTask(t *testing.T) {
 	t.Parallel()
+	client := &fakeLUCIAnalysisClient{
+		Status: pb.TestVerdictStatus_UNEXPECTED,
+	}
 
 	Convey("processTestFailureCulpritTask", t, func() {
 		ctx := memory.Use(context.Background())
@@ -145,6 +149,16 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 			tf2.TestID,
 			util.ConstructTestHistoryURL(tf2.Project, tf2.TestID, tf2.VariantHash))
 
+		Convey("test no longer unexpected", func() {
+			err := processTestFailureCulpritTask(ctx, tfa.ID, &fakeLUCIAnalysisClient{
+				Status: pb.TestVerdictStatus_EXPECTED,
+			})
+			So(err, ShouldBeNil)
+			// Suspect action has been saved.
+			So(datastore.Get(ctx, suspect), ShouldBeNil)
+			So(suspect.InactionReason, ShouldEqual, pb.CulpritInactionReason_TEST_NO_LONGER_UNEXPECTED)
+		})
+
 		Convey("gerrit action disabled", func() {
 			testCfg := &configpb.Config{
 				TestAnalysisConfig: &configpb.TestAnalysisConfig{
@@ -155,7 +169,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 			}
 			So(config.SetTestConfig(ctx, testCfg), ShouldBeNil)
 
-			err := processTestFailureCulpritTask(ctx, tfa.ID)
+			err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 			So(err, ShouldBeNil)
 			// Suspect action has been saved.
 			So(datastore.Get(ctx, suspect), ShouldBeNil)
@@ -178,7 +192,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 				mockClient.Client.EXPECT().ListChanges(gomock.Any(), gomock.Any()).
 					Return(revertRes, nil).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 				// Suspect action has been saved.
 				So(datastore.Get(ctx, suspect), ShouldBeNil)
@@ -213,7 +227,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 					},
 				)).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 				// Suspect action has been saved.
 				So(datastore.Get(ctx, suspect), ShouldBeNil)
@@ -251,7 +265,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 					},
 				)).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 				// Suspect action has been saved.
 				So(datastore.Get(ctx, suspect), ShouldBeNil)
@@ -274,7 +288,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 				mockClient.Client.EXPECT().ListChanges(gomock.Any(), gomock.Any()).
 					Return(&gerritpb.ListChangesResponse{Changes: []*gerritpb.ChangeInfo{}}, nil).Times(1)
 
-				err = processTestFailureCulpritTask(ctx, tfa.ID)
+				err = processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 				// Suspect action has been saved.
 				So(datastore.Get(ctx, suspect), ShouldBeNil)
@@ -300,7 +314,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 					},
 				)).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 				// Suspect action has been saved.
 				So(datastore.Get(ctx, suspect), ShouldBeNil)
@@ -345,7 +359,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 					},
 				)).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 				// Suspect action has been saved.
 				So(datastore.Get(ctx, suspect), ShouldBeNil)
@@ -381,7 +395,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 					},
 				)).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 
 				datastore.GetTestable(ctx).CatchupIndexes()
@@ -417,7 +431,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 					},
 				)).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 
 				datastore.GetTestable(ctx).CatchupIndexes()
@@ -467,7 +481,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 					},
 				)).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 
 				datastore.GetTestable(ctx).CatchupIndexes()
@@ -504,7 +518,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 					},
 				)).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 
 				datastore.GetTestable(ctx).CatchupIndexes()
@@ -552,7 +566,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 					},
 				)).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 
 				datastore.GetTestable(ctx).CatchupIndexes()
@@ -619,7 +633,7 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 						},
 					}, nil).Times(1)
 
-				err := processTestFailureCulpritTask(ctx, tfa.ID)
+				err := processTestFailureCulpritTask(ctx, tfa.ID, client)
 				So(err, ShouldBeNil)
 
 				datastore.GetTestable(ctx).CatchupIndexes()
@@ -632,4 +646,19 @@ func TestProcessTestFailureCulpritTask(t *testing.T) {
 			})
 		})
 	})
+}
+
+type fakeLUCIAnalysisClient struct {
+	Status pb.TestVerdictStatus
+}
+
+func (cl *fakeLUCIAnalysisClient) ReadLatestVerdict(ctx context.Context, project string, keys []lucianalysis.TestVerdictKey) (map[lucianalysis.TestVerdictKey]lucianalysis.TestVerdictResult, error) {
+	results := map[lucianalysis.TestVerdictKey]lucianalysis.TestVerdictResult{}
+	for i, key := range keys {
+		results[key] = lucianalysis.TestVerdictResult{
+			TestName: fmt.Sprintf("test_name_%d", i),
+			Status:   cl.Status,
+		}
+	}
+	return results, nil
 }

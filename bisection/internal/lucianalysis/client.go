@@ -23,6 +23,7 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/bisection/model"
+	pb "go.chromium.org/luci/bisection/proto/v1"
 	tpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/bisection/util"
 	"go.chromium.org/luci/common/errors"
@@ -301,17 +302,23 @@ type TestVerdictKey struct {
 	RefHash     string
 }
 
-type TestNameResult struct {
+type TestVerdictResultRow struct {
 	TestID      bigquery.NullString
 	VariantHash bigquery.NullString
 	RefHash     bigquery.NullString
 	TestName    bigquery.NullString
+	Status      bigquery.NullString
 }
 
-// ReadTestNames queries LUCI Analysis for test names.
+type TestVerdictResult struct {
+	TestName string
+	Status   pb.TestVerdictStatus
+}
+
+// ReadLatestVerdict queries LUCI Analysis for latest verdict.
 // It supports querying for multiple keys at a time to save time and resources.
-// Returns a map of TestVerdictKey -> test name.
-func (c *Client) ReadTestNames(ctx context.Context, project string, keys []TestVerdictKey) (map[TestVerdictKey]string, error) {
+// Returns a map of TestVerdictKey -> latest verdict.
+func (c *Client) ReadLatestVerdict(ctx context.Context, project string, keys []TestVerdictKey) (map[TestVerdictKey]TestVerdictResult, error) {
 	if len(keys) == 0 {
 		return nil, errors.New("no key specified")
 	}
@@ -337,6 +344,10 @@ func (c *Client) ReadTestNames(ctx context.Context, project string, keys []TestV
 					ORDER BY tv.partition_time DESC
 					LIMIT 1
 				)[OFFSET(0)] AS TestName,
+			ARRAY_AGG (
+				status ORDER BY tv.partition_time DESC
+				LIMIT 1
+			) [OFFSET(0)] AS Status,
 		FROM test_verdicts tv
 		WHERE ` + whereClause + `
 		AND partition_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 3 DAY)
@@ -354,9 +365,9 @@ func (c *Client) ReadTestNames(ctx context.Context, project string, keys []TestV
 	if err != nil {
 		return nil, errors.Annotate(err, "read").Err()
 	}
-	results := map[TestVerdictKey]string{}
+	results := map[TestVerdictKey]TestVerdictResult{}
 	for {
-		row := &TestNameResult{}
+		row := &TestVerdictResultRow{}
 		err := it.Next(row)
 		if err == iterator.Done {
 			break
@@ -369,7 +380,10 @@ func (c *Client) ReadTestNames(ctx context.Context, project string, keys []TestV
 			VariantHash: row.VariantHash.String(),
 			RefHash:     row.RefHash.String(),
 		}
-		results[key] = row.TestName.String()
+		results[key] = TestVerdictResult{
+			TestName: row.TestName.String(),
+			Status:   pb.TestVerdictStatus(pb.TestVerdictStatus_value[row.Status.String()]),
+		}
 	}
 	return results, nil
 }
