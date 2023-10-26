@@ -16,7 +16,9 @@ package handler
 
 import (
 	"context"
+	"slices"
 	"sort"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -46,6 +48,7 @@ import (
 	"go.chromium.org/luci/cv/internal/run/bq"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
+	"go.chromium.org/luci/cv/internal/run/postaction"
 	"go.chromium.org/luci/cv/internal/run/pubsub"
 	"go.chromium.org/luci/cv/internal/run/rdb"
 	"go.chromium.org/luci/cv/internal/run/runtest"
@@ -203,13 +206,28 @@ func TestEndRun(t *testing.T) {
 			})
 		})
 
-		Convey("enqueue a long-op for PostAction", func() {
+		Convey("enqueue long-ops for PostAction", func() {
+			postActions := make([]*run.OngoingLongOps_Op_ExecutePostActionPayload, 0, len(rs.OngoingLongOps.GetOps()))
 			for _, op := range rs.OngoingLongOps.GetOps() {
 				if act := op.GetExecutePostAction(); act != nil {
 					d := timestamppb.New(ct.Clock.Now().UTC().Add(maxPostActionExecutionDuration))
 					So(op.GetDeadline(), ShouldResembleProto, d)
 					So(op.GetCancelRequested(), ShouldBeFalse)
-					So(act.Action, ShouldResembleProto, &cfgpb.ConfigGroup_PostAction{
+					postActions = append(postActions, act)
+				}
+			}
+			slices.SortFunc(postActions, func(a, b *run.OngoingLongOps_Op_ExecutePostActionPayload) int {
+				return strings.Compare(a.GetAction().GetName(), b.GetAction().GetName())
+			})
+
+			So(postActions, ShouldResembleProto, []*run.OngoingLongOps_Op_ExecutePostActionPayload{
+				{
+					Action: &cfgpb.ConfigGroup_PostAction{
+						Name: postaction.CreditQuotaPostActionName,
+					},
+				},
+				{
+					Action: &cfgpb.ConfigGroup_PostAction{
 						Name: "run-verification-label",
 						Conditions: []*cfgpb.ConfigGroup_PostAction_TriggeringCondition{
 							{
@@ -217,11 +235,9 @@ func TestEndRun(t *testing.T) {
 								Statuses: []apipb.Run_Status{apipb.Run_FAILED},
 							},
 						},
-					})
-					return
-				}
-			}
-			So(errors.New("failed to find a long op for PostAction"), ShouldBeNil)
+					},
+				},
+			})
 		})
 	})
 }
