@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3cad56_471c55a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-26T17:52:14Z",
+      "side": 1,
+      "message": "I thought more about this. I think saving all meta fields as is is wrong. Instead this code should do the same thing that Cloud Datastore impl does: construct a Key from meta fields and, if it is complete, store only it (and then explode it back into `$key`, `$parent`, `$kind`, `$id` on load).\n\nMeta fields can be e.g. toggles. It would be weird to preserve the state of the toggle for inner entities, but not for top-level ones.",
+      "revId": "c52a65065c1c3f208d3034ce2d591181c6b9aaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
