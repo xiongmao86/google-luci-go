@@ -60,6 +60,12 @@ func (exe *Executor) Do(ctx context.Context) (string, error) {
 			errors.Reason("CancelRequested for Run %q", exe.Run.ID).Err()
 	}
 
+	// internal actions
+	switch exe.Payload.GetAction().GetName() {
+	case CreditRunQuotaPostActionName:
+		return exe.creditQuota(ctx)
+	}
+
 	// determine the action handler.
 	switch w := exe.Payload.GetAction().GetAction().(type) {
 	case *cfgpb.ConfigGroup_PostAction_VoteGerritLabels_:
