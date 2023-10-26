@@ -192,7 +192,10 @@ message ConfigGroup {
   // Action to be performed on a Run completion.
   message PostAction {
     // Name of the post action.
-    string name = 1 [(validate.rules).string.min_len = 1];
+    string name = 1 [(validate.rules).string = {
+      min_len: 1,
+      not_in: ["credit-run-quota"]
+    }];
 
     // Condition to be met for the action to be triggered.
     message TriggeringCondition {

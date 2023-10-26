@@ -1574,6 +1574,17 @@ func (m *ConfigGroup_PostAction) validate(all bool) error {
 
 	var errors []error
 
+	if _, ok := _ConfigGroup_PostAction_Name_NotInLookup[m.GetName()]; ok {
+		err := ConfigGroup_PostActionValidationError{
+			field:  "Name",
+			reason: "value must not be in list [credit-run-quota]",
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
 	if utf8.RuneCountInString(m.GetName()) < 1 {
 		err := ConfigGroup_PostActionValidationError{
 			field:  "Name",
@@ -1778,6 +1789,10 @@ var _ interface {
 	Cause() error
 	ErrorName() string
 } = ConfigGroup_PostActionValidationError{}
+
+var _ConfigGroup_PostAction_Name_NotInLookup = map[string]struct{}{
+	"credit-run-quota": {},
+}
 
 // Validate checks the field values on ConfigGroup_TryjobExperiment with the
 // rules defined in the proto definition for this message. If any rules are
