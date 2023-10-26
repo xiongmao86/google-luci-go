@@ -39,6 +39,30 @@
       },
       "revId": "6e3190de6878cb0ee10bfb0c3015d3494a1f906a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3ee5ac_8f582b63",
+        "filename": "led/ledcli/edit_gitiles_commit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-26T01:06:02Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure about that, too. I copied the code from edit_cl.go. \nDo you know what the old properties are?",
+      "parentUuid": "49bfae6e_a9427d3f",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 10
+      },
+      "revId": "6e3190de6878cb0ee10bfb0c3015d3494a1f906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
