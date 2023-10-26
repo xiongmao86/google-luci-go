@@ -238,6 +238,10 @@ func (vd *projectConfigValidator) validateConfigGroup(group *cfgpb.ConfigGroup, 
 		if !paNames.Add(pa.GetName()) {
 			vd.ctx.Errorf("name '%q' is already in use", pa.GetName())
 		}
+		switch pa.GetName() {
+		case "credit-run-quota":
+			vd.ctx.Errorf("can not use reserved name 'credit-run-quota'")
+		}
 		vd.ctx.Exit() // name
 		for i, tc := range pa.GetConditions() {
 			vd.ctx.Enter("conditions #%d", (i + 1))

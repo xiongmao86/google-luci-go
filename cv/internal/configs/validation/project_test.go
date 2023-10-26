@@ -438,6 +438,12 @@ func TestValidateProjectDetailed(t *testing.T) {
 						validateProjectConfig(vctx, &cfg)
 						So(vctx.Finalize(), ShouldErrLike, `"CQ verified"' is already in use`)
 					})
+
+					Convey("reserved", func() {
+						pa.Name = "credit-run-quota"
+						validateProjectConfig(vctx, &cfg)
+						So(vctx.Finalize(), ShouldErrLike, `can not use reserved name`)
+					})
 				})
 
 				Convey("action", func() {
