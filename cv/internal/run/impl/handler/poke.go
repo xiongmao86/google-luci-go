@@ -22,8 +22,10 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/quota"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -131,6 +133,18 @@ func (impl *Impl) Poke(ctx context.Context, rs *state.RunState) (*Result, error)
 			return nil, common.MostSevereError(errs.Get())
 		default:
 			rs.LatestTryjobsRefresh = datastore.RoundTime(clock.Now(ctx).UTC())
+		}
+	}
+
+	if !run.IsEnded(rs.Status) {
+		// Re-debit run quota from the owner of the run. In the event where redis is wiped out and the debit op is lost,
+		// this ensures that it is restored. debit op is idempotent and hence would be deduped if the op has already been
+		// performed.
+		switch quotaOp, err := impl.QM.DebitRunQuota(ctx, rs); {
+		case err == quota.ErrQuotaApply:
+			return nil, errors.Annotate(err, "QM.DebitRunQuota: unexpected quotaOp Status %s", quotaOp.GetStatus()).Tag(transient.Tag).Err()
+		case err != nil:
+			return nil, errors.Annotate(err, "QM.DebitRunQuota").Tag(transient.Tag).Err()
 		}
 	}
 
