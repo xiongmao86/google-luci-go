@@ -63,6 +63,30 @@
       },
       "revId": "6e3190de6878cb0ee10bfb0c3015d3494a1f906a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffe1f0e_3a761277",
+        "filename": "led/ledcli/edit_gitiles_commit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-26T17:47:34Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to.\n\nI think they are supposed to be input properties. And I can\u0027t find them from the recent builds, so I suspect they are legacy.",
+      "parentUuid": "2b3ee5ac_8f582b63",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 10
+      },
+      "revId": "6e3190de6878cb0ee10bfb0c3015d3494a1f906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
