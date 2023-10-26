@@ -16,6 +16,24 @@
       "message": "Putting a reminder for myself to change this if https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4961979 lands before this.",
       "revId": "30515b83067e0ec67453bb4501bbb9cddfc6ef0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10a122c_d3080339",
+        "filename": "bisection/testfailuredetection/test_failure_detection.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-26T00:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88620d59_791c1cf0",
+      "revId": "30515b83067e0ec67453bb4501bbb9cddfc6ef0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
