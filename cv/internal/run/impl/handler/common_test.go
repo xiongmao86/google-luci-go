@@ -21,14 +21,12 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/timestamppb"
-
-	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/quota/quotapb"
-	"go.chromium.org/luci/server/tq/tqtesting"
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/errors"
+	. "go.chromium.org/luci/common/testing/assertions"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	apipb "go.chromium.org/luci/cv/api/v1"
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -50,9 +48,9 @@ import (
 	"go.chromium.org/luci/cv/internal/run/rdb"
 	"go.chromium.org/luci/cv/internal/run/runtest"
 	"go.chromium.org/luci/cv/internal/tryjob"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/quota/quotapb"
+	"go.chromium.org/luci/server/tq/tqtesting"
 )
 
 func TestEndRun(t *testing.T) {
@@ -222,6 +220,97 @@ func TestEndRun(t *testing.T) {
 				}
 			}
 			So(errors.New("failed to find a long op for PostAction"), ShouldBeNil)
+		})
+	})
+}
+
+func TestOnCompletedPostGerritMessage(t *testing.T) {
+	t.Parallel()
+
+	Convey("onCompletedPostGerritMessage works", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp(t)
+		defer cancel()
+
+		const (
+			lProject = "chromium"
+			opID     = "1-1"
+		)
+
+		prjcfgtest.Create(ctx, lProject, &cfgpb.Config{ConfigGroups: []*cfgpb.ConfigGroup{{Name: "single"}}})
+
+		rs := &state.RunState{
+			Run: run.Run{
+				ID:            lProject + "/1111111111111-1-deadbeef",
+				Status:        run.Status_PENDING,
+				Mode:          run.DryRun,
+				ConfigGroupID: prjcfgtest.MustExist(ctx, lProject).ConfigGroupIDs[0],
+				OngoingLongOps: &run.OngoingLongOps{
+					Ops: map[string]*run.OngoingLongOps_Op{
+						opID: {
+							Work: &run.OngoingLongOps_Op_PostGerritMessage_{
+								PostGerritMessage: &run.OngoingLongOps_Op_PostGerritMessage{
+									Message: "foo",
+								},
+							},
+						},
+					},
+				},
+			},
+		}
+		result := &eventpb.LongOpCompleted{
+			OperationId: opID,
+		}
+		h, _ := makeTestHandler(&ct)
+
+		Convey("on cancellation, cleans up Run's state", func() {
+			result.Status = eventpb.LongOpCompleted_CANCELLED
+			res, err := h.OnLongOpCompleted(ctx, rs, result)
+			So(err, ShouldBeNil)
+			So(res.State.Status, ShouldEqual, run.Status_PENDING)
+			So(res.State.OngoingLongOps, ShouldBeNil)
+			So(res.SideEffectFn, ShouldBeNil)
+			So(res.PreserveEvents, ShouldBeFalse)
+		})
+
+		Convey("on success, cleans Run's state", func() {
+			result.Status = eventpb.LongOpCompleted_SUCCEEDED
+			postedAt := ct.Clock.Now().Add(-time.Second)
+			result.Result = &eventpb.LongOpCompleted_PostGerritMessage_{
+				PostGerritMessage: &eventpb.LongOpCompleted_PostGerritMessage{
+					Time:    timestamppb.New(postedAt),
+					Message: "foo",
+				},
+			}
+			res, err := h.OnLongOpCompleted(ctx, rs, result)
+			So(err, ShouldBeNil)
+			So(res.State.Status, ShouldEqual, run.Status_PENDING)
+			So(res.State.OngoingLongOps, ShouldBeNil)
+			So(res.SideEffectFn, ShouldBeNil)
+			So(res.PreserveEvents, ShouldBeFalse)
+			So(res.State.LogEntries[0].GetTime().AsTime(), ShouldResemble, postedAt.UTC())
+		})
+
+		Convey("on failure, cleans Run's state and record reasons", func() {
+			result.Status = eventpb.LongOpCompleted_FAILED
+			res, err := h.OnLongOpCompleted(ctx, rs, result)
+			So(err, ShouldBeNil)
+			So(res.State.Status, ShouldEqual, run.Status_PENDING)
+			So(res.State.OngoingLongOps, ShouldBeNil)
+			So(res.SideEffectFn, ShouldBeNil)
+			So(res.PreserveEvents, ShouldBeFalse)
+			So(res.State.LogEntries[0].GetInfo().GetMessage(), ShouldContainSubstring, "Failed to post gerrit message")
+		})
+
+		Convey("on expiration,cleans Run's state and record reasons", func() {
+			result.Status = eventpb.LongOpCompleted_EXPIRED
+			res, err := h.OnLongOpCompleted(ctx, rs, result)
+			So(err, ShouldBeNil)
+			So(res.State.Status, ShouldEqual, run.Status_PENDING)
+			So(res.State.OngoingLongOps, ShouldBeNil)
+			So(res.SideEffectFn, ShouldBeNil)
+			So(res.PreserveEvents, ShouldBeFalse)
+			So(res.State.LogEntries[0].GetInfo().GetMessage(), ShouldContainSubstring, "Failed to post the message to gerrit")
 		})
 	})
 }
