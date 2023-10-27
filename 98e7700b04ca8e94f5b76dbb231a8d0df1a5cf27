@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fb1e89_bec0e897",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-27T02:39:17Z",
+      "side": 1,
+      "message": "Instead of checking the latest test verdict, I think it\u0027s probably better to check whether there is any \"expected\" or \"flaky\" test verdict after the regression has started. \nGiven [this test history](https://ci.chromium.org/ui/test/chromium/ninja%3A%2F%2Fcontent%2Ftest%3Acontent_browsertests%2FRenderFrameHostManagerTest.ErrorPageNavigationReload_InSubframe_NetworkError%2FAll.1?q\u003dVHash%3Af66bf1b6d90c7937) as an example, there is a mix of flaky, expected and unexpected verdicts during the failure. The latest verdict is probably `unexpected` at the time we run this query, which lead to carry on the gerrit action. \n\nAlternatively, we can check the change point analysis again to see if the last segment of the test is still failing deterministically. But this approach will have some latency.",
+      "revId": "98e7700b04ca8e94f5b76dbb231a8d0df1a5cf27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a6c8cc_97562636",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-27T02:39:17Z",
+      "side": 1,
+      "message": "we can use `ANY_VALUE(status HAVING MAX tv.partition_time) AS Status`",
+      "revId": "98e7700b04ca8e94f5b76dbb231a8d0df1a5cf27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
