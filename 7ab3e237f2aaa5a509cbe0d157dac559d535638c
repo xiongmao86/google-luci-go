@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf96866_4511fcd0",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-27T18:40:33Z",
+      "side": 1,
+      "message": "haven\u0027t read the child CLs, I\u0027m wondering if (and how) LUCI CV will use this field from the response?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "7ab3e237f2aaa5a509cbe0d157dac559d535638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2229045a_a8cd9f14",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-27T18:40:33Z",
+      "side": 1,
+      "message": "I\u0027m fine starting with this and I think to be truly generic, we should adopt the requests field in ResetTriggers longop so that the requester is able to post different message to different CLs (or a subset of all CLs) and set different notify and attention set target.",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 25
+      },
+      "revId": "7ab3e237f2aaa5a509cbe0d157dac559d535638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070df8f2_77ee3e6c",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-27T18:40:33Z",
+      "side": 1,
+      "message": "nit: Let\u0027s remove the Payload suffix? I feel like `PostGerritMessage` is a good enough message name. `ExecuteTryjobsPayload` unfortunately has Payload suffix because it is defined in another package.",
+      "range": {
+        "startLine": 455,
+        "startChar": 6,
+        "endLine": 455,
+        "endChar": 30
+      },
+      "revId": "7ab3e237f2aaa5a509cbe0d157dac559d535638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
