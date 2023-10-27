@@ -22,6 +22,30 @@
       },
       "revId": "ca850b49a155677c704de7dfb938dd6268f7fd03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50519edc_19f2ca8b",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-27T22:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a183ea66_0859a366",
+      "range": {
+        "startLine": 424,
+        "startChar": 7,
+        "endLine": 424,
+        "endChar": 31
+      },
+      "revId": "ca850b49a155677c704de7dfb938dd6268f7fd03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

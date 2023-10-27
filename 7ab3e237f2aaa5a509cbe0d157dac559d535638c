@@ -194,6 +194,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "50ed9cae_29cbbe4f",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-27T22:21:08Z",
+      "side": 1,
+      "message": "Makes sense, removed the duplicate message.",
+      "parentUuid": "70e8445e_a1a7b552",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "7ab3e237f2aaa5a509cbe0d157dac559d535638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2229045a_a8cd9f14",
         "filename": "cv/internal/run/storage.proto",
         "patchSetId": 2
