@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a36e1d_72d8ab27",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-27T19:43:13Z",
+      "side": 1,
+      "message": "hm...now I feel that PostStart op wont be generic much. Maybe, we shouldn\u0027t create this.\n\nOne problem I see using a single LongOp message type for all message-post use cases is that the protos should be generic enough to cover all the use cases. It\u0027s probably fine for the input message. The fields defined in `ResetInput` are generic enough to cover most possible use cases.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/gerrit/trigger/reset.go;l\u003d78-126\n\nHowever, the completion event handler is a different story. While we can probably implement a generic logic for all message posting needs, it may not be a good idea to generalize the completion business logic in one function.\n\nFor example, onCompletedStartEvent() ignores an incoming event, if the Run is not running. Due to the nature of asynchronous flow, CV is designed to handle those cases as well. (Start Event message could be redelivered due to race and other unexpected circumstances. TQ doesn\u0027t guarantee delivery order either.)\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d236\n\n\nHowever, quota Post start message should be posted while the Run is in Pending, which is not compatible with the completion event handle for PostStart. Well, sure, we can add a field in the input LongOp message.\n\n```\nmessage PostStartMessage {\n  // This list will be copied to the completion event message, and\n  // the completion event handler will ignore the completion event,\n  // if the run status is not one of the statuses specified in this field.\n  repeated string expected_statuses_on_completion \u003d 123;\n}\n```\n\nhm....it feels very bespoke to me. Also, what if a business logic wants to retry a post start message by enquueing a new long op in case a hard failure happened? There may be other custom business logic that is only applicable to a certain message post completion event, and it\u0027d make the message messier if we keep adding such a field.\n\nWhat if we just make a generic code that can be shared among posting long ops?\nTo my eyes, creating new protos for long op messages is quite trivial and mechanical. Just by such long ops sharing the common posting-logic code, we may achieve what we want without much hassle, coming from generalizing all completion handlers into one function.",
+      "parentUuid": "d969e59a_c87e7520",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "7ab3e237f2aaa5a509cbe0d157dac559d535638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2229045a_a8cd9f14",
