@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39eaac72_ae617de8",
+        "filename": "gae/service/datastore/properties.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-27T19:07:33Z",
+      "side": 1,
+      "message": "meganit: maybe spell this \u0027non-Comparable()\u0027 to hint at the function name",
+      "range": {
+        "startLine": 493,
+        "startChar": 33,
+        "endLine": 493,
+        "endChar": 45
+      },
+      "revId": "27b8d5c849d05779abaa98fde8eed3ae4139e455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
