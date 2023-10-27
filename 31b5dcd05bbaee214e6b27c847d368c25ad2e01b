@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e80795_4465b518",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-27T22:20:05Z",
+      "side": 1,
+      "message": "Forgive me if I have asked this question. How long is the deduplication window? will the entry be kept until redis choose to evict it (like restart the instance)?",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "31b5dcd05bbaee214e6b27c847d368c25ad2e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
