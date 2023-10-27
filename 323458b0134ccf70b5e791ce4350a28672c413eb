@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c290824_3d1a8073",
+        "filename": "gae/service/datastore/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-27T20:51:39Z",
+      "side": 1,
+      "message": "this is the only new logic I sneaked in",
+      "range": {
+        "startLine": 333,
+        "startChar": 33,
+        "endLine": 333,
+        "endChar": 58
+      },
+      "revId": "323458b0134ccf70b5e791ce4350a28672c413eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

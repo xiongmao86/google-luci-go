@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e738e420_cfd814b5",
+        "filename": "gae/service/datastore/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-27T20:51:39Z",
+      "side": 0,
+      "message": "this is not enforced by construction anywhere",
+      "range": {
+        "startLine": 317,
+        "startChar": 63,
+        "endLine": 317,
+        "endChar": 75
+      },
+      "revId": "6fe9ea23da76042f659ef7fe8d5e1530ed47835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30223d27_82f5d84e",
+        "filename": "gae/service/datastore/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-27T20:51:39Z",
+      "side": 0,
+      "message": "This is not the defining feature of this type... It carries a set of indexed comparable byte blobs representing possible property values....",
+      "range": {
+        "startLine": 328,
+        "startChar": 3,
+        "endLine": 328,
+        "endChar": 69
+      },
+      "revId": "6fe9ea23da76042f659ef7fe8d5e1530ed47835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a914502e_f98fbd9b",
+        "filename": "gae/service/datastore/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-27T20:51:39Z",
+      "side": 0,
+      "message": "I don\u0027t think it is true.",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 54
+      },
+      "revId": "6fe9ea23da76042f659ef7fe8d5e1530ed47835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
