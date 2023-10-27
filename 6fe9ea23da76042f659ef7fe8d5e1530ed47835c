@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "22b0c3de_479872a1",
+        "filename": "gae/service/datastore/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-27T20:58:59Z",
+      "side": 0,
+      "message": "😬 probably relied on the users of this thing to call sort on it?",
+      "parentUuid": "e738e420_cfd814b5",
+      "range": {
+        "startLine": 317,
+        "startChar": 63,
+        "endLine": 317,
+        "endChar": 75
+      },
+      "revId": "6fe9ea23da76042f659ef7fe8d5e1530ed47835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "30223d27_82f5d84e",
         "filename": "gae/service/datastore/serialize.go",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2023-10-27T20:51:39Z",
       "side": 0,
       "message": "I don\u0027t think it is true.",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 54
+      },
+      "revId": "6fe9ea23da76042f659ef7fe8d5e1530ed47835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340316c0_181f62c6",
+        "filename": "gae/service/datastore/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-27T20:58:59Z",
+      "side": 0,
+      "message": "It certainly used to be true - for impl/memory this was fully redundant information at one point, maybe it changed when this was refactored to be a public api.",
+      "parentUuid": "a914502e_f98fbd9b",
       "range": {
         "startLine": 381,
         "startChar": 0,
