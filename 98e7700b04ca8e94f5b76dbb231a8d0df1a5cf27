@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776353c7_e6966c2e",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-27T11:41:01Z",
+      "side": 1,
+      "message": "Yes, agreed. Thank you for the suggestion.\n\nI still keep the change from ReadTestNames -\u003e ReadLatestVerdict, because I think it is a more general function and potentially we can reuse in the future.",
+      "parentUuid": "b81af376_26b6dcdf",
+      "revId": "98e7700b04ca8e94f5b76dbb231a8d0df1a5cf27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2a6c8cc_97562636",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-10-27T02:39:17Z",
       "side": 1,
       "message": "we can use `ANY_VALUE(status HAVING MAX tv.partition_time) AS Status`",
+      "revId": "98e7700b04ca8e94f5b76dbb231a8d0df1a5cf27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fdad91_4b172a42",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-27T11:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a6c8cc_97562636",
       "revId": "98e7700b04ca8e94f5b76dbb231a8d0df1a5cf27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
