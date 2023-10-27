@@ -439,6 +439,8 @@ def _buildbucket_builders(bucket):
         exe, recipe, properties, experiments = _handle_executable(node)
         combined_experiments = dict(node.props.experiments)
         combined_experiments.update(experiments)
+        if node.props.task_template_canary_percentage:
+          combined_experiments['luci.buildbucket.canary_software'] = node.props.task_template_canary_percentage
         bldr_config = buildbucket_pb.BuilderConfig(
             name = node.props.name,
             description_html = node.props.description_html,
@@ -458,9 +460,6 @@ def _buildbucket_builders(bucket):
             build_numbers = _buildbucket_toggle(node.props.build_numbers),
             experimental = _buildbucket_toggle(node.props.experimental),
             experiments = combined_experiments,
-            task_template_canary_percentage = optional_UInt32Value(
-                node.props.task_template_canary_percentage,
-            ),
             resultdb = node.props.resultdb,
             contact_team_email = node.props.contact_team_email,
         )

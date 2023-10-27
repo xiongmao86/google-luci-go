@@ -145,9 +145,6 @@ luci.builder(
 #       build_numbers: YES
 #       service_account: "default@example.com"
 #       experimental: YES
-#       task_template_canary_percentage {
-#         value: 90
-#       }
 #       experiments {
 #         key: "def-exp-1"
 #         value: 10
@@ -159,6 +156,10 @@ luci.builder(
 #       experiments {
 #         key: "def-exp-3"
 #         value: 30
+#       }
+#       experiments {
+#         key: "luci.buildbucket.canary_software"
+#         value: 90
 #       }
 #       experiments {
 #         key: "luci.recipes.use_python3"
@@ -210,9 +211,6 @@ luci.builder(
 #       build_numbers: YES
 #       service_account: "default@example.com"
 #       experimental: YES
-#       task_template_canary_percentage {
-#         value: 90
-#       }
 #       experiments {
 #         key: "builder-exp"
 #         value: 100
@@ -228,6 +226,10 @@ luci.builder(
 #       experiments {
 #         key: "def-exp-3"
 #         value: 30
+#       }
+#       experiments {
+#         key: "luci.buildbucket.canary_software"
+#         value: 90
 #       }
 #       experiments {
 #         key: "luci.recipes.use_python3"
@@ -276,7 +278,6 @@ luci.builder(
 #       build_numbers: NO
 #       service_account: "new@example.com"
 #       experimental: NO
-#       task_template_canary_percentage {}
 #       experiments {
 #         key: "def-exp-1"
 #         value: 10
@@ -324,9 +325,6 @@ luci.builder(
 #       build_numbers: YES
 #       service_account: "default@example.com"
 #       experimental: YES
-#       task_template_canary_percentage {
-#         value: 90
-#       }
 #       experiments {
 #         key: "def-exp-1"
 #         value: 10
@@ -338,6 +336,10 @@ luci.builder(
 #       experiments {
 #         key: "def-exp-3"
 #         value: 30
+#       }
+#       experiments {
+#         key: "luci.buildbucket.canary_software"
+#         value: 90
 #       }
 #       experiments {
 #         key: "luci.recipes.use_python3"
