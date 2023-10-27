@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac80348_367d9235",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-27T23:00:35Z",
+      "side": 1,
+      "message": "In the current implementation, the internal action is not typed in the proto, but as a special, but arbitrary action name that requires a special treatment.\n\nHowe about defining internal actions also as a proto message/enum? It be easier to maintain the code in the way, if we add more of internal actions into it. Also, if we want to set not only the action name, but also a custom field value into the payload, modelling the internal actions in the proto payload would be a better choice, I believe. If then, we wouldn\u0027t need a check, like https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4979361.\n\ne.g.,\n\n```\n# internal/run/storage.proto\nmessage ExecutePostActionPayload {\n  // Actions declared in the project config.\n  cv.config.ConfigGroup.PostAction action \u003d 1;\n  // Actions tthat are enqueued by run modules\n  // to handle internal post actions.\n  oneof internal_action {\n    cv.quota.CreditRunQuotaOp quota \u003d 1;\n  }\n  ...\n}\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 55
+      },
+      "revId": "edcc16bca8287345bba5e1eb9af77dcb990cf0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
