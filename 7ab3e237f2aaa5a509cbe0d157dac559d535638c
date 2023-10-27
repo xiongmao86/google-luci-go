@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c7566f_f7c94f4d",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-27T21:36:37Z",
+      "side": 1,
+      "message": "I think the logging message should only contain the class of the work, not the actual content of the message.\n\nFor example, the below is the start message, posted in this CL.\n```\nDry run: CV is trying the patch.\n\nFollow status at: https://luci-change-verifier.appspot.com/ui/run/infra/8924536759854-1-7f35c5f4f9780abd\n```\n\nThe RunLog would simply state \"Failed to post start message\", not\n\n```\nFailed to post the following message\nDry run: CV is trying the patch\n\nFollow status at :....\n```\n\nThat said, there is no field representing the class/type of the work, so that `messages` is the only field we can use to provide useful context to the users via RunLog. Once `work` is added, the completion handler should emit RunLogs based on the `work` type, not `message`.\n\nI\u0027m leaving this comment open, in case Yiwei and Aravind have further comments. Other than those, I don\u0027t have other comments. Please feel free to close",
+      "parentUuid": "06a36e1d_72d8ab27",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "7ab3e237f2aaa5a509cbe0d157dac559d535638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2229045a_a8cd9f14",
