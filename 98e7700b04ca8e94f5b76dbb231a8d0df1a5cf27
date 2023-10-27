@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b81af376_26b6dcdf",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-27T02:58:07Z",
+      "side": 1,
+      "message": "Example query to get test status after the regression start position\n```\nSELECT \n test_id AS TestID,\n variant_hash AS VariantHash,\n source_ref_hash AS RefHash,\n status,\nFROM luci-analysis.chromium.test_verdicts tv\nWHERE test_id \u003d \"ninja://content/test:content_browsertests/RenderFrameHostManagerTest.ErrorPageNavigationReload_InSubframe_NetworkError/All.1\"\n  and variant_hash \u003d \"f66bf1b6d90c7937\"\n  and sources.gitiles_commit.position \u003e 1214391\nGROUP BY test_id, variant_hash, source_ref_hash, status\n```",
+      "parentUuid": "a1fb1e89_bec0e897",
+      "revId": "98e7700b04ca8e94f5b76dbb231a8d0df1a5cf27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2a6c8cc_97562636",
         "filename": "bisection/internal/lucianalysis/client.go",
         "patchSetId": 2
