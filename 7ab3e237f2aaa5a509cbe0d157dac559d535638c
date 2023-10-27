@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e8445e_a1a7b552",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-27T22:04:59Z",
+      "side": 1,
+      "message": "\u003e It\u0027s mainly used for logging. Is there a better way in the current longop design to know which request a longop response is associated with?\n\nWe should be able to get the message from the request (like `rs.OngoingLongOps.GetOps()[opID]`) instead of duplicating it in the response message).",
+      "parentUuid": "f2fe8c07_2e56c9ff",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "7ab3e237f2aaa5a509cbe0d157dac559d535638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2229045a_a8cd9f14",
