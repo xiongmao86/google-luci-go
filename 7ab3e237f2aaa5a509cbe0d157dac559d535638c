@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d969e59a_c87e7520",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-27T18:58:01Z",
+      "side": 1,
+      "message": "It\u0027s mainly used for logging. Is there a better way in the current longop design to know which  request a longop response is associated with?",
+      "parentUuid": "ecf96866_4511fcd0",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "7ab3e237f2aaa5a509cbe0d157dac559d535638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2229045a_a8cd9f14",
