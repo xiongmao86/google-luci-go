@@ -344,6 +344,12 @@ func (i *Importer) importConfigSet(ctx context.Context, cfgSet config.Set, loc *
 		proto.Equal(cfgSetInDB.Location.GetGitilesLocation(), loc) &&
 		cfgSetInDB.Version == model.CurrentCfgSetVersion:
 		logging.Debugf(ctx, "Already up-to-date")
+		lastAttempt := &model.ImportAttempt{ConfigSet: datastore.KeyForObj(ctx, cfgSetInDB)}
+		// To avoid overriding last attempt's validationResult when the last attempt
+		// is succeeded with validation warnings.
+		if err := datastore.Get(ctx, lastAttempt); err != nil && len(lastAttempt.ValidationResult.GetMessages()) == 0 {
+			saveAttempt(true, "Up-to-date", latestCommit)
+		}
 		return nil
 	}
 
