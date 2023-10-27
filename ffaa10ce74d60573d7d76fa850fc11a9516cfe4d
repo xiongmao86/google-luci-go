@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24f6848b_36c96d6a",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-27T22:29:15Z",
+      "side": 1,
+      "message": "This could skip enqueue-ing a new PostMessage task, if there is an ongoing task for the PostGerritMessage with start message for the run. It will help lowering the backlog growing rate, in case there is an outge. (short-term or not)",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 4
+      },
+      "revId": "ffaa10ce74d60573d7d76fa850fc11a9516cfe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "038cd246_fa9d4df5",
         "filename": "cv/internal/run/impl/handler/start.go",
         "patchSetId": 2
