@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4eba63_e11a5b4c",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-27T19:15:33Z",
+      "side": 1,
+      "message": "@ddoman@chromium.org I\u0027m logging the message here when I handle a onCompletedPostGerritMessage event.",
+      "revId": "aebc2c1bef1e94349820da1fb44e45d68656eb33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
