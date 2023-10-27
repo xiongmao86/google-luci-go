@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038cd246_fa9d4df5",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-27T22:17:31Z",
+      "side": 1,
+      "message": "As discussed yesterday, we need to add [PreserveEvents](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/handler.go;l\u003d44-46;drc\u003d135483a6cc2a3da0eb3476494ad371e5a36ada16) so that Start event won\u0027t be cleared.",
+      "range": {
+        "startLine": 149,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 16
+      },
+      "revId": "ffaa10ce74d60573d7d76fa850fc11a9516cfe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
