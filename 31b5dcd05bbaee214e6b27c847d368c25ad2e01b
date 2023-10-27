@@ -22,6 +22,30 @@
       },
       "revId": "31b5dcd05bbaee214e6b27c847d368c25ad2e01b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4216820f_9960cf46",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-27T22:37:32Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/service.proto;l\u003d58\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quota.go;l\u003d48\n\nA lifetime of a run could go beyond 2 hours. So, in order for this to make work, we would need to change the server/quota to accept an argument for request_id_ttl.",
+      "parentUuid": "c5e80795_4465b518",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "31b5dcd05bbaee214e6b27c847d368c25ad2e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
