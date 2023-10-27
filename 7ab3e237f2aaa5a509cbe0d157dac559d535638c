@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8da9a9_b955a561",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-27T19:16:04Z",
+      "side": 1,
+      "message": "I have added a comment tagging you in CL3 in this stack.",
+      "parentUuid": "ef8fbda3_6a1dc4d5",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "7ab3e237f2aaa5a509cbe0d157dac559d535638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2229045a_a8cd9f14",
