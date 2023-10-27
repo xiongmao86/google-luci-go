@@ -402,7 +402,12 @@ func TestImportConfigSet(t *testing.T) {
 					Location:       loc,
 					LatestRevision: model.RevisionInfo{ID: latestCommit.Id},
 				}
-				So(datastore.Put(ctx, cfgSetBeforeImport), ShouldBeNil)
+				lastAttempt := &model.ImportAttempt{
+					ConfigSet: datastore.KeyForObj(ctx, cfgSetBeforeImport),
+					Success:   true,
+					Message:   "imported",
+				}
+				So(datastore.Put(ctx, cfgSetBeforeImport, lastAttempt), ShouldBeNil)
 				mockGtClient.EXPECT().Log(gomock.Any(), gomock.Any()).Return(&gitilespb.LogResponse{
 					Log: []*git.Commit{latestCommit},
 				}, nil)
@@ -418,6 +423,75 @@ func TestImportConfigSet(t *testing.T) {
 				cfgSetAfterImport.Location = nil
 				cfgSetBeforeImport.Location = nil
 				So(cfgSetAfterImport, ShouldResemble, cfgSetBeforeImport)
+				attempt := &model.ImportAttempt{ConfigSet: datastore.KeyForObj(ctx, cfgSetAfterImport)}
+				So(datastore.Get(ctx, attempt), ShouldBeNil)
+				So(attempt.Revision.Location, ShouldResembleProto, &cfgcommonpb.Location{
+					Location: &cfgcommonpb.Location_GitilesLocation{
+						GitilesLocation: &cfgcommonpb.GitilesLocation{
+							Repo: "https://a.googlesource.com/infradata/config",
+							Ref:  latestCommit.Id,
+							Path: "dev-configs/myservice",
+						},
+					},
+				})
+				attempt.Revision.Location = nil
+				So(attempt, ShouldResemble, &model.ImportAttempt{
+					ConfigSet: datastore.KeyForObj(ctx, cfgSetAfterImport),
+					Success:   true,
+					Message:   "Up-to-date",
+					Revision: model.RevisionInfo{
+						ID:             latestCommit.Id,
+						CommitTime:     latestCommit.Committer.Time.AsTime(),
+						CommitterEmail: latestCommit.Committer.Email,
+						AuthorEmail:    latestCommit.Author.Email,
+					},
+				})
+			})
+
+			Convey("same git revision but last attempt has validation msg", func() {
+				loc := &cfgcommonpb.Location{
+					Location: &cfgcommonpb.Location_GitilesLocation{
+						GitilesLocation: &cfgcommonpb.GitilesLocation{
+							Repo: "https://a.googlesource.com/infradata/config",
+							Ref:  "refs/heads/main",
+							Path: "dev-configs/myservice",
+						},
+					},
+				}
+				cfgSet := &model.ConfigSet{
+					ID:             config.MustServiceSet("myservice"),
+					Location:       loc,
+					LatestRevision: model.RevisionInfo{ID: latestCommit.Id},
+				}
+				lastAttempt := &model.ImportAttempt{
+					ConfigSet: datastore.KeyForObj(ctx, cfgSet),
+					Success:   true,
+					Message:   "imported with warnings",
+					ValidationResult: &cfgcommonpb.ValidationResult{
+						Messages: []*cfgcommonpb.ValidationResult_Message{
+							{
+								Path:     "foo.cfg",
+								Severity: cfgcommonpb.ValidationResult_WARNING,
+								Text:     "there is a warning",
+							},
+						},
+					},
+				}
+				So(datastore.Put(ctx, cfgSet, lastAttempt), ShouldBeNil)
+
+				mockGtClient.EXPECT().Log(gomock.Any(), gomock.Any()).Return(&gitilespb.LogResponse{
+					Log: []*git.Commit{latestCommit},
+				}, nil)
+
+				err := importer.ImportConfigSet(ctx, config.MustServiceSet("myservice"))
+
+				So(err, ShouldBeNil)
+				attempt := &model.ImportAttempt{ConfigSet: datastore.KeyForObj(ctx, cfgSet)}
+				So(datastore.Get(ctx, attempt), ShouldBeNil)
+				So(attempt.ValidationResult, ShouldResembleProto, lastAttempt.ValidationResult)
+				attempt.ValidationResult = nil
+				lastAttempt.ValidationResult = nil
+				So(attempt, ShouldResemble, lastAttempt)
 			})
 
 			Convey("empty archive", func() {
