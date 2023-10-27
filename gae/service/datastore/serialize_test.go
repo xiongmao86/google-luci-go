@@ -71,8 +71,11 @@ func TestPropertyMapSerialization(t *testing.T) {
 			"property map",
 			PropertyMap{
 				"pm": PropertySlice{
-					mpNI(PropertyMap{
-						"k": mpNI(mkKeyCtx("entity", "id")),
+					mp(PropertyMap{
+						"$key":    mpNI(mkKeyCtx("entity", "id")),
+						"$kind":   mpNI("entity"),
+						"$id":     mpNI("$id"),
+						"indexed": mp("indexed"),
 						"map": mpNI(PropertyMap{
 							"b": mpNI([]byte("byte")),
 						}),
@@ -443,6 +446,12 @@ func TestSerializationReadMisc(t *testing.T) {
 				wui(buf, 10)
 				_, err := Deserialize.PropertyMap(buf)
 				So(err, ShouldEqual, io.EOF)
+			})
+			Convey("meta field", func() {
+				wui(buf, 1)
+				ws(buf, "$ohai")
+				_, err := Deserialize.PropertyMap(buf)
+				So(err, ShouldErrLike, "unexpected meta field")
 			})
 		})
 
