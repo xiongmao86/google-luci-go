@@ -425,6 +425,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdce193f_34083fdd",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-27T18:26:02Z",
+      "side": 1,
+      "message": "Thanks. Sorry for going back and forth. It wasn\u0027t until you implement the 2 requests strategy that I realized how inefficient it might become. Also, good job on separating voteDone and postDone in the initial implementation.",
+      "parentUuid": "3b88133c_75efe1a3",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 68
+      },
+      "revId": "432b08d62fd780895de6cecf33cdb35e399da415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155d359a_d000bb78",
