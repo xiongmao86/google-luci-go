@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768a455d_d4cd6ee1",
+        "filename": "gae/service/datastore/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-28T00:44:54Z",
+      "side": 1,
+      "message": "nit: maybe ENTITY(...) to imply that \"it has stuff in it but we won\u0027t show it\"",
+      "revId": "8f9ada1c0bf7a95dc82c345f05810b77994abf07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
