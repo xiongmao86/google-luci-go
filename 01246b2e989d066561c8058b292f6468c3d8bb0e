@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd25bafd_7989300f",
+        "filename": "gae/service/datastore/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-28T00:33:39Z",
+      "side": 0,
+      "message": "turning it off on the property level is enough to turn off index generation without recursing inside",
+      "range": {
+        "startLine": 1059,
+        "startChar": 3,
+        "endLine": 1059,
+        "endChar": 45
+      },
+      "revId": "01246b2e989d066561c8058b292f6468c3d8bb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
