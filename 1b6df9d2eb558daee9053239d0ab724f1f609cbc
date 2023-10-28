@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1b6df9d2eb558daee9053239d0ab724f1f609cbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c5cc77_f7c2b3c6",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-28T00:00:57Z",
+      "side": 1,
+      "message": "CLs",
+      "range": {
+        "startLine": 90,
+        "startChar": 74,
+        "endLine": 90,
+        "endChar": 76
+      },
+      "revId": "1b6df9d2eb558daee9053239d0ab724f1f609cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
