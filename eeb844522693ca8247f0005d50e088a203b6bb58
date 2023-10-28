@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd51b73_61664b4b",
+        "filename": "gae/service/datastore/serialize.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-28T00:06:22Z",
+      "side": 1,
+      "message": "strictly speaking this adds another memcpy, compared to what this code was doing before (it was maintaining stringset.Set in parallel with [][]byte), but considering this is only used in impl/memory and txnbuf, I don\u0027t care...",
+      "range": {
+        "startLine": 389,
+        "startChar": 25,
+        "endLine": 389,
+        "endChar": 36
+      },
+      "revId": "eeb844522693ca8247f0005d50e088a203b6bb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
