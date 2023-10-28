@@ -3,6 +3,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6e723081_083d8c31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-28T00:13:28Z",
+      "side": 1,
+      "message": "neat",
+      "revId": "eeb844522693ca8247f0005d50e088a203b6bb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9666271_4fcef946",
+        "filename": "gae/service/datastore/serialize.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-28T00:13:28Z",
+      "side": 1,
+      "message": "this is a bit sneaky... I would throw a default/panic clause on here I think?",
+      "revId": "eeb844522693ca8247f0005d50e088a203b6bb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fcd51b73_61664b4b",
         "filename": "gae/service/datastore/serialize.go",
         "patchSetId": 2
@@ -19,6 +53,53 @@
         "startChar": 25,
         "endLine": 389,
         "endChar": 36
+      },
+      "revId": "eeb844522693ca8247f0005d50e088a203b6bb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed7a847_b7f7f389",
+        "filename": "gae/service/datastore/serialize.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-28T00:13:28Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "fcd51b73_61664b4b",
+      "range": {
+        "startLine": 389,
+        "startChar": 25,
+        "endLine": 389,
+        "endChar": 36
+      },
+      "revId": "eeb844522693ca8247f0005d50e088a203b6bb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cf2c17_332a210c",
+        "filename": "gae/service/datastore/serialize.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-28T00:13:28Z",
+      "side": 1,
+      "message": "😞\n\nI was just thinking this... probably it should be ripped out at this point...",
+      "range": {
+        "startLine": 423,
+        "startChar": 46,
+        "endLine": 423,
+        "endChar": 55
       },
       "revId": "eeb844522693ca8247f0005d50e088a203b6bb58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
