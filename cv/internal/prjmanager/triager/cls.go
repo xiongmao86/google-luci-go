@@ -29,9 +29,9 @@ func triageCLs(ctx context.Context, c *prjpb.Component, pm pmState) map[int64]*c
 	cls := make(map[int64]*clInfo, len(c.GetClids()))
 	for _, clid := range c.GetClids() {
 		cls[clid] = &clInfo{
-			pcl:          pm.MustPCL(clid),
-			purgingCL:    pm.PurgingCL(clid),    // may be nil
-			triggeringCL: pm.TriggeringCL(clid), // may be nil
+			pcl:              pm.MustPCL(clid),
+			purgingCL:        pm.PurgingCL(clid),        // may be nil
+			triggeringCLDeps: pm.TriggeringCLDeps(clid), // may be nil
 		}
 	}
 	for index, r := range c.GetPruns() {
@@ -53,8 +53,8 @@ type clInfo struct {
 	runIndexes []int32
 	// purgingCL is set if CL is already being purged.
 	purgingCL *prjpb.PurgingCL
-	// triggeringCL is set if CL is being triggered.
-	triggeringCL *prjpb.TriggeringCL
+	// triggeringCLDeps is set if CL is being triggered.
+	triggeringCLDeps *prjpb.TriggeringCLDeps
 
 	triagedCL
 }
