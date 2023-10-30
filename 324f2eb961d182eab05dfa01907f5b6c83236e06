@@ -16,6 +16,46 @@
       "message": "This CL is a proposal for adding skip reason fields to ResultDB.\n\nI am not in any way tied to these fields/values, please treat this as an RFC so we can come to an agreed solution.",
       "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70090eb1_0610c094",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-30T07:26:55Z",
+      "side": 1,
+      "message": "Somewhere it would be nice to have some guidance about when a skipped result should be recorded in ResultDB as opposed to no result or a failure bubbled up another way.\nThe non-execution of tests is a virtually limitless concept and we want to focus the recording of skips on those non-executions that are \u0027interesting\u0027 for some reason.\n\nIn determining this, the following factors might be considered:\n- (Necessary, but not sufficient) Whether the skip relates to the non-execution of something explicitly enabled elsewhere as opposed to a simple lack of enablement.\n- (Necessary, but not sufficient) The granularity of the skip and the appropriateness of recording it at the test variant-level. E.g. a test-level disablement may make sense to report, while a suite-level disablement is less interesting and should be reported in another way or not at all. In general, denormalising one logical skip into hundreds or thousands of test result skips often does not aid understandability when looking at a build\u0027s results.\n- (Neither necessary nor sufficient) Whether the skip was unexpected: in general, unexpected skips will be more interesting to record than those that are expected. For example, if hardware requirements for the test were expected to be present, but were not present, is more interesting than if if the test is just being run opportunistically wherever hardware is present, and hardware was not present.",
+      "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdac8513_bee3e180",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-30T07:26:55Z",
+      "side": 1,
+      "message": "What things do we expect to map to these different entries?\n\nDoes not need to documented in the field comments, but might be good to jot down what we think should go where to confirm we have covered all our bases.\n\nDISABLED_IN_SOURCE -\u003e Chromium tests disabled in source.\nMANUALLY_DISABLED -\u003e ?\nAUTOMATICALLY_DISABLED -\u003e Test skipped due to test filtering policy.\nREQUIREMENTS_NOT_MET -\u003e Tast HW or software dependency unmet?\nRESOURCES_NOT_AVAILABLE -\u003e",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 25
+      },
+      "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
