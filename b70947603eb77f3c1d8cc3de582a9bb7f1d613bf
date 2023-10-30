@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "89787051_66bbcdf1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-30T21:56:46Z",
+      "side": 1,
+      "message": "Ah good point. I think even with this fix, the flow could still be buggy. For example,\n\ncron#1: config imported with warning\ncron#2: gitiles call failed which made a red attempt and wiped out all the validation result\ncron#3: the gitiles call went though and the attempt would turn green.\n\n \nI don\u0027t know what would be a good fix for this given that validation result has gone at the 3rd attempt. The best I can think of is calling `validateAndPopulateAttempt` again even if the config set is up-to-date😞 Any thoughs?",
+      "range": {
+        "startLine": 10,
+        "startChar": 89,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "b70947603eb77f3c1d8cc3de582a9bb7f1d613bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8ae2fb08_dddc5900",
