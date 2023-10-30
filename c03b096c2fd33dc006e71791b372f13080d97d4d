@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f5654f_65e0718d",
+        "filename": "cv/internal/prjmanager/itriager/itriager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-30T16:34:09Z",
+      "side": 1,
+      "message": "This will be removed in the next CL",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "c03b096c2fd33dc006e71791b372f13080d97d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
