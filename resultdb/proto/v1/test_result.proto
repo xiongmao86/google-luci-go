@@ -160,6 +160,16 @@ message TestResult {
   //
   // Output only.
   bool is_masked = 16 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Reasoning behind a test skip, in HTML.
+  // MUST be sanitized before rendering in the browser.
+  // MUST not be set unless status is SKIP.
+  string skip_reason_html = 17;
+
+  // Reasoning behind a test skip, in machine-readable form.
+  // Used to assist downstream analyses, such as automatic bug-filing.
+  // MUST not be set unless status is SKIP.
+  SkipReason skip_reason = 18;
 }
 
 // Machine-readable status of a test result.
@@ -194,6 +204,31 @@ enum TestStatus {
   // - The test harness configuration specified that the test case MUST be
   //   skipped.
   SKIP = 5;
+}
+
+// Machine-readable reason that a test execution was skipped.
+enum SkipReason {
+  // Skip reason was not specified.
+  // This represents an unset field which should be used for non-skip test
+  // result statuses.  It can also be used if none of the other statuses
+  // apply.
+  SKIP_REASON_UNSPECIFIED = 0;
+
+  // The test is disabled directly in the test source code.
+  DISABLED_IN_SOURCE = 1;
+
+  // Disabled manually in some way other than the test source code.
+  MANUALLY_DISABLED = 2;
+
+  // Disabled automatically in response to a test skipping policy.
+  AUTOMATICALLY_DISABLED = 3;
+
+  // The test was skipped because the requirements to run it were not met.
+  REQUIREMENTS_NOT_MET = 4;
+
+  // The test was skipped because some resource required to run it (e.g. a
+  // piece of hardware) was not available.
+  RESOURCES_NOT_AVAILABLE = 5;
 }
 
 // Indicates the test subject (e.g. a CL) is absolved from blame
