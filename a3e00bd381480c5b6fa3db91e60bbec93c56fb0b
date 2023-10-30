@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2b7798_68f6f498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-30T19:20:32Z",
+      "side": 1,
+      "message": "PTAL. I tested it with real Swarming entities (that are compressed and have LSPs inside), but still need to write at least some tests (probably just trying to load a compressed LSP with an uncompressed LSP inside).",
+      "revId": "a3e00bd381480c5b6fa3db91e60bbec93c56fb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e7a6bd_d35d480f",
+        "filename": "gae/internal/zlib/zlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-30T19:20:32Z",
+      "side": 1,
+      "message": "The API is modeled after https://pkg.go.dev/go.chromium.org/luci/gae/internal/zstd since they are kind of symmetric.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "a3e00bd381480c5b6fa3db91e60bbec93c56fb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb7f2ec_10c19129",
+        "filename": "gae/service/datastore/pls_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-30T19:20:32Z",
+      "side": 1,
+      "message": "https://i.imgflip.com/4/2reqtg.jpg",
+      "range": {
+        "startLine": 309,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 29
+      },
+      "revId": "a3e00bd381480c5b6fa3db91e60bbec93c56fb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
