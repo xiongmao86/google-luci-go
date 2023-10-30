@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3411584a_b220a9ae",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-30T11:01:07Z",
+      "side": 1,
+      "message": "update the error message to \"test is unexpected consistently\" ?",
+      "revId": "b91a73fba377097e232730297660e03b577cb0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201a031d_1c29fabc",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-30T11:01:07Z",
+      "side": 1,
+      "message": "I think we might need to create the client outside of the handler? I am not 100% sure if it has to be like that but that seems to be the pattern.",
+      "revId": "b91a73fba377097e232730297660e03b577cb0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7df932a_a626496a",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-30T11:01:07Z",
+      "side": 1,
+      "message": "I think by looking at the function name, it\u0027s not very clear that the function returns whether the test has any expected or flaky verdicts. Maybe rename the function as `hasAnyExpectedOrFlakyVerdicts`? \n\nAlternatively, if we still want to return whether the test is consistently unexpected, I think checking [`test_verdicts.counts.unexpected`](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/bq/test_verdict_row.proto;l\u003d177?q\u003dtest_verdict_row.prot\u0026ss\u003dchromium) is probably more appropriate.",
+      "revId": "b91a73fba377097e232730297660e03b577cb0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0682e6_fb26050b",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-30T11:01:07Z",
+      "side": 1,
+      "message": "Instead of inject these strings to SQL query directly, can we use [query parameters](https://cloud.google.com/bigquery/docs/parameterized-queries). Even though these strings are safe to inject now, but I think using parameterized query is a better pattern and prevent SQL injection security issue when the system evolves.",
+      "revId": "b91a73fba377097e232730297660e03b577cb0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
