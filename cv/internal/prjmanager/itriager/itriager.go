@@ -74,9 +74,6 @@ type Result struct {
 	//  * .PurgingCL.Clid
 	//  * .PurgeReasons
 	CLsToPurge []*prjpb.PurgeCLTask
-
-	// CLsToTrigger are CLs that shoul be triggered with CQ votes.
-	CLsToTrigger []*prjpb.TriggeringCL
 	// CLsToTriggerCLDeps are CLs to propagate the CQ votes to the deps of.
 	CLsToTriggerDeps []*prjpb.TriggeringCLDeps
 }
