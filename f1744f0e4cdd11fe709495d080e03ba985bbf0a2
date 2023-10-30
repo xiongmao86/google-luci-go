@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f1744f0e4cdd11fe709495d080e03ba985bbf0a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac87dd7_a23f73db",
+        "filename": "cv/internal/cvtesting/e2e/large_cl_stack_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-30T18:40:07Z",
+      "side": 1,
+      "message": "nit; curious about the motivation of this change.",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "f1744f0e4cdd11fe709495d080e03ba985bbf0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
