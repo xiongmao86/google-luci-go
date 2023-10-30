@@ -22,6 +22,30 @@
       },
       "revId": "edcc16bca8287345bba5e1eb9af77dcb990cf0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40adab8c_5763a608",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-30T21:41:55Z",
+      "side": 1,
+      "message": "Discussed offline. Relying on the name does sound too hacky. Switched to an implementation that define the internal post action inside oneof together with the post action defined in the config group.",
+      "parentUuid": "eac80348_367d9235",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 55
+      },
+      "revId": "edcc16bca8287345bba5e1eb9af77dcb990cf0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
