@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
@@ -41,7 +42,7 @@ func (impl *Impl) onCompletedPostAction(ctx context.Context, rs *state.RunState,
 
 	switch st := opResult.GetStatus(); {
 	// If there is a summary reported by the executor, add it to the run log,
-	// regardless of the stauts. For example, the op could be EXPIRED after
+	// regardless of the status. For example, the op could be EXPIRED after
 	// a number of votes succeeded.
 	case len(summary) > 0:
 		rs.LogInfo(ctx, label, summary)
@@ -76,6 +77,19 @@ func (impl *Impl) onCompletedPostAction(ctx context.Context, rs *state.RunState,
 // on ended Runs, and new project configs with PostAction shouldn't affect
 // already ended Runs and their ongoing PostActions, either.
 func enqueueExecutePostActionTask(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGroup) {
+	// enqueue internal post actions.
+	for _, actionName := range []string{postaction.CreditRunQuotaPostActionName} {
+		rs.EnqueueLongOp(&run.OngoingLongOps_Op{
+			Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxPostActionExecutionDuration)),
+			Work: &run.OngoingLongOps_Op_ExecutePostAction{
+				ExecutePostAction: &run.OngoingLongOps_Op_ExecutePostActionPayload{
+					Action: &cfgpb.ConfigGroup_PostAction{
+						Name: actionName,
+					},
+				},
+			},
+		})
+	}
 	for _, pacfg := range cg.Content.GetPostActions() {
 		if postaction.IsTriggeringConditionMet(pacfg, &rs.Run) {
 			rs.EnqueueLongOp(&run.OngoingLongOps_Op{
