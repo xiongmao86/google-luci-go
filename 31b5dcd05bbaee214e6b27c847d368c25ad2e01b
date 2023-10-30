@@ -46,6 +46,30 @@
       },
       "revId": "31b5dcd05bbaee214e6b27c847d368c25ad2e01b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d657dc9_a9a4ae24",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-30T23:39:35Z",
+      "side": 1,
+      "message": "Yep, server/quota uses [2 hours by default](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quota.go;l\u003d48;drc\u003d30981b5bb9d6665530ade4b0fa33456ae58d79e6). We have to update `ApplyOps()` to take this as an option.\n\nI will leave this CL WIP for now. I will update server/quota and get back to this.",
+      "parentUuid": "4216820f_9960cf46",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "31b5dcd05bbaee214e6b27c847d368c25ad2e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
