@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf35342_d1ed0661",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-10-30T23:05:20Z",
+      "side": 1,
+      "message": "Yeah, the scenario you mentioned could happen. How about we change to this:\n```\nif LatestRevision is the same \u0026\u0026 lastAttempt.success \u003d\u003d true \u0026\u0026 len(lastAttempt.ValidationResult.GetMessages()) \u003d\u003d 0{\n  return saveAttempt(true, \"Up-to-date\", latestCommit)\n}   \n  \n// continue the import flow.  \n...\n\n```",
+      "parentUuid": "89787051_66bbcdf1",
+      "range": {
+        "startLine": 10,
+        "startChar": 89,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "b70947603eb77f3c1d8cc3de582a9bb7f1d613bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8ae2fb08_dddc5900",
