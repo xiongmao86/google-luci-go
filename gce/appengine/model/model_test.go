@@ -31,6 +31,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/common/testing/diff"
 )
 
 func TestConfig(t *testing.T) {
@@ -60,7 +61,7 @@ func TestConfig(t *testing.T) {
 
 		err = datastore.Get(c, cfg)
 		So(err, ShouldBeNil)
-		So(cmp.Diff(cfg, &Config{
+		So(diff.DiffJSON(cfg, &Config{
 			ID: "id",
 			Config: &config.Config{
 				Attributes: &config.VM{
@@ -73,7 +74,7 @@ func TestConfig(t *testing.T) {
 				},
 				Prefix: "prefix",
 			},
-		}, cmpopts.IgnoreUnexported(*cfg), protocmp.Transform()), ShouldBeEmpty)
+		}), ShouldBeEmpty)
 	})
 }
 
