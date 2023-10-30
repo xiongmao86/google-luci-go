@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670b00c7_8f2b3af4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-30T06:27:38Z",
+      "side": 1,
+      "message": "This CL is a proposal for adding skip reason fields to ResultDB.\n\nI am not in any way tied to these fields/values, please treat this as an RFC so we can come to an agreed solution.",
+      "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
