@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Build, BuilderID, GerritChange } from '@/common/services/buildbucket';
-import { TestLocation } from '@/common/services/resultdb';
+import { Build, BuilderID } from '@/common/services/buildbucket';
+import { GerritChange } from '@/common/services/common';
+import { TestLocation, TestVariant } from '@/common/services/resultdb';
+import { urlSetSearchQueryParam } from '@/generic_libs/tools/utils';
 
 export function getBuildURLPathFromBuildData(
   build: Pick<Build, 'builder' | 'number' | 'id'>,
@@ -121,5 +123,26 @@ export function getCodeSourceUrl(testLocation: TestLocation, branch = 'HEAD') {
     branch +
     testLocation.fileName.slice(1) +
     (testLocation.line ? '#' + testLocation.line : '')
+  );
+}
+
+export function generateTestHistoryURLSearchParams(testVariant: TestVariant) {
+  return Object.entries(testVariant.variant?.def || {})
+    .map(
+      ([dimension, value]) =>
+        `V:${encodeURIComponent(dimension)}=${encodeURIComponent(value)}`,
+    )
+    .join(' ');
+}
+
+export function getTestHistoryURLWithSearchParam(
+  project: string,
+  testVariant: TestVariant,
+  queryParam: string,
+) {
+  return urlSetSearchQueryParam(
+    getTestHistoryURLPath(project, testVariant.testId),
+    'q',
+    queryParam,
   );
 }
