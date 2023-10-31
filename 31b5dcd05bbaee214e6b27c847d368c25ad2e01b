@@ -94,6 +94,30 @@
       },
       "revId": "31b5dcd05bbaee214e6b27c847d368c25ad2e01b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7dd400_f74a56d4",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-31T23:23:15Z",
+      "side": 1,
+      "message": "Submitted https://crrev.com/c/4989312. TTL is now 3 days for CV requests.",
+      "parentUuid": "3de638f2_892ad81f",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "31b5dcd05bbaee214e6b27c847d368c25ad2e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
