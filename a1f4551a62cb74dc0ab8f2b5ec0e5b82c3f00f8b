@@ -16,6 +16,29 @@
       "message": "@iannucci@chromium.org CV runs may go for over 2 hours and hence being able to custom set TTL is necessary for CV\u0027s implementation.",
       "revId": "a1f4551a62cb74dc0ab8f2b5ec0e5b82c3f00f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff90b3f_cbd7e0c5",
+        "filename": "server/quota/integration_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-31T05:16:44Z",
+      "side": 1,
+      "message": "Can you add a check for this ttl using miniredis.SetTime() or miniredis.FastForward()?",
+      "range": {
+        "startLine": 107,
+        "startChar": 48,
+        "endLine": 107,
+        "endChar": 73
+      },
+      "revId": "a1f4551a62cb74dc0ab8f2b5ec0e5b82c3f00f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
