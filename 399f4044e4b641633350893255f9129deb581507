@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5d20ec_8255a7d1",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-31T23:41:05Z",
+      "side": 0,
+      "message": "q: why do we move this to `./common`?",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "399f4044e4b641633350893255f9129deb581507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
