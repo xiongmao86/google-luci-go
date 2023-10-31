@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb6e58d8_61113232",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-31T20:18:12Z",
+      "side": 1,
+      "message": "ACK",
+      "range": {
+        "startLine": 12,
+        "startChar": 52,
+        "endLine": 14,
+        "endChar": 39
+      },
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "de82bcd5_a7e2296b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -14,6 +37,120 @@
       "writtenOn": "2023-10-31T00:06:25Z",
       "side": 1,
       "message": "Added a test, PTAL.",
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263023c3_8586c5b7",
+        "filename": "gae/internal/zlib/zlib.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-31T20:18:12Z",
+      "side": 1,
+      "message": "Is it worth saying that you must used the return value? Otherwise if you just use dst you could end up with a partial message if it has to reallocate the slice midway.",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394096ba_09b9f5e5",
+        "filename": "gae/service/datastore/lsp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-31T20:18:12Z",
+      "side": 1,
+      "message": "worth a comment on AllowPartial?",
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5278b265_bca81722",
+        "filename": "gae/service/datastore/lsp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-31T20:18:12Z",
+      "side": 1,
+      "message": "what is the difference with raw properties?",
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0e04e3_593a6f17",
+        "filename": "gae/service/datastore/lsp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-31T20:18:12Z",
+      "side": 1,
+      "message": "I think point is technically a geopoint... no idea what reference is",
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9acebba_9edeaf93",
+        "filename": "gae/service/datastore/lsp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-31T20:18:12Z",
+      "side": 1,
+      "message": "this is a somewhat obtuse function name.. maybe \u0027propertyIsBytes\u0027?",
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6b0153_8ebebf63",
+        "filename": "gae/service/datastore/pls_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-31T20:18:12Z",
+      "side": 1,
+      "message": "nit: LSPOuter \n\n(Outter is like... halfway to an otter 😄)",
+      "range": {
+        "startLine": 346,
+        "startChar": 5,
+        "endLine": 346,
+        "endChar": 14
+      },
       "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
