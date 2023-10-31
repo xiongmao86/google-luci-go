@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7cac4b_3c9ca8f2",
+        "filename": "analysis/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-10-31T06:30:16Z",
+      "side": 1,
+      "message": "\u003e comparing with \u003d\u003d will fail on wrapped errors. Use errors.Is to check for a specific error\n\nPlease fix.",
+      "parentUuid": "434a88e7_74bc2c79",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "0f0670ee3dd7399920c18384c6f9fc380a75c320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
