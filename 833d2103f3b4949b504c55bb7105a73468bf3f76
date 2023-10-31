@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6541e6b1_5bd42115",
+        "filename": "bisection/proto/config/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-31T04:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c45c20_36d2f699",
+      "revId": "833d2103f3b4949b504c55bb7105a73468bf3f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef3845e_9e225a4b",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-31T00:48:02Z",
       "side": 1,
       "message": "How do we handle the chromium case, where we want to run on all builder groups? Do we use empty array to indicate that? Perhaps we should make it clear in the comment.",
+      "revId": "833d2103f3b4949b504c55bb7105a73468bf3f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ad4c4a_30caa8ad",
+        "filename": "bisection/proto/config/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-10-31T04:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef3845e_9e225a4b",
       "revId": "833d2103f3b4949b504c55bb7105a73468bf3f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
