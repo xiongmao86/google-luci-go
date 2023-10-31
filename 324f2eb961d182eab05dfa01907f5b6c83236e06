@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a695bbf_8f2e3b06",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-31T23:35:02Z",
+      "side": 1,
+      "message": "\u003e Since the infra failure and (some of) skips happens not at the individual test, but at a higher level, I think it makes more sense to record them at the invocations.\n\nIf this possible, this is indeed preferable. I am also not a fan of denormalising suite-level issues into test-level issues as it just bombards the user with an endless list of failures they can\u0027t really understand. And there is not much we can do from the UI side after it is already denormalised.\n\nHowever, I know for at least some of the skips, they are test-level skips, not invocation-level skips, so reporting them at the invocation level won\u0027t work. So the data model will probably need to retain support for those skips.\n\nFor the infra failures, I am less sure if we really need to support them, but it seems there is already some notion of it now (skip + expected: false) so keeping support for them will simplify implementation of the new model.\n\nThe minimum change approach would keep the existing five statuses and expected+unexpected field, but change their display (unexpected skip becomes \"infra failure\", expected skip becomes just \"skip\").\nThe verdict status computation would be updated as well, with a new \"skipped\" status. The \"unexpectedly skipped\" status would become \"infra failure\". Unexpected, expected and flaky status definitions would change slightly.",
+      "parentUuid": "b76cfeef_475d7208",
+      "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdac8513_bee3e180",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
