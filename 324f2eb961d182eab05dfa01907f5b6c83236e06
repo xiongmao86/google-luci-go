@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b76cfeef_475d7208",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-31T23:07:36Z",
+      "side": 1,
+      "message": "I agree with most of your observation and proposal, however,\n\n\u003e A verdict is skipped if all non-infra failed results are skips, and there is at least one such result.\n\u003e A verdict is infra failure if all results are infra failure.\n\nSince the infra failure and (some of) skips happens not at the individual test, but at a higher level, I think it makes more sense to record them at the invocations. Some benefits are\n1. invocation\u0027s data model matches closer to what\u0027s being infra-failed/skipped (when skipping a whole suite, etc).\n2. when we query the test results by test variants (e.g. test based analysis, test history), the skips and infra-failures will naturally be ignored.\n3. when we query the test results by invocation (e.g. on a build page), the skips and infra-failures can be presented as a single record per actual skip/infra-failure rather than being denormalized or hidden from the user.\n\nOn top of that, we can add a skipped status to handle individually skipped test cases. Conceptually, the skipped status should at least be at the same level as \"expected\"/\"unexpected\" result status. So \"unexpected\" can always mean the test case is broken while \"expected\" always mean the case is fine. It can be implemented as a thrid status (\"expected\"/\"unexpected\"/\"skipped\"), or as an additional field, when its set to true, \"expected\"/\"unexpected\" field is ignored.",
+      "parentUuid": "452521db_9739289f",
+      "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdac8513_bee3e180",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
