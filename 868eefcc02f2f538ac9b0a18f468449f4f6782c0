@@ -34,6 +34,24 @@
       "parentUuid": "643f216d_f325e89d",
       "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d324f873_9ebe5dd4",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-31T18:40:58Z",
+      "side": 1,
+      "message": "I misread the code, thanks for the explanation.",
+      "parentUuid": "539740d7_742b27bd",
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
