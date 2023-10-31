@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4170a998_20bf6e84",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-31T04:39:16Z",
+      "side": 1,
+      "message": "This might not be necessary given we [set ttl within utils.lua](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/internal/lua/utils.lua;l\u003d80;drc\u003ddd37afdbaa0752a32a8f80af733be666d2d9435d) to 2 hours if this is unset.",
+      "revId": "93ccc5ff8ce4ba704d0d0b2f82b4487359b875b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
