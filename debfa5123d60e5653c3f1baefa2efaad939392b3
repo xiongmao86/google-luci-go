@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7595760f_7710b147",
+        "filename": "gae/internal/zlib/zlib.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-31T20:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "263023c3_8586c5b7",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "394096ba_09b9f5e5",
@@ -77,6 +101,24 @@
       "writtenOn": "2023-10-31T20:18:12Z",
       "side": 1,
       "message": "worth a comment on AllowPartial?",
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff35a6a_265b8f1f",
+        "filename": "gae/service/datastore/lsp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-31T20:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "394096ba_09b9f5e5",
       "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1662f850_4879e093",
+        "filename": "gae/service/datastore/lsp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-31T20:43:56Z",
+      "side": 1,
+      "message": "It looks like `raw_properties` are unindexed:\n\n```\n      for prop in properties:\n        if ((prop.has_meaning() and\n             prop.meaning() in datastore_types._RAW_PROPERTY_MEANINGS) or\n            name in self.unindexed_properties()):\n          pb.raw_property_list().append(prop)\n        else:\n          pb.property_list().append(prop)\n```",
+      "parentUuid": "5278b265_bca81722",
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d0e04e3_593a6f17",
@@ -111,6 +171,24 @@
       "writtenOn": "2023-10-31T20:18:12Z",
       "side": 1,
       "message": "I think point is technically a geopoint... no idea what reference is",
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6ef6a0_03a486df",
+        "filename": "gae/service/datastore/lsp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-31T20:43:56Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t want to support any of this crap unless it is really needed.",
+      "parentUuid": "5d0e04e3_593a6f17",
       "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +212,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "75194cb5_05d804d1",
+        "filename": "gae/service/datastore/lsp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-31T20:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9acebba_9edeaf93",
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0e6b0153_8ebebf63",
         "filename": "gae/service/datastore/pls_test.go",
         "patchSetId": 3
@@ -145,6 +241,30 @@
       "writtenOn": "2023-10-31T20:18:12Z",
       "side": 1,
       "message": "nit: LSPOuter \n\n(Outter is like... halfway to an otter 😄)",
+      "range": {
+        "startLine": 346,
+        "startChar": 5,
+        "endLine": 346,
+        "endChar": 14
+      },
+      "revId": "debfa5123d60e5653c3f1baefa2efaad939392b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8aae9f_87eb7be5",
+        "filename": "gae/service/datastore/pls_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-31T20:43:56Z",
+      "side": 1,
+      "message": "Harry Otter and the crapfest of legacy protos.\n\nhttps://m.media-amazon.com/images/I/61IFCe7ZeYL._AC_UF1000,1000_QL80_.jpg",
+      "parentUuid": "0e6b0153_8ebebf63",
       "range": {
         "startLine": 346,
         "startChar": 5,
