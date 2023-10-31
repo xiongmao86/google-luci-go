@@ -16,6 +16,24 @@
       "message": "Why are we skipping runs created before the current run?",
       "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539740d7_742b27bd",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-31T17:09:01Z",
+      "side": 1,
+      "message": "No, we are not skipping them here. Apologize this variable name is confusing but the variable for the current Run is `curRun`. This line is essentially picking the earliest Run among all PENDING Runs(which should never include current Run).",
+      "parentUuid": "643f216d_f325e89d",
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
