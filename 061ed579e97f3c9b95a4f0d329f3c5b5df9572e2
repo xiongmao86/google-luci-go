@@ -63,6 +63,24 @@
       "message": "I wonder if we should remove this now...",
       "revId": "061ed579e97f3c9b95a4f0d329f3c5b5df9572e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96481f5f_f71a3349",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-31T19:47:32Z",
+      "side": 1,
+      "message": "You mean make it default? Probably. But it will actually change behavior of existing queries. IIUC, we are still using a ton of eventually consistent queries across our services, precisely because nothing is setting FirestoreMode(true) (and so any non-ancestor query is marked by us as eventually consistent).\n\nI can imagine switching to strongly consistent queries by default may blow up something somewhere.",
+      "parentUuid": "24a8ea14_bd6ff986",
+      "revId": "061ed579e97f3c9b95a4f0d329f3c5b5df9572e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
