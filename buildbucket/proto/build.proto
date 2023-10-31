@@ -511,6 +511,8 @@ message BuildInfra {
         // TODO(crbug.com/1266060): Enforce the above constraints in a later phase.
         // Currently users don't have the flexibility to set the parent directory path.
         map<string, InputDataRef> data = 1;
+
+        InputDataRef cipd_source = 2;
       }
       message Output {
         // Maps relative-to-root directory to the fully-resolved ref.
