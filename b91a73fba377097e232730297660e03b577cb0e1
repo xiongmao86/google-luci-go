@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "735f068c_fb7e0ad8",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-31T01:10:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3411584a_b220a9ae",
+      "revId": "b91a73fba377097e232730297660e03b577cb0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "201a031d_1c29fabc",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-30T11:01:07Z",
       "side": 1,
       "message": "I think we might need to create the client outside of the handler? I am not 100% sure if it has to be like that but that seems to be the pattern.",
+      "revId": "b91a73fba377097e232730297660e03b577cb0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7cb3fb6_1ed1911c",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-31T01:10:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "201a031d_1c29fabc",
       "revId": "b91a73fba377097e232730297660e03b577cb0e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58f6f8a_d25c546c",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-31T01:10:14Z",
+      "side": 1,
+      "message": "I modified this to check for `counts.total_non_skipped \u003e counts.unexpected_non_skipped`.\n\nThe changepoint detection does not take skipped test into account, I think we should do the same thing here.",
+      "parentUuid": "e7df932a_a626496a",
+      "revId": "b91a73fba377097e232730297660e03b577cb0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da0682e6_fb26050b",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-10-30T11:01:07Z",
       "side": 1,
       "message": "Instead of inject these strings to SQL query directly, can we use [query parameters](https://cloud.google.com/bigquery/docs/parameterized-queries). Even though these strings are safe to inject now, but I think using parameterized query is a better pattern and prevent SQL injection security issue when the system evolves.",
+      "revId": "b91a73fba377097e232730297660e03b577cb0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621448e8_7203c185",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-31T01:10:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0682e6_fb26050b",
       "revId": "b91a73fba377097e232730297660e03b577cb0e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
