@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38877a36_df9bd848",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-10-31T19:41:03Z",
+      "side": 1,
+      "message": "The native library sneakily silently mutates the query to be eventually consistent instead :-/ It is also not documented anywhere...",
+      "range": {
+        "startLine": 525,
+        "startChar": 3,
+        "endLine": 526,
+        "endChar": 42
+      },
+      "revId": "061ed579e97f3c9b95a4f0d329f3c5b5df9572e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
