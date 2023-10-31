@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a708d88_8219ab77",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-31T23:45:54Z",
+      "side": 1,
+      "message": "post_start_message longop is [enqueued](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d187;drc\u003db5b655d2209b4306bd67a9c728901368b35d6d7f) when the run status is updated from PENDING -\u003e RUNNING. So, if start is called again and [status !\u003d PENDING](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d61;drc\u003db5b655d2209b4306bd67a9c728901368b35d6d7f), we don\u0027t do anything. And longop are deduped already.\n\nThe case of an outage where we enqueue the post_start_message longop, datastore txn fails, and then we cannot acquire quota on retry, I think it would only be confusing to not post pending message. The run would have a start message and still be pending Vs the run having starting message followed by pending. I don\u0027t know if this is a general-enough case to be concerned with. Wdyt?",
+      "parentUuid": "8a9838b6_8b24dbee",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 4
+      },
+      "revId": "ffaa10ce74d60573d7d76fa850fc11a9516cfe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "038cd246_fa9d4df5",
         "filename": "cv/internal/run/impl/handler/start.go",
         "patchSetId": 2
