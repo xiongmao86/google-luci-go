@@ -70,6 +70,30 @@
       },
       "revId": "31b5dcd05bbaee214e6b27c847d368c25ad2e01b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de638f2_892ad81f",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-31T04:40:10Z",
+      "side": 1,
+      "message": "I\u0027ve created https://crrev.com/c/4989312. Once that is merged, CV\u0027s quota TTL would be updated to 3 days.",
+      "parentUuid": "9d657dc9_a9a4ae24",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "31b5dcd05bbaee214e6b27c847d368c25ad2e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
