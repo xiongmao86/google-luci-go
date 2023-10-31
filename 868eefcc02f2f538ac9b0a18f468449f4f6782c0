@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c16ba41_6a9c9f8d",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-31T18:42:40Z",
+      "side": 1,
+      "message": "I wonder if this could change a given number of the next Run.\nLet\u0027s say that a policy changed with a higher limit. I can think of the following solutions.\n\n1) run.impl.UpdateConfig() \nall pending runs will compete to grab the newly available quotas.\n2) PM.UpdateConfig() enqueues this internal PostAction, and this PostAction tries to wake up as many Runs as the quota is available.\n\nWDYT?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439f84a0_f4ce7839",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-31T18:42:40Z",
+      "side": 1,
+      "message": "can this use `created_by`?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64572410_bbd3baee",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-31T18:42:40Z",
+      "side": 1,
+      "message": "I\u0027m sorry if I have a stale memory. I thought the intent of `created_by` was to consume the quota by the triggerer. Then, shouldn\u0027t this compare the triggerers?",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48fdb725_62024846",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-31T18:42:40Z",
+      "side": 1,
+      "message": "Can we create a wrapper for the following code in QM, and then use it here to decide \n```\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/quota/manager.go;l\u003d96\n```\n\nlike, e.g. `QM.AccountIDForUserQuota(luciPrj, groupid, email)` or similar",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 4
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "643f216d_f325e89d",
         "filename": "cv/internal/run/postaction/quota.go",
         "patchSetId": 2
@@ -50,6 +142,29 @@
       "side": 1,
       "message": "I misread the code, thanks for the explanation.",
       "parentUuid": "539740d7_742b27bd",
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f38a34_c4d1dca7",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-31T18:42:40Z",
+      "side": 1,
+      "message": "It may be better to build a map of pending runs by the same triggerer/owner at L54, Then, this datastore fetch wouldn\u0027t be necessary.\n\ne.g.,\n```\ncandiates \u003d make(map[common.RunID]*run.Run)\n\n\nfor {\n  // process 25 runs at a time.\n  qb :\u003d run.ProjectQueryBuilder{...}.PageToken(tok)\n  runs, token, err :\u003d qb.LoadRuns(ctx)\n  if err !\u003d nil {\n    return nil, err\n  }\n  for _, r :\u003d range runs {\n    switch same :\u003d isSameQuotaAccount(curRun, r); {\n    case !same:\n        continue\n    case r.GetStatus() !\u003d PENDING:\n        continue\n    }\n    \n    # Assuming each user would only have a reasonable # of pending runs\n    # at a time. like 1000?\n    # we can cap # of candidates, to prevent OOO in an extreme case. \n    candidates[r.ID] \u003d r\n}\n\n# all pending runs are in candidates.\n# hasPendingDeps() no longer needs additional datastore.Get().\n...\n```",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 52
+      },
       "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
