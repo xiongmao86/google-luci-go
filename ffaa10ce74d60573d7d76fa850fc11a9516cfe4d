@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77a86301_5d7ce4d3",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-31T23:53:17Z",
+      "side": 1,
+      "message": "\u003e post_start_message longop is enqueued when the run status is updated from PENDING -\u003e RUNNING. So, if start is called again and status !\u003d PENDING, we don\u0027t do anything. And longop are deduped already.\n\nYes. That\u0027s correct for the existing code. L202 updates the status to RUNNING. However, this CL is adding a new condition. If there isn\u0027t enough quota, it preserves the start event without changing the status from PENDING to RUNNING. (L149)\n\nThus, the start event will be re-dispatched and this function will be called again, while the status \u003d\u003d PENDING?",
+      "parentUuid": "4a708d88_8219ab77",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 4
+      },
+      "revId": "ffaa10ce74d60573d7d76fa850fc11a9516cfe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "038cd246_fa9d4df5",
         "filename": "cv/internal/run/impl/handler/start.go",
         "patchSetId": 2
