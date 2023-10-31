@@ -103,7 +103,7 @@ func TestFullFlow(t *testing.T) {
 				}))
 
 				Convey(`account`, func() {
-					rsp, err := quota.ApplyOps(ctx, "somereq", []*quotapb.Op{
+					rsp, err := quota.ApplyOps(ctx, "somereq", nil, []*quotapb.Op{
 						{
 							AccountId:  integrationTestApp.AccountID("project:realm", "cvgroup1", "username", "qps"),
 							PolicyId:   &quotapb.PolicyID{Config: policyConfigID, Key: polKey},
@@ -145,7 +145,7 @@ func TestFullFlow(t *testing.T) {
 			}
 
 			// Add test value to retrieve.
-			_, err := quota.ApplyOps(ctx, "", []*quotapb.Op{
+			_, err := quota.ApplyOps(ctx, "", nil, []*quotapb.Op{
 				{
 					AccountId:  existingAccountID,
 					RelativeTo: quotapb.Op_ZERO,
