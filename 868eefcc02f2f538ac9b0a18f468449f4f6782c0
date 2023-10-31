@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07d78e63_6b6a0bca",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-31T21:22:07Z",
+      "side": 1,
+      "message": "iiuc, (1) is the solution we agreed on in our last week discussion and it shouldn\u0027t require any change here. So I assume your suggestion is for (2) and I think it\u0027s a good idea to ensuring ordered run start when quota becomes available. However, I\u0027m not sure if using the Post action would be the way to implement it because it would need to break a few assumptions(e.g. exposing long op to other component in LUCI CV instead of scoping to RunManager itself, post action may need to execute for non-ended run because it\u0027s possible PM would pick a non-ended run). I think ideally, PM itself could just scan through *all* pending runs for the project and started $add_quota of runs. Since changing quota should be a very infrequent thing. How about a P3 bug to follow up later.",
+      "parentUuid": "9c16ba41_6a9c9f8d",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "439f84a0_f4ce7839",
         "filename": "cv/internal/run/postaction/quota.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-31T18:42:40Z",
       "side": 1,
       "message": "can this use `created_by`?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d239f56_b2628583",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-31T21:22:07Z",
+      "side": 1,
+      "message": "No. Because we don\u0027t have index created for created_by and even if we do, we would need to create a composite index of (status, created_by) which sounds like an overkill given we should have many # of pending runs.",
+      "parentUuid": "439f84a0_f4ce7839",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "297f7fcf_76df4e14",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-31T21:22:07Z",
+      "side": 1,
+      "message": "Yes, I\u0027m using owner here for consistency because currently owner is used everywhere. I\u0027m expecting @aravindvasudev@google.com will make a follow up change \n(which also involves changing here) to make sure quota is applied towards triggerer instead of owner.",
+      "parentUuid": "64572410_bbd3baee",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48fdb725_62024846",
         "filename": "cv/internal/run/postaction/quota.go",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-31T18:42:40Z",
       "side": 1,
       "message": "Can we create a wrapper for the following code in QM, and then use it here to decide \n```\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/quota/manager.go;l\u003d96\n```\n\nlike, e.g. `QM.AccountIDForUserQuota(luciPrj, groupid, email)` or similar",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 4
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1950fb_5f9f669c",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-31T21:22:07Z",
+      "side": 1,
+      "message": "Yep, that\u0027s a good point. Done",
+      "parentUuid": "48fdb725_62024846",
       "range": {
         "startLine": 65,
         "startChar": 3,
@@ -159,6 +255,30 @@
       "writtenOn": "2023-10-31T18:42:40Z",
       "side": 1,
       "message": "It may be better to build a map of pending runs by the same triggerer/owner at L54, Then, this datastore fetch wouldn\u0027t be necessary.\n\ne.g.,\n```\ncandiates \u003d make(map[common.RunID]*run.Run)\n\n\nfor {\n  // process 25 runs at a time.\n  qb :\u003d run.ProjectQueryBuilder{...}.PageToken(tok)\n  runs, token, err :\u003d qb.LoadRuns(ctx)\n  if err !\u003d nil {\n    return nil, err\n  }\n  for _, r :\u003d range runs {\n    switch same :\u003d isSameQuotaAccount(curRun, r); {\n    case !same:\n        continue\n    case r.GetStatus() !\u003d PENDING:\n        continue\n    }\n    \n    # Assuming each user would only have a reasonable # of pending runs\n    # at a time. like 1000?\n    # we can cap # of candidates, to prevent OOO in an extreme case. \n    candidates[r.ID] \u003d r\n}\n\n# all pending runs are in candidates.\n# hasPendingDeps() no longer needs additional datastore.Get().\n...\n```",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda90220_c7ec0894",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-31T21:22:07Z",
+      "side": 1,
+      "message": "I\u0027ve thought of this but quickly rejected this idea what if the depRun doesn\u0027t belong to the user but are still pending? Though, theoretically, we can still do similar stuff by creating an index for all pending runs regardless of triggerer, I think the current implementation is good enough because it\u0027s much simpler, has less assumptions. If we do experience OOM, we could do projection query here to just load RunID and status back which should greatly reduce the memory footprint.",
+      "parentUuid": "14f38a34_c4d1dca7",
       "range": {
         "startLine": 105,
         "startChar": 2,
