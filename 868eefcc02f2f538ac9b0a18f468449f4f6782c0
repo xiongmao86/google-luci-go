@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c30af7c_83babacf",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-10-31T22:19:46Z",
+      "side": 1,
+      "message": "I will make that change once these CLs are landed.",
+      "parentUuid": "297f7fcf_76df4e14",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48fdb725_62024846",
