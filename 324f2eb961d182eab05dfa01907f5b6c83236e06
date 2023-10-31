@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "452521db_9739289f",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-31T04:18:30Z",
+      "side": 1,
+      "message": "I agree there is a lingering problem about skips at the core of the ResultDB data model, and it would be better to unpick it before get too attached to the current way of things.\n\nMy sense of how to deal with it has been that:\n- The expected status for skips should be deleted. Otherwise the expected/unexpected status of the skip gets conflated with an actual test result and factors into an expected/unexpected verdict.\n- The former \u0027unexpected skip\u0027 would better be termed \u0027infra failure\u0027. Possibly this status should not be accepted to ResultDB at all (most infra failures are at suite granularity, e.g. failure to provision, and better bubbled up another way rather than multiplied into every test result)\n- The former \u0027expected skip\u0027 is mostly about disabled tests and should just be called \u0027skip\u0027.\n\nThis then leads to the following changes to verdicts:\n- A verdict is expected if all non-skipped non-infra-failed results are expected, and there is at least one such result.\n- A verdict is unexpected if all non-skipped non-infra-failed results are unexpected, and there is at least one such result.\n- A verdict is flaky if there are both expected and unexpected non-skipped non-infra-failed results.\n- A verdict is skipped if all non-infra failed results are skips, and there is at least one such result.\n- A verdict is infra failure if all results are infra failure.\n\nI am happy to write this up as a proposal if there is desire to progress this. If there is agreement that this is the way we want to head, we may want to remove any skip reasons here that smell like \u0027unexpected skips\u0027 (e.g. RESOURCES_NOT_AVAILABLE).",
+      "parentUuid": "41bf8f86_f7d81d0a",
+      "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdac8513_bee3e180",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
