@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41bf8f86_f7d81d0a",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-10-31T03:50:36Z",
+      "side": 1,
+      "message": "skip granularity is a very good point. Having the ability to denote the granularity of the skip might be necessary to attribute the skipped test results to the post submit failures.\n\nAlso in general, I wonder if we should spend more time to rethink how we model the skipped tests. Conceptually, unlike other test result statuses, skips don\u0027t reveal anything about the code covered by the test, yet we are treating them like an output produced by the test case. This mismatch has been a source of problems. Without solving it, I think we should be extra cautious when using skipped test results as a central mechanism to capture the impact of the filtered tests. As we may limit our options if we do decide to redesign skipped tests in the future.",
+      "parentUuid": "70090eb1_0610c094",
+      "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdac8513_bee3e180",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
