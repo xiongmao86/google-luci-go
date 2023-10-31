@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f3587e_480e6c0b",
+        "filename": "analysis/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-31T22:56:53Z",
+      "side": 1,
+      "message": "Noted",
+      "parentUuid": "c99c3e46_02065ccc",
+      "revId": "18528e2eb878433dae6de0168623b9ac464be6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f356a6f_21fa0498",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-10-31T22:34:21Z",
       "side": 1,
       "message": "optional: You could apply the fatal tag here specifically rather than do it by default at the top-level.",
+      "range": {
+        "startLine": 149,
+        "startChar": 9,
+        "endLine": 149,
+        "endChar": 12
+      },
+      "revId": "18528e2eb878433dae6de0168623b9ac464be6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba108b46_d03ac415",
+        "filename": "analysis/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-10-31T22:56:53Z",
+      "side": 1,
+      "message": "Noted. Thanks.",
+      "parentUuid": "6f356a6f_21fa0498",
       "range": {
         "startLine": 149,
         "startChar": 9,
