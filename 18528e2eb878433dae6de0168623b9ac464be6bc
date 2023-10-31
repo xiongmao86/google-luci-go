@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76e2cd3_3c09f11a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-31T22:34:21Z",
+      "side": 1,
+      "message": "As we are turning this service down in three weeks no need to address the comments, just sharing a few bits about error handling in task queues that may be of interest.",
+      "revId": "18528e2eb878433dae6de0168623b9ac464be6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99c3e46_02065ccc",
+        "filename": "analysis/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-31T22:34:21Z",
+      "side": 1,
+      "message": "nit/optional: To ensure fatal errors can be distinguished from successes it is conventional to apply a fatal tag.\n\nThis then gets interpreted at:\n1. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/tq/dispatcher.go;l\u003d1218?q\u003dtask%20queue%20%20lang:go%20transient\n2. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/tq/dispatcher.go;l\u003d1454?q\u003dtask%20queue%20%20lang:go%20transient",
+      "revId": "18528e2eb878433dae6de0168623b9ac464be6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f356a6f_21fa0498",
+        "filename": "analysis/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-10-31T22:34:21Z",
+      "side": 1,
+      "message": "optional: You could apply the fatal tag here specifically rather than do it by default at the top-level.",
+      "range": {
+        "startLine": 149,
+        "startChar": 9,
+        "endLine": 149,
+        "endChar": 12
+      },
+      "revId": "18528e2eb878433dae6de0168623b9ac464be6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
