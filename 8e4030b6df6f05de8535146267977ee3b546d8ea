@@ -955,6 +955,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "398f5cab_313d644e",
+        "filename": "milo/ui/src/tests/test_verdict_page/verdict_details/verdict_tags/verdits_tags.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T05:31:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00d8d978_d13eedc0",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2f43e27_cea03f6a",

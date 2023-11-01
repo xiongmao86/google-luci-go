@@ -16,6 +16,70 @@
       "message": "Demo at:   https://14481-377ecb8-mdraz-add-test-verdicts-page-dot-luci-milo-dev.appspot.com",
       "revId": "eb873e7747c1359f401693b7c647cbc6736abd12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69fac23c_a66df2a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T05:31:53Z",
+      "side": 1,
+      "message": "Is there a lab URL I can check?\nIf you can\u0027t find an example in -dev, I\u0027m happy to leave the discussion of icon choices, style, etc to the stand ups.",
+      "parentUuid": "9b0a5c90_c18dee67",
+      "revId": "eb873e7747c1359f401693b7c647cbc6736abd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7992af9_31432c05",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T05:31:53Z",
+      "side": 1,
+      "message": "maybe add a TODO here as well.\n```\n// TODO(b/308717211): fix all the `TODO(b/308717211)` before promoting this page.\n```",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 66
+      },
+      "revId": "eb873e7747c1359f401693b7c647cbc6736abd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7eaecd5_88581ae7",
+        "filename": "milo/ui/src/tests/pages/test_verdict_page/verdict_logs/verdict_logs.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T05:31:53Z",
+      "side": 1,
+      "message": "`// TODO: b/308717211` should be enough.\n\nAlso, the typical TODO format seems to be\n`// TODO(b/308717211): some comment (e.g. fix the placeholder)`.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "eb873e7747c1359f401693b7c647cbc6736abd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
