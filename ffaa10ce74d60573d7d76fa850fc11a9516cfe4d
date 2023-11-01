@@ -308,6 +308,30 @@
       },
       "revId": "ffaa10ce74d60573d7d76fa850fc11a9516cfe4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c69372_efdccfda",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-01T17:57:31Z",
+      "side": 1,
+      "message": "I responded in a separate comment.",
+      "parentUuid": "e8e88a48_9d81b345",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "ffaa10ce74d60573d7d76fa850fc11a9516cfe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

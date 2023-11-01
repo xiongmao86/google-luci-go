@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1faacf4_ef37d2fc",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-01T17:57:31Z",
+      "side": 1,
+      "message": "I\u0027m sorry. Let me take back my suggestions. Instead of cancelling an existing LongOp, this logic should keep the existing op, and skip enqueuing a new long op.\n\nCancellation is done in best effort-basis, Thus, it\u0027s better to keep the existing op.\n- it\u0027s checked every 5s [1]\n- the op is removed from `rs.OngoingLongOps.Ops` when the completion event is processed, not when the op is actually executed.\n\nI think removing this highlighted block can simply be removed.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longop.go;l\u003d179-180",
+      "range": {
+        "startLine": 137,
+        "startChar": 3,
+        "endLine": 142,
+        "endChar": 3
+      },
+      "revId": "8464c0f6d5a1b69e321e28e8214b84bac69718a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
