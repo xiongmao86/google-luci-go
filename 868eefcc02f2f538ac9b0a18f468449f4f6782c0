@@ -359,6 +359,30 @@
       },
       "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a8df1e_1fbda9d1",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-01T21:53:43Z",
+      "side": 1,
+      "message": "Note that, for 2)-4), the datastore get call will only contain one Run because if iiuc, the DepRuns will just contain the runs of its immediate dependencies.\n\nI still think this is a pre-mature optimization given the extra complexity introduced in the code. But I do agree it would save some DS call for MCE specifically. I can disagree and commit. Done",
+      "parentUuid": "a1eee0cf_2fbf713b",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
