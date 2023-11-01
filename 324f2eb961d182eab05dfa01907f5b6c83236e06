@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6db134f_7173604e",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-01T02:21:14Z",
+      "side": 1,
+      "message": "We discussed a lot of this offline today, Patrick is writing a proposal, we will review from there.",
+      "parentUuid": "6a695bbf_8f2e3b06",
+      "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdac8513_bee3e180",
