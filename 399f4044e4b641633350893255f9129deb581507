@@ -22,6 +22,30 @@
       },
       "revId": "399f4044e4b641633350893255f9129deb581507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c40d0d2_74c4efa7",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 0,
+      "message": "They allowed me to generalize utilities that work on these two interfaces and to make them not tied to buildbucket module.",
+      "parentUuid": "ce5d20ec_8255a7d1",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "399f4044e4b641633350893255f9129deb581507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

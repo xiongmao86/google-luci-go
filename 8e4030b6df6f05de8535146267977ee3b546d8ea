@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82112a4f_775f7d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e4c6c253_c8b158b8",
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "493f834e_af732471",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-31T23:41:05Z",
       "side": 1,
       "message": "maybe \u0027@/tests/pages/test_verdict_page\u0027?\nWe will likely have some test-specific utilities, components, etc be moved from @/common and @/app to here. Also the same pattern is used elsewhere already.\n\nAlso we used singular for `@/build`, shall we use `@/test` here as well? (or the other way around is fine by me as well).",
+      "range": {
+        "startLine": 206,
+        "startChar": 28,
+        "endLine": 206,
+        "endChar": 53
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0eb5cc0_ddf4c493",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "I wanted to use a singular as well, I was thinking of `testing` but don\u0027t want the term to be too generic, as all of our stuff deal with testing, perhaps result or variant?",
+      "parentUuid": "493f834e_af732471",
       "range": {
         "startLine": 206,
         "startChar": 28,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96da79e_41b0bd9e",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3691cdc0_2da58431",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 50
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56059692_cfdda2ba",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-10-31T23:41:05Z",
       "side": 1,
       "message": "tiny nit: add `readonly`s",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1935c7_ee0d05fa",
+        "filename": "milo/ui/src/tests/test_verdict_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56059692_cfdda2ba",
       "range": {
         "startLine": 26,
         "startChar": 10,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "087ebced_dc88e5b9",
+        "filename": "milo/ui/src/tests/test_verdict_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4ba3cab_38629695",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b67e9c5_5d1c9329",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62728f23_4cf1fc76",
+        "filename": "milo/ui/src/tests/test_verdict_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b67e9c5_5d1c9329",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3808985_347d570e",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-10-31T23:41:05Z",
       "side": 1,
       "message": "nit: TestVariantContextProvider",
+      "range": {
+        "startLine": 75,
+        "startChar": 55,
+        "endLine": 75,
+        "endChar": 73
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef51f42c_b5dac737",
+        "filename": "milo/ui/src/tests/test_verdict_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3808985_347d570e",
       "range": {
         "startLine": 75,
         "startChar": 55,
@@ -181,6 +343,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb74068a_30e9cd4e",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_identifier/cl_info/cl_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "I added an underline text and changed the cursor icon",
+      "parentUuid": "fa7c917f_f349c029",
+      "range": {
+        "startLine": 96,
+        "startChar": 59,
+        "endLine": 96,
+        "endChar": 63
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ee593b_174ae838",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_identifier/cl_info/cl_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "I added an underline text and changed the cursor icon",
+      "parentUuid": "fa7c917f_f349c029",
+      "range": {
+        "startLine": 96,
+        "startChar": 59,
+        "endLine": 96,
+        "endChar": 63
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de1c8033_85544005",
         "filename": "milo/ui/src/tests/test_verdict_page/test_identifier/test_identifier.tsx",
         "patchSetId": 1
@@ -192,6 +402,30 @@
       "writtenOn": "2023-10-31T23:41:05Z",
       "side": 1,
       "message": "nit: I find an object map (i.e. `{[status]: ReactNode}`) a lot easier to read than a switch statement.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 8
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616b842a_066a1bb0",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_identifier/test_identifier.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "I am not really a fan of a react node map.",
+      "parentUuid": "de1c8033_85544005",
       "range": {
         "startLine": 33,
         "startChar": 2,
@@ -225,6 +459,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b05f66c_92a291d6",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b108a4e9_81f751f0",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf241b48_f4dd3df8",
@@ -238,6 +496,30 @@
       "writtenOn": "2023-10-31T23:41:05Z",
       "side": 1,
       "message": "I don\u0027t think this is needed.",
+      "range": {
+        "startLine": 52,
+        "startChar": 38,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8f9d8c_9f7b0ff8",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf241b48_f4dd3df8",
       "range": {
         "startLine": 52,
         "startChar": 38,
@@ -271,6 +553,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d648be3a_ed1db92e",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0f4c05_f005cc84",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acb90dd1_a78c6cdb",
@@ -284,6 +590,30 @@
       "writtenOn": "2023-10-31T23:41:05Z",
       "side": 1,
       "message": "probably not for this CL.\n\nDeclaring the page meta here also means that the rich sidebar and title won\u0027t be available until the query above is loaded.\nI wonder if we should\n1. split the declaration of title, selectedPage, and project, so they can be declared independent of each other; and/or,\n2. use a hook to declare (some of) those properties, so they can be unconditionally declared at the top.",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 79
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcaafd27_b198dd67",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "acb90dd1_a78c6cdb",
       "range": {
         "startLine": 87,
         "startChar": 6,
@@ -317,6 +647,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc41a13c_443a5af8",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "that was mistakenly left over.",
+      "parentUuid": "b72d1d87_aedd0754",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d7bcc86_ddbfd286",
@@ -330,6 +684,30 @@
       "writtenOn": "2023-10-31T23:41:05Z",
       "side": 1,
       "message": "nit: use `test-verdict` to be consistent with other pages.",
+      "range": {
+        "startLine": 110,
+        "startChar": 33,
+        "endLine": 110,
+        "endChar": 45
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e25715_50646c10",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T02:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7bcc86_ddbfd286",
       "range": {
         "startLine": 110,
         "startChar": 33,
