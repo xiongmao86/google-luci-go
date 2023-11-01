@@ -39,6 +39,30 @@
       },
       "revId": "48aa8f4b6eaed202440f3f3b7c0b6146a6308942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab819812_b2f940a8",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_analyses_table.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-01T23:19:45Z",
+      "side": 1,
+      "message": "I agree the tests don\u0027t need long time to run. I removed this. Let\u0027s see if we can get rid of the flakiness.",
+      "parentUuid": "986a6520_5df7ead7",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 10
+      },
+      "revId": "48aa8f4b6eaed202440f3f3b7c0b6146a6308942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
