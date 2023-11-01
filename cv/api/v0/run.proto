@@ -143,8 +143,6 @@ message Run {
   // corresponding backend system using the returned ID.
   //
   // It may also contain tryjobs that are no longer required.
-  // TODO(yiwzhang): Re-evalute whether the statement above is true after
-  // tryjobs are handled by LUCI CV instead of CQDaemon.
   repeated Tryjob tryjobs = 11;
 
   // Submission represents the state of a Run Submission.

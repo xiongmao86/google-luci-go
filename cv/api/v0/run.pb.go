@@ -176,7 +176,7 @@ type Run struct {
 	EndTime *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
 	// Owner of the Run.
 	//
-	// For a single-CL Run, this is the preferred email of the owner of
+	// For a single-CL Run, this is the identity string of the owner of
 	// the Gerrit CL (whoever authenticated to Gerrit to upload the first
 	// patchset of the CL). Note that Gerrit CL owner may differ from author and
 	// committer encoded in the Git commit. Also, depending on Gerrit
@@ -186,9 +186,9 @@ type Run struct {
 	// For a multi-CL Run, this is the owner of the Gerrit CL which has the latest
 	// triggering timestamp (e.g. latest CQ+2 vote).
 	Owner string `protobuf:"bytes,9,opt,name=owner,proto3" json:"owner,omitempty"`
-	// Creator of the Run
+	// Creator of the Run.
 	//
-	// This is the preferred email of the user that triggers the run (i.e. first
+	// This is the identity string of the user that triggers the run (i.e. first
 	// user who votes CQ+1 or CQ+2). For multi-CL Run, the will be the triggerer
 	// of the Gerrit CL which has the latest triggering timestamp (e.g. latest
 	// CQ+2 vote).
@@ -202,8 +202,6 @@ type Run struct {
 	// corresponding backend system using the returned ID.
 	//
 	// It may also contain tryjobs that are no longer required.
-	// TODO(yiwzhang): Re-evalute whether the statement above is true after
-	// tryjobs are handled by LUCI CV instead of CQDaemon.
 	Tryjobs []*Tryjob `protobuf:"bytes,11,rep,name=tryjobs,proto3" json:"tryjobs,omitempty"`
 	// The state of Run Submission.
 	//

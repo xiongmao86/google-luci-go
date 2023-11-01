@@ -84,6 +84,16 @@ message Tryjob {
     }
   }
 
+  message RetryInfo {
+    // Status of this retry attempt.
+    Status status = 1;
+    // Result of this retry attempt.
+    Result result = 2;
+    // Indicates whether this attempt is reusing a Tryjob from previous Run or
+    // Tryjob manually triggered by the user.
+    bool reuse = 3;
+  }
+
   reserved 1; // definition
 
   // Status of the Tryjob.
@@ -100,8 +110,15 @@ message Tryjob {
   // or it is triggered directly by `Cq-Include-Trybots` footer.
   bool critical = 4;
 
-  // Indicates whether a Run is reusing this Tryjob rather than triggering
-  // its own Tryjob. A Run may reuse Tryjobs triggered by some previous Runs or
-  // maually by users as long as CV sees fit.
+  // Indicates whether the enclosing Run is reusing this Tryjob instead of
+  // triggering its own Tryjob. A Run may reuse Tryjobs triggered by some
+  // previous Runs or manually by users as long as CV sees fit.
   bool reuse = 5;
+
+  // Retries records the retry attempts (if any) LUCI CV has made to pass the
+  // Tryjob subject to the retry quota defined in the project configuration.
+  //
+  // Sorted from the latest retry attempt made to the earliest retry attempt
+  // made.
+  repeated RetryInfo retries = 6;
 }
