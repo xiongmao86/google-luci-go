@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c396a04d_82c38be4",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-01T23:28:33Z",
+      "side": 1,
+      "message": "nit: put it [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/common.go;l\u003d54;drc\u003d32618a4af978426455392be314d24e5405139a4b) as `const cipdClientDir` ?",
+      "range": {
+        "startLine": 1262,
+        "startChar": 1,
+        "endLine": 1262,
+        "endChar": 8
+      },
+      "revId": "455b4fdbf7bbad895ad81715453b8c2ef0cd69c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
