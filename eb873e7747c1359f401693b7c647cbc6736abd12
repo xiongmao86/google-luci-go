@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0a5c90_c18dee67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:27:52Z",
+      "side": 1,
+      "message": "Demo at:   https://14481-377ecb8-mdraz-add-test-verdicts-page-dot-luci-milo-dev.appspot.com",
+      "revId": "eb873e7747c1359f401693b7c647cbc6736abd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
