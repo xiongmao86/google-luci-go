@@ -16,6 +16,24 @@
       "message": "I just realized this is a public-facing field. I don\u0027t think we ever intended for it to be referenced directly, but I think we should assume it\u0027s been accessed that way to be safe.",
       "revId": "4ecd1dcff4ce217e3e54d874b1484abf88a8863a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b074e9_45b32421",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-01T21:09:40Z",
+      "side": 1,
+      "message": "As per gChat with Robbie, we should be good to continue with this change. Going through infra/infra and infra/infra_internal, I did not see any callers that reference `Uploader.(*bigquery.Uploader)`",
+      "parentUuid": "601c2af8_8ca12f8c",
+      "revId": "4ecd1dcff4ce217e3e54d874b1484abf88a8863a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
