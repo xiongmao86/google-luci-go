@@ -375,6 +375,10 @@ func downloadInputs(ctx context.Context, cwd string, c clientInput) int {
 				Seconds: int64(clock.Since(ctx, start).Round(time.Second).Seconds()),
 			}
 		}()
+		// Maybe download CIPD if it not present on the machine.
+		if err := maybeInstallCipd(ctx, c.input.Build, cwd, agent.Output.AgentPlatform); err != nil {
+			return err
+		}
 		if err := prependPath(c.input.Build, cwd); err != nil {
 			return err
 		}
