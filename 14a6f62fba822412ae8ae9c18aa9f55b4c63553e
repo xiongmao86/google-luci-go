@@ -16,6 +16,24 @@
       "message": "nit: is there a test for this? to avoid regressing this in the future",
       "revId": "14a6f62fba822412ae8ae9c18aa9f55b4c63553e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29505f6c_b2bcddff",
+        "filename": "analysis/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-01T04:50:23Z",
+      "side": 1,
+      "message": "We have the test for the updateTestVariant() level, but not for the RegisterTaskClass level. I think it is good to have it.\n\nPatrick mentioned we will deprecate the UpdateTestVariant in the next few weeks. So I guess I will land this to unbreak dev first.",
+      "parentUuid": "e6140d98_05121df4",
+      "revId": "14a6f62fba822412ae8ae9c18aa9f55b4c63553e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
