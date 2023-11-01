@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed33da1c_df42b374",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-01T00:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b6f2bc7_810915a8",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 4
+      },
+      "revId": "ffaa10ce74d60573d7d76fa850fc11a9516cfe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "038cd246_fa9d4df5",
@@ -252,6 +276,30 @@
       "side": 1,
       "message": "This as L155.",
       "parentUuid": "b8b912e6_f70b9e37",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "ffaa10ce74d60573d7d76fa850fc11a9516cfe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e88a48_9d81b345",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-01T00:45:57Z",
+      "side": 1,
+      "message": "How do I cancel a longop in CV? I see we are setting `op.CancelRequested \u003d true` within [endRun()](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d75;drc\u003d6f5f8db03862f3c6e95cda5e17dcd952c0cab741) as a best-effort cancellation but doing that within start() handler fails [validateStateMutation() test](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common_test.go;l\u003d355-364;drc\u003d156574e2b8f5a7343bc57a41461958312ff5dbff). Is there any concerns over removing this test, now that we will be modifying state? Or is there a better way to cancel longops?",
+      "parentUuid": "5ebc1912_005d7af7",
       "range": {
         "startLine": 154,
         "startChar": 2,
