@@ -114,6 +114,29 @@
       },
       "revId": "0365981bc17f89befe492130a4968a7d04fb43f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf66b4c_2df2c181",
+        "filename": "milo/ui/src/tests/pages/test_verdict_page/verdict_info/verdict_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T03:29:41Z",
+      "side": 1,
+      "message": "One way to make the CL smaller is to split components like this into a separate CL.\nYou can either\n1. use a top-down approach, create the page skeleton first, and only use placeholder components (e.g. empty containers) for the smaller components, or\n2. use a bottom up approach, create CLs for the individual components first, then combine them into a larger page in a final CL, or\n3. a combination of both.",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "0365981bc17f89befe492130a4968a7d04fb43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
