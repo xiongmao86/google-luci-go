@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d265fd93_1275e733",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T03:20:34Z",
+      "side": 1,
+      "message": "I think it depends on what we want the package to contain.\nMaybe test_verdict is a good start?\nIt\u0027s strictly a resultdb concept, it\u0027s unlikely to be confused with milo\u0027s own unit tests. And the RDB test related pages we have planed so far are all test verdict based.",
+      "parentUuid": "f0eb5cc0_ddf4c493",
+      "range": {
+        "startLine": 206,
+        "startChar": 28,
+        "endLine": 206,
+        "endChar": 53
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3691cdc0_2da58431",
         "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
         "patchSetId": 1
@@ -389,6 +413,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a87565b_f85db683",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_identifier/cl_info/cl_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T03:20:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eb74068a_30e9cd4e",
+      "range": {
+        "startLine": 96,
+        "startChar": 59,
+        "endLine": 96,
+        "endChar": 63
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de1c8033_85544005",
@@ -426,6 +474,30 @@
       "side": 1,
       "message": "I am not really a fan of a react node map.",
       "parentUuid": "de1c8033_85544005",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 8
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ed1ad4_228c5764",
+        "filename": "milo/ui/src/tests/test_verdict_page/test_identifier/test_identifier.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T03:20:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "616b842a_066a1bb0",
       "range": {
         "startLine": 33,
         "startChar": 2,
