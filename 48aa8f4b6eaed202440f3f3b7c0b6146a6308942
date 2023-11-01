@@ -16,6 +16,29 @@
       "message": "I can\u0027t fully reproduce this timeout error. I only get timeout error when I use debug mode on this test. After these changes the issue goes away. I hope this fix it on builds as well.",
       "revId": "48aa8f4b6eaed202440f3f3b7c0b6146a6308942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986a6520_5df7ead7",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_analyses_table.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T03:36:28Z",
+      "side": 1,
+      "message": "Q: why is this necessary? The test code doesn\u0027t seem to need a lot of time to run in principle.",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 10
+      },
+      "revId": "48aa8f4b6eaed202440f3f3b7c0b6146a6308942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

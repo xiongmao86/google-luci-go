@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41868655_88ef6d58",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_analyses_table.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T03:36:28Z",
+      "side": 0,
+      "message": "I don\u0027t know the reason behind this but `userEvent` tend to create a lot to trouble especially when a fake timer is used. `fireEvent` on the other hand, seems to be fine.",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 29
+      },
+      "revId": "8280719f9dc0a6ac4c0f0f92fce71b790c5bb831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
