@@ -46,6 +46,30 @@
       },
       "revId": "399f4044e4b641633350893255f9129deb581507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a50cf3_4bb20a03",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T04:37:52Z",
+      "side": 0,
+      "message": "I see. This particular message is defined in one of the buildbucket protos though.\nIn any case, feel free to make the change if that suits your need. Hopefully we can replace the handwritten bindings with a code-generated one in the near future.",
+      "parentUuid": "1c40d0d2_74c4efa7",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "399f4044e4b641633350893255f9129deb581507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
