@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "affe2242_81803bae",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-01T16:20:31Z",
+      "side": 1,
+      "message": "oh right; sorry for my volatile memory 😞 Let\u0027s not file a bug. I think (1) is good enough; resolving",
+      "parentUuid": "07d78e63_6b6a0bca",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "439f84a0_f4ce7839",
@@ -303,6 +327,30 @@
       "side": 1,
       "message": "I\u0027ve thought of this but quickly rejected this idea what if the depRun doesn\u0027t belong to the user but are still pending? Though, theoretically, we can still do similar stuff by creating an index for all pending runs regardless of triggerer, I think the current implementation is good enough because it\u0027s much simpler, has less assumptions. If we do experience OOM, we could do projection query here to just load RunID and status back which should greatly reduce the memory footprint.",
       "parentUuid": "14f38a34_c4d1dca7",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "868eefcc02f2f538ac9b0a18f468449f4f6782c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1eee0cf_2fbf713b",
+        "filename": "cv/internal/run/postaction/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-01T16:20:31Z",
+      "side": 1,
+      "message": "By designs, newer Runs have smaller RunIDs, \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/run.go;l\u003d67\n\ntherefore,\n- run.ProjectQueryBuild() will return from newest to oldest.\n- child runs always have smaller run IDs than parent(dep) runs, with an exception of re-parenting.\n\nLet\u0027s say that there are CL{1-5}, with CL1 being the bottommost CL, and CL5 being the topmost CL. Here are what I think would happen. \n1) ProjectQueryBuild() will return [cl5, cl4, ..., cl1]\n2) The loop calls hasPendingDep(cl5), which calls datastore.Get([cl4,..., cl1])\n3) The loop calls hasPendingDep(cl4), which calls datastore.Get([cl3, ..., cl1])\n4) The loop calls hasPendingDep(cl3), which calls datastore.Get([cl3, ..., cl1])\n5) ...continue\n\n\u003e I\u0027ve thought of this but quickly rejected this idea what if the depRun doesn\u0027t belong to the user but are still pending?\n\nThat\u0027s a good point. I believe that hasPendingDep() should fallback to `datastore.Get()` for any deps that are not in the prebuilt map to cover the case. With the map, I think that we can save the DS calls for 95% cases?",
+      "parentUuid": "dda90220_c7ec0894",
       "range": {
         "startLine": 105,
         "startChar": 2,
