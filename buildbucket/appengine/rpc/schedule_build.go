@@ -1213,7 +1213,6 @@ func setInfraAgent(build *pb.Build, globalCfg *pb.SettingsCfg) error {
 	build.Infra.Buildbucket.Agent.Purposes = map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
 		"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
 	}
-
 	setInfraAgentInputData(build, globalCfg, experiments, builderID)
 	return setInfraAgentSource(build, globalCfg, experiments, builderID)
 }
@@ -1260,11 +1259,27 @@ func addInfraAgentInputData(build *pb.Build, builderID, cipdServer, basePath str
 // Mutates the given *pb.Build.
 // The build.Builder, build.Canary, build.Exe, and build.Infra.Buildbucket.Agent must be set
 func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg, experiments stringset.Set, builderID string) {
+	cipdDir := "cipd"
 	inputData := make(map[string]*pb.InputDataRef)
+	cipdServer := globalCfg.GetCipd().GetServer()
 	build.Infra.Buildbucket.Agent.Input = &pb.BuildInfra_Buildbucket_Agent_Input{
 		Data: inputData,
+		CipdSource: map[string]*pb.InputDataRef{
+			cipdDir: &pb.InputDataRef{
+				DataType: &pb.InputDataRef_Cipd{
+					Cipd: &pb.InputDataRef_CIPD{
+						Server: cipdServer,
+						Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+							{
+								Package: globalCfg.GetCipd().GetPackageName(),
+								Version: globalCfg.GetCipd().GetVersion(),
+							},
+						},
+					},
+				},
+			},
+		},
 	}
-	cipdServer := globalCfg.GetCipd().GetServer()
 
 	// add user packages.
 	addInfraAgentInputData(build, builderID, cipdServer, UserPackageDir, experiments, globalCfg.GetSwarming().GetUserPackages())
