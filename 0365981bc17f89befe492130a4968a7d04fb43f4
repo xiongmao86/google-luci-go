@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "921e54b4_7c5c8180",
+        "filename": "milo/ui/src/tests/pages/test_verdict_page/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77c95681_9fa29530",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "0365981bc17f89befe492130a4968a7d04fb43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5f385a2_5065faca",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-01T03:20:34Z",
       "side": 1,
       "message": "`useSelectedResultIndex`.\nAlternatively, you can perform the array access in the hook so we can return a result directly.",
+      "range": {
+        "startLine": 114,
+        "startChar": 7,
+        "endLine": 114,
+        "endChar": 24
+      },
+      "revId": "0365981bc17f89befe492130a4968a7d04fb43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131573e9_2d6e0358",
+        "filename": "milo/ui/src/tests/pages/test_verdict_page/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 1,
+      "message": "I like the index as I will use it in the url and fetch it from there later on",
+      "parentUuid": "c5f385a2_5065faca",
       "range": {
         "startLine": 114,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7081ab7a_610f83f0",
+        "filename": "milo/ui/src/tests/pages/test_verdict_page/test_identifier/test_identifier.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2023a318_ab83f411",
+      "range": {
+        "startLine": 34,
+        "startChar": 68,
+        "endLine": 34,
+        "endChar": 73
+      },
+      "revId": "0365981bc17f89befe492130a4968a7d04fb43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92e3bae2_1a4e5308",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-01T03:20:34Z",
       "side": 1,
       "message": "nit: `selectedResultIndex`",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "0365981bc17f89befe492130a4968a7d04fb43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea82d7f_c5f82c98",
+        "filename": "milo/ui/src/tests/pages/test_verdict_page/verdict_details/verdict_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e3bae2_1a4e5308",
       "range": {
         "startLine": 23,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81de57d5_be159b64",
+        "filename": "milo/ui/src/tests/pages/test_verdict_page/verdict_header/verdict_header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 1,
+      "message": "mistakenly left over as well",
+      "parentUuid": "1f261bd1_bebb8bf3",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "0365981bc17f89befe492130a4968a7d04fb43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bf66b4c_2df2c181",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-11-01T03:29:41Z",
       "side": 1,
       "message": "One way to make the CL smaller is to split components like this into a separate CL.\nYou can either\n1. use a top-down approach, create the page skeleton first, and only use placeholder components (e.g. empty containers) for the smaller components, or\n2. use a bottom up approach, create CLs for the individual components first, then combine them into a larger page in a final CL, or\n3. a combination of both.",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "0365981bc17f89befe492130a4968a7d04fb43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3ce032_59fc6d6d",
+        "filename": "milo/ui/src/tests/pages/test_verdict_page/verdict_info/verdict_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5bf66b4c_2df2c181",
       "range": {
         "startLine": 32,
         "startChar": 16,

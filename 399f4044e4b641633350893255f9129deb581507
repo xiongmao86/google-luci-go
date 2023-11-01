@@ -70,6 +70,30 @@
       },
       "revId": "399f4044e4b641633350893255f9129deb581507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd6f562_c19a6309",
+        "filename": "milo/ui/src/common/services/buildbucket.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "b7a50cf3_4bb20a03",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "399f4044e4b641633350893255f9129deb581507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

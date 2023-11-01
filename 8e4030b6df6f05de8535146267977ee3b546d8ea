@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c93b79e0_390b4d73",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d265fd93_1275e733",
+      "range": {
+        "startLine": 206,
+        "startChar": 28,
+        "endLine": 206,
+        "endChar": 53
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3691cdc0_2da58431",
@@ -813,6 +837,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf7fb4dd_42f67070",
+        "filename": "milo/ui/src/tests/test_verdict_page/verdict_details/verdict_basic_info/verdict_basic_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64ca9321_9c65c497",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 43
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dca64d47_f1f338b4",
@@ -836,6 +884,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef363ff_45579fe0",
+        "filename": "milo/ui/src/tests/test_verdict_page/verdict_details/verdict_tags/verdits_tags.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca64d47_f1f338b4",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f47190f9_2801846d",
@@ -849,6 +921,30 @@
       "writtenOn": "2023-11-01T03:07:35Z",
       "side": 1,
       "message": "Q: what\u0027s the benefit of this over just using `setExpanded`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d8d978_d13eedc0",
+        "filename": "milo/ui/src/tests/test_verdict_page/verdict_details/verdict_tags/verdits_tags.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-01T05:22:07Z",
+      "side": 1,
+      "message": "for me it just isolates the parts where the state is being set from being directly put in the attribute which improves readability and also allows for reuse of handlers.",
+      "parentUuid": "f47190f9_2801846d",
       "range": {
         "startLine": 34,
         "startChar": 11,
