@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f2293134cadc535bb8bb4b5199cb20f25dca092a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee08c5a_5123da95",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-01T17:05:32Z",
+      "side": 1,
+      "message": "nit\n\n```\n      reserved 1;\n      reserved \"action\";\n```\n\nor\n\n```\n      reserved 1;  // action\n```",
+      "range": {
+        "startLine": 421,
+        "startChar": 7,
+        "endLine": 421,
+        "endChar": 17
+      },
+      "revId": "f2293134cadc535bb8bb4b5199cb20f25dca092a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
