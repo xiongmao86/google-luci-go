@@ -716,6 +716,98 @@
       },
       "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ca9321_9c65c497",
+        "filename": "milo/ui/src/tests/test_verdict_page/verdict_details/verdict_basic_info/verdict_basic_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T03:07:35Z",
+      "side": 1,
+      "message": "add a TOOD statement with a bug number so we can easily find all the placeholders before we release/announce the page?",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 43
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca64d47_f1f338b4",
+        "filename": "milo/ui/src/tests/test_verdict_page/verdict_details/verdict_tags/verdits_tags.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T03:07:35Z",
+      "side": 1,
+      "message": "nit: add an empty line.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f47190f9_2801846d",
+        "filename": "milo/ui/src/tests/test_verdict_page/verdict_details/verdict_tags/verdits_tags.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T03:07:35Z",
+      "side": 1,
+      "message": "Q: what\u0027s the benefit of this over just using `setExpanded`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f43e27_cea03f6a",
+        "filename": "milo/ui/src/tests/test_verdict_page/verdict_header/verdict_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-01T03:07:35Z",
+      "side": 1,
+      "message": "It\u0027s a bit hard to understand what these icons will look like.\nCould you deploy a demo to -dev?",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "8e4030b6df6f05de8535146267977ee3b546d8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
