@@ -15,10 +15,12 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
 	"io"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -66,6 +68,77 @@ func prependPath(bld *bbpb.Build, workDir string) error {
 	original := os.Getenv("PATH")
 	if err := os.Setenv("PATH", strings.Join(append(extraAbsPaths, original), string(os.PathListSeparator))); err != nil {
 		return err
+	}
+	return nil
+}
+
+func installCipd(ctx context.Context, build *bbpb.Build, workDir, platform string) error {
+	var cipdDir, cipdFile, cipdServer, cipdPackage, cipdVersion string
+	// We "loop" through this because it is a map, however, there should only be one entry in this map.
+	for relativePath, cipdSource := range build.Infra.Buildbucket.Agent.Input.CipdSource {
+		// The binary should be located at "workdir/cipd/cipd"
+		cipdDir = filepath.Join(workDir, relativePath)
+		cipdFile = filepath.Join(cipdDir, "cipd")
+		cipdServer = cipdSource.GetCipd().Server
+		cipdPackage = cipdSource.GetCipd().Specs[0].Package
+		cipdVersion = cipdSource.GetCipd().Specs[0].Version
+		break
+	}
+
+	// Replace ${platform} with the platform for this machine.
+	cipdPackage = strings.Replace(cipdPackage, "${platform}", platform, 1)
+
+	logging.Infof(ctx, "Install CIPD from package: %s with version %s", cipdPackage, cipdVersion)
+
+	// Pull cipd binary
+	cipdURL := fmt.Sprintf("%s/bootstrap/%s/+/%s", cipdServer, cipdPackage, cipdVersion)
+	resp, err := http.Get(cipdURL)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+
+	// Create file to store cipd binary in
+	out, err := os.Create(cipdFile)
+	if err != nil {
+		return err
+	}
+	defer out.Close()
+
+	// Write binary to file
+	_, err = io.Copy(out, resp.Body)
+	if err != nil {
+		return err
+	}
+
+	// give file executable permission.
+	err = os.Chmod(cipdFile, 0700)
+	if err != nil {
+		return err
+	}
+
+	// add file to path.
+	return prependPath(build, filepath.Join(workDir, cipdDir))
+}
+
+// maybeInstallCipd installs CIPD if cipd does not exist on the machine running bbagent.
+func maybeInstallCipd(ctx context.Context, build *bbpb.Build, workDir, platform string) error {
+	// run `cipd help` to see if cipd exists on the machine
+	cmd := execCommandContext(ctx, "cipd", "help")
+	logging.Infof(ctx, "Checking if CIPD is available via command: %s", cmd.String())
+	var outBuffer bytes.Buffer
+	cmd.Stdout = &outBuffer
+	if err := cmd.Run(); err != nil {
+		if strings.Contains(err.Error(), "\"cipde\": executable file not found in $PATH") {
+			if e := installCipd(ctx, build, workDir, platform); e != nil {
+				return errors.Annotate(e, "Failed to install cipd").Err()
+			}
+			return nil
+		}
+		return errors.Annotate(err, "Failed to run cipd help command").Err()
+	}
+	if strings.Contains(outBuffer.String(), "Chrome Infra Package Deployer") {
+		return nil
 	}
 	return nil
 }
