@@ -268,4 +268,9 @@ export enum UiPage {
   Goldeneye,
   ChromiumDash,
   WHATS_NEW,
+  TestVerdict,
+}
+
+export enum CommonColors {
+  FADED_TEXT = '#888',
 }
