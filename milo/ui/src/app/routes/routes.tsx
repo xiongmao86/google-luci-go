@@ -198,4 +198,14 @@ export const routes: RouteObject[] = [
     path: 'doc/changelog',
     lazy: () => import('@/app/pages/changelog_page'),
   },
+  // TODO(b/308856913)
+  {
+    path: 'labs',
+    children: [
+      {
+        path: 'p/:project/inv/:invID/test/:testID/variant/:vHash',
+        lazy: () => import('@/test_verdicts/pages/test_verdict_page'),
+      },
+    ],
+  },
 ];
