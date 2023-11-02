@@ -556,5 +556,15 @@ func TestCreateBackendTask(t *testing.T) {
 			So(expectedBuild.Proto.Status, ShouldEqual, pb.Status_INFRA_FAILURE)
 			So(expectedBuild.Proto.SummaryMarkdown, ShouldContainSubstring, "Backend task creation failure.")
 		})
+
+		Convey("bail out if the build has a task associated", func() {
+			infra.Proto.Backend.Task.Id.Id = "task"
+			So(datastore.Put(ctx, infra), ShouldBeNil)
+			err = CreateBackendTask(ctx, 1, "request_id")
+			So(err, ShouldBeNil)
+			expectedBuildInfra := &model.BuildInfra{Build: key}
+			So(datastore.Get(ctx, expectedBuildInfra), ShouldBeNil)
+			So(expectedBuildInfra.Proto.Backend.Task.Id.Id, ShouldEqual, "task")
+		})
 	})
 }
