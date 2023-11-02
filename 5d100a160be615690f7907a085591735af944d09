@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a66e84_721d1529",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-02T01:00:48Z",
+      "side": 1,
+      "message": "For quota to return OVERFLOW, we have to set [DO_NOT_CAP_PROPOSED option](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/op.proto;l\u003d81;drc\u003ddd37afdbaa0752a32a8f80af733be666d2d9435d). I think it is okay for quota to be capped and never return an OVERFLOW error. Unresolve this if you feel otherwise.",
+      "revId": "5d100a160be615690f7907a085591735af944d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
