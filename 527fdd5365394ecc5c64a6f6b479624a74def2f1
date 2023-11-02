@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8d7052_40220c3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-02T01:58:12Z",
+      "side": 1,
+      "message": "t",
+      "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4912b7_a9c62285",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-02T01:58:12Z",
+      "side": 1,
+      "message": "clar: What is the relationship of this Result to the Result specified on the Tryjob message?\n\nE.g. for https://luci-change-verifier.appspot.com/ui/run/chromium/8924260945854-1-76cfb99c71b9341b with two chromium/try/mac-rel tries, how will this be represented? \n\nIs it:\n1. One Tryjob message with two RetryInfo messages, the first of which has the same Result as the Tryjob message, and the second of which is an earlier try.\n2. Two tryjob messages, with two RetryInfo messages each.\n3. Something else.\n\nIIRC, currently we get two Tryjob messages for chromium/try/mac-rel but do not know which is which attempt.",
+      "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
