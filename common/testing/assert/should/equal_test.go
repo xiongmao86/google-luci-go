@@ -110,3 +110,11 @@ func TestTruth(t *testing.T) {
 	Assert(ftb, false, should.BeFalse)
 	ftb.MustPass()
 }
+
+func TestShouldNotResemble(t *testing.T) {
+	t.Parallel()
+
+	if res := should.NotResemble(4)(4); res == nil {
+		t.Error("result should have been nil but it wasn't")
+	}
+}
