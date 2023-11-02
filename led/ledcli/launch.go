@@ -16,6 +16,7 @@ package ledcli
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"os"
 	"strings"
@@ -96,6 +97,20 @@ func (c *cmdLaunch) execute(ctx context.Context, authClient *http.Client, _ auth
 	uid, err := ledcmd.GetUID(ctx, c.authenticator)
 	if err != nil {
 		return nil, err
+	}
+
+	switch {
+	case c.realBuild == inJob.GetBuildbucket().GetRealBuild():
+	case !c.realBuild && inJob.GetBuildbucket().GetRealBuild():
+		// Likely for `led get-* -real-build | led launch`.
+		// We should allow it and treat it as
+		// `led get-* -real-build | led launch -real-build`
+		logging.Infof(ctx, "Launching the led job as a real build")
+		c.realBuild = true
+	case c.realBuild && !inJob.GetBuildbucket().GetRealBuild():
+		// Likely for `led get-* | led launch -real-build`.
+		// Fail it.
+		return nil, errors.New("cannot launch a led real build from a legacy job definition")
 	}
 
 	opts := ledcmd.LaunchSwarmingOpts{
