@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15558ada_dea0c170",
+        "filename": "cv/internal/prjmanager/itriager/itriager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T00:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bcd4f36_53690832",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "ce8ca53a084855f0c63a9eec826a669caede9b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f6e2d31_e3063c8b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-01T04:02:44Z",
       "side": 1,
       "message": "the deps of the CL is being triggered.",
+      "range": {
+        "startLine": 56,
+        "startChar": 31,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "ce8ca53a084855f0c63a9eec826a669caede9b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b3ef5b_bd6f709d",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T00:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f6e2d31_e3063c8b",
       "range": {
         "startLine": 56,
         "startChar": 31,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5e0091_ddf55a46",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T00:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6ce115_2f41b50e",
+      "range": {
+        "startLine": 45,
+        "startChar": 19,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "ce8ca53a084855f0c63a9eec826a669caede9b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31bf83d7_cb3a261c",
@@ -89,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db9cc916_10d78f69",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T00:27:56Z",
+      "side": 1,
+      "message": "\u003e why not just delete from ...\n\nDone. I just didn\u0027t like removing an element during a map iteration, but I should just do it for simpler codes.\n\n\u003e also technically speaking, this should be a recursive operation.\n\nPCL.GetDeps() is from snapshot.Deps, which contains all the hard-deps in the stack, not just the immediate dep. Thus, the deps of deps should also be visited within this iteration from L44?\n\nBTW, I found a bug, in related to `notYetLoaded`, in the existing code while researching an answer for your question. Thanks for catching this. PTAL",
+      "parentUuid": "31bf83d7_cb3a261c",
+      "revId": "ce8ca53a084855f0c63a9eec826a669caede9b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e934309_95177dd9",
         "filename": "cv/internal/prjmanager/triager/trigger.go",
         "patchSetId": 3
@@ -100,6 +190,30 @@
       "writtenOn": "2023-11-01T04:02:44Z",
       "side": 1,
       "message": "I\u0027d move this after L105 as I think the comment applies to the for loop that checks every dep, not the following if condition.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 35
+      },
+      "revId": "ce8ca53a084855f0c63a9eec826a669caede9b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479f8fd7_0f3bea09",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T00:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e934309_95177dd9",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2713d911_b9cac4c4",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T00:27:56Z",
+      "side": 1,
+      "message": "oh right; thanks for catching this. fixed.",
+      "parentUuid": "30a6f892_b7e1ba1e",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "ce8ca53a084855f0c63a9eec826a669caede9b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4ab5a52_eb722322",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-11-01T04:02:44Z",
       "side": 1,
       "message": "nit: can we have two separate case to represent different scenario?\n\n```\ncase dci.purgingCL !\u003d nil \u0026\u0026 len(dci.purgeReasons) \u003e 0:\n  return false\ncase dci.triggeringCLDeps !\u003d nil:\n  return false\n```",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 15
+      },
+      "revId": "ce8ca53a084855f0c63a9eec826a669caede9b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5343b9dd_377933a9",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T00:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4ab5a52_eb722322",
       "range": {
         "startLine": 112,
         "startChar": 1,

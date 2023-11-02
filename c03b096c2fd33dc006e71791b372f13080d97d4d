@@ -22,6 +22,30 @@
       },
       "revId": "c03b096c2fd33dc006e71791b372f13080d97d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4437ad0e_0a9dbdbc",
+        "filename": "cv/internal/prjmanager/itriager/itriager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T00:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f5654f_65e0718d",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "c03b096c2fd33dc006e71791b372f13080d97d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
