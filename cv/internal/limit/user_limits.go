@@ -47,7 +47,7 @@ func StartRun(ctx context.Context, r *run.Run, cg *prjcfg.ConfigGroup) error {
 
 // findUserLimit find a UserLimit applicable to a given Run.
 func findUserLimit(ctx context.Context, cg *prjcfg.ConfigGroup, r *run.Run) (*cfgpb.UserLimit, error) {
-	ownerEmail := r.Owner.Email()
+	creatorEmail := r.CreatedBy.Email()
 	authDB := auth.GetState(ctx).DB()
 
 	for _, lim := range cg.Content.GetUserLimits() {
@@ -57,11 +57,11 @@ func findUserLimit(ctx context.Context, cg *prjcfg.ConfigGroup, r *run.Run) (*cf
 				// a bug in the project config validation?
 				panic(fmt.Errorf("invalid Principal %q in %q", id, lim.GetName()))
 			case chunks[0] == "user":
-				if chunks[1] == ownerEmail {
+				if chunks[1] == creatorEmail {
 					return lim, nil
 				}
 			case chunks[0] == "group":
-				switch yes, err := authDB.IsMember(ctx, r.Owner, []string{chunks[1]}); {
+				switch yes, err := authDB.IsMember(ctx, r.CreatedBy, []string{chunks[1]}); {
 				case err != nil:
 					return nil, err
 				case yes:

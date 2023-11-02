@@ -64,10 +64,10 @@ func TestUserRunLimits(t *testing.T) {
 		}
 
 		Convey("findUserLimit", func() {
-			find := func(owner string) *cfgpb.UserLimit {
-				o, err := identity.MakeIdentity(owner)
+			find := func(creator string) *cfgpb.UserLimit {
+				c, err := identity.MakeIdentity(creator)
 				So(err, ShouldBeNil)
-				lim, err := findUserLimit(ctx, cg, &run.Run{Owner: o})
+				lim, err := findUserLimit(ctx, cg, &run.Run{CreatedBy: c})
 				So(err, ShouldBeNil)
 				return lim
 			}
