@@ -73,9 +73,7 @@ type Result struct {
 	// CLsToPurge must contain PurgeCLTasks tasks with with these (sub)fields set:
 	//  * .PurgingCL.Clid
 	//  * .PurgeReasons
-	CLsToPurge []*prjpb.PurgeCLTask
-
-	// CLsToTrigger are CLs that shoul be triggered with CQ votes.
+	CLsToPurge   []*prjpb.PurgeCLTask
 	CLsToTrigger []*prjpb.TriggeringCL
 	// CLsToTriggerDeps are CLs to propagate the CQ votes to the deps of.
 	CLsToTriggerDeps []*prjpb.TriggeringCLDeps
