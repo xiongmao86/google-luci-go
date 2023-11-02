@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a43234e_c73cf9b8",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-02T01:11:12Z",
+      "side": 1,
+      "message": "Add some instruction here.\n```\nfix all the `TODO(b/308717211)` before promoting this page.\n```\n\nAlso I think it\u0027s better to put the comment in L206, since this TODO is only for the test verdict page.\nAlthough we only have a single lab entry now, this may not hold true in the future.",
+      "range": {
+        "startLine": 201,
+        "startChar": 5,
+        "endLine": 201,
+        "endChar": 22
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58395ae_4647e632",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-02T01:11:12Z",
+      "side": 1,
+      "message": "I thought we decided to use a singular? so `@/test_verdict`?",
+      "range": {
+        "startLine": 207,
+        "startChar": 30,
+        "endLine": 207,
+        "endChar": 43
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a3c466_7f70d972",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/test_identifier/test_identifier.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-02T01:11:12Z",
+      "side": 1,
+      "message": "either rename this to something like `getTestStatusIconLabel`,\nor split the label to a separate function.",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491baa26_8fe3fcda",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-02T01:11:12Z",
+      "side": 1,
+      "message": "```suggestion\n  if (!results?.testVariants?.length) {\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 75
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a38fab_08bad09d",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-02T01:11:12Z",
+      "side": 1,
+      "message": "```suggestion\n    ? results.sources[variant]\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf69f23_2365e87d",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-02T01:11:12Z",
+      "side": 1,
+      "message": "```suggestion\n        variant\u003d{variant}\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 17,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa0737b_92df1659",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/verdict_details/verdict_basic_info/verdict_basic_info.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-02T01:11:12Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure if we should treat the summary HTML as an artifact given that the purpose of summary HTML is to be a summary. (and therefore only render failure reason here).\nBut we can discuss this in the stand up.",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 57
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4cb85e_5b91d624",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/verdict_details/verdict_details.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-02T01:11:12Z",
+      "side": 1,
+      "message": "why is this called `VerdictDetails` when it\u0027s only about a single result?\nSame question for a lot of other `Verdict` components.",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
