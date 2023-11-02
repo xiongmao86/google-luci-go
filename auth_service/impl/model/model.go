@@ -235,6 +235,11 @@ type AuthRealmsGlobals struct {
 	PermissionsList *permissions.PermissionsList `gae:"permissionslist"`
 }
 
+// Load implements datastore.PropertyLoadSaver for AuthRealmsGlobals.
+func (a *AuthRealmsGlobals) Load(p datastore.PropertyMap) error {
+	return datastore.GetPLS(a).Load(p)
+}
+
 // AuthProjectRealms is all realms of a single LUCI project.
 //
 // They are defined as Realms proto message reduced to a single project:

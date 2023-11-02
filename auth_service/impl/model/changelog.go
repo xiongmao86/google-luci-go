@@ -19,6 +19,7 @@ import (
 	"context"
 	"fmt"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 
@@ -32,6 +33,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/service/protocol"
 	"go.chromium.org/luci/server/tq"
 )
 
@@ -653,8 +655,69 @@ func diffGlobalConfig(ctx context.Context, target string, old, new datastore.Pro
 }
 
 func diffRealmsGlobals(ctx context.Context, target string, old, new datastore.PropertyMap) ([]*AuthDBChange, error) {
-	// TODO(cjacomet): Implement, this one is a bit tricky with current permissions representation vs Python.
-	return nil, nil
+	changes := []*AuthDBChange{}
+	authDBRev := getInt64Prop(new, "auth_db_rev")
+	class := "AuthDBRealmsGlobalsChange"
+
+	// Load both the old version and the new version of realms globals.
+	// Note: old & new are PropertyMaps from AuthRealmGlobalsHistory, so
+	// will throw an error for the unknown *History fields.
+	oldRealms := &AuthRealmsGlobals{}
+	oldRealms.Load(old)
+	newRealms := &AuthRealmsGlobals{}
+	newRealms.Load(new)
+
+	// Helper to get the permission names in ascending order,
+	// and a map of permissions (permission name is mapped to permission).
+	processRealms := func(realms *AuthRealmsGlobals) ([]string, map[string]*protocol.Permission) {
+		permissions := realms.PermissionsList.GetPermissions()
+		names := []string{}
+		permissionsByName := map[string]*protocol.Permission{}
+		for _, p := range permissions {
+			name := p.GetName()
+			names = append(names, name)
+			permissionsByName[name] = p
+		}
+		sort.Strings(names)
+		return names, permissionsByName
+	}
+	oldNames, oldPermissions := processRealms(oldRealms)
+	newNames, newPermissions := processRealms(newRealms)
+
+	added := []string(nil)
+	changed := []string(nil)
+	for _, name := range newNames {
+		newPerm := newPermissions[name]
+		oldPerm, ok := oldPermissions[name]
+		if !ok {
+			// Permission is not in previous version.
+			added = append(added, name)
+		} else if oldPerm != newPerm {
+			// Permission is different between versions.
+			changed = append(changed, name)
+		}
+	}
+
+	removed := []string(nil)
+	for _, name := range oldNames {
+		if _, ok := newPermissions[name]; !ok {
+			// Permission is not in the newer version.
+			removed = append(removed, name)
+		}
+	}
+
+	// No changes at all; permissions are identical.
+	if len(added) == 0 && len(changed) == 0 && len(removed) == 0 {
+		return changes, nil
+	}
+
+	changes = append(changes, populateCommonFields(ctx, ChangeRealmsGlobalsChanged, target, authDBRev, class,
+		&AuthDBChange{
+			PermissionsAdded:   added,
+			PermissionsChanged: changed,
+			PermissionsRemoved: removed,
+		}))
+	return changes, nil
 }
 
 // /////////////////////////////////////////////////////////////////////
