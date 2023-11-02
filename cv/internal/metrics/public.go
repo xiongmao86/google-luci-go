@@ -43,6 +43,8 @@ var Public = struct {
 	TryjobLaunched        metric.Counter
 	TryjobEnded           metric.Counter
 	TryjobBuilderPresence metric.Bool
+
+	QuotaRejection metric.Counter
 }{
 	RunCreated: metric.NewCounter(
 		"cv/runs/created",
@@ -168,5 +170,14 @@ var Public = struct {
 		field.Bool("includable_only"),
 		field.Bool("path_cond"),
 		field.Bool("experimental"),
+	),
+	QuotaRejection: metric.NewCounter(
+		"cv/runs/quota/rejected",
+		"Count of server/quota rejection",
+		nil,
+		field.String("project"),
+		field.String("config_group"),
+		field.String("user_limit"),
+		field.String("rejection_status"),
 	),
 }
