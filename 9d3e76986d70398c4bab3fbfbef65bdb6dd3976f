@@ -16,6 +16,24 @@
       "message": "Can you also update the following places?\nhttps://screenshot.googleplex.com/77Au5chUtNPPCct",
       "revId": "9d3e76986d70398c4bab3fbfbef65bdb6dd3976f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433947ab_f0f7b4eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-02T15:33:35Z",
+      "side": 1,
+      "message": "and also here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/limit/user_limits.go;l\u003d50-64?q\u003duser_limits.go",
+      "parentUuid": "f5421e9a_78a6858c",
+      "revId": "9d3e76986d70398c4bab3fbfbef65bdb6dd3976f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
