@@ -16,6 +16,24 @@
       "message": "From the test log, I verified that the \"id\" field in the request is being sent.\n\nI compared the expected and actual ScheduleBuildRequest and they are the same (https://screenshot.googleplex.com/9ijG38Mk3MRMW5C), but `proto.MatcherEqual` still didn\u0027t pass. I\u0027ll just put a TODO for now.",
       "revId": "91c603c89ca726af099b8bc6cfe657cb0d17f2ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c696898_ed1c2947",
+        "filename": "bisection/server/updatetestrerun/update_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-02T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c30c518f_3074b8bf",
+      "revId": "91c603c89ca726af099b8bc6cfe657cb0d17f2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
