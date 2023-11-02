@@ -17,7 +17,6 @@ package state
 import (
 	"context"
 	"fmt"
-	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -44,6 +43,7 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	gerritupdater "go.chromium.org/luci/cv/internal/gerrit/updater"
 	"go.chromium.org/luci/cv/internal/prjmanager"
+	"go.chromium.org/luci/cv/internal/prjmanager/clpurger"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
@@ -1279,34 +1279,27 @@ func TestOnPurgesCompleted(t *testing.T) {
 	})
 }
 
-func TestOnTriggeringCLsCompleted(t *testing.T) {
+func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 	t.Parallel()
 
 	const (
-		clid1 = 101 // parent CL
-		clid2 = 102 // child CL
+		depCLID = 101 // parent CL
+		oriCLID = 102 // child CL
 	)
 
-	Convey("OnTriggeringCLsCompleted", t, func() {
+	Convey("OnTriggeringCLDepsCompleted", t, func() {
 		ct := cvtesting.Test{}
 		ctx, cancel := ct.SetUp(t)
 		defer cancel()
 		h := Handler{}
 		now := testclock.TestRecentTimeUTC
 		ctx, _ = testclock.UseTime(ctx, now)
+		var events []*prjpb.TriggeringCLDepsCompleted
 
-		succeeded := []*prjpb.TriggeringCLsCompleted_OpResult{}
-		failed := []*prjpb.TriggeringCLsCompleted_OpResult{}
-		skipped := []*prjpb.TriggeringCLsCompleted_OpResult{}
 		s1 := &State{PB: &prjpb.PState{
 			Pcls: []*prjpb.PCL{
 				{
-					Clid:     int64(clid1),
-					Eversion: 1,
-					Status:   prjpb.PCL_OK,
-				},
-				{
-					Clid:     int64(clid2),
+					Clid:     int64(depCLID),
 					Eversion: 1,
 					Status:   prjpb.PCL_OK,
 					Triggers: &run.Triggers{CqVoteTrigger: &run.Trigger{
@@ -1314,157 +1307,175 @@ func TestOnTriggeringCLsCompleted(t *testing.T) {
 						Time: timestamppb.New(now.Add(-10 * time.Minute)),
 					}},
 				},
+				{
+					Clid:     int64(oriCLID),
+					Eversion: 1,
+					Status:   prjpb.PCL_OK,
+				},
 			},
 			// Components require PCLs, but in this test it doesn't matter.
 			Components: []*prjpb.Component{
-				{Clids: []int64{clid1}}, // for unconfusing indexes below.
-				{Clids: []int64{clid2}},
+				{Clids: []int64{oriCLID}}, // for unconfusing indexes below.
+				{Clids: []int64{depCLID}},
 			},
 		}}
-		addTriggeringCL := func(s *State, clid, origin int64, deadline time.Time) *prjpb.TriggeringCL {
-			s1.PB.TriggeringCls = append(s.PB.TriggeringCls, &prjpb.TriggeringCL{
-				Clid:        clid,
+		addTriggeringCLDeps := func(s *State, deadline time.Time, origin int64, deps ...int64) *prjpb.TriggeringCLDeps {
+			op := &prjpb.TriggeringCLDeps{
 				OriginClid:  origin,
-				OperationId: fmt.Sprintf("op-%d", clid),
+				DepClids:    deps,
+				OperationId: fmt.Sprintf("op-%d", origin),
 				Deadline:    timestamppb.New(deadline),
 				Trigger:     &run.Trigger{Mode: string(run.FullRun)},
-			})
-			return s1.PB.TriggeringCls[len(s1.PB.TriggeringCls)-1]
-		}
-		findTriggeringCL := func(s *State, clid int64) *prjpb.TriggeringCL {
-			idx := slices.IndexFunc(s.PB.TriggeringCls, func(tcl *prjpb.TriggeringCL) bool {
-				return tcl.GetClid() == clid
-			})
-			if idx == -1 {
-				return nil
 			}
-			return s.PB.TriggeringCls[idx]
+			s.PB.TriggeringClDeps, _ = s.PB.COWTriggeringCLDeps(nil, []*prjpb.TriggeringCLDeps{op})
+			return op
 		}
 
 		Convey("noop if empty", func() {
-			s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+			s2, sideEffect, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
 			So(err, ShouldBeNil)
 			So(sideEffect, ShouldBeNil)
 			So(s1, ShouldEqual, s2)
 		})
-		Convey("removes an expired op", func() {
-			addTriggeringCL(s1, clid1, clid2, now.Add(-time.Hour))
-			s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+
+		Convey("removes an expired op, even if there is no completion event", func() {
+			addTriggeringCLDeps(s1, now.Add(-time.Hour), oriCLID, depCLID)
+			events = events[:0]
+			So(s1.PB.GetTriggeringCLDeps(oriCLID), ShouldNotBeNil)
+			s2, sideEffect, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
 			So(err, ShouldBeNil)
-			So(findTriggeringCL(s2, clid1), ShouldBeNil)
+			So(s2.PB.GetTriggeringCLDeps(oriCLID), ShouldBeNil)
 			So(sideEffect, ShouldBeNil)
-			So(s1, ShouldNotEqual, s2)
 		})
+
 		Convey("with a succeeeded op", func() {
-			tcl := addTriggeringCL(s1, clid1, clid2, now.Add(time.Minute))
-			succeeded := append(succeeded, &prjpb.TriggeringCLsCompleted_OpResult{
-				OperationId: tcl.GetOperationId(),
-				OriginClid:  tcl.GetOriginClid(),
+			op := addTriggeringCLDeps(s1, now.Add(time.Minute), oriCLID, depCLID)
+			events = append(events, &prjpb.TriggeringCLDepsCompleted{
+				OperationId: op.GetOperationId(),
+				Origin:      oriCLID,
+				Succeeded:   []int64{depCLID},
 			})
+			depPCL := s1.PB.GetPCL(depCLID)
+			So(depPCL, ShouldNotBeNil)
 
 			Convey("removes the op", func() {
-				Convey("if PCL has CQ+2", func() {
-					s1.PB.Pcls[0].Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
+				Convey("if the dep PCL has CQ+2", func() {
+					depPCL.Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
 						Mode: string(run.FullRun),
-						Time: timestamppb.New(now.Add(-10 * time.Minute)),
+						Time: timestamppb.New(now.Add(-time.Minute)),
 					}}
 				})
-				Convey("if PCL has CQ+1 voted after the Op creation", func() {
-					s1.PB.Pcls[0].Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
+				Convey("if the dep PCL has CQ+1 voted after the Op creation", func() {
+					depPCL.Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
 						Mode: string(run.DryRun),
 						Time: timestamppb.New(now),
 					}}
 				})
-				s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+				s2, sideEffect, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
 				So(err, ShouldBeNil)
-				So(findTriggeringCL(s2, clid1), ShouldBeNil)
+				So(s2.PB.GetTriggeringCLDeps(oriCLID), ShouldBeNil)
 				So(sideEffect, ShouldBeNil)
-				So(s1, ShouldNotEqual, s2)
 			})
-
 			Convey("keeps the op", func() {
-				Convey("if PCL has no CQ vote", func() {
-					s1.PB.Pcls[0].Triggers = nil
+				Convey("if the dep PCL has no CQ vote yet", func() {
+					depPCL.Triggers = nil
 				})
-				Convey("if PCL has CQ+1 voted before the Op creation", func() {
-					s1.PB.Pcls[0].Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
+				Convey("if the dep PCL has CQ+1 voted before the Op creation", func() {
+					depPCL.Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
 						Mode: string(run.DryRun),
 						Time: timestamppb.New(now.Add(-prjpb.MaxTriggeringCLDepsDuration)),
 					}}
 				})
-				s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+				s2, sideEffect, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
 				So(err, ShouldBeNil)
-				So(findTriggeringCL(s2, clid1), ShouldNotBeNil)
+				So(s2.PB.GetTriggeringCLDeps(oriCLID), ShouldNotBeNil)
 				So(sideEffect, ShouldBeNil)
-				So(s1, ShouldEqual, s2)
 			})
 		})
 
-		Convey("removes a skipped op", func() {
-			tcl := addTriggeringCL(s1, clid1, clid2, now.Add(time.Minute))
-			skipped := append(skipped, &prjpb.TriggeringCLsCompleted_OpResult{
-				OperationId: tcl.GetOperationId(),
-				OriginClid:  tcl.GetOriginClid(),
+		Convey("removes no failure no success op", func() {
+			op := addTriggeringCLDeps(s1, now.Add(time.Minute), oriCLID, depCLID)
+			events = append(events, &prjpb.TriggeringCLDepsCompleted{
+				OperationId: op.GetOperationId(),
+				Origin:      oriCLID,
+				Succeeded:   []int64{},
+				Incompleted: []int64{depCLID},
 			})
-			s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+			s2, sideEffect, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
 			So(err, ShouldBeNil)
-			So(findTriggeringCL(s2, clid1), ShouldBeNil)
+			So(s2.PB.GetTriggeringCLDeps(oriCLID), ShouldBeNil)
 			So(sideEffect, ShouldBeNil)
-			So(s1, ShouldNotEqual, s2)
 		})
 
-		Convey("add PurgeReasons to the originating CL, if an Op failed", func() {
-			tcl := addTriggeringCL(s1, clid1, clid2, now.Add(time.Minute))
-			failed := append(failed, &prjpb.TriggeringCLsCompleted_OpResult{
-				OperationId: tcl.GetOperationId(),
-				OriginClid:  tcl.GetOriginClid(),
-				Reason: &changelist.CLError_TriggerDeps{
+		Convey("enqueues PurgeCLTasks for the origin and dep CLs, if an Op has fails", func() {
+			op := addTriggeringCLDeps(s1, now.Add(time.Minute), oriCLID, depCLID)
+			events = append(events, &prjpb.TriggeringCLDepsCompleted{
+				OperationId: op.GetOperationId(),
+				Origin:      oriCLID,
+				Succeeded:   []int64{},
+				Failed: []*changelist.CLError_TriggerDeps{{
 					PermissionDenied: []*changelist.CLError_TriggerDeps_PermissionDenied{{
-						Clid:  clid2,
+						Clid:  depCLID,
 						Email: "foo@example.org",
 					}},
-				},
+				}},
 			})
-
-			// Verify that it removes the op from the state.
-			s2, sideEffect, err := h.OnTriggeringCLsCompleted(ctx, s1, succeeded, failed, skipped)
+			s2, sideEffect, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
 			So(err, ShouldBeNil)
-			So(findTriggeringCL(s2, clid1), ShouldBeNil)
-			So(s1, ShouldNotEqual, s2)
 
+			// The op should be removed, but
+			// - s.PB.PurgingCLs should have an op for the failed dep, and
+			// - side_effect should be created to schedule tasks for the new
+			//   purging op.
+			So(s2.PB.GetTriggeringCLDeps(oriCLID), ShouldBeNil)
+			So(s2.PB.GetPurgingCL(depCLID), ShouldNotBeNil)
 			tasks := sideEffect.(*TriggerPurgeCLTasks)
 			dl := timestamppb.New(testclock.TestRecentTimeUTC.Add(maxPurgingCLDuration))
 			opID := dl.AsTime().Unix()
 
-			So(tasks.payloads, ShouldHaveLength, 1)
+			// 2 because one for originCL and another for depCL.
+			So(tasks.payloads, ShouldHaveLength, 2)
 			tr := &run.Triggers{
 				CqVoteTrigger: &run.Trigger{
 					Mode: string(run.FullRun),
-					Time: s1.PB.GetPCL(clid2).GetTriggers().GetCqVoteTrigger().GetTime(),
 				},
 			}
-			So(tasks.payloads[0], ShouldResembleProto, &prjpb.PurgeCLTask{
-				PurgingCl: &prjpb.PurgingCL{
-					Clid:        clid2,
-					Deadline:    dl,
-					OperationId: fmt.Sprintf("%d-%d", opID, clid2),
-					ApplyTo:     &prjpb.PurgingCL_Triggers{Triggers: tr},
-				},
-				PurgeReasons: []*prjpb.PurgeReason{
-					{
-						ClError: &changelist.CLError{
-							Kind: &changelist.CLError_TriggerDeps_{
-								TriggerDeps: &changelist.CLError_TriggerDeps{
-									PermissionDenied: []*changelist.CLError_TriggerDeps_PermissionDenied{{
-										Clid:  clid2,
-										Email: "foo@example.org",
-									}},
-								},
+			oriPT, depPT := tasks.payloads[0], tasks.payloads[1]
+			if oriPT.GetPurgingCl().GetClid() != oriCLID {
+				oriPT, depPT = depPT, oriPT
+			}
+			expectedPurgeReasons := []*prjpb.PurgeReason{
+				{
+					ClError: &changelist.CLError{
+						Kind: &changelist.CLError_TriggerDeps_{
+							TriggerDeps: &changelist.CLError_TriggerDeps{
+								PermissionDenied: []*changelist.CLError_TriggerDeps_PermissionDenied{{
+									Clid:  depCLID,
+									Email: "foo@example.org",
+								}},
 							},
 						},
-						ApplyTo: &prjpb.PurgeReason_Triggers{Triggers: tr},
 					},
+					ApplyTo: &prjpb.PurgeReason_Triggers{Triggers: tr},
 				},
+			}
+			So(oriPT.GetPurgeReasons(), ShouldResembleProto, expectedPurgeReasons)
+			So(oriPT.GetPurgingCl(), ShouldResembleProto, &prjpb.PurgingCL{
+				Clid:     oriCLID,
+				Deadline: dl,
+				// Must be nil for the default notifications.
+				Notification: nil,
+				OperationId:  fmt.Sprintf("%d-%d", opID, oriCLID),
+				ApplyTo:      &prjpb.PurgingCL_Triggers{Triggers: tr},
+			})
+			So(depPT.GetPurgeReasons(), ShouldResembleProto, expectedPurgeReasons)
+			So(depPT.GetPurgingCl(), ShouldResembleProto, &prjpb.PurgingCL{
+				Clid:     depCLID,
+				Deadline: dl,
+				// No notification!
+				Notification: clpurger.NoNotification,
+				OperationId:  fmt.Sprintf("%d-%d", opID, depCLID),
+				ApplyTo:      &prjpb.PurgingCL_Triggers{Triggers: tr},
 			})
 		})
 	})
