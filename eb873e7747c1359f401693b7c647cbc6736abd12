@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "245226de_a2f5a188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-02T00:22:58Z",
+      "side": 1,
+      "message": "it\u0027s very hard to create one, but I will try to find one.",
+      "parentUuid": "69fac23c_a66df2a2",
+      "revId": "eb873e7747c1359f401693b7c647cbc6736abd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7992af9_31432c05",
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d2f889_90618b3c",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-02T00:22:58Z",
+      "side": 1,
+      "message": "Added one to tackle all the TODOs before promoting.",
+      "parentUuid": "d7992af9_31432c05",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 66
+      },
+      "revId": "eb873e7747c1359f401693b7c647cbc6736abd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7eaecd5_88581ae7",
@@ -72,6 +114,30 @@
       "writtenOn": "2023-11-01T05:31:53Z",
       "side": 1,
       "message": "`// TODO: b/308717211` should be enough.\n\nAlso, the typical TODO format seems to be\n`// TODO(b/308717211): some comment (e.g. fix the placeholder)`.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "eb873e7747c1359f401693b7c647cbc6736abd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "189959a4_e8a42d75",
+        "filename": "milo/ui/src/tests/pages/test_verdict_page/verdict_logs/verdict_logs.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-02T00:22:58Z",
+      "side": 1,
+      "message": "Updated all TODO comments.",
+      "parentUuid": "d7eaecd5_88581ae7",
       "range": {
         "startLine": 21,
         "startChar": 2,
