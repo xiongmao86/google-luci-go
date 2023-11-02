@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
+	"go.chromium.org/luci/server/quota"
 	"go.chromium.org/luci/server/quota/quotapb"
 	_ "go.chromium.org/luci/server/quota/quotatestmonkeypatch"
 	"go.chromium.org/luci/server/redisconn"
@@ -258,8 +259,6 @@ func TestManager(t *testing.T) {
 				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
-
-			cg.UserLimits = nil
 		})
 
 		Convey("CreditRunQuota() credits quota for a given run state", func() {
@@ -284,8 +283,6 @@ func TestManager(t *testing.T) {
 				NewBalance:      5,
 				PreviousBalance: 4, // credit reapplies debit beforehand.
 			})
-
-			cg.UserLimits = nil
 		})
 
 		Convey("runQuotaOp() updates the same account on multiple ops", func() {
@@ -304,22 +301,42 @@ func TestManager(t *testing.T) {
 				},
 			}
 
-			res, err := qm.runQuotaOp(ctx, rs, "foo1", 5)
+			res, err := qm.runQuotaOp(ctx, rs, "foo1", -1)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:    10,
+				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
 
-			res, err = qm.runQuotaOp(ctx, rs, "foo2", 5)
+			res, err = qm.runQuotaOp(ctx, rs, "foo2", -2)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:      15,
-				PreviousBalance: 10,
+				NewBalance:      2,
+				PreviousBalance: 4,
 				AccountStatus:   quotapb.OpResult_ALREADY_EXISTS,
 			})
+		})
 
-			cg.UserLimits = nil
+		Convey("runQuotaOp() returns underflow when quota is unavailable", func() {
+			cg.UserLimits = append(cg.UserLimits,
+				genUserLimit("googlers-limit", 1, []string{"group:googlers"}),
+			)
+			prjcfgtest.Update(ctx, lProject, cfg)
+
+			rs := &state.RunState{
+				Run: run.Run{
+					ID:            common.MakeRunID(lProject, time.Now(), 1, []byte{}),
+					ConfigGroupID: prjcfg.MakeConfigGroupID(prjcfg.ComputeHash(cfg), "infra"),
+					CreatedBy:     makeIdentity(tEmail),
+				},
+			}
+
+			res, err := qm.runQuotaOp(ctx, rs, "foo1", -2)
+			So(err, ShouldEqual, quota.ErrQuotaApply)
+			So(res, ShouldResembleProto, &quotapb.OpResult{
+				AccountStatus: quotapb.OpResult_CREATED,
+				Status:        quotapb.OpResult_ERR_UNDERFLOW,
+			})
 		})
 
 		Convey("runQuotaOp() is idempotent", func() {
@@ -338,37 +355,35 @@ func TestManager(t *testing.T) {
 				},
 			}
 
-			res, err := qm.runQuotaOp(ctx, rs, "foo", 5)
+			res, err := qm.runQuotaOp(ctx, rs, "foo", -1)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:    10,
+				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
 
-			res, err = qm.runQuotaOp(ctx, rs, "foo", 5)
+			res, err = qm.runQuotaOp(ctx, rs, "foo", -1)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:    10,
+				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
 
-			res, err = qm.runQuotaOp(ctx, rs, "foo2", 5)
+			res, err = qm.runQuotaOp(ctx, rs, "foo2", -2)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:      15,
-				PreviousBalance: 10,
+				NewBalance:      2,
+				PreviousBalance: 4,
 				AccountStatus:   quotapb.OpResult_ALREADY_EXISTS,
 			})
 
-			res, err = qm.runQuotaOp(ctx, rs, "foo2", 5)
+			res, err = qm.runQuotaOp(ctx, rs, "foo2", -2)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:      15,
-				PreviousBalance: 10,
+				NewBalance:      2,
+				PreviousBalance: 4,
 				AccountStatus:   quotapb.OpResult_ALREADY_EXISTS,
 			})
-
-			cg.UserLimits = nil
 		})
 	})
 }
