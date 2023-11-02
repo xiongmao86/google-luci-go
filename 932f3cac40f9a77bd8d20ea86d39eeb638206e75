@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8638b4_b571af2e",
+        "filename": "common/testing/diff/diff.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-02T03:16:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ac3ec304_1e7694a2",
+      "revId": "932f3cac40f9a77bd8d20ea86d39eeb638206e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f045e62_0d5bf507",
