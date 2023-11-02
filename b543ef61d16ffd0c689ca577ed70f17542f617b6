@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f10c9a_423fbcf9",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T23:36:43Z",
+      "side": 1,
+      "message": "This metric is missing `for whom`. For which CrIA group or user, did a given rejection happen?",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 34
+      },
+      "revId": "b543ef61d16ffd0c689ca577ed70f17542f617b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc53de90_932a4dc1",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T23:36:43Z",
+      "side": 1,
+      "message": "This should also contain a field for policy name. \n\nThey configure policies by `cq.user-limit`, which has `name` as the identifier. The intended readers of this metric is the infra troopers, like browser infra and fuchsia infra.\n\nThey manage policies by giving a name to `user_limit` in lucicfg. Therefore, this  metric should provide a metric field with the user_limit.name, so that they can identify the metric streams by the name that they chosen. \nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#cq.user-limit\n\nActually, Policies are made of (config_groupname, user_limit.name)\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/quota/manager.go;l\u003d192\n\nSo..I\u0027d add a field to provide those information.",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 35
+      },
+      "revId": "b543ef61d16ffd0c689ca577ed70f17542f617b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03414ff_fda1d688",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T23:36:43Z",
+      "side": 1,
+      "message": "This should also include a field to indicate the resource of the quota. For example, was it run quota? tryjob quota?",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "b543ef61d16ffd0c689ca577ed70f17542f617b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4754e2cf_1873beaf",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-02T23:36:43Z",
+      "side": 1,
+      "message": "Can you provide a sample use case for this field to be useful? If we wanted to provide the limit for a given config group at a given moment, I\u0027d provide a separate metric.\ne.g.,\n\n```\n# compute the quota rejections for all the config groups of which\n# limit is above 100.\n(Fetch(\"../cv/quota/policies\", ...) | Filter(VAL \u003e 100)) | Align(),\n Fetch(\"../cv/runs/quota/rejectetd\u0027, ...) | Align())\n| Join(....)\n| GroupBy(...)\n)\n```\n\nConceptually, I feel that `user_limit` itself wouldn\u0027t provide much value to the monitored data, \"quota rejection\", in this metric. `user_limit` is more like a property of the policy.",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "b543ef61d16ffd0c689ca577ed70f17542f617b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
