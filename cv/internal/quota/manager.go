@@ -33,6 +33,7 @@ import (
 
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
+	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 )
@@ -133,12 +134,31 @@ func (qm *Manager) runQuotaOp(ctx context.Context, rs *state.RunState, requestID
 		return
 	}, nil)
 
-	// On ErrQuotaApply, OpResult.Status stores the reason for failure.
-	if err == nil || errors.Unwrap(err) == srvquota.ErrQuotaApply {
+	switch {
+	case err == nil:
 		return opResponse.Results[0], err
+	case errors.Unwrap(err) == srvquota.ErrQuotaApply:
+		// On ErrQuotaApply, OpResult.Status stores the reason for failure.
+		metrics.Public.QuotaRejection.Add(
+			ctx,
+			1,
+			rs.Run.ID.LUCIProject(),
+			rs.Run.ConfigGroupID.Name(),
+			policyID.GetKey().GetName(),
+			opResponse.Results[0].Status.String(),
+		)
+		return opResponse.Results[0], err
+	default:
+		metrics.Public.QuotaRejection.Add(
+			ctx,
+			1,
+			rs.Run.ID.LUCIProject(),
+			rs.Run.ConfigGroupID.Name(),
+			policyID.GetKey().GetName(),
+			"unknown",
+		)
+		return nil, err
 	}
-
-	return nil, err
 }
 
 func makeRetryFactory() retry.Factory {

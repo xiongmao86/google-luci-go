@@ -30,6 +30,7 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
+	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/server/quota"
@@ -337,6 +338,7 @@ func TestManager(t *testing.T) {
 				AccountStatus: quotapb.OpResult_CREATED,
 				Status:        quotapb.OpResult_ERR_UNDERFLOW,
 			})
+			So(ct.TSMonSentValue(ctx, metrics.Public.QuotaRejection, lProject, "infra", "googlers-limit", "ERR_UNDERFLOW"), ShouldEqual, 1)
 		})
 
 		Convey("runQuotaOp() is idempotent", func() {
