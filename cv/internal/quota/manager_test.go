@@ -258,8 +258,6 @@ func TestManager(t *testing.T) {
 				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
-
-			cg.UserLimits = nil
 		})
 
 		Convey("CreditRunQuota() credits quota for a given run state", func() {
@@ -284,8 +282,6 @@ func TestManager(t *testing.T) {
 				NewBalance:      5,
 				PreviousBalance: 4, // credit reapplies debit beforehand.
 			})
-
-			cg.UserLimits = nil
 		})
 
 		Convey("runQuotaOp() updates the same account on multiple ops", func() {
@@ -304,22 +300,20 @@ func TestManager(t *testing.T) {
 				},
 			}
 
-			res, err := qm.runQuotaOp(ctx, rs, "foo1", 5)
+			res, err := qm.runQuotaOp(ctx, rs, "foo1", -1)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:    10,
+				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
 
-			res, err = qm.runQuotaOp(ctx, rs, "foo2", 5)
+			res, err = qm.runQuotaOp(ctx, rs, "foo2", -2)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:      15,
-				PreviousBalance: 10,
+				NewBalance:      2,
+				PreviousBalance: 4,
 				AccountStatus:   quotapb.OpResult_ALREADY_EXISTS,
 			})
-
-			cg.UserLimits = nil
 		})
 
 		Convey("runQuotaOp() is idempotent", func() {
@@ -338,37 +332,35 @@ func TestManager(t *testing.T) {
 				},
 			}
 
-			res, err := qm.runQuotaOp(ctx, rs, "foo", 5)
+			res, err := qm.runQuotaOp(ctx, rs, "foo", -1)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:    10,
+				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
 
-			res, err = qm.runQuotaOp(ctx, rs, "foo", 5)
+			res, err = qm.runQuotaOp(ctx, rs, "foo", -1)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:    10,
+				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
 
-			res, err = qm.runQuotaOp(ctx, rs, "foo2", 5)
+			res, err = qm.runQuotaOp(ctx, rs, "foo2", -2)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:      15,
-				PreviousBalance: 10,
+				NewBalance:      2,
+				PreviousBalance: 4,
 				AccountStatus:   quotapb.OpResult_ALREADY_EXISTS,
 			})
 
-			res, err = qm.runQuotaOp(ctx, rs, "foo2", 5)
+			res, err = qm.runQuotaOp(ctx, rs, "foo2", -2)
 			So(err, ShouldBeNil)
 			So(res, ShouldResembleProto, &quotapb.OpResult{
-				NewBalance:      15,
-				PreviousBalance: 10,
+				NewBalance:      2,
+				PreviousBalance: 4,
 				AccountStatus:   quotapb.OpResult_ALREADY_EXISTS,
 			})
-
-			cg.UserLimits = nil
 		})
 	})
 }
