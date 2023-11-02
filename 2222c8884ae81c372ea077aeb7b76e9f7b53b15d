@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f4c7d5_b5e6d3c1",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-02T00:03:02Z",
+      "side": 1,
+      "message": "I think it should be just `\u003cworkdir\u003e/cipd`? Why appending the second `/cipd`?",
+      "range": {
+        "startLine": 79,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6696624d_925c8812",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-02T00:03:02Z",
+      "side": 1,
+      "message": "I think we should just make bbagent install cipd. Now that we add cipd pins to buildbucket, it\u0027s possible to be different from the pin swarming uses.",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
