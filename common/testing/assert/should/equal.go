@@ -56,6 +56,19 @@ func Resemble[T any](expected T, opts ...cmp.Option) assertimpl.Comparison[T] {
 	}
 }
 
+// NotResemble negates the resemble check.
+func NotResemble[T any](expected T, opts ...cmp.Option) assertimpl.Comparison[T] {
+	cmpName := "should.NotResemble"
+	rtype := reflect.TypeOf(expected)
+
+	return func (actual T) (ret *assertimpl.Result) {
+		if Resemble(expected, opts...)(actual) != nil {
+			return nil
+		}
+		return assertimpl.NewResult(cmpName, rtype).Because(`unexpectedly resembles something`)
+	}
+}
+
 var resembleOptsMu sync.RWMutex
 var resembleOpts = []cmp.Option{
 	protocmp.Transform(),
