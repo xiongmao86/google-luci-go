@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c825222_94c1aa7c",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-03T04:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a43234e_c73cf9b8",
+      "range": {
+        "startLine": 201,
+        "startChar": 5,
+        "endLine": 201,
+        "endChar": 22
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b58395ae_4647e632",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-02T01:11:12Z",
       "side": 1,
       "message": "I thought we decided to use a singular? so `@/test_verdict`?",
+      "range": {
+        "startLine": 207,
+        "startChar": 30,
+        "endLine": 207,
+        "endChar": 43
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601ac52a_cfdbf20f",
+        "filename": "milo/ui/src/app/routes/routes.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-03T04:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b58395ae_4647e632",
       "range": {
         "startLine": 207,
         "startChar": 30,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48466562_f08712af",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/test_identifier/test_identifier.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-03T04:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a3c466_7f70d972",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491baa26_8fe3fcda",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-02T01:11:12Z",
       "side": 1,
       "message": "```suggestion\n  if (!results?.testVariants?.length) {\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 75
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae60a21_0e276b1a",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-03T04:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "491baa26_8fe3fcda",
       "range": {
         "startLine": 70,
         "startChar": 6,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d048e7_4aeeb72d",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-03T04:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a38fab_08bad09d",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cf69f23_2365e87d",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-11-02T01:11:12Z",
       "side": 1,
       "message": "```suggestion\n        variant\u003d{variant}\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 17,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b37967_0db11470",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-03T04:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cf69f23_2365e87d",
       "range": {
         "startLine": 91,
         "startChar": 17,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf2e301_e2655a27",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/verdict_details/verdict_basic_info/verdict_basic_info.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-03T04:18:22Z",
+      "side": 1,
+      "message": "alright we can keep talking about this.",
+      "parentUuid": "7fa0737b_92df1659",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 57
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d4cb85e_5b91d624",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-11-02T01:11:12Z",
       "side": 1,
       "message": "why is this called `VerdictDetails` when it\u0027s only about a single result?\nSame question for a lot of other `Verdict` components.",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "e3207727ce17579c3c377c280c2661c21eb1c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616b4957_45ead566",
+        "filename": "milo/ui/src/test_verdicts/pages/test_verdict_page/verdict_details/verdict_details.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-03T04:18:22Z",
+      "side": 1,
+      "message": "Yeah I can probably rename them to `result`",
+      "parentUuid": "2d4cb85e_5b91d624",
       "range": {
         "startLine": 22,
         "startChar": 16,
