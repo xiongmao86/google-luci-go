@@ -16,6 +16,24 @@
       "message": "LGTM, but could you also add more test cases?\n\n1) Convey() for overflow.\n2) Convey()x for the cases where the applicable Policy changes.\n\ne.g.,\na) Initially, as a googler, a policy-A is chosen with limit 5 for user-Larry.\nb) runQuotaOp(-2) for user-Larry, and the new balance should be 5.\nc) Larry becomes no longer a googler, and a new policy with limit 2 becomes applicable for user-Larry,\nd) runQuotaOp(-1) for user-Larry.\n\nwhat\u0027s the expected new balance after (d)?\nWith the new limit (2) and the existing consumption(-2) from (b), the remaining balance should be 0. Therefore, (d) should be rejected due to underflow. Can you add some unit tests for these scenarios? Also, there can be one more test for the opposite case, which would cause overflow, or silently cap the balance by the new balance, for example.",
       "revId": "99585ad66a75d8c5ba3d35c566aad51fd066e8a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583e05d7_b0f565d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-03T01:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3821420f_6f04276b",
+      "revId": "99585ad66a75d8c5ba3d35c566aad51fd066e8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
