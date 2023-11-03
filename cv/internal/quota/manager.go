@@ -115,7 +115,6 @@ func (qm *Manager) runQuotaOp(ctx context.Context, rs *state.RunState, requestID
 			PolicyId:   policyID,
 			RelativeTo: quotapb.Op_CURRENT_BALANCE,
 			Delta:      delta,
-			Options:    uint32(quotapb.Op_IGNORE_POLICY_BOUNDS),
 		},
 	}
 
