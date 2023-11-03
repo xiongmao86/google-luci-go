@@ -823,6 +823,19 @@ func (*WithProtoIndirect) embedsProtos()      {}
 func (*WithProtoIndirectSlice) embedsProtos() {}
 func (*WithAnonymousProto) embedsProtos()     {}
 
+type IntAlias int64
+
+type Optionals struct {
+	Int       Optional[int64, Indexed]
+	IntAlias  Optional[IntAlias, Indexed]
+	Unindexed Optional[int64, Unindexed]
+	String    Optional[string, Indexed]
+	Bytes     Optional[[]byte, Indexed]
+	Time      Optional[time.Time, Indexed]
+	Geo       Optional[GeoPoint, Indexed]
+	Key       Optional[*Key, Indexed]
+}
+
 func legacyLSP(props ...*pb.Property) []byte {
 	blob, err := (proto.MarshalOptions{AllowPartial: true}).Marshal(&pb.EntityProto{
 		Property: props,
@@ -1957,6 +1970,64 @@ var testCases = []testCase{
 				},
 			},
 		},
+	},
+	{
+		desc: "storing unset optionals",
+		src:  &Optionals{},
+		want: PropertyMap{},
+	},
+	{
+		desc: "storing set optionals",
+		src: &Optionals{
+			Int:       NewIndexedOptional(int64(123)),
+			IntAlias:  NewIndexedOptional(IntAlias(456)),
+			Unindexed: NewUnindexedOptional(int64(789)),
+			String:    NewIndexedOptional("hi"),
+			Bytes:     NewIndexedOptional([]byte("bla")),
+			Time:      NewIndexedOptional(time.Time{}),
+			Geo:       NewIndexedOptional(testGeoPt0),
+			Key:       NewIndexedOptional(testKey0),
+		},
+		want: PropertyMap{
+			"Int":       mp(int64(123)),
+			"IntAlias":  mp(int64(456)),
+			"Unindexed": mpNI(int64(789)),
+			"String":    mp("hi"),
+			"Bytes":     mp([]byte("bla")),
+			"Time":      mp(time.Time{}),
+			"Geo":       mp(testGeoPt0),
+			"Key":       mp(testKey0),
+		},
+	},
+	{
+		desc: "loading optionals",
+		src: PropertyMap{
+			"Int":       mp(int64(123)),
+			"IntAlias":  mp(int64(456)),
+			"Unindexed": mpNI(int64(789)),
+			"String":    mp("hi"),
+			"Bytes":     mp([]byte("bla")),
+			"Time":      mp(time.Time{}),
+			"Geo":       mp(testGeoPt0),
+			"Key":       mp(testKey0),
+		},
+		want: &Optionals{
+			Int:       NewIndexedOptional(int64(123)),
+			IntAlias:  NewIndexedOptional(IntAlias(456)),
+			Unindexed: NewUnindexedOptional(int64(789)),
+			String:    NewIndexedOptional("hi"),
+			Bytes:     NewIndexedOptional([]byte("bla")),
+			Time:      NewIndexedOptional(time.Time{}),
+			Geo:       NewIndexedOptional(testGeoPt0),
+			Key:       NewIndexedOptional(testKey0),
+		},
+	},
+	{
+		desc: "loading null into optional",
+		src: PropertyMap{
+			"Int": mp(nil),
+		},
+		want: &Optionals{},
 	},
 	{
 		desc: "load into unexported fields",
