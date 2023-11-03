@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8816aa28_e168e511",
+        "filename": "common/bq/eventupload_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-03T21:58:03Z",
+      "side": 1,
+      "message": "The old code would panic when it tried to reference the nil enum pointer with stringify.\n\nI\u0027m leaving out a `ShouldNotPanic` assertion because we don\u0027t explicitly throw panics ourselves, but let me know if I should add it anyways.",
+      "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
