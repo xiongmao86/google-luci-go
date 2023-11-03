@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fc429e_c118cab8",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-03T02:33:05Z",
+      "side": 1,
+      "message": "the actual `cipd` will be located inside the `\u003cworkdir\u003e/cipd` directory. Can rename if you think this is too messy?\n\nRobbie had said that cipd should probbaly go in its own directory and not the bbagent_utility one.\n\nMaybe my wording is confusing. I will change to make it more clear.",
+      "parentUuid": "e5f4c7d5_b5e6d3c1",
+      "range": {
+        "startLine": 79,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "995c2bc7_2f1568b3",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-02T01:10:45Z",
       "side": 1,
       "message": "I thought this is bound with [DescribeBootstrapBundle](https://chrome-infra-packages.appspot.com/rpcexplorer/services/cipd.Repository/DescribeBootstrapBundle) api. The DescribeBootstrapBundle\u0027s response can tell if it supports to download this binary from the `/bootstrap` url. I remember it only supports bbagent binary download. Not sure if it has expanded to more. So, just a fyi",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b5d9f8_1b9d4cd8",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-03T02:33:05Z",
+      "side": 1,
+      "message": "Already added cipd to the bootstrap bundle. https://crrev.com/i/6621996\n\nThis is a \"hack\" that robbie suggested since we own cipd and we know that we will be able to download the package. the URL gets constructed by us in buildbucket anyways https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/backend.go;l\u003d228\n\nso this is just doing the same thing.",
+      "parentUuid": "995c2bc7_2f1568b3",
       "range": {
         "startLine": 94,
         "startChar": 28,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "612638b1_5f93e226",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-03T02:33:05Z",
+      "side": 1,
+      "message": "Added a retry mechanism!",
+      "parentUuid": "2ec7b7c6_c7a77b7e",
+      "range": {
+        "startLine": 95,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 22
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e115ced1_92c21847",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-11-02T01:10:45Z",
       "side": 1,
       "message": "The `prependPath()` has already been called at [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d378;drc\u003d429e890a338f523a162276fed89377ceb36616df) in main.go. You also misunderstand this function. It\u0027s not to prepend a given filepath. It\u0027s to prepend all `Agent.Input.Data.OnPath` into `$PATH` env. If you call it again, all these paths will be prepended **twice**.\n\n\nCurrently, all inputdata has set the `onPath` set (like this [example](https://screenshot.googleplex.com/77Lk3MdPbvX8x39)). You can follow the same practice by setting the `onPath` field in `Agent.Input.CipdSource` and add a logic in `prependPath()` to let it traverse the `Agent.Input.CipdSource`",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "760f142d_a6498b65",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-03T02:33:05Z",
+      "side": 1,
+      "message": "I removed usage of `prependPath`. Instead I am returning the path of the binary itself so that we can use it when calling `ensure`.",
+      "parentUuid": "e115ced1_92c21847",
       "range": {
         "startLine": 121,
         "startChar": 8,
@@ -147,6 +243,30 @@
       "side": 1,
       "message": "+1 for the version discrepancy concern",
       "parentUuid": "6696624d_925c8812",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "421f2ff6_d048f3c2",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-03T02:33:05Z",
+      "side": 1,
+      "message": "SGTM. I am going to modify the commands run to use the installed cipd client then.",
+      "parentUuid": "46029aa4_3113eace",
       "range": {
         "startLine": 125,
         "startChar": 5,
