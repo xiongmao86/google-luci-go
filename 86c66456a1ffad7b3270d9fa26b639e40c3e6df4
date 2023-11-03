@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0900738_35325892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-03T21:28:25Z",
+      "side": 1,
+      "message": "Hello! You seem somewhat knowledgeable about this code based on `git log`. Could you please take a look?\n\nIf you\u0027re unfamiliar, feel free to unassign, and I\u0027ll find someone else.",
+      "revId": "86c66456a1ffad7b3270d9fa26b639e40c3e6df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
