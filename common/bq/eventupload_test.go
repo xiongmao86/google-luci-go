@@ -155,6 +155,23 @@ func TestSave(t *testing.T) {
 			"name":             "",  // in proto3, empty string and unset are indistinguishable
 		})
 	})
+
+	Convey("optional", t, func() {
+		r := &Row{
+			Message:  &testdata.TestOptionalEnumMessage{},
+			InsertID: "testid",
+		}
+		row, id, err := r.Save()
+		So(err, ShouldBeNil)
+		So(id, ShouldEqual, "testid")
+		So(row, ShouldResemble, map[string]bigquery.Value{
+			// only scalar proto fields
+			// because for them, proto3 does not distinguish empty and unset
+			// values.
+			"bar":  "Q", // enums are always set
+			"name": "",  // in proto3, empty string and unset are indistinguishable
+		})
+	})
 }
 
 func TestBatch(t *testing.T) {
