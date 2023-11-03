@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0de25e1_1bf67294",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-03T21:21:18Z",
+      "side": 1,
+      "message": "This comment needs change.",
+      "range": {
+        "startLine": 378,
+        "startChar": 2,
+        "endLine": 378,
+        "endChar": 58
+      },
+      "revId": "a86981ee78a258bfaf7f7da4691f441cf393b3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45211200_03138d77",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-03T21:21:18Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 381,
+        "startChar": 3,
+        "endLine": 381,
+        "endChar": 19
+      },
+      "revId": "a86981ee78a258bfaf7f7da4691f441cf393b3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5b5045_c342286f",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-03T21:21:18Z",
+      "side": 1,
+      "message": "Is this change intended?",
+      "range": {
+        "startLine": 414,
+        "startChar": 2,
+        "endLine": 414,
+        "endChar": 11
+      },
+      "revId": "a86981ee78a258bfaf7f7da4691f441cf393b3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

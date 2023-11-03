@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2bf4114_8ae02287",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-03T21:21:18Z",
+      "side": 1,
+      "message": "I don\u0027t understand. The bbagent_utility packages (like cas) are supposed to be installed in \u003cworkdir\u003e/bbagent_utility_packages (see https://screenshot.googleplex.com/9C8uVkJcY6wDgBc).\n\nDid you think it was installed in \u003cworkdir\u003e/cipd?",
+      "parentUuid": "e4fc429e_c118cab8",
+      "range": {
+        "startLine": 79,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "995c2bc7_2f1568b3",
         "filename": "buildbucket/cmd/bbagent/cipd.go",
         "patchSetId": 3
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "I removed usage of `prependPath`. Instead I am returning the path of the binary itself so that we can use it when calling `ensure`.",
       "parentUuid": "e115ced1_92c21847",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f85ba2_5bb7902c",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-03T21:21:18Z",
+      "side": 1,
+      "message": "I think we need to change PATH to make this cipd client discoverable. Because it\u0027s also possible that the recipe needs to download more cipd packages.",
+      "parentUuid": "760f142d_a6498b65",
       "range": {
         "startLine": 121,
         "startChar": 8,
