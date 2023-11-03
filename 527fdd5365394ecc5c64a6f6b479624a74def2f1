@@ -51,6 +51,24 @@
       "parentUuid": "9f4912b7_a9c62285",
       "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc25e32e_e6dde29e",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-03T07:07:53Z",
+      "side": 1,
+      "message": "Okay, that makes sense, except for this sentence:\n\u003e alternatively, we could also just define one slice of attempts inside this Tryjob message and use either head or tail to represent the last try.\n\nBy this, do you mean doing 1? If so, both alternatives sound fine to me, I\u0027ll leave the call to you.\n\n----\n\nIIUC, the current system represents multiple attempts along the lines of 2 but without the retryinfo messages, i.e. each top-level Tryjob entry currently represents an attempt. Changing Tryjobs to be tryjobs instead of attempts does break compatibility slightly but from the LUCI Analysis side at least we should be able to manage it.\n\nIf you plan to do this, after this CL lands, maybe give us some time to prepare and update LUCI Analysis ingestion to unnest the attempts inside the tryjob first though? Otherwise we will lose retried attempts during the migration.",
+      "parentUuid": "2d005a62_91240da0",
+      "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
