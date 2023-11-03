@@ -22,6 +22,30 @@
       },
       "revId": "f7b09a1d41f965e88585236d5b81b293b9500343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e486d56_926ba0e5",
+        "filename": "cv/internal/quota/manager_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-03T21:16:04Z",
+      "side": 1,
+      "message": "As discussed in chat, this is a bug we need to address within server/quota. For now, I will add a TODO here for fixing this so that we can merge this and start the dogfood. I will add the policy change update option for server/quota asap. Wdyt?",
+      "parentUuid": "7d2d6bed_a438e469",
+      "range": {
+        "startLine": 402,
+        "startChar": 28,
+        "endLine": 402,
+        "endChar": 44
+      },
+      "revId": "f7b09a1d41f965e88585236d5b81b293b9500343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
