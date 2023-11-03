@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a18354_1d1bccaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-03T15:06:49Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "bb6b193e5bc746e2b5f16e5f3e0febb7041d481f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff5d8390_effda1a9",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-03T15:06:49Z",
+      "side": 1,
+      "message": "Should this be `dimension_data` - to match the associated field in `task_request.py` https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_request.py;l\u003d840;drc\u003d6d2db5f88771c8a4b8297ddced618b2c0ae253f9 ?",
+      "range": {
+        "startLine": 239,
+        "startChar": 33,
+        "endLine": 239,
+        "endChar": 43
+      },
+      "revId": "bb6b193e5bc746e2b5f16e5f3e0febb7041d481f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
