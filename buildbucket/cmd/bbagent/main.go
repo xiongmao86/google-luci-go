@@ -375,10 +375,16 @@ func downloadInputs(ctx context.Context, cwd string, c clientInput) int {
 				Seconds: int64(clock.Since(ctx, start).Round(time.Second).Seconds()),
 			}
 		}()
+		// Maybe download CIPD if it not present on the machine.
+		cipdBinary, err := installCipd(ctx, c.input.Build, cwd, agent.Output.AgentPlatform)
+		if err != nil {
+			fmt.Println(err)
+			return err
+		}
 		if err := prependPath(c.input.Build, cwd); err != nil {
 			return err
 		}
-		if err := installCipdPackages(ctx, c.input.Build, cwd); err != nil {
+		if err := installCipdPackages(ctx, c.input.Build, cwd, cipdBinary); err != nil {
 			return err
 		}
 		return downloadCasFiles(ctx, c.input.Build, cwd)
@@ -405,7 +411,7 @@ func downloadInputs(ctx context.Context, cwd string, c clientInput) int {
 		logging.Warningf(ctx, "Failed to report build agent output status: %s", bbErr)
 	}
 	if err != nil {
-		os.Exit(-1)
+		return -1
 	}
 	// The build has been canceled, bail out early.
 	if bldCompleteCipd.CancelTime != nil {
@@ -678,6 +684,9 @@ func mainImpl() int {
 	// Downloading cipd packages if any.
 	if stringset.NewFromSlice(bbclientInput.input.Build.Input.Experiments...).Has(buildbucket.ExperimentBBAgentDownloadCipd) {
 		if retcode := downloadInputs(cctx, cwd, bbclientInput); retcode != 0 {
+			if retcode == -1 {
+				os.Exit(-1)
+			}
 			return retcode
 		}
 	}
