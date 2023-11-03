@@ -19,16 +19,20 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"time"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	cipdVersion "go.chromium.org/luci/cipd/version"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/retry"
+	"go.chromium.org/luci/common/retry/transient"
 )
 
 const (
@@ -70,6 +74,80 @@ func prependPath(bld *bbpb.Build, workDir string) error {
 	return nil
 }
 
+func getCipdClientWithRetry(ctx context.Context, cipdURL string) (resp *http.Response, err error) {
+	doGetCipd := func() error {
+		resp, err = http.Get(cipdURL)
+		if err != nil {
+			return transient.Tag.Apply(err)
+		}
+		if resp.StatusCode >= 200 && resp.StatusCode < 300 {
+			return nil
+		}
+		return transient.Tag.Apply(errors.New(fmt.Sprintf("HTTP request failed with status code: %d", resp.StatusCode)))
+	}
+	// Configure the retry
+	err = retry.Retry(ctx, transient.Only(func() retry.Iterator {
+		// Configure the retry strategy
+		return &retry.ExponentialBackoff{
+			Limited: retry.Limited{
+				Delay:   500 * time.Millisecond, // initial delay time
+				Retries: 5,                      // number of retries
+			},
+			Multiplier: 2,               // backoff multiplier
+			MaxDelay:   5 * time.Second, // maximum delay time
+		}
+	}), doGetCipd, nil)
+	return
+}
+
+// installCipd installs the cipd client provided to us for the build. It will return
+// the path on disk of the binary so that installCipdPackages can use the downloaded cipd client.
+func installCipd(ctx context.Context, build *bbpb.Build, workDir, platform string) (string, error) {
+	var cipdFile, cipdDir, cipdServer, cipdVersion string
+	// We "loop" through this because it is a map, however, there should only be one entry in this map.
+	for relativePath, cipdSource := range build.Infra.Buildbucket.Agent.Input.CipdSource {
+		// The binary itself will be located at "workdir/cipd/cipd"
+		// where "workdir/cipd" is the directory.
+		cipdDir = filepath.Join(workDir, relativePath)
+		cipdFile = filepath.Join(cipdDir, "cipd")
+		cipdServer = cipdSource.GetCipd().Server
+		cipdVersion = cipdSource.GetCipd().Specs[0].Version
+		break
+	}
+	// Pull cipd binary
+	// https://chrome-infra-packages.appspot.com/client?platform=linux-amd64&version=latest
+	cipdURL := fmt.Sprintf("https://%s/client?platform=%s&version=%s", cipdServer, platform, cipdVersion)
+	logging.Infof(ctx, "Install CIPD client from URL: %s", cipdURL)
+	resp, err := getCipdClientWithRetry(ctx, cipdURL)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+	// Make the directory to save cipd client into if it does not exist.
+	err = os.MkdirAll(cipdDir, os.ModePerm)
+	if err != nil {
+		return "", err
+	}
+	// Create file to store cipd binary in
+	out, err := os.Create(cipdFile)
+	if err != nil {
+		return "", err
+	}
+	defer out.Close()
+	// Write binary to file
+	_, err = io.Copy(out, resp.Body)
+	if err != nil {
+		return "", err
+	}
+	// give file executable permission.
+	err = os.Chmod(cipdFile, 0700)
+	if err != nil {
+		return "", err
+	}
+	// add file to path.
+	return cipdFile, nil
+}
+
 // installCipdPackages installs cipd packages defined in build.Infra.Buildbucket.Agent.Input
 // and build exe.
 //
@@ -78,10 +156,10 @@ func prependPath(bld *bbpb.Build, workDir string) error {
 //   - Infra.Buildbucket.Agent.Purposes
 //
 // Note:
-//  1. It assumes `cipd` client tool binary is already in path.
+//  1. It will use the `cipd` client tool binary path that is provided.
 //  2. Hack: it includes bbagent version in the ensure file if it's called from
 //     a cipd installed bbagent.
-func installCipdPackages(ctx context.Context, build *bbpb.Build, workDir string) error {
+func installCipdPackages(ctx context.Context, build *bbpb.Build, workDir, cipdBinary string) error {
 	logging.Infof(ctx, "Installing cipd packages into %s", workDir)
 	inputData := build.Infra.Buildbucket.Agent.Input.Data
 
@@ -130,7 +208,7 @@ func installCipdPackages(ctx context.Context, build *bbpb.Build, workDir string)
 	logging.Infof(ctx, "===ensure file===\n%s\n=========", ensureFileBuilder.String())
 
 	// Install packages
-	cmd := execCommandContext(ctx, "cipd", "ensure", "-root", workDir, "-ensure-file", "-", "-json-output", resultsFilePath)
+	cmd := execCommandContext(ctx, cipdBinary, "ensure", "-root", workDir, "-ensure-file", "-", "-json-output", resultsFilePath)
 	logging.Infof(ctx, "Running command: %s", cmd.String())
 	cmd.Stdin = strings.NewReader(ensureFileBuilder.String())
 	cmd.Stdout = os.Stdout

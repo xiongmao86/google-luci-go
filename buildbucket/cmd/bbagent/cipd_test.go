@@ -20,6 +20,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -76,7 +77,7 @@ func TestHelperProcess(t *testing.T) {
 	}
 
 	// check if it's a `cipd ensure` command.
-	if !(args[0] == "cipd" && args[1] == "ensure") {
+	if !(args[0][len(args[0])-4:] == "cipd" && args[1] == "ensure") {
 		fmt.Fprintf(os.Stderr, "Not a cipd ensure command: %s\n", args)
 		os.Exit(1)
 	}
@@ -197,7 +198,7 @@ func TestInstallCipdPackages(t *testing.T) {
 			testCase = "success"
 			cwd, err := os.Getwd()
 			So(err, ShouldBeNil)
-			So(installCipdPackages(ctx, build, cwd), ShouldBeNil)
+			So(installCipdPackages(ctx, build, cwd, "cipd"), ShouldBeNil)
 			So(build.Infra.Buildbucket.Agent.Output.ResolvedData["path_a"], ShouldResembleProto, &bbpb.ResolvedDataRef{
 				DataType: &bbpb.ResolvedDataRef_Cipd{
 					Cipd: &bbpb.ResolvedDataRef_CIPD{
@@ -216,7 +217,7 @@ func TestInstallCipdPackages(t *testing.T) {
 
 		Convey("failure", func() {
 			testCase = "failure"
-			err := installCipdPackages(ctx, build, ".")
+			err := installCipdPackages(ctx, build, ".", "cipd")
 			So(build.Infra.Buildbucket.Agent.Output.ResolvedData, ShouldBeNil)
 			So(err, ShouldErrLike, "Failed to run cipd ensure command")
 		})
@@ -230,7 +231,7 @@ func TestInstallCipdPackages(t *testing.T) {
 				}
 				cwd, err := os.Getwd()
 				So(err, ShouldBeNil)
-				So(installCipdPackages(ctx, build, cwd), ShouldBeNil)
+				So(installCipdPackages(ctx, build, cwd, "cipd"), ShouldBeNil)
 				So(build.Infra.Buildbucket.Agent.Purposes[kitchenCheckout], ShouldEqual, bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD)
 				So(build.Infra.Buildbucket.Agent.Output.ResolvedData[kitchenCheckout], ShouldResembleProto, &bbpb.ResolvedDataRef{
 					DataType: &bbpb.ResolvedDataRef_Cipd{
@@ -258,7 +259,7 @@ func TestInstallCipdPackages(t *testing.T) {
 				}
 				cwd, err := os.Getwd()
 				So(err, ShouldBeNil)
-				So(installCipdPackages(ctx, build, cwd), ShouldBeNil)
+				So(installCipdPackages(ctx, build, cwd, "cipd"), ShouldBeNil)
 				So(build.Infra.Buildbucket.Agent.Purposes[kitchenCheckout], ShouldEqual, bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD)
 				So(build.Infra.Buildbucket.Agent.Output.ResolvedData[kitchenCheckout], ShouldResembleProto, &bbpb.ResolvedDataRef{
 					DataType: &bbpb.ResolvedDataRef_Cipd{
@@ -269,5 +270,64 @@ func TestInstallCipdPackages(t *testing.T) {
 				})
 			})
 		})
+	})
+}
+
+func TestInstallCipd(t *testing.T) {
+	t.Parallel()
+	Convey("InstallCipd", t, func() {
+		ctx := context.Background()
+		build := &bbpb.Build{
+			Id: 123,
+			Infra: &bbpb.BuildInfra{
+				Buildbucket: &bbpb.BuildInfra_Buildbucket{
+					Agent: &bbpb.BuildInfra_Buildbucket_Agent{
+						Input: &bbpb.BuildInfra_Buildbucket_Agent_Input{
+							CipdSource: map[string]*bbpb.InputDataRef{
+								"cipddir": &bbpb.InputDataRef{
+									DataType: &bbpb.InputDataRef_Cipd{
+										Cipd: &bbpb.InputDataRef_CIPD{
+											Server: "chrome-infra-packages.appspot.com",
+											Specs: []*bbpb.InputDataRef_CIPD_PkgSpec{
+												{
+													Package: "infra/tools/cipd/${platform}",
+													Version: "latest",
+												},
+											},
+										},
+									},
+								},
+							},
+							Data: map[string]*bbpb.InputDataRef{
+								"path_a": {
+									DataType: &bbpb.InputDataRef_Cipd{
+										Cipd: &bbpb.InputDataRef_CIPD{
+											Specs: []*bbpb.InputDataRef_CIPD_PkgSpec{{Package: "pkg_a", Version: "latest"}},
+										},
+									},
+									OnPath: []string{"path_a/bin", "path_a"},
+								},
+								"path_b": {
+									DataType: &bbpb.InputDataRef_Cipd{
+										Cipd: &bbpb.InputDataRef_CIPD{
+											Specs: []*bbpb.InputDataRef_CIPD_PkgSpec{{Package: "pkg_b", Version: "latest"}},
+										},
+									},
+									OnPath: []string{"path_b/bin", "path_b"},
+								},
+							},
+						},
+						Output: &bbpb.BuildInfra_Buildbucket_Agent_Output{},
+					},
+				},
+			},
+			Input: &bbpb.Build_Input{
+				Experiments: []string{"luci.buildbucket.agent.cipd_installation"},
+			},
+		}
+		tempDir := t.TempDir()
+		binaryLocation, err := installCipd(ctx, build, tempDir, "linux-amd64")
+		So(err, ShouldBeNil)
+		So(binaryLocation, ShouldEqual, path.Join(tempDir, "cipddir", "cipd"))
 	})
 }
