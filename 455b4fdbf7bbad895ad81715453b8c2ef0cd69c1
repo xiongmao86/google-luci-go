@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9455176d_7e307f5c",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-03T00:58:31Z",
+      "side": 1,
+      "message": "sgtm! done.",
+      "parentUuid": "c396a04d_82c38be4",
+      "range": {
+        "startLine": 1262,
+        "startChar": 1,
+        "endLine": 1262,
+        "endChar": 8
+      },
+      "revId": "455b4fdbf7bbad895ad81715453b8c2ef0cd69c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bcfea6e_3e4e28a8",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-01T23:43:20Z",
       "side": 1,
       "message": "How about version_canary?\n\nI think you should use `extractCipdVersion` here.",
+      "range": {
+        "startLine": 1275,
+        "startChar": 37,
+        "endLine": 1275,
+        "endChar": 47
+      },
+      "revId": "455b4fdbf7bbad895ad81715453b8c2ef0cd69c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60a9352_89213634",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-03T00:58:31Z",
+      "side": 1,
+      "message": "extractCipdVersion is too coupled with `pb.SwarmingSettings_Package` and this is using `pb.CipdSettings`. We should be using a common `CIPDPackage` proto message with all of these protos but that refactor might not be worth the time :/\n\nI just added a conditional to reflect the logic of `extractCipdVersion`",
+      "parentUuid": "5bcfea6e_3e4e28a8",
       "range": {
         "startLine": 1275,
         "startChar": 37,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9f8ff5_9b89f1c1",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-03T00:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c025fe6b_40f19140",
+      "range": {
+        "startLine": 517,
+        "startChar": 36,
+        "endLine": 517,
+        "endChar": 43
+      },
+      "revId": "455b4fdbf7bbad895ad81715453b8c2ef0cd69c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1ce57e2_5626baff",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-11-01T23:43:20Z",
       "side": 1,
       "message": "nit: encapsulate these fields in a `Source` message?",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 28
+      },
+      "revId": "455b4fdbf7bbad895ad81715453b8c2ef0cd69c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165f1405_c64dac6b",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-03T00:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ce57e2_5626baff",
       "range": {
         "startLine": 252,
         "startChar": 0,
