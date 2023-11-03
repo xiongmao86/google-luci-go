@@ -69,6 +69,24 @@
       "parentUuid": "2d005a62_91240da0",
       "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "defe7a6f_83fe334b",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-03T15:52:35Z",
+      "side": 1,
+      "message": "\u003e By this, do you mean doing 1? If so, both alternatives sound fine to me, I\u0027ll leave the call to you.\n\nYep, it\u0027s also one. i.e. using one tryjob message that contains multiple attempt on the same builder. I\u0027m leaning towards to my original proposal because I suspect most of the callers would just care about the latest attempt, so making accessing the information about latest attempt easier would be beneficial to them. @ddoman@chromium.org WDYT?\n\n\u003e If you plan to do this, after this CL lands, maybe give us some time to prepare and update LUCI Analysis ingestion to unnest the attempts inside the tryjob first though? Otherwise we will lose retried attempts during the migration.\n\nWe can totally coordinate this migration. If we want to play safe, we could\n\n1. create a new field (e.g. legacy_tryjobs) and CV will still populate the tryjobs in the existing fashion to this new field.\n2. LUCI Analysis temporary switch to use the field introduced in 1 to do ingestion.\n3. LUCI CV populate `tryjobs` field using the idea proposed in this CL.\n4. LUCI Analysis switch to use `tryjobs` field and handle the retry information in each Tryjob.\n5. clean up the new field introduced in 1\n\nIf losing several minutes of data for the retry builds is not a concern, we can just make the LUCI CV deployment and LUCI Analysis deployment happen at the ~same time.",
+      "parentUuid": "bc25e32e_e6dde29e",
+      "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
