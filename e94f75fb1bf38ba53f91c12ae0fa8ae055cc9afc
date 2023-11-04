@@ -3,6 +3,69 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e32100a7_003ff27d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-04T00:29:41Z",
+      "side": 1,
+      "message": "LGTM.\n\nBut admittedly it\u0027s been a long time since the last time I touched this file. So if you could find a second reviewer to also take a look, that will be great.",
+      "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ce86bf_e1187202",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-04T00:29:41Z",
+      "side": 1,
+      "message": "nit: just `descriptor`?",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13b406d_abdb47ad",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-04T00:29:41Z",
+      "side": 1,
+      "message": "I\u0027d suggest you to keep the switch format instead of a series of if.. else if.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 0
+      },
+      "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8816aa28_e168e511",
         "filename": "common/bq/eventupload_test.go",
         "patchSetId": 6
@@ -14,6 +77,23 @@
       "writtenOn": "2023-11-03T21:58:03Z",
       "side": 1,
       "message": "The old code would panic when it tried to reference the nil enum pointer with stringify.\n\nI\u0027m leaving out a `ShouldNotPanic` assertion because we don\u0027t explicitly throw panics ourselves, but let me know if I should add it anyways.",
+      "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b927462d_64129274",
+        "filename": "common/bq/testdata/gen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-04T00:29:41Z",
+      "side": 1,
+      "message": "Any particular reason for renaming this file?",
       "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
