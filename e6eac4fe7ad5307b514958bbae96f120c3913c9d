@@ -16,6 +16,24 @@
       "message": "gentle ping ;) @yiwzhang@google.com",
       "revId": "e6eac4fe7ad5307b514958bbae96f120c3913c9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71338bb_b4b36fe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-04T02:52:51Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "2bee441a_3e7c1b6e",
+      "revId": "e6eac4fe7ad5307b514958bbae96f120c3913c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

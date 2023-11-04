@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb509f5e_fdc862e9",
+        "filename": "cv/internal/prjmanager/triager/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-04T02:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9cc916_10d78f69",
+      "revId": "ce8ca53a084855f0c63a9eec826a669caede9b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e934309_95177dd9",
