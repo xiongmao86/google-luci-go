@@ -16,6 +16,24 @@
       "message": "clar: Do we still use this library much? I though the direction was to migrate to the BigQuery storage write API: https://cloud.google.com/bigquery/docs/write-api\n\nTo which we can pass protos natively.\n\nBut no problem updating this library anyhow.",
       "revId": "5bd87b678140fbe3c0876536a38b64d7671a58dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce783e6_cd0f7a48",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-06T18:13:28Z",
+      "side": 0,
+      "message": "I see we already have an implementation for it: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/analysis/internal/bqutil/storagewrite.go\n\nLet me find someone else to answer. My gut instinct is that a library migration is outside the scope of this CL, and we should write separate guidance for our users.",
+      "parentUuid": "53a5a601_cd67ecc0",
+      "revId": "5bd87b678140fbe3c0876536a38b64d7671a58dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
