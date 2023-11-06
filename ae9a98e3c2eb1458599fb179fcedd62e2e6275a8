@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aac6f65_e12e1147",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-06T00:10:36Z",
+      "side": 1,
+      "message": "nit: I prefer var added []string for nil slices",
+      "range": {
+        "startLine": 687,
+        "startChar": 1,
+        "endLine": 688,
+        "endChar": 24
+      },
+      "revId": "ae9a98e3c2eb1458599fb179fcedd62e2e6275a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

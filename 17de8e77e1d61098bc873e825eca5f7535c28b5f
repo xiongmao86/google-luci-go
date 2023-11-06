@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a77b8a4_c8e25568",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-06T00:10:36Z",
+      "side": 1,
+      "message": "For this one since we already know the size of permissions we can do\n\nnames :\u003d make([]string, len(a.PermissionsList.GetPermissions()), 0) \n\nThen you can still append\n\nalternatively you can not use the capacity field and just add the index variable and use that to assign name to names\n\nAppending is costly due to copying and resizing but since we know the size this is avoidable",
+      "range": {
+        "startLine": 717,
+        "startChar": 1,
+        "endLine": 717,
+        "endChar": 20
+      },
+      "revId": "17de8e77e1d61098bc873e825eca5f7535c28b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
