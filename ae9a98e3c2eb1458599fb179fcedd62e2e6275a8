@@ -22,6 +22,30 @@
       },
       "revId": "ae9a98e3c2eb1458599fb179fcedd62e2e6275a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3130bd27_54f38ac7",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-06T02:57:36Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! Good to know; updated here and will also prefer it going forward. It\u0027s actually a decision in the Go style guide: https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#nil-slices",
+      "parentUuid": "3aac6f65_e12e1147",
+      "range": {
+        "startLine": 687,
+        "startChar": 1,
+        "endLine": 688,
+        "endChar": 24
+      },
+      "revId": "ae9a98e3c2eb1458599fb179fcedd62e2e6275a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

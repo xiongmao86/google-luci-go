@@ -22,6 +22,30 @@
       },
       "revId": "17de8e77e1d61098bc873e825eca5f7535c28b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ccb686_05c62964",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-06T02:57:36Z",
+      "side": 1,
+      "message": "Done - now using `make` with size hints for both the names and the name:permission map.",
+      "parentUuid": "6a77b8a4_c8e25568",
+      "range": {
+        "startLine": 717,
+        "startChar": 1,
+        "endLine": 717,
+        "endChar": 20
+      },
+      "revId": "17de8e77e1d61098bc873e825eca5f7535c28b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
