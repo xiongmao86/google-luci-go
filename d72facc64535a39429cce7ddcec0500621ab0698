@@ -16,6 +16,23 @@
       "message": "This is really to \"rebuild\" cipd client so that it can deploy properly with the reverted config changes from https://crrev.com/i/6630697",
       "revId": "d72facc64535a39429cce7ddcec0500621ab0698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e4d7dd_1b882418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-06T18:12:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure it will result in a rebuild.",
+      "revId": "d72facc64535a39429cce7ddcec0500621ab0698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
