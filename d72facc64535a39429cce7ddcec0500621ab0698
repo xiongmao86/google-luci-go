@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e09781_01ef7ae6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-06T15:38:25Z",
+      "side": 1,
+      "message": "This is really to \"rebuild\" cipd client so that it can deploy properly with the reverted config changes from https://crrev.com/i/6630697",
+      "revId": "d72facc64535a39429cce7ddcec0500621ab0698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
