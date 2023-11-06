@@ -33,6 +33,24 @@
       "message": "For https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4995554/comment/e115ced1_92c21847/, we need to also add OnPath here.",
       "revId": "8b629d9dc0559ba7f99dc6730e915a0b28500219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e51b7f_99cd946b",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-06T21:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60a6f4dc_03b7d552",
+      "revId": "8b629d9dc0559ba7f99dc6730e915a0b28500219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
