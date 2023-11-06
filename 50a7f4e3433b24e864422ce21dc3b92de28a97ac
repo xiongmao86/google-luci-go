@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d698c862_50c5f09b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-06T20:23:46Z",
+      "side": 1,
+      "message": "pedantic nit: it\u0027s `prepend` not `append`",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "880e9d02_e6794ced",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -14,6 +37,30 @@
       "writtenOn": "2023-11-06T17:44:55Z",
       "side": 1,
       "message": "I don\u0027t think this is a bug. If a LongOp is removed, it implies that the op was completed. It\u0027s an expected behaviour. I believe that the original intent was to deduplicate the Op by checking the equality of the message within a long-op. For example, let\u0027s say\n- A long-op for post-start-message was completed successfully.\n- However, Start() didn\u0027t know if it was done already, so it enqueued another LongOp for the same message.\n- Then, the LongOp handler will skip itself by checking if a message with the same content has been posted recently.\n\nSo...this was expected, but the first bug (Gerrit appends metadata ...) just caused (2) not to work properly.\n\n--------------------------------\n\nJust to be clear, the reason for checking the existence of the **ongoing** LongOp (not **completed** long-op) is to cover a different case. It\u0027s to prevent duplicate long ops from being enqueued. Remind you that\n- Gerrit is not real time.\n- The deduplication logic depends on the existing messages posted.\n\nLet\u0027s say that there are two Long-Ops for pending-message enqueued.\n1) the first long-op will call SetReview() [1] to post a message.\n2) 1 sec after (1), the second long-op will examine the already posted messages to decide if the same message should be deduplicated.\n\nThere is no guarantee that (2) will find the message that (1) posted due to replication delay and CL cache. As the below code shows, it actually uses \"10 secs\" threshold to determine the freshness of the latest cached snapshot. If two ops are executed within 10 secs, the deduplication logic wouldn\u0027t work.\n\nEven if the second long op was executed 10 secs after the first op, there is a still chance that Gerrit returns stale data due to replication delay. This may not be a problem during normal operations. Let\u0027s say that\n- Gerrit has a short-term outage\n- SetReview() was not available for 10 mins.\n- Start() didn\u0027t check the existence of the same long-op, and enqueued another long-op.\n\n\nAs soon as Gerrit\u0027s outage ended, the enqueued long-ops may be processed fast, and the deduplication will unlikely work due to the cache duration and replication delay.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/util/gerrit.go;l\u003d131",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf66f596_1ea6673a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-06T20:23:46Z",
+      "side": 1,
+      "message": "Scott, great write up! To clarify, I\u0027m wondering if you are just arguing this is not a bug (which I agree if the intended problem to solve is ensuring 2 long ops to post quota rejection message won\u0027t happen at the same time) or are you also disagreeing with the proposed new behavior in this CL, a new field ensuring quota rejection message only post once through Run\u0027s lifetime.",
+      "parentUuid": "880e9d02_e6794ced",
       "range": {
         "startLine": 14,
         "startChar": 57,
@@ -61,6 +108,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "307b31e7_d130670d",
+        "filename": "cv/internal/run/impl/longops/postgerritmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-06T20:23:46Z",
+      "side": 1,
+      "message": "I\u0027d add some comment about the reason why we use contain instead of equal check.",
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f0b73b3_8db52d69",
         "filename": "cv/internal/run/impl/state/state.go",
         "patchSetId": 2
@@ -72,6 +136,30 @@
       "writtenOn": "2023-11-06T17:44:55Z",
       "side": 1,
       "message": "Can you also mention that this may not be set to True, and this is pending due to quota? (or, please rename the field, if there finds a good one)\n\nThe particular message will be posted if the Run was in pending due to quota, but all runs start with pending status, regardless of the quota status.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f01172a_6ec2e165",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-06T20:23:46Z",
+      "side": 1,
+      "message": "+1. Also, based on the behavior in this CL, I think the field name should be something like `QuotaRejectMsgEnqueued` or `QuotaExhaustionMsgLongOpRequested` because I would expect posted to be LUCI CV really make the request to Gerrit.\n\nTo be more future proof, we could even create a Quota message to host all quota related fields. like `Submission` in the Run entity. But no rush to do it, I\u0027m fine start with a boolean.",
+      "parentUuid": "9f0b73b3_8db52d69",
       "range": {
         "startLine": 49,
         "startChar": 1,
@@ -113,6 +201,24 @@
       "side": 1,
       "message": "\u003e Is there any concerns with keeping this in the RunState instead of Run?\n\n+@yiwzhang@google.com for confirm.\nRunState{}s are stored as Run{}. Thus, this field won\u0027t be saved in datastore.\nCan you add a unit test in start_test.go to verify the behaviour of Start() with `PendingMsgPosted`?",
       "parentUuid": "d6ca16d9_4f004743",
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a4cd58_6c602cdb",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-06T20:23:46Z",
+      "side": 1,
+      "message": "Scott is right, Run is what\u0027s gonna be stored in the database which I believe is where the new field should be added to. RunState is a wrapper around Run entity which may contain transient data that only lives during the event processing.",
+      "parentUuid": "69a1f5eb_37417941",
       "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
