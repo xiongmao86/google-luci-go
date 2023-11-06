@@ -34,6 +34,24 @@
       "parentUuid": "53a5a601_cd67ecc0",
       "revId": "5bd87b678140fbe3c0876536a38b64d7671a58dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2984342_b7613335",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-06T22:47:36Z",
+      "side": 0,
+      "message": "Yes, I wouldn\u0027t bother trying to migrate this library to use the new API -- IMO, it is fairly easy to use directly via the supplied Google Cloud go libraries. (I see you stumbled on one of LUCI Analysis\u0027s uses of it.)\n\nJust wanted to make sure you were aware of the new API.\n\nThanks",
+      "parentUuid": "4ce783e6_cd0f7a48",
+      "revId": "5bd87b678140fbe3c0876536a38b64d7671a58dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
