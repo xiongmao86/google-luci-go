@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d03d37d_a80ac2b0",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-06T21:56:45Z",
+      "side": 1,
+      "message": "I think we had some confusion here. \n\n\u003e Did you think it was installed in \u003cworkdir\u003e/cipd?\n\nNo, bbagent_utility packages are installed in `\u003cworkdir\u003e/bbagent_utility_packages` like you said. \n\nI was just noting that we talked about storing cipd in `\u003cworkdir\u003e/bbagent_utility_packages` but that instead it should go in it\u0027s own directory (`\u003cworkdir\u003e/cipd`).",
+      "parentUuid": "d2bf4114_8ae02287",
+      "range": {
+        "startLine": 79,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "995c2bc7_2f1568b3",
@@ -268,6 +292,30 @@
       "side": 1,
       "message": "yeah, recipe code or other scripts running in bbagent assume `cipd` cli is in PATH.",
       "parentUuid": "f9f85ba2_5bb7902c",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "2222c8884ae81c372ea077aeb7b76e9f7b53b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eae72eb_d25d2d98",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-06T21:56:45Z",
+      "side": 1,
+      "message": "I understand now. I changed `prependPath` to expect `onPath` in `bld.Infra.Buildbucket.Agent.Input.CipdSource` and add that path to PATH.",
+      "parentUuid": "ca87d7d8_6e392b95",
       "range": {
         "startLine": 121,
         "startChar": 8,

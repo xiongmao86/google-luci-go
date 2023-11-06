@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82136f2e_dc8d8898",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-06T21:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0de25e1_1bf67294",
+      "range": {
+        "startLine": 378,
+        "startChar": 2,
+        "endLine": 378,
+        "endChar": 58
+      },
+      "revId": "a86981ee78a258bfaf7f7da4691f441cf393b3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45211200_03138d77",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fa5f1d_2b4babe4",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-06T21:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45211200_03138d77",
+      "range": {
+        "startLine": 381,
+        "startChar": 3,
+        "endLine": 381,
+        "endChar": 19
+      },
+      "revId": "a86981ee78a258bfaf7f7da4691f441cf393b3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d5b5045_c342286f",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-03T21:21:18Z",
       "side": 1,
       "message": "Is this change intended?",
+      "range": {
+        "startLine": 414,
+        "startChar": 2,
+        "endLine": 414,
+        "endChar": 11
+      },
+      "revId": "a86981ee78a258bfaf7f7da4691f441cf393b3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01519702_a2062342",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-06T21:56:45Z",
+      "side": 1,
+      "message": "Yes. In the event that cipd could not be downloaded (as I was running tests), the test would hang due to `downloadInputs` not returning and just calling `os.Exit(-1)`. I made the change so that `downloadInputs` will always return with an exit code, and added a check (which I removed because I realized there was already a `retcode !\u003d 0` check implemented.",
+      "parentUuid": "4d5b5045_c342286f",
       "range": {
         "startLine": 414,
         "startChar": 2,
