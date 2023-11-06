@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c911cae7_0ee0075f",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-06T19:40:16Z",
+      "side": 1,
+      "message": "I think we can just delete this line, L132 has this handled already. BTW, do you see any error that triggers this CL?",
+      "revId": "d904babbec5e3b12b4d3c5067ba1f773fcad5f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
