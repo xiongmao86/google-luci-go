@@ -16,6 +16,24 @@
       "message": "I think we can just delete this line, L132 has this handled already. BTW, do you see any error that triggers this CL?",
       "revId": "d904babbec5e3b12b4d3c5067ba1f773fcad5f20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5b8c91_4f3d300b",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-06T19:48:37Z",
+      "side": 1,
+      "message": "oh... 😂\n\nNo, I didn\u0027t find any error, and there shouldn\u0027t be any even without L132, because DepRuns should be frozen during the entire life of a run and no handlers should modify it.\n\nI just found it accidentally. I updated this CL to remove this line only.",
+      "parentUuid": "c911cae7_0ee0075f",
+      "revId": "d904babbec5e3b12b4d3c5067ba1f773fcad5f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
