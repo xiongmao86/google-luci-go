@@ -193,7 +193,7 @@ func (op *PostGerritMessageOp) hasGerritMessagePosted(rcl *run.RunCL, ci *gerrit
 		switch m := ci.GetMessages()[i]; {
 		case m.GetDate().AsTime().Before(clTriggeredAt):
 			return notPosted
-		case strings.TrimSpace(m.Message) == msg:
+		case strings.Contains(m.Message, msg):
 			// This msg has been already posted to gerrit.
 			return m.GetDate().AsTime()
 		}
