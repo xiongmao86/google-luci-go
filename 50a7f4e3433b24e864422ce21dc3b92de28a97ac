@@ -16,6 +16,23 @@
       "message": "This case is already capture by the [\"Enqueue pending message only once when quota is exhausted\"](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start_test.go;l\u003d203-210;drc\u003d6fe50a09a434df7a4aa1cf6e15f393fc8916715f) test. This issue wasn\u0027t captured by this test initially because its an unit test and the case that broke this dedup logic is integration with calling longop before start handler. Now that this is decoupled from longop\u0027s side effects, this test should cover this case and this shouldn\u0027t require additional integration tests.",
       "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ca16d9_4f004743",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-06T05:58:02Z",
+      "side": 1,
+      "message": "Is there any concerns with keeping this in the RunState instead of Run?",
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
