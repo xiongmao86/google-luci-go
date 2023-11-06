@@ -273,14 +273,14 @@ func TestGenerateChanges(t *testing.T) {
 		Convey("AuthGroup changes", func() {
 			Convey("AuthGroup Created/Deleted", func() {
 				ag1 := makeAuthGroup(ctx, "group-1")
-				_, err := CreateAuthGroup(ctx, ag1, false)
+				_, err := CreateAuthGroup(ctx, ag1, false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
 				So(err, ShouldBeNil)
 				validateChanges(ctx, "create group", actualChanges, 1, ChangeGroupCreated)
 
-				So(DeleteAuthGroup(ctx, ag1.ID, "", false), ShouldBeNil)
+				So(DeleteAuthGroup(ctx, ag1.ID, "", false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 				actualChanges, err = generateChanges(ctx, 2, false)
 				So(err, ShouldBeNil)
@@ -292,7 +292,7 @@ func TestGenerateChanges(t *testing.T) {
 				So(datastore.Put(ctx, og), ShouldBeNil)
 
 				ag1 := makeAuthGroup(ctx, "group-1")
-				_, err := CreateAuthGroup(ctx, ag1, false)
+				_, err := CreateAuthGroup(ctx, ag1, false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
@@ -301,7 +301,7 @@ func TestGenerateChanges(t *testing.T) {
 
 				ag1.Owners = og.ID
 				ag1.Description = "test-desc"
-				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false)
+				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 				actualChanges, err = generateChanges(ctx, 2, false)
@@ -309,7 +309,7 @@ func TestGenerateChanges(t *testing.T) {
 				validateChanges(ctx, "update group owners & desc", actualChanges, 2, ChangeGroupDescriptionChanged, ChangeGroupOwnersChanged)
 
 				ag1.Description = "new-desc"
-				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false)
+				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 6)
 				actualChanges, err = generateChanges(ctx, 3, false)
@@ -321,7 +321,7 @@ func TestGenerateChanges(t *testing.T) {
 				// Add members in Create
 				ag1 := makeAuthGroup(ctx, "group-1")
 				ag1.Members = []string{"user:someone@example.com"}
-				_, err := CreateAuthGroup(ctx, ag1, false)
+				_, err := CreateAuthGroup(ctx, ag1, false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
@@ -330,7 +330,7 @@ func TestGenerateChanges(t *testing.T) {
 
 				// Add members to already existing group
 				ag1.Members = append(ag1.Members, "user:another-one@example.com")
-				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false)
+				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 				actualChanges, err = generateChanges(ctx, 2, false)
@@ -339,7 +339,7 @@ func TestGenerateChanges(t *testing.T) {
 
 				// Remove members from existing group
 				ag1.Members = []string{"user:someone@example.com"}
-				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false)
+				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 6)
 				actualChanges, err = generateChanges(ctx, 3, false)
@@ -347,7 +347,7 @@ func TestGenerateChanges(t *testing.T) {
 				validateChanges(ctx, "update group -mems", actualChanges, 3, ChangeGroupMembersRemoved)
 
 				// Remove members when deleting group
-				So(DeleteAuthGroup(ctx, ag1.ID, "", false), ShouldBeNil)
+				So(DeleteAuthGroup(ctx, ag1.ID, "", false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 8)
 				actualChanges, err = generateChanges(ctx, 4, false)
 				So(err, ShouldBeNil)
@@ -358,7 +358,7 @@ func TestGenerateChanges(t *testing.T) {
 				// Add globs in create
 				ag1 := makeAuthGroup(ctx, "group-1")
 				ag1.Globs = []string{"user:*@example.com"}
-				_, err := CreateAuthGroup(ctx, ag1, false)
+				_, err := CreateAuthGroup(ctx, ag1, false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
@@ -367,7 +367,7 @@ func TestGenerateChanges(t *testing.T) {
 
 				// Add globs to already existing group
 				ag1.Globs = append(ag1.Globs, "user:test-*@test.com")
-				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false)
+				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 				actualChanges, err = generateChanges(ctx, 2, false)
@@ -375,7 +375,7 @@ func TestGenerateChanges(t *testing.T) {
 				validateChanges(ctx, "update group +globs", actualChanges, 2, ChangeGroupGlobsAdded)
 
 				ag1.Globs = []string{"user:test-*@test.com"}
-				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false)
+				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 6)
 				So(err, ShouldBeNil)
@@ -383,7 +383,7 @@ func TestGenerateChanges(t *testing.T) {
 				So(err, ShouldBeNil)
 				validateChanges(ctx, "update group -globs", actualChanges, 3, ChangeGroupGlobsRemoved)
 
-				So(DeleteAuthGroup(ctx, ag1.ID, "", false), ShouldBeNil)
+				So(DeleteAuthGroup(ctx, ag1.ID, "", false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 8)
 				actualChanges, err = generateChanges(ctx, 4, false)
 				So(err, ShouldBeNil)
@@ -398,7 +398,7 @@ func TestGenerateChanges(t *testing.T) {
 				// Add globs in create
 				ag1 := makeAuthGroup(ctx, "group-1")
 				ag1.Nested = []string{ag2.ID}
-				_, err := CreateAuthGroup(ctx, ag1, false)
+				_, err := CreateAuthGroup(ctx, ag1, false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
@@ -407,7 +407,7 @@ func TestGenerateChanges(t *testing.T) {
 
 				// Add globs to already existing group
 				ag1.Nested = append(ag1.Nested, ag3.ID)
-				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false)
+				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 				actualChanges, err = generateChanges(ctx, 2, false)
@@ -415,7 +415,7 @@ func TestGenerateChanges(t *testing.T) {
 				validateChanges(ctx, "update group +nested", actualChanges, 2, ChangeGroupNestedAdded)
 
 				ag1.Nested = []string{"group-2"}
-				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false)
+				_, err = UpdateAuthGroup(ctx, ag1, nil, "", false, "Go pRPC API")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 6)
 				So(err, ShouldBeNil)
@@ -423,7 +423,7 @@ func TestGenerateChanges(t *testing.T) {
 				So(err, ShouldBeNil)
 				validateChanges(ctx, "update group -nested", actualChanges, 3, ChangeGroupNestedRemoved)
 
-				So(DeleteAuthGroup(ctx, ag1.ID, "", false), ShouldBeNil)
+				So(DeleteAuthGroup(ctx, ag1.ID, "", false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 8)
 				actualChanges, err = generateChanges(ctx, 4, false)
 				So(err, ShouldBeNil)
@@ -436,7 +436,7 @@ func TestGenerateChanges(t *testing.T) {
 				// Creation with no subnet
 				baseSubnetMap := make(map[string][]string)
 				baseSubnetMap["test-allowlist-1"] = []string{}
-				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
 				So(err, ShouldBeNil)
@@ -444,7 +444,7 @@ func TestGenerateChanges(t *testing.T) {
 
 				// Deletion with no subnet
 				baseSubnetMap = map[string][]string{}
-				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 				actualChanges, err = generateChanges(ctx, 2, false)
 				So(err, ShouldBeNil)
@@ -452,7 +452,7 @@ func TestGenerateChanges(t *testing.T) {
 
 				// Creation with subnets
 				baseSubnetMap["test-allowlist-1"] = []string{"123.4.5.6"}
-				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 6)
 				actualChanges, err = generateChanges(ctx, 3, false)
 				So(err, ShouldBeNil)
@@ -460,7 +460,7 @@ func TestGenerateChanges(t *testing.T) {
 
 				// Add subnet
 				baseSubnetMap["test-allowlist-1"] = append(baseSubnetMap["test-allowlist-1"], "567.8.9.10")
-				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 8)
 				actualChanges, err = generateChanges(ctx, 4, false)
 				So(err, ShouldBeNil)
@@ -468,7 +468,7 @@ func TestGenerateChanges(t *testing.T) {
 
 				// Remove subnet
 				baseSubnetMap["test-allowlist-1"] = baseSubnetMap["test-allowlist-1"][1:]
-				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 10)
 				actualChanges, err = generateChanges(ctx, 5, false)
 				So(err, ShouldBeNil)
@@ -476,7 +476,7 @@ func TestGenerateChanges(t *testing.T) {
 
 				// Delete allowlist with subnet
 				baseSubnetMap = map[string][]string{}
-				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 12)
 				actualChanges, err = generateChanges(ctx, 6, false)
 				So(err, ShouldBeNil)
@@ -486,14 +486,14 @@ func TestGenerateChanges(t *testing.T) {
 			Convey("AuthIPAllowlist description changed", func() {
 				baseSubnetMap := make(map[string][]string)
 				baseSubnetMap["test-allowlist-1"] = []string{}
-				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+				So(UpdateAllowlistEntities(ctx, baseSubnetMap, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				_, err := generateChanges(ctx, 1, false)
 				So(err, ShouldBeNil)
 
 				al, err := GetAuthIPAllowlist(ctx, "test-allowlist-1")
 				So(err, ShouldBeNil)
-				So(runAuthDBChange(ctx, func(ctx context.Context, cae commitAuthEntity) error {
+				So(runAuthDBChange(ctx, "test for AuthIPAllowlist changelog", func(ctx context.Context, cae commitAuthEntity) error {
 					al.Description = "new-desc"
 					return cae(al, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false)
 				}), ShouldBeNil)
@@ -511,7 +511,7 @@ func TestGenerateChanges(t *testing.T) {
 				}
 
 				// Old doesn't exist yet
-				So(UpdateAuthGlobalConfig(ctx, baseCfg, nil, false), ShouldBeNil)
+				So(UpdateAuthGlobalConfig(ctx, baseCfg, nil, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
 				So(err, ShouldBeNil)
@@ -520,7 +520,7 @@ func TestGenerateChanges(t *testing.T) {
 				newCfg := &configspb.OAuthConfig{
 					PrimaryClientId: "diff-client-id",
 				}
-				So(UpdateAuthGlobalConfig(ctx, newCfg, nil, false), ShouldBeNil)
+				So(UpdateAuthGlobalConfig(ctx, newCfg, nil, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 				actualChanges, err = generateChanges(ctx, 2, false)
 				So(err, ShouldBeNil)
@@ -532,7 +532,7 @@ func TestGenerateChanges(t *testing.T) {
 					ClientIds: []string{"test.example.com"},
 				}
 
-				So(UpdateAuthGlobalConfig(ctx, baseCfg, nil, false), ShouldBeNil)
+				So(UpdateAuthGlobalConfig(ctx, baseCfg, nil, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
 				So(err, ShouldBeNil)
@@ -541,7 +541,7 @@ func TestGenerateChanges(t *testing.T) {
 				newCfg := &configspb.OAuthConfig{
 					ClientIds: []string{"not-test.example.com"},
 				}
-				So(UpdateAuthGlobalConfig(ctx, newCfg, nil, false), ShouldBeNil)
+				So(UpdateAuthGlobalConfig(ctx, newCfg, nil, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 				actualChanges, err = generateChanges(ctx, 2, false)
 				So(err, ShouldBeNil)
@@ -554,7 +554,7 @@ func TestGenerateChanges(t *testing.T) {
 					TokenServerUrl: "test-token-server-url.example.com",
 				}
 
-				So(UpdateAuthGlobalConfig(ctx, baseCfg, nil, false), ShouldBeNil)
+				So(UpdateAuthGlobalConfig(ctx, baseCfg, nil, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
 				So(err, ShouldBeNil)
@@ -566,7 +566,7 @@ func TestGenerateChanges(t *testing.T) {
 				secCfg := &protocol.SecurityConfig{
 					InternalServiceRegexp: []string{"abc"},
 				}
-				So(UpdateAuthGlobalConfig(ctx, baseCfg, secCfg, false), ShouldBeNil)
+				So(UpdateAuthGlobalConfig(ctx, baseCfg, secCfg, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
 				So(err, ShouldBeNil)
@@ -575,7 +575,7 @@ func TestGenerateChanges(t *testing.T) {
 				secCfg = &protocol.SecurityConfig{
 					InternalServiceRegexp: []string{"def"},
 				}
-				So(UpdateAuthGlobalConfig(ctx, baseCfg, secCfg, false), ShouldBeNil)
+				So(UpdateAuthGlobalConfig(ctx, baseCfg, secCfg, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 				actualChanges, err = generateChanges(ctx, 2, false)
 				So(err, ShouldBeNil)
@@ -593,7 +593,7 @@ func TestGenerateChanges(t *testing.T) {
 				secCfg := &protocol.SecurityConfig{
 					InternalServiceRegexp: []string{"test"},
 				}
-				So(UpdateAuthGlobalConfig(ctx, baseCfg, secCfg, false), ShouldBeNil)
+				So(UpdateAuthGlobalConfig(ctx, baseCfg, secCfg, false, "Go pRPC API"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 				actualChanges, err := generateChanges(ctx, 1, false)
 				So(err, ShouldBeNil)
