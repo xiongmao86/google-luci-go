@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4a0a03_21458355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-06T02:03:49Z",
+      "side": 1,
+      "message": "PTAL! Or if you\u0027re unfamiliar with the code, feel free to unassign yourself.",
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

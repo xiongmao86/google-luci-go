@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d3ca9a_76ab674b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-06T02:03:49Z",
+      "side": 1,
+      "message": "I\u0027ll add @yuanjunh who\u0027s also looked at this file.",
+      "parentUuid": "e32100a7_003ff27d",
+      "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97ce86bf_e1187202",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1315e08d_7ef4ce40",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-06T02:03:49Z",
+      "side": 1,
+      "message": "Done. This should be `fieldDescriptor`, but I can also just get rid of the extra assignment.",
+      "parentUuid": "97ce86bf_e1187202",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b13b406d_abdb47ad",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-11-04T00:29:41Z",
       "side": 1,
       "message": "I\u0027d suggest you to keep the switch format instead of a series of if.. else if.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 0
+      },
+      "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0eee88_f02c6c57",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-06T02:03:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13b406d_abdb47ad",
       "range": {
         "startLine": 106,
         "startChar": 2,
@@ -94,6 +160,24 @@
       "writtenOn": "2023-11-04T00:29:41Z",
       "side": 1,
       "message": "Any particular reason for renaming this file?",
+      "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c703e7d_4626d509",
+        "filename": "common/bq/testdata/gen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-06T02:03:49Z",
+      "side": 1,
+      "message": "I (still) don\u0027t fully understand how `go generate ./...` should work, and I thought renaming it fixed it. Reverted the name change.",
+      "parentUuid": "b927462d_64129274",
       "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
