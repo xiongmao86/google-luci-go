@@ -69,7 +69,7 @@ func (rs *RunState) ShallowCopy() *RunState {
 		ret.NewLongOpIDs = append([]string(nil), rs.NewLongOpIDs...)
 	}
 	if rs.DepRuns != nil {
-		ret.DepRuns = append(common.RunIDs(nil), rs.DepRuns...)
+		ret.DepRuns = rs.DepRuns.Clone()
 	}
 	return &ret
 }
@@ -106,7 +106,7 @@ func (rs *RunState) DeepCopy() *RunState {
 			OngoingLongOps:       proto.Clone(rs.OngoingLongOps).(*run.OngoingLongOps),
 			LatestCLsRefresh:     rs.LatestCLsRefresh,
 			LatestTryjobsRefresh: rs.LatestTryjobsRefresh,
-			DepRuns:              rs.DepRuns,
+			DepRuns:              rs.DepRuns.Clone(),
 		},
 		SubmissionScheduled: rs.SubmissionScheduled,
 	}

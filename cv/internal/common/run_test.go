@@ -177,6 +177,14 @@ func TestIDs(t *testing.T) {
 		So(ids.DifferenceSorted(MakeRunIDs("1", "3", "4")), ShouldResemble, MakeRunIDs("2", "5"))
 		So(ids.DifferenceSorted(MakeRunIDs("1", "2", "3", "4", "5")), ShouldBeEmpty)
 	})
+
+	Convey("Cloning IDs works", t, func() {
+		ids := MakeRunIDs("1", "2", "3", "5", "4")
+		clone := ids.Clone()
+		So(ids, ShouldEqual, clone)
+		ids[0] = "456"
+		So(ids, ShouldNotEqual, clone)
+	})
 }
 
 func assertSameSlice(a, b RunIDs) {

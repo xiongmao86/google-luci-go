@@ -334,6 +334,11 @@ func (ids RunIDs) Set() map[RunID]struct{} {
 	return r
 }
 
+// Clone returns a clone of the run IDs.
+func (ids RunIDs) Clone() RunIDs {
+	return append(RunIDs(nil), ids...)
+}
+
 // MakeRunIDs returns RunIDs from list of strings.
 func MakeRunIDs(ids ...string) RunIDs {
 	ret := make(RunIDs, len(ids))
