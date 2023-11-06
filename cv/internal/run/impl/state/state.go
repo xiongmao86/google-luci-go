@@ -45,6 +45,10 @@ type RunState struct {
 	// SubmissionScheduled is true if a submission will be attempted after state
 	// transition completes.
 	SubmissionScheduled bool
+
+	// PendingMsgPosted is set true when the current run already has a pending
+	// msg posted.
+	PendingMsgPosted bool
 }
 
 // ShallowCopy returns a shallow copy of this RunState.
