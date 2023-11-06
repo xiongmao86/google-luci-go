@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "880e9d02_e6794ced",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-06T17:44:55Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a bug. If a LongOp is removed, it implies that the op was completed. It\u0027s an expected behaviour. I believe that the original intent was to deduplicate the Op by checking the equality of the message within a long-op. For example, let\u0027s say\n- A long-op for post-start-message was completed successfully.\n- However, Start() didn\u0027t know if it was done already, so it enqueued another LongOp for the same message.\n- Then, the LongOp handler will skip itself by checking if a message with the same content has been posted recently.\n\nSo...this was expected, but the first bug (Gerrit appends metadata ...) just caused (2) not to work properly.\n\n--------------------------------\n\nJust to be clear, the reason for checking the existence of the **ongoing** LongOp (not **completed** long-op) is to cover a different case. It\u0027s to prevent duplicate long ops from being enqueued. Remind you that\n- Gerrit is not real time.\n- The deduplication logic depends on the existing messages posted.\n\nLet\u0027s say that there are two Long-Ops for pending-message enqueued.\n1) the first long-op will call SetReview() [1] to post a message.\n2) 1 sec after (1), the second long-op will examine the already posted messages to decide if the same message should be deduplicated.\n\nThere is no guarantee that (2) will find the message that (1) posted due to replication delay and CL cache. As the below code shows, it actually uses \"10 secs\" threshold to determine the freshness of the latest cached snapshot. If two ops are executed within 10 secs, the deduplication logic wouldn\u0027t work.\n\nEven if the second long op was executed 10 secs after the first op, there is a still chance that Gerrit returns stale data due to replication delay. This may not be a problem during normal operations. Let\u0027s say that\n- Gerrit has a short-term outage\n- SetReview() was not available for 10 mins.\n- Start() didn\u0027t check the existence of the same long-op, and enqueued another long-op.\n\n\nAs soon as Gerrit\u0027s outage ended, the enqueued long-ops may be processed fast, and the deduplication will unlikely work due to the cache duration and replication delay.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/util/gerrit.go;l\u003d131",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2113bd95_9dcce1f6",
@@ -18,6 +41,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8cd42c_c3573e33",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-06T17:44:55Z",
+      "side": 1,
+      "message": "There are two deduplication logic here.\n\n1) The LongOp handler skips SetReview(), if there is a recent message with the same content.\n2) Start() skips enqueueing a new LongOp for the message, if rs.PendingMsgPosted() is set, which is set by Start() itself.\n\n\u003e Now that this is decoupled from longop\u0027s side effects, this test should cover this case and this shouldn\u0027t require additional integration tests.\n\nSure, but the side effect of the long-op is (1). I agree that it\u0027s not necessary to have an integration test for (1) in start_test.go, I believe that start_test.go should have a test for (2), as (2) is solely done inside `Start()`.\n\nThe test doesn\u0027t verify the scenario for (2).\nCan you add unit tests, like below?\n```\nConvey(\"Start() sets PendingMsgPosted if the quota is ...\", ...)\nConvey(\"Start() do not enqueue a long op for pending message, if ...\", ...)\n```",
+      "parentUuid": "2113bd95_9dcce1f6",
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0b73b3_8db52d69",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-06T17:44:55Z",
+      "side": 1,
+      "message": "Can you also mention that this may not be set to True, and this is pending due to quota? (or, please rename the field, if there finds a good one)\n\nThe particular message will be posted if the Run was in pending due to quota, but all runs start with pending status, regardless of the quota status.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d6ca16d9_4f004743",
@@ -31,6 +95,24 @@
       "writtenOn": "2023-11-06T05:58:02Z",
       "side": 1,
       "message": "Is there any concerns with keeping this in the RunState instead of Run?",
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a1f5eb_37417941",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-06T17:44:55Z",
+      "side": 1,
+      "message": "\u003e Is there any concerns with keeping this in the RunState instead of Run?\n\n+@yiwzhang@google.com for confirm.\nRunState{}s are stored as Run{}. Thus, this field won\u0027t be saved in datastore.\nCan you add a unit test in start_test.go to verify the behaviour of Start() with `PendingMsgPosted`?",
+      "parentUuid": "d6ca16d9_4f004743",
       "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
