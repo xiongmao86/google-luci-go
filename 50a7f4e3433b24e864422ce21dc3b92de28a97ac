@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a321ee7e_a808d9be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-06T20:54:46Z",
+      "side": 1,
+      "message": "Yeah, I was just giving my analysis to explain that this is not a bug. I actually like and agree with the proposed new behaviour in this CL.\n\nIf my analysis sounds reasonable, please update the description. I think the below analysis can stay in the description, but it should be called not as a bug, but just what happened.\n```\n2. Longops are executed before start handler in run manager which\n   removes the pending msg entry from run.OngoingLongOps before start\n   handler is executed, leading to start handler making duplicate\n   enqueues.\n```",
+      "parentUuid": "cf66f596_1ea6673a",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2113bd95_9dcce1f6",
@@ -236,6 +260,30 @@
       "writtenOn": "2023-11-06T17:54:42Z",
       "side": 1,
       "message": "If you are going to define the new field in RunState, please update ShallowCopy() and DeepCopy() for the new field.",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 15
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "078baba0_d7ead7f4",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-06T20:54:46Z",
+      "side": 1,
+      "message": "Even if the field is added in Run{}, instead of RunState{}. Please update L114 top copy the new field value.\n\nNo change is necessary for ShallowCopy().",
+      "parentUuid": "edb6adf5_ceb9aa51",
       "range": {
         "startLine": 55,
         "startChar": 1,
