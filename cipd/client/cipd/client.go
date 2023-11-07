@@ -519,10 +519,11 @@ func (opts *ClientOptions) LoadFromEnv(ctx context.Context) error {
 
 // DefaultConfigFilePath is path to the config to load by default.
 func DefaultConfigFilePath() string {
+	basePath := "/etc"
 	if runtime.GOOS == "windows" {
-		return "C:\\chrome-infra\\cipd.cfg"
+		basePath = "C:"
 	}
-	return "/etc/chrome-infra/cipd.cfg"
+	return filepath.Join(basePath, "chrome-infra", "cipd.cfg")
 }
 
 // loadConfigFile reads and parses the configuration file.
