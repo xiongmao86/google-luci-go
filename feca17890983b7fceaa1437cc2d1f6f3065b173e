@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231c477c_cc0670f9",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-07T00:38:43Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/schedule_build.go;l\u003d1244;drc\u003dc5a55547beb5702b95c80d0ec24b65b7fa616688 is how we set OnPath for other CIPD packages and I think we should do the same here. Specifically we may also need `\u003cCipdClientDir\u003e/bin` here.",
+      "revId": "feca17890983b7fceaa1437cc2d1f6f3065b173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
