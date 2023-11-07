@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac886276_efc5cfc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-07T00:48:07Z",
+      "side": 1,
+      "message": "Good work!",
+      "revId": "5146b40a4479f2d0073f96a0c2d34a22a0344ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7e15a1_22b9fc61",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-07T00:48:07Z",
+      "side": 1,
+      "message": "I\u0027m leaning not to index this.\n```suggestion\n\tQuotaExhaustionMsgLongOpRequested bool `gae:\",noindex\"`\n}\n```\n\nIf you look at other fields, there are only 3 fields being indexed.\n- ID (the key)\n- Status\n- DepRuns\n\njfyi, the proto pointer fields, like `Options`, `Submission`, and others are stored as `Blob` in DS. i.e., no index\n\nI don\u0027t think we will ever need to search Runs by this field.\ne.g., search all runs that set this field to True.\n\nLet\u0027s skip indexing this. It will be easy to index it later, if we ever have the need.",
+      "range": {
+        "startLine": 144,
+        "startChar": 34,
+        "endLine": 145,
+        "endChar": 1
+      },
+      "revId": "5146b40a4479f2d0073f96a0c2d34a22a0344ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
