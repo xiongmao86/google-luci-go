@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783d7f88_20efa95e",
+        "filename": "bisection/server/updatetestrerun/update_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-07T06:51:33Z",
+      "side": 0,
+      "message": "Q: how proto.MatcherEqual works now?",
+      "revId": "4e541a0da42101abeac97a84eda0c4f3d29ae575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
