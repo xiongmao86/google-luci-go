@@ -16,6 +16,40 @@
       "message": "Sending for review already so this CL is ready to go when we need it.\n\nCR-1\u0027ing my own CL for now to remind myself not to submit it until later.",
       "revId": "7d574e798afa62dcb731f70af7bfd0089090d986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec77a96_fdc13eef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-07T06:34:29Z",
+      "side": 1,
+      "message": "LGTM, but obviously wait for the right time to release it.",
+      "revId": "7d574e798afa62dcb731f70af7bfd0089090d986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff104d7f_a1e38d45",
+        "filename": "analysis/proto/v1/projects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-07T06:34:29Z",
+      "side": 1,
+      "message": "optional super-nit: should reserved go at the top like the other message?",
+      "revId": "7d574e798afa62dcb731f70af7bfd0089090d986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
