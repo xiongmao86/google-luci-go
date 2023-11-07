@@ -16,6 +16,24 @@
       "message": "Q: how proto.MatcherEqual works now?",
       "revId": "4e541a0da42101abeac97a84eda0c4f3d29ae575",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1415def0_97fa5313",
+        "filename": "bisection/server/updatetestrerun/update_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-07T07:13:11Z",
+      "side": 0,
+      "message": "I don\u0027t really know. It was basically the same code as last time.\n\nBut I noticed there was differences in the test output. So it is possible that someone made change to MatcherEqual.",
+      "parentUuid": "783d7f88_20efa95e",
+      "revId": "4e541a0da42101abeac97a84eda0c4f3d29ae575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
