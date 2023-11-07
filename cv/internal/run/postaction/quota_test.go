@@ -231,3 +231,13 @@ func (qm *mockQM) RunQuotaAccountID(r *run.Run) *quotapb.AccountID {
 		ResourceType: "mock-runs",
 	}
 }
+
+func (qm *mockQM) CreditRunQuota(ctx context.Context, r *run.Run) (*quotapb.OpResult, error) {
+	return &quotapb.OpResult{
+		PreviousBalance: 0,
+		NewBalance:      1,
+		AccountStatus:   quotapb.OpResult_ALREADY_EXISTS,
+		Status:          quotapb.OpResult_SUCCESS,
+	}, nil
+
+}

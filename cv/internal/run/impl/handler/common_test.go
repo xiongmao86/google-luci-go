@@ -144,7 +144,6 @@ func TestEndRun(t *testing.T) {
 		So(rs.Status, ShouldEqual, run.Status_FAILED)
 		So(rs.EndTime, ShouldEqual, ct.Clock.Now())
 		So(datastore.RunInTransaction(ctx, se, nil), ShouldBeNil)
-		So(deps.qm.creditRunQuotaCalls, ShouldEqual, 1)
 
 		Convey("removeRunFromCLs", func() {
 			// fetch the updated CL entity.
@@ -559,12 +558,12 @@ type quotaManagerMock struct {
 	creditRunQuotaCalls int
 }
 
-func (qm *quotaManagerMock) DebitRunQuota(ctx context.Context, rs *state.RunState) (*quotapb.OpResult, error) {
+func (qm *quotaManagerMock) DebitRunQuota(ctx context.Context, r *run.Run) (*quotapb.OpResult, error) {
 	qm.debitRunQuotaCalls++
 	return qm.runQuotaOp, qm.runQuotaErr
 }
 
-func (qm *quotaManagerMock) CreditRunQuota(ctx context.Context, rs *state.RunState) (*quotapb.OpResult, error) {
+func (qm *quotaManagerMock) CreditRunQuota(ctx context.Context, r *run.Run) (*quotapb.OpResult, error) {
 	qm.creditRunQuotaCalls++
 	return qm.runQuotaOp, qm.runQuotaErr
 }
