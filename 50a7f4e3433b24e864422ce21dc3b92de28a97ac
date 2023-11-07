@@ -178,6 +178,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df073af_436a509a",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-07T00:17:48Z",
+      "side": 1,
+      "message": "Yes, there is already a test to verify (2): https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start_test.go;l\u003d203-210;drc\u003d6fe50a09a434df7a4aa1cf6e15f393fc8916715f\n\nThe test shouldn\u0027t be hardcoded to how the internal implementation of the start handler works but only check the side effect of the start handler. This test captures the case of skipping enqueueing when pending msg longop is already enqueued.",
+      "parentUuid": "1d8cd42c_c3573e33",
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "307b31e7_d130670d",
