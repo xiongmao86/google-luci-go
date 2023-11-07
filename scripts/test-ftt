@@ -1,0 +1,84 @@
+#!/bin/sh
+
+# Copyright 2023 The LUCI Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# sample usage and meaning
+#
+# ./test-fft -i   ~/cr     -p      9
+#               infra-dir      patchset-#
+
+die() { 1>&2 printf '%s\n' "$@"; exit 1; }
+
+d=
+patchset=
+
+usage='test-ftt [-h] [-i infra-dir] [-p patchset-number]
+
+This script produces the branch 'ftt-test-branch-149cb550-9322-46a2-a27d-06c05781102d'
+in the infra tree. This branch is temporary.
+
+This script produces the branch 'ftt-devel-branch-149cb550-9322-46a2-a27d-06c05781102d'
+in the LUCI tree. This branch can be modified and then re-uploaded.
+'
+
+while getopts ':hi:p:' opt; do
+  case "$opt" in
+    h) printf '%s' "$usage"; exit 0;;
+    i) d="$OPTARG";;
+    p) patchset="$OPTARG";;
+    :)
+       1>&2 printf '%s' "$usage"; exit 1;;
+    *)
+       1>&2 printf '%s' "$usage"; exit 1;;
+  esac
+done
+
+# This script owns the branch below in every git repo ever. This should be safe since
+# it contains a UUID.
+MY_INFRA_BRANCH='ftt-test-branch-149cb550-9322-46a2-a27d-06c05781102d'
+# We use the devel branch in the LUCI repo to make it easier to patch the commit series
+# and upload a new chain.
+MY_DEVEL_BRANCH='ftt-devel-branch-149cb550-9322-46a2-a27d-06c05781102d'
+
+# We actually do NOT want to do this. We want to pick up the user's weird .gitignore settings, among other things.
+# export GIT_CONFIG_GLOBAL=''
+# export GIT_CONFIG_SYSTEM=''
+
+1>/dev/null which realpath  || die 'missing dependency: realpath'
+1>/dev/null which git       || die 'missing dependency: git'
+1>/dev/null which mktemp    || die 'missing dependency: mktemp ... How is that possible?'
+
+test -n "$d" || die "no directory given"
+test -e "$d" || die "path \`$d' does not exist"
+test -d "$d" || die "path \`$d' is not directory"
+
+test -n "$patchset" || die 'no patchset given'
+
+d="$(realpath -- "$d")" || die "failed to get realpath to \`$1'"
+
+defd="$(mktemp -d)" || die 'failed to make defensive dir'
+cd -- "$defd" || die 'failed to cd to defensive dir'
+
+td="$(mktemp -d)" || die 'failed to make temporary directory'
+test -d "$d" || die 'temporary directory does not exist'
+
+test -f "$d"/.gclient    || die 'failed heuristic: no gclient file: is the file path correct?'
+
+# this is the LUCI directory, despite the fact that it looks like "lucid", which is totally a word.
+lucid="$d"/infra/go/src/go.chromium.org/luci
+
+test -f "$lucid"/AUTHORS || die "failed heuristic: derived directory \`$lucid' has no AUTHORS file"
+
+die 'not yet implemented'
