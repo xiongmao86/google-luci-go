@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72eae68_80a7fe6a",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-07T17:36:22Z",
+      "side": 1,
+      "message": "CL Deps",
+      "range": {
+        "startLine": 276,
+        "startChar": 66,
+        "endLine": 276,
+        "endChar": 69
+      },
+      "revId": "cc28d889292b253af5b8016a181ce1d1350464fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
