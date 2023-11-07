@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64454f03_6f5a4a9a",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-07T19:06:39Z",
+      "side": 1,
+      "message": "I made this change because I want to refactor the code a bit because there\u0027re too many concept involved in the code (i.e. submittable, approval, lgtm). I will create a follow up CL to make everything use term `submittable` because that\u0027s what LUCI CV operates on.",
+      "range": {
+        "startLine": 428,
+        "startChar": 22,
+        "endLine": 428,
+        "endChar": 37
+      },
+      "revId": "ca3c3187e1d316b7c5aa5782fca85e3d25e547af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
