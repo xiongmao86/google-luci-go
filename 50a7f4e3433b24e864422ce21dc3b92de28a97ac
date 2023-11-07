@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d8e62f_c1dd83f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-07T00:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d698c862_50c5f09b",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "880e9d02_e6794ced",
@@ -97,6 +121,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "31fa5e15_e8a0e787",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-07T00:13:49Z",
+      "side": 1,
+      "message": "I reworded the description to call them issues instead of bugs.",
+      "parentUuid": "a321ee7e_a808d9be",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2113bd95_9dcce1f6",
         "filename": "cv/internal/run/impl/handler/start.go",
         "patchSetId": 2
@@ -147,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2213f4_0f9e31eb",
+        "filename": "cv/internal/run/impl/longops/postgerritmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-07T00:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "307b31e7_d130670d",
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f0b73b3_8db52d69",
@@ -184,6 +250,30 @@
       "side": 1,
       "message": "+1. Also, based on the behavior in this CL, I think the field name should be something like `QuotaRejectMsgEnqueued` or `QuotaExhaustionMsgLongOpRequested` because I would expect posted to be LUCI CV really make the request to Gerrit.\n\nTo be more future proof, we could even create a Quota message to host all quota related fields. like `Submission` in the Run entity. But no rush to do it, I\u0027m fine start with a boolean.",
       "parentUuid": "9f0b73b3_8db52d69",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53705736_906ca64b",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-07T00:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f01172a_6ec2e165",
       "range": {
         "startLine": 49,
         "startChar": 1,
@@ -247,6 +337,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae31def_652c1b4e",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-07T00:13:49Z",
+      "side": 1,
+      "message": "Moved this to Run.",
+      "parentUuid": "79a4cd58_6c602cdb",
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edb6adf5_ceb9aa51",
@@ -284,6 +392,30 @@
       "side": 1,
       "message": "Even if the field is added in Run{}, instead of RunState{}. Please update L114 top copy the new field value.\n\nNo change is necessary for ShallowCopy().",
       "parentUuid": "edb6adf5_ceb9aa51",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 15
+      },
+      "revId": "50a7f4e3433b24e864422ce21dc3b92de28a97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1f9e16_5906e2d1",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-07T00:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "078baba0_d7ead7f4",
       "range": {
         "startLine": 55,
         "startChar": 1,
