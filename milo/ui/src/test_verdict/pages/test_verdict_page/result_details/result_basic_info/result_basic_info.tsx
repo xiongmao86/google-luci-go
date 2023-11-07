@@ -13,16 +13,33 @@
 // limitations under the License.
 
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { AccordionDetails, Typography } from '@mui/material';
 import Accordion from '@mui/material/Accordion';
+import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import Chip from '@mui/material/Chip';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Grid';
 import Link from '@mui/material/Link';
+import Typography from '@mui/material/Typography';
+import { Duration } from 'luxon';
 import { useState } from 'react';
 
-import { TestResult } from '@/common/services/resultdb';
+import { TestResult, parseTestResultName } from '@/common/services/resultdb';
+import {
+  displayCompactDuration,
+  parseProtoDuration,
+} from '@/common/tools/time_utils';
+
+interface ResultDurationProps {
+  duration: string;
+}
+
+function ResultDuration({ duration }: ResultDurationProps) {
+  const [durationString, _] = displayCompactDuration(
+    Duration.fromMillis(parseProtoDuration(duration)),
+  );
+  return <Chip label={durationString} />;
+}
 
 interface Props {
   result: TestResult;
@@ -30,7 +47,10 @@ interface Props {
 
 export function ResultBasicInfo({ result }: Props) {
   const [expanded, setExpanded] = useState(true);
-
+  const parsedResultName = parseTestResultName(result.name);
+  const matchSwarming = parsedResultName.invocationId.match(
+    /^task-(.+)-([0-9a-f]+)$/,
+  );
   return (
     <Accordion
       variant="outlined"
@@ -58,20 +78,27 @@ export function ResultBasicInfo({ result }: Props) {
       <AccordionDetails>
         <Grid container rowGap={2}>
           <Grid item container columnGap={1} alignItems="center">
-            {result.duration && (
+            {result.duration && <ResultDuration duration={result.duration} />}
+            {matchSwarming && (
               <>
-                <Chip label={result.duration} />
                 <Divider orientation="vertical" />
+                Swarming Task:
+                <Link
+                  href={`https://${matchSwarming[1]}/task?id=${matchSwarming[2]}`}
+                  target="_blank"
+                >
+                  {result.name}
+                </Link>
               </>
             )}
-            {/** TODO(b/308716449): Display swarming task when available. */}
-            Swarming Task:
-            <Link href="#">626a273fe4f74c11</Link>
           </Grid>
           {result.failureReason && (
             <Grid item container columnGap={1} alignItems="center">
               <Grid item>
-                Failure reason (<Link href="#">similar failures</Link>):
+                Failure reason (
+                {/** TODO: b/309560827 add similar failures url. */}
+                <Link href="#">similar failures</Link>
+                ):
               </Grid>
               <Grid
                 className="failure-bg"
