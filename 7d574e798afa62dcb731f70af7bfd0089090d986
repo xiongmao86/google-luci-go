@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d209b700_b1fa1449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-07T06:30:23Z",
+      "side": 1,
+      "message": "Sending for review already so this CL is ready to go when we need it.\n\nCR-1\u0027ing my own CL for now to remind myself not to submit it until later.",
+      "revId": "7d574e798afa62dcb731f70af7bfd0089090d986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
