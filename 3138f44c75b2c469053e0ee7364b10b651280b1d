@@ -39,6 +39,30 @@
       },
       "revId": "3138f44c75b2c469053e0ee7364b10b651280b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b809981e_3b17674b",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-07T19:42:05Z",
+      "side": 1,
+      "message": "hmm. Note that, this is the message that will be append to string \"CV cannot start a Run because this CL is \". Meaning that with this change, the message posted on Gerrit will be \"CV cannot start a Run because this CL is unsatisfied requirements `Code-Review`\". I feel like the existing message reads better \"CV cannot start a Run because this CL is not satisfying the `Code-Review` submit requirement.\"",
+      "parentUuid": "94ca2cf0_51a74ade",
+      "range": {
+        "startLine": 434,
+        "startChar": 167,
+        "endLine": 434,
+        "endChar": 185
+      },
+      "revId": "3138f44c75b2c469053e0ee7364b10b651280b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
