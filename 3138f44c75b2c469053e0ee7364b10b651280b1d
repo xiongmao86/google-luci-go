@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "3138f44c75b2c469053e0ee7364b10b651280b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ca2cf0_51a74ade",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-07T19:15:11Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tmsg \u003d fmt.Sprintf(\"unsatisfied requirements %s. Please hover over the corresponding requirements to check the conditions.\", join(unsatisfied))\n```",
+      "range": {
+        "startLine": 434,
+        "startChar": 167,
+        "endLine": 434,
+        "endChar": 185
+      },
+      "revId": "3138f44c75b2c469053e0ee7364b10b651280b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
