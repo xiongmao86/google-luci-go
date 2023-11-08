@@ -146,3 +146,7 @@ export function getCodeSourceUrl(testLocation: TestLocation, branch = 'HEAD') {
     (testLocation.line ? '#' + testLocation.line : '')
   );
 }
+
+export function getSwarmingUrl(swarmingHost: string, taskId: string): string {
+  return `https://${swarmingHost}/task?id=${taskId}`;
+}
