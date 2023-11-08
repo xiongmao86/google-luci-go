@@ -69,6 +69,24 @@
       "parentUuid": "d02521e6_8964d2a2",
       "revId": "441c948b4a9e726610d2c4297a130bbe80e20c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92776b7_9c40e076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-08T19:29:55Z",
+      "side": 1,
+      "message": "I confirmed that all task_templates in pools.cfg files have VPYTHON_VIRTUALENV_ROOT. So we could conclude that this change is safe without cross-referencing the pools used by builders.",
+      "parentUuid": "04bb898c_a897ac7f",
+      "revId": "441c948b4a9e726610d2c4297a130bbe80e20c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
