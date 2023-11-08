@@ -33,6 +33,24 @@
       "message": "Can you confirm somehow this is safe to do? I think the simplest approach would be to look at all pools.cfg and collect the list of pool with task templates (there are maybe 10 of them) and then cross-reference it with all cr-buildbucket.cfg configs to confirm no builder is using them (https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/cfggrab/;l\u003d1?q\u003dcfggrab\u0026ss\u003dchromium may help if it still works).",
       "revId": "441c948b4a9e726610d2c4297a130bbe80e20c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02521e6_8964d2a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-08T19:13:11Z",
+      "side": 1,
+      "message": "If there are builders using pools with task_template, wouldn\u0027t they also fail with the same error as b/309660382? Or there may be other ways for those builder to bypass the env prefix conflict check in swarming?",
+      "parentUuid": "7fa65a23_65a0290a",
+      "revId": "441c948b4a9e726610d2c4297a130bbe80e20c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
