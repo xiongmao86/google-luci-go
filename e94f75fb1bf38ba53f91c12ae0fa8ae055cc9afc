@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d583948_5fdc260b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-08T17:51:51Z",
+      "side": 1,
+      "message": "Do you have a suggestion for who else could take a look? Perhaps Robbie?\n\nI tried asking in the LUCI users chat room and got no response: https://chat.google.com/room/AAAAXGgrwSo/NLr8VhVJ7e0",
+      "parentUuid": "75d3ca9a_76ab674b",
+      "revId": "e94f75fb1bf38ba53f91c12ae0fa8ae055cc9afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97ce86bf_e1187202",
         "filename": "common/bq/eventupload.go",
         "patchSetId": 6
