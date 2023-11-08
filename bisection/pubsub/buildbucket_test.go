@@ -27,6 +27,8 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/bisection/compilefailuredetection"
+	"go.chromium.org/luci/bisection/internal/config"
+	configpb "go.chromium.org/luci/bisection/proto/config"
 	taskpb "go.chromium.org/luci/bisection/task/proto"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -38,6 +40,13 @@ import (
 func TestBuildBucketPubsub(t *testing.T) {
 	t.Parallel()
 	c := memory.Use(context.Background())
+	// Setup config.
+	projectCfg := config.CreatePlaceholderProjectConfig()
+	cfg := map[string]*configpb.ProjectConfig{"chromium": projectCfg}
+	err := config.SetTestProjectConfig(c, cfg)
+	if err != nil {
+		panic(err)
+	}
 
 	Convey("Buildbucket Pubsub Handler", t, func() {
 		c, scheduler := tq.TestingContext(c, nil)
@@ -62,6 +71,23 @@ func TestBuildBucketPubsub(t *testing.T) {
 		}
 		expected := proto.Clone(task).(*taskpb.FailedBuildIngestionTask)
 		So(scheduler.Tasks().Payloads()[0], ShouldResembleProto, expected)
+	})
+
+	Convey("Unsupported project", t, func() {
+		c, _ := tsmon.WithDummyInMemory(c)
+		buildPubsub := &buildbucketpb.BuildsV2PubSub{
+			Build: &buildbucketpb.Build{
+				Builder: &buildbucketpb.BuilderID{
+					Project: "chrome",
+					Bucket:  "ci",
+				},
+				Status: buildbucketpb.Status_FAILURE,
+			},
+		}
+		r := &http.Request{Body: makeBBReq(buildPubsub)}
+		err := buildbucketPubSubHandlerImpl(c, r)
+		So(err, ShouldBeNil)
+		So(bbCounter.Get(c, "chrome", "unsupported"), ShouldEqual, 1)
 	})
 
 	Convey("Rerun metrics captured", t, func() {
