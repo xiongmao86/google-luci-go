@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16c4a17_6c3d7332",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-08T05:17:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e81a9a_31856074",
+      "range": {
+        "startLine": 150,
+        "startChar": 16,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "5730bbb5593b64b6538c178a30e8bd4f0620ad44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "675fb6a1_3b8903d0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-08T04:25:48Z",
       "side": 1,
       "message": "maybe return an object instead?\n\n```\ninterface SwarmingTaskRef {\n  readonly hostname: string;\n  readonly taskId: string;\n}\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "5730bbb5593b64b6538c178a30e8bd4f0620ad44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045ace8f_3ce21c91",
+        "filename": "milo/ui/src/common/tools/utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-08T05:17:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "675fb6a1_3b8903d0",
       "range": {
         "startLine": 49,
         "startChar": 23,
