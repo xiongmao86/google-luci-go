@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8c8bb1_33bd1a2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-08T05:24:37Z",
+      "side": 1,
+      "message": "Interesting; I actually noticed that the CL changed the beaviour, such that it wouldn\u0027t mark a submitted CL as approved. However, I questioned myself \"why would CV call `acls.CheckRunCreate()` for a CL that has been submitted already\", and thought that it\u0027s ok.\n\nThanks for catching this. I am also curious how you caught this.",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "f9ff7121dd769d885ac2533247adfe0e20c9e8c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f2cf355f_ddace814",
