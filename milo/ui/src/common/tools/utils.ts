@@ -41,3 +41,27 @@ export function genFeedbackUrl(errMsg?: string, stacktrace?: string) {
 export function extractProject(projectOrRealm: string): string {
   return projectOrRealm.split(':', 2)[0];
 }
+
+interface SwarmingTaskDetails {
+  swarmingHost: string;
+  taskID: string;
+}
+
+/**
+ * Check whether an invocation ID has swarming task details.
+ *
+ * @param invocationId The invocation to check if it has a swarming task.
+ * @returns The string matching result.
+ */
+export function checkMatchSwarming(
+  invocationId: string,
+): SwarmingTaskDetails | null {
+  const matchSwarming = invocationId.match(/^task-(.+)-([0-9a-f]+)$/);
+  if (matchSwarming) {
+    return {
+      swarmingHost: matchSwarming[1],
+      taskID: matchSwarming[2],
+    };
+  }
+  return null;
+}
