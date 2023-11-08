@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803edf73_819e8509",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T00:27:25Z",
+      "side": 1,
+      "message": "maybe dedupe this with https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/ui/src/common/components/result_entry/result_entry.ts;l\u003d413?q\u003dthis.parentInvId.match\n\nand extract the code to a function like `swarmingTaskFromInvocation`",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda47cdb_1569a216",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T00:27:25Z",
+      "side": 1,
+      "message": "Can we use @/common/components/duration_badge ?\nIt also comes with a tooltip that shows the detailed duration and uses a lit implementation (feel free to change it to react, but that\u0027s probably not necessary for this CL).",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 47
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d627ef_a79777f2",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T00:27:25Z",
+      "side": 1,
+      "message": "likewise, maybe dedupe this with the \u003cmilo-result-entry /\u003e and extract the link construction to a shared function.",
+      "range": {
+        "startLine": 87,
+        "startChar": 24,
+        "endLine": 87,
+        "endChar": 81
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85585597_0b12711d",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T00:27:25Z",
+      "side": 1,
+      "message": "```suggestion\n                  target\u003d\"_blank\"\n                  rel\u003d\"noreferrer\"\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 18,
+        "endLine": 88,
+        "endChar": 33
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d4ccee_6c5a7d3a",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T00:27:25Z",
+      "side": 1,
+      "message": "Q: is it desirable to use a grid container for the failure reason section?\nIn my mind, grid is for creating responsible layout that can adapt to screen/container size changes by changing the number of items being fit in a given row. But do want that feature here? Don\u0027t we always want the \"Failure Reason\" string to be placed like a heading of the \"primaryErrorMessage\" content?",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e643c3_89263c9e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T00:27:25Z",
+      "side": 1,
+      "message": "```suggestion\n                {/** TODO(b/309560827): add similar failures url. */}\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 38
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
