@@ -122,6 +122,24 @@
       "parentUuid": "defe7a6f_83fe334b",
       "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "821f9d6b_2bf917b6",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-08T20:19:46Z",
+      "side": 1,
+      "message": "Discussed with ddoman@ offline and proposed a new model. The idea is still the same, we will have only 1 Tryjob message containing all retries but making it more readable and intuitive. PTAL.\n\nAlso, I\u0027ve refined the tryjob status to have a single status type instead of two in the current implementation.",
+      "parentUuid": "cae41faf_60ca433c",
+      "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
