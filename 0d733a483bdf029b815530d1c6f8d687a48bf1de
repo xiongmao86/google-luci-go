@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15590ea6_974e3f58",
+        "filename": "bisection/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-08T02:14:50Z",
+      "side": 1,
+      "message": "Should use BuildConfig here as well?",
+      "revId": "0d733a483bdf029b815530d1c6f8d687a48bf1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
