@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f891dfcb_a4c1e507",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-08T05:27:28Z",
+      "side": 1,
+      "message": "\u003e However, I questioned myself \"why would CV call acls.CheckRunCreate() for a CL that has been submitted already\", and thought that it\u0027s ok.\n\nyeah, that\u0027s also what I thought at that time so I made this behavior change with the assumption that it should never be called if a CL is submitted. But I\u0027m wrong. I noticed it because I received a notification for [this error reporting](https://pantheon.corp.google.com/errors/detail/CN7hxonB7rmDVA;time\u003dP30D?project\u003dluci-change-verifier\u0026utm_source\u003derror-reporting-notification\u0026utm_medium\u003demail\u0026utm_content\u003dnew-error\u0026e\u003d-13802955\u0026mods\u003dcomponent_inspector).",
+      "parentUuid": "3a8c8bb1_33bd1a2d",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "f9ff7121dd769d885ac2533247adfe0e20c9e8c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f2cf355f_ddace814",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
