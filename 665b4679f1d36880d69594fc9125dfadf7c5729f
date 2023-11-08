@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "259d61e0_9e09da55",
+        "filename": "milo/ui/src/app/components/release_notes/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T01:20:15Z",
+      "side": 1,
+      "message": "\"notes\" was omitted because the version should be about the release not the notes.\nAnd also because its lengthy.\nOne can argue that \"release-notes-version\" is more accurate since the version is attached to the release note directly, it\u0027s not quite the same as the actual release version (appengine version).\nEither way, it\u0027s probably not a big deal.",
+      "parentUuid": "a87a63bc_3b83b7d4",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 41
+      },
+      "revId": "665b4679f1d36880d69594fc9125dfadf7c5729f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2682b98c_98456cf7",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-11-08T01:10:30Z",
       "side": 1,
       "message": "Nits: as this file is in the release_notes folder, perhaps naming it as \"provider\" is sufficient?\n\nSame for other files?",
+      "revId": "665b4679f1d36880d69594fc9125dfadf7c5729f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39aa0e9_1a2cd3a4",
+        "filename": "milo/ui/src/app/components/release_notes/release_notes_provider.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T01:20:15Z",
+      "side": 1,
+      "message": "We usually keep the full name of the component in the filename (unless its too long). This makes it easier when searching/identifying  the file in an IDE.",
+      "parentUuid": "2682b98c_98456cf7",
       "revId": "665b4679f1d36880d69594fc9125dfadf7c5729f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
