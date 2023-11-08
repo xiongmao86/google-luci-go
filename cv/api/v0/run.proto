@@ -145,7 +145,14 @@ message Run {
   // It may also contain tryjobs that are no longer required.
   // TODO(yiwzhang): Re-evalute whether the statement above is true after
   // tryjobs are handled by LUCI CV instead of CQDaemon.
-  repeated Tryjob tryjobs = 11;
+  repeated Tryjob tryjobs = 11 [deprecated=true];
+
+  // TryjobInvocations record all attempts to invoke a tryjob defined in config.
+  //
+  // Note that this data is a snapshot at the time run has ended. Therefore,
+  // the attempt may not have ended yet. If you need fresh data, query the
+  // corresponding backend system using the returned ID.
+  repeated TryjobInvocation tryjob_invocations = 14;
 
   // Submission represents the state of a Run Submission.
   message Submission {
