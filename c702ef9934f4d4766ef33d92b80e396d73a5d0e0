@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb955fa_a857a5f9",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-08T02:09:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803edf73_819e8509",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bda47cdb_1569a216",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-08T00:27:25Z",
       "side": 1,
       "message": "Can we use @/common/components/duration_badge ?\nIt also comes with a tooltip that shows the detailed duration and uses a lit implementation (feel free to change it to react, but that\u0027s probably not necessary for this CL).",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 47
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8421065c_82167275",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-08T02:09:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bda47cdb_1569a216",
       "range": {
         "startLine": 81,
         "startChar": 33,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a87f168_59796fd1",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-08T02:09:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9d627ef_a79777f2",
+      "range": {
+        "startLine": 87,
+        "startChar": 24,
+        "endLine": 87,
+        "endChar": 81
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85585597_0b12711d",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-08T00:27:25Z",
       "side": 1,
       "message": "```suggestion\n                  target\u003d\"_blank\"\n                  rel\u003d\"noreferrer\"\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 18,
+        "endLine": 88,
+        "endChar": 33
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0803f6_71fa4a13",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-08T02:09:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85585597_0b12711d",
       "range": {
         "startLine": 88,
         "startChar": 18,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec4844c2_68c15746",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-08T02:09:27Z",
+      "side": 1,
+      "message": "I prefer using Grids and floats to organize my content, it gives me a lot more flexibility to adapt new layouts and reorganise my content. It also allows me to have rows that are not following the same setup as the other rows with ease.",
+      "parentUuid": "b8d4ccee_6c5a7d3a",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4e643c3_89263c9e",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
         "patchSetId": 2
@@ -129,6 +249,30 @@
       "writtenOn": "2023-11-08T00:27:25Z",
       "side": 1,
       "message": "```suggestion\n                {/** TODO(b/309560827): add similar failures url. */}\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 38
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c0ae6f_c625c938",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-08T02:09:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e643c3_89263c9e",
       "range": {
         "startLine": 99,
         "startChar": 21,
