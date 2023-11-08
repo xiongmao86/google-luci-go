@@ -16,6 +16,24 @@
       "message": "What about put an extra layer (eg. buildConfig) on top of this. We can put other build-related config here (I can\u0027t think of any example at the moment). \n```\nmessage BuildConfig {\n Builder builder \u003d 1\n}\n```\nWDYT?",
       "revId": "c66600aee4cb899110786f3c2cca618e80dda691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00100aa_34f86b2a",
+        "filename": "bisection/proto/config/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-08T02:13:13Z",
+      "side": 1,
+      "message": "I think perhaps we can use this to capture how we run rerun build. Some extra information like priority of test swarming task can perhaps go into this too.",
+      "parentUuid": "6affccb5_d2b67517",
+      "revId": "c66600aee4cb899110786f3c2cca618e80dda691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
