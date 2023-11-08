@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f75ef9_385de96e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-08T03:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df293a46_4d5da0f1",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bda47cdb_1569a216",
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "Note that I was commenting on the grid container for the heading and content for failure reason, not the grid container for all items in result basic info.\n\nIn any case, this was more a question than a suggestion. And it\u0027s probably not a big deal either way. So feel free to keep the current pattern.",
       "parentUuid": "ec4844c2_68c15746",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "c702ef9934f4d4766ef33d92b80e396d73a5d0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e128a215_addb476d",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-08T03:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9926eadf_cb6d3e22",
       "range": {
         "startLine": 96,
         "startChar": 23,
