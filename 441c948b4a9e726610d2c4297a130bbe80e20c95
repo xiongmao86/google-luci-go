@@ -51,6 +51,24 @@
       "parentUuid": "7fa65a23_65a0290a",
       "revId": "441c948b4a9e726610d2c4297a130bbe80e20c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bb898c_a897ac7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-08T19:21:22Z",
+      "side": 1,
+      "message": "This depends on if there\u0027s a conflict. It is theoretically possible the pool template to \"augment\" buildbucket template without conflicts. If all existing pools in pools.cfg use VPYTHON_VIRTUALENV_ROOT (likely), then yeah, this CL is safe (all these pools will conflict with BB tasks). Still need to confirm this though.",
+      "parentUuid": "d02521e6_8964d2a2",
+      "revId": "441c948b4a9e726610d2c4297a130bbe80e20c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
