@@ -30,8 +30,10 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/bisection/internal/buildbucket"
+	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/gitiles"
 	"go.chromium.org/luci/bisection/model"
+	configpb "go.chromium.org/luci/bisection/proto/config"
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/util/testutil"
 )
@@ -40,6 +42,15 @@ func TestVerifySuspect(t *testing.T) {
 	t.Parallel()
 	c := memory.Use(context.Background())
 	testutil.UpdateIndices(c)
+
+	// Setup config.
+	projectCfg := config.CreatePlaceholderProjectConfig()
+	cfg := map[string]*configpb.ProjectConfig{"chromium": projectCfg}
+	err := config.SetTestProjectConfig(c, cfg)
+	if err != nil {
+		panic(err)
+	}
+
 	cl := testclock.New(testclock.TestTimeUTC)
 	c = clock.Set(c, cl)
 

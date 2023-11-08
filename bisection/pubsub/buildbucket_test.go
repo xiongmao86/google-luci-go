@@ -27,6 +27,8 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/bisection/compilefailuredetection"
+	"go.chromium.org/luci/bisection/internal/config"
+	configpb "go.chromium.org/luci/bisection/proto/config"
 	taskpb "go.chromium.org/luci/bisection/task/proto"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -38,6 +40,13 @@ import (
 func TestBuildBucketPubsub(t *testing.T) {
 	t.Parallel()
 	c := memory.Use(context.Background())
+	// Setup config.
+	projectCfg := config.CreatePlaceholderProjectConfig()
+	cfg := map[string]*configpb.ProjectConfig{"chromium": projectCfg}
+	err := config.SetTestProjectConfig(c, cfg)
+	if err != nil {
+		panic(err)
+	}
 
 	Convey("Buildbucket Pubsub Handler", t, func() {
 		c, scheduler := tq.TestingContext(c, nil)
