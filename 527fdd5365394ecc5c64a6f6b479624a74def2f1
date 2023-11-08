@@ -104,6 +104,24 @@
       "parentUuid": "bc25e32e_e6dde29e",
       "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae41faf_60ca433c",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-08T18:11:21Z",
+      "side": 1,
+      "message": "The approach that the current patchset proposes looks good to me. However, one thing I am afraid is that RetriesInfo{} may end up having a nearly full set of `Tryjob{} fields`.\n\nFor example, `Tryjob{}` has `reuse`. If each attempt may have a different value for the field, and we may want to add the info into `RetriesInfo{}`. Maybe, a field in `Run{}` may be a better approach.\n\n```\nRun {\n  repeated Tryjob tryjobs \u003d 123;  // deprecated\n  \n  message TryjobAttempts {\n      Buildbucket.Builder name \u003d 1; // like chromium/try/mac-rel\n      // ordered by the completion time.\n      // The last element is always the final attempt.\n      repeated Tryjob attempts \u003d 2;\n  }\n  repeated TryjobAttempts tryjob_attempts \u003d 456;\n}\n```\n\n(there must be better message/field names. 😄)",
+      "parentUuid": "defe7a6f_83fe334b",
+      "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
