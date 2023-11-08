@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd80529e_2e4b7146",
+        "filename": "milo/ui/src/common/tools/utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T05:37:50Z",
+      "side": 1,
+      "message": "it\u0027s a bit odd to call this \"Details\" when it is only an identifier.\nMaybe `GlobalSwarmingTaskId` since it combines the task ID and a host (i.e. the namespace that the task ID exists in).",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "6a62dcfd7044f19788f58fe742ed5b89e919234c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385372ed_d36ff4f9",
+        "filename": "milo/ui/src/common/tools/utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T05:37:50Z",
+      "side": 1,
+      "message": "nit: add `readonly`. knowing the fields are immutable makes tracing code a lot easier. I wish its the default in TypeScript.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "6a62dcfd7044f19788f58fe742ed5b89e919234c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28439f7b_cb659983",
+        "filename": "milo/ui/src/common/tools/utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T05:37:50Z",
+      "side": 1,
+      "message": "I think in JS/TS, it\u0027s more typical to use `Id`.\ngo/tsjs-style?expand-zippies\u003dtrue#descriptive-names",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "6a62dcfd7044f19788f58fe742ed5b89e919234c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac22123_9bfeb799",
+        "filename": "milo/ui/src/common/tools/utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-08T05:37:50Z",
+      "side": 1,
+      "message": "maybe `parseSwarmingTaskFromInvId`?\nAnd the function description is outdated.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "6a62dcfd7044f19788f58fe742ed5b89e919234c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
