@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23087cb_538ba029",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-08T20:27:23Z",
+      "side": 1,
+      "message": "13?",
+      "range": {
+        "startLine": 155,
+        "startChar": 49,
+        "endLine": 155,
+        "endChar": 51
+      },
+      "revId": "d83b2fb8a175e65aa764b96de308803e99ba7b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804bf8c6_a3ea460e",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-08T20:27:23Z",
+      "side": 1,
+      "message": "I wonder if you remove these message and enum, in next CLs.\n- Tryjob.Result{}\n- Tryjob.Status{}",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "d83b2fb8a175e65aa764b96de308803e99ba7b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
