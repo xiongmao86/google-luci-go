@@ -276,15 +276,15 @@ func (h *Handler) OnCLsUpdated(ctx context.Context, s *State, clEVersions map[in
 }
 
 // OnPurgesCompleted updates state as a result of completed purge operations.
-func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prjpb.PurgeCompleted) (_ *State, __ SideEffect, err error) {
+func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prjpb.PurgeCompleted) (_ *State, __ SideEffect, preservedEventIndexes []int, err error) {
 	s.ensureNotYetCloned()
 
 	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/prjmanager/impl/state/OnPurgesCompleted")
 	defer func() { tracing.End(span, err) }()
 
-	opIDs := stringset.New(len(events))
-	for _, e := range events {
-		opIDs.Add(e.GetOperationId())
+	opIDs := make(map[string]int, len(events))
+	for i, e := range events {
+		opIDs[e.GetOperationId()] = i
 	}
 	// Give 1 minute grace before expiring purging tasks. This doesn't change
 	// correctness, but decreases probability of starting another purge before
@@ -293,26 +293,30 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 
 	deleted := map[int64]struct{}{}
 	out, mutated := s.PB.COWPurgingCLs(func(p *prjpb.PurgingCL) *prjpb.PurgingCL {
-		if opIDs.Has(p.GetOperationId()) {
-			deleted[p.GetClid()] = struct{}{}
-			return nil // delete
-		}
 		if p.GetDeadline().AsTime().Before(expireCutOff) {
 			logging.Debugf(ctx, "PurgingCL %d %q expired", p.GetClid(), p.GetOperationId())
 			deleted[p.GetClid()] = struct{}{}
 			return nil // delete
 		}
+		if evIndex, exist := opIDs[p.GetOperationId()]; exist {
+			if isPurgeStale(s, p) {
+				preservedEventIndexes = append(preservedEventIndexes, evIndex)
+			} else {
+				deleted[p.GetClid()] = struct{}{}
+				return nil // delete
+			}
+		}
 		return p // keep as is
 	}, nil)
 	if !mutated {
-		return s, nil, nil
+		return s, nil, preservedEventIndexes, nil
 	}
 	s = s.cloneShallow()
 	s.PB.PurgingCls = out
 
 	// Must mark affected components for re-evaluation.
 	if s.PB.GetRepartitionRequired() {
-		return s, nil, nil
+		return s, nil, preservedEventIndexes, nil
 	}
 	cs, mutatedComponents := s.PB.COWComponents(func(c *prjpb.Component) *prjpb.Component {
 		if c.GetTriageRequired() {
@@ -330,7 +334,7 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 	if mutatedComponents {
 		s.PB.Components = cs
 	}
-	return s, nil, nil
+	return s, nil, preservedEventIndexes, nil
 }
 
 // ExecDeferred performs previously postponed actions, notably creating Runs.
@@ -558,6 +562,58 @@ func isVoteFresh(s *State, op *prjpb.TriggeringCLDeps, clids []int64) bool {
 	// the component triager will reschedule TriggeringCLTask for the dep with
 	// a manual vote override.
 	return true
+}
+
+func isPurgeStale(s *State, op *prjpb.PurgingCL) bool {
+	pcl := s.PB.GetPCL(op.GetClid())
+	cqTrigger := op.GetTriggers().GetCqVoteTrigger()
+	nptTrigger := op.GetTriggers().GetNewPatchsetRunTrigger()
+	cqTime := cqTrigger.GetTime().AsTime()
+	nptTime := nptTrigger.GetTime().AsTime()
+
+	if op.GetAllActiveTriggers() {
+		cqTrigger = pcl.GetTriggers().GetCqVoteTrigger()
+		nptTrigger = pcl.GetTriggers().GetNewPatchsetRunTrigger()
+		opCreateTime := op.GetDeadline().AsTime().Add(-maxPurgingCLDuration)
+		cqTime = opCreateTime
+		nptTime = opCreateTime
+	}
+	return (hasTrigger(pcl, run.Mode(cqTrigger.GetMode()), cqTime) ||
+		hasTrigger(pcl, run.Mode(nptTrigger.GetMode()), nptTime))
+}
+
+// hasTrigger returns true if a given PCL has a trigger matching the given Mode
+// and younger or equals to the given time.
+func hasTrigger(pcl *prjpb.PCL, mode run.Mode, cutoff time.Time) bool {
+	if cutoff.IsZero() {
+		return false
+	}
+	switch mode {
+	case "":
+		return false
+	case run.NewPatchsetRun:
+		switch vt := pcl.GetTriggers().GetNewPatchsetRunTrigger().GetTime().AsTime(); {
+		case vt.IsZero():
+			return false
+		case vt.After(cutoff):
+			return false
+		}
+		return true
+
+	case run.DryRun, run.FullRun, run.QuickDryRun:
+		switch tr := pcl.GetTriggers().GetCqVoteTrigger(); {
+		case run.Mode(tr.GetMode()) != mode:
+			return false
+		case tr.GetTime().AsTime().IsZero():
+			// if the mode is set, the time must not be zero, but just for sake.
+			return false
+		case tr.GetTime().AsTime().After(cutoff):
+			return false
+		}
+		return true
+	default:
+		panic(fmt.Errorf("hasTrigger: unknown Mode %s", mode))
+	}
 }
 
 // purgeFailedTriggeringCLDeps schedules PurgingCLTasks for
