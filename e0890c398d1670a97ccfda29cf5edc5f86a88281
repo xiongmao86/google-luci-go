@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a237f6e9_87732921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-09T19:56:09Z",
+      "side": 1,
+      "message": "+1 for enum in `BackendSetting` and also have a separate service proto as Eric suggested.",
+      "parentUuid": "8d42b325_67af0051",
+      "revId": "e0890c398d1670a97ccfda29cf5edc5f86a88281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52d2ae85_df2d9590",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-11-09T14:34:36Z",
       "side": 1,
       "message": "It does seem a little strange that anything but a full implementation of the API would be acceptable.  I think it might make more sense to define a different service which has a single RunTask rpc which does not include task information in the response.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "e0890c398d1670a97ccfda29cf5edc5f86a88281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1fc5be5_5321fcb5",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-09T19:56:09Z",
+      "side": 1,
+      "message": "SG. we can define two separate TaskBackend service protos so clients won\u0027t be confused.",
+      "parentUuid": "52d2ae85_df2d9590",
       "range": {
         "startLine": 23,
         "startChar": 0,
