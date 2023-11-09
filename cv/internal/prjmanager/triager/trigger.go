@@ -101,8 +101,8 @@ func computeSortedCLIDs(clinfos map[int64]*clInfo) []int64 {
 	return clids
 }
 
-// canScheduleTriggerCLDeps returns whether triager can schedule a new TriggeringCLDeps
-// for a given CL.
+// canScheduleTriggerCLDeps returns whether triager can schedule
+// a new TriggeringCLDeps for a given CL.
 //
 // Panic if the ci has no needToTrigger
 func canScheduleTriggerCLDeps(ctx context.Context, clid int64, cls map[int64]*clInfo) bool {
