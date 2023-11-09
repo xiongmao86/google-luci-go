@@ -51,7 +51,6 @@ func Triage(ctx context.Context, c *prjpb.Component, s itriager.PMState) (itriag
 		res.NewValue.DecisionTime = nil
 		return res, nil
 	}
-
 	next := earliest(nextPurge, nextRun)
 	if c.GetTriageRequired() || !isSameTime(next, c.GetDecisionTime()) {
 		res.NewValue = c.CloneShallow()

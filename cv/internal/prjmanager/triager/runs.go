@@ -49,7 +49,7 @@ import (
 // matches the existing finalized Run.
 func stageNewRuns(ctx context.Context, c *prjpb.Component, cls map[int64]*clInfo, pm pmState) ([]*runcreator.Creator, time.Time, error) {
 	var next time.Time
-	var out []*runcreator.Creator
+	var candidates []*runcreator.Creator
 
 	rs := runStage{
 		pm:         pm,
@@ -57,6 +57,14 @@ func stageNewRuns(ctx context.Context, c *prjpb.Component, cls map[int64]*clInfo
 		cls:        cls,
 		visitedCLs: make(map[int64]struct{}, len(cls)),
 	}
+	var sb strings.Builder
+	fmt.Fprintf(&sb, "\n======================\n")
+	for clid, clinfo := range cls {
+		fmt.Fprintf(&sb, "\tCLID: %d CQReady(%t) PurgingCL(%v) TriggeringCL(%v)\n", clid,
+			clinfo.cqReady, clinfo.purgingCL, clinfo.triggeringCLDeps)
+		fmt.Fprintf(&sb, "\tINFO: runIndexes(%v)\n\n", clinfo.runIndexes)
+	}
+	logging.Errorf(ctx, sb.String())
 	// For determinism, iterate in fixed order:
 	for _, clid := range c.GetClids() {
 		info := cls[clid]
@@ -64,12 +72,23 @@ func stageNewRuns(ctx context.Context, c *prjpb.Component, cls map[int64]*clInfo
 		case err != nil:
 			return nil, time.Time{}, err
 		case len(rcs) != 0:
-			out = append(out, rcs...)
+			candidates = append(candidates, rcs...)
 		default:
 			next = earliest(next, nt)
 		}
 	}
-	return out, next, nil
+
+	if len(candidates) == 0 {
+		return nil, next, nil
+	}
+	final := make([]*runcreator.Creator, 0, len(candidates))
+	for _, rc := range candidates {
+		if shouldCreateNow, depRuns := rs.resolveDepRuns(ctx, rc); shouldCreateNow {
+			rc.DepRuns = append(rc.DepRuns, depRuns...)
+			final = append(final, rc)
+		}
+	}
+	return final, next, nil
 }
 
 type runStage struct {
@@ -187,6 +206,7 @@ func (rs *runStage) stageNewCQVoteRunsFrom(ctx context.Context, clid int64, info
 			panic(fmt.Errorf("%s has missing deps %s", combo, missing))
 		}
 	}
+
 	// Furthermore, since all CLs are ready and related, they must belong to
 	// the exact same config group as the initial CL.
 	if cgIndexes := combo.configGroupsIndexes(); len(cgIndexes) > 1 {
@@ -577,4 +597,89 @@ func useNewPatchsetTrigger(ts *run.Triggers) *run.Trigger {
 
 func useCQVoteTrigger(ts *run.Triggers) *run.Trigger {
 	return ts.GetCqVoteTrigger()
+}
+
+func (rs *runStage) findImmediateHardDeps(pcl *prjpb.PCL) map[int64]struct{} {
+	candidates := make(map[int64]struct{})
+	notCandidates := make(map[int64]struct{})
+
+	// Iterate the deps in reverse, beecause child CLs have higher CLIDs than
+	// its deps in most cases (but not guaranteed)
+	for i := len(pcl.GetDeps()) - 1; i >= 0; i-- {
+		dep := pcl.GetDeps()[i]
+		if _, exist := notCandidates[dep.GetClid()]; exist {
+			continue
+		}
+		if dep.GetKind() == changelist.DepKind_HARD {
+			candidates[dep.GetClid()] = struct{}{}
+
+			var dpcl *prjpb.PCL
+			switch info, exist := rs.cls[dep.GetClid()]; {
+			case exist:
+				dpcl = info.pcl
+			default:
+				// Panic if the dep PCL is unknown.
+				//
+				// If a dep is unknown, the dep triager shouldn't mark the CL
+				// as cqReady. If it did, there must be a bug.
+				dpcl = rs.pm.MustPCL(dep.GetClid())
+			}
+			// none of its deps can be a candidate.
+			for _, depdep := range dpcl.GetDeps() {
+				notCandidates[depdep.GetClid()] = struct{}{}
+				delete(candidates, depdep.GetClid())
+			}
+		}
+	}
+	return candidates
+}
+
+func (rs *runStage) resolveDepRuns(ctx context.Context, rc *runcreator.Creator) (shouldCreateNow bool, depRuns common.RunIDs) {
+	info, ok := rs.cls[int64(rc.InputCLs[0].ID)]
+	if !ok {
+		panic(fmt.Errorf("resolveDepRuns: BUG: rc has a CL %d, not tracked in the component",
+			rc.InputCLs[0].ID))
+	}
+	ctx = logging.SetField(ctx, "cl", info.pcl.GetClid())
+	shouldCreateNow = true // be optimistic
+
+	// is it for MCE?
+	var ideps map[int64]struct{}
+	switch cg := rs.pm.ConfigGroup(info.pcl.GetConfigGroupIndexes()[0]); {
+	case !common.IsMCEDogfooder(ctx, rc.CreatedBy),
+		rc.Mode != run.Mode(run.FullRun),
+		cg.Content.GetCombineCls() != nil:
+		return
+	default:
+		ideps = rs.findImmediateHardDeps(info.pcl)
+		if len(ideps) == 0 {
+			logging.Debugf(ctx, "resolvDepRuns: no immediate hard deps found")
+			return
+		}
+	}
+	logging.Debugf(ctx, "resolveDepRuns: immediate hard-deps %v", ideps)
+
+	for idep, _ := range ideps {
+		if dPCL := rs.pm.MustPCL(idep); dPCL.GetSubmitted() {
+			continue
+		}
+		switch dinfo, ok := rs.cls[idep]; {
+		case !ok:
+			// The dep is not in the same component.
+			// All deps are supposed to be tracked in a component.
+			// maybe, the component will create a run for this dep.
+			//
+			// TODO(ddoman): check if there is a Run triggered from
+			// the dep's CQ vote, either completed or not.
+			continue
+		case len(dinfo.runIndexes) > 0:
+			for _, idx := range dinfo.runIndexes {
+				depRuns = append(depRuns, common.RunID(rs.c.GetPruns()[idx].GetId()))
+			}
+		default:
+			shouldCreateNow = false
+
+		}
+	}
+	return
 }
