@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ddbc2a_e7f070a6",
+        "filename": "bisection/culpritverification/verify_culprit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-09T00:51:42Z",
+      "side": 1,
+      "message": "Nit: can we use So(err, ShouldbeNil)? It requires wrap test body in a Convey(...)",
+      "revId": "3f8e1fdf7aea5ebbd6a1c4facead88e81cad462b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d4c348_e00a83b4",
+        "filename": "bisection/internal/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-09T00:51:42Z",
+      "side": 1,
+      "message": "It doesn\u0027t need to return here, it can keep checking more errors.",
+      "revId": "3f8e1fdf7aea5ebbd6a1c4facead88e81cad462b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aeb993f_da08f37f",
+        "filename": "bisection/pubsub/buildbucket_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-09T00:51:42Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3f8e1fdf7aea5ebbd6a1c4facead88e81cad462b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
