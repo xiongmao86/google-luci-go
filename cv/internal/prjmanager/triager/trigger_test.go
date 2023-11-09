@@ -18,13 +18,13 @@ import (
 	"fmt"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 type testCLInfo clInfo
@@ -34,6 +34,16 @@ func (ci *testCLInfo) Deps(deps ...*testCLInfo) *testCLInfo {
 		ci.pcl.Deps = append(ci.pcl.Deps, &changelist.Dep{
 			Clid: dep.Clid(),
 			Kind: changelist.DepKind_HARD,
+		})
+	}
+	return ci
+}
+
+func (ci *testCLInfo) SoftDeps(deps ...*testCLInfo) *testCLInfo {
+	for _, dep := range deps {
+		ci.pcl.Deps = append(ci.pcl.Deps, &changelist.Dep{
+			Clid: dep.Clid(),
+			Kind: changelist.DepKind_SOFT,
 		})
 	}
 	return ci
