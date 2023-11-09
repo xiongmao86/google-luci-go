@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c106b332_c36c10b6",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-09T02:49:46Z",
+      "side": 1,
+      "message": "Thanks for asking! I had the same question initially.\nAs you can see,\n1. all handlers put the input events into the generated Transition{}.\n2. at L507, the final Transition{} has no `Events`.\n\nFor example, `ret` would look like below\n```\nret \u003d [\n  Transition{\n    Events: cl_update_events...,\n  },\n  Transition{\n    Events: purge_completed_events...,\n  },\n  Transition{\n    Events: trigger_cl_deps_completed_events...,\n  },\n  Transition{\n    # no events\n  }\n]\n```\n\nThen, eventbox will process them all but keep no events at the end, because the last Transition has no events. The reason why each handler puts the input events back to the Transition{} is because of PostProcessFn, I believe.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/eventbox/box.go;l\u003d371-377\n\nThus, even if the final Transition doesn\u0027t keep anything, it could still be meaningful to add the input events back to the output Transition{}s to trigger `PostProcessFn` for them.\n\nBut....none of the Transitions have `PostProcessFn` 😊 Maybe, they are just for the sake, in case we ever add `PostProcessFn` to them.\n\n\n\u003e And it doesn\u0027t look like ExecDeferred would care about the events.\n\nNo handlers care about the events added in the Transition{}s. All handlers are called with the transformed events, no handlers care about the events added in the Transition{}s. They have no impact to the next handlers, including ExecDeferred().\n\nIn the existing code, L507 purposely puts empty events so that eventbox will drop all the events after executing PostProcessFn() for each of the input events.\n\n\u003e Can you help me understand the intention of perserveEvents? \nI\u0027m sorry that this is a bit long. Let me define some terms.\n- TriggeringCLDeps{} is the payload of a cltriggerer task, and is kept in PState. I call it `op`.\n- TriggeringCLDepsTask{} is the TQ task sent to cltriggerer. I call it `task`.\n\nThe existence of `TriggeringCLDeps{}` op in the PState is important. If a given CL has `TriggeringCLDeps{}` op (as a dep of origin) in the PState, triager will not retriage the CL. For example, cltriggerer is processing the task, the op is tracked in the PState, and triager will not attempt to schedule another task for the CL.\n\nLet\u0027s say that cltriggerer successfully voted a CL, and OnTriggeringCLDepsCompleted() removed the op. However, what if the PCL hasn\u0027t been updated with the PCL? Then, the triager will schedule another `TriggeringCLDepsTask{}` for it, even though the vote has been succeeded. cltriggerer actually checks the latest snapshot and skips a given Op if it already has the CQ vote. However, if the PCL update is not fast enough, cltriggerer will be happily call SetReview() again. (and it actually happened in CV-dev)\n\nThus, if you look at the logic of `OnTriggeringCLDepsCompleted()`, it does NOT remove the op until the PCL gets updated.\n\nThere is another problem with the approach. If OnTriggeringCLDepsCompleted() doesn\u0027t preserve the completion event, the Op will not be re-evaluated even after the PCL gets updated with the CQ vote. There are possible solutions.\n\n1. OnCLsUpdated() examines and removes all the existing `TriggeringCLDeps{}` ops.\nOnce the PCL gets updated, the op will be removed.\n2. OnTriggeringCLDepsCompleted() re-examines all the existing `TriggeringCLDeps{}` ops unconditionally.\nIt\u0027s already doing it to remove expired ops w/o requiring an input event. As you may remember, this is how OnPurgeCLCompleted() removes expired ops, too.\n3. OnTriggeringCLDepsCompleted() preserves the input events for the particular ops, waiting for PCL update.\n\n(1) sounds bad.\n(2) may be ok. It\u0027s already iterating all the existing ops to find expired ops. \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/state/handler.go;l\u003d439\n\nNote that all the ongoing ops are also kept in the PState. Thus, (2) means that OnTriggeringCLDepsCompleted() will evaluate the CQ vote status, including all the ongoing ones and completed-but-waiting-for-PCL-update. Maybe, it\u0027s not a big deal to re-evaluate all the tracked ops. The logic uses the PCLs already loaded in the memory. \n\nI chose (3) instead of (2). With (3), PM will re-evaluate the CQ vote process for the Ops that have been completed, but are waiting for the PCL updates. I\u0027m open to other approaches. Let me know what you think",
+      "parentUuid": "cf52c749_6ffad571",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 32
+      },
+      "revId": "37c3aff206a03ed65c6e9655948ea35e936d9bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abdd3c43_01dc170c",
         "filename": "cv/internal/prjmanager/state/handler.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-07T18:29:48Z",
       "side": 1,
       "message": "purgeFailedTriggeringCLDeps doesn\u0027t seem to purge any succeeded CLs but instead it is purging the failed CL which probably we don\u0027t need to purge at all?",
+      "range": {
+        "startLine": 429,
+        "startChar": 62,
+        "endLine": 430,
+        "endChar": 28
+      },
+      "revId": "37c3aff206a03ed65c6e9655948ea35e936d9bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8531749e_5d2768da",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-09T02:49:46Z",
+      "side": 1,
+      "message": "😮 thanks for catching this. Even the unit test was verifying the wrong behaviour. Fixed.",
+      "parentUuid": "abdd3c43_01dc170c",
       "range": {
         "startLine": 429,
         "startChar": 62,
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-07T18:29:48Z",
       "side": 1,
       "message": "This seems very repetitive. If we won\u0027t do anything different for those different types of errors. I\u0027d recommend create a concatSlices function to concat `PermissionDenied`, `NotFound`, `InternalGerritError` slices and iterate on that.",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 2
+      },
+      "revId": "37c3aff206a03ed65c6e9655948ea35e936d9bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f005fc2_5a98fae5",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-09T02:49:46Z",
+      "side": 1,
+      "message": "done. 👍",
+      "parentUuid": "67f76a7e_5c536ee5",
       "range": {
         "startLine": 581,
         "startChar": 0,
