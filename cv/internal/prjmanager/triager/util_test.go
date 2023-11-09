@@ -18,10 +18,10 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 // simplePMState implements itriager.PMState and is used in tests of this
