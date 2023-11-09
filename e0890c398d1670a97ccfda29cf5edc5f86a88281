@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d42b325_67af0051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-09T18:24:28Z",
+      "side": 1,
+      "message": "This LGTM. I mentioned in one of yuanjun\u0027s docs that this FULL vs SIMPLIFIED mode for backends should be how we control if they send UpdatBuildTask messages or not. so instead of a `supports_update_build_task` bool, we should have an enum for backend mode which can either be FULL or SIMPLIFIED.",
+      "revId": "e0890c398d1670a97ccfda29cf5edc5f86a88281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52d2ae85_df2d9590",
