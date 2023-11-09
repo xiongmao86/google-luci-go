@@ -16,6 +16,306 @@
       "message": "PTAL! Or if you\u0027re unfamiliar with the code, feel free to unassign yourself.",
       "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f8362ed_fe14bf83",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "unfortunately this will break deployments on GAE: https://b.corp.google.com/issues/304835621\n\nPlease avoid from using this package at all or switch to using https://pkg.go.dev/golang.org/x/exp/slices instead",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cea1b66_6ee8bb5f",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "\u003e SA1019: \"github.com/golang/protobuf/proto\" is deprecated: Use the \"google.golang.org/protobuf/proto\" package instead. \n\nPlease fix. This module shouldn\u0027t need legacy proto package now that it is using modern reflection.",
+      "parentUuid": "04615664_68040d9c",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92cc3b6_e56bc2b9",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "after replacing github.com/golang/protobuf/proto with google.golang.org/protobuf/proto this should not be necessary",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6208c80_f46d00dd",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "after replacing github.com/golang/protobuf/proto with google.golang.org/protobuf/proto this should remain proto.Message",
+      "range": {
+        "startLine": 88,
+        "startChar": 23,
+        "endLine": 88,
+        "endChar": 48
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6974731_cb91b2bb",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "This branch seems unnecessary, `default` branch does the exact same thing.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba27fa9_0de74526",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "preallocate capacity since it is known `make([]any, 0, list.Len())`.\n\nNot preallocating capacity results in wasteful reallocations when the slice grows.",
+      "range": {
+        "startLine": 117,
+        "startChar": 12,
+        "endLine": 117,
+        "endChar": 26
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8efad304_4caa4dcb",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "This looks like a new logic? Why is it necessary? Please add a test for it if it is necessary.",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 5
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac93491e_762f7325",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "`make([]protoreflect.MapKey, 0, mapValue.Len())`",
+      "range": {
+        "startLine": 144,
+        "startChar": 14,
+        "endLine": 144,
+        "endChar": 44
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016ba1b8_34bae50a",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "To avoid `slices` package:\n\n```\nsort.Slice(mapKeys, func(i, j int) bool {\n  return mapKeys[i].String() \u003c mapKeys[[j].String()\n})\n```",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 5
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26f0db8_2e2700e6",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "It will probably be slightly simpler and faster to build a slice of `(key string, value protoreflect.Value)` pairs, sort it, and apply `getValue`. This will remove the need to do .String() all the time and also will remove extra map lookup (which happens in `mapValue.Get`). \n\nSomething like:\n\n```\ntype kvPair struct {\n  key string\n  val protoreflect.Value\n}\n\npairs :\u003d make([]kvPair, 0, mapValue.Len())\n\nmapValue.Range(func(key protoreflect.MapKey, value protoreflect.Value) bool {\n  pairs \u003d append(pairs, kvPair{key.String(), value})\n  return true\n})\nsort.Slice(pairs, func(i, j int) bool {\n  return pairs[i].key \u003c pairs[j].key\n})\n\n...\n\nvalueDesc :\u003d field.MapValue()\nfor i, pair :\u003d range pairs {\n  ...\n  elemValue, err :\u003d getValue(valueDesc, pair.val, vPath)\n  ...\n  elems[i] \u003d map[string]bigquery.Value{\n    \"key\":   pair.key,\n    \"value\": elemValue,\n  }\n}\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 74
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a363d1_cbd560b9",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "This function is hard to read... It wouldn\u0027t hurt to remove nesting here getting rid of `else`, e.g.\n\n```\nif .... {\n  return ...\n}\n\nif ... {\n  return ...\n}\n\n...\n```",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54fcc6ac_56740c4b",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "Use https://pkg.go.dev/google.golang.org/protobuf/encoding/protojson#Marshal instead",
+      "range": {
+        "startLine": 217,
+        "startChar": 3,
+        "endLine": 220,
+        "endChar": 4
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e19968_206eea9e",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-09T21:30:03Z",
+      "side": 1,
+      "message": "the original comment was relevant and informative, without it this line looks surprising\n\n```\n\t\t// a nil map is not nil when converted to any,\n\t\t// so return nil explicitly.\n```",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 19
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
