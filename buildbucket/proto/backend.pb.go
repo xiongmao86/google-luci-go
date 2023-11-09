@@ -159,9 +159,6 @@ type RunTaskRequest struct {
 	// However proper deduplication can be difficult to properly implement,
 	// so it may be worth the tradeoff for simple backends to just accept
 	// the possibility of occasional duplicated, useless, work.
-	//
-	// See the "RunTask Protocol" section for the full details on how
-	// Buildbucket will avoid raciness even in the face of duplicate tasks.
 	RequestId string `protobuf:"bytes,16,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
 	// The pubsub topic that the backend will use to send
 	// UpdateBuildTask messages to buildbucket. It is set by buildbucket using
@@ -1454,19 +1451,15 @@ type TaskBackendClient interface {
 	// RunTask instructs the backend to run a task (which contains payload for
 	// executing a Buildbucket Build).
 	//
-	// This should return OK as long as the backend will EVENTUALLY run the
-	// task. It's expected that the backend will either call
-	// Builds.UpdateBuildTask or the agent will call UpdateBuild once
-	// the task is running.
+	// For FULL backends, the RunTaskResponse should contain the
+	// created task. And the implementation of this RPC should be idempotent.
 	//
-	// Notably this doesn't return anything other than the gRPC status
-	// code due to complexities of the "RunTask Protocol" (see this section
-	// below).
+	// SIMPLIFIED backends could return a dummy or empty task.
 	//
 	// Buildbucket will invoke this RPC with the Project-scoped identity.
 	RunTask(ctx context.Context, in *RunTaskRequest, opts ...grpc.CallOption) (*RunTaskResponse, error)
-	// BB will call FetchTasks when it needs to understand the current
-	// status of jobs.
+	// Buildbucket will call FetchTasks when it needs to understand the current
+	// status of tasks.
 	//
 	// This will happen at a regular, unspecified, interval when
 	// UpdateBuild/UpdateBuildTask haven't been called recently.
@@ -1474,18 +1467,22 @@ type TaskBackendClient interface {
 	// Once the build is in a terminal state, FetchTasks SHOULD return
 	// the same response every time.
 	//
+	// Only FULL backends are expected to implement this RPC.
+	//
 	// Buildbucket will invoke this RPC with the Project-scoped identity.
 	FetchTasks(ctx context.Context, in *FetchTasksRequest, opts ...grpc.CallOption) (*FetchTasksResponse, error)
-	// BB will call this if it was requested to cancel some build(s).
+	// Buildbucket will call this if it was requested to cancel some build(s).
 	// The backend SHOULD implement cancelation as best as it can, but
 	// simple backends may choose to ignore this (because the next call
 	// to UpdateBuild will indicate that the build is Canceled, and so the
 	// agent would quit).
 	//
+	// Only FULL backends are expected to implement this RPC.
+	//
 	// Buildbucket will invoke this RPC with the Project-scoped identity.
 	CancelTasks(ctx context.Context, in *CancelTasksRequest, opts ...grpc.CallOption) (*CancelTasksResponse, error)
-	// BB will call this when it is asked to validate project configuration i.e.
-	// the Builder.backend.config_json field.
+	// Buildbucket will call this when it is asked to validate project
+	// configuration i.e. the Builder.backend.config_json field.
 	//
 	// Buildbucket will invoke this RPC with the Project-scoped identity.
 	ValidateConfigs(ctx context.Context, in *ValidateConfigsRequest, opts ...grpc.CallOption) (*ValidateConfigsResponse, error)
@@ -1583,19 +1580,15 @@ type TaskBackendServer interface {
 	// RunTask instructs the backend to run a task (which contains payload for
 	// executing a Buildbucket Build).
 	//
-	// This should return OK as long as the backend will EVENTUALLY run the
-	// task. It's expected that the backend will either call
-	// Builds.UpdateBuildTask or the agent will call UpdateBuild once
-	// the task is running.
+	// For FULL backends, the RunTaskResponse should contain the
+	// created task. And the implementation of this RPC should be idempotent.
 	//
-	// Notably this doesn't return anything other than the gRPC status
-	// code due to complexities of the "RunTask Protocol" (see this section
-	// below).
+	// SIMPLIFIED backends could return a dummy or empty task.
 	//
 	// Buildbucket will invoke this RPC with the Project-scoped identity.
 	RunTask(context.Context, *RunTaskRequest) (*RunTaskResponse, error)
-	// BB will call FetchTasks when it needs to understand the current
-	// status of jobs.
+	// Buildbucket will call FetchTasks when it needs to understand the current
+	// status of tasks.
 	//
 	// This will happen at a regular, unspecified, interval when
 	// UpdateBuild/UpdateBuildTask haven't been called recently.
@@ -1603,18 +1596,22 @@ type TaskBackendServer interface {
 	// Once the build is in a terminal state, FetchTasks SHOULD return
 	// the same response every time.
 	//
+	// Only FULL backends are expected to implement this RPC.
+	//
 	// Buildbucket will invoke this RPC with the Project-scoped identity.
 	FetchTasks(context.Context, *FetchTasksRequest) (*FetchTasksResponse, error)
-	// BB will call this if it was requested to cancel some build(s).
+	// Buildbucket will call this if it was requested to cancel some build(s).
 	// The backend SHOULD implement cancelation as best as it can, but
 	// simple backends may choose to ignore this (because the next call
 	// to UpdateBuild will indicate that the build is Canceled, and so the
 	// agent would quit).
 	//
+	// Only FULL backends are expected to implement this RPC.
+	//
 	// Buildbucket will invoke this RPC with the Project-scoped identity.
 	CancelTasks(context.Context, *CancelTasksRequest) (*CancelTasksResponse, error)
-	// BB will call this when it is asked to validate project configuration i.e.
-	// the Builder.backend.config_json field.
+	// Buildbucket will call this when it is asked to validate project
+	// configuration i.e. the Builder.backend.config_json field.
 	//
 	// Buildbucket will invoke this RPC with the Project-scoped identity.
 	ValidateConfigs(context.Context, *ValidateConfigsRequest) (*ValidateConfigsResponse, error)

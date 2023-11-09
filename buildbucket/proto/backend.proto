@@ -17,25 +17,41 @@ import "go.chromium.org/luci/buildbucket/proto/common.proto";
 import "go.chromium.org/luci/buildbucket/proto/launcher.proto";
 import "go.chromium.org/luci/buildbucket/proto/task.proto";
 
-
+// Services can implement TaskBackend in order for Buildbucket to run Builds
+// on them.
+//
+// We expect two types of implementations of this API:
+//
+// * FULL: This is for backends that have backend tasks and plan
+//   to sync with Buildbucket on the task updates.
+//   We expect this type of backends to
+//   * implement all the RPCs below,
+//   * also send UpdateBuildTask messages to Buildbucket via Pub/Sub.
+//   So that Buildbucket is able to
+//   * get updates on the tasks from these backends via the UpdateBuildTask messages,
+//   * periodically fetch the tasks if it has not heard for a while,
+//   * give commands about tasks which it has previously issued (e.g. CancelTasks).
+//
+// * SIMPLIFIED: This is for simple backends don't have tasks or
+//   don't need Buildbucket to track the task information. For example, some
+//   Buildbucket v1 users only want to pull builds from Buildbucket to execute
+//   and update Buildbucket about the final state of the builds.
+//   We only expect this type of backends to implement the RunTask RPC with
+//   a dummy or empty task in the response.
 service TaskBackend {
   // RunTask instructs the backend to run a task (which contains payload for
   // executing a Buildbucket Build).
   //
-  // This should return OK as long as the backend will EVENTUALLY run the
-  // task. It's expected that the backend will either call
-  // Builds.UpdateBuildTask or the agent will call UpdateBuild once
-  // the task is running.
+  // For FULL backends, the RunTaskResponse should contain the
+  // created task. And the implementation of this RPC should be idempotent.
   //
-  // Notably this doesn't return anything other than the gRPC status
-  // code due to complexities of the "RunTask Protocol" (see this section
-  // below).
+  // SIMPLIFIED backends could return a dummy or empty task.
   //
   // Buildbucket will invoke this RPC with the Project-scoped identity.
   rpc RunTask(RunTaskRequest) returns (RunTaskResponse) {};
 
-  // BB will call FetchTasks when it needs to understand the current
-  // status of jobs.
+  // Buildbucket will call FetchTasks when it needs to understand the current
+  // status of tasks.
   //
   // This will happen at a regular, unspecified, interval when
   // UpdateBuild/UpdateBuildTask haven't been called recently.
@@ -43,25 +59,28 @@ service TaskBackend {
   // Once the build is in a terminal state, FetchTasks SHOULD return
   // the same response every time.
   //
+  // Only FULL backends are expected to implement this RPC.
+  //
   // Buildbucket will invoke this RPC with the Project-scoped identity.
   rpc FetchTasks(FetchTasksRequest) returns (FetchTasksResponse) {};
 
-  // BB will call this if it was requested to cancel some build(s).
+  // Buildbucket will call this if it was requested to cancel some build(s).
   // The backend SHOULD implement cancelation as best as it can, but
   // simple backends may choose to ignore this (because the next call
   // to UpdateBuild will indicate that the build is Canceled, and so the
   // agent would quit).
   //
+  // Only FULL backends are expected to implement this RPC.
+  //
   // Buildbucket will invoke this RPC with the Project-scoped identity.
   rpc CancelTasks(CancelTasksRequest) returns (CancelTasksResponse) {};
 
-  // BB will call this when it is asked to validate project configuration i.e.
-  // the Builder.backend.config_json field.
+  // Buildbucket will call this when it is asked to validate project
+  // configuration i.e. the Builder.backend.config_json field.
   //
   // Buildbucket will invoke this RPC with the Project-scoped identity.
   rpc ValidateConfigs(ValidateConfigsRequest)
      returns (ValidateConfigsResponse) {};
-
 
 }
 
@@ -222,9 +241,6 @@ message RunTaskRequest {
   // However proper deduplication can be difficult to properly implement,
   // so it may be worth the tradeoff for simple backends to just accept
   // the possibility of occasional duplicated, useless, work.
-  //
-  // See the "RunTask Protocol" section for the full details on how
-  // Buildbucket will avoid raciness even in the face of duplicate tasks.
   string request_id = 16;
 
   // The pubsub topic that the backend will use to send
