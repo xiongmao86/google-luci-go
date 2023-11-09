@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47814f03_db9a6b51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-09T04:32:16Z",
+      "side": 1,
+      "message": "Do we need to make sure the milestone project has a config file that passes this validation endpoint? \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/internal/config/project_config.go;l\u003d69?q\u003dbisection%2Finternal%2Fconfig%2Fproject_config.go\u0026ss\u003dchromium\n\nIs it possible that presubmit check fail because of this validation when someone want to commit something to these milestone branch?",
+      "revId": "e0b9b79234cfa6fa4564fddaa3ad73c17753555b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
