@@ -113,7 +113,7 @@ func TestSave(t *testing.T) {
 			},
 			"foo":          "Y",
 			"foo_repeated": []any{"Y", "X"},
-			"struct":       `{"num":1, "str":"a"}`,
+			"struct":       `{"num":1,"str":"a"}`,
 			"duration":     2.003,
 			"first":        map[string]bigquery.Value{"name": "first"},
 			"string_map": []any{
