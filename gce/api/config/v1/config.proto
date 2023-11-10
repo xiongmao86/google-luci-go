@@ -47,6 +47,10 @@ message NetworkInterface {
   // The name of a network to use for this interface.
   // https://cloud.google.com/compute/docs/reference/rest/v1/networks/list.
   string network = 2;
+
+  // The name of a network to use for this interface.
+  // https://cloud.google.com/compute/docs/reference/rest/v1/subnetworks/list.
+  string subnetwork = 3;
 }
 
 // A disk interface.
