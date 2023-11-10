@@ -193,6 +193,7 @@ func TestPurgeCL(t *testing.T) {
 		})
 		Convey("Happy path: reset both triggers, schedule CL refresh, and notify PM", func() {
 			So(schedule(), ShouldBeNil)
+			So(loadCL().Snapshot.GetOutdated(), ShouldBeNil)
 			ct.TQ.Run(ctx, tqtesting.StopAfterTask(prjpb.PurgeProjectCLTaskClass))
 
 			ciAfter := ct.GFake.GetChange(gHost, change).Info
@@ -204,6 +205,8 @@ func TestPurgeCL(t *testing.T) {
 			So(ciAfter, gf.ShouldLastMessageContain, "owner doesn't have a preferred email")
 
 			So(fakeCLUpdater.scheduledTasks, ShouldHaveLength, 1)
+			So(loadCL().Snapshot.GetOutdated(), ShouldNotBeNil)
+
 			assertPMNotified("op")
 
 			Convey("Idempotent: if TQ task is retried, just notify PM", func() {
@@ -251,7 +254,7 @@ func TestPurgeCL(t *testing.T) {
 
 				So(schedule(), ShouldBeNil)
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(prjpb.PurgeProjectCLTaskClass))
-				So(loadCL().EVersion, ShouldEqual, clBefore.EVersion) // no changes.
+				So(loadCL().EVersion, ShouldEqual, clBefore.EVersion+1) // +1 for setting Outdated{}
 				assertPMNotified("op")
 				// The PM task should be ASAP.
 				So(pmDispatcher.LatestETAof(lProject), ShouldHappenBefore, ct.Clock.Now().Add(2*time.Second))

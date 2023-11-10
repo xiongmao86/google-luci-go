@@ -276,15 +276,15 @@ func (h *Handler) OnCLsUpdated(ctx context.Context, s *State, clEVersions map[in
 }
 
 // OnPurgesCompleted updates state as a result of completed purge operations.
-func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prjpb.PurgeCompleted) (_ *State, __ SideEffect, preservedEventIndexes []int, err error) {
+func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prjpb.PurgeCompleted) (_ *State, __ SideEffect, err error) {
 	s.ensureNotYetCloned()
 
 	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/prjmanager/impl/state/OnPurgesCompleted")
 	defer func() { tracing.End(span, err) }()
 
-	opIDs := make(map[string]int, len(events))
-	for i, e := range events {
-		opIDs[e.GetOperationId()] = i
+	opIDs := stringset.New(len(events))
+	for _, e := range events {
+		opIDs.Add(e.GetOperationId())
 	}
 	// Give 1 minute grace before expiring purging tasks. This doesn't change
 	// correctness, but decreases probability of starting another purge before
@@ -292,31 +292,38 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 	expireCutOff := clock.Now(ctx).Add(-time.Minute)
 
 	deleted := map[int64]struct{}{}
+	pclsToReeval := make(map[int64]int64)
+	ctx = logging.SetField(ctx, "mce", "1")
 	out, mutated := s.PB.COWPurgingCLs(func(p *prjpb.PurgingCL) *prjpb.PurgingCL {
 		if p.GetDeadline().AsTime().Before(expireCutOff) {
 			logging.Debugf(ctx, "PurgingCL %d %q expired", p.GetClid(), p.GetOperationId())
 			deleted[p.GetClid()] = struct{}{}
 			return nil // delete
 		}
-		if evIndex, exist := opIDs[p.GetOperationId()]; exist {
-			if isPurgeStale(s, p) {
-				preservedEventIndexes = append(preservedEventIndexes, evIndex)
-			} else {
-				deleted[p.GetClid()] = struct{}{}
-				return nil // delete
+		if opIDs.Has(p.GetOperationId()) {
+			if pcl := s.PB.GetPCL(p.GetClid()); pcl != nil {
+				pclsToReeval[p.GetClid()] = pcl.GetEversion()
 			}
+			deleted[p.GetClid()] = struct{}{}
+			logging.Debugf(ctx, "purging CL op for %d removed", p.GetClid())
+			return nil // delete
 		}
 		return p // keep as is
 	}, nil)
 	if !mutated {
-		return s, nil, preservedEventIndexes, nil
+		return s, nil, nil
 	}
 	s = s.cloneShallow()
 	s.PB.PurgingCls = out
+	if len(pclsToReeval) > 0 {
+		if err := s.evalUpdatedCLs(ctx, pclsToReeval); err != nil {
+			return s, nil, nil
+		}
+	}
 
 	// Must mark affected components for re-evaluation.
 	if s.PB.GetRepartitionRequired() {
-		return s, nil, preservedEventIndexes, nil
+		return s, nil, nil
 	}
 	cs, mutatedComponents := s.PB.COWComponents(func(c *prjpb.Component) *prjpb.Component {
 		if c.GetTriageRequired() {
@@ -334,7 +341,7 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 	if mutatedComponents {
 		s.PB.Components = cs
 	}
-	return s, nil, preservedEventIndexes, nil
+	return s, nil, nil
 }
 
 // ExecDeferred performs previously postponed actions, notably creating Runs.
@@ -404,62 +411,42 @@ func (h *Handler) ExecDeferred(ctx context.Context, s *State) (_ *State, __ Side
 }
 
 // OnTriggeringCLDepsCompleted manages TriggeringCLDeps completion events.
-func (h *Handler) OnTriggeringCLDepsCompleted(ctx context.Context, s *State, events []*prjpb.TriggeringCLDepsCompleted) (_ *State, __ SideEffect, preservedEventIndexes []int, err error) {
+func (h *Handler) OnTriggeringCLDepsCompleted(ctx context.Context, s *State, events []*prjpb.TriggeringCLDepsCompleted) (_ *State, __ SideEffect, err error) {
 	s.ensureNotYetCloned()
 
 	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/prjmanager/impl/state/OnTriggeringCLDepsCompleted")
 	defer func() { tracing.End(span, err) }()
 
+	ctx = logging.SetField(ctx, "mce", "1")
 	// give one extra minute before processing an expired op.
 	expireCutOff := clock.Now(ctx).Add(-time.Minute)
 	opsToRemove := stringset.New(len(events))
+	pclsToReeval := make(map[int64]int64)
 	var purgeTasks []*prjpb.PurgeCLTask
-	for i, evt := range events {
+	for _, evt := range events {
 		op := s.PB.GetTriggeringCLDeps(evt.GetOrigin())
-		pcl := s.PB.GetPCL(evt.GetOrigin())
-		shouldRemoveOp := true
-
-		switch {
-		case op == nil, evt.GetOperationId() != op.GetOperationId():
-			logging.Warningf(ctx, "TriggeringCLDeps(%s): no longer exists",
-				evt.GetOperationId())
-		case pcl == nil:
-			logging.Warningf(ctx, "TriggeringCLDeps(%s): PCL(%d) no longer exists",
-				op.GetOperationId(), evt.GetOrigin())
-		case op.GetDeadline().AsTime().Before(expireCutOff):
-			logging.Warningf(ctx, "TriggeringCLDeps(%s): deadline exceeded",
-				evt.GetOperationId())
-		case len(evt.GetFailed()) > 0:
+		if len(evt.GetFailed()) > 0 {
 			// If any vote failed, schedule Purge tasks for the origin and all
 			// the vote suceeded CLs.
 			//
 			// It's intentional that this is checked only if the op is valid.
 			if tasks := purgeFailedTriggeringCLDeps(s, op.GetTrigger(), evt); len(tasks) > 0 {
+				logging.Debugf(ctx, "purging votes for %v", evt.GetSucceeded())
 				purgeTasks = append(purgeTasks, tasks...)
 			}
-		case len(evt.GetSucceeded()) == 0:
-			// all skipped or transiently failed?
-			// That's ok. let's remove the op.
-		case isVoteFresh(s, op, evt.GetSucceeded()):
-			// Happy path
-		default:
-			// If there is no failure, but succeeded with stale votes,
-			// keep the op until the PCL gets updated.
-			//
-			// If the PCL doesn't get an update too long, the op will be removed
-			// after the op deadline, and the dep triager will retriage the CLs.
-			shouldRemoveOp = false
 		}
-		if shouldRemoveOp {
-			opsToRemove.Add(evt.GetOperationId())
-		} else {
-			preservedEventIndexes = append(preservedEventIndexes, i)
+		for _, clid := range evt.GetSucceeded() {
+			if pcl := s.PB.GetPCL(clid); pcl != nil {
+				pclsToReeval[clid] = pcl.GetEversion()
+			}
 		}
+		opsToRemove.Add(evt.GetOperationId())
 	}
 
 	deleted := map[int64]struct{}{}
 	out, mutated := s.PB.COWTriggeringCLDeps(func(op *prjpb.TriggeringCLDeps) *prjpb.TriggeringCLDeps {
 		if opsToRemove.Has(op.GetOperationId()) {
+			logging.Debugf(ctx, "Removing TriggeringCLDeps Op for origin-cl %d, dep-cls %v", op.GetOriginClid(), op.GetDepClids())
 			deleted[op.GetOriginClid()] = struct{}{}
 			return nil // delete
 		}
@@ -477,10 +464,15 @@ func (h *Handler) OnTriggeringCLDepsCompleted(ctx context.Context, s *State, eve
 		if len(purgeTasks) > 0 {
 			panic(fmt.Errorf("OnTriggeringCLDepsCompleted: BUG"))
 		}
-		return s, nil, preservedEventIndexes, nil
+		return s, nil, nil
 	}
 	s = s.cloneShallow()
 	s.PB.TriggeringClDeps = out
+	if len(pclsToReeval) > 0 {
+		if err := s.evalUpdatedCLs(ctx, pclsToReeval); err != nil {
+			return s, nil, nil
+		}
+	}
 
 	var se SideEffect
 	if len(purgeTasks) > 0 {
@@ -491,7 +483,7 @@ func (h *Handler) OnTriggeringCLDepsCompleted(ctx context.Context, s *State, eve
 	// Mark all the affected components to be triaged.
 	if s.PB.GetRepartitionRequired() {
 		// all the components will be retriaged during the repartition process.
-		return s, se, preservedEventIndexes, nil
+		return s, se, nil
 	}
 	cs, mutatedComponents := s.PB.COWComponents(func(c *prjpb.Component) *prjpb.Component {
 		if c.GetTriageRequired() {
@@ -509,82 +501,17 @@ func (h *Handler) OnTriggeringCLDepsCompleted(ctx context.Context, s *State, eve
 	if mutatedComponents {
 		s.PB.Components = cs
 	}
-	return s, se, preservedEventIndexes, nil
+	return s, se, nil
 }
 
 func isVoteFresh(s *State, op *prjpb.TriggeringCLDeps, clids []int64) bool {
-	want := op.GetTrigger()
 	for _, clid := range clids {
 		pcl := s.PB.GetPCL(clid)
-		opCreationTime := op.GetDeadline().AsTime().Add(-prjpb.MaxTriggeringCLDepsDuration)
-
-		switch actual := pcl.GetTriggers().GetCqVoteTrigger(); {
-		case want.GetMode() == actual.GetMode():
-			// good
-		case actual.GetMode() == "":
-			// The PCL hasn't been updated yet. It can be either
-			// - the dep PCL has not been updated, or
-			// - the dep vote was removed and the PCL has been updated.
-			//
-			// Use the external update time to make the best guess.
-			if pcl.GetExternalUpdateTime().AsTime().Before(opCreationTime) {
-				return false
-			}
-		default:
-			// This is the case where the PCL has a CQ vote, but not with the
-			// expected value.
-			//
-			// If the vote was made before the Op creation time, the PCL is
-			// stale. Fresh, otherwise.
-			if actual.GetTime().AsTime().Before(opCreationTime) {
-				return false
-			}
+		if pcl.GetOutdated() != nil {
+			return false
 		}
 	}
-	// The PCL has unintended CQ vote that was made at or after the Op creation
-	// time. There can be two possible scenarios.
-	// (1) The unintended vote was made before cltriggerrer called SetReview().
-	// (2) The unintended vote was made after cltriggerer called SetReview().
-	//
-	// It's hard to firmly distinguish (1) from (2), because it requires
-	// the vote time to be compared with the time of SetReview()
-	// call, but it'd likely cause racy issues.
-	//
-	// Note that this can happen only if all the following conditions are true
-	// - someone votes CQ+2 on a child CL.
-	// - CV triages the deps of the child CL, and creates TriggeringCLTasks
-	// for the deps.
-	// - The one manually votes CQ+1 on the child CL after the CL scheduled, but
-	// before the Op is processed by OnTriggeringsCompleted, which is the time
-	// before the Run creation.
-	//
-	// If the intention was to stop a CQ *Run*, then the manual CQ override will
-	// be honored, and it wouldn't reach this point. It's all good.
-	// If the intention was to stop CV to create a CQ Run, then the user should
-	// remove the CQ vote on the originating CL.
-	//
-	// Hence, this returns true to remove the TriggeringCLTask. Then,
-	// the component triager will reschedule TriggeringCLTask for the dep with
-	// a manual vote override.
 	return true
-}
-
-func isPurgeStale(s *State, op *prjpb.PurgingCL) bool {
-	pcl := s.PB.GetPCL(op.GetClid())
-	cqTrigger := op.GetTriggers().GetCqVoteTrigger()
-	nptTrigger := op.GetTriggers().GetNewPatchsetRunTrigger()
-	cqTime := cqTrigger.GetTime().AsTime()
-	nptTime := nptTrigger.GetTime().AsTime()
-
-	if op.GetAllActiveTriggers() {
-		cqTrigger = pcl.GetTriggers().GetCqVoteTrigger()
-		nptTrigger = pcl.GetTriggers().GetNewPatchsetRunTrigger()
-		opCreateTime := op.GetDeadline().AsTime().Add(-maxPurgingCLDuration)
-		cqTime = opCreateTime
-		nptTime = opCreateTime
-	}
-	return (hasTrigger(pcl, run.Mode(cqTrigger.GetMode()), cqTime) ||
-		hasTrigger(pcl, run.Mode(nptTrigger.GetMode()), nptTime))
 }
 
 // hasTrigger returns true if a given PCL has a trigger matching the given Mode

@@ -79,7 +79,7 @@ func New(n *prjmanager.Notifier, rn state.RunNotifier, c *changelist.Mutator, g 
 			PMNotifier:      n,
 			RunNotifier:     rn,
 			CLPurger:        clpurger.New(n, g, u, c),
-			CLTriggerer:     cltriggerer.New(n, g),
+			CLTriggerer:     cltriggerer.New(n, g, u, c),
 			CLPoller:        poller.New(n.TasksBinding.TQDispatcher, g, u, n),
 			ComponentTriage: triager.Triage,
 		},
@@ -399,8 +399,6 @@ func (tr *triageResult) removeCLUpdateNoops() {
 func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.State) ([]eventbox.Transition, error) {
 	var err error
 	var se state.SideEffect
-	var preservedEvents []eventbox.Event
-	var toPreserve []int
 	ret := make([]eventbox.Transition, 0, 7)
 
 	if upgraded := s.UpgradeIfNecessary(); upgraded != s {
@@ -474,11 +472,8 @@ func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.
 	}
 
 	// OnPurgesCompleted may expire purges even without incoming event.
-	if s, se, toPreserve, err = proc.handler.OnPurgesCompleted(ctx, s, tr.purgesCompleted.purges); err != nil {
+	if s, se, err = proc.handler.OnPurgesCompleted(ctx, s, tr.purgesCompleted.purges); err != nil {
 		return nil, err
-	}
-	for _, index := range toPreserve {
-		preservedEvents = append(preservedEvents, tr.purgesCompleted.events[index])
 	}
 	ret = append(ret, eventbox.Transition{
 		Events:       tr.purgesCompleted.events,
@@ -487,16 +482,12 @@ func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.
 	})
 
 	// OnTriggeringCLDepsCompleted may expire triggers even without incoming event.
-	s, se, toPreserve, err = proc.handler.OnTriggeringCLDepsCompleted(ctx, s,
+	s, se, err = proc.handler.OnTriggeringCLDepsCompleted(ctx, s,
 		tr.triggeringCLDepsCompleted.triggers,
 	)
 	if err != nil {
 		return nil, err
 	}
-	for _, index := range toPreserve {
-		preservedEvents = append(preservedEvents, tr.triggeringCLDepsCompleted.events[index])
-	}
-
 	ret = append(ret, eventbox.Transition{
 		Events:       tr.triggeringCLDepsCompleted.events,
 		SideEffectFn: state.SideEffectFn(se),
@@ -507,7 +498,6 @@ func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.
 		return nil, err
 	}
 	return append(ret, eventbox.Transition{
-		Events:       preservedEvents,
 		SideEffectFn: state.SideEffectFn(se),
 		TransitionTo: s,
 	}), nil

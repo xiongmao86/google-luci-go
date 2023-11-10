@@ -604,11 +604,11 @@ func (m *PCL) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetExternalUpdateTime()).(type) {
+		switch v := interface{}(m.GetOutdated()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PCLValidationError{
-					field:  "ExternalUpdateTime",
+					field:  "Outdated",
 					reason: "embedded message failed validation",
 					cause:  err,
 				})
@@ -616,16 +616,16 @@ func (m *PCL) validate(all bool) error {
 		case interface{ Validate() error }:
 			if err := v.Validate(); err != nil {
 				errors = append(errors, PCLValidationError{
-					field:  "ExternalUpdateTime",
+					field:  "Outdated",
 					reason: "embedded message failed validation",
 					cause:  err,
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetExternalUpdateTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := interface{}(m.GetOutdated()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PCLValidationError{
-				field:  "ExternalUpdateTime",
+				field:  "Outdated",
 				reason: "embedded message failed validation",
 				cause:  err,
 			}

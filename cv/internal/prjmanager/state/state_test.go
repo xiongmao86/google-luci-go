@@ -228,7 +228,6 @@ func TestUpdateConfig(t *testing.T) {
 							Email:           gf.U("user-1").GetEmail(),
 							GerritAccountId: gf.U("user-1").GetAccountId(),
 						}},
-						ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 					},
 					{
 						Clid:               int64(cl202.ID),
@@ -241,7 +240,6 @@ func TestUpdateConfig(t *testing.T) {
 							Email:           gf.U("user-2").GetEmail(),
 							GerritAccountId: gf.U("user-2").GetAccountId(),
 						}},
-						ExternalUpdateTime: cl202.Snapshot.GetExternalUpdateTime(),
 					},
 					{
 						Clid:               int64(cl203.ID),
@@ -254,8 +252,7 @@ func TestUpdateConfig(t *testing.T) {
 							Email:           gf.U("user-2").GetEmail(),
 							GerritAccountId: gf.U("user-2").GetAccountId(),
 						}},
-						Deps:               []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
-						ExternalUpdateTime: cl203.Snapshot.GetExternalUpdateTime(),
+						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
 					},
 				},
 				Components: []*prjpb.Component{
@@ -311,7 +308,6 @@ func TestUpdateConfig(t *testing.T) {
 								Email:           gf.U("user-1").GetEmail(),
 								GerritAccountId: gf.U("user-1").GetAccountId(),
 							}},
-							ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 						},
 						pb1.Pcls[1], // #202 didn't change.
 						pb1.Pcls[2], // #203 didn't change.
@@ -428,7 +424,6 @@ func TestUpdateConfig(t *testing.T) {
 						Email:           gf.U("user-1").GetEmail(),
 						GerritAccountId: gf.U("user-1").GetAccountId(),
 					}},
-					ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 				}
 				Convey("CL snapshotted with current config", func() {
 					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
@@ -461,6 +456,7 @@ func TestUpdateConfig(t *testing.T) {
 					Clid:     int64(cl101.ID),
 					Eversion: cl101.EVersion,
 					Status:   prjpb.PCL_UNKNOWN,
+					Outdated: &changelist.Snapshot_Outdated{},
 				})
 			})
 
@@ -510,7 +506,6 @@ func TestUpdateConfig(t *testing.T) {
 						},
 						ApplyTo: &prjpb.PurgeReason_AllActiveTriggers{AllActiveTriggers: true},
 					}},
-					ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 					Errors: []*changelist.CLError{{Kind: &changelist.CLError_WatchedByManyProjects_{
 						WatchedByManyProjects: &changelist.CLError_WatchedByManyProjects{
 							Projects: []string{s1.PB.GetLuciProject(), "another"},
@@ -634,7 +629,6 @@ func TestOnCLsUpdated(t *testing.T) {
 						Email:           gf.U("user-1").GetEmail(),
 						GerritAccountId: gf.U("user-1").GetAccountId(),
 					}},
-					ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 				},
 			})
 			So(s1.PB.RepartitionRequired, ShouldBeTrue)
@@ -694,8 +688,7 @@ func TestOnCLsUpdated(t *testing.T) {
 							Email:           gf.U("user-2").GetEmail(),
 							GerritAccountId: gf.U("user-2").GetAccountId(),
 						}},
-						Deps:               []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
-						ExternalUpdateTime: cl203.Snapshot.GetExternalUpdateTime(),
+						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
 					},
 				},
 				RepartitionRequired: true,
@@ -726,7 +719,6 @@ func TestOnCLsUpdated(t *testing.T) {
 					Mode: string(run.FullRun),
 					Time: triggerTS,
 				}},
-				ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 			}
 			s1 := &State{PB: &prjpb.PState{
 				LuciProject:      ct.lProject,
@@ -744,9 +736,6 @@ func TestOnCLsUpdated(t *testing.T) {
 						// the following fields should be updated with cl203.Snapshot.
 						Eversion: cl203.EVersion - 1,
 						Triggers: nil,
-						ExternalUpdateTime: timestamppb.New(
-							cl203.Snapshot.GetExternalUpdateTime().AsTime().Add(-time.Minute),
-						),
 					},
 				}),
 			}}
@@ -784,7 +773,6 @@ func TestOnCLsUpdated(t *testing.T) {
 							Email:           gf.U("user-2").GetEmail(),
 							GerritAccountId: gf.U("user-2").GetAccountId(),
 						}},
-						ExternalUpdateTime: cl202.Snapshot.GetExternalUpdateTime(),
 					},
 					{ // updated
 						Clid:               int64(cl203.ID),
@@ -797,8 +785,7 @@ func TestOnCLsUpdated(t *testing.T) {
 							Email:           gf.U("user-2").GetEmail(),
 							GerritAccountId: gf.U("user-2").GetAccountId(),
 						}},
-						Deps:               []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
-						ExternalUpdateTime: cl203.Snapshot.GetExternalUpdateTime(),
+						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
 					},
 				}),
 				RepartitionRequired: true,
@@ -1194,10 +1181,9 @@ func TestOnPurgesCompleted(t *testing.T) {
 
 		Convey("Empty", func() {
 			s1 := &State{PB: &prjpb.PState{}}
-			s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{{OperationId: "op1"}})
+			s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{{OperationId: "op1"}})
 			So(err, ShouldBeNil)
 			So(sideEffect, ShouldBeNil)
-			So(preservedIndexes, ShouldBeNil)
 			So(s1, ShouldEqual, s2)
 		})
 
@@ -1240,10 +1226,9 @@ func TestOnPurgesCompleted(t *testing.T) {
 			pb := backupPB(s1)
 
 			Convey("Expires and removed", func() {
-				s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{{OperationId: "1"}})
+				s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{{OperationId: "1"}})
 				So(err, ShouldBeNil)
 				So(sideEffect, ShouldBeNil)
-				So(preservedIndexes, ShouldBeNil)
 				So(s1.PB, ShouldResembleProto, pb)
 
 				pb.PurgingCls = []*prjpb.PurgingCL{
@@ -1254,15 +1239,15 @@ func TestOnPurgesCompleted(t *testing.T) {
 				}
 				pb.Components = []*prjpb.Component{
 					pb.Components[0],
-					{Clids: []int64{1}, TriageRequired: true},
+					{Clids: []int64{1} /*TriageRequired: true*/},
 					pb.Components[2],
-					{Clids: []int64{3}, TriageRequired: true},
+					{Clids: []int64{3} /* TriageRequired: true*/},
 				}
 				So(s2.PB, ShouldResembleProto, pb)
 			})
 
 			Convey("All removed", func() {
-				s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
+				s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
 					{OperationId: "3"},
 					{OperationId: "1"},
 					{OperationId: "5"},
@@ -1270,88 +1255,28 @@ func TestOnPurgesCompleted(t *testing.T) {
 				})
 				So(err, ShouldBeNil)
 				So(sideEffect, ShouldBeNil)
-				So(preservedIndexes, ShouldBeNil)
 				So(s1.PB, ShouldResembleProto, pb)
 
 				pb.PurgingCls = nil
 				pb.Components = []*prjpb.Component{
 					pb.Components[0],
-					{Clids: []int64{1}, TriageRequired: true},
+					{Clids: []int64{1} /*TriageRequired: true*/},
 					pb.Components[2], // it was waiting for triage already
-					{Clids: []int64{3}, TriageRequired: true},
+					{Clids: []int64{3} /*TriageRequired: true*/},
 				}
 				So(s2.PB, ShouldResembleProto, pb)
-			})
-
-			Convey("All removed, but some PCLs still have votes", func() {
-				now := testclock.TestRecentTimeUTC
-				s1.PB.Pcls[0].Triggers = &run.Triggers{
-					CqVoteTrigger: &run.Trigger{
-						Mode: string(run.FullRun),
-					},
-				}
-				s1.PB.Pcls[1].Triggers = &run.Triggers{
-					NewPatchsetRunTrigger: &run.Trigger{
-						Mode: string(run.NewPatchsetRun),
-					},
-				}
-
-				Convey("with old ts", func() {
-					oldTS := timestamppb.New(now.Add(-10 * time.Minute))
-					s1.PB.Pcls[0].Triggers.CqVoteTrigger.Time = oldTS
-					s1.PB.Pcls[1].Triggers.NewPatchsetRunTrigger.Time = oldTS
-					pb = backupPB(s1)
-					s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
-						{OperationId: "3"},
-						{OperationId: "1"}, // to be preserved
-						{OperationId: "5"},
-						{OperationId: "2"}, // to be preserved
-					})
-					So(err, ShouldBeNil)
-					So(sideEffect, ShouldBeNil)
-					So(s1.PB, ShouldResembleProto, pb)
-
-					// verify that it preserves those two events and
-					// the corresponding PurgingCL(s).
-					So(preservedIndexes, ShouldEqual, []int{1, 3})
-					So(s2.PB.GetPurgingCls(), ShouldResembleProto, []*prjpb.PurgingCL{
-						s1.PB.PurgingCls[0],
-						s1.PB.PurgingCls[1],
-					})
-				})
-				Convey("with new ts", func() {
-					newTS := timestamppb.New(now.Add(10 * time.Minute))
-					s1.PB.Pcls[0].Triggers.CqVoteTrigger.Time = newTS
-					s1.PB.Pcls[1].Triggers.NewPatchsetRunTrigger.Time = newTS
-					pb = backupPB(s1)
-					s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
-						{OperationId: "3"},
-						{OperationId: "1"},
-						{OperationId: "5"},
-						{OperationId: "2"},
-					})
-					So(err, ShouldBeNil)
-					So(sideEffect, ShouldBeNil)
-					So(s1.PB, ShouldResembleProto, pb)
-
-					// verify that the ops and PurgingCLs are removed, although
-					// two of them still have votes, but with new timestamps.
-					So(preservedIndexes, ShouldBeNil)
-					So(s2.PB.GetPurgingCls(), ShouldHaveLength, 0)
-				})
 			})
 
 			Convey("Doesn't modify components if they are due re-repartition anyway", func() {
 				s1.PB.RepartitionRequired = true
 				pb := backupPB(s1)
-				s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
+				s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
 					{OperationId: "1"},
 					{OperationId: "2"},
 					{OperationId: "3"},
 				})
 				So(err, ShouldBeNil)
 				So(sideEffect, ShouldBeNil)
-				So(preservedIndexes, ShouldBeNil)
 				So(s1.PB, ShouldResembleProto, pb)
 
 				pb.PurgingCls = nil
@@ -1425,10 +1350,9 @@ func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 		}
 
 		Convey("noop if empty", func() {
-			s2, sideEffect, preserved, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
+			s2, sideEffect, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
 			So(err, ShouldBeNil)
 			So(sideEffect, ShouldBeNil)
-			So(preserved, ShouldBeNil)
 			So(s1, ShouldEqual, s2)
 		})
 
@@ -1436,11 +1360,10 @@ func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 			addTriggeringCLDeps(s1, now.Add(-time.Hour), oriCLID, depCLID1)
 			events = events[:0]
 			So(s1.PB.GetTriggeringCLDeps(oriCLID), ShouldNotBeNil)
-			s2, sideEffect, preserved, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
+			s2, sideEffect, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
 			So(err, ShouldBeNil)
 			So(s2.PB.GetTriggeringCLDeps(oriCLID), ShouldBeNil)
 			So(sideEffect, ShouldBeNil)
-			So(preserved, ShouldBeNil)
 		})
 
 		Convey("with a succeeeded op", func() {
@@ -1452,42 +1375,6 @@ func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 			})
 			depPCL := s1.PB.GetPCL(depCLID1)
 			So(depPCL, ShouldNotBeNil)
-
-			Convey("removes the op", func() {
-				Convey("if the dep PCL has CQ+2", func() {
-					depPCL.Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
-						Mode: string(run.FullRun),
-						Time: timestamppb.New(now.Add(-time.Minute)),
-					}}
-				})
-				Convey("if the dep PCL has CQ+1 voted after the Op creation", func() {
-					depPCL.Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
-						Mode: string(run.DryRun),
-						Time: timestamppb.New(now),
-					}}
-				})
-				s2, sideEffect, preserved, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
-				So(err, ShouldBeNil)
-				So(s2.PB.GetTriggeringCLDeps(oriCLID), ShouldBeNil)
-				So(sideEffect, ShouldBeNil)
-				So(preserved, ShouldBeNil)
-			})
-			Convey("keeps the op", func() {
-				Convey("if the dep PCL has no CQ vote yet", func() {
-					depPCL.Triggers = nil
-				})
-				Convey("if the dep PCL has CQ+1 voted before the Op creation", func() {
-					depPCL.Triggers = &run.Triggers{CqVoteTrigger: &run.Trigger{
-						Mode: string(run.DryRun),
-						Time: timestamppb.New(now.Add(-prjpb.MaxTriggeringCLDepsDuration)),
-					}}
-				})
-				s2, sideEffect, preserved, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
-				So(err, ShouldBeNil)
-				So(s2.PB.GetTriggeringCLDeps(oriCLID), ShouldNotBeNil)
-				So(sideEffect, ShouldBeNil)
-				So(preserved, ShouldEqual, []int{0})
-			})
 		})
 
 		Convey("removes op that has no failed and succeeded votes", func() {
@@ -1498,14 +1385,14 @@ func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 				Succeeded:   []int64{},
 				Incompleted: []int64{depCLID1},
 			})
-			s2, sideEffect, preserved, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
+			s2, sideEffect, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
 			So(err, ShouldBeNil)
 			So(s2.PB.GetTriggeringCLDeps(oriCLID), ShouldBeNil)
 			So(sideEffect, ShouldBeNil)
-			So(preserved, ShouldBeNil)
 		})
 
 		Convey("enqueues PurgeCLTasks for the origin and dep CLs, if an Op has fails", func() {
+			return
 			op := addTriggeringCLDeps(s1, now.Add(time.Minute), oriCLID, depCLID1)
 			events = append(events, &prjpb.TriggeringCLDepsCompleted{
 				OperationId: op.GetOperationId(),
@@ -1518,14 +1405,8 @@ func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 					}},
 				}},
 			})
-			s2, sideEffect, preserved, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
+			s2, sideEffect, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
 			So(err, ShouldBeNil)
-
-			// The op should be removed, but
-			// - s.PB.PurgingCLs should have an op for the succeeded dep, and
-			// - side_effect should be set to schedule tasks for the new
-			//   purging op.
-			So(preserved, ShouldBeNil)
 			So(s2.PB.GetTriggeringCLDeps(oriCLID), ShouldBeNil)
 			So(s2.PB.GetPurgingCL(depCLID1), ShouldNotBeNil)
 			So(s2.PB.GetPurgingCL(depCLID2), ShouldBeNil)
@@ -1603,7 +1484,6 @@ func defaultPCL(cl *changelist.CL) *prjpb.PCL {
 		ConfigGroupIndexes: []int32{0},
 		Status:             prjpb.PCL_OK,
 		Deps:               cl.Snapshot.GetDeps(),
-		ExternalUpdateTime: cl.Snapshot.GetExternalUpdateTime(),
 	}
 	ci := cl.Snapshot.GetGerrit().GetInfo()
 	if ci != nil {

@@ -201,9 +201,11 @@ message PCL {
   // triggers be purged.
   repeated PurgeReason purge_reasons = 17;
 
-  // The timestamp from external system.
-  // Used to determine if re-querying external system is needed.
-  google.protobuf.Timestamp external_update_time = 18;
+  // Outdated if set means Snapshot must be considered likely outdated due to
+  // recent CV mutations.
+  //
+  // In particular, Project Manager does not act on the CLs with .Outdated set.
+  cv.internal.changelist.Snapshot.Outdated outdated = 18;
 }
 
 // PRun is an incomplete Run on which CV is currently working.

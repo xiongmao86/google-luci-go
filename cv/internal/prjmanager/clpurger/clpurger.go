@@ -113,6 +113,7 @@ func (p *Purger) PurgeCL(ctx context.Context, task *prjpb.PurgeCLTask) error {
 }
 
 func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask) error {
+	ctx = logging.SetField(ctx, "mce", "1")
 	cl := &changelist.CL{ID: common.CLID(task.GetPurgingCl().GetClid())}
 	if err := datastore.Get(ctx, cl); err != nil {
 		return errors.Annotate(err, "failed to load %d", cl.ID).Tag(transient.Tag).Err()
@@ -174,6 +175,17 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 	switch {
 	case err == nil:
 		logging.Debugf(ctx, "purging done")
+		_, err = p.clMutator.Update(ctx, task.GetLuciProject(), cl.ID, func(cl *changelist.CL) error {
+			if cl.Snapshot == nil || cl.Snapshot.GetOutdated() != nil {
+				return changelist.ErrStopMutation // noop
+			}
+			cl.Snapshot.Outdated = &changelist.Snapshot_Outdated{}
+			return nil
+		})
+		if err != nil {
+			return errors.Annotate(err, "CLMutator.Update").Err()
+		}
+		logging.Debugf(ctx, "marked it as outdated")
 	case trigger.ErrResetPreconditionFailedTag.In(err):
 		logging.Debugf(ctx, "cancel is not necessary: %s", err)
 	case trigger.ErrResetPermanentTag.In(err):

@@ -91,7 +91,7 @@ func TestTriggerer(t *testing.T) {
 		clMutator := changelist.NewMutator(ct.TQDispatcher, pmNotifier, nil, tjNotifier)
 		clUpdater := changelist.NewUpdater(ct.TQDispatcher, clMutator)
 		gerritupdater.RegisterUpdater(clUpdater, ct.GFactory())
-		triggerer := New(pmNotifier, ct.GFactory())
+		triggerer := New(pmNotifier, ct.GFactory(), clUpdater, clMutator)
 		refreshCL := func() {
 			for _, change := range []int64{change1, change2, change3} {
 				So(clUpdater.TestingForceUpdate(ctx, &changelist.UpdateCLTask{
