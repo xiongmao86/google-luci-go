@@ -87,6 +87,41 @@
       "parentUuid": "b5890e58_859a7c7f",
       "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecff2a3f_e53608b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-11-10T21:46:44Z",
+      "side": 1,
+      "message": "Let me know if there are any other open questions and if this is ready for another review.",
+      "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3bee101_6b4f2ac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-11-10T21:46:44Z",
+      "side": 1,
+      "message": "The partner write access support is done. Though there\u0027s only 1 partner (Intel) so far but we\u0027re going to onboard more soon which is why we wanted to have this feature soon.",
+      "parentUuid": "3c1f4cba_55b78926",
+      "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
