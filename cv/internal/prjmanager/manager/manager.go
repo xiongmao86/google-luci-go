@@ -304,11 +304,9 @@ type triageResult struct {
 		events eventbox.Events
 		purges []*prjpb.PurgeCompleted
 	}
-	triggeringCLsCompleted struct {
-		events    eventbox.Events
-		succeeded []*prjpb.TriggeringCLsCompleted_OpResult
-		failed    []*prjpb.TriggeringCLsCompleted_OpResult
-		skipped   []*prjpb.TriggeringCLsCompleted_OpResult
+	triggeringCLDepsCompleted struct {
+		events   eventbox.Events
+		triggers []*prjpb.TriggeringCLDepsCompleted
 	}
 }
 
@@ -344,14 +342,9 @@ func (tr *triageResult) triage(ctx context.Context, item eventbox.Event) {
 	case *prjpb.Event_PurgeCompleted:
 		tr.purgesCompleted.events = append(tr.purgesCompleted.events, item)
 		tr.purgesCompleted.purges = append(tr.purgesCompleted.purges, v.PurgeCompleted)
-	case *prjpb.Event_TriggeringClsCompleted:
-		tr.triggeringCLsCompleted.events = append(tr.triggeringCLsCompleted.events, item)
-		tr.triggeringCLsCompleted.succeeded = append(
-			tr.triggeringCLsCompleted.succeeded, v.TriggeringClsCompleted.GetSucceeded()...)
-		tr.triggeringCLsCompleted.failed = append(
-			tr.triggeringCLsCompleted.failed, v.TriggeringClsCompleted.GetFailed()...)
-		tr.triggeringCLsCompleted.skipped = append(
-			tr.triggeringCLsCompleted.skipped, v.TriggeringClsCompleted.GetSkipped()...)
+	case *prjpb.Event_TriggeringClDepsCompleted:
+		tr.triggeringCLDepsCompleted.events = append(tr.triggeringCLDepsCompleted.events, item)
+		tr.triggeringCLDepsCompleted.triggers = append(tr.triggeringCLDepsCompleted.triggers, v.TriggeringClDepsCompleted)
 	default:
 		panic(fmt.Errorf("unknown event: %T [id=%q]", e.GetEvent(), item.ID))
 	}
@@ -406,6 +399,7 @@ func (tr *triageResult) removeCLUpdateNoops() {
 func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.State) ([]eventbox.Transition, error) {
 	var err error
 	var se state.SideEffect
+	var preservedEvents []eventbox.Event
 	ret := make([]eventbox.Transition, 0, 7)
 
 	if upgraded := s.UpgradeIfNecessary(); upgraded != s {
@@ -488,17 +482,20 @@ func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.
 		TransitionTo: s,
 	})
 
-	// OnTriggeringCLsCompleted may expire triggers even without incoming event.
-	s, se, err = proc.handler.OnTriggeringCLsCompleted(ctx, s,
-		tr.triggeringCLsCompleted.succeeded,
-		tr.triggeringCLsCompleted.failed,
-		tr.triggeringCLsCompleted.skipped,
+	// OnTriggeringCLDepsCompleted may expire triggers even without incoming event.
+	var toPreserve []int
+	s, se, toPreserve, err = proc.handler.OnTriggeringCLDepsCompleted(ctx, s,
+		tr.triggeringCLDepsCompleted.triggers,
 	)
 	if err != nil {
 		return nil, err
 	}
+	for _, index := range toPreserve {
+		preservedEvents = append(preservedEvents, tr.triggeringCLDepsCompleted.events[index])
+	}
+
 	ret = append(ret, eventbox.Transition{
-		Events:       tr.triggeringCLsCompleted.events,
+		Events:       tr.triggeringCLDepsCompleted.events,
 		SideEffectFn: state.SideEffectFn(se),
 		TransitionTo: s,
 	})
@@ -507,6 +504,7 @@ func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.
 		return nil, err
 	}
 	return append(ret, eventbox.Transition{
+		Events:       preservedEvents,
 		SideEffectFn: state.SideEffectFn(se),
 		TransitionTo: s,
 	}), nil
