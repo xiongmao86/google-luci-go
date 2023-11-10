@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77722d27_aa7a6ef8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-10T00:00:57Z",
+      "side": 1,
+      "message": "PTAL. I think this concludes the core Swarming entities.\n\nThere are bunch of other auxiliary entities related to BQ export, configs, etc. derived based on existing things. I think for most of them we\u0027ll just make Go code store parallel copies (to avoid doing unnecessary Python \u003c-\u003e Go interop).",
+      "revId": "41cc41bc19141bcbb76f63182efdaa3f8c5e9d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
