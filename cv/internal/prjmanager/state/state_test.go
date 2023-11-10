@@ -1194,9 +1194,10 @@ func TestOnPurgesCompleted(t *testing.T) {
 
 		Convey("Empty", func() {
 			s1 := &State{PB: &prjpb.PState{}}
-			s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{{OperationId: "op1"}})
+			s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{{OperationId: "op1"}})
 			So(err, ShouldBeNil)
 			So(sideEffect, ShouldBeNil)
+			So(preservedIndexes, ShouldBeNil)
 			So(s1, ShouldEqual, s2)
 		})
 
@@ -1228,13 +1229,21 @@ func TestOnPurgesCompleted(t *testing.T) {
 					{Clids: []int64{2}, TriageRequired: true},
 					{Clids: []int64{3}},
 				},
+				// PCLs are supposed to be sorted.
+				Pcls: []*prjpb.PCL{
+					{Clid: int64(1)},
+					{Clid: int64(2)},
+					{Clid: int64(3)},
+					{Clid: int64(9)},
+				},
 			}}
 			pb := backupPB(s1)
 
 			Convey("Expires and removed", func() {
-				s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{{OperationId: "1"}})
+				s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{{OperationId: "1"}})
 				So(err, ShouldBeNil)
 				So(sideEffect, ShouldBeNil)
+				So(preservedIndexes, ShouldBeNil)
 				So(s1.PB, ShouldResembleProto, pb)
 
 				pb.PurgingCls = []*prjpb.PurgingCL{
@@ -1253,7 +1262,7 @@ func TestOnPurgesCompleted(t *testing.T) {
 			})
 
 			Convey("All removed", func() {
-				s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
+				s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
 					{OperationId: "3"},
 					{OperationId: "1"},
 					{OperationId: "5"},
@@ -1261,6 +1270,7 @@ func TestOnPurgesCompleted(t *testing.T) {
 				})
 				So(err, ShouldBeNil)
 				So(sideEffect, ShouldBeNil)
+				So(preservedIndexes, ShouldBeNil)
 				So(s1.PB, ShouldResembleProto, pb)
 
 				pb.PurgingCls = nil
@@ -1273,16 +1283,75 @@ func TestOnPurgesCompleted(t *testing.T) {
 				So(s2.PB, ShouldResembleProto, pb)
 			})
 
+			Convey("All removed, but some PCLs still have votes", func() {
+				now := testclock.TestRecentTimeUTC
+				s1.PB.Pcls[0].Triggers = &run.Triggers{
+					CqVoteTrigger: &run.Trigger{
+						Mode: string(run.FullRun),
+					},
+				}
+				s1.PB.Pcls[1].Triggers = &run.Triggers{
+					NewPatchsetRunTrigger: &run.Trigger{
+						Mode: string(run.NewPatchsetRun),
+					},
+				}
+
+				Convey("with old ts", func() {
+					oldTS := timestamppb.New(now.Add(-10 * time.Minute))
+					s1.PB.Pcls[0].Triggers.CqVoteTrigger.Time = oldTS
+					s1.PB.Pcls[1].Triggers.NewPatchsetRunTrigger.Time = oldTS
+					pb = backupPB(s1)
+					s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
+						{OperationId: "3"},
+						{OperationId: "1"}, // to be preserved
+						{OperationId: "5"},
+						{OperationId: "2"}, // to be preserved
+					})
+					So(err, ShouldBeNil)
+					So(sideEffect, ShouldBeNil)
+					So(s1.PB, ShouldResembleProto, pb)
+
+					// verify that it preserves those two events and
+					// the corresponding PurgingCL(s).
+					So(preservedIndexes, ShouldEqual, []int{1, 3})
+					So(s2.PB.GetPurgingCls(), ShouldResembleProto, []*prjpb.PurgingCL{
+						s1.PB.PurgingCls[0],
+						s1.PB.PurgingCls[1],
+					})
+				})
+				Convey("with new ts", func() {
+					newTS := timestamppb.New(now.Add(10 * time.Minute))
+					s1.PB.Pcls[0].Triggers.CqVoteTrigger.Time = newTS
+					s1.PB.Pcls[1].Triggers.NewPatchsetRunTrigger.Time = newTS
+					pb = backupPB(s1)
+					s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
+						{OperationId: "3"},
+						{OperationId: "1"},
+						{OperationId: "5"},
+						{OperationId: "2"},
+					})
+					So(err, ShouldBeNil)
+					So(sideEffect, ShouldBeNil)
+					So(s1.PB, ShouldResembleProto, pb)
+
+					// verify that the ops and PurgingCLs are removed, although
+					// two of them still have votes, but with new timestamps.
+					So(preservedIndexes, ShouldBeNil)
+					So(s2.PB.GetPurgingCls(), ShouldHaveLength, 0)
+				})
+			})
+
 			Convey("Doesn't modify components if they are due re-repartition anyway", func() {
 				s1.PB.RepartitionRequired = true
 				pb := backupPB(s1)
-				s2, sideEffect, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
+				s2, sideEffect, preservedIndexes, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
 					{OperationId: "1"},
 					{OperationId: "2"},
 					{OperationId: "3"},
 				})
 				So(err, ShouldBeNil)
 				So(sideEffect, ShouldBeNil)
+				So(preservedIndexes, ShouldBeNil)
 				So(s1.PB, ShouldResembleProto, pb)
 
 				pb.PurgingCls = nil
