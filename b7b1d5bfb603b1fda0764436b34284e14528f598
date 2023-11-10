@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba392bb_d8008a5a",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-10T20:07:00Z",
+      "side": 1,
+      "message": "From the docs: https://pkg.go.dev/google.golang.org/protobuf/encoding/protojson#Marshal\n\n```\nDo not depend on the output being stable. It may change over time across different versions of the program.\n```\n\nThis is probably the cause of the test flakiness.",
+      "revId": "b7b1d5bfb603b1fda0764436b34284e14528f598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ed9ac30_a0a816e0",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "This unfortunately intentional behavior of protojson (and prototext) packages: https://protobuf.dev/reference/go/faq/#unstable-json\n\nYou can change the test to \"normalize\" expected JSON-encoded fields by using https://pkg.go.dev/encoding/json#Indent e.g. https://go.dev/play/p/LsY8QvlJ7i7",
       "parentUuid": "8ed9ac30_a0a816e0",
+      "revId": "b7b1d5bfb603b1fda0764436b34284e14528f598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37931cca_e63ad60e",
+        "filename": "common/bq/eventupload_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-10T20:07:00Z",
+      "side": 1,
+      "message": "I ended up unmarshalling the output and comparing the structpb structs. Let me know if you\u0027d rather see a normalized JSON compare.",
+      "parentUuid": "7523911f_5b5628b4",
       "revId": "b7b1d5bfb603b1fda0764436b34284e14528f598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
