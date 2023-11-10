@@ -207,6 +207,10 @@ message PCL {
   // If set, describes problems that require that some or all of the PCL's
   // triggers be purged.
   repeated PurgeReason purge_reasons = 17;
+
+  // The timestamp from external system.
+  // Used to determine if re-querying external system is needed.
+  google.protobuf.Timestamp external_update_time = 18;
 }
 
 // PRun is an incomplete Run on which CV is currently working.
