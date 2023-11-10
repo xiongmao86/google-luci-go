@@ -39,6 +39,30 @@
       },
       "revId": "9c2e74961ce470ae7f904a9fe2a5772360c46f66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af5cdf1_125ae249",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-10T14:40:40Z",
+      "side": 1,
+      "message": "It used to be a RPC endpoint on the buildbucket Builds service. We did an analysis and went with pubsub to prevent message loss in the event of buildbucket crashing. It does increase latency a little, but that\u0027s why we have UpdateID in the task proto. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/task.proto;l\u003d62",
+      "parentUuid": "05651fac_6843bbc1",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "9c2e74961ce470ae7f904a9fe2a5772360c46f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
