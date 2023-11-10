@@ -90,10 +90,6 @@ func main() {
 		secrets.NewModuleFromFlags(),
 		tq.NewModuleFromFlags(),
 	}
-	luciAnalysisProject := ""
-	flag.StringVar(
-		&luciAnalysisProject, "luci-analysis-project", luciAnalysisProject, `the GCP project id of LUCI analysis.`,
-	)
 	uiRedirectURL := "luci-milo-dev.appspot.com/ui/bisection"
 	flag.StringVar(
 		&uiRedirectURL, "ui-redirect-url", uiRedirectURL, `the redirect url for the frontend.`,
@@ -148,15 +144,15 @@ func main() {
 
 		// Task queues
 		compilefailuredetection.RegisterTaskClass()
-		if err := revertculprit.RegisterTaskClass(srv, luciAnalysisProject); err != nil {
+		if err := revertculprit.RegisterTaskClass(srv); err != nil {
 			return errors.Annotate(err, "register revert culprit").Err()
 		}
 		cancelanalysis.RegisterTaskClass()
 		culpritverification.RegisterTaskClass()
-		if err := testfailuredetection.RegisterTaskClass(srv, luciAnalysisProject); err != nil {
+		if err := testfailuredetection.RegisterTaskClass(srv); err != nil {
 			return errors.Annotate(err, "register test failure detection").Err()
 		}
-		if err := bisection.RegisterTaskClass(srv, luciAnalysisProject); err != nil {
+		if err := bisection.RegisterTaskClass(srv); err != nil {
 			return errors.Annotate(err, "register test failure bisector").Err()
 		}
 

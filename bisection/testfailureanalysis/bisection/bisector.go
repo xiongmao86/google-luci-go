@@ -61,9 +61,9 @@ var taskClassRef = tq.RegisterTaskClass(tq.TaskClass{
 })
 
 // RegisterTaskClass registers the task class for tq dispatcher.
-func RegisterTaskClass(srv *server.Server, luciAnalysisProject string) error {
+func RegisterTaskClass(srv *server.Server) error {
 	ctx := srv.Context
-	client, err := lucianalysis.NewClient(ctx, srv.Options.CloudProject, luciAnalysisProject)
+	client, err := lucianalysis.NewClient(ctx, srv.Options.CloudProject, lucianalysis.LUCIAnalysisProject)
 	if err != nil {
 		return err
 	}
