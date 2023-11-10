@@ -227,6 +227,7 @@ func TestUpdateConfig(t *testing.T) {
 							Email:           gf.U("user-1").GetEmail(),
 							GerritAccountId: gf.U("user-1").GetAccountId(),
 						}},
+						ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 					},
 					{
 						Clid:               int64(cl202.ID),
@@ -239,6 +240,7 @@ func TestUpdateConfig(t *testing.T) {
 							Email:           gf.U("user-2").GetEmail(),
 							GerritAccountId: gf.U("user-2").GetAccountId(),
 						}},
+						ExternalUpdateTime: cl202.Snapshot.GetExternalUpdateTime(),
 					},
 					{
 						Clid:               int64(cl203.ID),
@@ -251,7 +253,8 @@ func TestUpdateConfig(t *testing.T) {
 							Email:           gf.U("user-2").GetEmail(),
 							GerritAccountId: gf.U("user-2").GetAccountId(),
 						}},
-						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
+						Deps:               []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
+						ExternalUpdateTime: cl203.Snapshot.GetExternalUpdateTime(),
 					},
 				},
 				Components: []*prjpb.Component{
@@ -307,6 +310,7 @@ func TestUpdateConfig(t *testing.T) {
 								Email:           gf.U("user-1").GetEmail(),
 								GerritAccountId: gf.U("user-1").GetAccountId(),
 							}},
+							ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 						},
 						pb1.Pcls[1], // #202 didn't change.
 						pb1.Pcls[2], // #203 didn't change.
@@ -423,6 +427,7 @@ func TestUpdateConfig(t *testing.T) {
 						Email:           gf.U("user-1").GetEmail(),
 						GerritAccountId: gf.U("user-1").GetAccountId(),
 					}},
+					ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 				}
 				Convey("CL snapshotted with current config", func() {
 					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
@@ -504,6 +509,7 @@ func TestUpdateConfig(t *testing.T) {
 						},
 						ApplyTo: &prjpb.PurgeReason_AllActiveTriggers{AllActiveTriggers: true},
 					}},
+					ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 					Errors: []*changelist.CLError{{Kind: &changelist.CLError_WatchedByManyProjects_{
 						WatchedByManyProjects: &changelist.CLError_WatchedByManyProjects{
 							Projects: []string{s1.PB.GetLuciProject(), "another"},
@@ -627,6 +633,7 @@ func TestOnCLsUpdated(t *testing.T) {
 						Email:           gf.U("user-1").GetEmail(),
 						GerritAccountId: gf.U("user-1").GetAccountId(),
 					}},
+					ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 				},
 			})
 			So(s1.PB.RepartitionRequired, ShouldBeTrue)
@@ -686,7 +693,8 @@ func TestOnCLsUpdated(t *testing.T) {
 							Email:           gf.U("user-2").GetEmail(),
 							GerritAccountId: gf.U("user-2").GetAccountId(),
 						}},
-						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
+						Deps:               []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
+						ExternalUpdateTime: cl203.Snapshot.GetExternalUpdateTime(),
 					},
 				},
 				RepartitionRequired: true,
@@ -717,6 +725,7 @@ func TestOnCLsUpdated(t *testing.T) {
 					Mode: string(run.FullRun),
 					Time: triggerTS,
 				}},
+				ExternalUpdateTime: cl101.Snapshot.GetExternalUpdateTime(),
 			}
 			s1 := &State{PB: &prjpb.PState{
 				LuciProject:      ct.lProject,
@@ -725,16 +734,18 @@ func TestOnCLsUpdated(t *testing.T) {
 				ConfigGroupNames: []string{"g0", "g1"},
 				Pcls: sortPCLs([]*prjpb.PCL{
 					pcl101,
+					// This is an old Snapshot to be updated.
 					{
 						Clid:               int64(cl203.ID),
-						Eversion:           1,
-						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
-						Triggers: &run.Triggers{CqVoteTrigger: &run.Trigger{
-							Mode: string(run.DryRun),
-							Time: triggerTS,
-						}},
-						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
+						ConfigGroupIndexes: []int32{1},
+						Deps:               []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
+						// the following fields should be updated with cl203.Snapshot.
+						Eversion: cl203.EVersion - 1,
+						Triggers: nil,
+						ExternalUpdateTime: timestamppb.New(
+							cl203.Snapshot.GetExternalUpdateTime().AsTime().Add(-time.Minute),
+						),
 					},
 				}),
 			}}
@@ -744,7 +755,7 @@ func TestOnCLsUpdated(t *testing.T) {
 				404:             404,            // doesn't even exist
 				int64(cl202.ID): cl202.EVersion, // new
 				int64(cl101.ID): cl101.EVersion, // unchanged
-				int64(cl203.ID): 3,              // updated
+				int64(cl203.ID): cl203.EVersion, // updated
 			})
 			So(err, ShouldBeNil)
 			So(s1.PB, ShouldResembleProto, pb1)
@@ -772,6 +783,7 @@ func TestOnCLsUpdated(t *testing.T) {
 							Email:           gf.U("user-2").GetEmail(),
 							GerritAccountId: gf.U("user-2").GetAccountId(),
 						}},
+						ExternalUpdateTime: cl202.Snapshot.GetExternalUpdateTime(),
 					},
 					{ // updated
 						Clid:               int64(cl203.ID),
@@ -784,7 +796,8 @@ func TestOnCLsUpdated(t *testing.T) {
 							Email:           gf.U("user-2").GetEmail(),
 							GerritAccountId: gf.U("user-2").GetAccountId(),
 						}},
-						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
+						Deps:               []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
+						ExternalUpdateTime: cl203.Snapshot.GetExternalUpdateTime(),
 					},
 				}),
 				RepartitionRequired: true,
@@ -1491,6 +1504,7 @@ func defaultPCL(cl *changelist.CL) *prjpb.PCL {
 		ConfigGroupIndexes: []int32{0},
 		Status:             prjpb.PCL_OK,
 		Deps:               cl.Snapshot.GetDeps(),
+		ExternalUpdateTime: cl.Snapshot.GetExternalUpdateTime(),
 	}
 	ci := cl.Snapshot.GetGerrit().GetInfo()
 	if ci != nil {
