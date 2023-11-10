@@ -259,6 +259,7 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 		}
 	}
 
+	pcl.ExternalUpdateTime = cl.Snapshot.GetExternalUpdateTime()
 	pcl.Deps = cl.Snapshot.GetDeps()
 	for _, d := range pcl.GetDeps() {
 		if d.GetClid() == pcl.GetClid() {
