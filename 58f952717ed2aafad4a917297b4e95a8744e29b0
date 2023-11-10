@@ -16,6 +16,24 @@
       "message": "This is definitely a legit concern. Something just come in my mind, instead of introducing new field to mitigate the bug. Could we just reuse the existing [outdated field](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/storage.proto;l\u003d60-71;drc\u003deb51fbbb11b691c81cbc1116b39917375d7fc1d4) and set CL as outdated as soon as the vote completes so that Project Manager would only process the CL only when it has up-to-date CL information?",
       "revId": "58f952717ed2aafad4a917297b4e95a8744e29b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39b1ea8_ec004a85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-10T18:56:50Z",
+      "side": 1,
+      "message": "I like the idea, but I\u0027m on the fence, because it will have to require cltriggerer and clpurger to write two ds entities.\n- cl.Snapshot.Outdated{}\n- pcl.Outdated{}\n\nAs you know, clpurger and cltriggerer are executing their jobs independent of the PM. Hence,\n- PM.evalCLs and cltriggerer and clpurger may cause data contention if they both write to PCLs.\n- clUpdater, cltriggerer, and clpurger may cause data content if many of them attempt to modify the same entity.\n\nI guess the chance is probably low, but if the code executes both entities within a single transaction, the chance may as high as once a week. hm...I guess it\u0027s probably fine, but I\u0027d still like to test it.\n\nLet me...do some test",
+      "parentUuid": "f420ab71_cb00e04e",
+      "revId": "58f952717ed2aafad4a917297b4e95a8744e29b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
