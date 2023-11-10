@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82836ab5_5a33e306",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-10T19:34:27Z",
+      "side": 1,
+      "message": "I somehow feel like this is an acceptable risk even if we don\u0027t fix. If we don\u0027t fix, the worst case scenario would be LUCI CV CQ+2 CL1 again and the run fails again then the failure would populate to the run on CL2 and the run gets cancelled.\n\nI\u0027ll postpone reviewing this CL until we resolve [this comment](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5018528/comments/f420ab71_cb00e04e). If we all agree setting outdated would be the way to go, then if we still feel like this bug is a problem. clpurger could also utilize the same technique.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "27d621ae33cf07aab61afe4ca78e5fddb57d118b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
