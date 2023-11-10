@@ -70,6 +70,24 @@
       "parentUuid": "c39b1ea8_ec004a85",
       "revId": "58f952717ed2aafad4a917297b4e95a8744e29b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd6d223_dd04ec6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-10T19:21:43Z",
+      "side": 1,
+      "message": "ah you are right. let me...play with cv-dev.",
+      "parentUuid": "5a2c9975_45336747",
+      "revId": "58f952717ed2aafad4a917297b4e95a8744e29b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
