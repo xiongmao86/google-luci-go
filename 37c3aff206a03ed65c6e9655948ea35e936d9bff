@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "775105cd_3ecef566",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-10T19:15:51Z",
+      "side": 1,
+      "message": "\u003e The reason why each handler puts the input events back to the Transition{} is because of PostProcessFn, I believe.\n\nI don\u0027t think that\u0027s the reason. events are added to transition because it instructs eventbox to consume/delete the events along with the state transition. (See [comment](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/eventbox/box.go;l\u003d365-366;drc\u003d8418d8836dec771c032cbee101e879e6ecb42f2a) and [implementation](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/eventbox/box.go;l\u003d386-388;drc\u003d8418d8836dec771c032cbee101e879e6ecb42f2a). Therefore, each handler add events to the Transition struct after handling because the handler has consumed the events and those events should be removed from the eventbox. But here, you are not preserving anything at all because L498 would remove all the completion events.\n\n\n\u003e Thus, if you look at the logic of OnTriggeringCLDepsCompleted(), it does NOT remove the op until the PCL gets updated.\n\u003e \n\u003e There is another problem with the approach. If OnTriggeringCLDepsCompleted() doesn\u0027t preserve the completion event, the Op will not be re-evaluated even after the PCL gets updated with the CQ vote. There are possible solutions.\n\nThis is certainly a problem. 3 sounds like the most reasonable option among all 3. I\u0027m also wondering if we follow the idea suggested in [this comment](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5018528/comments/f420ab71_cb00e04e), would it be an alternative solution that.\n\n1. the task marks CL as outdated before sending the completion event.\n2. OnTriggeringCLDepsCompleted simply clean up the op whether even bother checking whether the external state is up-to-date and firing purge task if necessary.\n3. PCL would be either in outdated status or up-to-date (because CL should be mark as outdated before PM process TriggeringCLDepsCompleted event) so the triager shouldn\u0027t triggering yet another triggeringCLDeps task",
+      "parentUuid": "c106b332_c36c10b6",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 32
+      },
+      "revId": "37c3aff206a03ed65c6e9655948ea35e936d9bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abdd3c43_01dc170c",
         "filename": "cv/internal/prjmanager/state/handler.go",
         "patchSetId": 3
