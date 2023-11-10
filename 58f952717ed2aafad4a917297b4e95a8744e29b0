@@ -34,6 +34,24 @@
       "parentUuid": "f420ab71_cb00e04e",
       "revId": "58f952717ed2aafad4a917297b4e95a8744e29b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba9f8fa_7348f5e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-10T19:14:42Z",
+      "side": 1,
+      "message": "You know what? I actually realized that clpurger cannot update PCL.\n\nPCL is actually stored in the PState entity, which is handled by PM. All PM handlers assume that it\u0027s the only single concurrent execution of the given PState at any given moment, just like RM functions are written with the assumption that there is at most one execution of RM for a given Run at any given moment.\n\nSo...I\u0027m afraid of updating the PCL status inside cltriggerer and clpurger.",
+      "parentUuid": "c39b1ea8_ec004a85",
+      "revId": "58f952717ed2aafad4a917297b4e95a8744e29b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
