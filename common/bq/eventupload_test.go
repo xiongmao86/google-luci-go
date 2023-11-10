@@ -113,7 +113,7 @@ func TestSave(t *testing.T) {
 			},
 			"foo":          "Y",
 			"foo_repeated": []any{"Y", "X"},
-			"struct":       `{"num":1,"str":"a"}`,
+			"struct":       `{"num":1, "str":"a"}`,
 			"duration":     2.003,
 			"first":        map[string]bigquery.Value{"name": "first"},
 			"string_map": []any{
@@ -153,6 +153,95 @@ func TestSave(t *testing.T) {
 			"bq_type_override": int64(0),
 			"foo":              "X", // enums are always set
 			"name":             "",  // in proto3, empty string and unset are indistinguishable
+		})
+	})
+
+	Convey("empty optional enum", t, func() {
+		r := &Row{
+			Message:  &testdata.TestOptionalEnumMessage{},
+			InsertID: "testid",
+		}
+		row, id, err := r.Save()
+		So(err, ShouldBeNil)
+		So(id, ShouldEqual, "testid")
+		So(row, ShouldResemble, map[string]bigquery.Value{
+			// only scalar proto fields
+			// because for them, proto3 does not distinguish empty and unset
+			// values.
+			"bar":  "Q", // enums are always set
+			"name": "",  // in proto3, empty string and unset are indistinguishable
+		})
+	})
+
+	Convey("repeated fields", t, func() {
+		Convey("empty message", func() {
+			r := &Row{
+				Message:  &testdata.TestRepeatedFieldMessage{},
+				InsertID: "testid",
+			}
+			row, id, err := r.Save()
+			So(err, ShouldBeNil)
+			So(id, ShouldEqual, "testid")
+			So(row, ShouldResemble, map[string]bigquery.Value{
+				// only scalar proto fields (ie. Name)
+				"name": "",
+			})
+		})
+
+		Convey("arrays of empty values", func() {
+			r := &Row{
+				Message: &testdata.TestRepeatedFieldMessage{
+					Name:    "",
+					Strings: []string{"", ""},
+					Bar:     []testdata.BAR{},
+					Nested:  []*testdata.NestedTestMessage{{}, {}},
+					Empties: []*emptypb.Empty{{}, {}},
+				},
+				InsertID: "testid",
+			}
+			row, id, err := r.Save()
+			So(err, ShouldBeNil)
+			So(id, ShouldEqual, "testid")
+			So(row, ShouldResemble, map[string]bigquery.Value{
+				// only scalar proto fields (ie. strings)
+				"name":    "",
+				"strings": []any{"", ""},
+				"nested": []any{
+					map[string]bigquery.Value{"name": ""},
+					map[string]bigquery.Value{"name": ""},
+				},
+			})
+		})
+
+		Convey("arrays of filled values", func() {
+			r := &Row{
+				Message: &testdata.TestRepeatedFieldMessage{
+					Name:    "Repeated Fields",
+					Strings: []string{"string1", "string2"},
+					Bar: []testdata.BAR{
+						testdata.BAR_Q,
+						testdata.BAR_R,
+					},
+					Nested: []*testdata.NestedTestMessage{
+						{Name: "nested1"},
+						{Name: "nested2"},
+					},
+					Empties: []*emptypb.Empty{{}, {}},
+				},
+				InsertID: "testid",
+			}
+			row, id, err := r.Save()
+			So(err, ShouldBeNil)
+			So(id, ShouldEqual, "testid")
+			So(row, ShouldResemble, map[string]bigquery.Value{
+				"name":    "Repeated Fields",
+				"strings": []any{"string1", "string2"},
+				"bar":     []any{"Q", "R"},
+				"nested": []any{
+					map[string]bigquery.Value{"name": "nested1"},
+					map[string]bigquery.Value{"name": "nested2"},
+				},
+			})
 		})
 	})
 }
