@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1138e6fd_291e8edf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-10T02:20:43Z",
+      "side": 1,
+      "message": "Can we rename this again to \"What\u0027s new\" since it is the purpose of the page?",
+      "revId": "3c9b2921d39e4a2f2ae7cbd7630c872d234e8cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
