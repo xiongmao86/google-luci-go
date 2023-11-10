@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62257d5_6bf02a03",
+        "filename": "common/bq/eventupload_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-10T09:24:23Z",
+      "side": 1,
+      "message": "I tried adding a `repeated int32` proto field, but this test would fail on the typing. I\u0027m guessing it has to do with `[]any{1,2,3}` being rather ambiguous.",
+      "revId": "662f095e57eda5aa81d7579e5c61a2bd88baeada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
