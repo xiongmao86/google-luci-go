@@ -52,6 +52,24 @@
       "parentUuid": "c39b1ea8_ec004a85",
       "revId": "58f952717ed2aafad4a917297b4e95a8744e29b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2c9975_45336747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-10T19:15:32Z",
+      "side": 1,
+      "message": "hmmm. I think cltriggerer and clpurger only needs to update `cl.Snapshot.Outdated`. In the next PM wakeup, PM would learn this information and setting the PCL status correctly.\n\nI also suspect if you are using CLMutator to update CL. It will even send CLUpdated event to PM.",
+      "parentUuid": "c39b1ea8_ec004a85",
+      "revId": "58f952717ed2aafad4a917297b4e95a8744e29b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
