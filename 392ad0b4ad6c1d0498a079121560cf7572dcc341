@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2591137f_f2b60c5f",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-10T00:33:05Z",
+      "side": 1,
+      "message": "Add a comment like \"Nice-to-have: this RunTask operation to be idempotent as well\" ?",
+      "range": {
+        "startLine": 321,
+        "startChar": 2,
+        "endLine": 321,
+        "endChar": 5
+      },
+      "revId": "392ad0b4ad6c1d0498a079121560cf7572dcc341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
