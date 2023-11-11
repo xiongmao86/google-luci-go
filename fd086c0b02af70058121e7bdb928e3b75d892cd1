@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b6e68f_5c6627d2",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-11T00:53:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c0cb930d_21dce300",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a92cc3b6_e56bc2b9",
@@ -338,6 +362,30 @@
       "side": 1,
       "message": "I\u0027ve added some tests for it.\n\nThe original code would (in essense) traverse through the proto message twice:\n1) `getFieldInfos` to collect the field descriptors\n2) `mapFromMessage` to traverse through the descriptors to build the BQ map\nWithin 1) `getFieldInfos`, it would skip any messages with empty/nil subfields.\n\nWe hand off the first step to the `protoreflect` package. For the second step (during our traversal through the descriptors), we have to discard nil values because the `protoreflect` package includes them within the descriptors.\n\nWithout this clause, we end up including `\"empties\":[]any{any(nil), any(nil)}` in the BQ map.\n\n`protoreflect` does offer a way to iterate through populated fields exclusively via `Message.Range`, but this also skips empty strings (and I believe 0 value scalars): https://pkg.go.dev/google.golang.org/protobuf@v1.31.0/reflect/protoreflect#Message.Range",
       "parentUuid": "8efad304_4caa4dcb",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 5
+      },
+      "revId": "fd086c0b02af70058121e7bdb928e3b75d892cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de7e415_7f41af8b",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-11T00:53:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "091bef76_ea9bc373",
       "range": {
         "startLine": 125,
         "startChar": 4,
