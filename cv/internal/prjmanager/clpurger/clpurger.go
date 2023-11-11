@@ -174,6 +174,16 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 	switch {
 	case err == nil:
 		logging.Debugf(ctx, "purging done")
+		_, err = p.clMutator.Update(ctx, task.GetLuciProject(), cl.ID, func(cl *changelist.CL) error {
+			if cl.Snapshot == nil || cl.Snapshot.GetOutdated() != nil {
+				return changelist.ErrStopMutation // noop
+			}
+			cl.Snapshot.Outdated = &changelist.Snapshot_Outdated{}
+			return nil
+		})
+		if err != nil {
+			return errors.Annotate(err, "CLMutator.Update").Err()
+		}
 	case trigger.ErrResetPreconditionFailedTag.In(err):
 		logging.Debugf(ctx, "cancel is not necessary: %s", err)
 	case trigger.ErrResetPermanentTag.In(err):
