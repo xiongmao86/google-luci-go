@@ -125,7 +125,7 @@ func (op *triggerDepOp) isAlreadyVoted(ctx context.Context, depCL *changelist.CL
 	return false
 }
 
-func (op *triggerDepOp) execute(ctx context.Context, gFactory gerrit.Factory, luciPrj string) error {
+func (op *triggerDepOp) execute(ctx context.Context, gFactory gerrit.Factory, luciPrj string, clMutator *changelist.Mutator, clUpdater *changelist.Updater) error {
 	if op.isCanceled.Load() {
 		return nil
 	}
@@ -145,22 +145,51 @@ func (op *triggerDepOp) execute(ctx context.Context, gFactory gerrit.Factory, lu
 		op.result.voteDone = true
 		return nil
 	}
-	gc, err := gFactory.MakeClient(ctx, depCL.Snapshot.GetGerrit().GetHost(), luciPrj)
-	if err != nil {
-		return errors.Annotate(err, "gFactory.MakeClient").Err()
-	}
-	voteReq := op.makeSetReviewRequest(depCL)
-	return gFactory.MakeMirrorIterator(ctx).RetryIfStale(func(opt grpc.CallOption) error {
-		if op.isCanceled.Load() {
-			return nil
+	if !op.result.voteDone {
+		gc, err := gFactory.MakeClient(ctx, depCL.Snapshot.GetGerrit().GetHost(), luciPrj)
+		if err != nil {
+			return errors.Annotate(err, "gFactory.MakeClient").Err()
 		}
-		_, err := gc.SetReview(ctx, voteReq, opt)
-		op.result.lastErr = processGerritErr(ctx, err)
-		if op.result.lastErr != nil {
-			return op.result.lastErr
+		voteReq := op.makeSetReviewRequest(depCL)
+		err = gFactory.MakeMirrorIterator(ctx).RetryIfStale(func(opt grpc.CallOption) error {
+			if op.isCanceled.Load() {
+				return nil
+			}
+			_, err := gc.SetReview(ctx, voteReq, opt)
+			op.result.lastErr = processGerritErr(ctx, err)
+			if op.result.lastErr != nil {
+				return op.result.lastErr
+			}
+			return nil
+		})
+		if err != nil {
+			return err
 		}
 		op.result.voteDone = true
+	}
+	// If the below DS operations fail, this DepOp will keep retrying until
+	// the contex expires. If they keep failing until the expiration,
+	// this DepOp will be considered as success, as op.result.voteDone is
+	// already set to True. Probably, the deadline is long enough such that
+	// there is a very high chance that the CL snapshot has been updated
+	// already.
+	_, err := clMutator.Update(ctx, luciPrj, depCL.ID, func(cl *changelist.CL) error {
+		if cl.Snapshot == nil || cl.Snapshot.GetOutdated() != nil {
+			return changelist.ErrStopMutation // noop
+		}
+		cl.Snapshot.Outdated = &changelist.Snapshot_Outdated{}
 		return nil
+	})
+	if err != nil {
+		return errors.Annotate(err, "CLMutator.Update").Err()
+	}
+	// Schedule a refresh of a CL.
+	// TODO(crbug.com/1284393): use Gerrit's consistency-on-demand when available.
+	return clUpdater.Schedule(ctx, &changelist.UpdateCLTask{
+		LuciProject: luciPrj,
+		ExternalId:  string(depCL.ExternalID),
+		Id:          int64(depCL.ID),
+		Requester:   changelist.UpdateCLTask_CL_PURGER,
 	})
 }
 
