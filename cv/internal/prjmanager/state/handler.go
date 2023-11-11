@@ -399,79 +399,73 @@ func (h *Handler) ExecDeferred(ctx context.Context, s *State) (_ *State, __ Side
 	return s, sideEffect, nil
 }
 
-// OnTriggeringCLsCompleted manages the tracked TriggeringCL ops with the op completion results.
-func (h *Handler) OnTriggeringCLsCompleted(ctx context.Context, s *State, succeeded, failed, skipped []*prjpb.TriggeringCLsCompleted_OpResult) (_ *State, __ SideEffect, err error) {
+// OnTriggeringCLDepsCompleted manages TriggeringCLDeps completion events.
+func (h *Handler) OnTriggeringCLDepsCompleted(ctx context.Context, s *State, events []*prjpb.TriggeringCLDepsCompleted) (_ *State, __ SideEffect, err error) {
 	s.ensureNotYetCloned()
 
-	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/prjmanager/impl/state/OnTriggeringCLsCompleted")
+	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/prjmanager/impl/state/OnTriggeringCLDepsCompleted")
 	defer func() { tracing.End(span, err) }()
 
-	// This function handles the following cases.
-	// 1. The PCL of a given TriggeringCL has the CQ vote.
-	// The happiest path. Remove the TriggeringCL task.
-	//
-	// 2. The op succceeded but the PCL hasn't been updated yet.
-	// Keep the TriggeringCL in the state to prevent the PCL from being
-	// triaged again for TriggeringCLsTask.
-	//
-	// 3. The Op was expired or skipped.
-	// Remove it from the state, and then let the component triager decides
-	// what to do next.
-	//
-	// 4. The op failed.
-	// This can happen only if the op failed due to a permanent failure before
-	// the op gets expired. Then, this function will schedule PurgingCLTasks for
-	// the originating CLs.
-	opsToRemove := stringset.New(len(failed) + len(skipped))
-	for _, e := range failed {
-		opsToRemove.Add(e.GetOperationId())
-	}
-	for _, e := range skipped {
-		opsToRemove.Add(e.GetOperationId())
-	}
-	// Give 1 minute grace before expiring tasks. This doesn't change
-	// correctness, but decreases probability of starting another triggering
-	// task before PM observes and processes CLUpdated event from the prior
-	// operation.
+	// give one extra minute before processing an expired op.
 	expireCutOff := clock.Now(ctx).Add(-time.Minute)
+	opsToRemove := stringset.New(len(events))
+	pclsToReeval := make(map[int64]int64)
+	var purgeTasks []*prjpb.PurgeCLTask
+	for _, evt := range events {
+		op := s.PB.GetTriggeringCLDeps(evt.GetOrigin())
+		ctx := logging.SetField("cl", evt.GetOrigin())
+		if len(evt.GetFailed()) > 0 {
+			// If any vote failed, schedule Purge tasks for the origin and all
+			// the vote suceeded CLs.
+			if tasks := purgeFailedTriggeringCLDeps(s, op.GetTrigger(), evt); len(tasks) > 0 {
+				logging.Debugf(ctx, "purging votes for %v", evt.GetSucceeded())
+				purgeTasks = append(purgeTasks, tasks...)
+			}
+		}
+		for _, clid := range evt.GetSucceeded() {
+			if pcl := s.PB.GetPCL(clid); pcl != nil {
+				pclsToReeval[clid] = pcl.GetEversion()
+			}
+		}
+		opsToRemove.Add(evt.GetOperationId())
+	}
 
 	deleted := map[int64]struct{}{}
-	out, mutated := s.PB.COWTriggeringCLs(func(tcl *prjpb.TriggeringCL) *prjpb.TriggeringCL {
-		if opsToRemove.Has(tcl.GetOperationId()) {
-			deleted[tcl.GetClid()] = struct{}{}
+	out, mutated := s.PB.COWTriggeringCLDeps(func(op *prjpb.TriggeringCLDeps) *prjpb.TriggeringCLDeps {
+		if opsToRemove.Has(op.GetOperationId()) {
+			deleted[op.GetOriginClid()] = struct{}{}
 			return nil // delete
 		}
-		if tcl.GetDeadline().AsTime().Before(expireCutOff) {
-			logging.Debugf(ctx, "TriggeringCL %d %q expired", tcl.GetClid(), tcl.GetOperationId())
-			deleted[tcl.GetClid()] = struct{}{}
+		if op.GetDeadline().AsTime().Before(expireCutOff) {
+			ctx := logging.SetField("cl", op.GetOriginClid())
+			logging.Warningf(ctx, "TriggeringCLDeps(%s): deadline exceeded", op.GetOperationId())
+			deleted[op.GetOriginClid()] = struct{}{}
 			return nil // delete
 		}
-
-		// Note that the below doesn't check whether the tcl was one of
-		// the ops reported in `suceeded`.
-		//
-		// This is to ensure that OnTriggeringCLsCompleted() removes all the ops
-		// that were reported as succeeded to the previous
-		// OnTriggeringCLsCompleted() but the deletion was postponed because
-		// the PCL were not updated for the CQ vote yet. Also, it could be that
-		// the CL author manualy voted the CQ label before cltriggerer executes
-		// the task. In any cases, this function should remove the TriggeringCL
-		// tasks of all the PCLs that already have the intended CQ vote.
-		if pcl := s.PB.GetPCL(tcl.GetClid()); shouldRemoveOp(tcl, pcl) {
-			deleted[tcl.GetClid()] = struct{}{}
-			return nil // delete
-		}
-		return tcl // keep as is
+		return op
 	}, nil)
 	if !mutated {
+		// if there is a cl to purge, there must be an op to remove.
+		if len(purgeTasks) > 0 {
+			panic(fmt.Errorf("OnTriggeringCLDepsCompleted: BUG"))
+		}
 		return s, nil, nil
 	}
 	s = s.cloneShallow()
-	s.PB.TriggeringCls = out
-	// Must mark affected components for re-evaluation.
+	s.PB.TriggeringClDeps = out
+	if len(pclsToReeval) > 0 {
+		if err := s.evalUpdatedCLs(ctx, pclsToReeval); err != nil {
+			return s, nil, nil
+		}
+	}
+
+	var se SideEffect
+	if len(purgeTasks) > 0 {
+		se = h.addCLsToPurge(ctx, s, purgeTasks)
+	}
 	if s.PB.GetRepartitionRequired() {
 		// all the components will be retriaged during the repartition process.
-		return s, nil, nil
+		return s, se, nil
 	}
 	cs, mutatedComponents := s.PB.COWComponents(func(c *prjpb.Component) *prjpb.Component {
 		if c.GetTriageRequired() {
@@ -489,118 +483,68 @@ func (h *Handler) OnTriggeringCLsCompleted(ctx context.Context, s *State, succee
 	if mutatedComponents {
 		s.PB.Components = cs
 	}
-	// If there are failed ops, schedule a PurgeCL for the originating PCL.
-	se := h.addCLsToPurge(ctx, s, makePurgeCLTasksForFailedTriggerDeps(ctx, s, failed))
 	return s, se, nil
 }
 
-func shouldRemoveOp(tcl *prjpb.TriggeringCL, pcl *prjpb.PCL) bool {
-	if pcl == nil {
-		// Delete the Op if the PCL is no longer tracked.
-		return true
+// purgeFailedTriggeringCLDeps schedules PurgingCLTasks for
+// a failed TriggeringCLDeps.
+//
+// The purpose of this function is to purge the succeeded CQ votes, in case
+// the TriggeringCLDeps has partial failures.
+func purgeFailedTriggeringCLDeps(s *State, tr *run.Trigger, evt *prjpb.TriggeringCLDepsCompleted) []*prjpb.PurgeCLTask {
+	depErr := &changelist.CLError_TriggerDeps{}
+	for _, err := range evt.GetFailed() {
+		proto.Merge(depErr, err)
 	}
+	reasons := []*prjpb.PurgeReason{{
+		ClError: &changelist.CLError{
+			Kind: &changelist.CLError_TriggerDeps_{
+				TriggerDeps: depErr,
+			},
+		},
+		ApplyTo: &prjpb.PurgeReason_Triggers{
+			Triggers: &run.Triggers{
+				CqVoteTrigger: tr,
+			},
+		},
+	}}
 
-	switch tr := pcl.GetTriggers().GetCqVoteTrigger(); {
-	case tcl.GetTrigger().GetMode() == tr.GetMode():
-		return true
-	case tr.GetMode() == "":
-		// The PCL hasn't been updated yet. Keep the Op in state.
-		return false
-	default:
-		// This is the case where the PCL has a CQ vote, but not the intended
-		// value. e.g., the PCL has CQ+1, whereas the intended value is CQ+2.
-		//
-		// If the vote was made before the Op creation time, consider that
-		// the op was suceeded, but the PCL hasn't been updated yet.
-		// i.e., keep the Op until the PCL gets updated.
-		opCreationTime := tcl.GetDeadline().AsTime().Add(-prjpb.MaxTriggeringCLDepsDuration)
-		if tr.GetTime().AsTime().Before(opCreationTime) {
-			return false
-		}
-	}
-	// The PCL has unintended CQ vote that was made at or after the Op creation
-	// time. There can be two possible scenarios.
-	// (1) The unintended vote was made before cltriggerrer called SetReview().
-	// (2) The unintended vote was made after cltriggerer called SetReview().
-	//
-	// It's hard to firmly distinguish (1) from (2), because it requires
-	// the vote time to be compared with the time of SetReview()
-	// call, but it'd likely cause racy issues.
-	//
-	// Note that this can happen only if all the following conditions are true
-	// - someone votes CQ+2 on a child CL.
-	// - CV triages the deps of the child CL, and creates TriggeringCLTasks
-	// for the deps.
-	// - The one manually votes CQ+1 on the child CL after the CL scheduled, but
-	// before the Op is processed by OnTriggeringsCompleted, which is the time
-	// before the Run creation.
-	//
-	// If the intention was to stop a CQ *Run*, then the manual CQ override will
-	// be honored, and it wouldn't reach this point. It's all good.
-	// If the intention was to stop CV to create a CQ Run, then the user should
-	// remove the CQ vote on the originating CL.
-	//
-	// Hence, this returns true to remove the TriggeringCLTask. Then,
-	// the component triager will reschedule TriggeringCLTask for the dep with
-	// a manual vote override.
-	return true
-}
-
-func makePurgeCLTasksForFailedTriggerDeps(ctx context.Context, s *State, failed []*prjpb.TriggeringCLsCompleted_OpResult) []*prjpb.PurgeCLTask {
-	tasks := make(map[int64]*prjpb.PurgeCLTask)
-	for _, f := range failed {
-		// check the originating PCL status
-		origin := f.GetOriginClid()
-		opcl := s.PB.GetPCL(origin)
-		if opcl == nil {
-			// It's rare, but it's possible that the origin CL is no longer
-			// tracked. e.g., abandoned. Maybe, that's why the vote failed.
-			logging.Infof(ctx, "originating PCL %d is no longer tracked in the component", f.GetOriginClid())
+	// CLs to purge the CQ votes of are the **vote-succeeded** CLs.
+	ret := make([]*prjpb.PurgeCLTask, 0, len(evt.GetSucceeded())+1)
+	for _, clid := range evt.GetSucceeded() {
+		if s.PB.GetPurgingCL(clid) != nil {
 			continue
 		}
-		// skip creating a new PurgeCLTask, if there exists already.
-		if s.PB.GetPurgingCL(origin) != nil {
-			continue
-		}
-		// does the originating CL still have the CQ vote?
-		triggerToPurge := opcl.GetTriggers().GetCqVoteTrigger()
-		if run.Mode(triggerToPurge.GetMode()) != run.FullRun {
-			continue
-		}
-		if task, ok := tasks[origin]; ok {
-			proto.Merge(task.PurgeReasons[0].GetClError().GetTriggerDeps(), f.GetReason())
-		} else {
-			tasks[origin] = &prjpb.PurgeCLTask{
-				PurgeReasons: []*prjpb.PurgeReason{{
-					ClError: &changelist.CLError{
-						Kind: &changelist.CLError_TriggerDeps_{
-							TriggerDeps: f.GetReason(),
-						},
-					},
-					ApplyTo: &prjpb.PurgeReason_Triggers{
-						Triggers: &run.Triggers{
-							CqVoteTrigger: triggerToPurge,
-						},
-					},
-				}},
-				PurgingCl: &prjpb.PurgingCL{
-					Clid: origin,
-					ApplyTo: &prjpb.PurgingCL_Triggers{
-						Triggers: &run.Triggers{
-							CqVoteTrigger: triggerToPurge,
-						},
+		ret = append(ret, &prjpb.PurgeCLTask{
+			PurgeReasons: reasons,
+			PurgingCl: &prjpb.PurgingCL{
+				// No email for purging the CQ vote from deps.
+				// The purge operations on the originating CL will send out
+				// an email. That should be enough.
+				Notification: clpurger.NoNotification,
+				Clid:         clid,
+				ApplyTo: &prjpb.PurgingCL_Triggers{
+					Triggers: &run.Triggers{
+						CqVoteTrigger: tr,
 					},
 				},
-			}
-		}
+			},
+		})
 	}
-	if len(tasks) == 0 {
-		return nil
-	}
-	ret := make([]*prjpb.PurgeCLTask, 0, len(tasks))
-	for _, t := range tasks {
-		ret = append(ret, t)
-	}
+	// and the origin CL
+	ret = append(ret, &prjpb.PurgeCLTask{
+		PurgeReasons: reasons,
+		PurgingCl: &prjpb.PurgingCL{
+			Clid: evt.GetOrigin(),
+			// Nil to send the default notifications.
+			Notification: nil,
+			ApplyTo: &prjpb.PurgingCL_Triggers{
+				Triggers: &run.Triggers{
+					CqVoteTrigger: tr,
+				},
+			},
+		},
+	})
 	return ret
 }
 
@@ -657,7 +601,7 @@ func makePurgeCLTasksForFailedMCERuns(ctx context.Context, s *State, failed []*p
 					// In case a parent Run fails in a huge stack, we want to
 					// minimize # of emails sent out by the Purge opertaions.
 					// One mail for the probably-top CL should be enough.
-					Notification: &prjpb.PurgingCL_Notification{},
+					Notification: clpurger.NoNotification,
 					ApplyTo: &prjpb.PurgingCL_Triggers{
 						Triggers: &run.Triggers{
 							CqVoteTrigger: trigger,
