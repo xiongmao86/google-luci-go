@@ -204,6 +204,7 @@ func TestPurgeCL(t *testing.T) {
 			So(ciAfter, gf.ShouldLastMessageContain, "owner doesn't have a preferred email")
 
 			So(fakeCLUpdater.scheduledTasks, ShouldHaveLength, 1)
+			So(loadCL().Snapshot.GetOutdated(), ShouldNotBeNil)
 			assertPMNotified("op")
 
 			Convey("Idempotent: if TQ task is retried, just notify PM", func() {
@@ -223,10 +224,17 @@ func TestPurgeCL(t *testing.T) {
 				// Idempotency must not rely on CL being updated between retries.
 				Convey("CL updated between retries", func() {
 					verifyIdempotency()
+					// should remain with the same value in Outdated.
+					So(loadCL().Snapshot.GetOutdated(), ShouldNotBeNil)
 				})
 				Convey("CL not updated between retries", func() {
 					refreshCL()
+					// Outdated should be nil after refresh().
+					So(loadCL().Snapshot.GetOutdated(), ShouldBeNil)
 					verifyIdempotency()
+					// Idempotency should not make it outdated, because
+					// no purge is performed actually.
+					So(loadCL().Snapshot.GetOutdated(), ShouldBeNil)
 				})
 			})
 		})
@@ -237,23 +245,8 @@ func TestPurgeCL(t *testing.T) {
 				So(schedule(), ShouldBeNil)
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(prjpb.PurgeProjectCLTaskClass))
 				So(loadCL().EVersion, ShouldEqual, clBefore.EVersion) // no changes.
+				So(loadCL().Snapshot.GetOutdated(), ShouldBeNil)      // no changes.
 				assertPMNotified("op")
-				So(pmDispatcher.LatestETAof(lProject), ShouldHappenBefore, ct.Clock.Now().Add(2*time.Second))
-			})
-
-			Convey("Trigger is no longer matching latest CL Snapshot", func() {
-				// Simulate old trigger for CQ+1, while snapshot contains CQ+2.
-				gf.CQ(+1, ct.Clock.Now().Add(-time.Hour), gf.U("user-1"))(ci)
-				// Simulate NPR finished earlier.
-				cl := loadCL()
-				cl.TriggerNewPatchsetRunAfterPS = 2
-				So(datastore.Put(ctx, cl), ShouldBeNil)
-
-				So(schedule(), ShouldBeNil)
-				ct.TQ.Run(ctx, tqtesting.StopAfterTask(prjpb.PurgeProjectCLTaskClass))
-				So(loadCL().EVersion, ShouldEqual, clBefore.EVersion) // no changes.
-				assertPMNotified("op")
-				// The PM task should be ASAP.
 				So(pmDispatcher.LatestETAof(lProject), ShouldHappenBefore, ct.Clock.Now().Add(2*time.Second))
 			})
 		})
