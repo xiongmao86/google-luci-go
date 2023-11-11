@@ -292,14 +292,20 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 	expireCutOff := clock.Now(ctx).Add(-time.Minute)
 
 	deleted := map[int64]struct{}{}
+	pclsToReeval := make(map[int64]int64)
+	ctx = logging.SetField(ctx, "mce", "1")
 	out, mutated := s.PB.COWPurgingCLs(func(p *prjpb.PurgingCL) *prjpb.PurgingCL {
-		if opIDs.Has(p.GetOperationId()) {
-			deleted[p.GetClid()] = struct{}{}
-			return nil // delete
-		}
 		if p.GetDeadline().AsTime().Before(expireCutOff) {
 			logging.Debugf(ctx, "PurgingCL %d %q expired", p.GetClid(), p.GetOperationId())
 			deleted[p.GetClid()] = struct{}{}
+			return nil // delete
+		}
+		if opIDs.Has(p.GetOperationId()) {
+			if pcl := s.PB.GetPCL(p.GetClid()); pcl != nil {
+				pclsToReeval[p.GetClid()] = pcl.GetEversion()
+			}
+			deleted[p.GetClid()] = struct{}{}
+			logging.Debugf(ctx, "purging CL op for %d removed", p.GetClid())
 			return nil // delete
 		}
 		return p // keep as is
@@ -309,6 +315,11 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 	}
 	s = s.cloneShallow()
 	s.PB.PurgingCls = out
+	if len(pclsToReeval) > 0 {
+		if err := s.evalUpdatedCLs(ctx, pclsToReeval); err != nil {
+			return s, nil, nil
+		}
+	}
 
 	// Must mark affected components for re-evaluation.
 	if s.PB.GetRepartitionRequired() {
