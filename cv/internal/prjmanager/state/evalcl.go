@@ -170,7 +170,7 @@ func (s *State) makePCLFromDS(ctx context.Context, cl *changelist.CL, err error,
 	case err == datastore.ErrNoSuchEntity:
 		oldEversion := int64(0)
 		if old == nil {
-			logging.Errorf(ctx, "New CL %d not in Datastore", cl.ID)
+			logging.Debugf(ctx, "New CL %d not in Datastore", cl.ID)
 		} else {
 			// Must not happen outside of extremely rare un-deletion of a project
 			// whose PM state references long ago wiped out CLs.
@@ -208,7 +208,7 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 	switch kind, reason := cl.AccessKindWithReason(ctx, s.PB.GetLuciProject()); kind {
 	case changelist.AccessUnknown:
 		// Need more time to fetch this.
-		logging.Debugf(ctx, "CL %d %s %s", cl.ID, cl.ExternalID, reason)
+		logging.Errorf(ctx, "CL %d %s %s", cl.ID, cl.ExternalID, reason)
 		return pcl
 	case changelist.AccessDeniedProbably:
 		// PM should not create a new Run in such cases, but PM won't terminate

@@ -111,7 +111,7 @@ func (cl *CL) AccessKindWithReason(ctx context.Context, luciProject string) (Acc
 	}
 
 	if cl.ApplicableConfig == nil || cl.Snapshot == nil {
-		return AccessUnknown, "needs a fetch from code review"
+		return AccessUnknown, fmt.Sprintf("needs a fetch from code review %t", cl.ApplicableConfig == nil)
 	}
 	if cl.Snapshot.GetLuciProject() != luciProject {
 		return AccessUnknown, "needs a fetch from code review due to Snapshot from old project"
