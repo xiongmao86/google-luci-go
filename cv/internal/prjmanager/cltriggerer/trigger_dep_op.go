@@ -130,6 +130,7 @@ func (op *triggerDepOp) execute(ctx context.Context, gFactory gerrit.Factory, lu
 		return nil
 	}
 
+	ctx = logging.SetField(ctx, "mce", "1")
 	// Lease the CL to prevent other unexpected CL updates, during the vote
 	// process.
 	ctx, leaseClose, lErr := lease.ApplyOnCL(ctx, common.CLID(op.depCLID), 2*time.Minute, "triggerDepOp")
@@ -183,6 +184,7 @@ func (op *triggerDepOp) execute(ctx context.Context, gFactory gerrit.Factory, lu
 	if err != nil {
 		return errors.Annotate(err, "CLMutator.Update").Err()
 	}
+	logging.Debugf(ctx, "marked depCL %d for origin %s as outdated", op.depCLID, op.originCLURL)
 	// Schedule a refresh of a CL.
 	// TODO(crbug.com/1284393): use Gerrit's consistency-on-demand when available.
 	return clUpdater.Schedule(ctx, &changelist.UpdateCLTask{

@@ -293,6 +293,7 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 
 	deleted := map[int64]struct{}{}
 	pclsToReeval := make(map[int64]int64)
+	ctx = logging.SetField(ctx, "mce", "1")
 	out, mutated := s.PB.COWPurgingCLs(func(p *prjpb.PurgingCL) *prjpb.PurgingCL {
 		if p.GetDeadline().AsTime().Before(expireCutOff) {
 			logging.Debugf(ctx, "PurgingCL %d %q expired", p.GetClid(), p.GetOperationId())
@@ -304,6 +305,7 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 				pclsToReeval[p.GetClid()] = pcl.GetEversion()
 			}
 			deleted[p.GetClid()] = struct{}{}
+			logging.Debugf(ctx, "purging CL op for %d removed", p.GetClid())
 			return nil // delete
 		}
 		return p // keep as is
@@ -415,6 +417,7 @@ func (h *Handler) OnTriggeringCLDepsCompleted(ctx context.Context, s *State, eve
 	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/prjmanager/impl/state/OnTriggeringCLDepsCompleted")
 	defer func() { tracing.End(span, err) }()
 
+	ctx = logging.SetField(ctx, "mce", "1")
 	// give one extra minute before processing an expired op.
 	expireCutOff := clock.Now(ctx).Add(-time.Minute)
 	opsToRemove := stringset.New(len(events))
@@ -442,6 +445,7 @@ func (h *Handler) OnTriggeringCLDepsCompleted(ctx context.Context, s *State, eve
 	deleted := map[int64]struct{}{}
 	out, mutated := s.PB.COWTriggeringCLDeps(func(op *prjpb.TriggeringCLDeps) *prjpb.TriggeringCLDeps {
 		if opsToRemove.Has(op.GetOperationId()) {
+			logging.Debugf(ctx, "Removing TriggeringCLDeps Op for origin-cl %d, dep-cls %v", op.GetOriginClid(), op.GetDepClids())
 			deleted[op.GetOriginClid()] = struct{}{}
 			return nil // delete
 		}

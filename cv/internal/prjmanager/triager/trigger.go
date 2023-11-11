@@ -32,6 +32,8 @@ func stageTriggerCLDeps(ctx context.Context, cls map[int64]*clInfo) []*prjpb.Tri
 	}
 	clsToTriggerDeps := make(map[int64]*clInfo, len(cls))
 	clsShouldNotTriggerDeps := make(map[int64]struct{}, len(cls))
+	ctx = logging.SetField(ctx, "mce", "1")
+
 	for _, clid := range computeSortedCLIDs(cls) {
 		info := cls[clid]
 
@@ -116,6 +118,7 @@ func canScheduleTriggerCLDeps(ctx context.Context, clid int64, cls map[int64]*cl
 	}
 	switch {
 	case ci.pcl.GetOutdated() != nil:
+		logging.Debugf(ctx, "pcl %d is outdated. So, don't trigger CLDepsTrigger", ci.pcl.GetClid())
 		return false
 	case len(ci.deps.notYetLoaded) > 0:
 		return false
@@ -140,6 +143,7 @@ func canScheduleTriggerCLDeps(ctx context.Context, clid int64, cls map[int64]*cl
 		case !ok:
 			continue
 		case dci.pcl.GetOutdated() != nil:
+			logging.Debugf(ctx, "the dep %d of pcl %d is outdated. So, don't trigger CLDepsTrigger", dci.pcl.GetClid(), ci.pcl.GetClid())
 			return false
 		case dci.purgingCL != nil, len(dci.purgeReasons) > 0:
 			return false
