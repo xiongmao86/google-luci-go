@@ -34,6 +34,24 @@
       "parentUuid": "1138e6fd_291e8edf",
       "revId": "3c9b2921d39e4a2f2ae7cbd7630c872d234e8cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebe7085_80c95711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-12T20:33:34Z",
+      "side": 1,
+      "message": "fair enough - I only read the title of the CL.\n\nOne request though, can we change the \"Full changelog\" link to be \"more details\" if there are more details, or \"see more\" if there aren\u0027t?\n\nI think changelog would scare most people off from clicking it.",
+      "parentUuid": "8dfaaa42_39bccd79",
+      "revId": "3c9b2921d39e4a2f2ae7cbd7630c872d234e8cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
