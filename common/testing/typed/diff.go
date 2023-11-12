@@ -16,6 +16,9 @@
 package typed
 
 import (
+	"fmt"
+	"regexp"
+
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/testing/protocmp"
 )
@@ -30,4 +33,53 @@ import (
 func Diff[T any](got T, want T, opts ...cmp.Option) string {
 	opts = append(opts, protocmp.Transform())
 	return cmp.Diff(got, want, opts...)
+}
+
+var matchesNonempty = regexp.MustCompile(".")
+
+// MatchesNonempty matches nonempty strings.
+func MatchesNonempty() *regexp.Regexp {
+	return matchesNonempty
+}
+
+// ErrorToString takes an error and converts it to its message by calling .Error().
+//
+// ErrorToString will return "" if and only if e is nil.
+// In order to achieve this invariant, ErrorToString will panic if it is given
+// a non-nil error that stringifies to the empty string.
+func ErrorToString(e error) string {
+	if e == nil {
+		return ""
+	}
+	if msg := e.Error(); msg == "" {
+		panic(`You have a non-nil error that stringifies to "". I bet you $1 your code has a bug in it.`)
+	} else {
+		return msg
+	}
+}
+
+// ErrorMatches checks if an error matches a regular expression.
+//
+// This function panics if e is a non-nil error that stringifies to the empty string.
+func ErrorMatches(e error, r *regexp.Regexp) error {
+	s := ErrorToString(e)
+	switch {
+	case r == nil && s == "":
+		return nil
+	case r == nil && s != "":
+		return fmt.Errorf("unexpected non-empty message: %s", s)
+	}
+	stringIsEmpty := s == ""
+	stringMatches := r.MatchString(s)
+	switch {
+	case stringIsEmpty && stringMatches:
+		return fmt.Errorf("nil error does not match non-nil pattern regexp.MustCompile(%q)", r.String())
+	case stringIsEmpty && !stringMatches:
+		return fmt.Errorf("nil error does not match regexp.MustCompile(%q)", r.String())
+	case !stringIsEmpty && stringMatches:
+		return nil
+	case !stringIsEmpty && !stringMatches:
+		return fmt.Errorf("bad non-nil error: %s", s)
+	}
+	panic("internal error in testing/typed/diff.go: control reached end of ErrorMatches")
 }
