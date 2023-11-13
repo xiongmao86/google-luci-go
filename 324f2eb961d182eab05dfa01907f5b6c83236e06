@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fadacf0f_60de5faf",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-13T02:07:16Z",
+      "side": 1,
+      "message": "Removing this, the skip reason human readable should just be written into the summary_html field.",
+      "range": {
+        "startLine": 167,
+        "startChar": 9,
+        "endLine": 167,
+        "endChar": 25
+      },
+      "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70090eb1_0610c094",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
@@ -156,6 +179,30 @@
       "writtenOn": "2023-10-30T07:26:55Z",
       "side": 1,
       "message": "What things do we expect to map to these different entries?\n\nDoes not need to documented in the field comments, but might be good to jot down what we think should go where to confirm we have covered all our bases.\n\nDISABLED_IN_SOURCE -\u003e Chromium tests disabled in source.\nMANUALLY_DISABLED -\u003e ?\nAUTOMATICALLY_DISABLED -\u003e Test skipped due to test filtering policy.\nREQUIREMENTS_NOT_MET -\u003e Tast HW or software dependency unmet?\nRESOURCES_NOT_AVAILABLE -\u003e",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 25
+      },
+      "revId": "324f2eb961d182eab05dfa01907f5b6c83236e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08244a04_e8394319",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-13T02:07:16Z",
+      "side": 1,
+      "message": "I removed the extras and made the CQ filtering one more specific (and made explicit in the comments), we can add others when we have a need to.",
+      "parentUuid": "fdac8513_bee3e180",
       "range": {
         "startLine": 231,
         "startChar": 2,
