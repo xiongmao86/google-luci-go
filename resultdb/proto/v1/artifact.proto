@@ -62,6 +62,7 @@ message Artifact {
   // Size of the file.
   // Can be used in UI to decide between displaying the artifact inline or only
   // showing a link if it is too large.
+  // If you are using the gcs_uri, this field is not verified, but only treated as a hint.
   int64 size_bytes = 6;
 
   // Contents of the artifact.
