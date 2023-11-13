@@ -16,6 +16,24 @@
       "message": "Is this necessary in v2? I think `generateChanges` handles lack of previous entity well (based on the tests in `changelog_tests.go`).",
       "revId": "88c6e24eb3d136ec81372a8711119fd40fcbddc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df8264a_4773889c",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-13T06:18:07Z",
+      "side": 1,
+      "message": "Removed as diffing does not require a previous entity to exist.",
+      "parentUuid": "1bd56915_9bd09f00",
+      "revId": "88c6e24eb3d136ec81372a8711119fd40fcbddc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
