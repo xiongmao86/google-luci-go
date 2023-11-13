@@ -44,6 +44,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43ef65a3_af21c52c",
+        "filename": "common/testing/typed/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-13T22:01:05Z",
+      "side": 1,
+      "message": "I removed `MatchesAnything`. I\u0027m changing this library so that a non-nil pattern never matches a nil error (since I think that could be a footgun).",
+      "parentUuid": "388c1eb8_6510aaca",
+      "revId": "7bf792cb8bb71cf85200e26c3c99524675392658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce8a3ef7_0717d8cd",
         "filename": "common/testing/typed/diff.go",
         "patchSetId": 1
@@ -55,6 +73,24 @@
       "writtenOn": "2023-11-13T21:33:55Z",
       "side": 1,
       "message": "Interesting case.",
+      "revId": "7bf792cb8bb71cf85200e26c3c99524675392658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94345efb_b536c18f",
+        "filename": "common/testing/typed/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-13T22:01:05Z",
+      "side": 1,
+      "message": "`ErrorToString` is supposed to be independently useful for user code even if you don\u0027t use the regex matching.\n\nI haven\u0027t seen any cases of non-nil errors with empty descriptions, but you can technically write one, so it seems logical to just `panic`.",
+      "parentUuid": "ce8a3ef7_0717d8cd",
       "revId": "7bf792cb8bb71cf85200e26c3c99524675392658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
