@@ -20,10 +20,9 @@ import (
 	"strconv"
 	"strings"
 
+	"go.chromium.org/luci/auth/identity"
 	luciproto "go.chromium.org/luci/common/proto"
 	"go.chromium.org/luci/config/validation"
-	"go.chromium.org/luci/server/auth/realms"
-
 	configpb "go.chromium.org/luci/resultdb/proto/config"
 )
 
@@ -62,19 +61,21 @@ func validateGCSBucketPrefix(ctx *validation.Context, name string, prefix string
 	}
 }
 
-func validateRealmGCSAllowlist(ctx *validation.Context, name string, allowList *configpb.RealmGcsAllowList) {
+func validateRealmGCSAllowlist(ctx *validation.Context, name string, allowList *configpb.GcsAllowList) {
 	ctx.Enter(name)
 	defer ctx.Exit()
 
-	err := realms.ValidateRealmName(allowList.Realm, realms.ProjectScope)
+	identity, err := identity.MakeIdentity(allowList.User)
 	if err != nil {
 		ctx.Errorf(err.Error())
 	}
-	for _, prefixes := range allowList.GcsBucketPrefixes {
-		validateStringConfig(ctx, "bucket", prefixes.Bucket, GCSBucketRE)
-		for i, prefix := range prefixes.AllowedPrefixes {
-			validateGCSBucketPrefix(ctx, fmt.Sprintf("allowed_prefixes[%d]", i), prefix)
-		}
+	err = identity.Validate()
+	if err != nil {
+		ctx.Errorf(err.Error())
+	}
+
+	for _, bucket := range allowList.Buckets {
+		validateStringConfig(ctx, "bucket", bucket, GCSBucketRE)
 	}
 }
 
@@ -91,13 +92,13 @@ func validateProjectConfigRaw(ctx *validation.Context, content string) *configpb
 }
 
 func validateProjectConfig(ctx *validation.Context, cfg *configpb.ProjectConfig) {
-	realms := make(map[string]bool, len(cfg.RealmGcsAllowlist))
-	for i, allowList := range cfg.RealmGcsAllowlist {
-		realm := allowList.Realm
-		if _, ok := realms[realm]; ok {
-			ctx.Errorf("realm: %s is configured more than once", realm)
+	users := make(map[string]bool, len(cfg.GcsAllowlist))
+	for i, allowList := range cfg.GcsAllowlist {
+		user := allowList.User
+		if _, ok := users[user]; ok {
+			ctx.Errorf("user: %s is configured more than once", user)
 		}
-		realms[realm] = true
+		users[user] = true
 		validateRealmGCSAllowlist(ctx, fmt.Sprintf("realm_gcs_allowlist[%d]", i), allowList)
 	}
 }
