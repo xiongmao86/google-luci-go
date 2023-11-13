@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e27906_bd55c542",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-13T23:48:38Z",
+      "side": 1,
+      "message": "Technically, this does include the user_limit for which the rejection happened. Storing the exactly principal is slightly complicated since we need to update `findRunPolicy` to expose that information. Not sure if that\u0027s worth it. For having user id here, I will file a security bug and if they are cool with it, I will send a follow up CL adding that field.",
+      "parentUuid": "58f10c9a_423fbcf9",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 34
+      },
+      "revId": "b543ef61d16ffd0c689ca577ed70f17542f617b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6a7e7e_fa2e8281",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-13T23:48:38Z",
+      "side": 1,
+      "message": "This already includes config group name and user limit name.",
+      "parentUuid": "bc53de90_932a4dc1",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 35
+      },
+      "revId": "b543ef61d16ffd0c689ca577ed70f17542f617b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03414ff_fda1d688",
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2189f67c_427c4f28",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-13T23:48:38Z",
+      "side": 1,
+      "message": "The resource name here includes `cv/runs/...`. Shouldn\u0027t that be enough? Having this as a field means that all the values here would be the same unless we are combining run and tryjob quota metrics, which I don\u0027t think we would be doing.",
+      "parentUuid": "d03414ff_fda1d688",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "b543ef61d16ffd0c689ca577ed70f17542f617b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4754e2cf_1873beaf",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-02T23:36:43Z",
       "side": 1,
       "message": "Can you provide a sample use case for this field to be useful? If we wanted to provide the limit for a given config group at a given moment, I\u0027d provide a separate metric.\ne.g.,\n\n```\n# compute the quota rejections for all the config groups of which\n# limit is above 100.\n(Fetch(\"../cv/quota/policies\", ...) | Filter(VAL \u003e 100)) | Align(),\n Fetch(\"../cv/runs/quota/rejectetd\u0027, ...) | Align())\n| Join(....)\n| GroupBy(...)\n)\n```\n\nConceptually, I feel that `user_limit` itself wouldn\u0027t provide much value to the monitored data, \"quota rejection\", in this metric. `user_limit` is more like a property of the policy.",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "b543ef61d16ffd0c689ca577ed70f17542f617b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9c80e2_db5d154c",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-13T23:48:38Z",
+      "side": 1,
+      "message": "The `user_limit` here isn\u0027t the limit but the name of the config field, i.e., user_limit[n].name.",
+      "parentUuid": "4754e2cf_1873beaf",
       "range": {
         "startLine": 180,
         "startChar": 2,
