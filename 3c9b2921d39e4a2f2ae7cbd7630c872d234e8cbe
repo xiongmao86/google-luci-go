@@ -52,6 +52,24 @@
       "parentUuid": "8dfaaa42_39bccd79",
       "revId": "3c9b2921d39e4a2f2ae7cbd7630c872d234e8cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff7d835_6ddeb546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-13T03:29:20Z",
+      "side": 1,
+      "message": "\"Full changelog\" is now \"Full release notes\" after the CL.\n\nAdding conditional rendering is a bit difficult now. The highlight section support is implemented as a separate release section in the markdown.\nWe cannot tell whether there\u0027s a details section.\n\nAnd I think \"Full release notes\" covers both cases (showings the details and past releases)",
+      "parentUuid": "6ebe7085_80c95711",
+      "revId": "3c9b2921d39e4a2f2ae7cbd7630c872d234e8cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
