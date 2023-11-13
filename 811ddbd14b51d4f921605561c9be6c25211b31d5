@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f231141_9a05f2ce",
+        "filename": "bisection/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-13T23:25:36Z",
+      "side": 1,
+      "message": "What about name the struct `LUCIAnalysisProject` and the method `Project`? \nThis is more clearer that this `projectGetter` struct is specific to LUCI analysis.",
+      "revId": "811ddbd14b51d4f921605561c9be6c25211b31d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
