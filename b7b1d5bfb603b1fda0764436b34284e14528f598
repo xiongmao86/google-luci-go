@@ -69,6 +69,24 @@
       "parentUuid": "7523911f_5b5628b4",
       "revId": "b7b1d5bfb603b1fda0764436b34284e14528f598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52594316_22c80924",
+        "filename": "common/bq/eventupload_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-13T18:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37931cca_e63ad60e",
+      "revId": "b7b1d5bfb603b1fda0764436b34284e14528f598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4773dc9d_9c9e2f52",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-13T18:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f6038ad_eab78925",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 1
+      },
+      "revId": "aa1991a798545ec75c179e9d7bb5b08f97f47efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7f773e_a1c3a4c8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-11T00:53:29Z",
       "side": 1,
       "message": "these don\u0027t need to be chained either. It will make code more readable if these if sections are clearly separate\n\n```\nif dpb, ... {\n  return ...\n}\n\nif tspb, ... {\n  return ...\n}\n\nif s, {\n  return ...\n}\n\n...\nreturn ...\n```",
+      "range": {
+        "startLine": 204,
+        "startChar": 3,
+        "endLine": 204,
+        "endChar": 11
+      },
+      "revId": "aa1991a798545ec75c179e9d7bb5b08f97f47efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8a4d0e_35a2cbc3",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-13T18:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7f773e_a1c3a4c8",
       "range": {
         "startLine": 204,
         "startChar": 3,
