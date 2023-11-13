@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300a23b8_26903cfd",
+        "filename": "auth_service/impl/model/init.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-13T08:56:51Z",
+      "side": 1,
+      "message": "@cjacomet@google.com (for a later CL) If I want tasks created by `Go` to be processed by `Go`, do I just remove the `Custom` field from the task class? I believe that\u0027s how the `Go` version is targeting the `Python` version.",
+      "revId": "cd42ff91e15fb8ea8e82da20158da15f9638f5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
