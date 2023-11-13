@@ -660,6 +660,11 @@ func mainImpl() int {
 	hostOptionsBaseBuild := proto.Clone(bbclientInput.input.Build).(*bbpb.Build)
 	hostOptionsBaseBuild.Tags = nil
 
+	// If you've still not set a start time (led job?), do so now.
+	if hostOptionsBaseBuild.StartTime.Seconds == 0 {
+		hostOptionsBaseBuild.StartTime = timestamppb.New(clock.Now(ctx))
+	}
+
 	opts := &host.Options{
 		BaseBuild:      hostOptionsBaseBuild,
 		ButlerLogLevel: logging.Warning,
