@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "2c9764ac8d4be7c418d92649db60bf2c6980df97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140cdb6e_6fc5a76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-13T21:21:14Z",
+      "side": 1,
+      "message": "Do you plan to update the usage of SummaryHtml in this CL? E.g. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/update_build_task_test.go;l\u003d707",
+      "revId": "2c9764ac8d4be7c418d92649db60bf2c6980df97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
