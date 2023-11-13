@@ -60,6 +60,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8004712c_45f641de",
+        "filename": "common/testing/typed/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-11-13T22:11:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "43ef65a3_af21c52c",
+      "revId": "7bf792cb8bb71cf85200e26c3c99524675392658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce8a3ef7_0717d8cd",
@@ -91,6 +109,24 @@
       "side": 1,
       "message": "`ErrorToString` is supposed to be independently useful for user code even if you don\u0027t use the regex matching.\n\nI haven\u0027t seen any cases of non-nil errors with empty descriptions, but you can technically write one, so it seems logical to just `panic`.",
       "parentUuid": "ce8a3ef7_0717d8cd",
+      "revId": "7bf792cb8bb71cf85200e26c3c99524675392658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e79b61_81170f98",
+        "filename": "common/testing/typed/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-11-13T22:11:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "94345efb_b536c18f",
       "revId": "7bf792cb8bb71cf85200e26c3c99524675392658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
