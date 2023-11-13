@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d286662c_a4d319c2",
+        "filename": "common/testing/typed/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-11-13T21:33:55Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported function MatchesAnything should be of the form \"MatchesAnything ...\"\n\nPlease fix.",
+      "parentUuid": "48f694b8_5cf3c5de",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "7bf792cb8bb71cf85200e26c3c99524675392658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388c1eb8_6510aaca",
+        "filename": "common/testing/typed/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-11-13T21:33:55Z",
+      "side": 1,
+      "message": "Where else do we use the variable matchesAnything? If we don\u0027t, can we simplify it as:\nreturn regexp.MustCompile(\"\")",
+      "revId": "7bf792cb8bb71cf85200e26c3c99524675392658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce8a3ef7_0717d8cd",
+        "filename": "common/testing/typed/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-11-13T21:33:55Z",
+      "side": 1,
+      "message": "Interesting case.",
+      "revId": "7bf792cb8bb71cf85200e26c3c99524675392658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
