@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "da73005a_199eb548",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T22:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4653be2_3ffd847c",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "63145333d458929900680a28c7b1e4239cc8781f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3226ddb3_bca34f6b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-14T22:06:55Z",
       "side": 1,
       "message": "How would this work if the membership changes? For example, if a user membership changes during the lifetime of a run, what would ApplyOps() would return if CV calls ApplyOps() with the same requestID?",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 32
+      },
+      "revId": "63145333d458929900680a28c7b1e4239cc8781f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3114106_28c319ee",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T22:46:15Z",
+      "side": 1,
+      "message": "In the current implementation for server/quota\u0027s requestId, any cached request is directly a noop. That is, for the case of membership change, calling `ApplyOps()` even with a new policy will just result in a noop given it uses the same requestId.\n\nThis is intended because, reapplying the same op for the lifetime of the run should still result in a noop. A special case here would be if redis gets wiped out during the lifetime of a run. Then, the op is freshly applied with the new policy. We have currently design reapplying to not stop a run so that should be fine too.\n\nFor actually updating the account\u0027s limit, any new run would reset the balance with `Policy.limit` delta since it would have a different requestId while the existing runs continue to noop.",
+      "parentUuid": "519bbb55_0039cae2",
       "range": {
         "startLine": 164,
         "startChar": 1,
