@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c088a628_551465ed",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-14T04:09:57Z",
+      "side": 1,
+      "message": "nit: does it need to be called patch-package? can we call it react-router-patch?",
+      "revId": "9961eb4ef1bc31018fa510409d1233d3ca5d7481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
