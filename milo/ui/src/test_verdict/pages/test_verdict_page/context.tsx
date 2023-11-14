@@ -23,19 +23,17 @@ import {
 
 import { Sources, TestVariant } from '@/common/services/resultdb';
 
-interface TestVariantContext {
+interface TestVerdictContext {
   readonly invocationID: string;
   readonly testVariant: TestVariant;
   readonly setTestVariant: Dispatch<SetStateAction<TestVariant>>;
   readonly project: string;
-  readonly selectedResultIndex: number;
-  readonly setSelectedResultIndex: Dispatch<SetStateAction<number>>;
   readonly sources: Sources;
 }
 
-const TestVariantCtx = createContext<TestVariantContext | null>(null);
+const TestVerdictCtx = createContext<TestVerdictContext | null>(null);
 
-export interface TestVariantContextProviderProps {
+export interface TestVerdictContextProviderProps {
   readonly children: ReactNode;
   readonly invocationID: string;
   readonly variant: TestVariant;
@@ -43,94 +41,71 @@ export interface TestVariantContextProviderProps {
   readonly sources: Sources;
 }
 
-export function TestVariantContextProvider({
+export function TestVerdictContextProvider({
   children,
   invocationID,
   variant,
   project,
   sources,
-}: TestVariantContextProviderProps) {
+}: TestVerdictContextProviderProps) {
   const [testVariant, setTestVariant] = useState(variant);
-  const [selectedResultIndex, setSelectedResultIndex] = useState(0);
   return (
-    <TestVariantCtx.Provider
+    <TestVerdictCtx.Provider
       value={{
         invocationID,
         testVariant,
         setTestVariant,
         project,
-        selectedResultIndex,
-        setSelectedResultIndex,
         sources,
       }}
     >
       {children}
-    </TestVariantCtx.Provider>
+    </TestVerdictCtx.Provider>
   );
 }
 
 export function useInvocationID() {
-  const context = useContext(TestVariantCtx);
+  const context = useContext(TestVerdictCtx);
   if (!context) {
     throw Error(
-      'useInvocationID can only be used in a TestVariantContextProvider.',
+      'useInvocationID can only be used in a TestVerdictContextProvider.',
     );
   }
   return context.invocationID;
 }
 
 export function useTestVariant() {
-  const context = useContext(TestVariantCtx);
+  const context = useContext(TestVerdictCtx);
   if (!context) {
     throw Error(
-      'useTestVariant can only be used in a TestVariantContextProvider.',
+      'useTestVariant can only be used in a TestVerdictContextProvider.',
     );
   }
   return context.testVariant;
 }
 
 export function useSetTestVariant() {
-  const context = useContext(TestVariantCtx);
+  const context = useContext(TestVerdictCtx);
   if (!context) {
     throw Error(
-      'useTestVariant can only be used in a TestVariantContextProvider.',
+      'useTestVariant can only be used in a TestVerdictContextProvider.',
     );
   }
   return context.setTestVariant;
 }
 
 export function useProject() {
-  const context = useContext(TestVariantCtx);
+  const context = useContext(TestVerdictCtx);
   if (!context) {
-    throw Error('useProject can only be used in a TestVariantContextProvider.');
+    throw Error('useProject can only be used in a TestVerdictContextProvider.');
   }
   return context.project;
 }
 
-export function useSelectedResultIndex() {
-  const context = useContext(TestVariantCtx);
-  if (!context) {
-    throw Error(
-      'useSelectedResultIndex can only be used in a TestVariantContextProvider.',
-    );
-  }
-  return context.selectedResultIndex;
-}
-
-export function useSetSelectedResultIndex() {
-  const context = useContext(TestVariantCtx);
-  if (!context) {
-    throw Error(
-      'useSetSelectedResultIndex can only be used in a TestVariantContextProvider.',
-    );
-  }
-  return context.setSelectedResultIndex;
-}
-
 export function useSources() {
-  const context = useContext(TestVariantCtx);
+  const context = useContext(TestVerdictCtx);
   if (!context) {
-    throw Error('useSources can only be used in a TestVariantContextProvider.');
+    throw Error('useSources can only be used in a TestVerdictContextProvider.');
   }
   return context.sources;
 }

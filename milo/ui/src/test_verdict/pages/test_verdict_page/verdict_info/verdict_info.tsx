@@ -29,7 +29,7 @@ import {
 
 import { useProject, useTestVariant } from '../context';
 
-export function ResultInfo() {
+export function VerdictInfo() {
   const variant = useTestVariant();
   const project = useProject();
 
