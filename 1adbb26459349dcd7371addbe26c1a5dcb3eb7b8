@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec684152_bf990b1c",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-14T17:54:40Z",
+      "side": 1,
+      "message": "I think this is not quite right - accounts are allowed to exist without any policy. I think this needs to instead check that self.pb.policy_ref was already set (i.e. \u0027policy\u0027 we know is set from the check on 362, and self.pb.policy_ref was set.\n\nCan we also make sure we have a test for an account with no previous policy? I think in that case with_policy_limit_delta should be a no-op (and this also should be documented clearly in the proto, though I think the current doc already implies this w.r.t. old policy vs new policy... but being explicit would be good).",
+      "range": {
+        "startLine": 368,
+        "startChar": 42,
+        "endLine": 368,
+        "endChar": 56
+      },
+      "revId": "1adbb26459349dcd7371addbe26c1a5dcb3eb7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368b62d4_233416b6",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-14T17:54:40Z",
+      "side": 1,
+      "message": "This feels a bit wrong to me - previous balance is supposed to be the balance of the loaded account. I think we should add a new field for \"previous_balance_adjusted\" which is \"previous_balance, plus any pre-op adjustments made\".\n\nI would also move the assignment of this new field to happen unconditionally in applyOp right before actually doing the operation.",
+      "revId": "1adbb26459349dcd7371addbe26c1a5dcb3eb7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0f5273_e1147b73",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-14T17:54:40Z",
+      "side": 1,
+      "message": "nit: delta between the new Policy.limit and the old Policy.limit",
+      "range": {
+        "startLine": 143,
+        "startChar": 23,
+        "endLine": 143,
+        "endChar": 33
+      },
+      "revId": "1adbb26459349dcd7371addbe26c1a5dcb3eb7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1beda390_a7121f6b",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-14T17:54:40Z",
+      "side": 1,
+      "message": "I would add something like:\n\nNOTE: IGNORE_POLICY_BOUNDS still works as documented if this option is set, and the policy limit delta takes the balance below zero.",
+      "revId": "1adbb26459349dcd7371addbe26c1a5dcb3eb7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
