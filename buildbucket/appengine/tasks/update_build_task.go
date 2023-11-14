@@ -188,6 +188,7 @@ func prepareUpdate(ctx context.Context, build *model.Build, infra *model.BuildIn
 	now := clock.Now(ctx)
 	build.Proto.UpdateTime = timestamppb.New(now)
 	proto.Merge(infra.Proto.Backend.Task, task)
+	protoutil.MergeSummary()
 
 	toSave := []any{build, infra}
 
