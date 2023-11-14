@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a676d02e_3cfebe98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-14T23:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5b81ffe_d9711052",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "fc84db32fa17ad0015a43d5c7c06cc4de9bafe08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b535d00_83eb956c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-14T05:26:42Z",
       "side": 1,
       "message": "may as well call this `testVerdict`. Even though the RDB type is TestVariant, the object is actually a test verdict.",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "fc84db32fa17ad0015a43d5c7c06cc4de9bafe08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0a11e8_022eff02",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-14T23:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b535d00_83eb956c",
       "range": {
         "startLine": 28,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3549e440_aa52b05c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-14T23:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d55afe59_aae12042",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 33
+      },
+      "revId": "fc84db32fa17ad0015a43d5c7c06cc4de9bafe08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f0741c9_c271f3cb",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-14T05:26:42Z",
       "side": 1,
       "message": "Q: what\u0027s the motivation behind splitting Verdict context and results context?",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "fc84db32fa17ad0015a43d5c7c06cc4de9bafe08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a449b5_79f15beb",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-14T23:54:38Z",
+      "side": 1,
+      "message": "several things, but mainly I am working on fetching the clusters for results and later I will fetch other stuff as well, which are just focused for the results.",
+      "parentUuid": "8f0741c9_c271f3cb",
       "range": {
         "startLine": 39,
         "startChar": 16,
