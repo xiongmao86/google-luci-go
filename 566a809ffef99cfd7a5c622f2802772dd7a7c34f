@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f82140c_b5fe0b09",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T00:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "275f5104_ea003dca",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 26
+      },
+      "revId": "566a809ffef99cfd7a5c622f2802772dd7a7c34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "754a70ab_4f93dbff",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9ae647_3babf26d",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T00:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "754a70ab_4f93dbff",
+      "revId": "566a809ffef99cfd7a5c622f2802772dd7a7c34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "927af5c5_b415d592",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-11-14T00:16:47Z",
       "side": 1,
       "message": "These aren\u0027t always quota rejections. Rejection is more like an interpretation of the quota operation result, which this patchset reports.\n\nFor example, here is a list of the possible statuses in the protocol.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/quota/quotapb/service.proto;l\u003d108-133\n- ERR_MISSING_ACCOUNT\n- ERR_UNKNOWN_POLICY\n- ...\n\nAlso, at L161, this may be reporting Redis outage or transient network failures as quota rejection. I think these are more like raw quota op failure metrics. I\u0027d either rename this metric name as quota_op_failure, or report only the case of UNDERFLOW or OVERFLOW.\n\n\nAlso, this metric is reported from runQuotaOp(), which could be for debit or credit. It\u0027d be helpful to add a field showing the purpose the operation.\ne.g., FIELDS[\"op\"] \u003d\u003d \"DEBIT\" or \"CREDIT\".",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "566a809ffef99cfd7a5c622f2802772dd7a7c34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d26d9d_6eb1854b",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T00:45:52Z",
+      "side": 1,
+      "message": "\u003e this may be reporting Redis outage or transient network failures as quota rejection.\n\nThe idea behind this graph was to show all cases where a run is put on hold. Ideally, `ERR_UNKNOWN_POLICY` and `ERR_MISSING_ACCOUNT` should be minimal with our design but when an outage happens, these graphs let us visualize how many runs were affected. Also, we can filter based on `rejection_status` so technically we can derive only OVERFLOW and UNDERFLOW from this metric.\n\n\u003e It\u0027d be helpful to add a field showing the purpose the operation.\nGood point, added a field.",
+      "parentUuid": "927af5c5_b415d592",
       "range": {
         "startLine": 145,
         "startChar": 0,
