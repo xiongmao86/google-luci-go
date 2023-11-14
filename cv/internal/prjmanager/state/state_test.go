@@ -1137,7 +1137,7 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 					checkPurgeTask(tasks.payloads[1], 204, 202)
 
 					// Only the top CL should be configured to send an email.
-					So(tasks.payloads[0].PurgingCl.Notification, ShouldResembleProto, &prjpb.PurgingCL_Notification{})
+					So(tasks.payloads[0].PurgingCl.Notification, ShouldResembleProto, clpurger.NoNotification)
 					So(tasks.payloads[1].PurgingCl.Notification, ShouldBeNil)
 				})
 				Convey("unless the finished Run is failed", func() {
