@@ -91,7 +91,7 @@ func TestTriggerer(t *testing.T) {
 		clMutator := changelist.NewMutator(ct.TQDispatcher, pmNotifier, nil, tjNotifier)
 		clUpdater := changelist.NewUpdater(ct.TQDispatcher, clMutator)
 		gerritupdater.RegisterUpdater(clUpdater, ct.GFactory())
-		triggerer := New(pmNotifier, ct.GFactory())
+		triggerer := New(pmNotifier, ct.GFactory(), clUpdater, clMutator)
 		refreshCL := func() {
 			for _, change := range []int64{change1, change2, change3} {
 				So(clUpdater.TestingForceUpdate(ctx, &changelist.UpdateCLTask{
@@ -170,6 +170,7 @@ func TestTriggerer(t *testing.T) {
 			So(v1.GetMode(), ShouldEqual, string(run.FullRun))
 			So(v1.GetGerritAccountId(), ShouldEqual, voterAccountID)
 			So(ci1, gf.ShouldLastMessageContain, expectedMsg(v1.GetMode()))
+			So(loadCL(change1).Snapshot.GetOutdated(), ShouldNotBeNil)
 
 			// So change2 does.
 			ci2 := ct.GFake.GetChange(gHost, int(change2)).Info
@@ -177,6 +178,7 @@ func TestTriggerer(t *testing.T) {
 			So(v2.GetMode(), ShouldEqual, string(run.FullRun))
 			So(v2.GetGerritAccountId(), ShouldEqual, voterAccountID)
 			So(ci2, gf.ShouldLastMessageContain, expectedMsg(v2.GetMode()))
+			So(loadCL(change2).Snapshot.GetOutdated(), ShouldNotBeNil)
 		})
 
 		Convey("skips voting, if deadline exceeded", func() {
@@ -196,8 +198,10 @@ func TestTriggerer(t *testing.T) {
 			So(ct.FailedTQTasks, ShouldHaveLength, 0)
 			ci1 := ct.GFake.GetChange(gHost, int(change1)).Info
 			So(findCQVoteTrigger(ci1), ShouldBeNil)
+			So(loadCL(change1).Snapshot.GetOutdated(), ShouldBeNil)
 			ci2 := ct.GFake.GetChange(gHost, int(change2)).Info
 			So(findCQVoteTrigger(ci2), ShouldBeNil)
+			So(loadCL(change2).Snapshot.GetOutdated(), ShouldBeNil)
 
 			assertPMNotified(&prjpb.TriggeringCLDepsCompleted{
 				OperationId: opID,
@@ -228,8 +232,10 @@ func TestTriggerer(t *testing.T) {
 			// no SetReviewRequest(s) should have been sent.
 			ci1 := ct.GFake.GetChange(gHost, int(change1)).Info
 			So(findCQVoteTrigger(ci1).GetMode(), ShouldEqual, string(run.FullRun))
+			So(loadCL(change1).Snapshot.GetOutdated(), ShouldBeNil)
 			ci2 := ct.GFake.GetChange(gHost, int(change2)).Info
 			So(findCQVoteTrigger(ci2).GetMode(), ShouldEqual, string(run.FullRun))
+			So(loadCL(change2).Snapshot.GetOutdated(), ShouldBeNil)
 			assertPMNotified(&prjpb.TriggeringCLDepsCompleted{
 				OperationId: opID,
 				Origin:      clid3,
@@ -253,8 +259,10 @@ func TestTriggerer(t *testing.T) {
 			So(ct.FailedTQTasks, ShouldHaveLength, 0)
 			ci1 := ct.GFake.GetChange(gHost, int(change1)).Info
 			So(findCQVoteTrigger(ci1).GetMode(), ShouldEqual, string(run.FullRun))
+			So(loadCL(change1).Snapshot.GetOutdated(), ShouldNotBeNil)
 			ci2 := ct.GFake.GetChange(gHost, int(change2)).Info
 			So(findCQVoteTrigger(ci2).GetMode(), ShouldEqual, string(run.FullRun))
+			So(loadCL(change2).Snapshot.GetOutdated(), ShouldNotBeNil)
 			assertPMNotified(&prjpb.TriggeringCLDepsCompleted{
 				OperationId: opID,
 				Origin:      clid3,
@@ -274,8 +282,10 @@ func TestTriggerer(t *testing.T) {
 			So(ct.FailedTQTasks, ShouldHaveLength, 0)
 			ci1 := ct.GFake.GetChange(gHost, int(change1)).Info
 			So(findCQVoteTrigger(ci1), ShouldBeNil)
+			So(loadCL(change1).Snapshot.GetOutdated(), ShouldBeNil)
 			ci2 := ct.GFake.GetChange(gHost, int(change2)).Info
 			So(findCQVoteTrigger(ci2), ShouldBeNil)
+			So(loadCL(change2).Snapshot.GetOutdated(), ShouldBeNil)
 			assertPMNotified(&prjpb.TriggeringCLDepsCompleted{
 				OperationId: opID,
 				Origin:      clid3,
