@@ -36,6 +36,7 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
+	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/cv/internal/run"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -319,12 +320,21 @@ func TestManager(t *testing.T) {
 			}
 
 			Convey("quota underflow", func() {
-				res, err := qm.runQuotaOp(ctx, r, "", -2)
+				res, err := qm.runQuotaOp(ctx, r, "debit", -2)
 				So(err, ShouldEqual, quota.ErrQuotaApply)
 				So(res, ShouldResembleProto, &quotapb.OpResult{
 					AccountStatus: quotapb.OpResult_CREATED,
 					Status:        quotapb.OpResult_ERR_UNDERFLOW,
 				})
+				So(ct.TSMonSentValue(
+					ctx,
+					metrics.Public.QuotaRejection,
+					lProject,
+					"infra",
+					"googlers-limit",
+					"debit",
+					"ERR_UNDERFLOW",
+				), ShouldEqual, 1)
 			})
 
 			Convey("quota overflow", func() {
