@@ -369,8 +369,9 @@ function Account:setPolicy(policy, result, with_policy_limit_delta)
         local delta = policy.pb.limit - self.pb.policy.limit
         self.pb.balance = self.pb.balance + delta
 
-        -- Update previous_balance to the current balance. If ApplyOp fails
-        -- due to any errors, the previous_balance needs to reflect this update.
+        -- Update previous_balance to the updated balance. If ApplyOp fails
+        -- due to any errors, the previous_balance needs to reflect the
+        -- policy change update.
         result.previous_balance = self.pb.balance
       end
 
