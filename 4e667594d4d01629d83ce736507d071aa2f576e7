@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2642f80_4861d4b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-14T17:47:49Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "4e667594d4d01629d83ce736507d071aa2f576e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12affc97_5c2c7ee2",
+        "filename": "config/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-14T17:47:49Z",
+      "side": 1,
+      "message": "should reader be closed even if ReadAll has failed?",
+      "revId": "4e667594d4d01629d83ce736507d071aa2f576e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70263676_b9006a53",
+        "filename": "lucicfg/configset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-14T17:47:49Z",
+      "side": 1,
+      "message": "oh interesting, TIL that goroutine can take a function with return value.",
+      "range": {
+        "startLine": 192,
+        "startChar": 13,
+        "endLine": 192,
+        "endChar": 25
+      },
+      "revId": "4e667594d4d01629d83ce736507d071aa2f576e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
