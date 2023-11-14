@@ -91,6 +91,18 @@ func toConfigSetPb(cs *model.ConfigSet) *pb.ConfigSet {
 	}
 }
 
+// toConfigPb converts *model.File to Config proto, excluding its content.
+func toConfigPb(cs string, f *model.File) *pb.Config {
+	return &pb.Config{
+		ConfigSet:     cs,
+		Path:          f.Path,
+		ContentSha256: f.ContentSHA256,
+		Size:          f.Size,
+		Revision:      f.Revision.StringID(),
+		Url:           common.GitilesURL(f.Location.GetGitilesLocation()),
+	}
+}
+
 // toImportAttempt converts *model.ImportAttempt to ConfigSet_Attempt proto.
 func toImportAttempt(attempt *model.ImportAttempt) *pb.ConfigSet_Attempt {
 	if attempt == nil {
