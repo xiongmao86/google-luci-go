@@ -138,7 +138,9 @@ message Op {
     // Mutually exclusive with IGNORE_POLICY_BOUNDS.
     // No-op for Ops with delta <= 0.
     DO_NOT_CAP_PROPOSED = 2;
-    // Next entry is 4.
+    // If set, ...
+    WITH_POLICY_LIMIT_DELTA = 4;
+    // Next entry is 8.
   }
   // Bitwise-OR of Options values.
   uint32 options = 5;
