@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b871039_f29d0840",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T18:39:26Z",
+      "side": 1,
+      "message": "Updated the check, added test, and more documentation.",
+      "parentUuid": "ec684152_bf990b1c",
+      "range": {
+        "startLine": 368,
+        "startChar": 42,
+        "endLine": 368,
+        "endChar": 56
+      },
+      "revId": "1adbb26459349dcd7371addbe26c1a5dcb3eb7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "368b62d4_233416b6",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-11-14T17:54:40Z",
       "side": 1,
       "message": "This feels a bit wrong to me - previous balance is supposed to be the balance of the loaded account. I think we should add a new field for \"previous_balance_adjusted\" which is \"previous_balance, plus any pre-op adjustments made\".\n\nI would also move the assignment of this new field to happen unconditionally in applyOp right before actually doing the operation.",
+      "revId": "1adbb26459349dcd7371addbe26c1a5dcb3eb7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056302c7_f9da35e9",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T18:39:26Z",
+      "side": 1,
+      "message": "Good point, I agree that this does feel weird. When I tested this impl with CV, I noticed that there was no simple way to know what this adjusted balance is. Especially in cases where the op OVERFLOWs or UNDERFLOWs. I wanted to keep the return type simple but it makes sense to simply have a `previous_balance_adjusted` field.\n\nAdded `previous_balance_adjusted`",
+      "parentUuid": "368b62d4_233416b6",
       "revId": "1adbb26459349dcd7371addbe26c1a5dcb3eb7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba28157_58128271",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T18:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a0f5273_e1147b73",
+      "range": {
+        "startLine": 143,
+        "startChar": 23,
+        "endLine": 143,
+        "endChar": 33
+      },
+      "revId": "1adbb26459349dcd7371addbe26c1a5dcb3eb7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1beda390_a7121f6b",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-11-14T17:54:40Z",
       "side": 1,
       "message": "I would add something like:\n\nNOTE: IGNORE_POLICY_BOUNDS still works as documented if this option is set, and the policy limit delta takes the balance below zero.",
+      "revId": "1adbb26459349dcd7371addbe26c1a5dcb3eb7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95bb55fc_662f0991",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T18:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1beda390_a7121f6b",
       "revId": "1adbb26459349dcd7371addbe26c1a5dcb3eb7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
