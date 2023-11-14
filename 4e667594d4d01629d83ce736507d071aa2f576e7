@@ -43,6 +43,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fafc82b1_4d389422",
+        "filename": "config/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-14T17:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12affc97_5c2c7ee2",
+      "revId": "4e667594d4d01629d83ce736507d071aa2f576e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "70263676_b9006a53",
         "filename": "lucicfg/configset.go",
         "patchSetId": 1
