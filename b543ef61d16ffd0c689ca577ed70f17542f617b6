@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7739c4_f033621c",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T00:11:04Z",
+      "side": 1,
+      "message": "I filed a security bug to get consent before proceeding given we don\u0027t do this in CV for now: https://crbug.com/1502009",
+      "parentUuid": "f5e27906_bd55c542",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 34
+      },
+      "revId": "b543ef61d16ffd0c689ca577ed70f17542f617b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03414ff_fda1d688",
