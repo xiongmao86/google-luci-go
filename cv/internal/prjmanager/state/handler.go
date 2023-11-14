@@ -24,7 +24,6 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -276,16 +275,27 @@ func (h *Handler) OnCLsUpdated(ctx context.Context, s *State, clEVersions map[in
 }
 
 // OnPurgesCompleted updates state as a result of completed purge operations.
-func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prjpb.PurgeCompleted) (_ *State, __ SideEffect, err error) {
+func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prjpb.PurgeCompleted) (_ *State, __ SideEffect, evIndexesToKeep map[int]struct{}, err error) {
 	s.ensureNotYetCloned()
 
 	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/prjmanager/impl/state/OnPurgesCompleted")
 	defer func() { tracing.End(span, err) }()
 
-	opIDs := stringset.New(len(events))
-	for _, e := range events {
-		opIDs.Add(e.GetOperationId())
+	opIDs := make(map[string]int)
+	pclsToEval := make(map[int64]int64)
+	for i, e := range events {
+		opIDs[e.GetOperationId()] = i
+		if pcl := s.PB.GetPCL(e.GetClid()); pcl != nil && pcl.GetOutdated() == nil {
+			pclsToEval[e.GetClid()] = pcl.GetEversion()
+		}
 	}
+	s = s.cloneShallow()
+	if len(pclsToEval) > 0 {
+		if err := s.evalUpdatedCLs(ctx, pclsToEval); err != nil {
+			return s, nil, evIndexesToKeep, err
+		}
+	}
+
 	// Give 1 minute grace before expiring purging tasks. This doesn't change
 	// correctness, but decreases probability of starting another purge before
 	// PM observes CLUpdated event with results of prior purge.
@@ -293,7 +303,15 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 
 	deleted := map[int64]struct{}{}
 	out, mutated := s.PB.COWPurgingCLs(func(p *prjpb.PurgingCL) *prjpb.PurgingCL {
-		if opIDs.Has(p.GetOperationId()) {
+		if evIndex, ok := opIDs[p.GetOperationId()]; ok {
+			// If the PCL is outdated, don't remove the op.
+			if pcl := s.PB.GetPCL(p.GetClid()); pcl.GetOutdated() != nil {
+				if evIndexesToKeep == nil {
+					evIndexesToKeep = map[int]struct{}{}
+				}
+				evIndexesToKeep[evIndex] = struct{}{}
+				return p
+			}
 			deleted[p.GetClid()] = struct{}{}
 			return nil // delete
 		}
@@ -305,32 +323,32 @@ func (h *Handler) OnPurgesCompleted(ctx context.Context, s *State, events []*prj
 		return p // keep as is
 	}, nil)
 	if !mutated {
-		return s, nil, nil
+		return s, nil, evIndexesToKeep, nil
 	}
-	s = s.cloneShallow()
 	s.PB.PurgingCls = out
 
-	// Must mark affected components for re-evaluation.
-	if s.PB.GetRepartitionRequired() {
-		return s, nil, nil
-	}
-	cs, mutatedComponents := s.PB.COWComponents(func(c *prjpb.Component) *prjpb.Component {
-		if c.GetTriageRequired() {
-			return c
-		}
-		for _, id := range c.GetClids() {
-			if _, yes := deleted[id]; yes {
-				c = c.CloneShallow()
-				c.TriageRequired = true
+	switch {
+	case s.PB.GetRepartitionRequired():
+		// all the components will be retriaged during the repartition process.
+	default:
+		cs, mutatedComponents := s.PB.COWComponents(func(c *prjpb.Component) *prjpb.Component {
+			if c.GetTriageRequired() {
 				return c
 			}
+			for _, id := range c.GetClids() {
+				if _, yes := deleted[id]; yes {
+					c = c.CloneShallow()
+					c.TriageRequired = true
+					return c
+				}
+			}
+			return c
+		}, nil)
+		if mutatedComponents {
+			s.PB.Components = cs
 		}
-		return c
-	}, nil)
-	if mutatedComponents {
-		s.PB.Components = cs
 	}
-	return s, nil, nil
+	return s, nil, evIndexesToKeep, nil
 }
 
 // ExecDeferred performs previously postponed actions, notably creating Runs.
