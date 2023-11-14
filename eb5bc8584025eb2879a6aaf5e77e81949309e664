@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939e12e8_13eb4870",
+        "filename": "config/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-14T17:22:36Z",
+      "side": 0,
+      "message": "This was closing wrong reader in case the compression is used (since `reader` is changed on line 54). Failure to close http.Request body results in breaking HTTP connection reuse.",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "eb5bc8584025eb2879a6aaf5e77e81949309e664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d201bbb_2ff5320e",
+        "filename": "config/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-14T17:22:36Z",
+      "side": 0,
+      "message": "there was technically nothing wrong with it, but the fallthrough construct is just hard to read IMO",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "eb5bc8584025eb2879a6aaf5e77e81949309e664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
