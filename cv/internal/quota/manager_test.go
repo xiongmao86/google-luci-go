@@ -359,7 +359,7 @@ func TestManager(t *testing.T) {
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
 
-			Convey("decrease in quota allowance", func() {
+			Convey("decrease in quota allowance results in underflow", func() {
 				// Update policy
 				ctx = auth.WithState(ctx, &authtest.FakeState{
 					Identity:       makeIdentity(tEmail),
@@ -367,10 +367,25 @@ func TestManager(t *testing.T) {
 				})
 
 				res, err = qm.runQuotaOp(ctx, r, "", -2)
+				So(err, ShouldEqual, quota.ErrQuotaApply)
+				So(res, ShouldResembleProto, &quotapb.OpResult{
+					PreviousBalance: 1,
+					Status:          quotapb.OpResult_ERR_UNDERFLOW,
+				})
+			})
+
+			Convey("decrease in quota allowance within bounds", func() {
+				// Update policy
+				ctx = auth.WithState(ctx, &authtest.FakeState{
+					Identity:       makeIdentity(tEmail),
+					IdentityGroups: []string{"partners"},
+				})
+
+				res, err = qm.runQuotaOp(ctx, r, "", -1)
 				So(err, ShouldBeNil)
 				So(res, ShouldResembleProto, &quotapb.OpResult{
-					NewBalance:      2,
-					PreviousBalance: 4,
+					NewBalance:      0,
+					PreviousBalance: 1,
 					AccountStatus:   quotapb.OpResult_ALREADY_EXISTS,
 				})
 			})
@@ -382,11 +397,11 @@ func TestManager(t *testing.T) {
 					IdentityGroups: []string{"chromies"},
 				})
 
-				res, err = qm.runQuotaOp(ctx, r, "", 2)
+				res, err = qm.runQuotaOp(ctx, r, "", -1)
 				So(err, ShouldBeNil)
 				So(res, ShouldResembleProto, &quotapb.OpResult{
-					NewBalance:      6,
-					PreviousBalance: 4,
+					NewBalance:      8,
+					PreviousBalance: 9,
 					AccountStatus:   quotapb.OpResult_ALREADY_EXISTS,
 				})
 			})
