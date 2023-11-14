@@ -157,7 +157,6 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		atteWhoms.Dedupe()
 	}
 
-	logging.Debugf(ctx, "proceeding to purge CL due to\n%s", msg)
 	err = trigger.Reset(ctx, trigger.ResetInput{LUCIProject: task.GetLuciProject(),
 		CL:                cl,
 		LeaseDuration:     time.Minute,
@@ -173,9 +172,7 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 
 	switch {
 	case err == nil:
-		logging.Debugf(ctx, "purging done")
 	case trigger.ErrResetPreconditionFailedTag.In(err):
-		logging.Debugf(ctx, "cancel is not necessary: %s", err)
 	case trigger.ErrResetPermanentTag.In(err):
 		logging.Errorf(ctx, "permanently failed to purge CL: %s", err)
 	default:

@@ -45,6 +45,14 @@ func triageCLs(ctx context.Context, c *prjpb.Component, pm pmState) map[int64]*c
 	for _, info := range cls {
 		info.triage(ctx, c, pm)
 	}
+	// don't create Runs while chained cq vote process in progress.
+	for _, info := range cls {
+		for _, depCLID := range info.triggeringCLDeps.GetDepClids() {
+			if info, ok := cls[depCLID]; ok {
+				info.cqReady = false
+			}
+		}
+	}
 	return cls
 }
 
