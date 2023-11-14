@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4653be2_3ffd847c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-14T22:06:55Z",
+      "side": 1,
+      "message": "updated",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "63145333d458929900680a28c7b1e4239cc8781f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3226ddb3_bca34f6b",
@@ -14,6 +37,29 @@
       "writtenOn": "2023-11-14T21:36:51Z",
       "side": 1,
       "message": "I\u0027ll defer this CL to Robbie and Scott",
+      "revId": "63145333d458929900680a28c7b1e4239cc8781f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519bbb55_0039cae2",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-14T22:06:55Z",
+      "side": 1,
+      "message": "How would this work if the membership changes? For example, if a user membership changes during the lifetime of a run, what would ApplyOps() would return if CV calls ApplyOps() with the same requestID?",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 32
+      },
       "revId": "63145333d458929900680a28c7b1e4239cc8781f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
