@@ -225,20 +225,34 @@ func (h *Handler) OnRunsFinished(ctx context.Context, s *State, finished map[com
 
 	// This is rarely a noop, so assume state is modified for simplicity.
 	s = s.cloneShallow()
-	var failedMaybeMCERuns []*prjpb.PRun
-	incompleteRunsCount := s.removeFinishedRuns(
-		finished, func(r *prjpb.PRun) {
-			rid := common.RunID(r.GetId())
-			if st, ok := finished[rid]; ok && st == run.Status_FAILED && maybeMCERun(ctx, s, r) {
-				failedMaybeMCERuns = append(failedMaybeMCERuns, r)
-			}
-		},
-	)
+	if s.configGroups == nil && s.PB.GetConfigHash() != "" {
+		meta, err := prjcfg.GetHashMeta(ctx, s.PB.GetLuciProject(), s.PB.GetConfigHash())
+		if err != nil {
+			return nil, nil, err
+		}
+		if s.configGroups, err = meta.GetConfigGroups(ctx); err != nil {
+			return nil, nil, err
+		}
+	}
+
+	clsWithFailedFullRuns := make(map[int64]struct{})
+	incompleteRunsCount := s.removeFinishedRuns(finished, func(r *prjpb.PRun) {
+		switch rs := finished[common.RunID(r.GetId())]; {
+		case rs != run.Status_FAILED:
+		case run.Mode(r.GetMode()) != run.FullRun:
+		case len(r.Clids) != 1:
+		default:
+			clsWithFailedFullRuns[r.Clids[0]] = struct{}{}
+		}
+	})
 	if s.PB.GetStatus() == prjpb.Status_STOPPING && incompleteRunsCount == 0 {
 		s.LogReasons = append(s.LogReasons, prjpb.LogReason_STATUS_CHANGED)
 		s.PB.Status = prjpb.Status_STOPPED
 	}
-	se := h.addCLsToPurge(ctx, s, makePurgeCLTasksForFailedMCERuns(ctx, s, failedMaybeMCERuns))
+	var se SideEffect
+	if tasks := purgeWaitingMCECLs(ctx, s, clsWithFailedFullRuns); len(tasks) > 0 {
+		se = h.addCLsToPurge(ctx, s, tasks)
+	}
 	return s, se, nil
 }
 
@@ -431,7 +445,6 @@ func (h *Handler) OnTriggeringCLDepsCompleted(ctx context.Context, s *State, eve
 	var purgeTasks []*prjpb.PurgeCLTask
 	for i, evt := range events {
 		op := s.PB.GetTriggeringCLDeps(evt.GetOrigin())
-		ctx := logging.SetField(ctx, "cl", evt.GetOrigin())
 		if len(evt.GetFailed()) > 0 {
 			// If any vote failed, schedule Purge tasks for the origin and all
 			// the vote suceeded CLs.
@@ -573,83 +586,86 @@ func purgeFailedTriggeringCLDeps(s *State, tr *run.Trigger, evt *prjpb.Triggerin
 	return ret
 }
 
-func makePurgeCLTasksForFailedMCERuns(ctx context.Context, s *State, failed []*prjpb.PRun) []*prjpb.PurgeCLTask {
-	if len(failed) == 0 {
+// purgeWaitingMCECLs creates PurgingCLTask(s) for waiting MCE CLs.
+//
+// WaitingMCECL is a CL that was CQ-ready and waiting for CV to create
+// a Run for its immediate dep.
+func purgeWaitingMCECLs(ctx context.Context, s *State, failedCLs map[int64]struct{}) []*prjpb.PurgeCLTask {
+	if len(failedCLs) == 0 || len(s.configGroups) == 0 {
 		return nil
 	}
-	reverseDeps := make(map[int64][]*prjpb.PCL, len(s.PB.GetPcls()))
-	for _, p := range s.PB.GetPcls() {
-		for _, dep := range p.GetDeps() {
-			if dep.GetKind() == changelist.DepKind_HARD {
-				reverseDeps[dep.GetClid()] = append(reverseDeps[dep.GetClid()], p)
+	// waiting MCE CL is a CL that
+	// - not monitored by a cg with CombinableCls().
+	// - has has a CQ vote or TriggeringCL for FullRun.
+	// - has no inflight PurgingCL.
+	// - has at least one of the failedCLs as a hard-dep.
+	// - has no incomplete Runs.
+	waitingCLs := make(map[int64]*prjpb.PCL, len(failedCLs))
+	for _, pcl := range s.PB.GetPcls() {
+		switch {
+		case len(pcl.GetConfigGroupIndexes()) != 1:
+			// it's either the PCL is marked as outdated or
+			// in an erroneous status. evalpcl will remove the PCL.
+		case s.configGroups[pcl.GetConfigGroupIndexes()[0]].Content.GetCombineCls() != nil:
+		case pcl.GetOutdated() == nil && run.Mode(pcl.GetTriggers().GetCqVoteTrigger().GetMode()) != run.FullRun:
+		case s.PB.GetPurgingCL(pcl.GetClid()) != nil:
+		default:
+			for _, dep := range pcl.GetDeps() {
+				if _, ok := failedCLs[dep.GetClid()]; ok && dep.GetKind() == changelist.DepKind_HARD {
+					waitingCLs[pcl.GetClid()] = pcl
+					break
+				}
 			}
 		}
 	}
-	incompleteRuns := make(map[int64]struct{})
-	s.PB.IterIncompleteRuns(func(r *prjpb.PRun, _ *prjpb.Component) bool {
-		if clids := r.GetClids(); len(clids) == 1 {
-			incompleteRuns[clids[0]] = struct{}{}
+	s.PB.IterIncompleteRuns(func(r *prjpb.PRun, c *prjpb.Component) (stop bool) {
+		if len(r.GetClids()) == 0 {
+			return
 		}
-		return false
+		delete(waitingCLs, r.GetClids()[0])
+		return
 	})
+
 	tasks := make(map[int64]*prjpb.PurgeCLTask)
-	for _, r := range failed {
-		for _, child := range reverseDeps[r.GetClids()[0]] {
-			// skip if any of the following is true.
-			trigger := child.GetTriggers().GetCqVoteTrigger()
-			if trigger.GetMode() != r.GetMode() {
-				continue
-			}
-			if _, ok := incompleteRuns[child.GetClid()]; ok {
-				continue
-			}
-			if s.PB.GetPurgingCL(child.GetClid()) != nil {
-				continue
-			}
-			// At this stage, the current CL
-			// - depends on the failed MCE run
-			// - has no incomplete Run
-			// - has the same CQ vote as the CQ vote of the failed MCE Run.
-			tasks[child.GetClid()] = &prjpb.PurgeCLTask{
-				PurgeReasons: []*prjpb.PurgeReason{{
+	for _, pcl := range waitingCLs {
+		reasons := make([]*prjpb.PurgeReason, 0, len(pcl.GetDeps()))
+		trsToPurge := &run.Triggers{
+			CqVoteTrigger: pcl.GetTriggers().GetCqVoteTrigger(),
+		}
+		for _, dep := range pcl.GetDeps() {
+			switch _, ok := failedCLs[dep.GetClid()]; {
+			case !ok:
+			case dep.GetKind() == changelist.DepKind_HARD:
+				reasons = append(reasons, &prjpb.PurgeReason{
 					ClError: &changelist.CLError{Kind: &changelist.CLError_DepRunFailed{
-						DepRunFailed: r.GetClids()[0],
+						DepRunFailed: dep.GetClid(),
 					}},
-					ApplyTo: &prjpb.PurgeReason_Triggers{
-						Triggers: &run.Triggers{
-							CqVoteTrigger: trigger,
-						},
-					},
-				}},
-				PurgingCl: &prjpb.PurgingCL{
-					Clid: child.GetClid(),
-					// In case a parent Run fails in a huge stack, we want to
-					// minimize # of emails sent out by the Purge opertaions.
-					// One mail for the probably-top CL should be enough.
-					Notification: clpurger.NoNotification,
-					ApplyTo: &prjpb.PurgingCL_Triggers{
-						Triggers: &run.Triggers{
-							CqVoteTrigger: trigger,
-						},
-					},
-				},
+					ApplyTo: &prjpb.PurgeReason_Triggers{Triggers: trsToPurge},
+				})
 			}
 		}
+		tasks[pcl.GetClid()] = &prjpb.PurgeCLTask{
+			PurgeReasons: reasons,
+			PurgingCl: &prjpb.PurgingCL{
+				Clid:    pcl.GetClid(),
+				ApplyTo: &prjpb.PurgingCL_Triggers{Triggers: trsToPurge},
+			},
+		}
 	}
+
 	if len(tasks) == 0 {
 		return nil
 	}
-	var foundCLToNotify bool
 	ret := make([]*prjpb.PurgeCLTask, 0, len(tasks))
-	for _, t := range tasks {
-		clid := t.GetPurgingCl().GetClid()
-		if !foundCLToNotify && shouldPurgeNotify(clid, reverseDeps[clid], tasks) {
-			// set nil to let clpurger decide the notification targets, based
-			// on the Run mode.
-			t.GetPurgingCl().Notification = nil
-			foundCLToNotify = true
+	for clid, task := range tasks {
+		pcl := waitingCLs[clid]
+		for _, dep := range pcl.GetDeps() {
+			if dt := tasks[dep.GetClid()]; dt != nil {
+				// One mail for the originating CL is enough.
+				dt.GetPurgingCl().Notification = clpurger.NoNotification
+			}
 		}
-		ret = append(ret, t)
+		ret = append(ret, task)
 	}
 	sort.Slice(ret, func(i, j int) bool {
 		return ret[i].GetPurgingCl().GetClid() < ret[j].GetPurgingCl().GetClid()
