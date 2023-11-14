@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3edf8a_16164f25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T18:55:11Z",
+      "side": 1,
+      "message": "I have to combine the CLs for all the tests to pass.\n\n```\nFailures:\n\n  * /opt/s/w/ir/cache/builder/infra/go/src/go.chromium.org/luci/cv/internal/quota/manager_test.go \n  Line 273:\n  Unexpected difference (-want +got):\n    (*quotapb.OpResult)(Inverse(protocmp.Transform, protocmp.Message{\n    \t\"@type\":                     s\"go.chromium.org.luci.server.quota.quotapb.OpResult\",\n    \t\"new_balance\":               int64(5),\n    \t\"previous_balance\":          int64(4),\n  + \t\"previous_balance_adjusted\": int64(4),\n    }))\n\n\n104 total assertions\n\n--- FAIL: TestManager (0.13s)\n```",
+      "revId": "88414954bd8a0bc173fd91eff05bb389e00718fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
