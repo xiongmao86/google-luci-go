@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54541317_fb9993a0",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-14T19:30:14Z",
+      "side": 1,
+      "message": "RunQuotaRejection",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "a727951b3b8952cf507b89ccf2e473899c0b9ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea0f72f_dd5ae1aa",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-14T19:30:14Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn opResponse.Results[0], nil\n```",
+      "range": {
+        "startLine": 143,
+        "startChar": 32,
+        "endLine": 143,
+        "endChar": 35
+      },
+      "revId": "a727951b3b8952cf507b89ccf2e473899c0b9ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

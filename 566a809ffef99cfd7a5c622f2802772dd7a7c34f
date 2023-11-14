@@ -145,6 +145,30 @@
       },
       "revId": "566a809ffef99cfd7a5c622f2802772dd7a7c34f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1950e4dd_635393a9",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-14T19:30:14Z",
+      "side": 1,
+      "message": "I agree with Scott\u0027s PoV here. Those transient failure wouldn\u0027t put run on hold (assuming it is truly transient and will succeed after the next retry). Therefore, to me, it doesn\u0027t count as quota rejection but rather failure on quota operations.\n\nI\u0027d instead purpose 2 metrics here\n\n1. generic internal quota ops metrics that is agnostic of any cv concept. It allows us to keep track of overall health status of server quota module. We could even publish duration metric if we want. e.g.\n```\n\tQuotaOp: metric.NewCounter(\n\t\t\"cv/internal/quota/op\",\n\t\t\"Count of server quota operation\",\n\t\tnil,\n\t\tfield.String(\"policy_id\"),\n\t\tfield.String(\"op\"), // debit or credit\n\t\tfield.String(\"status\"), // success or ERR_MISSING_ACCOUNT or unknown_error ....\n\t),\n}\n```\n2. application specific run quota rejection metric that is published once in a run\u0027s lifetime. So likely [here](https://chromium.googlesource.com/infra/luci/luci-go/+/3394a9c35c1ebe59d61229716bf5c21c7095d3b3/cv/internal/run/impl/handler/start.go#141). \n\nWDYT",
+      "parentUuid": "57d26d9d_6eb1854b",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "566a809ffef99cfd7a5c622f2802772dd7a7c34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
