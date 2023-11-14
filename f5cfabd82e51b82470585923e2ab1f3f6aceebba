@@ -22,6 +22,30 @@
       },
       "revId": "f5cfabd82e51b82470585923e2ab1f3f6aceebba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee35581b_8e41888a",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-14T19:57:54Z",
+      "side": 1,
+      "message": "Alternatively, maybe we could restructure the config like:\n\n```\nmessage BackendSetting {\n  string target \u003d 1;\n  ...\n  \n  message BuildSyncSetting {\n    ...\n  }\n  BuildSyncSetting build_sync_setting \u003d 4; [deprecate\u003dtrue]\n  \n  message FULL {\n    BuildSyncSetting build_sync_setting \u003d 1;\n  }\n  \n  message LITE {}\n  \n  oneof mode {\n    FULL full \u003d 5;\n    LITE lite \u003d 6;\n  }\n}\n```",
+      "parentUuid": "29e87e4b_6677ab8b",
+      "range": {
+        "startLine": 109,
+        "startChar": 19,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "f5cfabd82e51b82470585923e2ab1f3f6aceebba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
