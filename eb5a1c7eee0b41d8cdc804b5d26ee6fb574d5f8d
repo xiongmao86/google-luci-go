@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09c1a7d0_5bc8e099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-14T22:30:25Z",
+      "side": 1,
+      "message": "So, you are right. I am slowly building a testing microframework by trying to hoist stuff I do all the time when writing tests into a library. It\u0027s not clear to me that that\u0027s bad. \n\nI\u0027m trying to keep this thing as a set of fairly simple functions so I can move it into https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4917851 once the pseudobranch lands.\n\nThe thing that makes it \"typed\" is that I\u0027m deliberately minimizing the use of `any` to make compile time errors when using a function in this library as informative as possible.\n\nInterestingly, the testing library in the pseudobranch does NOT have rigid types the way this small library does, because we use literals like `7` all over the place in the code, and we need to be able to automatically rewrite stuff for `ftt` to be viable.",
+      "parentUuid": "21e82bcb_70ea3f22",
+      "revId": "eb5a1c7eee0b41d8cdc804b5d26ee6fb574d5f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4466621_5db534e8",
         "filename": "common/testing/typed/diff.go",
         "patchSetId": 2
@@ -100,6 +118,30 @@
       "writtenOn": "2023-11-14T22:08:23Z",
       "side": 1,
       "message": "what makes this \"typed\"?",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 17
+      },
+      "revId": "eb5a1c7eee0b41d8cdc804b5d26ee6fb574d5f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b8af2d_9f9d2b0a",
+        "filename": "common/testing/typed/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-14T22:30:25Z",
+      "side": 1,
+      "message": "I\u0027ll address this in the other comment.",
+      "parentUuid": "8b11fd91_878c0e43",
       "range": {
         "startLine": 64,
         "startChar": 5,
