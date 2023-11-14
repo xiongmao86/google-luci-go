@@ -176,3 +176,17 @@ func TestTaskRequest(t *testing.T) {
 		So(loaded, ShouldResemble, fullyPopulated)
 	})
 }
+
+func TestTaskIdString(t *testing.T) {
+	Convey("With TaskID", t, func() {
+		ctx := memory.Use(context.Background())
+		expected := "65beeeafbd2a4b10"
+		key, err := TaskRequestKey(ctx, expected);
+		So(err, ShouldBeNil)
+		So(8765149556731894606, ShouldEqual, key.IntID())
+		actual := TaskRequest{
+			Key: key,
+		}
+		So(expected, ShouldEqual, actual.TaskResultId())
+	})
+}
