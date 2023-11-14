@@ -46,6 +46,30 @@
       },
       "revId": "f5cfabd82e51b82470585923e2ab1f3f6aceebba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92b7819_cc7de740",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-14T22:17:24Z",
+      "side": 1,
+      "message": "\u003e build_sync_setting is only relevant in the FULL mode \n`string pubsub_id \u003d 3` is also relevant. \n\n\u003e restructure\nI don\u0027t see `oneof` is better than enum. Actually, enum is a bit more flexible and extensible. It can be easier to extend to more scenarios, e.g.:\n1. add more enums to support other combinations, e.g full-taskbackend + no updateTask, or full-taskbackend + no sync, taskbackendLite + sync dummy tasks for some special reasons from customers. \n2. code checking is easier. for `oneof`, to know the mode, it has to do more code for type casting.",
+      "parentUuid": "ee35581b_8e41888a",
+      "range": {
+        "startLine": 109,
+        "startChar": 19,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "f5cfabd82e51b82470585923e2ab1f3f6aceebba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
