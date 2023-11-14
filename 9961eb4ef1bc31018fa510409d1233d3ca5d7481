@@ -16,6 +16,24 @@
       "message": "nit: does it need to be called patch-package? can we call it react-router-patch?",
       "revId": "9961eb4ef1bc31018fa510409d1233d3ca5d7481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bf5e07_0e844d2a",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-14T06:29:33Z",
+      "side": 1,
+      "message": "This is a 3rd party library. It reads the patch file in `./patches/` and apply the patch to react-router.\nWe have no control over its name.",
+      "parentUuid": "c088a628_551465ed",
+      "revId": "9961eb4ef1bc31018fa510409d1233d3ca5d7481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
