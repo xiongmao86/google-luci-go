@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e87e4b_6677ab8b",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-14T19:51:21Z",
+      "side": 1,
+      "message": "build_sync_setting is only relevant in the FULL mode we should mention that in the docstring and also add validation.",
+      "range": {
+        "startLine": 109,
+        "startChar": 19,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "f5cfabd82e51b82470585923e2ab1f3f6aceebba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
