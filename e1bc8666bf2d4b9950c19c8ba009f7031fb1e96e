@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6501f046_798a3f20",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-14T17:52:55Z",
+      "side": 1,
+      "message": "The new function, OnTriggeringCLDepsCompleted() is quite different to this function. For easier and cleaner code reviews, I commented out this existing code to prevent Gerrit UI from rendering the two functions side-by-side.\n\nI will remove this function in the next CL",
+      "range": {
+        "startLine": 402,
+        "startChar": 2,
+        "endLine": 402,
+        "endChar": 23
+      },
+      "revId": "e1bc8666bf2d4b9950c19c8ba009f7031fb1e96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38e5db3_dc977dd4",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-14T17:52:55Z",
+      "side": 1,
+      "message": "For the same reason as described in another comment.\nThis will be removed in a next CL.",
+      "range": {
+        "startLine": 1284,
+        "startChar": 3,
+        "endLine": 1284,
+        "endChar": 24
+      },
+      "revId": "e1bc8666bf2d4b9950c19c8ba009f7031fb1e96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eef965f_e56444b8",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-14T17:52:55Z",
+      "side": 1,
+      "message": "Had an offline discussion. Agreed on\n- using Outdated to check the freshness of dep CLs.\n- keeping TriggeringCLDeps while any deps have stale snapshot.",
+      "parentUuid": "9129b48c_fd78f8a5",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 32
+      },
+      "revId": "37c3aff206a03ed65c6e9655948ea35e936d9bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abdd3c43_01dc170c",
