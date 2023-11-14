@@ -107,6 +107,21 @@ message BackendSetting {
     // In the future, we could also add backoff factor here when have a use case.
   }
   BuildSyncSetting build_sync_setting = 4;
+
+  // TaskBackend mode.
+  // See also
+  // https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/backend.proto
+  enum Mode {
+    // Default mode. The corresponding backend should be a full-featured
+    // `TaskBackend` implementation.
+    FULL= 0;
+    // The corresponding backend should be a `TaskBackendLite` implementation,
+    // where it doesn't support the task update and sync.
+    LITE = 1;
+  }
+
+  // The backend mode.
+  Mode mode = 5;
 }
 
 // Swarmbucket settings.
