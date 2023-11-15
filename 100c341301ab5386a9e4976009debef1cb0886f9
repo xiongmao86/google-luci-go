@@ -136,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19299e6a_8e94201f",
+        "filename": "milo/ui/src/app/pages/build_page/build_provider.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T23:20:40Z",
+      "side": 1,
+      "message": "yes, we this does not define global contexts or app contexts, think of it as a similar way of defining a local `test` file for example for this module or a local components folder.",
+      "parentUuid": "cdac7b6d_32c8b3fa",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdaedcd5_63c88378",
