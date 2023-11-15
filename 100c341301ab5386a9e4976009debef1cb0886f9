@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25884726_3c01ad1a",
+        "filename": "milo/ui/src/app/pages/build_page/build_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T04:56:22Z",
+      "side": 1,
+      "message": "The diff is large but the only thing changed here is the addition of the BuildProvider at the top (and all the extra indentations that come with it).",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 18
+      },
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
