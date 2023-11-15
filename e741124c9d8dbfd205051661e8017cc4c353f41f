@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c8f6db_c539df83",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-11-15T19:55:27Z",
+      "side": 1,
+      "message": "omit \"Realm\"?",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00acdbc3_460e69e0",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-11-15T19:55:27Z",
+      "side": 1,
+      "message": "ditto, omit \"realm\"",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54bf0227_91af7d08",
+        "filename": "resultdb/proto/config/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-11-15T19:55:27Z",
+      "side": 1,
+      "message": "I wonder if we should make this field repeated in order to support many to many relationships.\n\nFor the partner use case I\u0027ve confirmed with Eli that we won\u0027t need it.\n\nFor the internal case I\u0027m waiting for confirmation. It looks like we are using only a few accounts (~3) so replicating the bucket list for each of them should be ok\n\nOther than that the new schema LGTM!",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

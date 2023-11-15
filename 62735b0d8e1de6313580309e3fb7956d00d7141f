@@ -69,6 +69,24 @@
       "parentUuid": "c1df8ec4_2646c995",
       "revId": "62735b0d8e1de6313580309e3fb7956d00d7141f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fec3ad5_1aafbab4",
+        "filename": "resultdb/proto/config/project_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-11-15T19:55:27Z",
+      "side": 0,
+      "message": "Cleaning up the existing config in: https://chrome-internal-review.googlesource.com/c/chromeos/infra/config/+/6673848",
+      "parentUuid": "724f16d7_eb303fd4",
+      "revId": "62735b0d8e1de6313580309e3fb7956d00d7141f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
