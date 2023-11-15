@@ -94,6 +94,30 @@
       },
       "revId": "f5cfabd82e51b82470585923e2ab1f3f6aceebba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec7be0e_6a8137b9",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-15T00:00:37Z",
+      "side": 1,
+      "message": "ok, regardless what combinations are. Another reason I originally intended to use `enum` is that other proto messages can share the same `enum`, like how`enum status` are shared within several messages.  But if we don\u0027t foresee this kind of sharing, I\u0027m okay to convert it into `oneof`.",
+      "parentUuid": "d071ffcf_5a20d334",
+      "range": {
+        "startLine": 109,
+        "startChar": 19,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "f5cfabd82e51b82470585923e2ab1f3f6aceebba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
