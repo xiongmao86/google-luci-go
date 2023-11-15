@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46358f2a_9f3b20f9",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-15T21:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9951606_a4589083",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 87
+      },
+      "revId": "25bb45489010a93f38288728b703c1c783aad61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4225848b_054351fb",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-15T19:44:34Z",
       "side": 1,
       "message": "Ah, this comment also needs update...",
+      "range": {
+        "startLine": 266,
+        "startChar": 31,
+        "endLine": 267,
+        "endChar": 65
+      },
+      "revId": "25bb45489010a93f38288728b703c1c783aad61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898dfda5_91d4c63c",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-15T21:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4225848b_054351fb",
       "range": {
         "startLine": 266,
         "startChar": 31,
