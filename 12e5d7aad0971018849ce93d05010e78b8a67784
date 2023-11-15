@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060bcab1_7fc824d3",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T04:00:50Z",
+      "side": 1,
+      "message": "It\u0027s not just a verdict in this case. It\u0027s fundamentally a verdict. The comment should reflect that.\n\n```suggestion\n  // array because the test variants array is actually a test verdict array despite its name.\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "12e5d7aad0971018849ce93d05010e78b8a67784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
