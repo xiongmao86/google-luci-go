@@ -22,6 +22,159 @@
       },
       "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aab5640_20cdb3ff",
+        "filename": "milo/ui/src/app/pages/build_page/build_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T05:50:33Z",
+      "side": 1,
+      "message": "Since you are refactoring, I would split this component into smaller ones",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea3cb2b_8c875043",
+        "filename": "milo/ui/src/app/pages/build_page/build_provider.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T05:50:33Z",
+      "side": 1,
+      "message": "so far we have used the name `context` for context files at the same directory as component that uses the provider, We can change this convention but I would like to standardize and then perhaps refactor all contexts later to have one convention. There is no standard way of naming contexts but I have always preferred this way as it makes it obvious that this is a context provider as there are other types of providers used in React such as for example ThemeProvider, ValidationProviders and others.",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdaedcd5_63c88378",
+        "filename": "milo/ui/src/app/pages/build_page/build_provider.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T05:50:33Z",
+      "side": 1,
+      "message": "we also name the context variables as `{Feature}Ctx`, so this could be `BuildCtx`",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99208f15_afd15cad",
+        "filename": "milo/ui/src/app/pages/build_page/build_provider.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T05:50:33Z",
+      "side": 1,
+      "message": "We also use the word context in the name, so `BuildContextProvider`",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30066d63_7493dd5a",
+        "filename": "milo/ui/src/app/pages/build_page/overview_tab/alerts_section/alerts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T05:50:33Z",
+      "side": 1,
+      "message": "nit: I think an if statement and a `let` here would make this more readable.",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05403daf_b5b99fb3",
+        "filename": "milo/ui/src/app/pages/build_page/overview_tab/alerts_section/alerts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T05:50:33Z",
+      "side": 1,
+      "message": "tiny nit: I prefer to wrap the conditions in an extra () before the component to improve readability. Ditto below",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1709b75_e402d6d0",
+        "filename": "milo/ui/src/app/pages/build_page/overview_tab/alerts_section/alerts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T05:50:33Z",
+      "side": 1,
+      "message": "`by unknown` is a bit confusing, we should probably hide this the `by` part if we have no `canceledBy`",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735f77a7_c8c976d8",
+        "filename": "milo/ui/src/app/pages/build_page/overview_tab/summary_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T05:50:33Z",
+      "side": 1,
+      "message": "nit: this wrapping fragment is no longer needed",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b80be95_bf972062",
+        "filename": "milo/ui/src/build/tools/utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T05:50:33Z",
+      "side": 1,
+      "message": "maybe rename this file to `buildBucketUtils`",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
