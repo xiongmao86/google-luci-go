@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbff7204_1da60c06",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T04:01:25Z",
+      "side": 1,
+      "message": "ditto here: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4999045/comment/6530cfd5_23df3e80/",
+      "revId": "fb4920126e6416a686cf516ac9a3f43ca8192c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec837ed6_521467ef",
+        "filename": "cv/internal/prjmanager/prjpb/events.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T04:01:25Z",
+      "side": 1,
+      "message": "remove white space",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "fb4920126e6416a686cf516ac9a3f43ca8192c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
