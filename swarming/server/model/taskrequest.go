@@ -16,6 +16,7 @@ package model
 
 import (
 	"context"
+	"fmt"
 	"strconv"
 	"time"
 
@@ -23,7 +24,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
-
 	configpb "go.chromium.org/luci/swarming/proto/config"
 )
 
@@ -359,6 +359,13 @@ type CIPDPackage struct {
 	Path string `gae:"path"`
 }
 
+const (
+	NotSpecified = 0
+	None         = 1
+	Auto         = 2
+	JobObject    = 3
+)
+
 // Containment describes the task process containment.
 type Containment struct {
 	LowerPriority             bool  `gae:"lower_priority"`
@@ -510,4 +517,17 @@ func TaskRequestKey(ctx context.Context, taskID string) (*datastore.Key, error) 
 // NewTaskRequestID generates an ID for a new task.
 func NewTaskRequestID(ctx context.Context) int64 {
 	panic("not implemented")
+}
+
+// TaskResultID derives a TaskResultID from this TaskRequest
+// This is a legacy behaviour of the original python swarming.
+// It extracts a `TaskResultID` which will always end in `0` instead of just
+// the TaskId
+func (tr *TaskRequest) TaskResultID() string {
+	integerID := tr.Key.IntID()
+	// We add a 0 to the end of the formatted string for legacy reasons
+	// This behaviour came from when swarming used to support retries
+	// See https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_pack.py;l=110;drc=361c3fbf33a686c792b3d148d67e346ac9b53523
+	const format = "%x0"
+	return fmt.Sprintf(format, integerID^taskRequestIDMask)
 }

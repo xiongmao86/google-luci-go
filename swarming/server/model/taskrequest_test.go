@@ -19,13 +19,12 @@ import (
 	"testing"
 	"time"
 
+	. "github.com/smartystreets/goconvey/convey"
+
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-
 	configpb "go.chromium.org/luci/swarming/proto/config"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestTaskRequestKey(t *testing.T) {
@@ -174,5 +173,20 @@ func TestTaskRequest(t *testing.T) {
 		loaded := TaskRequest{Key: key}
 		So(datastore.Get(ctx, &loaded), ShouldBeNil)
 		So(loaded, ShouldResemble, fullyPopulated)
+	})
+}
+
+func TestTaskIdString(t *testing.T) {
+	t.Parallel()
+	Convey("Can convert task_id too and from string", t, func() {
+		ctx := memory.Use(context.Background())
+		expected := "65beeeafbd2a4b10"
+		key, err := TaskRequestKey(ctx, expected)
+		So(err, ShouldBeNil)
+		So(8765149556731894606, ShouldEqual, key.IntID())
+		actual := TaskRequest{
+			Key: key,
+		}
+		So(expected, ShouldEqual, actual.TaskResultID())
 	})
 }
