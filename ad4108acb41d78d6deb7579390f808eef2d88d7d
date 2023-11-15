@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55333cc0_d08e6bd5",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T23:41:29Z",
+      "side": 1,
+      "message": "nit-nit: it looks odd that a map is returned, can we return a slice of clid instead?",
+      "range": {
+        "startLine": 592,
+        "startChar": 58,
+        "endLine": 592,
+        "endChar": 76
+      },
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4afee5_0febc6d4",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T23:41:29Z",
+      "side": 1,
+      "message": "I\u0027m concerned if this algo would unexpectedly include false positive and exclude false negative. I can\u0027t think of any edge cases today. But I think we can leave a TODO to populate immediate dependency info in PCL as we do have that information from Gerrit.",
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62f85bf_ff6a4520",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T23:41:29Z",
+      "side": 1,
+      "message": "```suggestion\n\t// Iterate the deps in reverse, because child CLs have higher CLIDs than\n```",
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedb9fc4_14c38f2a",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T23:41:29Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn false, nil\n```\n\nnit: better to avoid naked return",
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbba83d3_ee2a37ec",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T23:41:29Z",
+      "side": 1,
+      "message": "do we also need to make sure this is a full run?",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 4
+      },
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81cbdb57_8e0d743d",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T23:41:29Z",
+      "side": 1,
+      "message": "del empty line",
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde1cf3e_135be9f6",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T23:41:29Z",
+      "side": 1,
+      "message": "```suggestion\n\treturn shouldCreateNow, depRuns\n```\nnit: better to avoid naked return",
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
