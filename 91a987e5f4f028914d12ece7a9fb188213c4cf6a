@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b36b217_ad84352e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-15T19:22:20Z",
+      "side": 1,
+      "message": "Can you take a look at this regarding the auth stuff in `main.go`. I am getting errors spinning up the service https://screenshot.googleplex.com/6Lw6MSyuQzbcdyw",
+      "revId": "91a987e5f4f028914d12ece7a9fb188213c4cf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
