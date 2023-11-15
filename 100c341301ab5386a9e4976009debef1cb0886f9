@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad57adb_c7428df0",
+        "filename": "milo/ui/src/app/pages/build_page/build_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T06:30:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "25884726_3c01ad1a",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 18
+      },
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aab5640_20cdb3ff",
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef6dca2_fbd9b9a8",
+        "filename": "milo/ui/src/app/pages/build_page/build_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T06:30:04Z",
+      "side": 1,
+      "message": "Let\u0027s do this in a separate CL. I will split the ID bar and the status string into separate components.",
+      "parentUuid": "f7909a5c_28b33ae2",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ea3cb2b_8c875043",
@@ -72,6 +114,24 @@
       "writtenOn": "2023-11-15T05:50:33Z",
       "side": 1,
       "message": "so far we have used the name `context` for context files at the same directory as component that uses the provider, We can change this convention but I would like to standardize and then perhaps refactor all contexts later to have one convention. There is no standard way of naming contexts but I have always preferred this way as it makes it obvious that this is a context provider as there are other types of providers used in React such as for example ThemeProvider, ValidationProviders and others.",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdac7b6d_32c8b3fa",
+        "filename": "milo/ui/src/app/pages/build_page/build_provider.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T06:30:04Z",
+      "side": 1,
+      "message": "You are right. I somehow totally forgot about the convention. Renamed the file to `context`.\nJust to confirm, the `context` name is only used if the context defined here are only consumed in this module/package. It does not apply to context from various shared components, right? e.g. page meta, auth, etc.",
+      "parentUuid": "2ea3cb2b_8c875043",
       "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -93,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4aee7f3_15177505",
+        "filename": "milo/ui/src/app/pages/build_page/build_provider.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T06:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdaedcd5_63c88378",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99208f15_afd15cad",
@@ -106,6 +184,24 @@
       "writtenOn": "2023-11-15T05:50:33Z",
       "side": 1,
       "message": "We also use the word context in the name, so `BuildContextProvider`",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7ed3fd_1b2ef518",
+        "filename": "milo/ui/src/app/pages/build_page/build_provider.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T06:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99208f15_afd15cad",
       "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d7da03_d169b1ec",
+        "filename": "milo/ui/src/app/pages/build_page/overview_tab/alerts_section/alerts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T06:30:04Z",
+      "side": 1,
+      "message": "I think `const` is more readable since it grantees that the variable cannot be reassigned later, which makes tracing code a lot easier.\n\nExtracted the the boolean checks into a separate line so it\u0027s clear that we are only calculating the `scheduledCancelTime` when the build is scheduled to be canceled.",
+      "parentUuid": "30066d63_7493dd5a",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05403daf_b5b99fb3",
@@ -140,6 +254,24 @@
       "writtenOn": "2023-11-15T05:50:33Z",
       "side": 1,
       "message": "tiny nit: I prefer to wrap the conditions in an extra () before the component to improve readability. Ditto below",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0febaab8_7046cd9d",
+        "filename": "milo/ui/src/app/pages/build_page/overview_tab/alerts_section/alerts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T06:30:04Z",
+      "side": 1,
+      "message": "Hmm. I tried to do this but eslint complains about the extra () and formatted it away. And long () is hard to read since it\u0027s difficult to find the matching ().\n\nWe can extract the condition to a separate line but I feel the conditions here are short enough that inlining them saves us one extra jump when tracing the code without adding too much noises.\n\nLet\u0027s keep it as is for now.",
+      "parentUuid": "05403daf_b5b99fb3",
       "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ce1312_7a2cdcb3",
+        "filename": "milo/ui/src/app/pages/build_page/overview_tab/alerts_section/alerts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T06:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1709b75_e402d6d0",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "735f77a7_c8c976d8",
@@ -178,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "807f0f8f_e7bfd56a",
+        "filename": "milo/ui/src/app/pages/build_page/overview_tab/summary_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T06:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "735f77a7_c8c976d8",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b80be95_bf972062",
@@ -191,6 +359,24 @@
       "writtenOn": "2023-11-15T05:50:33Z",
       "side": 1,
       "message": "maybe rename this file to `buildBucketUtils`",
+      "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bb805c_3e17705b",
+        "filename": "milo/ui/src/build/tools/utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-15T06:30:04Z",
+      "side": 1,
+      "message": "I don\u0027t want to name it buildbucket utils because it\u0027s a weird that the buildbucket utils is not sitting next to the buildbucket service definition.\nRenamed it to `build_utils` for now.",
+      "parentUuid": "8b80be95_bf972062",
       "revId": "100c341301ab5386a9e4976009debef1cb0886f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
