@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b615ef90_fd6bcef7",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-15T22:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5737615f_b02f8159",
+      "range": {
+        "startLine": 508,
+        "startChar": 48,
+        "endLine": 508,
+        "endChar": 49
+      },
+      "revId": "c2e9d26f71b5779512dd8e475a13c47f05fbf8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a303e7e_8bea42e5",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0280578_482274e7",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-15T22:19:58Z",
+      "side": 1,
+      "message": "Done\n\nIt actually caused an e2e test failure when this function is used to consume everts from OnPurgesCompleted() in the next CL. but I just realized that I made the fix in the next CL, not here 😂 thanks for a great review.",
+      "parentUuid": "2a303e7e_8bea42e5",
+      "range": {
+        "startLine": 511,
+        "startChar": 1,
+        "endLine": 511,
+        "endChar": 46
+      },
+      "revId": "c2e9d26f71b5779512dd8e475a13c47f05fbf8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df3af9f4_607a1ef7",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-11-15T21:49:46Z",
       "side": 1,
       "message": "Can you update the documentation here to reflect the new behavior?",
+      "revId": "c2e9d26f71b5779512dd8e475a13c47f05fbf8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bd33a6_80a6450b",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-15T22:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df3af9f4_607a1ef7",
       "revId": "c2e9d26f71b5779512dd8e475a13c47f05fbf8bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
