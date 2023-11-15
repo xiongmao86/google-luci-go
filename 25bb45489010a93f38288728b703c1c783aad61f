@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e78355_c53d2b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-15T19:44:34Z",
+      "side": 1,
+      "message": "LGTM w/ nits",
+      "revId": "25bb45489010a93f38288728b703c1c783aad61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9951606_a4589083",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-15T19:44:34Z",
+      "side": 1,
+      "message": "nit: I think infra.Proto.Backend.GetTask().GetId().GetId() \u003d\u003d \"\" should cover both cases?",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 87
+      },
+      "revId": "25bb45489010a93f38288728b703c1c783aad61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4225848b_054351fb",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-15T19:44:34Z",
+      "side": 1,
+      "message": "Ah, this comment also needs update...",
+      "range": {
+        "startLine": 266,
+        "startChar": 31,
+        "endLine": 267,
+        "endChar": 65
+      },
+      "revId": "25bb45489010a93f38288728b703c1c783aad61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
