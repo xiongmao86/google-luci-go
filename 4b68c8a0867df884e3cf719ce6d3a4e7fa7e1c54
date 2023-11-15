@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e215a19_b58cfa92",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-15T18:03:25Z",
+      "side": 1,
+      "message": "The handlers don\u0027t take `eventbox.Event{}` directly, but the ones that are extracted from the events. To return the events to consume, handlers would need to take the raw events and transform them into the given handler specific form. Let\u0027s keep the current flow.\n\nInstead, I changed the handler to return the indexes of events to consume, instead.",
+      "parentUuid": "6530cfd5_23df3e80",
+      "range": {
+        "startLine": 486,
+        "startChar": 8,
+        "endLine": 486,
+        "endChar": 23
+      },
+      "revId": "4b68c8a0867df884e3cf719ce6d3a4e7fa7e1c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d6618cc_6cd7f4c6",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-11-15T03:37:50Z",
       "side": 1,
       "message": "should we handle the case where `op \u003d\u003d nil`",
+      "revId": "4b68c8a0867df884e3cf719ce6d3a4e7fa7e1c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ecf2c6_81183898",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-15T18:03:25Z",
+      "side": 1,
+      "message": "No, but added a check with a warning log and an inline comment.",
+      "parentUuid": "3d6618cc_6cd7f4c6",
       "revId": "4b68c8a0867df884e3cf719ce6d3a4e7fa7e1c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca12c0a_9f21021e",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-15T18:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49a6d7d1_35462e3e",
+      "range": {
+        "startLine": 513,
+        "startChar": 2,
+        "endLine": 513,
+        "endChar": 53
+      },
+      "revId": "4b68c8a0867df884e3cf719ce6d3a4e7fa7e1c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a439aa6_4fe489dd",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-11-15T03:37:50Z",
       "side": 1,
       "message": "it looks like evalUpdatedCLs doesn\u0027t do anything to eversion. would it just be better to update evalUpdatedCLs to just take a list of CLIDs then",
+      "revId": "4b68c8a0867df884e3cf719ce6d3a4e7fa7e1c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c9cca5_1765dabe",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-15T18:03:25Z",
+      "side": 1,
+      "message": "added `evalCLs()` and updated `evalUpdatedCLs()` to do something with eversion.",
+      "parentUuid": "1a439aa6_4fe489dd",
       "revId": "4b68c8a0867df884e3cf719ce6d3a4e7fa7e1c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
