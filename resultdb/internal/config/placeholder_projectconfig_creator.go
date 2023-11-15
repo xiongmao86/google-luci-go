@@ -19,15 +19,12 @@ import (
 )
 
 // Creates a placeholder `RealmGcsAllowlist` config with default values.
-func createPlaceholderRealmGcsAllowlist() []*configpb.RealmGcsAllowList {
-	return []*configpb.RealmGcsAllowList{
+func createPlaceholderGcsAllowlist() []*configpb.GcsAllowList {
+	return []*configpb.GcsAllowList{
 		{
-			Realm: "a",
-			GcsBucketPrefixes: []*configpb.GcsBucketPrefixes{
-				{
-					Bucket:          "bucket",
-					AllowedPrefixes: []string{"*"},
-				},
+			User: "user:test@test.com",
+			Buckets: []string{
+				"bucket",
 			},
 		},
 	}
@@ -37,6 +34,6 @@ func createPlaceholderRealmGcsAllowlist() []*configpb.RealmGcsAllowList {
 // default values.
 func CreatePlaceholderProjectConfig() *configpb.ProjectConfig {
 	return &configpb.ProjectConfig{
-		RealmGcsAllowlist: createPlaceholderRealmGcsAllowlist(),
+		GcsAllowlist: createPlaceholderGcsAllowlist(),
 	}
 }
