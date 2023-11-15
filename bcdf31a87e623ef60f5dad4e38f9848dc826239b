@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e16d90_c075c597",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-15T19:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a0731b_e5c81c36",
+      "range": {
+        "startLine": 163,
+        "startChar": 49,
+        "endLine": 164,
+        "endChar": 47
+      },
+      "revId": "bcdf31a87e623ef60f5dad4e38f9848dc826239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ab88f82_34d09a1a",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa031ba7_c5cfccfe",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-15T19:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab88f82_34d09a1a",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 39
+      },
+      "revId": "bcdf31a87e623ef60f5dad4e38f9848dc826239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e968f2ff_4ac03f35",
@@ -77,6 +125,24 @@
       "writtenOn": "2023-11-15T18:59:30Z",
       "side": 1,
       "message": "nit: remove trailing spaces",
+      "revId": "bcdf31a87e623ef60f5dad4e38f9848dc826239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3301e3_adef02f6",
+        "filename": "buildbucket/proto/task.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-15T19:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e968f2ff_4ac03f35",
       "revId": "bcdf31a87e623ef60f5dad4e38f9848dc826239b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
