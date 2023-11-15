@@ -169,6 +169,8 @@ func validateBuildTask(ctx context.Context, req *pb.BuildTaskUpdate, infra *mode
 	switch {
 	case infra.Proto.Backend.GetTask() == nil:
 		infra.Proto.Backend.Task = &pb.Task{}
+	case infra.Proto.Backend.Task.Id.GetId() == "":
+		return appstatus.Errorf(codes.NotFound, "No task is associated with the build. Cannot update.")
 	case infra.Proto.Backend.Task.Id.GetTarget() != req.Task.Id.GetTarget() || (infra.Proto.Backend.Task.Id.GetId() != "" && infra.Proto.Backend.Task.Id.GetId() != req.Task.Id.GetId()):
 		return errors.Reason("TaskID in request does not match TaskID associated with build").Err()
 	}
