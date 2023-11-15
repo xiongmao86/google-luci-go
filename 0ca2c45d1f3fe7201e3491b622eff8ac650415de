@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b50eafa_f057b3de",
+        "filename": "config/impl/remote/remote_v2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-15T02:45:10Z",
+      "side": 1,
+      "message": "FYI, for the same SHA256 in different revisions, `GetConfig` will always return the one in most recent revision.",
+      "range": {
+        "startLine": 258,
+        "startChar": 14,
+        "endLine": 258,
+        "endChar": 22
+      },
+      "revId": "0ca2c45d1f3fe7201e3491b622eff8ac650415de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
