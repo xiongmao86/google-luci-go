@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6530cfd5_23df3e80",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T03:37:50Z",
+      "side": 1,
+      "message": "nit: can we just keep the interface simple that returns the events to consume?",
+      "range": {
+        "startLine": 486,
+        "startChar": 8,
+        "endLine": 486,
+        "endChar": 23
+      },
+      "revId": "4b68c8a0867df884e3cf719ce6d3a4e7fa7e1c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6618cc_6cd7f4c6",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T03:37:50Z",
+      "side": 1,
+      "message": "should we handle the case where `op \u003d\u003d nil`",
+      "revId": "4b68c8a0867df884e3cf719ce6d3a4e7fa7e1c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a6d7d1_35462e3e",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T03:37:50Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tctx :\u003d logging.SetField(ctx, \"origin_cl\", evt.GetOrigin())\n```",
+      "range": {
+        "startLine": 513,
+        "startChar": 2,
+        "endLine": 513,
+        "endChar": 53
+      },
+      "revId": "4b68c8a0867df884e3cf719ce6d3a4e7fa7e1c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a439aa6_4fe489dd",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T03:37:50Z",
+      "side": 1,
+      "message": "it looks like evalUpdatedCLs doesn\u0027t do anything to eversion. would it just be better to update evalUpdatedCLs to just take a list of CLIDs then",
+      "revId": "4b68c8a0867df884e3cf719ce6d3a4e7fa7e1c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
