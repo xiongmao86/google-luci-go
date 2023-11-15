@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6619b2c_5b80465b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-15T20:22:08Z",
+      "side": 1,
+      "message": "This code is mostly translating the current implementation from python.\nSee: https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_request.py;l\u003d1390;drc\u003dac18874a0c98a5af835293d0a9f4ff09098efd72\n\nOne omission from this is the `property_hash` calculation. I will leave that to a separate CL since it\u0027s going to be an uggly hack.\n\nThere are some fields in the `bq` table which appear unusued. I think we should return and deal with them after the `exporter` is completed. \n\nMy plan is to implement `property_hash` calculation and then try and actually implement the exporter as described in the design doc I made. Adding new datastructures will be a \"mechanical\" operation after that.",
+      "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
