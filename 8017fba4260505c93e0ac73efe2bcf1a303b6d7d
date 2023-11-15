@@ -16,6 +16,109 @@
       "message": "This code is mostly translating the current implementation from python.\nSee: https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_request.py;l\u003d1390;drc\u003dac18874a0c98a5af835293d0a9f4ff09098efd72\n\nOne omission from this is the `property_hash` calculation. I will leave that to a separate CL since it\u0027s going to be an uggly hack.\n\nThere are some fields in the `bq` table which appear unusued. I think we should return and deal with them after the `exporter` is completed. \n\nMy plan is to implement `property_hash` calculation and then try and actually implement the exporter as described in the design doc I made. Adding new datastructures will be a \"mechanical\" operation after that.",
       "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "240ab16a_d0ba7112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-15T21:01:06Z",
+      "side": 1,
+      "message": "Haven\u0027t looked at the actual conversion yet.",
+      "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b35ac7_dc1a8901",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-15T21:01:06Z",
+      "side": 1,
+      "message": "newline before \"package model\" otherwise Go things this copyright statement is the module-level doc",
+      "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532606b3_180010a8",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-15T21:01:06Z",
+      "side": 1,
+      "message": "Is this necessary? Can we use the values already defined in the proto?\n\nIf not, it should be typed, e.g.\n\n```\ntype ContainmentType int64\n\nconst (\n  ContainmentUnspecified ContainmentType \u003d 0\n  ContainmentNone ContainmentType \u003d 1\n  ...\n)\n```",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 0
+      },
+      "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce879e4f_52386109",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-15T21:01:06Z",
+      "side": 1,
+      "message": "In Go code I\u0027m trying to avoid 2000 kinds of IDs that all are actually the same.\n\nIn particular \"request ID\" and \"result summary ID\" (the thing that ends with 0) is **the exact same thing** even in Python code.\n\nPlease replace this function with \n\n```\nfunc PackTaskRequestKey(taskReq *datastore.Key) string {\n ...\n}\n```\n\nand explain that this it is a reverse of TaskRequestKey.\n\nWe should also rename `TaskRequestKey` into `UnpackTaskRequestKey` for symmetry.\n\nIdeally these should be the only two public functions that cross \"stringy IDs\" and \"datastore keys\" boundaries. For \"task run result ID\" (the thing that ends with 1) we should try to hide it as much as possible in code that deals with legacy things. \n\nIf not possible, it should be represented by a pair\n\n```\nfunc PackTaskRunResultKey(taskRes *datastore.Key) string\nfunc UnpackTaskRunResultKey(taskID string) (*datastore.Key, error)\n```\n\nAnd there should be no other functions that do this kind of things.",
+      "range": {
+        "startLine": 522,
+        "startChar": 3,
+        "endLine": 522,
+        "endChar": 15
+      },
+      "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4591f69f_c13a4bf2",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-15T21:01:06Z",
+      "side": 1,
+      "message": "This forces the caller to construct or fetch an entity, while the function only need a key.",
+      "range": {
+        "startLine": 526,
+        "startChar": 9,
+        "endLine": 526,
+        "endChar": 21
+      },
+      "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
