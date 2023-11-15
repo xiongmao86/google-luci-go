@@ -19,4 +19,6 @@ inbound_services:
 instance_class: F4
 
 entrypoint: >
-  main -auth-service-host chrome-infra-auth.appspot.com
+  main 
+  -auth-service-host chrome-infra-auth.appspot.com
+  -ds-connection-pool-size 8

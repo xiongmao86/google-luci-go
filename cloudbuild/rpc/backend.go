@@ -38,7 +38,3 @@ func (*TaskBackend) FetchTasks(context.Context, *bbpb.FetchTasksRequest) (*bbpb.
 func (*TaskBackend) ValidateConfigs(context.Context, *bbpb.ValidateConfigsRequest) (*bbpb.ValidateConfigsResponse, error) {
 	return nil, nil
 }
-
-func (*TaskBackend) RunTask(context.Context, *bbpb.RunTaskRequest) (*bbpb.RunTaskResponse, error) {
-	return nil, nil
-}
