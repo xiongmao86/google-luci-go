@@ -35,29 +35,29 @@ func TestTaskRequestKey(t *testing.T) {
 		ctx := memory.Use(context.Background())
 
 		Convey("Good task ID: TaskResultSummary", func() {
-			key, err := TaskRequestKey(ctx, "60b2ed0a43023110")
+			key, err := PackTaskRequestKey(ctx, "60b2ed0a43023110")
 			So(err, ShouldBeNil)
 			So(key.IntID(), ShouldEqual, 8787878774240697582)
 		})
 
 		Convey("Good task ID: TaskRunResult", func() {
-			key, err := TaskRequestKey(ctx, "60b2ed0a43023111")
+			key, err := PackTaskRequestKey(ctx, "60b2ed0a43023111")
 			So(err, ShouldBeNil)
 			So(key.IntID(), ShouldEqual, 8787878774240697582)
 		})
 
 		Convey("Bad hex", func() {
-			_, err := TaskRequestKey(ctx, "60b2ed0a4302311z")
+			_, err := PackTaskRequestKey(ctx, "60b2ed0a4302311z")
 			So(err, ShouldErrLike, "bad task ID: bad lowercase hex string")
 		})
 
 		Convey("Empty", func() {
-			_, err := TaskRequestKey(ctx, "")
+			_, err := PackTaskRequestKey(ctx, "")
 			So(err, ShouldErrLike, "bad task ID: too small")
 		})
 
 		Convey("Overflow", func() {
-			_, err := TaskRequestKey(ctx, "ff60b2ed0a4302311f")
+			_, err := PackTaskRequestKey(ctx, "ff60b2ed0a4302311f")
 			So(err, ShouldErrLike, "value out of range")
 		})
 	})
@@ -136,7 +136,7 @@ func TestTaskRequest(t *testing.T) {
 			}
 		}
 
-		key, err := TaskRequestKey(ctx, "65aba3a3e6b99310")
+		key, err := PackTaskRequestKey(ctx, "65aba3a3e6b99310")
 		So(err, ShouldBeNil)
 
 		fullyPopulated := TaskRequest{
@@ -174,5 +174,17 @@ func TestTaskRequest(t *testing.T) {
 		loaded := TaskRequest{Key: key}
 		So(datastore.Get(ctx, &loaded), ShouldBeNil)
 		So(loaded, ShouldResemble, fullyPopulated)
+	})
+}
+
+func TestTaskIdString(t *testing.T) {
+	t.Parallel()
+	Convey("Can convert task_id too and from string", t, func() {
+		ctx := memory.Use(context.Background())
+		expected := "65beeeafbd2a4b10"
+		key, err := PackTaskRequestKey(ctx, expected)
+		So(err, ShouldBeNil)
+		So(8765149556731894606, ShouldEqual, key.IntID())
+		So(expected, ShouldEqual, UnpackTaskRequestKey(key))
 	})
 }
