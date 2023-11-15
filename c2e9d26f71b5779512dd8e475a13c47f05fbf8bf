@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5737615f_b02f8159",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T21:49:46Z",
+      "side": 1,
+      "message": "nit: or len(indexesToCopy) \u003d\u003d len(events)",
+      "range": {
+        "startLine": 508,
+        "startChar": 48,
+        "endLine": 508,
+        "endChar": 49
+      },
+      "revId": "c2e9d26f71b5779512dd8e475a13c47f05fbf8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a303e7e_8bea42e5",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T21:49:46Z",
+      "side": 1,
+      "message": "```suggestion\n\tret :\u003d make([]eventbox.Event, len(events))\n```\n\nThis is a bug",
+      "range": {
+        "startLine": 511,
+        "startChar": 1,
+        "endLine": 511,
+        "endChar": 46
+      },
+      "revId": "c2e9d26f71b5779512dd8e475a13c47f05fbf8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3af9f4_607a1ef7",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-15T21:49:46Z",
+      "side": 1,
+      "message": "Can you update the documentation here to reflect the new behavior?",
+      "revId": "c2e9d26f71b5779512dd8e475a13c47f05fbf8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
