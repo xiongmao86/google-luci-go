@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d027eb6_3f0a666a",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-15T03:52:24Z",
+      "side": 1,
+      "message": "Is it correct we always compute a hash even for GCS artifacts?\n\nI think it would be good to add comments about when hash and size will be populated in case of GCS artifacts. Both on the `state struct` above and in init_db.sql.",
+      "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b983b081_3bf283c4",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-15T03:52:24Z",
+      "side": 1,
+      "message": "I believe we accept advisory sizes for GCS artifacts, is that true?\nIf should we move this check up and apply it both to GCS and non-GCS artifacts?",
+      "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f84d2f_8bc8329d",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-15T03:52:24Z",
+      "side": 1,
+      "message": "I think the code will be easier to follow if in the request validation (in this method) we strictly enforce our assumptions about requests.\n\nCurrently, all of these appear to be valid:\n1. supply just artifact data.\n2. supply artifact data and size.\n3. supply artifact data and GCS URI.\n4. supply artifact data, size and a GCS URI.\n5. supply just GCS URI.\n6. supply GCS URI and size.\n\nI think 3 and 4 should be invalid, if not also 6.",
+      "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2056e3_a3287dbf",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-15T03:52:24Z",
+      "side": 1,
+      "message": "not realm based anymore, but user based?",
+      "range": {
+        "startLine": 392,
+        "startChar": 83,
+        "endLine": 392,
+        "endChar": 88
+      },
+      "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3983180e_95002fa3",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-15T03:52:24Z",
+      "side": 1,
+      "message": "maybe (\"fetch allowed buckets for user %q\", user).Err() ?",
+      "range": {
+        "startLine": 392,
+        "startChar": 39,
+        "endLine": 392,
+        "endChar": 67
+      },
+      "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
