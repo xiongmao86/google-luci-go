@@ -12,8 +12,35 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { BuilderID } from '@/common/services/buildbucket';
+import {
+  BuilderID,
+  BuildbucketStatus,
+  Build,
+} from '@/common/services/buildbucket';
 
 export function formatBuilderId(builderId: BuilderID) {
   return `${builderId.project}/${builderId.bucket}/${builderId.builder}`;
+}
+
+export const FAILURE_STATUSES = Object.freeze([
+  BuildbucketStatus.Failure,
+  BuildbucketStatus.InfraFailure,
+]);
+
+export const TERMINAL_STATUSES = Object.freeze([
+  BuildbucketStatus.Success,
+  ...FAILURE_STATUSES,
+  BuildbucketStatus.Canceled,
+]);
+
+export function isFailureStatus(status: BuildbucketStatus) {
+  return FAILURE_STATUSES.includes(status);
+}
+
+export function isTerminalStatus(status: BuildbucketStatus) {
+  return TERMINAL_STATUSES.includes(status);
+}
+
+export function isCanary(build: Build) {
+  return build.input?.experiments?.includes('luci.buildbucket.canary_software');
 }
