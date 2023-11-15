@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873a558f_57dc1395",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-15T06:55:51Z",
+      "side": 0,
+      "message": "Yes - there is no known old data.  AFAIK this has never been used due to the difficulty ChromeOS had configuring it.\n\nUnfortunately there is no index for this in Spanner so I cannot confirm, but for what it is worth the query:\n\nSELECT * from Artifacts WHERE GcsURI IS NOT NULL and GcsURI \u003c\u003e \u0027\u0027 LIMIT 1 \n\ntimed out after 5 minutes without returning a result.",
+      "parentUuid": "c5e03f67_c454e95b",
+      "revId": "62735b0d8e1de6313580309e3fb7956d00d7141f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1df8ec4_2646c995",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-15T03:52:24Z",
       "side": 0,
       "message": "This is currently already configured:\nhttps://chrome-internal.googlesource.com/chromeos/infra/config/+/5497b06d1bc810e5b409ef5036dfa9a77d3a1788/luci/luci-resultdb.cfg\n\nWe cannot delete it without breaking validation + parsing for existing configs, as the textproto parser blows up if there are unexpected field names.",
+      "revId": "62735b0d8e1de6313580309e3fb7956d00d7141f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724f16d7_eb303fd4",
+        "filename": "resultdb/proto/config/project_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-15T06:55:51Z",
+      "side": 0,
+      "message": "Yes, I asked Jason to remove it.  It needs to be gone before this is submitted.",
+      "parentUuid": "c1df8ec4_2646c995",
       "revId": "62735b0d8e1de6313580309e3fb7956d00d7141f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

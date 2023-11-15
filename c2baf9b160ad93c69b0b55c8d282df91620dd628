@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9a9a5e_f14e537b",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-15T06:55:51Z",
+      "side": 1,
+      "message": "removed this for GCS objects (it was always producing the same hash anyway)",
+      "parentUuid": "9d027eb6_3f0a666a",
+      "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b983b081_3bf283c4",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49349e3c_9ce1beea",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-15T06:55:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b983b081_3bf283c4",
+      "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35f84d2f_8bc8329d",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-11-15T03:52:24Z",
       "side": 1,
       "message": "I think the code will be easier to follow if in the request validation (in this method) we strictly enforce our assumptions about requests.\n\nCurrently, all of these appear to be valid:\n1. supply just artifact data.\n2. supply artifact data and size.\n3. supply artifact data and GCS URI.\n4. supply artifact data, size and a GCS URI.\n5. supply just GCS URI.\n6. supply GCS URI and size.\n\nI think 3 and 4 should be invalid, if not also 6.",
+      "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b9c1a5_78bdddd6",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-15T06:55:51Z",
+      "side": 1,
+      "message": "3 and 4 are now invalid.\n\nI think there is a valid use for size hints, so leaving 6 as valid.",
+      "parentUuid": "35f84d2f_8bc8329d",
       "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,54 @@
       "writtenOn": "2023-11-15T03:52:24Z",
       "side": 1,
       "message": "maybe (\"fetch allowed buckets for user %q\", user).Err() ?",
+      "range": {
+        "startLine": 392,
+        "startChar": 39,
+        "endLine": 392,
+        "endChar": 67
+      },
+      "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4c2576_84fc1d12",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-15T06:55:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee2056e3_a3287dbf",
+      "range": {
+        "startLine": 392,
+        "startChar": 83,
+        "endLine": 392,
+        "endChar": 88
+      },
+      "revId": "c2baf9b160ad93c69b0b55c8d282df91620dd628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb8224a_a49fdb1c",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-15T06:55:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3983180e_95002fa3",
       "range": {
         "startLine": 392,
         "startChar": 39,
