@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d540c487_7e799ec9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T04:47:30Z",
+      "side": 1,
+      "message": "updated now.",
+      "parentUuid": "53f2bd17_913a3a5e",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "fc84db32fa17ad0015a43d5c7c06cc4de9bafe08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b535d00_83eb956c",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "Hmm, I still don\u0027t get it. But maybe it will make more sense once I know exactly what you plan to do with it. And it\u0027s not a big deal anyway. I\u0027m happy to leave this discussion to a later CL.",
       "parentUuid": "c5a449b5_79f15beb",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "fc84db32fa17ad0015a43d5c7c06cc4de9bafe08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ed9ee0_cbc2b2ea",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-15T04:47:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c9fee1af_27fd9e48",
       "range": {
         "startLine": 39,
         "startChar": 16,
