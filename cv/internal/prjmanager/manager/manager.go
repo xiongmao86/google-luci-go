@@ -473,11 +473,11 @@ func (proc *pmProcessor) mutate(ctx context.Context, tr *triageResult, s *state.
 	}
 
 	// OnPurgesCompleted may expire purges even without incoming event.
-	if s, se, err = proc.handler.OnPurgesCompleted(ctx, s, tr.purgesCompleted.purges); err != nil {
+	if s, se, evIndexesToConsume, err = proc.handler.OnPurgesCompleted(ctx, s, tr.purgesCompleted.purges); err != nil {
 		return nil, err
 	}
 	ret = append(ret, eventbox.Transition{
-		Events:       tr.purgesCompleted.events,
+		Events:       shallowCopyEvents(tr.purgesCompleted.events, evIndexesToConsume),
 		SideEffectFn: state.SideEffectFn(se),
 		TransitionTo: s,
 	})
@@ -508,7 +508,7 @@ func shallowCopyEvents(events []eventbox.Event, indexesToCopy []int) []eventbox.
 	if len(events) == 0 || len(indexesToCopy) == 0 {
 		return events
 	}
-	ret := make([]eventbox.Event, 0, len(events))
+	ret := make([]eventbox.Event, len(events))
 	for i, index := range indexesToCopy {
 		ret[i] = events[index]
 	}
