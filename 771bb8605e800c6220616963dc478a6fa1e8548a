@@ -16,6 +16,24 @@
       "message": "nit: can we keep this as dot import?",
       "revId": "771bb8605e800c6220616963dc478a6fa1e8548a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca59f16_bf25c45c",
+        "filename": "cv/internal/gerrit/trigger/reset_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-15T17:39:13Z",
+      "side": 1,
+      "message": "No. ShouldErrLike and ShouldResembleProto are from `go.chromium.org/luci/common/testing/assertions`, and they are also affected. 😞\n\nNothing should be imported as \".\", in this folder.",
+      "parentUuid": "f45df220_6fc5c14c",
+      "revId": "771bb8605e800c6220616963dc478a6fa1e8548a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
