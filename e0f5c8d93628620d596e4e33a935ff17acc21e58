@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91888799_d35e29cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-15T05:51:15Z",
+      "side": 1,
+      "message": "I think it\u0027s probably worth to export the rerun information as well. One use case can be to analyze the amount of time spent on each nthsection rerun and culprit verification rerun. We can also join with the buildbucket table by bbid to get more insights.",
+      "revId": "e0f5c8d93628620d596e4e33a935ff17acc21e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b245b0_888134c4",
+        "filename": "bisection/proto/bq/test_analysis_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-15T05:51:15Z",
+      "side": 1,
+      "message": "Do we need `repeated` here?",
+      "revId": "e0f5c8d93628620d596e4e33a935ff17acc21e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
