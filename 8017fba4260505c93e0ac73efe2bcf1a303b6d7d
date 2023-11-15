@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b7a3ed_319da065",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-15T22:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b35ac7_dc1a8901",
+      "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "532606b3_180010a8",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-11-15T21:01:06Z",
       "side": 1,
       "message": "Is this necessary? Can we use the values already defined in the proto?\n\nIf not, it should be typed, e.g.\n\n```\ntype ContainmentType int64\n\nconst (\n  ContainmentUnspecified ContainmentType \u003d 0\n  ContainmentNone ContainmentType \u003d 1\n  ...\n)\n```",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 0
+      },
+      "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae6814d_e756654d",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-15T22:03:36Z",
+      "side": 1,
+      "message": "The proto values are defined as `int32` while in datastore they are `int64` (I think that is bc `ContainmentType` is defined as an `IntegerProperty`, so I don\u0027t think we can use the `bqpb` enum anyways. \n\nI added the types and otherwise left as is.",
+      "parentUuid": "532606b3_180010a8",
       "range": {
         "startLine": 362,
         "startChar": 0,
@@ -100,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d42b4bc9_74f49e99",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-15T22:03:36Z",
+      "side": 1,
+      "message": "Just to clarify instructions, we want the `PackTaskRequestKey` and `UnpackTaskRequestKey` to operate on both `TaskResult` and `TaskRequest`?",
+      "parentUuid": "ce879e4f_52386109",
+      "range": {
+        "startLine": 522,
+        "startChar": 3,
+        "endLine": 522,
+        "endChar": 15
+      },
+      "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4591f69f_c13a4bf2",
         "filename": "swarming/server/model/taskrequest.go",
         "patchSetId": 6
@@ -111,6 +177,30 @@
       "writtenOn": "2023-11-15T21:01:06Z",
       "side": 1,
       "message": "This forces the caller to construct or fetch an entity, while the function only need a key.",
+      "range": {
+        "startLine": 526,
+        "startChar": 9,
+        "endLine": 526,
+        "endChar": 21
+      },
+      "revId": "8017fba4260505c93e0ac73efe2bcf1a303b6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146b7140_76e25f01",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-15T22:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4591f69f_c13a4bf2",
       "range": {
         "startLine": 526,
         "startChar": 9,
