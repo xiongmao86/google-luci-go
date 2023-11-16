@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5758449_5a965d6e",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-16T21:38:46Z",
+      "side": 1,
+      "message": "nit: I think you can merge this into default case and say something like \"mode field was not set or us unsupported\".",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 39
+      },
+      "revId": "2a94402f31a2c8b3543197f4b7fc8948984b2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
