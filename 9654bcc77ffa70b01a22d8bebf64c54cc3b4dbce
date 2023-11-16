@@ -1,0 +1,337 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe262c00_0883afbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "sk",
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1157e1bb_0a6da149",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "this will blow up: https://b.corp.google.com/issues/304835621\n\neither avoid this package entirely or use https://pkg.go.dev/golang.org/x/exp/slices",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a8ff1b_44073d92",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "It probably doesn\u0027t need to be exported, nothing outside this package will be calling it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133a1952_214cb883",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "this should probably be a regular argument, not a receiver\n\nsplitting methods of a structs across multiple *.go files is discouraged since it hampers readability (one has to read multiple files to figure out struct\u0027s API).\n\nSame for all other methods. I think they should be called e.g. `TaskRequestToBQ` or `taskSliceToBQ` where `proto` is implied by the return value (to avoid very long names).",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e3347a_2ecce7eb",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "nit: I won\u0027t mind new lines between sections for better readability\n\n```\ninputPackages :\u003d \n\u003cdeal with them\u003e\n\nnamedCaches :\u003d\n\u003cdeal with them\u003e\n\ndimensions :\u003d \n\u003cdeal with them\u003e\n\n...\n```",
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c4607c_24b9b75d",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "this comment is liability, there will be no \"original implementation\" at some point. And sorting keys is not something that requires special explanations anyway.",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb198946_46b1012f",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "`sort.Strings(dimsKeys)` (to avoid problematic `slices`)",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc3093d_b2cf9c27",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "eh, it is still iffy. A method that looks like a read-only one shouldn\u0027t make changes. Considering BQ export happens in background, we can afford to spent couple microseconds copying this slice:\n\n```\nvalues :\u003d tp.Dimensions[key]\nsorted :\u003d append(make([]string, 0, len(values)), values...)\nsort.Strings(sorted)\n```\n\n(this can also be moved into a tiny helper function)",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 59
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc4a2d70_7ae68e9b",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "same nit as above",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 61
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da33333_58260896",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "Is this really sorted in Python too? Order of env prefixes matters. `PATH: \"/opt/bin:/usr/bin\"` is not the same as `PATH: \"/usr/bin:/opt/bin\"`. If it is sorted in Python, it was a bug.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d98da5_cd0267a4",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "Value() drops \"user:...\" prefix from \"user:\u003cemail\u003e\" pair. Are we really storing only emails without \"user:\"?",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ae7571_b4e7b628",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "OMG, I didn\u0027t realize we were doing that. No wonder BQ exports are timing out so often. They make a crap ton of sequential gets.\n\nIf we need to keep this, ideally we should implement it as a \"post processing\" step that operates on a batch of *bqpb.TaskRequest. In pseudo code something like:\n\n```\nresolving \u003d \u003cinitial batch of tasks that has parents\u003e\n\nfor task in resolving:\n  task.Root \u003d task.Parent\n\nwhile True:\n  # ID \u003d\u003e its parent or None of it is root.\n  parents \u003d get_multi(set(task.Root for task in resolving))\n  \n  still_resolving \u003d []\n  for task in resolving:\n    root \u003d parents[task.Root]\n    if root:\n      task.Root \u003d root\n      still_resolving.append(task)\n  \n  resolving \u003d still_resolving\n  if not resolving:\n    break\n  \n```\n\nIt will traverse parents \"in waves\" in parallel and converge pretty fast (since we don\u0027t have deep chains). If tasks being exported are batched based on Task ID (which means they were submitting at around the same time), there\u0027s also a high chance they have the same parent, which will avoid unnecessary gets completely.\n\nIf this is too hard a simpler alternative is to just call ToBQProto in parallel in a goroutine pool.\n\nIn both cases we should also keep a simple in-memory cache of \"task -\u003e parent\" relations to avoid unnecessary datastore calls during a single round of BQ exports (this makes most sense if tasks are exported in order of their task IDs).",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 73
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7981cead_480218a8",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "\"Unpack\". This is \"unpacking\": we are given a compact representation of datastore.Key and get back the full one.\n\nThis is also what Python code calls this process: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/server/task_pack.py#6",
+      "range": {
+        "startLine": 498,
+        "startChar": 3,
+        "endLine": 498,
+        "endChar": 7
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7d9376_f4c7f07e",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "Pack...\n\nI think we should also assert it gets the correct key to avoid possible madness:\n\n```\nif key.Kind() !\u003d \"TaskRequest\" {\n  panic(fmt.Sprintf(\"expecting TaskRequest key, but got %q\", key.Kind())\n}\n```",
+      "range": {
+        "startLine": 525,
+        "startChar": 5,
+        "endLine": 525,
+        "endChar": 25
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15760d6f_d00a7871",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T05:01:34Z",
+      "side": 1,
+      "message": "nit: this doesn\u0027t deserve a const. The comment applies just the same to the fmt.Sprintf(...) line.",
+      "range": {
+        "startLine": 530,
+        "startChar": 1,
+        "endLine": 530,
+        "endChar": 21
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
