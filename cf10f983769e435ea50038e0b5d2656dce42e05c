@@ -16,6 +16,24 @@
       "message": "Missing start_time should only happen to legacy led jobs - they are actually raw swarming tasks simulating builds, and they don\u0027t actually send requests to Buildbucket, so they could not get the responses from Buildbucket containing start_time.\n\nAs we are migrating away from legacy led jobs to led real builds, I\u0027m not sure if we should add more logic that\u0027s specific for legacy led jobs.\n\nAlternatively, could you consider using led real builds (go/luci-how-to-led#new-trigger-a-real-buildbucket-build-using-led)?",
       "revId": "cf10f983769e435ea50038e0b5d2656dce42e05c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d94b16a_59a92c39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-11-16T17:16:01Z",
+      "side": 1,
+      "message": "Yeah, I agree. Mostly I was just happy I could figure out where the bug ended up (you can tell I\u0027m that serious about landing it by the commit msg).\n\nI\u0027m find just abandoning if this is \"Won\u0027t Fix\" due to shadow buckets.",
+      "parentUuid": "443642f8_5d72be2f",
+      "revId": "cf10f983769e435ea50038e0b5d2656dce42e05c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
