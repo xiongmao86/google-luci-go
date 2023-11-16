@@ -1,0 +1,26 @@
+# This cloudbuild template is for building the cloudbuild-backend-scripts image.
+# It builds a docker container that will host scripts for cloudbuild to run.
+# Build this using `gcloud builds submit --config=cloudbuild_backend_scripts.yaml --region=us-west2`
+steps:
+  # Build the scripts in the /workspace/cb_scripts directory so that 
+  # the docker_build step can access them.
+  - name: golang:1.20
+    id: 'build_prepare_agent_script'
+    entrypoint: /bin/bash
+    env: ['CGO_ENABLED=0', 'GOOS=linux']
+    args: 
+      - -c
+      - |
+        mkdir -p /workspace/cb_scripts && go build -o /workspace/cb_scripts ./cloudbuild/scripts/prepare_agent;
+  # Docker Build
+  - name: 'gcr.io/cloud-builders/docker'
+    id: "docker_build"
+    args: ['build', '-t',
+          'us-west2-docker.pkg.dev/$PROJECT_ID/luci-go/cloudbuild-backend-scripts:latest', '.']
+    waitFor: ["build_prepare_agent_script"]
+  # Docker push to Google Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'us-west2-docker.pkg.dev/$PROJECT_ID/luci-go/cloudbuild-backend-scripts:latest']
+    waitFor: ["docker_build"]
+options:
+  machineType: 'E2_HIGHCPU_8'
