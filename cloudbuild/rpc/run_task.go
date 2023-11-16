@@ -70,6 +70,7 @@ func validateRunTaskRequest(ctx context.Context, req *bbpb.RunTaskRequest) error
 func createCloudBuildFromRequest(ctx context.Context, req *bbpb.RunTaskRequest) (*cloudbuildpb.Build, error) {
 	buildSteps := []*cloudbuildpb.BuildStep{
 		steps.DownloadAgent(req.Agent),
+		steps.SetPermissionForAgent(),
 		steps.RunCallPrepareAgentScript(req.Secrets),
 		steps.RunAgent(req.AgentArgs),
 	}
