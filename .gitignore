@@ -1,2 +1,4 @@
 # Ignore Visual Studio Code project-specific settings files.
 .vscode/
+
+cloudbuild/test_script
