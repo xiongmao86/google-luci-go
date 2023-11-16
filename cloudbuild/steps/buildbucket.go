@@ -25,10 +25,25 @@ import (
 const (
 	DownloadAgentStepID      = "download_agent"
 	PrepareAgentScriptStepID = "prepare_agent_script"
+	RunBbagentStepID         = "run_bbagent"
+	SetAgentPermissionStepID = "set_agent_permission"
 )
 
+func SetPermissionForAgent() *cloudbuildpb.BuildStep {
+	return &cloudbuildpb.BuildStep{
+		Name: "busybox",
+		Args: []string{
+			"chmod",
+			"+x",
+			"/workspace/bbagent",
+		},
+		Id:      SetAgentPermissionStepID,
+		WaitFor: []string{DownloadAgentStepID},
+	}
+}
+
 func DownloadAgent(agent *bbpb.RunTaskRequest_AgentExecutable) *cloudbuildpb.BuildStep {
-	agentUrl := agent.GetSource()["infra/tools/luci/bbagent/linux-amd64"].GetUrl()
+	agentUrl := fmt.Sprintf("https://%s", agent.GetSource()["infra/tools/luci/bbagent/linux-amd64"].GetUrl())
 	return &cloudbuildpb.BuildStep{
 		Name: "gcr.io/cloud-builders/wget",
 		Args: []string{
@@ -42,10 +57,11 @@ func DownloadAgent(agent *bbpb.RunTaskRequest_AgentExecutable) *cloudbuildpb.Bui
 
 func RunCallPrepareAgentScript(secrets *bbpb.BuildSecrets) *cloudbuildpb.BuildStep {
 	return &cloudbuildpb.BuildStep{
-		Name:       "ubuntu",
-		Entrypoint: "/workspace/PrepareAgent/PrepareAgent",
-		Id:         PrepareAgentScriptStepID,
+		Name: "us-west2-docker.pkg.dev/cloud-build-backend-poc/luci-go/cloudbuild-backend-scripts:latest",
+		Args: []string{"/prepare_agent"},
+		Id:   PrepareAgentScriptStepID,
 		Env: []string{
+			"BUILD_ID=$BUILD_ID",
 			fmt.Sprintf("START_BUILD_TOKEN=%s", secrets.GetStartBuildToken()),
 			fmt.Sprintf("RESULTDB_INVOCATION_UPDATE_TOKEN=%s", secrets.GetResultdbInvocationUpdateToken()),
 		},
@@ -59,10 +75,10 @@ func RunAgent(agentArgs []string) *cloudbuildpb.BuildStep {
 		}
 	}
 	return &cloudbuildpb.BuildStep{
-		Name:       "ubuntu",
-		Id:         "run_bbagent",
-		Entrypoint: fmt.Sprintf("/workplace/%s", agentArgs[0]),
-		Args:       agentArgs[1:],
-		WaitFor:    []string{DownloadAgentStepID, PrepareAgentScriptStepID},
+		Name:       "busybox",
+		Id:         RunBbagentStepID,
+		Entrypoint: "/workspace/bbagent",
+		Args:       agentArgs,
+		WaitFor:    []string{PrepareAgentScriptStepID, SetAgentPermissionStepID},
 	}
 }
