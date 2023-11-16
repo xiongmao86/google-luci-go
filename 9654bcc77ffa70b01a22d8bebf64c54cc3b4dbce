@@ -478,6 +478,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0187e685_a3628c04",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T20:39:43Z",
+      "side": 1,
+      "message": "It isn\u0027t: https://screenshot.googleplex.com/8jKqS7kft5HNU6h",
+      "parentUuid": "002f9313_8aaa71a4",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4ae7571_b4e7b628",
         "filename": "swarming/server/model/bqconverter.go",
         "patchSetId": 7
