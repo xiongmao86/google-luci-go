@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19467219_0e9d6c92",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-16T22:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5758449_5a965d6e",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 39
+      },
+      "revId": "2a94402f31a2c8b3543197f4b7fc8948984b2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a042274e_c2e576a2",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "aren\u0027t we \"requiring\" users to use the update mechanism if in FullMode?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/backend.proto;l\u003d23-24;bpv\u003d1",
       "parentUuid": "a042274e_c2e576a2",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "2a94402f31a2c8b3543197f4b7fc8948984b2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540346b3_ed0e7ba3",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-16T22:05:37Z",
+      "side": 1,
+      "message": "I also thought it\u0027s required from the new TaskBackend proto comment. In the actually implementation, it also seems to regard that it is always set when sending RunTaskRequest - https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/backend.go;l\u003d134;drc\u003dd592f62235746a8221850c891a7ed40d358d7a1b",
+      "parentUuid": "f08b9e86_28c0ee9f",
       "range": {
         "startLine": 92,
         "startChar": 6,
