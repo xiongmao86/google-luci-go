@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73872256_2f7d3dd3",
+        "filename": "resultdb/internal/config/placeholder_projectconfig_creator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-11-16T03:49:14Z",
+      "side": 1,
+      "message": "Update the comment as well?",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3c8f6db_c539df83",
         "filename": "resultdb/internal/config/validate.go",
         "patchSetId": 7
@@ -31,6 +48,108 @@
       "writtenOn": "2023-11-15T19:55:27Z",
       "side": 1,
       "message": "ditto, omit \"realm\"",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf6e4b5_797c2db8",
+        "filename": "resultdb/internal/config/validate_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-11-16T03:49:14Z",
+      "side": 1,
+      "message": "omit realm here also?",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1461eb4_7f460e7a",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-11-16T03:49:14Z",
+      "side": 1,
+      "message": "optional: since the above block returns this can be a new if block without the else",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f26c5d_aabbe524",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-11-16T03:49:14Z",
+      "side": 1,
+      "message": "nit: combine this?  \n\n`if a.gcsURI !\u003d \"\" \u0026\u0026 a.gcsURI !\u003d st.gcsURI?`",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda3387c_efd6292c",
+        "filename": "resultdb/internal/testutil/projectconfig.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-11-16T03:49:14Z",
+      "side": 1,
+      "message": "update?",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e570b841_133c5166",
+        "filename": "resultdb/proto/config/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-11-16T03:49:14Z",
+      "side": 1,
+      "message": "Would it make sense for this to be a map instead?\n\nThough it won\u0027t be able to handle repeated users referencing same buckets that Jonathan mentioned below (https://chromium-review.git.corp.google.com/c/infra/luci/luci-go/+/4942211/comment/54bf0227_91af7d08/)",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6d3df6_a3eee655",
+        "filename": "resultdb/proto/config/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-11-16T03:49:14Z",
+      "side": 1,
+      "message": "nit: should this be GcsAllowlist or modify line 29 to gcs_allow_list?",
       "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
