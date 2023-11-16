@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2f8167_ff21a73a",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-16T03:07:58Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to err\n\nSaw it as soon as I sent it for review. Updated to actually use the returned error from running the transaction.",
+      "parentUuid": "add9d517_e7d8b100",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 0
+      },
+      "revId": "f85f944f8000711ab931862ff22c35e501d9899d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
