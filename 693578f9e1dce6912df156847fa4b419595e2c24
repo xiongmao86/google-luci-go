@@ -27,6 +27,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bad0c6b_2606a537",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-16T21:29:06Z",
+      "side": 1,
+      "message": "I don\u0027t agree with this lint. It is not taking into account grouping of imports per locally in the repo. It wants all imports from \"go.chromium.org/luci\" to be all together. The imports style I used in this CL (and throughout the repo) is \n\n```\nimport (\n  stdlib\n  \n  third_party\n  \n  luci_go_libs\n  \n  packages_related_to_the_specific_service\n)\n```\n\nThis issues was raised in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4876256 and left unanswered so far. Until it is I\u0027ll keep using imports style consistent with the majority of the code in the repo, and not what this recently added lint enforces.",
+      "parentUuid": "c51d1282_250205b6",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "693578f9e1dce6912df156847fa4b419595e2c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e7fcacf_cdfb1bc8",
         "filename": "swarming/server/cfg/config_test.go",
         "patchSetId": 3
