@@ -165,6 +165,30 @@
       },
       "revId": "2a94402f31a2c8b3543197f4b7fc8948984b2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07b6059_d71bdf55",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-16T23:10:49Z",
+      "side": 1,
+      "message": "I think we should require it now to align on what proto says. Also it\u0027s one of the benefits of introducing `mode`. If some users want a full-featured backend without task-update, we can easily add a new mode e.g `Full_Mode_No_Task_Update`\n\n\n\u003e (we didn\u0027t require pubsub id before this change tho)\n\nWe did. It\u0027s just the config validation that didn\u0027t validate it. As the link I provided the 3rd comment of this thread, the `computeBackendPubsubTopic` flow always assumes the `pubsub_id` is here and generate a well-formatted pubsub topic to send to the backend.",
+      "parentUuid": "30820860_1c728c48",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "2a94402f31a2c8b3543197f4b7fc8948984b2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
