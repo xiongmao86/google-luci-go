@@ -14,7 +14,7 @@ require (
 	cloud.google.com/go/logging v1.8.1
 	cloud.google.com/go/profiler v0.3.1
 	cloud.google.com/go/pubsub v1.33.0
-	cloud.google.com/go/secretmanager v1.11.1
+	cloud.google.com/go/secretmanager v1.11.2
 	cloud.google.com/go/spanner v1.47.0
 	cloud.google.com/go/storage v1.31.0
 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/trace v1.19.1
@@ -87,6 +87,8 @@ require (
 	google.golang.org/protobuf v1.31.0
 	gopkg.in/yaml.v2 v2.4.0
 )
+
+require cloud.google.com/go/cloudbuild v1.14.1
 
 require (
 	cloud.google.com/go v0.110.7 // indirect
