@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b4a814_b6d75769",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-11-16T03:40:45Z",
+      "side": 1,
+      "message": "nit: suggest early returning here, so you can remove the \"else\" and have one less level of nesting",
+      "revId": "e622381fde2f1c2cc6893c2516b7fdca726ede43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c803da_a69d0078",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-11-16T03:40:45Z",
+      "side": 1,
+      "message": "nit: suggest flipping this condition and doing an early return here too instead of nesting",
+      "revId": "e622381fde2f1c2cc6893c2516b7fdca726ede43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3b939b_68566b5f",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-11-16T03:40:45Z",
+      "side": 1,
+      "message": "maybe this one should just be a warning? I\u0027d expect it to happen from time to time given that Cloud Tasks doesn\u0027t guarantee any particular execution order.",
+      "revId": "e622381fde2f1c2cc6893c2516b7fdca726ede43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
