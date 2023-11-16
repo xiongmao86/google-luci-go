@@ -141,6 +141,30 @@
       },
       "revId": "2a94402f31a2c8b3543197f4b7fc8948984b2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30820860_1c728c48",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-16T22:28:19Z",
+      "side": 1,
+      "message": "(we didn\u0027t require pubsub id before this change tho)",
+      "parentUuid": "ab8f1317_a6157377",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "2a94402f31a2c8b3543197f4b7fc8948984b2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
