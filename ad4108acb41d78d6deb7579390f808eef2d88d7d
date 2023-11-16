@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "771d4590_f21a0425",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-16T16:52:29Z",
+      "side": 1,
+      "message": "Oh. I didn\u0027t notice there is such a field.\ndone",
+      "parentUuid": "8c4afee5_0febc6d4",
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fbc37b4_fcd0d46f",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-16T16:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55333cc0_d08e6bd5",
+      "range": {
+        "startLine": 592,
+        "startChar": 58,
+        "endLine": 592,
+        "endChar": 76
+      },
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c62f85bf_ff6a4520",
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cc4329_e91e1ee3",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-16T16:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c62f85bf_ff6a4520",
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fedb9fc4_14c38f2a",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-11-15T23:41:29Z",
       "side": 1,
       "message": "```suggestion\n\t\treturn false, nil\n```\n\nnit: better to avoid naked return",
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13573afc_5f4ba6c5",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-16T16:52:29Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "fedb9fc4_14c38f2a",
       "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e94a8c33_312a2a5b",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-16T16:52:29Z",
+      "side": 1,
+      "message": "yes; done",
+      "parentUuid": "dbba83d3_ee2a37ec",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 4
+      },
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81cbdb57_8e0d743d",
@@ -115,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8422621_182a5ed6",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-16T16:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81cbdb57_8e0d743d",
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde1cf3e_135be9f6",
@@ -128,6 +248,24 @@
       "writtenOn": "2023-11-15T23:41:29Z",
       "side": 1,
       "message": "```suggestion\n\treturn shouldCreateNow, depRuns\n```\nnit: better to avoid naked return",
+      "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40295d2b_1fb40723",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-16T16:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde1cf3e_135be9f6",
       "revId": "ad4108acb41d78d6deb7579390f808eef2d88d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
