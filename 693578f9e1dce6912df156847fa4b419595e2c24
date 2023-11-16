@@ -49,6 +49,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6dcd77_380ed796",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-11-16T22:56:50Z",
+      "side": 1,
+      "message": "Thanks for the context. SGTM.",
+      "parentUuid": "8bad0c6b_2606a537",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "693578f9e1dce6912df156847fa4b419595e2c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e7fcacf_cdfb1bc8",
@@ -63,6 +87,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix swarming/server/cfg` to fix this.\n\nPlease fix.",
       "parentUuid": "57d61334_f7285155",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "693578f9e1dce6912df156847fa4b419595e2c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc7e95f_00857251",
+        "filename": "swarming/server/cfg/config_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-11-16T22:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7fcacf_cdfb1bc8",
       "range": {
         "startLine": 21,
         "startChar": 0,
