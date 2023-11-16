@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ea7b27_44fe92ad",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Refers too https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_request.py;l\u003d1120;drc\u003dac18874a0c98a5af835293d0a9f4ff09098efd72\n\nIt is also used for the `dedup` algorithm. \n\nhttps://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_scheduler.py;l\u003d755;drc\u003d8e7f3c836e6e90d51f52a5972061f2689f271f43\n\n```\nThe way it currently works is:\n- converts itself too a dict\n-- calls `TaskProperties.to_dict`\n--- this changes `dimensions_data` to `dimensions`\n--- recursively calls `to_dict` on subfields of task properties\n--- pops unused input_ref field\n- gets secret bytes for request and adds to dict\n- converts final object into `json` with sorted keys\n- calculates hash\n```\n\nThis is the other sequential datastore `get` that will happen in the export. \n\nIt feels to me, like this method is not the greatest since it\u0027s relying on `to_dict` which is subject to implementation changes that could invalidate previous `property_hashes`. \n\nI suppose I\u0027d prefer to derive a `property_hash` from converting to one of the protos - IE constructing `swarming.v2.TaskProperties` and converting the resulting proto bits to a hash since it\u0027s better defined what that will look like. \n\nBut I\u0027m also fine attempting to just `emulate` python version as well which will probably be quite messy in the end. \n\n@vadimsh@chromium.org wdyt?",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 61
+      },
+      "revId": "54808e4a19b8dc4914048ed9ce5bfb59a55e2bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

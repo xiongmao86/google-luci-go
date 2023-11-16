@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a035ef_2de60bf6",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1157e1bb_0a6da149",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43a8ff1b_44073d92",
@@ -87,6 +111,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4f52f3_c19c1cc4",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43a8ff1b_44073d92",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de97fd4c_26a8a87a",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Got it! Moved too its own subdir and renamed!",
+      "parentUuid": "133a1952_214cb883",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3e3347a_2ecce7eb",
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3ddffa_a644055b",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e3347a_2ecce7eb",
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17c4607c_24b9b75d",
@@ -117,6 +207,30 @@
       "writtenOn": "2023-11-16T05:01:34Z",
       "side": 1,
       "message": "this comment is liability, there will be no \"original implementation\" at some point. And sorting keys is not something that requires special explanations anyway.",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b44338c_5237338f",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c4607c_24b9b75d",
       "range": {
         "startLine": 55,
         "startChar": 1,
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e956647_358f7187",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb198946_46b1012f",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dc3093d_b2cf9c27",
@@ -163,6 +301,30 @@
       "writtenOn": "2023-11-16T05:01:34Z",
       "side": 1,
       "message": "eh, it is still iffy. A method that looks like a read-only one shouldn\u0027t make changes. Considering BQ export happens in background, we can afford to spent couple microseconds copying this slice:\n\n```\nvalues :\u003d tp.Dimensions[key]\nsorted :\u003d append(make([]string, 0, len(values)), values...)\nsort.Strings(sorted)\n```\n\n(this can also be moved into a tiny helper function)",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 59
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2636d3_abb5b659",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Thanks for that `append` trick 😄 No helper function since for now its only used once.",
+      "parentUuid": "0dc3093d_b2cf9c27",
       "range": {
         "startLine": 63,
         "startChar": 0,
@@ -196,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8a9e07_d992342a",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4a2d70_7ae68e9b",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 61
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8da33333_58260896",
@@ -219,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00915d2b_90e6b7ce",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Yup, it\u0027s sorted in python but for bigquery only it seems: https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_request.py;l\u003d973;drc\u003dac18874a0c98a5af835293d0a9f4ff09098efd72\n\nNo sorting now.",
+      "parentUuid": "8da33333_58260896",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39d98da5_cd0267a4",
@@ -232,6 +442,30 @@
       "writtenOn": "2023-11-16T05:01:34Z",
       "side": 1,
       "message": "Value() drops \"user:...\" prefix from \"user:\u003cemail\u003e\" pair. Are we really storing only emails without \"user:\"?",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002f9313_8aaa71a4",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "It seems so: https://screenshot.googleplex.com/7uMefiZHE9dnciN",
+      "parentUuid": "39d98da5_cd0267a4",
       "range": {
         "startLine": 161,
         "startChar": 18,
@@ -267,6 +501,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aff0f4eb_633ab233",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "This looks like it will need its own CL for implementation. So I\u0027m going to leave a comment to come back to this later. \n\nRegardless, I wasn\u0027t able to find out conclusively whether anyone is actually using the `root_task_id` / `root_run_id`. \n\nUsing code search this script (and some others in that folder) are the only I could find: https://source.chromium.org/chromium/chromium/src/+/main:components/test/data/history/history.59.sql?q\u003d%22root_task_id%22%20language:sql\n\nDo you think there are possibly other places where scripts using it could be hiding? \n\nThe field is definitely filled in by the implementation which is why I decided to just do it but leave a comment. But as you point out, performance is probably really bad so it\u0027s a good idea to figure out whether or not this is actually used. \n\nI\u0027m keeping track of a list of `bqpb` properties which are not used (externally) or not actually filled in by the python implementation. I\u0027m planning a separate CL once all this is done to clean that up. I will make the list public in a bug so that there is a formal place to track those fields.",
+      "parentUuid": "d4ae7571_b4e7b628",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 73
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7981cead_480218a8",
         "filename": "swarming/server/model/taskrequest.go",
         "patchSetId": 7
@@ -278,6 +536,30 @@
       "writtenOn": "2023-11-16T05:01:34Z",
       "side": 1,
       "message": "\"Unpack\". This is \"unpacking\": we are given a compact representation of datastore.Key and get back the full one.\n\nThis is also what Python code calls this process: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/server/task_pack.py#6",
+      "range": {
+        "startLine": 498,
+        "startChar": 3,
+        "endLine": 498,
+        "endChar": 7
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cbec1e_34847921",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Ooops I got mixed up 😐",
+      "parentUuid": "7981cead_480218a8",
       "range": {
         "startLine": 498,
         "startChar": 3,
@@ -311,6 +593,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97829585_d957415b",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7d9376_f4c7f07e",
+      "range": {
+        "startLine": 525,
+        "startChar": 5,
+        "endLine": 525,
+        "endChar": 25
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15760d6f_d00a7871",
@@ -324,6 +630,30 @@
       "writtenOn": "2023-11-16T05:01:34Z",
       "side": 1,
       "message": "nit: this doesn\u0027t deserve a const. The comment applies just the same to the fmt.Sprintf(...) line.",
+      "range": {
+        "startLine": 530,
+        "startChar": 1,
+        "endLine": 530,
+        "endChar": 21
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e94786_6c1dbd72",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-16T17:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15760d6f_d00a7871",
       "range": {
         "startLine": 530,
         "startChar": 1,
