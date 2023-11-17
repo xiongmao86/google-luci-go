@@ -120,9 +120,14 @@ func validatePubsubSubscription(ctx context.Context, req buildTaskUpdate) error 
 
 	isValid := false
 	for _, backend := range globalCfg.Backends {
-		subscription := fmt.Sprintf("projects/%s/subscriptions/%s", info.AppID(ctx), backend.PubsubId)
-		if backend.Target == target && subscription == req.subscription {
-			isValid = true
+		if backend.Target == target {
+			if _, ok := backend.Mode.(*pb.BackendSetting_LiteMode_); ok {
+				return errors.Reason("backend target %s is in lite mode. The task update isn't supported", target).Err()
+			}
+			subscription := fmt.Sprintf("projects/%s/subscriptions/%s", info.AppID(ctx), backend.GetFullMode().GetPubsubId())
+			if subscription == req.subscription {
+				isValid = true
+			}
 			break
 		}
 	}
