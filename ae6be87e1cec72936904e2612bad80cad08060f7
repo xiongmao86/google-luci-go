@@ -39,6 +39,24 @@
       "message": "wait, could this happen? I thought since CL1 is still involved in the TriggerDepCLs as a dep, LUCI CV would not create a Run right away.",
       "revId": "ae6be87e1cec72936904e2612bad80cad08060f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00cc312c_90fbb2a0",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-17T01:21:56Z",
+      "side": 1,
+      "message": "\u003e TriggerDepCLs as a dep, LUCI CV would not create a Run right away.\n\nYes, it would. I think you are talking about the following case.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/triager/trigger.go;l\u003d150-154\n\nHence, this patch is to stop stageNewRuns() to create if so.\nHere are the rules\n\n* cls.go:triage()\nit triages a given CL by looking up all the deps and CQ votes.\nIt can either mark the info with\n- cqReady, if everything looks good.\n- needToTrigger, if deps are missing votes (and MCE)\n- notYetLoaded, if deps are not loaded yet.\n- invalidDeps, if deps are invalid\n\n\nOnce the diagnose is done, triage:Triage() calls the following functions to declare actions to do.\n\n* purges.go:stagePurges()\nIf the triaged result (info) has invalidDeps, schedule PurgingCLs.\nIt also checks whether there is an ongoing PurgingCLTasks for a given CL. If yes, it skips creating a new Action for the purge request.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/triager/purges.go;l\u003d36\n\n* trigger.go:stageTriggerCLDeps()\nIf the triaged result (info) has needToTrigger, it will also diagnose the triaged result and PCL snapshots of the deps to determine whether it should schedule TriggeringCLDeps{}.\nIf there is an ongoing TriggeringCLDeps{}, it skips creating a new one.\n\n* runs.go:stageNewRuns()\nIf the triaged result is marked as cqReady, create runcreator{}s.\nIf there is a Run already, it skips creating a new one.\n\n-----------------------\nAs above explains, stageNewRuns() don\u0027t care about whether a given CL has ongoing TriggeringCLDeps. It doesn\u0027t even care whether a given CL has an inflight PurgingCL or not. IT\u0027s the dep triager\u0027s responsibility to mark cqReady with a correct value\n\nIn this CL, this loop is to mark info.cqReady with false, if there is an ongoing TriggeringCLDeps.",
+      "parentUuid": "8c09338a_19625465",
+      "revId": "ae6be87e1cec72936904e2612bad80cad08060f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
