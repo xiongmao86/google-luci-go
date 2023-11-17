@@ -222,6 +222,7 @@ type TestFailureAnalysisCreationOption struct {
 	StartTime          time.Time
 	EndTime            time.Time
 	VerifiedCulpritKey *datastore.Key
+	HasTakenActions    bool
 }
 
 func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisCreationOption) *model.TestFailureAnalysis {
@@ -240,6 +241,7 @@ func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisC
 	var startTime time.Time
 	var endTime time.Time
 	var verifiedCulpritKey *datastore.Key = nil
+	var hasTakenActions = false
 
 	if option != nil {
 		if option.ID != 0 {
@@ -271,6 +273,7 @@ func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisC
 		startTime = option.StartTime
 		endTime = option.EndTime
 		verifiedCulpritKey = option.VerifiedCulpritKey
+		hasTakenActions = option.HasTakenActions
 	}
 
 	tfa := &model.TestFailureAnalysis{
@@ -289,6 +292,7 @@ func CreateTestFailureAnalysis(ctx context.Context, option *TestFailureAnalysisC
 		StartTime:          startTime,
 		EndTime:            endTime,
 		VerifiedCulpritKey: verifiedCulpritKey,
+		HasTakenActions:    hasTakenActions,
 	}
 	So(datastore.Put(ctx, tfa), ShouldBeNil)
 	datastore.GetTestable(ctx).CatchupIndexes()

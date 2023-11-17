@@ -442,6 +442,12 @@ type TestFailureAnalysis struct {
 	FailedBuildID int64 `gae:"failed_build_id"`
 	// The sheriff rotations that watch the builder.
 	SheriffRotations []string `gae:"sheriff_rotations"`
+	// HasTakenActions indicates if the all actions for culprit
+	// (e.g. comment, revert...) have been taken.
+	// This field is only valid if a culprit has been identified.
+	// If there is no action to be taken (e.g. if actions are disabled),
+	// then this field is set to true.
+	HasTakenActions bool `gae:"has_taken_actions"`
 }
 
 // TestNthSectionAnalysis is nth-section analysis for test failures.

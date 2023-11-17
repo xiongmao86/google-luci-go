@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/bisection/util/loggingutil"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 type AnalysisClient interface {
@@ -39,6 +40,16 @@ func processTestFailureCulpritTask(ctx context.Context, analysisID int64, luciAn
 	if err != nil {
 		return errors.Annotate(err, "get test failure analysis").Err()
 	}
+	// We mark that actions have been taken for the analyses.
+	defer func() {
+		tfa.HasTakenActions = true
+		err := datastore.Put(ctx, tfa)
+		if err != nil {
+			// Just log, nothing we can do now.
+			logging.Errorf(ctx, "failed to set HasTakenActions: %v", err)
+		}
+	}()
+
 	culpritKey := tfa.VerifiedCulpritKey
 	culpritModel, err := datastoreutil.GetSuspect(ctx, culpritKey.IntID(), culpritKey.Parent())
 	if err != nil {
