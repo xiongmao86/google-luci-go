@@ -57,6 +57,24 @@
       "parentUuid": "8c09338a_19625465",
       "revId": "ae6be87e1cec72936904e2612bad80cad08060f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1589df9d_cbeee7ab",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-17T17:18:36Z",
+      "side": 1,
+      "message": "\u003e Yes, it would. I think you are talking about the following case.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/triager/trigger.go;l\u003d150-154\n\nOhohoh sorry. I was talking about exactly the case you are mentioning here. I thought that was implemented long back and I totally misread what happens here.",
+      "parentUuid": "00cc312c_90fbb2a0",
+      "revId": "ae6be87e1cec72936904e2612bad80cad08060f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
