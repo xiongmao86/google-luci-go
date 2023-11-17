@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3572938_2a60ba06",
+        "filename": "bisection/bqexporter/bqexporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-17T04:36:03Z",
+      "side": 1,
+      "message": "I think we want to run it on dev first.\n\nThe main reason why I don\u0027t want to run it on prod is if for some reason, the cron job failed, then the oncall may get a bug (I am not sure if there is alert configured for cron job failed or not, but there is a possibility). Also if the data exported is wrong, we don\u0027t need to delete the prod data.\n\nI think it\u0027s just best practice to test things on dev first.\n\nI don\u0027t think for normal flow, we will want to disable it in either dev or prod, just for the exception case (e.g. some serious bug happen and we want to stop the exporter).",
+      "parentUuid": "4ca10198_087f6dba",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dcb9222_3ff0dbe8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a82a88_453d1249",
+        "filename": "bisection/bqexporter/bqexporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-17T04:36:03Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "3dcb9222_3ff0dbe8",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3b51f59_e0e6842a",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-11-17T03:05:19Z",
       "side": 1,
       "message": "I suggests to log a warning for culprit actions that gets stuck for more than 1 day to provide more visibility.",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb38eb55_f05d4e5a",
+        "filename": "bisection/bqexporter/bqexporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-17T04:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3b51f59_e0e6842a",
       "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d417a314_b91c3bc6",
+        "filename": "bisection/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-17T04:36:03Z",
+      "side": 1,
+      "message": "When we investigated some long-running bigquery for LUCI Analysis, we found that the long running queries were the ones that scheduled on the exact hour (1:00, 2:00, ...). The hypothesis was that there were a lot of Cron jobs (from other teams) that scheduled on the exact hour. So we don\u0027t want to schedule any BQ-related jobs at the exact hour (and multiply of 10 minutes).",
+      "parentUuid": "76c1c181_d370f24c",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88246857_6be67d18",
@@ -100,6 +172,24 @@
       "writtenOn": "2023-11-17T03:05:19Z",
       "side": 1,
       "message": "I think we need to update this `HasTakenAction` field here as well when this task failed to be scheduled. \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/server/updatetestrerun/update.go;l\u003d180?q\u003dprocessculpritverificat\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35888eb9_dc3e484f",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-17T04:36:03Z",
+      "side": 1,
+      "message": "Thank you. Done.",
+      "parentUuid": "88246857_6be67d18",
       "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f0ed1a_f8b3ad70",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-17T04:36:03Z",
+      "side": 1,
+      "message": "Yes. Thank you. I have actually thought about it too. The reason it will work is that we don\u0027t have transient error in our flow.\n\nI think let\u0027s disable the transient case, and add a comment there.\n\nFor bisector, retrying will create some problems (like the nthsection analysis will be created twice ...), so it makes sense not to retry there.",
+      "parentUuid": "27ed1ba2_8ad28c21",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91dd9b66_8b901df8",
@@ -134,6 +242,24 @@
       "writtenOn": "2023-11-17T03:05:19Z",
       "side": 1,
       "message": "IMO, move this field to to `suspect` makes more sense. Because this is more related the suspect than the analysis. Maybe change this to `actionStatus \u003d [ACTION_START, ACTION_END]`?",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25cc219_bc8395f6",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-17T04:36:03Z",
+      "side": 1,
+      "message": "It makes sense. I\u0027ve moved it to ActionDetails.",
+      "parentUuid": "91dd9b66_8b901df8",
       "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
