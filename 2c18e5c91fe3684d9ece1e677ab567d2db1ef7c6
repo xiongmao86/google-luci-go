@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da602ea_85b10d61",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-17T02:47:25Z",
+      "side": 1,
+      "message": "nit: ctx instead of c",
+      "range": {
+        "startLine": 510,
+        "startChar": 44,
+        "endLine": 510,
+        "endChar": 45
+      },
+      "revId": "2c18e5c91fe3684d9ece1e677ab567d2db1ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3053b730_b26cf32b",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-17T02:47:25Z",
+      "side": 1,
+      "message": "nit: err instead of e",
+      "range": {
+        "startLine": 512,
+        "startChar": 18,
+        "endLine": 512,
+        "endChar": 19
+      },
+      "revId": "2c18e5c91fe3684d9ece1e677ab567d2db1ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
