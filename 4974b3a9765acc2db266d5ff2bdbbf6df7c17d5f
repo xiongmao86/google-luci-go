@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea8e945f_46f151a9",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-17T23:59:44Z",
+      "side": 1,
+      "message": "Why empty string is better than an err? (It will return an err in the latest patchset)\n\nAnd the person who introduce a new mode should be responsible to make it work, right? That\u0027s a basic assumption, isn\u0027t it? Otherwise, the BB doesn\u0027t will work in a wrong way in the new mode.",
+      "parentUuid": "ba96b079_0ae00946",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 105
+      },
+      "revId": "4974b3a9765acc2db266d5ff2bdbbf6df7c17d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fdedee2_bbec16a8",
         "filename": "buildbucket/appengine/tasks/update_build_task.go",
         "patchSetId": 1
