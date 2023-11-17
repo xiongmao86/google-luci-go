@@ -1,2 +1,8 @@
 # Ignore Visual Studio Code project-specific settings files.
 .vscode/
+
+# Ignore bazel related directories
+bazel-bin
+bazel-luci
+bazel-out
+bazel-testlogs
