@@ -14,7 +14,13 @@
 
 import Divider from '@mui/material/Divider';
 
-import { TestResultBundle } from '@/common/services/resultdb';
+import { usePrpcQuery } from '@/common/hooks/prpc_query';
+import { ClustersService } from '@/common/services/luci_analysis';
+import { Cluster } from '@/common/services/luci_analysis';
+import { TestResultBundle, TestStatus } from '@/common/services/resultdb';
+import { logging } from '@/common/tools/logging';
+
+import { useProject, useTestVerdict } from '../context';
 
 import { TestResultsContextProvider } from './context';
 import { ResultDetails } from './result_details';
@@ -26,8 +32,54 @@ interface Props {
 }
 
 export function TestResults({ results }: Props) {
+  const project = useProject();
+  const verdict = useTestVerdict();
+  const filteredResults = results.filter(
+    (r) =>
+      !r.result.expected &&
+      ![TestStatus.Pass, TestStatus.Skip].includes(r.result.status),
+  );
+  const {
+    data: clustersResponse,
+    error,
+    isError,
+    isLoading,
+  } = usePrpcQuery({
+    Service: ClustersService,
+    host: SETTINGS.luciAnalysis.host,
+    method: 'cluster',
+    request: {
+      project,
+      testResults: filteredResults.map((r) => ({
+        testId: verdict.testId,
+        failureReason: r.result.failureReason && {
+          primaryErrorMessage: r.result.failureReason?.primaryErrorMessage,
+        },
+      })),
+    },
+  });
+
+  if (isError) {
+    // Component must still render in case of luci analysis failures.
+    logging.error(error);
+  }
+
+  let mappedClusetrs: Map<string, readonly Cluster[]> = new Map();
+
+  if (!isLoading && clustersResponse) {
+    mappedClusetrs = new Map(
+      clustersResponse.clusteredTestResults.map(
+        (ctr, i) =>
+          [filteredResults[i].result.resultId, ctr.clusters] as readonly [
+            string,
+            readonly Cluster[],
+          ],
+      ),
+    );
+  }
+
   return (
-    <TestResultsContextProvider results={results}>
+    <TestResultsContextProvider results={results} clustersMap={mappedClusetrs}>
       <ResultsHeader />
       <ResultDetails />
       <Divider orientation="horizontal" flexItem />

@@ -21,10 +21,12 @@ import {
   useState,
 } from 'react';
 
+import { Cluster } from '@/common/services/luci_analysis';
 import { TestResultBundle } from '@/common/services/resultdb';
 
 interface TestResultsContext {
   readonly results: readonly TestResultBundle[];
+  readonly clustersMap?: Map<string, readonly Cluster[]>;
   readonly selectedResultIndex: number;
   readonly setSelectedResultIndex: Dispatch<SetStateAction<number>>;
 }
@@ -34,17 +36,20 @@ export const TestResultsCtx = createContext<TestResultsContext | null>(null);
 interface TestResultsContextProviderProps {
   readonly children: ReactNode;
   readonly results: readonly TestResultBundle[];
+  readonly clustersMap?: Map<string, readonly Cluster[]>;
 }
 
 export function TestResultsContextProvider({
   children,
   results,
+  clustersMap,
 }: TestResultsContextProviderProps) {
   const [selectedResultIndex, setSelectedResultIndex] = useState(0);
   return (
     <TestResultsCtx.Provider
       value={{
         results,
+        clustersMap,
         selectedResultIndex,
         setSelectedResultIndex,
       }}
@@ -62,6 +67,16 @@ export function useResults() {
     );
   }
   return context.results;
+}
+
+export function useClustersByResultId(resultId: string) {
+  const context = useContext(TestResultsCtx);
+  if (!context) {
+    throw Error(
+      'useClustersByResultId can only be used in a TestResultsContextProvider.',
+    );
+  }
+  return context.clustersMap && context.clustersMap.get(resultId);
 }
 
 export function useSelectedResultIndex() {
@@ -82,4 +97,15 @@ export function useSetSelectedResultIndex() {
     );
   }
   return context.setSelectedResultIndex;
+}
+
+export function useSelectedResult() {
+  const context = useContext(TestResultsCtx);
+  if (!context) {
+    throw Error(
+      'useSetSelectedResultIndex can only be used in a TestResultsContextProvider.',
+    );
+  }
+
+  return context.results[context.selectedResultIndex];
 }
