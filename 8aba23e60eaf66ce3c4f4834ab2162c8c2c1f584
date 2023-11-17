@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafe880d_53013a2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-17T00:49:20Z",
+      "side": 1,
+      "message": "If you plan to release this as is, also update version.go, see https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/#updating-lucicfg-version\n\nIf you plan to add more changes on top before releasing this, version.go change can be done in the last CL.",
+      "revId": "8aba23e60eaf66ce3c4f4834ab2162c8c2c1f584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
