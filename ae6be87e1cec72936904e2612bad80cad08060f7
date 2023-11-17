@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe2afaa_001e235b",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-17T17:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ab2878_0300b913",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "ae6be87e1cec72936904e2612bad80cad08060f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c09338a_19625465",
