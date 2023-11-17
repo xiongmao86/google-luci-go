@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30825a91_200efca8",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-17T23:54:55Z",
+      "side": 1,
+      "message": "Thanks for the nits. But if we add a new mode, `pubsub_id` should be read from the **corresponding** mode instead of always from `GetFullMode().GetPubsubId()`. It\u0027s inevitable that the code has to be changed again. \n\n\nIf we want to make the code more future-compatible, I\u0027d choose to use `switch`. So we can just add a new `case` for new modes, and read it\u0027s pubsub_id or make a skip",
+      "parentUuid": "5115da73_b47648f0",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 105
+      },
+      "revId": "4974b3a9765acc2db266d5ff2bdbbf6df7c17d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fdedee2_bbec16a8",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-11-17T23:19:27Z",
       "side": 1,
       "message": "Same here",
+      "revId": "4974b3a9765acc2db266d5ff2bdbbf6df7c17d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa82915_9e031b9b",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-17T23:54:55Z",
+      "side": 1,
+      "message": "replied ^.",
+      "parentUuid": "3fdedee2_bbec16a8",
       "revId": "4974b3a9765acc2db266d5ff2bdbbf6df7c17d5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
