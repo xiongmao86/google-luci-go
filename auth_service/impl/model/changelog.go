@@ -504,31 +504,62 @@ func generateChanges(ctx context.Context, authDBRev int64, dryRun bool) ([]*Auth
 
 	if dryRun {
 		logging.Infof(ctx, "dryRun: changes generated %v", changes)
-	} else {
+		return changes, nil
+	}
+
+	err = datastore.RunInTransaction(ctx, func(c context.Context) error {
 		// Check if the changelog was processed concurrently.
-		existingLogRev, err = getAuthDBLogRev(ctx, authDBRev)
-		if err != nil {
-			return nil, err
+		existingLogRev, e := getAuthDBLogRev(c, authDBRev)
+		if e != nil {
+			return e
 		}
 		if existingLogRev != nil {
-			logging.Warningf(ctx,
+			logging.Warningf(c,
 				"Rev %d was already processed concurrently at %s by app ver %s",
 				existingLogRev.ID, existingLogRev.When, existingLogRev.AppVersion)
-			return nil, nil
+			return nil
 		}
 
 		// Save the changelog and mark it as processed.
 		logRev := &AuthDBLogRev{
 			Kind:       "AuthDBLogRev",
 			ID:         authDBRev,
-			Parent:     ChangeLogRootKey(ctx),
-			When:       clock.Now(ctx).UTC(),
-			AppVersion: info.ImageVersion(ctx),
+			Parent:     ChangeLogRootKey(c),
+			When:       clock.Now(c).UTC(),
+			AppVersion: info.ImageVersion(c),
 		}
-		if err := datastore.Put(ctx, changes, logRev); err != nil {
-			return nil, err
+		if e := datastore.Put(c, changes, logRev); e != nil {
+			return e
 		}
+
+		// Enqueue a task to process previous revision if not yet done.
+		if authDBRev <= 1 {
+			// No need to generate a changelog for the initial revision.
+			return nil
+		}
+		prevAuthDBRev := authDBRev - 1
+		existingPrevLogRev, e := getAuthDBLogRev(c, prevAuthDBRev)
+		if e != nil {
+			// Non-fatal, just log the error; this enqueuing is for redundancy.
+			logging.Errorf(
+				c, "failed when checking changelog processed for previous AuthDB revision %d: %s",
+				prevAuthDBRev, e)
+		} else if existingPrevLogRev == nil {
+			// Previous revision's changelog has not been processed yet.
+			e = EnqueueProcessChangeTask(c, prevAuthDBRev)
+			// Non-fatal, just log the error; this enqueuing is for redundancy.
+			logging.Warningf(
+				c, "failed when enqueuing changelog task for previous AuthDB revision %d: %s",
+				prevAuthDBRev, e)
+		}
+
+		return nil
+	}, nil)
+
+	if err != nil {
+		return nil, err
 	}
+
 	return changes, nil
 }
 
