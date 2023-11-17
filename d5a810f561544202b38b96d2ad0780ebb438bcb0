@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a6e1ee_a935bf7a",
+        "filename": "bisection/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-17T00:42:15Z",
+      "side": 1,
+      "message": "I intentionally set it to run at odd minutes (0:07, 0:17...) to avoid the traffic for big query.",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
