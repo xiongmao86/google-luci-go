@@ -397,8 +397,12 @@ func TestSyncBuildsWithBackendTasks(t *testing.T) {
 			&pb.BackendSetting{
 				Target:   "swarming",
 				Hostname: "hostname",
-				BuildSyncSetting: &pb.BackendSetting_BuildSyncSetting{
-					Shards: shards,
+				Mode: &pb.BackendSetting_FullMode_{
+					FullMode: &pb.BackendSetting_FullMode{
+						BuildSyncSetting: &pb.BackendSetting_BuildSyncSetting{
+							Shards: shards,
+						},
+					},
 				},
 			},
 		}
