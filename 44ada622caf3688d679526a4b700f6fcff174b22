@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c59420_7f7857c4",
+        "filename": "cv/internal/gerrit/trigger/reset.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-17T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fc2a924_e2d6dc10",
+      "revId": "44ada622caf3688d679526a4b700f6fcff174b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c88e5558_3c9cc928",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-11-17T00:57:24Z",
       "side": 1,
       "message": "nit: can you make this a helper function? There is too many if else here that makes code hard to read.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 3
+      },
+      "revId": "44ada622caf3688d679526a4b700f6fcff174b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9401fe13_c6d65272",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-17T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c88e5558_3c9cc928",
       "range": {
         "startLine": 149,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c6a929_015a00a0",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-17T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecec7403_e36ac8b7",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 14
+      },
+      "revId": "44ada622caf3688d679526a4b700f6fcff174b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d634c3e7_d9d57e63",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa894ce_5ea67650",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-17T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d634c3e7_d9d57e63",
+      "revId": "44ada622caf3688d679526a4b700f6fcff174b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f29a2e7_a995729b",
@@ -111,6 +195,30 @@
       "writtenOn": "2023-11-17T00:57:24Z",
       "side": 1,
       "message": "this doesn\u0027t sounds right.",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 48
+      },
+      "revId": "44ada622caf3688d679526a4b700f6fcff174b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7f308f_837d797a",
+        "filename": "cv/internal/prjmanager/cltriggerer/trigger_dep_op.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-17T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f29a2e7_a995729b",
       "range": {
         "startLine": 192,
         "startChar": 26,
