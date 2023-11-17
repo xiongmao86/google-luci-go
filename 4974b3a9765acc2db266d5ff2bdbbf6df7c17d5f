@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5115da73_b47648f0",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-17T23:19:09Z",
+      "side": 1,
+      "message": "Nit: \n\n``` \npubsub_id :\u003d backend.GetFullMode().GetPubsubId()\nif pubsub_id {\n  return fmt.Sprintf(\"projects/%s/topics/%s\", info.AppID(ctx), pubsub_id), nil\n}\nreturn \"\", nil\n```\n\nIn case we added a new mode, it will prevent returning `projects/cr-buildbucket/topics/`",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 105
+      },
+      "revId": "4974b3a9765acc2db266d5ff2bdbbf6df7c17d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
