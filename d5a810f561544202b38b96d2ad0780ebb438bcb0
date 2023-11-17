@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ca10198_087f6dba",
+        "filename": "bisection/bqexporter/bqexporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-17T03:05:19Z",
+      "side": 1,
+      "message": "Do we need this config? I think the once the export has been set up, we always want to run it.  Even though during development, I don\u0027t see a problem with running this half-finished job on prod.",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dcb9222_3ff0dbe8",
+        "filename": "bisection/bqexporter/bqexporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-17T03:05:19Z",
+      "side": 1,
+      "message": "len(analyses) ?",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b51f59_e0e6842a",
+        "filename": "bisection/bqexporter/bqexporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-17T03:05:19Z",
+      "side": 1,
+      "message": "I suggests to log a warning for culprit actions that gets stuck for more than 1 day to provide more visibility.",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77a6e1ee_a935bf7a",
         "filename": "bisection/cron.yaml",
         "patchSetId": 1
@@ -14,6 +65,75 @@
       "writtenOn": "2023-11-17T00:42:15Z",
       "side": 1,
       "message": "I intentionally set it to run at odd minutes (0:07, 0:17...) to avoid the traffic for big query.",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c1c181_d370f24c",
+        "filename": "bisection/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-17T03:05:19Z",
+      "side": 1,
+      "message": "What does \"avoid the traffic for bigquery\" means? Which traffic to avoid?",
+      "parentUuid": "77a6e1ee_a935bf7a",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88246857_6be67d18",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-17T03:05:19Z",
+      "side": 1,
+      "message": "I think we need to update this `HasTakenAction` field here as well when this task failed to be scheduled. \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/server/updatetestrerun/update.go;l\u003d180?q\u003dprocessculpritverificat\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ed1ba2_8ad28c21",
+        "filename": "bisection/culpritaction/revertculprit/revert_test_failure_culprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-17T03:05:19Z",
+      "side": 1,
+      "message": "one problem with this approach to set the HasTakenAction field is that, if there is a transient error, the `HasTakenActions` field will be set before the retry and the task will be retried which potentially might changes the state of the culprit. \n\nWhile I am writing this I realised that all the place we update the analysis status to `AnalysisStatus_ERROR` doesn\u0027t check for transient error. \n\nEven though I don\u0027t think anywhere in bisection that we return a apply the `transient` tag to an error (correct me if I\u0027am wrong), but [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/culpritaction/revertculprit/revertculprit.go;l\u003d79?q\u003drevertculprit.go\u0026ss\u003dchromium%2Finfra%2Finfra) indicates that we do handle retry case. If in the future someone add a transient error, this will becomes problem. \n\nMaybe we should enforce no retry in cloud task?",
+      "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91dd9b66_8b901df8",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-17T03:05:19Z",
+      "side": 1,
+      "message": "IMO, move this field to to `suspect` makes more sense. Because this is more related the suspect than the analysis. Maybe change this to `actionStatus \u003d [ACTION_START, ACTION_END]`?",
       "revId": "d5a810f561544202b38b96d2ad0780ebb438bcb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
