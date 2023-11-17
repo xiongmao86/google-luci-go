@@ -22,6 +22,30 @@
       },
       "revId": "3359cf3a6eb0f8bbe6e924ca00019f4b9d9664bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1a0721_6b9c52cc",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-17T17:28:26Z",
+      "side": 1,
+      "message": "that\u0027s a good call. done.",
+      "parentUuid": "096d4548_4c51ef2e",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "3359cf3a6eb0f8bbe6e924ca00019f4b9d9664bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
