@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ab2878_0300b913",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-17T01:07:11Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t// 1. there are CL1(parent) and CL2(child).\n```",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "ae6be87e1cec72936904e2612bad80cad08060f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c09338a_19625465",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-17T01:07:11Z",
+      "side": 1,
+      "message": "wait, could this happen? I thought since CL1 is still involved in the TriggerDepCLs as a dep, LUCI CV would not create a Run right away.",
+      "revId": "ae6be87e1cec72936904e2612bad80cad08060f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
