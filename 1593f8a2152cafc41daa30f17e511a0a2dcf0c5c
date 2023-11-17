@@ -16,6 +16,69 @@
       "message": "Ping of friendliness",
       "revId": "1593f8a2152cafc41daa30f17e511a0a2dcf0c5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2bcd03d_ac094638",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-11-17T02:13:09Z",
+      "side": 1,
+      "message": "we\u0027ve standardized on bash specifically",
+      "range": {
+        "startLine": 1,
+        "startChar": 4,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "1593f8a2152cafc41daa30f17e511a0a2dcf0c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371d3b53_f78e208c",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-11-17T02:13:09Z",
+      "side": 1,
+      "message": "use the standard \u003e\u00262 at end (see style examples)",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "1593f8a2152cafc41daa30f17e511a0a2dcf0c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89f207b_53b5342a",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-11-17T02:13:09Z",
+      "side": 1,
+      "message": "wrap in a main func (see style)",
+      "revId": "1593f8a2152cafc41daa30f17e511a0a2dcf0c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
