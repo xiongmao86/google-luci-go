@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba96b079_0ae00946",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-17T23:56:42Z",
+      "side": 1,
+      "message": "I know it\u0027s inevitable to change the code. But if we forgot to change, I prefer to have this function return an empty pubsub topic than an incomplete one",
+      "parentUuid": "30825a91_200efca8",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 105
+      },
+      "revId": "4974b3a9765acc2db266d5ff2bdbbf6df7c17d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fdedee2_bbec16a8",
         "filename": "buildbucket/appengine/tasks/update_build_task.go",
         "patchSetId": 1
