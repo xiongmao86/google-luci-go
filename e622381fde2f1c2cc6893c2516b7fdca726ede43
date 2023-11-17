@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c0f961_4fb286d3",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-17T02:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0b4a814_b6d75769",
+      "revId": "e622381fde2f1c2cc6893c2516b7fdca726ede43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5c803da_a69d0078",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ef48c4_c6b8ba59",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-17T02:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5c803da_a69d0078",
+      "revId": "e622381fde2f1c2cc6893c2516b7fdca726ede43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e3b939b_68566b5f",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-11-16T03:40:45Z",
       "side": 1,
       "message": "maybe this one should just be a warning? I\u0027d expect it to happen from time to time given that Cloud Tasks doesn\u0027t guarantee any particular execution order.",
+      "revId": "e622381fde2f1c2cc6893c2516b7fdca726ede43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ece2f5_9f22c739",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-17T02:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e3b939b_68566b5f",
       "revId": "e622381fde2f1c2cc6893c2516b7fdca726ede43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
