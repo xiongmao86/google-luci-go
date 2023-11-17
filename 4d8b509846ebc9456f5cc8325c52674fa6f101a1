@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5101ed_ea9e4895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-17T18:36:54Z",
+      "side": 1,
+      "message": "lgtm. I\u0027d recommend when we release the new lucicfg change, we immediately regenerate the infra config and cq-test config.",
+      "revId": "4d8b509846ebc9456f5cc8325c52674fa6f101a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
