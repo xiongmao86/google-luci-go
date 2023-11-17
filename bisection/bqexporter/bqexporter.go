@@ -20,7 +20,7 @@ import (
 	"time"
 
 	"go.chromium.org/luci/bisection/model"
-	bisectionpb "go.chromium.org/luci/bisection/proto/v1"
+	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -81,7 +81,7 @@ func fetchTestAnalyses(ctx context.Context) ([]*model.TestFailureAnalysis, error
 		}
 		// If the analyses did not find any culprit, then we don't
 		// need to check for culprit actions.
-		if tfa.Status != bisectionpb.AnalysisStatus_FOUND {
+		if tfa.Status != pb.AnalysisStatus_FOUND {
 			results = append(results, tfa)
 			continue
 		}
