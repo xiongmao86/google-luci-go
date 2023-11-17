@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096d4548_4c51ef2e",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-17T17:21:56Z",
+      "side": 1,
+      "message": "I\u0027d use `DEP_CL_TRIGGERER`",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "3359cf3a6eb0f8bbe6e924ca00019f4b9d9664bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
