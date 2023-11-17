@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f739e8_2ea32c54",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-17T03:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0da602ea_85b10d61",
+      "range": {
+        "startLine": 510,
+        "startChar": 44,
+        "endLine": 510,
+        "endChar": 45
+      },
+      "revId": "2c18e5c91fe3684d9ece1e677ab567d2db1ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3053b730_b26cf32b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-17T02:47:25Z",
       "side": 1,
       "message": "nit: err instead of e",
+      "range": {
+        "startLine": 512,
+        "startChar": 18,
+        "endLine": 512,
+        "endChar": 19
+      },
+      "revId": "2c18e5c91fe3684d9ece1e677ab567d2db1ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c3068d_dba07d84",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-17T03:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3053b730_b26cf32b",
       "range": {
         "startLine": 512,
         "startChar": 18,
