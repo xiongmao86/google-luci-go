@@ -56,9 +56,9 @@ const (
 	// UpdateBuild's new performance in Buildbucket Go.
 	bbagentReservedGracePeriod = 180
 
-	// runTaskGiveUpTimeout indicates how long to retry
+	// runTaskGiveUpTimeoutDefault is the default value for how long to retry
 	// the CreateBackendTask before giving up with INFRA_FAILURE.
-	runTaskGiveUpTimeout = 10 * 60 * time.Second
+	runTaskGiveUpTimeoutDefault = 10 * 60 * time.Second
 
 	cipdCacheTTL = 10 * time.Minute
 )
@@ -295,6 +295,33 @@ func CreateBackendTask(ctx context.Context, buildID int64, requestID string) err
 		return errors.Annotate(err, "could not get global settings config").Err()
 	}
 
+	var backendCfg *pb.BackendSetting
+	for _, backend := range globalCfg.GetBackends() {
+		if backend.Target == infra.Proto.Backend.Task.Id.Target {
+			backendCfg = backend
+		}
+	}
+	if backendCfg == nil {
+		return tq.Fatal.Apply(errors.Reason("failed to get backend config from global settings").Err())
+	}
+
+	var runTaskGiveUpTimeout time.Duration
+	if backendCfg.TaskCreatingTimeout.GetSeconds() == 0 {
+		runTaskGiveUpTimeout = runTaskGiveUpTimeoutDefault
+	} else {
+		runTaskGiveUpTimeout = backendCfg.TaskCreatingTimeout.AsDuration()
+	}
+
+	now := clock.Now(ctx)
+	// If task creation has already expired, fail the build immediately.
+	if clock.Now(ctx).Sub(bld.CreateTime) >= runTaskGiveUpTimeout {
+		dsPutErr := failBuild(ctx, buildID, "Backend task creation failure.")
+		if dsPutErr != nil {
+			return dsPutErr
+		}
+		return tq.Fatal.Apply(errors.Reason("creating backend task for build %d has expired after %s", buildID, runTaskGiveUpTimeout.String()).Err())
+	}
+
 	// Create a backend task client
 	backend, err := clients.NewBackendClient(ctx, bld.Proto.Builder.Project, infra.Proto.Backend.Task.Id.Target, globalCfg)
 	if err != nil {
@@ -308,7 +335,6 @@ func CreateBackendTask(ctx context.Context, buildID int64, requestID string) err
 
 	// Create a backend task via RunTask
 	taskResp, err := backend.RunTask(ctx, taskReq)
-	now := clock.Now(ctx)
 	if err != nil {
 		// Give up if HTTP 500s are happening continuously. Otherwise re-throw the
 		// error so Cloud Tasks retries the task.
