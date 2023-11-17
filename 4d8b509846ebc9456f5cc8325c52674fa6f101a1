@@ -52,6 +52,24 @@
       "parentUuid": "40f2ece5_f4b3da0d",
       "revId": "4d8b509846ebc9456f5cc8325c52674fa6f101a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6323bfd7_5715f49b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-17T18:50:14Z",
+      "side": 1,
+      "message": "acked. will do it.",
+      "parentUuid": "2ccd5a89_8c16c4eb",
+      "revId": "4d8b509846ebc9456f5cc8325c52674fa6f101a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
