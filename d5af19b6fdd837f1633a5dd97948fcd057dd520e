@@ -16,6 +16,24 @@
       "message": "we also need a default here.\n\nActually I think here we could do \n\n```\nswitch backend.Mode.(type) {\n  case *pb.BackendSetting_FullMode_:\n    ...\n  // Future supported mode can be added here\n  default:\n    return errors.Reason(\"task update is not supported by backend target %s\", target).Err()\n}\n```",
       "revId": "d5af19b6fdd837f1633a5dd97948fcd057dd520e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3595e6d0_0d3eb071",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-18T00:20:17Z",
+      "side": 1,
+      "message": "The L131 will cover for new mode. It will error out. \n\nActually, I think we\u0027re over engineering here. If someone adds a new mode, it has to change code here to make it work correctly. Why we assume the person will not change the code and believe the new mode will work.",
+      "parentUuid": "849cdde2_bb15f14d",
+      "revId": "d5af19b6fdd837f1633a5dd97948fcd057dd520e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
