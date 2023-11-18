@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe0a096_e88f1847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-18T01:47:21Z",
+      "side": 1,
+      "message": "ignoring the nit. Open to continue to chat in that thread.",
+      "revId": "d5af19b6fdd837f1633a5dd97948fcd057dd520e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "849cdde2_bb15f14d",
