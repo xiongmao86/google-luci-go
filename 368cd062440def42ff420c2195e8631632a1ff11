@@ -16,6 +16,24 @@
       "message": "Add a default here? The error message in L144 cannot cover the case that a new mode is added to config but not this func",
       "revId": "368cd062440def42ff420c2195e8631632a1ff11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9cbe46_a6fb424d",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-18T00:07:52Z",
+      "side": 1,
+      "message": "The assumption is that all globalCfg has passed the config validation. So I don\u0027t think we need a default. Besides, what\u0027s your propose for `default`?  A panic?",
+      "parentUuid": "2b9381e1_eafc52fc",
+      "revId": "368cd062440def42ff420c2195e8631632a1ff11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
