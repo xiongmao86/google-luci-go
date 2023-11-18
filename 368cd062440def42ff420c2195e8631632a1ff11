@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b9381e1_eafc52fc",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-18T00:04:55Z",
+      "side": 1,
+      "message": "Add a default here? The error message in L144 cannot cover the case that a new mode is added to config but not this func",
+      "revId": "368cd062440def42ff420c2195e8631632a1ff11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

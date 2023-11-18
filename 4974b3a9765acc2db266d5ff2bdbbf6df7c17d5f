@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a08fb2f0_f371a013",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-18T00:04:55Z",
+      "side": 1,
+      "message": "Oh I missed the new patch - reading your comment I thought you just replied without changing the code. my comment was only applicable to patchset 1.",
+      "parentUuid": "ea8e945f_46f151a9",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 105
+      },
+      "revId": "4974b3a9765acc2db266d5ff2bdbbf6df7c17d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fdedee2_bbec16a8",
         "filename": "buildbucket/appengine/tasks/update_build_task.go",
         "patchSetId": 1
