@@ -88,6 +88,24 @@
       "parentUuid": "e3e972e5_44c9605c",
       "revId": "d5af19b6fdd837f1633a5dd97948fcd057dd520e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a6edcc_060ce0e1",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-18T00:39:20Z",
+      "side": 1,
+      "message": "\u003e (Isn\u0027t adding default case in switch a conventional thing to do?)\n\nNot all `switch` has to have a default. If you\u0027re searching on code repo, many of them don\u0027t.",
+      "parentUuid": "11341fb8_59d3da0a",
+      "revId": "d5af19b6fdd837f1633a5dd97948fcd057dd520e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
