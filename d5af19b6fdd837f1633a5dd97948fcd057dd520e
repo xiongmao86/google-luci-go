@@ -34,6 +34,24 @@
       "parentUuid": "849cdde2_bb15f14d",
       "revId": "d5af19b6fdd837f1633a5dd97948fcd057dd520e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e972e5_44c9605c",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-18T00:30:57Z",
+      "side": 1,
+      "message": "\u003e The L131 will cover for new mode. It will error out. \nThere will be an error caught, be the error message doesn\u0027t match what really happened. \n\nWhat\u0027s the reason for you to reuse an error message that\u0027s not supposed for this error case, rather than adding another accurate one?\n\n\u003e Actually, I think we\u0027re over engineering here. If someone adds a new mode, it has to change code here to make it work correctly. Why we assume the person will not change the code and believe the new mode will work.\n\nThis is not over engineering IMO. You cannot assume anyone would do everything right in one go either.",
+      "parentUuid": "3595e6d0_0d3eb071",
+      "revId": "d5af19b6fdd837f1633a5dd97948fcd057dd520e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
