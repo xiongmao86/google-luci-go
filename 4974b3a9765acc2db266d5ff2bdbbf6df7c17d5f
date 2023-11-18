@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c09508_31ec68d7",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-18T00:06:24Z",
+      "side": 1,
+      "message": "(we have concurrent comments... but now it\u0027s resloved)",
+      "parentUuid": "a08fb2f0_f371a013",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 105
+      },
+      "revId": "4974b3a9765acc2db266d5ff2bdbbf6df7c17d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fdedee2_bbec16a8",
