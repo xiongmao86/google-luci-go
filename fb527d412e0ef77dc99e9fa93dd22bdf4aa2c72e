@@ -122,6 +122,24 @@
       "parentUuid": "3c1f4cba_55b78926",
       "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bdb3d9e_6efc3418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-19T23:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3bee101_6b4f2ac9",
+      "revId": "fb527d412e0ef77dc99e9fa93dd22bdf4aa2c72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

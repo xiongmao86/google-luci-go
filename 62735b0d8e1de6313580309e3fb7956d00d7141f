@@ -87,6 +87,24 @@
       "parentUuid": "724f16d7_eb303fd4",
       "revId": "62735b0d8e1de6313580309e3fb7956d00d7141f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e28fcb1e_6584b41e",
+        "filename": "resultdb/proto/config/project_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-19T23:59:35Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6fec3ad5_1aafbab4",
+      "revId": "62735b0d8e1de6313580309e3fb7956d00d7141f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
