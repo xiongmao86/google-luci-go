@@ -46,6 +46,30 @@
       },
       "revId": "54808e4a19b8dc4914048ed9ce5bfb59a55e2bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe75519_b144f0a7",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-20T16:14:21Z",
+      "side": 1,
+      "message": "Ah okay, that sounds good to me. I\u0027ll spend some time on that.",
+      "parentUuid": "e1e2840e_81bd7c96",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 61
+      },
+      "revId": "54808e4a19b8dc4914048ed9ce5bfb59a55e2bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

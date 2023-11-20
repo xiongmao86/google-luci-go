@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "304b2a67_2106668a",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-20T16:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cad90e9f_88a6bc5b",
+      "range": {
+        "startLine": 148,
+        "startChar": 18,
+        "endLine": 148,
+        "endChar": 42
+      },
+      "revId": "85298b75377e1fb3a2781a2cd48888a4a5b889f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e76787e_ed5e4501",
         "filename": "swarming/server/bq/bqconverter.go",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-16T20:39:43Z",
       "side": 1,
       "message": "hm, I think there mighe be some observable difference in exports here. I suspect Python is exporting None\u0027s here, while Go will export \"\". BQ will store None as `null`, but an empty string as an empty string.\n\n(Same for Resultdb.Enable).\n\nProbably not a big deal.",
+      "range": {
+        "startLine": 154,
+        "startChar": 22,
+        "endLine": 157,
+        "endChar": 3
+      },
+      "revId": "85298b75377e1fb3a2781a2cd48888a4a5b889f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cc2c43_5a3dbdf4",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-20T16:14:21Z",
+      "side": 1,
+      "message": "Noted!",
+      "parentUuid": "6e76787e_ed5e4501",
       "range": {
         "startLine": 154,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "280611c9_775cadfd",
+        "filename": "swarming/server/bq/bqconverter_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-20T16:14:21Z",
+      "side": 1,
+      "message": "Ah okay, makes sense! Will keep this in mind 😊",
+      "parentUuid": "d101fa74_d7094a28",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 40
+      },
+      "revId": "85298b75377e1fb3a2781a2cd48888a4a5b889f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5346c40_150929e0",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-16T20:39:43Z",
       "side": 1,
       "message": "This is weird. Will this work instead https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/proto/api_v2/swarming.proto#188 ?",
+      "range": {
+        "startLine": 366,
+        "startChar": 27,
+        "endLine": 366,
+        "endChar": 31
+      },
+      "revId": "85298b75377e1fb3a2781a2cd48888a4a5b889f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1393c49_7fe1a009",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-20T16:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5346c40_150929e0",
       "range": {
         "startLine": 366,
         "startChar": 27,

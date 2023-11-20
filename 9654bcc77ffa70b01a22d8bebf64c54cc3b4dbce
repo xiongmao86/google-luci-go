@@ -500,6 +500,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feee1f65_88e01d1c",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-20T16:14:21Z",
+      "side": 1,
+      "message": "Ugh! I got confused with the `user` field 😞",
+      "parentUuid": "0187e685_a3628c04",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4ae7571_b4e7b628",
@@ -537,6 +561,30 @@
       "side": 1,
       "message": "This looks like it will need its own CL for implementation. So I\u0027m going to leave a comment to come back to this later. \n\nRegardless, I wasn\u0027t able to find out conclusively whether anyone is actually using the `root_task_id` / `root_run_id`. \n\nUsing code search this script (and some others in that folder) are the only I could find: https://source.chromium.org/chromium/chromium/src/+/main:components/test/data/history/history.59.sql?q\u003d%22root_task_id%22%20language:sql\n\nDo you think there are possibly other places where scripts using it could be hiding? \n\nThe field is definitely filled in by the implementation which is why I decided to just do it but leave a comment. But as you point out, performance is probably really bad so it\u0027s a good idea to figure out whether or not this is actually used. \n\nI\u0027m keeping track of a list of `bqpb` properties which are not used (externally) or not actually filled in by the python implementation. I\u0027m planning a separate CL once all this is done to clean that up. I will make the list public in a bug so that there is a formal place to track those fields.",
       "parentUuid": "d4ae7571_b4e7b628",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 73
+      },
+      "revId": "9654bcc77ffa70b01a22d8bebf64c54cc3b4dbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1479aa98_b8edae65",
+        "filename": "swarming/server/model/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-20T16:14:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aff0f4eb_633ab233",
       "range": {
         "startLine": 174,
         "startChar": 4,
