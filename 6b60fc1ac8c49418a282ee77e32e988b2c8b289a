@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc88caa_45ee8d66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-20T00:00:15Z",
+      "side": 1,
+      "message": "Updated schema + implementation, please take another look",
+      "revId": "6b60fc1ac8c49418a282ee77e32e988b2c8b289a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
