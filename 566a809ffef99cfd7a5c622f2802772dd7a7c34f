@@ -169,6 +169,30 @@
       },
       "revId": "566a809ffef99cfd7a5c622f2802772dd7a7c34f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6d2552_d575dfab",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-20T10:15:40Z",
+      "side": 1,
+      "message": "\u003e I\u0027d instead purpose 2 metrics here\n\nThis sgtm. The original concern of collecting all metrics was that we were including a lot of fields (potential user_id) in the metric. I can see how separating our concerns from user metrics might be more insightful.",
+      "parentUuid": "1950e4dd_635393a9",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "566a809ffef99cfd7a5c622f2802772dd7a7c34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
