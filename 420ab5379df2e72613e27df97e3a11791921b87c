@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd9aea8_ed341ba0",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-20T02:06:41Z",
+      "side": 1,
+      "message": "I tried using DEFAULT(0) here to eliminate the NULL mapping code, but it made the tests take 5+ minutes (I gave up waiting)",
+      "range": {
+        "startLine": 237,
+        "startChar": 13,
+        "endLine": 237,
+        "endChar": 18
+      },
+      "revId": "420ab5379df2e72613e27df97e3a11791921b87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a65cda3_94d3f5b4",
+        "filename": "resultdb/proto/v1/common.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-20T02:06:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this down-graded, I rechecked that I am up to date and using env.py",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "420ab5379df2e72613e27df97e3a11791921b87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
