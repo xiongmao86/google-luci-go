@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6764190_efd78a99",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-11-20T19:56:09Z",
+      "side": 1,
+      "message": "Nit - Here and below:\nConsider using `slices.Sort` available in 1.21. It runs faster: https://aead.dev/news/sort-strings/",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "51413862e7130fd8ca2c3b6967df6aaac6a2dd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899e344f_ad342ca8",
+        "filename": "swarming/server/model/taskrequest_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-11-20T19:56:09Z",
+      "side": 1,
+      "message": "Please create separate tests for `PackTaskRequestKey` and `UnpackTaskRequestKey`.",
+      "range": {
+        "startLine": 180,
+        "startChar": 5,
+        "endLine": 180,
+        "endChar": 21
+      },
+      "revId": "51413862e7130fd8ca2c3b6967df6aaac6a2dd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
