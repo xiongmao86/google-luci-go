@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb34fccc_12248c3f",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-20T21:00:51Z",
+      "side": 1,
+      "message": "It seems using `slices` is causing issues on `appengine`. \n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5027979/7..12/swarming/server/model/bqconverter.go#b19\n\nBut left a `TODO` to change when that is resolve / more stable.",
+      "parentUuid": "c6764190_efd78a99",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "51413862e7130fd8ca2c3b6967df6aaac6a2dd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "899e344f_ad342ca8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-20T19:56:09Z",
       "side": 1,
       "message": "Please create separate tests for `PackTaskRequestKey` and `UnpackTaskRequestKey`.",
+      "range": {
+        "startLine": 180,
+        "startChar": 5,
+        "endLine": 180,
+        "endChar": 21
+      },
+      "revId": "51413862e7130fd8ca2c3b6967df6aaac6a2dd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a30ecbdc_71adc7fc",
+        "filename": "swarming/server/model/taskrequest_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-20T21:00:51Z",
+      "side": 1,
+      "message": "Renamed some existing tests and added one additional one.",
+      "parentUuid": "899e344f_ad342ca8",
       "range": {
         "startLine": 180,
         "startChar": 5,
