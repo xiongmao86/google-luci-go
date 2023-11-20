@@ -16,6 +16,63 @@
       "message": "Updated schema + implementation, please take another look",
       "revId": "6b60fc1ac8c49418a282ee77e32e988b2c8b289a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c07b9d7_fe6157e7",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-20T05:39:30Z",
+      "side": 1,
+      "message": "Add comment that if gcsURI is specified, the artifact is assumed to be GCS artifact, and if it is not, the artifact will be stored in ResultDB\u0027s own RBE-CAS instance (even if data is empty)?",
+      "revId": "6b60fc1ac8c49418a282ee77e32e988b2c8b289a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f8fa98_e3ab066e",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-20T05:39:30Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct, empty data may need a hash computed, but only if the storage scheme is not GCS?\n\nValidation seems to allow artifacts with empty data, so we should probably handle those correctly?",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 21
+      },
+      "revId": "6b60fc1ac8c49418a282ee77e32e988b2c8b289a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1fea8d_79c35572",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-20T05:39:30Z",
+      "side": 1,
+      "message": "nit: Add comment making clear only contents or gcs_uri may be specified, but not both?",
+      "revId": "6b60fc1ac8c49418a282ee77e32e988b2c8b289a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
