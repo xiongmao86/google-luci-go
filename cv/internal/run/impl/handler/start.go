@@ -140,6 +140,15 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 
 		// Post pending message to all gerrit CLs for this run if not posted already.
 		if !rs.QuotaExhaustionMsgLongOpRequested {
+			metrics.Public.RunQuotaRejection.Add(
+				ctx,
+				1,
+				rs.Run.ID.LUCIProject(),
+				rs.Run.ConfigGroupID.Name(),
+				"gerrit_account_id",
+				"debit",
+			)
+
 			rs.EnqueueLongOp(&run.OngoingLongOps_Op{
 				Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxPostMessageDuration)),
 				Work: &run.OngoingLongOps_Op_PostGerritMessage_{
