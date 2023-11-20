@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc156d4a_42ce5082",
+        "filename": "common/data/text/sequence/in.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-11-20T14:01:41Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure I followed this. If edge fail to match, do we need to match the rest part? `matcherIdx` will always be `pOffset` and always return `Edge`.\n\n- `seqIdx+numMatched` never equals `0` after first try.\n- `numMatched` is always `0` then `seqIdx+0 \u003c len(seq)`",
+      "revId": "9cd850472d310ed9767ba1c227560a2c2db79ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
