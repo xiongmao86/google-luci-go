@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98346ea4_c5cd20a3",
+        "filename": "auth_service/internal/configs/srvcfg/permissionscfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-20T23:26:33Z",
+      "side": 1,
+      "message": "This is still a wrapper for `cfgcache`\u0027s `Get`, so same errors as would be returned in `Get` above, but the metadata will be received by `meta`. So it should return the error result from fetching the config from either the in-memory cache, or `datastore` cache.",
+      "parentUuid": "e15e9591_1bd8bfc9",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "21996c53782a5220566a8b1af1e0b06ce7c747cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e4220bc_51fd2b41",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8803097f_f9ae6fbe",
+        "filename": "auth_service/internal/configs/srvcfg/permissionscfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-20T23:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e4220bc_51fd2b41",
+      "range": {
+        "startLine": 48,
+        "startChar": 51,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "21996c53782a5220566a8b1af1e0b06ce7c747cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de6df164_5281a773",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-11-20T20:18:13Z",
       "side": 1,
       "message": "What type of error(s) can we expect?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "21996c53782a5220566a8b1af1e0b06ce7c747cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c193c39_1c490165",
+        "filename": "auth_service/internal/configs/srvcfg/permissionscfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-20T23:26:33Z",
+      "side": 1,
+      "message": "This is still a wrapper for `cfgcache`\u0027s `Set`, so same errors as would be returned in `SetConfig` above. So I think it would return an error if `cfg` was not a `PermissionsConfig`, there was an error marshalling `cfg` to `[]byte`, or if there was an error putting it in `datastore`.",
+      "parentUuid": "de6df164_5281a773",
       "range": {
         "startLine": 49,
         "startChar": 5,
