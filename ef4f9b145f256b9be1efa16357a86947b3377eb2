@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec87b67e_c3d627a7",
+        "filename": "bisection/bqexporter/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-20T04:00:19Z",
+      "side": 1,
+      "message": "for exporting test analyses.",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ea1e77_356b1a8f",
+        "filename": "bisection/bqexporter/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-20T04:00:19Z",
+      "side": 1,
+      "message": "to export test analyses to BigQuery",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea99609a_85d95aae",
+        "filename": "bisection/bqexporter/schema.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-20T04:00:19Z",
+      "side": 1,
+      "message": "what about `test_failure_analyses` or `test_failure_bisection_results` ? \n`test_analyses` gives me the impression of some type of analysis that is done to all tests.",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a48564_3ccc139d",
+        "filename": "bisection/bqexporter/schema.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-20T04:00:19Z",
+      "side": 1,
+      "message": "Is there a reason for clustering by `project` and `status`? I think we probably don\u0027t need any clustering given the amount of data in each partition will be small.",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7a93f1_2daea9e9",
+        "filename": "bisection/bqexporter/schema.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-20T04:00:19Z",
+      "side": 1,
+      "message": "Do we also need to add the message descriptor of the nested proto message here? eg.`TestSuspectVerificationDetails`, `BlameList` and `TestSingleRerun`\n\nI am not because from your demo, the table is created successfully.",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2057693d_1231b2e4",
+        "filename": "bisection/util/bqutil/insert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-20T04:00:19Z",
+      "side": 1,
+      "message": "Can you rename this file to `client.go`? The only function inside this file is to create the bq client.",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
