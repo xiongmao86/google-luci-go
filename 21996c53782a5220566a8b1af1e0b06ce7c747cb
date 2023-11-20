@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619defdf_e8d3b6eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-20T20:18:13Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "21996c53782a5220566a8b1af1e0b06ce7c747cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15e9591_1bd8bfc9",
+        "filename": "auth_service/internal/configs/srvcfg/permissionscfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-20T20:18:13Z",
+      "side": 1,
+      "message": "what type of error(s) can we expect?",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "21996c53782a5220566a8b1af1e0b06ce7c747cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4220bc_51fd2b41",
+        "filename": "auth_service/internal/configs/srvcfg/permissionscfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-20T20:18:13Z",
+      "side": 1,
+      "message": "typo: given",
+      "range": {
+        "startLine": 48,
+        "startChar": 51,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "21996c53782a5220566a8b1af1e0b06ce7c747cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6df164_5281a773",
+        "filename": "auth_service/internal/configs/srvcfg/permissionscfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-20T20:18:13Z",
+      "side": 1,
+      "message": "What type of error(s) can we expect?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "21996c53782a5220566a8b1af1e0b06ce7c747cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
