@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd1797a_9ca12ac5",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/placeholder_context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-20T04:32:05Z",
+      "side": 1,
+      "message": "is this only used in unit tests? Or will it be used in prod code as well?\nIf it\u0027s the former, maybe make it obvious and place it under a testing_tools directory.\nIf it;s the latter, add a TODO statement\n```\n// TODO(b/308856913): ...\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa18c488_6c539422",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/placeholder_context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-20T04:32:05Z",
+      "side": 1,
+      "message": "nit: not needed given there\u0027s already a `?`",
+      "range": {
+        "startLine": 27,
+        "startChar": 36,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41a31f6_4119107f",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-20T04:32:05Z",
+      "side": 1,
+      "message": "I just noticed that we have the project stored both in the verdict page context as well as in the page meta context. Is this intentional? Why do we need to store it in 2 places?",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3332c16_1419cf2c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-20T04:32:05Z",
+      "side": 1,
+      "message": "Random thought:\nThis component takes a result from props then the clusters from context.\nBoth the result and the clusters orginated from the context.\nWould it be better to make them consistent?\n\ne.g. either take both from the props, or take both from the context.\n\nThen we can make a `useSelectedResultClusters` hook, which comes with the following benefits\n1. The actual result selection process will then be transparent to the child components.\n2. At the moment, `useClustersByResultId` seems to suggest any result ID would work, but in fact, it only works for result ID that are \"selectable\". `useSelectedResultClusters` avoids this issue.\n\nWDYT?",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77664b64_c97778b8",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-20T04:32:05Z",
+      "side": 1,
+      "message": "Q: do we not care about the name or rule-based cluster?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e8ab77_57d5e76b",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-20T04:32:05Z",
+      "side": 1,
+      "message": "nit: add a comment on why we filter some results out.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136b6411_c3cc8876",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-20T04:32:05Z",
+      "side": 1,
+      "message": "nit: either display the error somehow or add a TODO.",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82aba3a_a67259bf",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-20T04:32:05Z",
+      "side": 1,
+      "message": "does `as const` work here?",
+      "range": {
+        "startLine": 73,
+        "startChar": 61,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
