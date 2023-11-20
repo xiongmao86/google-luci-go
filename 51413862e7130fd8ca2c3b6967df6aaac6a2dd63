@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7cbd52c_fda78242",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-11-20T21:23:33Z",
+      "side": 1,
+      "message": "Interesting. Thanks!",
+      "parentUuid": "cb34fccc_12248c3f",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "51413862e7130fd8ca2c3b6967df6aaac6a2dd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "899e344f_ad342ca8",
