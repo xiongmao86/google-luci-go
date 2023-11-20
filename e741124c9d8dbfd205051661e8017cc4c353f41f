@@ -349,6 +349,24 @@
       "parentUuid": "54bf0227_91af7d08",
       "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb40d9c_6b78f219",
+        "filename": "resultdb/proto/config/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-11-20T17:21:44Z",
+      "side": 1,
+      "message": "Thanks, Matthew. I haven\u0027t received a response from the TSE team yet but the config seems more flexible with the updated schema",
+      "parentUuid": "c2331778_4b782a20",
+      "revId": "e741124c9d8dbfd205051661e8017cc4c353f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
