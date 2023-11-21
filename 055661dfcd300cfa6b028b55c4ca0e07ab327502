@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f7efe5_6028ccf8",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-21T18:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b565ed1_5de54947",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 32
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4104c58c_6130176e",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-11-21T18:15:04Z",
       "side": 1,
       "message": "```suggestion\n\t\t\"Count of run quota rejection\",\n```",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 24
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cbd0fcc_623f24dc",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-21T18:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4104c58c_6130176e",
       "range": {
         "startLine": 176,
         "startChar": 12,
@@ -116,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "148b38c4_9d7e005d",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-21T18:55:13Z",
+      "side": 1,
+      "message": "Currently no since we only count the first rejection within start handler. I will remove this.",
+      "parentUuid": "acc6ba0c_d9ff2d9c",
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a2eb332_e439bfce",
@@ -129,6 +195,30 @@
       "writtenOn": "2023-11-21T18:15:04Z",
       "side": 1,
       "message": "nit: I\u0027d use UNKNOWN_ERROR instead.",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 10
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbbbd65c_389cde99",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-21T18:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2eb332_e439bfce",
       "range": {
         "startLine": 172,
         "startChar": 3,
@@ -162,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aea3390_532818be",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-21T18:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484b96ff_e2975bd9",
+      "range": {
+        "startLine": 155,
+        "startChar": 12,
+        "endLine": 155,
+        "endChar": 20
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e44af6a_ea0949cb",
@@ -185,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67098db_ff034fd2",
+        "filename": "cv/internal/run/impl/handler/start_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-21T18:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e44af6a_ea0949cb",
+      "range": {
+        "startLine": 139,
+        "startChar": 28,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e14415c_8a9a2e6f",
@@ -198,6 +336,30 @@
       "writtenOn": "2023-11-21T18:15:04Z",
       "side": 1,
       "message": "can we strip out `-review.googlesource.com` if any to keep things concise?",
+      "range": {
+        "startLine": 225,
+        "startChar": 13,
+        "endLine": 225,
+        "endChar": 37
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2970d32a_05dc7bd9",
+        "filename": "cv/internal/run/impl/handler/start_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-21T18:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e14415c_8a9a2e6f",
       "range": {
         "startLine": 225,
         "startChar": 13,
