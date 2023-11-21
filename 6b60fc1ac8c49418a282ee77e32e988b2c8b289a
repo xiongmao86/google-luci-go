@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "745d2c8e_1ba5f015",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-21T01:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c07b9d7_fe6157e7",
+      "revId": "6b60fc1ac8c49418a282ee77e32e988b2c8b289a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22f8fa98_e3ab066e",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b8fd01_7febe410",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-21T01:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22f8fa98_e3ab066e",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 21
+      },
+      "revId": "6b60fc1ac8c49418a282ee77e32e988b2c8b289a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe1fea8d_79c35572",
@@ -71,6 +113,24 @@
       "writtenOn": "2023-11-20T05:39:30Z",
       "side": 1,
       "message": "nit: Add comment making clear only contents or gcs_uri may be specified, but not both?",
+      "revId": "6b60fc1ac8c49418a282ee77e32e988b2c8b289a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729c0a17_ccaaa894",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-21T01:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1fea8d_79c35572",
       "revId": "6b60fc1ac8c49418a282ee77e32e988b2c8b289a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
