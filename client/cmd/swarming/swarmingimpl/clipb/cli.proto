@@ -9,15 +9,27 @@ package swarming.cli;
 option go_package = "go.chromium.org/luci/client/cmd/swarming/swarmingimpl/clipb";
 
 import "go.chromium.org/luci/swarming/proto/api_v2/swarming.proto";
+import "google/rpc/status.proto";
 
 // JSON input for `spawn-tasks`.
 message SpawnTasksInput {
   repeated swarming.v2.NewTaskRequest requests = 1;
 }
 
+// JSON output which represents either a task succesfully created or an error when creating a task.
+message SpawnTaskErrorOrResponse {
+  swarming.v2.TaskRequestMetadataResponse response = 1;
+  google.rpc.Status error = 2;
+}
+
 // JSON output of `spawn-tasks` and JSON input of `collect`.
 message SpawnTasksOutput {
+  // A list of all succesfully created tasks.
   repeated swarming.v2.TaskRequestMetadataResponse tasks = 1;
+  // Each item corresponds to a request with the same index in SpawnTasksInput.requests
+  // So if requests[i] failed, then tasksOrErrors[i] will be an error
+  // If tasksOrErrors[i] succeeds, then tasksOrErrors[i] will be a succesful response.
+  repeated SpawnTaskErrorOrResponse tasksOrErrors = 2;
 }
 
 // One entry in a JSON output of `collect`.
