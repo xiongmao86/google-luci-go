@@ -24,6 +24,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad0ce7f_ede76898",
+        "filename": "resultdb/internal/testresults/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-21T01:12:43Z",
+      "side": 1,
+      "message": "the doc doesn\u0027t match",
+      "range": {
+        "startLine": 126,
+        "startChar": 27,
+        "endLine": 126,
+        "endChar": 64
+      },
+      "revId": "420ab5379df2e72613e27df97e3a11791921b87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231493b9_555b0e90",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-21T01:12:43Z",
+      "side": 1,
+      "message": "why do we need this?\nDoes `reason !\u003d pb.SkipReason_SKIP_REASON_UNSPECIFIED` work?",
+      "range": {
+        "startLine": 341,
+        "startChar": 14,
+        "endLine": 341,
+        "endChar": 28
+      },
+      "revId": "420ab5379df2e72613e27df97e3a11791921b87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3a65cda3_94d3f5b4",
@@ -42,6 +88,29 @@
         "startChar": 24,
         "endLine": 18,
         "endChar": 25
+      },
+      "revId": "420ab5379df2e72613e27df97e3a11791921b87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cf3cad_2796949b",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-21T01:12:43Z",
+      "side": 1,
+      "message": "Q: what is considered a metadata field? What\u0027s the purpose of this? Is this for users with limited read access?",
+      "range": {
+        "startLine": 149,
+        "startChar": 70,
+        "endLine": 149,
+        "endChar": 78
       },
       "revId": "420ab5379df2e72613e27df97e3a11791921b87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
