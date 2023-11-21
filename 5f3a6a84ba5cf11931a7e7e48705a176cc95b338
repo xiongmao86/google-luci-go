@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07d2c0a_5af24ba4",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-21T17:47:13Z",
+      "side": 1,
+      "message": "maybe add an example comment about how the permissions look. Also, add a comment that order does matter or that we don\u0027t sort, i.e [1,2,3] !\u003d [3,1,2]\n\n// permsEqual compares two permissions slices for equality by value and order.\n// Permissions are generally of the form project.object.verb, e.g. buildbucket.storage.writer.",
+      "range": {
+        "startLine": 1344,
+        "startChar": 5,
+        "endLine": 1344,
+        "endChar": 15
+      },
+      "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4abeeb2_0588a72c",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-21T17:47:13Z",
+      "side": 1,
+      "message": "nit, lowercase start to log messages",
+      "range": {
+        "startLine": 1439,
+        "startChar": 23,
+        "endLine": 1439,
+        "endChar": 31
+      },
+      "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
