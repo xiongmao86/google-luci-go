@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b9b620_083744a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-21T18:49:11Z",
+      "side": 1,
+      "message": "looks good overall, if Yiwei\u0027s comments are resolved.",
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b565ed1_5de54947",
@@ -83,6 +100,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40b431ae_cabd7e50",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-21T18:49:11Z",
+      "side": 1,
+      "message": "+1 to what Yiwei said. This metric is now more like a history of run start rejection events due to quota.",
+      "parentUuid": "acc6ba0c_d9ff2d9c",
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a2eb332_e439bfce",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 9
@@ -99,6 +134,29 @@
         "startChar": 3,
         "endLine": 172,
         "endChar": 10
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484b96ff_e2975bd9",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-21T18:49:11Z",
+      "side": 1,
+      "message": "I\u0027d log this with logging.Error(), if a CL has no valid GoB ID, which shouldn\u0027t happen.\n\n\n```suggestion\n\t\t\t\tlogging.Errorf(ctx, \"ParseGobID failed; skipping RunQuotaRejection metric %v\", err)\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 12,
+        "endLine": 155,
+        "endChar": 20
       },
       "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
