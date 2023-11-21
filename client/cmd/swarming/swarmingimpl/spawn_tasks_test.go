@@ -17,6 +17,7 @@ package swarmingimpl
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"testing"
 
 	"github.com/maruel/subcommands"
@@ -26,6 +27,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 
+	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl/clipb"
 	"go.chromium.org/luci/swarming/client/swarming"
 	"go.chromium.org/luci/swarming/client/swarming/swarmingtest"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
@@ -124,19 +126,64 @@ func TestCreateNewTasks(t *testing.T) {
 		results, err := createNewTasks(ctx, goodService, []*swarmingv2.NewTaskRequest{req})
 		So(err, ShouldBeNil)
 		So(results, ShouldHaveLength, 1)
-		So(results[0].Request, ShouldResemble, expectReq)
+		So(results[0].Response.Request, ShouldResembleProto, expectReq)
 	})
 
 	Convey(`Test many success`, t, func() {
-		reqs := make([]*swarmingv2.NewTaskRequest, 0, 12)
+		requests := make([]*swarmingv2.NewTaskRequest, 0, 12)
+		expectedResps := make([]*swarmingv2.TaskRequestResponse, 0, 12)
 		for i := 0; i < 12; i++ {
-			reqs = append(reqs, req)
+			name := fmt.Sprintf("Name: %d", i)
+			requests = append(requests, &swarmingv2.NewTaskRequest{Name: name})
+			expectedResps = append(expectedResps, &swarmingv2.TaskRequestResponse{Name: name})
 		}
-		results, err := createNewTasks(ctx, goodService, reqs)
+		results, err := createNewTasks(ctx, goodService, requests)
 		So(err, ShouldBeNil)
 		So(results, ShouldHaveLength, 12)
 		for i := 0; i < 12; i++ {
-			So(results[i].Request, ShouldResemble, expectReq)
+			So(results[i].Response.Request, ShouldResembleProto, expectedResps[i])
+			So(results[i].Error, ShouldBeNil)
+		}
+	})
+
+	Convey(`Test some requests failing with errors`, t, func() {
+		badService := &swarmingtest.Client{
+			NewTaskMock: func(ctx context.Context, req *swarmingv2.NewTaskRequest) (*swarmingv2.TaskRequestMetadataResponse, error) {
+				if req.EvaluateOnly {
+					return nil, status.Error(codes.InvalidArgument, req.Name)
+				} else {
+					return &swarmingv2.TaskRequestMetadataResponse{
+						Request: &swarmingv2.TaskRequestResponse{
+							Name: req.Name,
+						},
+					}, nil
+				}
+			},
+		}
+		reqs := make([]*swarmingv2.NewTaskRequest, 0, 12)
+		expectedResps := make([]*clipb.SpawnTaskErrorOrResponse, 0, 12)
+		for i := 0; i < 12; i++ {
+			name := fmt.Sprintf("Name: %d", i)
+			expected := &clipb.SpawnTaskErrorOrResponse{}
+			req := &swarmingv2.NewTaskRequest{Name: name}
+			if i%2 == 1 {
+				req.EvaluateOnly = true
+				expected.Error = status.New(codes.InvalidArgument, name).Proto()
+			} else {
+				expected.Response = &swarmingv2.TaskRequestMetadataResponse{
+					Request: &swarmingv2.TaskRequestResponse{
+						Name: name,
+					},
+				}
+			}
+			reqs = append(reqs, req)
+			expectedResps = append(expectedResps, expected)
+		}
+		results, err := createNewTasks(ctx, badService, reqs)
+		So(err, ShouldNotBeNil)
+		So(results, ShouldHaveLength, 12)
+		for i := 0; i < 12; i++ {
+			So(results[i], ShouldResembleProto, expectedResps[i])
 		}
 	})
 }

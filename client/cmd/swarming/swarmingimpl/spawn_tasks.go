@@ -19,9 +19,9 @@ import (
 	"flag"
 	"io"
 	"os"
-	"sync"
 
 	"github.com/maruel/subcommands"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/luci/common/errors"
@@ -38,7 +38,17 @@ func CmdSpawnTasks(authFlags base.AuthFlags) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "spawn-tasks -S <server> -json-input <path>",
 		ShortDesc: "spawns a set of Swarming tasks defined in a JSON file",
-		LongDesc:  "Spawns a set of Swarming tasks defined in a JSON file.",
+		LongDesc: `Spawns a set of Swarming tasks defined in a JSON file.
+
+Behaviour differs depending on the output of -show-task-errors flag:
+  * If -show-task-errors is set then the json output will look like "{ "tasksOrErrors": [object|string] }"
+  		The ith entry in the "tasksOrErrors" list will correspond to the outcome of triggering that task with the swarming API.
+  		It will either be a string representing the error which occurred, or an object with the response from the swarmingv2 API.
+		If any of the tasks failed to be created there will be a non-zero exit code.
+  * If -show-task-errors is set to false, then the json output will appear as " { "tasks": [object] }".
+		"tasks" will only contain the tasks which were created and not in order with inputted requests from "json-input"
+		If any of the tasks failed to be created there will be a non-zero exit code.
+`,
 		CommandRun: func() subcommands.CommandRun {
 			return base.NewCommandRun(authFlags, &spawnTasksImpl{}, base.Features{
 				MinArgs:         0,
@@ -56,6 +66,7 @@ func CmdSpawnTasks(authFlags base.AuthFlags) *subcommands.Command {
 type spawnTasksImpl struct {
 	jsonInput        string
 	cancelExtraTasks bool
+	showTaskErrors   bool
 
 	requests []*swarmingv2.NewTaskRequest
 }
@@ -64,6 +75,7 @@ func (cmd *spawnTasksImpl) RegisterFlags(fs *flag.FlagSet) {
 	fs.StringVar(&cmd.jsonInput, "json-input", "", "(required) Read Swarming task requests from this file.")
 	// TODO(https://crbug.com/997221): Remove this option.
 	fs.BoolVar(&cmd.cancelExtraTasks, "cancel-extra-tasks", false, "Legacy option that does absolutely nothing.")
+	fs.BoolVar(&cmd.showTaskErrors, "show-task-errors", false, "Set to true if spawntask errors should be displayed")
 }
 
 func (cmd *spawnTasksImpl) ParseInputs(args []string, env subcommands.Env) error {
@@ -83,7 +95,22 @@ func (cmd *spawnTasksImpl) ParseInputs(args []string, env subcommands.Env) error
 
 func (cmd *spawnTasksImpl) Execute(ctx context.Context, svc swarming.Client, extra base.Extra) (any, error) {
 	results, merr := createNewTasks(ctx, svc, cmd.requests)
-	return &clipb.SpawnTasksOutput{Tasks: results}, merr
+	out := &clipb.SpawnTasksOutput{}
+	if cmd.showTaskErrors {
+		out.TasksOrErrors = results
+		// See behaviour of -show-task-errors flag.
+		// Callers expect there to be errors and will handle them separately
+		return out, nil
+	} else {
+		onlyResults := make([]*swarmingv2.TaskRequestMetadataResponse, 0, len(cmd.requests))
+		for _, task := range results {
+			if task.Error == nil {
+				onlyResults = append(onlyResults, task.Response)
+			}
+		}
+		out.Tasks = onlyResults
+		return out, merr
+	}
 }
 
 func processTasksStream(tasks io.Reader, env subcommands.Env) ([]*swarmingv2.NewTaskRequest, error) {
@@ -108,20 +135,25 @@ func processTasksStream(tasks io.Reader, env subcommands.Env) ([]*swarmingv2.New
 	return requests.Requests, nil
 }
 
-func createNewTasks(ctx context.Context, service swarming.Client, requests []*swarmingv2.NewTaskRequest) ([]*swarmingv2.TaskRequestMetadataResponse, error) {
-	var mu sync.Mutex
-	results := make([]*swarmingv2.TaskRequestMetadataResponse, 0, len(requests))
+func createNewTasks(ctx context.Context, service swarming.Client, requests []*swarmingv2.NewTaskRequest) ([]*clipb.SpawnTaskErrorOrResponse, error) {
+	results := make([]*clipb.SpawnTaskErrorOrResponse, len(requests))
 	err := parallel.WorkPool(8, func(gen chan<- func() error) {
-		for _, request := range requests {
+		for i, request := range requests {
+			idx := i
 			request := request
 			gen <- func() error {
 				result, err := service.NewTask(ctx, request)
 				if err != nil {
+					errStatus, _ := status.FromError(err)
+					statuspb := status.New(errStatus.Code(), errStatus.Message())
+					results[idx] = &clipb.SpawnTaskErrorOrResponse{
+						Error: statuspb.Proto(),
+					}
 					return err
 				}
-				mu.Lock()
-				defer mu.Unlock()
-				results = append(results, result)
+				results[idx] = &clipb.SpawnTaskErrorOrResponse{
+					Response: result,
+				}
 				return nil
 			}
 		}
