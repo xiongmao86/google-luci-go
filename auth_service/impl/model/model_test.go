@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/api/taskspb"
 	"go.chromium.org/luci/auth_service/impl/info"
+	"go.chromium.org/luci/auth_service/internal/permissions"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -1599,6 +1600,115 @@ func TestAuthRealmsConfig(t *testing.T) {
 
 			So(UpdateAuthRealmsGlobals(ctx, permsCfg, false, "Go pRPC API"), ShouldBeNil)
 			So(ts.Tasks(), ShouldHaveLength, 2)
+		})
+	})
+
+	Convey("Testing CheckPermissionsChanges", t, func() {
+		adminPerm := &protocol.Permission{
+			Name:     "test.perm.admin",
+			Internal: true,
+		}
+		creationPerm := &protocol.Permission{
+			Name: "test.perm.create",
+		}
+
+		Convey("no previous AuthRealmsGlobals entity present", func() {
+			ctx, ts := getCtx()
+
+			permCfg := &configspb.PermissionsConfig{
+				Role: []*configspb.PermissionsConfig_Role{
+					{
+						Name: "role/test.role",
+						Permissions: []*protocol.Permission{
+							creationPerm,
+							adminPerm,
+						},
+					},
+				},
+			}
+			err := CheckPermissionsChanges(ctx, permCfg, false, "Updated from update-realms cron")
+			So(err, ShouldBeNil)
+			So(ts.Tasks(), ShouldHaveLength, 2)
+
+			fetched, err := GetAuthRealmsGlobals(ctx)
+			So(err, ShouldBeNil)
+			So(fetched.PermissionsList.GetPermissions(), ShouldResembleProto,
+				[]*protocol.Permission{adminPerm, creationPerm})
+		})
+
+		Convey("skip if permissions haven't changed", func() {
+			ctx, ts := getCtx()
+
+			authRealmsGlobals := testAuthRealmsGlobals(ctx)
+			authRealmsGlobals.PermissionsList = &permissions.PermissionsList{
+				Permissions: []*protocol.Permission{adminPerm, creationPerm},
+			}
+			// Populate AuthRealmsGlobals.Permissions similar (but not exactly)
+			// to how the Python version of Auth Service would.
+			encodedAdminPerm, _ := proto.Marshal(adminPerm)
+			encodedCreatePerm, _ := proto.Marshal(creationPerm)
+			authRealmsGlobals.Permissions = []string{
+				string(encodedAdminPerm),
+				string(encodedCreatePerm),
+			}
+			So(datastore.Put(ctx, authRealmsGlobals), ShouldBeNil)
+
+			permCfg := &configspb.PermissionsConfig{
+				Role: []*configspb.PermissionsConfig_Role{
+					{
+						Name: "role/test.role",
+						Permissions: []*protocol.Permission{
+							creationPerm,
+							adminPerm,
+						},
+					},
+				},
+			}
+			err := CheckPermissionsChanges(ctx, permCfg, false, "Updated from update-realms cron")
+			So(err, ShouldBeNil)
+			So(ts.Tasks(), ShouldHaveLength, 0)
+
+			fetched, err := GetAuthRealmsGlobals(ctx)
+			So(err, ShouldBeNil)
+			So(fetched.PermissionsList.GetPermissions(), ShouldResembleProto,
+				[]*protocol.Permission{adminPerm, creationPerm})
+		})
+
+		Convey("update AuthRealmsGlobals when permissions have changed", func() {
+			ctx, ts := getCtx()
+
+			authRealmsGlobals := testAuthRealmsGlobals(ctx)
+			authRealmsGlobals.PermissionsList = &permissions.PermissionsList{
+				Permissions: []*protocol.Permission{adminPerm, creationPerm},
+			}
+			// Populate AuthRealmsGlobals.Permissions similar (but not exactly)
+			// to how the Python version of Auth Service would. This
+			// simulates the Python version's permissions.py matching
+			// permission.cfg.
+			encodedCreatePerm, _ := proto.Marshal(creationPerm)
+			authRealmsGlobals.Permissions = []string{
+				string(encodedCreatePerm),
+			}
+			So(datastore.Put(ctx, authRealmsGlobals), ShouldBeNil)
+
+			permCfg := &configspb.PermissionsConfig{
+				Role: []*configspb.PermissionsConfig_Role{
+					{
+						Name: "role/test.creator",
+						Permissions: []*protocol.Permission{
+							creationPerm,
+						},
+					},
+				},
+			}
+			err := CheckPermissionsChanges(ctx, permCfg, false, "Updated from update-realms cron")
+			So(err, ShouldBeNil)
+			So(ts.Tasks(), ShouldHaveLength, 2)
+
+			fetched, err := GetAuthRealmsGlobals(ctx)
+			So(err, ShouldBeNil)
+			So(fetched.PermissionsList.GetPermissions(), ShouldResembleProto,
+				[]*protocol.Permission{creationPerm})
 		})
 	})
 }
