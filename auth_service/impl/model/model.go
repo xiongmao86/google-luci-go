@@ -1425,6 +1425,74 @@ func UpdateAuthRealmsGlobals(ctx context.Context, permcfg *configspb.Permissions
 	})
 }
 
+// stalePermissions is a helper to determine whether AuthRealmsGlobals
+// needs to be updated due to its PermissionsList data.
+//
+// Returns true if an update is necessary, and false otherwise.
+func stalePermissions(ctx context.Context, permsCfg *configspb.PermissionsConfig, stored *AuthRealmsGlobals) bool {
+	if stored == nil || stored.PermissionsList == nil {
+		// There is nothing stored; it should be updated.
+		return true
+	}
+	storedPermsList := stored.PermissionsList.GetPermissions()
+
+	// Get the permissions from the config, using the stored permissions
+	// as a size hint for initial allocation.
+	storedCount := len(storedPermsList)
+	cfgPermsNames := make(stringset.Set, storedCount)
+	cfgPermsMap := make(map[string]*protocol.Permission, storedCount)
+	for _, r := range permsCfg.GetRole() {
+		for _, p := range r.GetPermissions() {
+			name := p.GetName()
+			cfgPermsNames.Add(name)
+			cfgPermsMap[name] = p
+		}
+	}
+
+	if len(cfgPermsNames) != storedCount {
+		// Mismatching number of permissions; an update is necessary.
+		return true
+	}
+
+	for i, name := range cfgPermsNames.ToSortedSlice() {
+		if !proto.Equal(storedPermsList[i], cfgPermsMap[name]) {
+			// The stored permission at index i does not match the
+			// permission in the config. This means:
+			//   * the permission was updated in the config; or
+			//   * AuthRealmsGlobals.PermissionsList is not in
+			//     alphabetical order as expected; or
+			//   * both.
+			// An update is necessary.
+			return true
+		}
+	}
+
+	// The permissions are exactly the same, and in alphabetical order.
+	return false
+}
+
+// CheckPermissionsChanges checks whether the stored AuthRealmsGlobals
+// has an outdated list of permissions compared to the given config, and
+// only updates the AuthRealmsGlobals entity if necessary.
+//
+// Returns an annotated error if there was an issue getting the
+// AuthRealmsGlobals entity, or the error from updating
+// AuthRealmsGlobals if one occurred.
+func CheckPermissionsChanges(ctx context.Context, permsCfg *configspb.PermissionsConfig, dryRun bool, historicalComment string) error {
+	stored, err := GetAuthRealmsGlobals(ctx)
+	if err != nil && !errors.Is(err, datastore.ErrNoSuchEntity) {
+		return errors.Annotate(err, "error while fetching AuthRealmsGlobals entity").Err()
+	}
+
+	if stalePermissions(ctx, permsCfg, stored) {
+		logging.Infof(ctx, "Updating AuthRealmsGlobals.PermissionsList with latest permissions.cfg")
+		return UpdateAuthRealmsGlobals(ctx, permsCfg, dryRun, historicalComment)
+	}
+
+	logging.Infof(ctx, "Skipping update of AuthRealmsGlobals; stored.PermissionsList matches latest permissions.cfg")
+	return nil
+}
+
 // GetAuthProjectRealms returns the AuthProjectRealms datastore entity for a given project.
 //
 // Returns datastore.ErrNoSuchEntity if the AuthProjectRealms entity is not present.
