@@ -68,6 +68,52 @@
       },
       "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f7a5ae_2feed10d",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-21T18:10:14Z",
+      "side": 1,
+      "message": "typo: since",
+      "range": {
+        "startLine": 1657,
+        "startChar": 10,
+        "endLine": 1657,
+        "endChar": 11
+      },
+      "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9550a07e_9cc4e960",
+        "filename": "auth_service/services/backend/cron.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-21T18:10:14Z",
+      "side": 1,
+      "message": "If I understand correctly, we will now have two new crons separate from the python ones that were update_config and update_realms, we will also have update-config and update-realms",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
