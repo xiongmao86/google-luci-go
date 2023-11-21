@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4d5d872_cc99b01f",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-11-21T17:52:14Z",
+      "side": 1,
+      "message": "I\u0027m also wondering if instead of this function we could do something with: https://pkg.go.dev/slices#EqualFunc\n\nWhile the example does show comparing different slices, if there is already code for comparing generic slices then just using the equal function you could do.\n\n\nreturn slices.EqualFunc(permsA, permsB, func(pa, pb *protocol.Permission) bool {return pa \u003d\u003d pb})",
+      "range": {
+        "startLine": 1349,
+        "startChar": 1,
+        "endLine": 1349,
+        "endChar": 35
+      },
+      "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4abeeb2_0588a72c",
         "filename": "auth_service/impl/model/model.go",
         "patchSetId": 3
