@@ -16,6 +16,138 @@
       "message": "ping.",
       "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b565ed1_5de54947",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-21T18:15:04Z",
+      "side": 1,
+      "message": "This seems too coupled with run quota can we use server quota concept here? i.e. policy_namespace, policy_name, policy_resource. So that it is future proof for tryjob quota.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 32
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4104c58c_6130176e",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-21T18:15:04Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\"Count of run quota rejection\",\n```",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 24
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc6ba0c_d9ff2d9c",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-21T18:15:04Z",
+      "side": 1,
+      "message": "will this field have value other than \"debit\"? I\u0027d suggest deleting it if not.",
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2eb332_e439bfce",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-21T18:15:04Z",
+      "side": 1,
+      "message": "nit: I\u0027d use UNKNOWN_ERROR instead.",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 10
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e44af6a_ea0949cb",
+        "filename": "cv/internal/run/impl/handler/start_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-21T18:15:04Z",
+      "side": 1,
+      "message": "let\u0027s define a different const value. using clid as accountid is too confusing.",
+      "range": {
+        "startLine": 139,
+        "startChar": 28,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e14415c_8a9a2e6f",
+        "filename": "cv/internal/run/impl/handler/start_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-21T18:15:04Z",
+      "side": 1,
+      "message": "can we strip out `-review.googlesource.com` if any to keep things concise?",
+      "range": {
+        "startLine": 225,
+        "startChar": 13,
+        "endLine": 225,
+        "endChar": 37
+      },
+      "revId": "055661dfcd300cfa6b028b55c4ca0e07ab327502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
