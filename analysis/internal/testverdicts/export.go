@@ -18,6 +18,7 @@ package testverdicts
 import (
 	"context"
 	"encoding/hex"
+	"net/url"
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
@@ -134,6 +135,7 @@ func prepareExportRow(tv *rdbpb.TestVariant, sourcesByID map[string]*rdbpb.Sourc
 	return &bqpb.TestVerdictRow{
 		Project:           project,
 		TestId:            tv.TestId,
+		UrlEscapedTestId:  url.PathEscape(tv.TestId),
 		Variant:           variant,
 		VariantHash:       tv.VariantHash,
 		Invocation:        inv,

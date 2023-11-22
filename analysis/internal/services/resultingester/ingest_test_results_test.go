@@ -1260,13 +1260,14 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 	}
 	expectedRows := []*bqpb.TestVerdictRow{
 		{
-			Project:       "project",
-			TestId:        "ninja://test_consistent_failure",
-			Variant:       "{}",
-			VariantHash:   "hash",
-			Invocation:    invocation,
-			PartitionTime: timestamppb.New(expectedPartitionTime),
-			Status:        pb.TestVerdictStatus_EXONERATED,
+			Project:          "project",
+			TestId:           "ninja://test_consistent_failure",
+			UrlEscapedTestId: "ninja:%2F%2Ftest_consistent_failure",
+			Variant:          "{}",
+			VariantHash:      "hash",
+			Invocation:       invocation,
+			PartitionTime:    timestamppb.New(expectedPartitionTime),
+			Status:           pb.TestVerdictStatus_EXONERATED,
 			Results: []*bqpb.TestVerdictRow_TestResult{
 				{
 					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
@@ -1324,13 +1325,14 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 			SourceRefHash: hex.EncodeToString(pbutil.SourceRefHash(sr)),
 		},
 		{
-			Project:       "project",
-			TestId:        "ninja://test_expected",
-			Variant:       "{}",
-			VariantHash:   "hash",
-			Invocation:    invocation,
-			PartitionTime: timestamppb.New(expectedPartitionTime),
-			Status:        pb.TestVerdictStatus_EXPECTED,
+			Project:          "project",
+			TestId:           "ninja://test_expected",
+			UrlEscapedTestId: "ninja:%2F%2Ftest_expected",
+			Variant:          "{}",
+			VariantHash:      "hash",
+			Invocation:       invocation,
+			PartitionTime:    timestamppb.New(expectedPartitionTime),
+			Status:           pb.TestVerdictStatus_EXPECTED,
 			Results: []*bqpb.TestVerdictRow_TestResult{
 				{
 					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
@@ -1351,13 +1353,14 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 			ChangeVerifierRun: cvRun,
 		},
 		{
-			Project:       "project",
-			TestId:        "ninja://test_from_luci_bisection",
-			Variant:       "{}",
-			VariantHash:   "hash",
-			Invocation:    invocation,
-			PartitionTime: timestamppb.New(expectedPartitionTime),
-			Status:        pb.TestVerdictStatus_UNEXPECTED,
+			Project:          "project",
+			TestId:           "ninja://test_from_luci_bisection",
+			UrlEscapedTestId: "ninja:%2F%2Ftest_from_luci_bisection",
+			Variant:          "{}",
+			VariantHash:      "hash",
+			Invocation:       invocation,
+			PartitionTime:    timestamppb.New(expectedPartitionTime),
+			Status:           pb.TestVerdictStatus_UNEXPECTED,
 			Results: []*bqpb.TestVerdictRow_TestResult{
 				{
 					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
@@ -1377,13 +1380,14 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 			ChangeVerifierRun: cvRun,
 		},
 		{
-			Project:       "project",
-			TestId:        "ninja://test_has_unexpected",
-			VariantHash:   "hash",
-			Variant:       "{}",
-			Invocation:    invocation,
-			PartitionTime: timestamppb.New(expectedPartitionTime),
-			Status:        pb.TestVerdictStatus_FLAKY,
+			Project:          "project",
+			TestId:           "ninja://test_has_unexpected",
+			UrlEscapedTestId: "ninja:%2F%2Ftest_has_unexpected",
+			VariantHash:      "hash",
+			Variant:          "{}",
+			Invocation:       invocation,
+			PartitionTime:    timestamppb.New(expectedPartitionTime),
+			Status:           pb.TestVerdictStatus_FLAKY,
 			Results: []*bqpb.TestVerdictRow_TestResult{
 				{
 					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
@@ -1413,14 +1417,15 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 			ChangeVerifierRun: cvRun,
 		},
 		{
-			Project:       "project",
-			TestId:        "ninja://test_known_flake",
-			Variant:       `{"k1":"v2"}`,
-			VariantHash:   "hash_2",
-			Invocation:    invocation,
-			PartitionTime: timestamppb.New(expectedPartitionTime),
-			Status:        pb.TestVerdictStatus_UNEXPECTED,
-			TestMetadata:  testMetadata,
+			Project:          "project",
+			TestId:           "ninja://test_known_flake",
+			UrlEscapedTestId: "ninja:%2F%2Ftest_known_flake",
+			Variant:          `{"k1":"v2"}`,
+			VariantHash:      "hash_2",
+			Invocation:       invocation,
+			PartitionTime:    timestamppb.New(expectedPartitionTime),
+			Status:           pb.TestVerdictStatus_UNEXPECTED,
+			TestMetadata:     testMetadata,
 			Results: []*bqpb.TestVerdictRow_TestResult{
 				{
 					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
@@ -1442,14 +1447,15 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 			ChangeVerifierRun: cvRun,
 		},
 		{
-			Project:       "project",
-			TestId:        "ninja://test_new_failure",
-			Variant:       `{"k1":"v1"}`,
-			VariantHash:   "hash_1",
-			Invocation:    invocation,
-			PartitionTime: timestamppb.New(expectedPartitionTime),
-			Status:        pb.TestVerdictStatus_UNEXPECTED,
-			TestMetadata:  testMetadata,
+			Project:          "project",
+			TestId:           "ninja://test_new_failure",
+			UrlEscapedTestId: "ninja:%2F%2Ftest_new_failure",
+			Variant:          `{"k1":"v1"}`,
+			VariantHash:      "hash_1",
+			Invocation:       invocation,
+			PartitionTime:    timestamppb.New(expectedPartitionTime),
+			Status:           pb.TestVerdictStatus_UNEXPECTED,
+			TestMetadata:     testMetadata,
 			Results: []*bqpb.TestVerdictRow_TestResult{
 				{
 					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
@@ -1471,13 +1477,14 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 			ChangeVerifierRun: cvRun,
 		},
 		{
-			Project:       "project",
-			TestId:        "ninja://test_new_flake",
-			Variant:       "{}",
-			VariantHash:   "hash",
-			Invocation:    invocation,
-			PartitionTime: timestamppb.New(expectedPartitionTime),
-			Status:        pb.TestVerdictStatus_FLAKY,
+			Project:          "project",
+			TestId:           "ninja://test_new_flake",
+			UrlEscapedTestId: "ninja:%2F%2Ftest_new_flake",
+			Variant:          "{}",
+			VariantHash:      "hash",
+			Invocation:       invocation,
+			PartitionTime:    timestamppb.New(expectedPartitionTime),
+			Status:           pb.TestVerdictStatus_FLAKY,
 			Results: []*bqpb.TestVerdictRow_TestResult{
 				{
 					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
@@ -1520,13 +1527,14 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 			ChangeVerifierRun: cvRun,
 		},
 		{
-			Project:       "project",
-			TestId:        "ninja://test_no_new_results",
-			Variant:       "{}",
-			VariantHash:   "hash",
-			Invocation:    invocation,
-			PartitionTime: timestamppb.New(expectedPartitionTime),
-			Status:        pb.TestVerdictStatus_UNEXPECTED,
+			Project:          "project",
+			TestId:           "ninja://test_no_new_results",
+			UrlEscapedTestId: "ninja:%2F%2Ftest_no_new_results",
+			Variant:          "{}",
+			VariantHash:      "hash",
+			Invocation:       invocation,
+			PartitionTime:    timestamppb.New(expectedPartitionTime),
+			Status:           pb.TestVerdictStatus_UNEXPECTED,
 			Results: []*bqpb.TestVerdictRow_TestResult{
 				{
 					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
@@ -1547,13 +1555,14 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 			ChangeVerifierRun: cvRun,
 		},
 		{
-			Project:       "project",
-			TestId:        "ninja://test_skip",
-			Variant:       "{}",
-			VariantHash:   "hash",
-			Invocation:    invocation,
-			PartitionTime: timestamppb.New(expectedPartitionTime),
-			Status:        pb.TestVerdictStatus_UNEXPECTEDLY_SKIPPED,
+			Project:          "project",
+			TestId:           "ninja://test_skip",
+			UrlEscapedTestId: "ninja:%2F%2Ftest_skip",
+			Variant:          "{}",
+			VariantHash:      "hash",
+			Invocation:       invocation,
+			PartitionTime:    timestamppb.New(expectedPartitionTime),
+			Status:           pb.TestVerdictStatus_UNEXPECTEDLY_SKIPPED,
 			Results: []*bqpb.TestVerdictRow_TestResult{
 				{
 					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
@@ -1573,13 +1582,14 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 			ChangeVerifierRun: cvRun,
 		},
 		{
-			Project:       "project",
-			TestId:        "ninja://test_unexpected_pass",
-			Variant:       "{}",
-			VariantHash:   "hash",
-			Invocation:    invocation,
-			PartitionTime: timestamppb.New(expectedPartitionTime),
-			Status:        pb.TestVerdictStatus_UNEXPECTED,
+			Project:          "project",
+			TestId:           "ninja://test_unexpected_pass",
+			UrlEscapedTestId: "ninja:%2F%2Ftest_unexpected_pass",
+			Variant:          "{}",
+			VariantHash:      "hash",
+			Invocation:       invocation,
+			PartitionTime:    timestamppb.New(expectedPartitionTime),
+			Status:           pb.TestVerdictStatus_UNEXPECTED,
 			Results: []*bqpb.TestVerdictRow_TestResult{
 				{
 					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
