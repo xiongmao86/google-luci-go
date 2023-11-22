@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c40c8d6_716eb2c2",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-22T07:43:48Z",
+      "side": 1,
+      "message": "Currently the selection of the result is implemented in the hook, but the selection of the cluster is implemented in the component.\n\nI think it might be better to keep both in the hook. i.e. `useSelectedResultCluster` instead of `useClustersByResultId`.\n\n`useClustersByResultId` can only take the result ID of the results in the parent component. If we pass in a result we get from another query, judging from the name of the hook, I would expect the hook to return the cluster for that result. But that\u0027s not true.\n\nOn the other hand, `useSelectedResultCluster` is very clear.\n\nAnyway, it\u0027s not a big deal. Feel free to keep it as is.",
+      "parentUuid": "227b72d6_6e5eadb8",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77664b64_c97778b8",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
         "patchSetId": 2
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "for the similar failures no, as these are based on reason clusters for the failure reason",
       "parentUuid": "77664b64_c97778b8",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6137ae2_7fa70b9c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-22T07:43:48Z",
+      "side": 1,
+      "message": "makes sense. Do we plan to show name or rule-based cluster in other places?",
+      "parentUuid": "9493b776_65d4eb7d",
       "range": {
         "startLine": 50,
         "startChar": 8,
@@ -296,6 +344,30 @@
       "side": 1,
       "message": "We currently only have the error boundary, do we have an alert or a toast component?",
       "parentUuid": "136b6411_c3cc8876",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd3546e_0f890b73",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-22T07:43:48Z",
+      "side": 1,
+      "message": "We don\u0027t have one yet. But I think displaying the error in this component is better than showing it in a toast given that is error is not a result from a one-time user action but from the page itself.\n\nI think we can throw the error on here if the error is not a `GrpcError` (or at least not an `Error`). It should be perfectly fine to throw errors caused by coding mistakes within our own app. Otherwise, we would\u0027ve needed to try catch every property access and every function call given that they all have a chance to throw.\n\nIf a particular component is really error prone and should be isolated from other components, then we add an another layer to error boundary.",
+      "parentUuid": "f525f089_fa1b34d0",
       "range": {
         "startLine": 62,
         "startChar": 6,
