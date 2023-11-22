@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0547edf3_6526798b",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-22T03:53:37Z",
+      "side": 1,
+      "message": "I wonder if we should instead stick whole test result name in the TestResult message (line 120)?\n\nLike the ResultDB does here:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/bq/test_result_row.proto;l\u003d52?q\u003dTestResultRow\u0026type\u003dcs\n\nThen as the user you don\u0027t have to understand the structure of the name, you just join on it. (Force folks to concatenate strings in SQL to to join things feels a bit ugly and may not perform well...)\n\nStorage wise it is slightly denormalised, but the ratio of verdicts to results is only 1.1x, and given BigQuery stores data column wise and the data is clustered by test_id, it will probably compress well: only the invocation ID and result ID in the name will be changing.\n\nWhat do you think?",
+      "revId": "d078cc58132ecc6e0c18cd1f4f6227421efc1088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
