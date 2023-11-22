@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698369f2_ccc5cca0",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/placeholder_context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-22T05:55:29Z",
+      "side": 1,
+      "message": "moved to testing_tools folder, local one.",
+      "parentUuid": "3dd1797a_9ca12ac5",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa18c488_6c539422",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c85b5b_06eccbf5",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/placeholder_context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-22T05:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa18c488_6c539422",
+      "range": {
+        "startLine": 27,
+        "startChar": 36,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41a31f6_4119107f",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-20T04:32:05Z",
       "side": 1,
       "message": "I just noticed that we have the project stored both in the verdict page context as well as in the page meta context. Is this intentional? Why do we need to store it in 2 places?",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee324a4d_310123d8",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-22T05:55:29Z",
+      "side": 1,
+      "message": "we probably don\u0027t, I will remove it.",
+      "parentUuid": "b41a31f6_4119107f",
       "range": {
         "startLine": 33,
         "startChar": 9,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "227b72d6_6e5eadb8",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-22T05:55:29Z",
+      "side": 1,
+      "message": "why would you only be able to select the result for the current selected result?",
+      "parentUuid": "a3332c16_1419cf2c",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77664b64_c97778b8",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
         "patchSetId": 2
@@ -106,6 +202,30 @@
       "writtenOn": "2023-11-20T04:32:05Z",
       "side": 1,
       "message": "Q: do we not care about the name or rule-based cluster?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9493b776_65d4eb7d",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-22T05:55:29Z",
+      "side": 1,
+      "message": "for the similar failures no, as these are based on reason clusters for the failure reason",
+      "parentUuid": "77664b64_c97778b8",
       "range": {
         "startLine": 50,
         "startChar": 8,
@@ -164,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f525f089_fa1b34d0",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-22T05:55:29Z",
+      "side": 1,
+      "message": "We currently only have the error boundary, do we have an alert or a toast component?",
+      "parentUuid": "136b6411_c3cc8876",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c82aba3a_a67259bf",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
         "patchSetId": 2
@@ -175,6 +319,30 @@
       "writtenOn": "2023-11-20T04:32:05Z",
       "side": 1,
       "message": "does `as const` work here?",
+      "range": {
+        "startLine": 73,
+        "startChar": 61,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e685947_d7193e4f",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-22T05:55:29Z",
+      "side": 1,
+      "message": "apparently not, but I will make it a readonly map.",
+      "parentUuid": "c82aba3a_a67259bf",
       "range": {
         "startLine": 73,
         "startChar": 61,
