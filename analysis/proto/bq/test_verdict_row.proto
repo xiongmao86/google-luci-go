@@ -38,7 +38,7 @@ option go_package = "go.chromium.org/luci/analysis/proto/bq;bqpb";
 //   retain data for 540 days.
 // - Cluster by project, test_id.
 //
-// NextId: 17
+// NextId: 18
 message TestVerdictRow {
   // The LUCI Project. E.g. "chromium".
   string project = 1;
@@ -46,6 +46,10 @@ message TestVerdictRow {
   // Is a unique identifier of the test in a LUCI project.
   // Refer to TestResult.test_id for details.
   string test_id = 2;
+
+  // A URL escaped test_id. It's used for constructing the test name:
+  // "invocations/{INVOCATION_ID}/tests/{URL_ESCAPED_TEST_ID}/results/{RESULT_ID}"
+  string url_escaped_test_id = 17;
 
   // Describes one specific way of running the test,
   // e.g. a specific bucket, builder and a test suite.

@@ -18,6 +18,10 @@ package testverdicts
 import (
 	"context"
 	"encoding/hex"
+	"net/url"
+
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
@@ -30,8 +34,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
-	"google.golang.org/protobuf/encoding/protojson"
-	"google.golang.org/protobuf/types/known/structpb"
 )
 
 // InsertClient defines an interface for inserting rows into BigQuery.
@@ -134,6 +136,7 @@ func prepareExportRow(tv *rdbpb.TestVariant, sourcesByID map[string]*rdbpb.Sourc
 	return &bqpb.TestVerdictRow{
 		Project:           project,
 		TestId:            tv.TestId,
+		UrlEscapedTestId:  url.PathEscape(tv.TestId),
 		Variant:           variant,
 		VariantHash:       tv.VariantHash,
 		Invocation:        inv,
