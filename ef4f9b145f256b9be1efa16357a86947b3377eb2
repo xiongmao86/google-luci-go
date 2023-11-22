@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e6f3a4_a8a33ea5",
+        "filename": "bisection/bqexporter/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-22T01:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec87b67e_c3d627a7",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88ea1e77_356b1a8f",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-20T04:00:19Z",
       "side": 1,
       "message": "to export test analyses to BigQuery",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efd4e43_76add78d",
+        "filename": "bisection/bqexporter/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-22T01:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ea1e77_356b1a8f",
       "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5e97c1_e7c151dd",
+        "filename": "bisection/bqexporter/schema.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-22T01:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea99609a_85d95aae",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a48564_3ccc139d",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-11-20T04:00:19Z",
       "side": 1,
       "message": "Is there a reason for clustering by `project` and `status`? I think we probably don\u0027t need any clustering given the amount of data in each partition will be small.",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f22d669_35ba5122",
+        "filename": "bisection/bqexporter/schema.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-22T01:24:25Z",
+      "side": 1,
+      "message": "No, I think with the size of the table, we can live without them. We can add the back if needed.",
+      "parentUuid": "13a48564_3ccc139d",
       "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d3931b_7ee4fe71",
+        "filename": "bisection/bqexporter/schema.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-22T01:24:25Z",
+      "side": 1,
+      "message": "I actually ran the test and added the descriptors based on the test failure until the test passed. Given the test passed and the table got successfully created, I don\u0027t think the other descriptors are needed (although I don\u0027t know why some of them can be inferred from the parent message and some cannot).",
+      "parentUuid": "8a7a93f1_2daea9e9",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2057693d_1231b2e4",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-11-20T04:00:19Z",
       "side": 1,
       "message": "Can you rename this file to `client.go`? The only function inside this file is to create the bq client.",
+      "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2802d5b8_4a409878",
+        "filename": "bisection/util/bqutil/insert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-22T01:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2057693d_1231b2e4",
       "revId": "ef4f9b145f256b9be1efa16357a86947b3377eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
