@@ -20,6 +20,7 @@ import Grid from '@mui/material/Grid';
 import Link from '@mui/material/Link';
 import { Fragment, useState } from 'react';
 
+import { useProject } from '@/common/components/page_meta/page_meta_provider';
 import { getSortedTestVariantDef } from '@/common/services/resultdb';
 import {
   generateTestHistoryURLSearchParams,
@@ -27,7 +28,7 @@ import {
   getTestHistoryURLWithSearchParam,
 } from '@/common/tools/url_utils';
 
-import { useProject, useTestVerdict } from '../context';
+import { useTestVerdict } from '../context';
 
 export function VerdictInfo() {
   const verdict = useTestVerdict();
@@ -48,16 +49,19 @@ export function VerdictInfo() {
         ))}
       </Typography>
       <Divider orientation="vertical" flexItem />
-      <Link
-        target="blank"
-        href={getTestHistoryURLWithSearchParam(
-          project,
-          verdict,
-          generateTestHistoryURLSearchParams(verdict),
-        )}
-      >
-        History
-      </Link>
+      {project && (
+        <Link
+          target="blank"
+          href={getTestHistoryURLWithSearchParam(
+            project,
+            verdict,
+            generateTestHistoryURLSearchParams(verdict),
+          )}
+        >
+          History
+        </Link>
+      )}
+
       {verdict.testMetadata?.location && (
         <>
           <Divider orientation="vertical" flexItem />
