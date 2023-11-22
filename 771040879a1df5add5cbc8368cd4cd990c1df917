@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393cf67b_d09c54ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-22T02:37:25Z",
+      "side": 1,
+      "message": "I had to regenerate protos for merge conflict and it needs approval again, please take a look",
+      "revId": "771040879a1df5add5cbc8368cd4cd990c1df917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
