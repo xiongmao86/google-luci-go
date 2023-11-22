@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb00fb35_d4f16325",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-22T00:30:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f07d2c0a_5af24ba4",
+      "range": {
+        "startLine": 1344,
+        "startChar": 5,
+        "endLine": 1344,
+        "endChar": 15
+      },
+      "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4d5d872_cc99b01f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-21T17:52:14Z",
       "side": 1,
       "message": "I\u0027m also wondering if instead of this function we could do something with: https://pkg.go.dev/slices#EqualFunc\n\nWhile the example does show comparing different slices, if there is already code for comparing generic slices then just using the equal function you could do.\n\n\nreturn slices.EqualFunc(permsA, permsB, func(pa, pb *protocol.Permission) bool {return pa \u003d\u003d pb})",
+      "range": {
+        "startLine": 1349,
+        "startChar": 1,
+        "endLine": 1349,
+        "endChar": 35
+      },
+      "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3bf1c1b_1bf3a818",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-22T00:30:27Z",
+      "side": 1,
+      "message": "Thanks! Much nicer.\n\nI thought about removing the `permsEqual` function entirely and just using `slices.EqualFunc` in `UpdateAuthRealmsGlobals`, but I prefer having the comparison function separated with its own docstring.",
+      "parentUuid": "d4d5d872_cc99b01f",
       "range": {
         "startLine": 1349,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23326ae1_dfd77aba",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-22T00:30:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4abeeb2_0588a72c",
+      "range": {
+        "startLine": 1439,
+        "startChar": 23,
+        "endLine": 1439,
+        "endChar": 31
+      },
+      "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f7a5ae_2feed10d",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a37f05_ebd7fd4a",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-22T00:30:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5f7a5ae_2feed10d",
+      "range": {
+        "startLine": 1657,
+        "startChar": 10,
+        "endLine": 1657,
+        "endChar": 11
+      },
+      "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9550a07e_9cc4e960",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-11-21T18:10:14Z",
       "side": 1,
       "message": "If I understand correctly, we will now have two new crons separate from the python ones that were update_config and update_realms, we will also have update-config and update-realms",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "5f3a6a84ba5cf11931a7e7e48705a176cc95b338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19d3fe3_a2e20ad8",
+        "filename": "auth_service/services/backend/cron.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-22T00:30:27Z",
+      "side": 1,
+      "message": "Yep. I think it\u0027d be easier to differentiate the Python and Go cron tasks this way, and we also won\u0027t have to rename them when we go to turn down the Python version.",
+      "parentUuid": "9550a07e_9cc4e960",
       "range": {
         "startLine": 7,
         "startChar": 28,
