@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a53589_432c5414",
+        "filename": "resultdb/internal/testresults/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-22T02:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ad0ce7f_ede76898",
+      "range": {
+        "startLine": 126,
+        "startChar": 27,
+        "endLine": 126,
+        "endChar": 64
+      },
+      "revId": "420ab5379df2e72613e27df97e3a11791921b87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "231493b9_555b0e90",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-11-21T01:12:43Z",
       "side": 1,
       "message": "why do we need this?\nDoes `reason !\u003d pb.SkipReason_SKIP_REASON_UNSPECIFIED` work?",
+      "range": {
+        "startLine": 341,
+        "startChar": 14,
+        "endLine": 341,
+        "endChar": 28
+      },
+      "revId": "420ab5379df2e72613e27df97e3a11791921b87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab3fe6b_c2b43828",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-22T02:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "231493b9_555b0e90",
       "range": {
         "startLine": 341,
         "startChar": 14,
@@ -106,6 +154,30 @@
       "writtenOn": "2023-11-21T01:12:43Z",
       "side": 1,
       "message": "Q: what is considered a metadata field? What\u0027s the purpose of this? Is this for users with limited read access?",
+      "range": {
+        "startLine": 149,
+        "startChar": 70,
+        "endLine": 149,
+        "endChar": 78
+      },
+      "revId": "420ab5379df2e72613e27df97e3a11791921b87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0334c108_3d7f4dc2",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-22T02:36:27Z",
+      "side": 1,
+      "message": "The purpose is supporting the LimitedRead permission.  This is used for ChromeOS partner access to certain builds.",
+      "parentUuid": "a5cf3cad_2796949b",
       "range": {
         "startLine": 149,
         "startChar": 70,
