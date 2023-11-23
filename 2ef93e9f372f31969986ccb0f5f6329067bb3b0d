@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9e5092_9dbaf6b0",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-23T06:22:47Z",
+      "side": 1,
+      "message": "Do you need to mention max 1 result per CL and no robot CLs?",
+      "revId": "2ef93e9f372f31969986ccb0f5f6329067bb3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fb7ffb_2c7bca93",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-23T06:22:47Z",
+      "side": 1,
+      "message": "is this also symmetrical, or only in one direction?",
+      "range": {
+        "startLine": 750,
+        "startChar": 32,
+        "endLine": 750,
+        "endChar": 44
+      },
+      "revId": "2ef93e9f372f31969986ccb0f5f6329067bb3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d4a185_903d48d3",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-23T06:22:47Z",
+      "side": 1,
+      "message": "1% (0.01)",
+      "range": {
+        "startLine": 780,
+        "startChar": 7,
+        "endLine": 780,
+        "endChar": 12
+      },
+      "revId": "2ef93e9f372f31969986ccb0f5f6329067bb3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
