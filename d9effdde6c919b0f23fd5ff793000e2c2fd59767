@@ -175,6 +175,24 @@
       "message": "Maybe add a test for this conversion, see the other ones we have. The test should break if ResultDB adds another value that we haven\u0027t mapped here.",
       "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e42244_aeeaf4c0",
+        "filename": "analysis/pbutil/resultdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T23:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7785aee_cd216250",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
