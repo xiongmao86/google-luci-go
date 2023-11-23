@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750f9a0e_0e519ede",
+        "filename": "bisection/bqexporter/bqexporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-23T04:41:08Z",
+      "side": 1,
+      "message": "remove this?",
+      "revId": "40e64ae19265d8dc1805b02c648a4ae9a41c35c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
