@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1175f6a4_918368c7",
+        "filename": "milo/ui/src/generic_libs/tools/prpc_client/prpc_client.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-23T06:24:55Z",
+      "side": 1,
+      "message": "given that we will not use the pRPC client, and given that it was last updated 4 years ago, can you please just copy the things we need from it to our code and remove the dependency?",
+      "revId": "bf87f3ed7fd4fdb13d74eb3d28ee91aa5456b462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
