@@ -33,6 +33,7 @@ def _cq_tryjob_verifier(
         experiment_percentage = None,
         location_filters = None,
         owner_whitelist = None,
+        check_all_revision_kinds = None,
         equivalent_builder = None,
         equivalent_builder_percentage = None,
         equivalent_builder_whitelist = None,
@@ -184,8 +185,9 @@ def _cq_tryjob_verifier(
 
     However, the following restrictions apply until CV takes on Tricium:
 
-    * Most CQ features are not supported except for `location_filters` and
-      `owner_whitelist`. If provided, they must meet the following conditions:
+    * Most CQ features are not supported except for `location_filters`,
+      `owner_whitelist` and `check_all_revision_kinds` If provided, they must
+      meet the following conditions:
         * `location_filters` must specify either both host_regexp and
           project_regexp or neither. For path_regexp, it must match file
           extension only (e.g. `.+\\.py`) or everything. Note that, the exact
@@ -282,6 +284,9 @@ def _cq_tryjob_verifier(
       owner_whitelist: a list of groups with accounts of CL owners to enable
         this builder for. If set, only CLs owned by someone from any one of
         these groups will be verified by this builder.
+      check_all_revision_kinds: if True, the verifier will run on all the
+        revision kinds. Otherwise the verifier will only run on revisions of
+        type rework. Only applicable for [Tricium] verifiers.
       equivalent_builder: an optional alternative builder for the CQ to choose
         instead. If provided, the CQ will choose only one of the equivalent
         builders as required based purely on the given CL and CL's owner and
@@ -385,6 +390,7 @@ def _cq_tryjob_verifier(
         "location_filters": location_filters,
         "owner_whitelist": owner_whitelist,
         "mode_allowlist": mode_allowlist,
+        "check_all_revision_kinds": validate.bool("check_all_revision_kinds", check_all_revision_kinds, required = False),
     })
     if cq_group:
         graph.add_edge(parent = keys.cq_group(cq_group), child = key)

@@ -1629,6 +1629,7 @@ def _tricium_config(verifiers, cq_group, project):
                 git_url = "https://%s.googlesource.com/%s" % (host, proj),
             ),
             whitelisted_group = whitelisted_group,
+            check_all_revision_kinds = verifier.props.check_all_revision_kinds,
         )
         for host, proj in watching_gerrit_projects
     ]
