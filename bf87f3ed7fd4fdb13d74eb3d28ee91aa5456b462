@@ -16,6 +16,24 @@
       "message": "given that we will not use the pRPC client, and given that it was last updated 4 years ago, can you please just copy the things we need from it to our code and remove the dependency?",
       "revId": "bf87f3ed7fd4fdb13d74eb3d28ee91aa5456b462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f978acb_d2789af5",
+        "filename": "milo/ui/src/generic_libs/tools/prpc_client/prpc_client.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T06:29:22Z",
+      "side": 1,
+      "message": "No yet. I added some comment above. We cannot migration everything in one go.\nFor now, we still want to ensure all the error classes are the same. So we the same code handling errors from the json client can be used to handle the errors from the binary client. (i.e. `instanceof GrpcError` should still work regardless which client throw the error)",
+      "parentUuid": "1175f6a4_918368c7",
+      "revId": "bf87f3ed7fd4fdb13d74eb3d28ee91aa5456b462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
