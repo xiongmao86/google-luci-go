@@ -52,6 +52,23 @@
       "parentUuid": "605a4f09_df3f195d",
       "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1554cca_54eeffd7",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-11-23T06:39:43Z",
+      "side": 1,
+      "message": "Should you only write a value if the status is \"SKIP\"?",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
