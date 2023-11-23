@@ -16,6 +16,24 @@
       "message": "nit: I gather this type of comparison produces nicer output, but I believe it is no longer testing the same as before.\n\nNow, if all entries in testRealms are the exactly same, so long as there is the same number of them as in expectedTestRealms, the test will pass. Previously we required them to match 1:1.",
       "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605a4f09_df3f195d",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T06:04:43Z",
+      "side": 1,
+      "message": "\u003e Now, if all entries in testRealms are the exactly same, so long as there is the same number of them as in expectedTestRealms, the test will pass. Previously we required them to match 1:1.\n\nThat\u0027s true. I will update the test to account for that.\n\n\u003e I gather this type of comparison produces nicer output\n\nIt\u0027s not really about nicer output. `testresults.ReadTestRealms` doesn\u0027t give me a stable order of entries when I run the test. So I used a map to relax the constraints on the order of the items.",
+      "parentUuid": "70d054af_e2c37d0d",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
