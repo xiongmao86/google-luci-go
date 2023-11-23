@@ -68,6 +68,30 @@
       },
       "revId": "4fac769a0080b0eeed106cbd03f775dcd60540e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "480127a1_de9934b1",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/verdict_info/verdit_info.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-23T23:29:53Z",
+      "side": 1,
+      "message": "Well there is really no standard for it, but I like this one as it makes very easy to read the logs, we can use any other method that distinguishes between components and other tests..",
+      "parentUuid": "c55c354f_0c8f5bbc",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "4fac769a0080b0eeed106cbd03f775dcd60540e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
