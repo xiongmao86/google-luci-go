@@ -86,6 +86,41 @@
       "message": "Should you only write a value if the status is \"SKIP\"?",
       "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6ea479_82fa8063",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-23T22:54:19Z",
+      "side": 1,
+      "message": "To do this I think we\u0027d have to make the proto field a string or optional (?).",
+      "parentUuid": "c1554cca_54eeffd7",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7785aee_cd216250",
+        "filename": "analysis/pbutil/resultdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-23T22:54:19Z",
+      "side": 1,
+      "message": "Maybe add a test for this conversion, see the other ones we have. The test should break if ResultDB adds another value that we haven\u0027t mapped here.",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
