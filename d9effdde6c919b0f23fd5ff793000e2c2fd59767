@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6ec2cd_f3886e02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T22:54:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b888767_2c1c43bd",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d054af_e2c37d0d",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9fe4dc_5453ae74",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T22:54:50Z",
+      "side": 1,
+      "message": "SG",
+      "parentUuid": "b82f0d80_bb8370b9",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1554cca_54eeffd7",
@@ -101,6 +137,24 @@
       "writtenOn": "2023-11-23T22:54:19Z",
       "side": 1,
       "message": "To do this I think we\u0027d have to make the proto field a string or optional (?).",
+      "parentUuid": "c1554cca_54eeffd7",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e818b2_7a29ffaa",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T22:54:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the enforcement of this rule fall onto ResultDB?\n\nI still plan to apply a status filter in the attribution query just in case the upstream failed to maintain this invariant.",
       "parentUuid": "c1554cca_54eeffd7",
       "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
