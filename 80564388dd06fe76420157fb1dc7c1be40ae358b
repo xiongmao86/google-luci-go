@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09fc2ba4_bb423998",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-23T05:07:38Z",
+      "side": 1,
+      "message": "Well from the structure it should be clear that the context and hooks only work within this component, this is similar to all other components which expect to exist in a certain module.\nIn fact, unless the component/tool/context is in `common`, then it should mean that it cannot be used elsewhere as it holds expectations to be in this module.",
+      "parentUuid": "3c40c8d6_716eb2c2",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77664b64_c97778b8",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
         "patchSetId": 2
@@ -284,6 +308,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d980ddc6_910b9726",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-23T05:07:38Z",
+      "side": 1,
+      "message": "I was thinking we may show the name clusters in the overall test information section, I am not sure if rule-based clusters are planned but we definitely should be displaying somewhere.",
+      "parentUuid": "b6137ae2_7fa70b9c",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40e8ab77_57d5e76b",
@@ -297,6 +345,30 @@
       "writtenOn": "2023-11-20T04:32:05Z",
       "side": 1,
       "message": "nit: add a comment on why we filter some results out.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e0f10b_e9532452",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-23T05:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40e8ab77_57d5e76b",
       "range": {
         "startLine": 37,
         "startChar": 8,
@@ -368,6 +440,30 @@
       "side": 1,
       "message": "We don\u0027t have one yet. But I think displaying the error in this component is better than showing it in a toast given that is error is not a result from a one-time user action but from the page itself.\n\nI think we can throw the error on here if the error is not a `GrpcError` (or at least not an `Error`). It should be perfectly fine to throw errors caused by coding mistakes within our own app. Otherwise, we would\u0027ve needed to try catch every property access and every function call given that they all have a chance to throw.\n\nIf a particular component is really error prone and should be isolated from other components, then we add an another layer to error boundary.",
       "parentUuid": "f525f089_fa1b34d0",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8222289_8d0aed0b",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-23T05:07:38Z",
+      "side": 1,
+      "message": "I agree but programatic errors in one area should not break the whole app which is why we use `ErrorBoundary`. Also the `error` here are coming from the `usePrpc...` hook, so they are most likely not programatic errors.\n\nI honestly think that some form of an alert or a toast is usually useful even if display an error message somewhere.\n\nanyway I have also added an Alert below.",
+      "parentUuid": "ddd3546e_0f890b73",
       "range": {
         "startLine": 62,
         "startChar": 6,
