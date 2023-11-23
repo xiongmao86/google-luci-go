@@ -784,6 +784,16 @@ func verifyTestResults(ctx context.Context, expectedInvocation *testresults.Inge
 			WithoutExoneration().
 			WithIsFromBisection(false).
 			Build(),
+		trBuilder.WithTestID("ninja://test_filtering_event").
+			WithVariantHash("hash").
+			WithRunIndex(0).
+			WithResultIndex(0).
+			WithIsUnexpected(false).
+			WithStatus(pb.TestResultStatus_SKIP).
+			WithoutRunDuration().
+			WithoutExoneration().
+			WithIsFromBisection(false).
+			Build(),
 		trBuilder.WithTestID("ninja://test_from_luci_bisection").
 			WithVariantHash("hash").
 			WithRunIndex(0).
@@ -930,6 +940,13 @@ func verifyTestResults(ctx context.Context, expectedInvocation *testresults.Inge
 		},
 		{
 			Project:     "project",
+			TestID:      "ninja://test_filtering_event",
+			VariantHash: "hash",
+			SubRealm:    "ci",
+			Variant:     nil,
+		},
+		{
+			Project:     "project",
 			TestID:      "ninja://test_from_luci_bisection",
 			VariantHash: "hash",
 			SubRealm:    "ci",
@@ -1020,6 +1037,11 @@ func verifyTestResults(ctx context.Context, expectedInvocation *testresults.Inge
 		},
 		{
 			Project:  "project",
+			TestID:   "ninja://test_filtering_event",
+			SubRealm: "ci",
+		},
+		{
+			Project:  "project",
 			TestID:   "ninja://test_has_unexpected",
 			SubRealm: "ci",
 		},
@@ -1055,9 +1077,30 @@ func verifyTestResults(ctx context.Context, expectedInvocation *testresults.Inge
 		},
 	}
 
+	type testRealmKey struct {
+		project  string
+		testID   string
+		subRealm string
+	}
+	expectedTestRealmsMap := make(map[testRealmKey]*testresults.TestRealm)
+	for _, tr := range expectedTestRealms {
+		key := testRealmKey{
+			project:  tr.Project,
+			testID:   tr.TestID,
+			subRealm: tr.SubRealm,
+		}
+		expectedTestRealmsMap[key] = tr
+	}
+
 	So(testRealms, ShouldHaveLength, len(expectedTestRealms))
-	for i, tr := range testRealms {
-		expectedTR := expectedTestRealms[i]
+	for _, tr := range testRealms {
+		key := testRealmKey{
+			project:  tr.Project,
+			testID:   tr.TestID,
+			subRealm: tr.SubRealm,
+		}
+		expectedTR, ok := expectedTestRealmsMap[key]
+		So(ok, ShouldBeTrue)
 		So(tr.LastIngestionTime, ShouldNotBeZeroValue)
 		expectedTR.LastIngestionTime = tr.LastIngestionTime
 		So(tr, ShouldResemble, expectedTR)
@@ -1348,6 +1391,34 @@ func verifyTestVerdicts(client *testverdicts.FakeClient, expectedPartitionTime t
 			},
 			Counts: &bqpb.TestVerdictRow_Counts{
 				Total: 1, TotalNonSkipped: 1, Unexpected: 0, UnexpectedNonSkipped: 0, UnexpectedNonSkippedNonPassed: 0,
+			},
+			BuildbucketBuild:  buildbucketBuild,
+			ChangeVerifierRun: cvRun,
+		},
+		{
+			Project:       "project",
+			TestId:        "ninja://test_filtering_event",
+			Variant:       "{}",
+			VariantHash:   "hash",
+			Invocation:    invocation,
+			PartitionTime: timestamppb.New(expectedPartitionTime),
+			Status:        pb.TestVerdictStatus_EXPECTED,
+			Results: []*bqpb.TestVerdictRow_TestResult{
+				{
+					Parent: &bqpb.TestVerdictRow_ParentInvocationRecord{
+						Id: "build-1234",
+					},
+					Name:       "invocations/build-1234/tests/ninja%3A%2F%2Ftest_filtering_event/results/one",
+					ResultId:   "one",
+					StartTime:  timestamppb.New(time.Date(2010, time.February, 2, 0, 0, 0, 0, time.UTC)),
+					Status:     pb.TestResultStatus_SKIP,
+					SkipReason: pb.SkipReason_AUTOMATICALLY_DISABLED_FOR_FLAKINESS,
+					Expected:   true,
+					Properties: "{}",
+				},
+			},
+			Counts: &bqpb.TestVerdictRow_Counts{
+				Total: 1, TotalNonSkipped: 0, Unexpected: 0, UnexpectedNonSkipped: 0, UnexpectedNonSkippedNonPassed: 0,
 			},
 			BuildbucketBuild:  buildbucketBuild,
 			ChangeVerifierRun: cvRun,
