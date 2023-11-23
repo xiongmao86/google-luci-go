@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cab37dd8_3ed4e1ca",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T06:00:08Z",
+      "side": 1,
+      "message": "Oh, sorry for the confusion. I wasn\u0027t suggesting you to use a singular.\nOriginally, `Cluster` was misspelled as `Clusetr`\n`mappedClusters` is a perfectly fine name to me if you want to keep it.",
+      "parentUuid": "9c61be72_42c3c81d",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "71cf4b6b0786bce776734db32f904fa44a9dadea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61c015cc_bf3de0c4",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
         "patchSetId": 3

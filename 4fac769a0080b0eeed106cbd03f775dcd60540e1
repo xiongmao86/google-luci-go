@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f163df3_f4d19315",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/testing_tools/fake_context.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T06:00:08Z",
+      "side": 1,
+      "message": "this is not used anywhere.",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "4fac769a0080b0eeed106cbd03f775dcd60540e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54555c2_f4dd5478",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/testing_tools/fake_context.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T06:00:08Z",
+      "side": 1,
+      "message": "nit: lower case `p`\n\nAlso, maybe move this to above `Props` so Props and the component is located more closely together.",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "4fac769a0080b0eeed106cbd03f775dcd60540e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55c354f_0c8f5bbc",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/verdict_info/verdit_info.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T06:00:08Z",
+      "side": 1,
+      "message": "Q: is adding `\u003c...\u003e` for component unit tests a common practice? We probably should standardized how we name the tests.",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "4fac769a0080b0eeed106cbd03f775dcd60540e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

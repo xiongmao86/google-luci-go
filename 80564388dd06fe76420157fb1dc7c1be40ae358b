@@ -237,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a3c9f2_9bb6da8b",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_basic_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T06:00:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "09fc2ba4_bb423998",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77664b64_c97778b8",
@@ -464,6 +488,30 @@
       "side": 1,
       "message": "I agree but programatic errors in one area should not break the whole app which is why we use `ErrorBoundary`. Also the `error` here are coming from the `usePrpc...` hook, so they are most likely not programatic errors.\n\nI honestly think that some form of an alert or a toast is usually useful even if display an error message somewhere.\n\nanyway I have also added an Alert below.",
       "parentUuid": "ddd3546e_0f890b73",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "80564388dd06fe76420157fb1dc7c1be40ae358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93a1438_0b0a4e21",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-23T06:00:08Z",
+      "side": 1,
+      "message": "\u003e Also the error here are coming from the usePrpc... hook, so they are most likely not programatic errors.\n\nIf the error is a `GrpcError`, then yes, it is most likely not programatic errors.\nBut if the error is not a `GrpcError`, then its most likely a  programatic error, even if its from the `usePrpc...` hook.\n\n\u003e programatic errors in one area should not break the whole app which is why we use ErrorBoundary\n\nSure. But I think there are two (among many others) types of errors that should be handled differently.\n1. Errors that we expect. And in this particular case, it\u0027s an error we may get form a service when fetching an optional resource.\nIn this case, we want to make the rest of the app works correctly. No optional resource should break the whole (or a significant chunk of the) app. When the optional resource is used to display something on the screen, then I think the best place for displaying the error is around where we would\u0027ve displayed the info if the error didn\u0027t happen. (i.e. around the failure reason). This gives the user more context when they see the error.\n\n2. Programatic errors that we don\u0027t expect but may nonetheless happen.\nIf we know some components are likely to break and we don\u0027t want it to break the whole app, we can add error boundary around it. For instance, we added error boundary around the pages so that users can still use the feedback button to file a bug or navigate to another page. In this component, I don\u0027t think we need to have an error boundary.\n\nSo, I think we should\n1. Throw the error if it\u0027s not a GrpcError on L67\n```\nif (error \u0026\u0026 !(error instanceof GrpcError)) {\n  throw error;\n}\n```\n2. And keep the alert on this component but get rid of the `instanceof` check on L81 (since it\u0027s no longer needed).\n\nWith the current implementation. The alert will have an empty error message if the error is not a `GrpcError`.",
+      "parentUuid": "d8222289_8d0aed0b",
       "range": {
         "startLine": 62,
         "startChar": 6,
