@@ -21,6 +21,8 @@ import (
 	"testing"
 	"time"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/config"
@@ -33,7 +35,6 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/auth/service/protocol"
 	"go.chromium.org/luci/server/tq"
-	"google.golang.org/protobuf/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/common/clock"
@@ -110,7 +111,7 @@ func TestGetConfigs(t *testing.T) {
 
 		storedExpected := []*model.RealmsCfgRev{
 			{
-				ProjectID:    "meta",
+				ProjectID:    "test",
 				ConfigRev:    "1234",
 				PermsRev:     "123",
 				ConfigDigest: "test-digest",
@@ -1017,7 +1018,7 @@ func TestUpdateRealms(t *testing.T) {
 						ConfigBody:   configBody,
 					},
 				}
-				err := UpdateRealms(ctx, testPermissionsDB(false), revs)
+				err := UpdateRealms(ctx, testPermissionsDB(false), revs, false, "latest config")
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 
@@ -1058,7 +1059,7 @@ func TestUpdateRealms(t *testing.T) {
 						ConfigBody:   cfgBody,
 					},
 				}
-				So(UpdateRealms(ctx, testPermissionsDB(false), revs), ShouldBeNil)
+				So(UpdateRealms(ctx, testPermissionsDB(false), revs, false, "latest config"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 
 				expectedRealmsBody, _ := proto.Marshal(&protocol.Realms{
@@ -1099,7 +1100,7 @@ func TestUpdateRealms(t *testing.T) {
 						ConfigBody:   cfgBody,
 					},
 				}
-				So(UpdateRealms(ctx, testPermissionsDB(false), revs), ShouldBeNil)
+				So(UpdateRealms(ctx, testPermissionsDB(false), revs, false, "latest config"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 
 				expectedRealmsBody, _ = proto.Marshal(&protocol.Realms{
@@ -1162,7 +1163,7 @@ func TestUpdateRealms(t *testing.T) {
 						ConfigBody:   cfgBody2,
 					},
 				}
-				So(UpdateRealms(ctx, testPermissionsDB(false), revs), ShouldBeNil)
+				So(UpdateRealms(ctx, testPermissionsDB(false), revs, false, "latest config"), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 
 				expectedRealmsBodyA, _ := proto.Marshal(&protocol.Realms{
