@@ -252,6 +252,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09c17552_398ab851",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-24T03:20:25Z",
+      "side": 1,
+      "message": "*I don\u0027t think we need (sorry, typo in my last message)\n\nThe scenario that I worry about is the one in which ResultDB adds a new enum value and pushes it to prod, and LUCI Analysis gets confronted with the new enum value before a version of LUCI Analysis built with new ResultDB protos has been pushed to prod. Any sort of test that breaks on the LUCI Analysis side when ResultDB adds a new enum value would be good to alert us to the fact that there are dependencies and we need to coordinate rolls to avoid exporting bad data.\n\n\u003e I still slightly prefer keeping our enum.\n\nThat is fine with me. Agree that it is probably safer in that new RDB values will be translated and exported as \"UNSPECIFIED\" instead of some sort of a raw number in the scenario above.",
+      "parentUuid": "c52a75ac_221192fa",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7785aee_cd216250",
         "filename": "analysis/pbutil/resultdb.go",
         "patchSetId": 1
