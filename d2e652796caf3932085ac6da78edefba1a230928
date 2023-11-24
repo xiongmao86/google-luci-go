@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7990e32f_3d894a51",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-24T04:43:06Z",
+      "side": 1,
+      "message": "This function is not called anywhere. What about keep calling this function in throttle.go but overwrite the return with [\"chrome\", \"chromium\"]",
+      "revId": "d2e652796caf3932085ac6da78edefba1a230928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8adcc0_4e51ed96",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-24T04:43:06Z",
+      "side": 1,
+      "message": "Can you log `result` variable here as well?",
+      "revId": "d2e652796caf3932085ac6da78edefba1a230928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
