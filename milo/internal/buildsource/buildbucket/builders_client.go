@@ -16,15 +16,12 @@ package buildbucket
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 )
-
-var buildersClientContextKey = "context key for builders client"
 
 // buildersClientFactory is a function that returns a buildbucket builders rpc
 // client.
@@ -42,18 +39,4 @@ func ProdBuildersClientFactory(c context.Context, host string, as auth.RPCAuthor
 		Host:    host,
 		Options: rpcOpts,
 	}), nil
-}
-
-// WithBuildersClientFactory installs a buildbucket rpc builders client in the
-// context.
-func WithBuildersClientFactory(c context.Context, factory buildersClientFactory) context.Context {
-	return context.WithValue(c, &buildersClientContextKey, factory)
-}
-
-func BuildersClient(c context.Context, host string, as auth.RPCAuthorityKind, opts ...auth.RPCOption) (buildbucketpb.BuildersClient, error) {
-	factory, ok := c.Value(&buildersClientContextKey).(buildersClientFactory)
-	if !ok {
-		return nil, fmt.Errorf("no buildbucket builders client factory found in context")
-	}
-	return factory(c, host, as, opts...)
 }
