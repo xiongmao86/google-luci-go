@@ -54,3 +54,6 @@ cron:
 - description: "Merge Bigquery data from test_variant_segment_updates table to test_variant_segments table."
   url: /internal/cron/merge-test-variant-branches
   schedule: every 10 minutes from 00:07 to 23:59
+- description: "Attribute test filtering events to the test failures that triggered them."
+  url: /internal/cron/attribute-test-filtering-events
+  schedule: every 15 minutes

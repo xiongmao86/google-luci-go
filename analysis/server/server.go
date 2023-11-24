@@ -30,6 +30,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/clustering/reclustering/orchestrator"
 	"go.chromium.org/luci/analysis/internal/clustering/rules"
 	"go.chromium.org/luci/analysis/internal/config"
+	"go.chromium.org/luci/analysis/internal/failureattributes"
 	"go.chromium.org/luci/analysis/internal/metrics"
 	"go.chromium.org/luci/analysis/internal/scopedauth"
 	"go.chromium.org/luci/analysis/internal/services/buildjoiner"
@@ -107,6 +108,8 @@ func Main(init func(srv *luciserver.Server) error) {
 		// GAE crons.
 		updateAnalysisAndBugsHandler := updater.NewHandler(srv.Options.CloudProject, srv.Options.Prod)
 		cron.RegisterHandler("update-analysis-and-bugs", updateAnalysisAndBugsHandler.CronHandler)
+		attributeTestFilteringEventsHandler := failureattributes.NewTestFilteringHandler(srv.Options.CloudProject)
+		cron.RegisterHandler("attribute-test-filtering-events", attributeTestFilteringEventsHandler.CronHandler)
 		cron.RegisterHandler("read-config", config.Update)
 		cron.RegisterHandler("export-test-variants", testvariantbqexporter.ScheduleTasks)
 		cron.RegisterHandler("purge-test-variants", analyzedtestvariants.Purge)
