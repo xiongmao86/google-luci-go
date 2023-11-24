@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c04e267_a0335a97",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-24T00:50:10Z",
+      "side": 1,
+      "message": "I see. Interestingly RDB exports the enums as strings while LA exports the enums as enums (then get converted to string by `luci/common/bq`). This is not a problem for the existing status enums given that they should all be specified anyway. But maybe we should standardize this.\n\nWill update the Cl to use string value for now.",
+      "parentUuid": "3262c4ed_49d4ea20",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7785aee_cd216250",
         "filename": "analysis/pbutil/resultdb.go",
         "patchSetId": 1
