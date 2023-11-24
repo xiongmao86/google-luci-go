@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f388b75e_bea91815",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-24T05:39:53Z",
+      "side": 1,
+      "message": "Done. But some tests got broken because of this. I just disabled them for the moment.",
+      "parentUuid": "7990e32f_3d894a51",
+      "revId": "d2e652796caf3932085ac6da78edefba1a230928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e8adcc0_4e51ed96",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-24T04:43:06Z",
       "side": 1,
       "message": "Can you log `result` variable here as well?",
+      "revId": "d2e652796caf3932085ac6da78edefba1a230928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d02a6f4_928a8742",
+        "filename": "bisection/internal/config/project_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-24T05:39:53Z",
+      "side": 1,
+      "message": "Line 355 logs the result. Do you mean to log it before the sorting (i.e. do you suspect something may go wrong with the sorting)?",
+      "parentUuid": "0e8adcc0_4e51ed96",
       "revId": "d2e652796caf3932085ac6da78edefba1a230928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
