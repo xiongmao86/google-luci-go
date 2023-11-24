@@ -216,6 +216,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c59bd94_37f90e6f",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-24T01:55:15Z",
+      "side": 1,
+      "message": "It looks like we are going straight from ResultDB proto to string here, so yes, I  don\u0027t need our copy of the enum (unless we use it elsewhere?)",
+      "parentUuid": "9894926f_003ab096",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7785aee_cd216250",
         "filename": "analysis/pbutil/resultdb.go",
         "patchSetId": 1
