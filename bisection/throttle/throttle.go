@@ -45,10 +45,13 @@ const (
 )
 
 func CronHandler(ctx context.Context) error {
-	projectsToProcess, err := config.SupportedProjects(ctx)
-	if err != nil {
-		return errors.Annotate(err, "supported projects").Err()
-	}
+	// TODO (nqmtuan): This does not seem to return chromium project in prod.
+	// Enable this back when we know what is wrong.
+	// projectsToProcess, err := config.SupportedProjects(ctx)
+	// if err != nil {
+	// 	return errors.Annotate(err, "supported projects").Err()
+	// }
+	projectsToProcess := []string{"chrome", "chromium"}
 	for _, project := range projectsToProcess {
 		count, err := dailyAnalysisCount(ctx, project)
 		if err != nil {
