@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { OutputBuild } from '@/build/common';
 import {
   BuildTable,
   BuildTableHead,
@@ -30,10 +31,9 @@ import {
   PendingDurationContentCell,
 } from '@/build/components/build_table';
 import { BuildTableBody } from '@/build/components/build_table/build_table_body';
-import { Build } from '@/common/services/buildbucket';
 
 export interface RelatedBuildTableProps {
-  readonly relatedBuilds: readonly Build[];
+  readonly relatedBuilds: readonly OutputBuild[];
   readonly showLoadingBar?: boolean;
 }
 
