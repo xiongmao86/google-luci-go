@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c52a75ac_221192fa",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-24T02:19:13Z",
+      "side": 1,
+      "message": "Without our own enum, any change to the RDB enum (e.g. rename enum variant) will have a direct impact on the string we write to the BigQuery, and subsequently how to filter the test results in our query. Is this acceptable?\nI still slightly prefer keeping our enum. At least renaming the enum in RDB will then require a very explicit change in LA before it had any impact on our exports or query.",
+      "parentUuid": "2c59bd94_37f90e6f",
+      "revId": "d9effdde6c919b0f23fd5ff793000e2c2fd59767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7785aee_cd216250",
         "filename": "analysis/pbutil/resultdb.go",
         "patchSetId": 1
