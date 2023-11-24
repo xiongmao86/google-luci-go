@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7096cad5_dce2c71d",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-24T06:33:13Z",
+      "side": 1,
+      "message": "nit: 24 * 60 * 60 * 1000 is probably more readable",
+      "range": {
+        "startLine": 178,
+        "startChar": 91,
+        "endLine": 178,
+        "endChar": 99
+      },
+      "revId": "9c641c9c435bdd7c37a7007ab66e644028a72a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

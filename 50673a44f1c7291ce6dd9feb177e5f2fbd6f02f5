@@ -16,6 +16,24 @@
       "message": "Not quite sure how to meaningfully test this. Any tips? @meiring",
       "revId": "50673a44f1c7291ce6dd9feb177e5f2fbd6f02f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343b1327_1efa0c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-24T06:33:13Z",
+      "side": 1,
+      "message": "Manually testing the query in dev and then triggering the cron job locally seem like your best bets.\n\nThis is the most comparable process we have:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/changepoints/bqexporter/merge_table.go?q\u003dMergeTables\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "parentUuid": "e1437529_d9c4567a",
+      "revId": "50673a44f1c7291ce6dd9feb177e5f2fbd6f02f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
