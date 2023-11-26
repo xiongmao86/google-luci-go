@@ -34,6 +34,24 @@
       "parentUuid": "e1437529_d9c4567a",
       "revId": "50673a44f1c7291ce6dd9feb177e5f2fbd6f02f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c893027_c111f7b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-26T23:46:20Z",
+      "side": 1,
+      "message": "tested on via console in dev (job ID: bquxjob_575d43a4_18c0dffe947).\nHow do I trigger the cron job locally?",
+      "parentUuid": "343b1327_1efa0c2a",
+      "revId": "50673a44f1c7291ce6dd9feb177e5f2fbd6f02f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
