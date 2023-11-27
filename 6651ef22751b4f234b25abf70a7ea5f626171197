@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55fbfad9_074c7ffa",
+        "filename": "analysis/internal/failureattributes/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-27T02:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce6b177_ca4a70a9",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e9406fb_2149d1c0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-27T00:14:15Z",
       "side": 1,
       "message": "If we are picking numbers - I think TestHaus uses 3 days which was based on some analysis they did.\nBut if you already have analysis for this figure, that SGTM.",
+      "range": {
+        "startLine": 71,
+        "startChar": 36,
+        "endLine": 71,
+        "endChar": 37
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd3e6d4_802fcafc",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-27T02:08:18Z",
+      "side": 1,
+      "message": "updated to 3 days.",
+      "parentUuid": "0e9406fb_2149d1c0",
       "range": {
         "startLine": 71,
         "startChar": 36,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd00fa42_d8be8701",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-27T02:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ae7f9b_52112f0b",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 111,
+        "endChar": 45
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac25d0fa_e4787306",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-27T00:14:15Z",
       "side": 1,
       "message": "Can we use:\n```\nMERGE internal.failure_attributes T\nUSING (\n\n) S\n```\n\nto keep consistency with:\n- https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#merge_examples\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/changepoints/bqexporter/merge_table.go;l\u003d67?q\u003drunDMLMerge\u0026type\u003dcs \n?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbd23f6_0984376f",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-27T02:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac25d0fa_e4787306",
       "range": {
         "startLine": 123,
         "startChar": 2,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f668c159_a13af52c",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-27T02:08:18Z",
+      "side": 1,
+      "message": "When can duplicates happen? Is this due to the same immediate parent invocation being included in multiple root (ingested) invocations?\nI updated the CL to include the ingested_invocation_id as well.",
+      "parentUuid": "89f8570e_ad91c978",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 54
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ba2f933_b62c646e",
         "filename": "analysis/internal/failureattributes/test_filtering.go",
         "patchSetId": 6
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "178624a1_b087fe24",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-27T02:08:18Z",
+      "side": 1,
+      "message": "how about `attributed_skipped_test_run_count`?\nYes, this is a count over the results, but those results themselves are there to represent skipped test runs.\nIn the future, its quite possible that we count over something else instead of results (e.g. a tag value on the result, unique the parent invocation ID of of the result, etc).",
+      "parentUuid": "8ba2f933_b62c646e",
+      "range": {
+        "startLine": 173,
+        "startChar": 14,
+        "endLine": 173,
+        "endChar": 40
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a24a026_8b34e960",
         "filename": "analysis/server/server.go",
         "patchSetId": 6
@@ -152,6 +296,30 @@
       "writtenOn": "2023-11-27T00:14:15Z",
       "side": 1,
       "message": "maybe: update-failure-attributes (to make the connection between the table and the cron job clearer for folks new to system)",
+      "range": {
+        "startLine": 112,
+        "startChar": 24,
+        "endLine": 112,
+        "endChar": 55
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de1a93fd_b71467b2",
+        "filename": "analysis/server/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-27T02:08:18Z",
+      "side": 1,
+      "message": "Hmm. I intend to make this cron job run the test filtering attribution only.\nOther attributes may very well be updated in other places if we have them.",
+      "parentUuid": "9a24a026_8b34e960",
       "range": {
         "startLine": 112,
         "startChar": 24,
