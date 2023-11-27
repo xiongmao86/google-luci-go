@@ -33,6 +33,7 @@ import (
 	"go.chromium.org/luci/swarming/internal/notifications"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/botsrv"
+	"go.chromium.org/luci/swarming/server/bq"
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/internals"
@@ -115,6 +116,12 @@ func main() {
 		// Handlers for TQ tasks submitted by Python Swarming.
 		rbeReservations := rbe.NewReservationServer(srv.Context, reservationsConn, internals, srv.Options.ImageVersion())
 		rbeReservations.RegisterTQTasks(&tq.Default)
+
+		// Handlers for TQ tasks involving bigquery export.
+		bq.RegisterTQTasks()
+
+		// Schedule bq export cron.
+		cron.RegisterHandler("bq-export", bq.ScheduleExportTasks)
 
 		// PubSub push handler for notifications from the RBE scheduler.
 		pubsub.InstallHandler(
