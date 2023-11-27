@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996d7cd4_7099d0a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:19:18Z",
+      "side": 1,
+      "message": "I planned to do it differently. Request handlers don\u0027t need cfg.Provider itself, they need a snapshot of the config (and other derived things, like ACL checker) at the moment they started. Such snapshot will be per-request and potentially can be stored in the request context (but I haven\u0027t decided yet, need to sketch the implementation to see how it looks).\n\nGenerally luci-go has been misusing context for storing global variables for a long time. This shifts bugs from compile time to run time. I\u0027m trying to avoid this in Swarming. Things like cfg.Provider can easily be propagated via normal struct fields.",
+      "revId": "5e5bfd62da418086ef06de5d1fb3a05a30954a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
