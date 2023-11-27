@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1af066e0_f7fe95c5",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-27T02:40:58Z",
+      "side": 1,
+      "message": "The task fails during the export, then the task is retried and writes the rows out again.\nYour case is also valid, so we should handle both.",
+      "parentUuid": "f668c159_a13af52c",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 54
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ba2f933_b62c646e",
         "filename": "analysis/internal/failureattributes/test_filtering.go",
         "patchSetId": 6
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "how about `attributed_skipped_test_run_count`?\nYes, this is a count over the results, but those results themselves are there to represent skipped test runs.\nIn the future, its quite possible that we count over something else instead of results (e.g. a tag value on the result, unique the parent invocation ID of of the result, etc).",
       "parentUuid": "8ba2f933_b62c646e",
+      "range": {
+        "startLine": 173,
+        "startChar": 14,
+        "endLine": 173,
+        "endChar": 40
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bebc47e9_84107696",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-27T02:40:58Z",
+      "side": 1,
+      "message": "As discussed offline, `attributed_filtered_runs_count`",
+      "parentUuid": "178624a1_b087fe24",
       "range": {
         "startLine": 173,
         "startChar": 14,
