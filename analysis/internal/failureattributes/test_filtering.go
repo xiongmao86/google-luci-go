@@ -1,0 +1,198 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package failureattributes
+
+import (
+	"context"
+
+	"cloud.google.com/go/bigquery"
+
+	"go.chromium.org/luci/analysis/internal/config"
+	"go.chromium.org/luci/common/errors"
+)
+
+// NewTestFilteringHandler initialises a new TestFilteringHandler instance.
+func NewTestFilteringHandler(cloudProject string) *TestFilteringHandler {
+	return &TestFilteringHandler{cloudProject: cloudProject}
+}
+
+// TestFilteringHandler handles the test-filtering-event-attribution cron job.
+type TestFilteringHandler struct {
+	cloudProject string
+}
+
+// CronHandler handles the test-filtering-event-attribution cron job.
+func (h *TestFilteringHandler) CronHandler(ctx context.Context) error {
+	attributesClient, err := NewClient(ctx, h.cloudProject)
+	if err != nil {
+		return err
+	}
+	projectConfigs, err := config.Projects(ctx)
+	if err != nil {
+		return errors.Annotate(err, "obtain project configs").Err()
+	}
+
+	for _, project := range projectConfigs.Keys() {
+		err := attributesClient.attributeTestFilteringEvents(ctx, project)
+		if err != nil {
+			return errors.Annotate(err, "attribute test filtering events for %s", project).Err()
+		}
+	}
+
+	return nil
+}
+
+// ingestionDelayThresholdDays is the maximum number of days a test filtering
+// event (represented as a skipped test result) need to be ingested after the
+// test filtering event occurs (determined by its partition date). If the test
+// result is ingested more than `ingestionDelayThresholdDays` days later, it
+// will not be attributed to older test failures.
+//
+// A reasonable threshold should achieve a balance between
+//  1. tolerating ingestion delay (particularly due to ingestion failures and
+//     retries), and
+//  2. reducing the amount of data the attribution query need to process.
+//
+// TODO: record the partition time of the earliest, unprocessed test filtering
+// event so we can increase the partition time window in the query as needed
+// instead of relying on a hardcoded threshold.
+const ingestionDelayThresholdDays = 3
+
+// attributionRule specifies how the test filtering events are attributed to
+// the test failures in a project.
+type attributionRule struct {
+	// attributionWindowDays is the maximum number of days a test filtering event
+	// can be attributed to a test failure since the failure occurs. i.e. A test
+	// filtering event can only be attributed to a test failure if
+	// test_filtering_event_partition_time - test_failure_partition_time <=
+	// attributionWindowDays days.
+	attributionWindowDays int64
+	// failureFilterSQL is a predicate on the results that defines which results
+	// may have test filtering events being attributed to them.
+	failureFilterSQL string
+	// partitionSQL is the SQL snippet used to partition the test results.
+	// Only results in the same partition as a test failure can be attributed to
+	// the test failure.
+	partitionSQL string
+	// eventFilterSQL is a predicate on the results that defines which results
+	// represents test filtering events.
+	eventFilterSQL string
+}
+
+// projectAttributionRule specifies the attribution rule of each project.
+// Attribution is only enabled when the attribution rule is defined for a
+// project.
+//
+// TODO: move this to project configs with a more restrictive syntax and less
+// dependency on the exact shape of the query.
+var projectAttributionRule = map[string]attributionRule{
+	// As defined in go/cros-test-filtering.
+	"chromeos": {
+		attributionWindowDays: 14,
+		failureFilterSQL:      `NOT r.expected AND tv.change_verifier_run IS NULL`,
+		partitionSQL:          `tv.test_id, STRING(tv.variant.board), tv.sources.gitiles_commit.ref`,
+		eventFilterSQL: `tv.change_verifier_run IS NULL AND r.expected AND r.status='SKIP' ` +
+			`AND r.skip_reason='AUTOMATICALLY_DISABLED_FOR_FLAKINESS'`,
+	},
+}
+
+// attributeTestFilteringEvents runs a query to attribute the filtered results
+// to failures and saves the result to failure_attributes table.
+func (s *Client) attributeTestFilteringEvents(ctx context.Context, project string) error {
+	if err := s.ensureSchema(ctx); err != nil {
+		return errors.Annotate(err, "ensure schema").Err()
+	}
+
+	rule, ok := projectAttributionRule[project]
+	if !ok {
+		return nil
+	}
+
+	q := s.bqClient.Query(`
+		MERGE INTO internal.failure_attributes T
+		USING (
+			WITH post_finalization_attributes AS (
+				SELECT
+					tv.project AS project,
+					tv.invocation.id AS verdict_invocation_id,
+					r.name AS result_name,
+					tv.partition_time AS partition_time,
+					` + rule.failureFilterSQL + ` AS is_attribution_target,
+					COUNTIF(` + rule.eventFilterSQL + `) OVER attribution_source AS attributed_skipped_test_run_count,
+				FROM internal.test_verdicts AS tv, UNNEST(results) AS r
+				-- Postsubmit failures from more than @attributionWindowMs milliseconds
+				-- ago will no longer have new skip results being attributed to them.
+				-- Add @delayThresholdMs milliseconds to account for test results
+				-- ingestion delay (particularly due to ingestion failures and retries).
+				WHERE
+					tv.partition_time >= TIMESTAMP_SUB(
+						CURRENT_TIMESTAMP(),
+						INTERVAL @attributionWindowMs + @delayThresholdMs MILLISECOND
+					)
+					AND project = @project
+				WINDOW attribution_source AS (
+					PARTITION BY ` + rule.partitionSQL + `
+					ORDER BY UNIX_MILLIS(tv.partition_time)
+					RANGE BETWEEN 1 FOLLOWING AND @attributionWindowMs FOLLOWING
+				)
+			)
+			SELECT
+				project AS project,
+				"resultdb" AS test_result_system,
+				verdict_invocation_id AS ingested_invocation_id,
+				result_name AS test_result_id,
+				partition_time AS partition_time,
+				attributed_skipped_test_run_count AS attributed_skipped_test_run_count,
+			FROM post_finalization_attributes
+			WHERE is_attribution_target
+		) S
+		ON S.partition_time = T.partition_time
+			AND S.project = T.project
+			AND S.test_result_system = T.test_result_system
+  		AND S.ingested_invocation_id = T.ingested_invocation_id
+			AND S.test_result_id = T.test_result_id
+		WHEN MATCHED
+			AND S.attributed_skipped_test_run_count > T.attributed_skipped_test_run_count
+		THEN
+			UPDATE SET attributed_skipped_test_run_count = S.attributed_skipped_test_run_count
+		WHEN NOT MATCHED THEN
+			INSERT (project, test_result_system, ingested_invocation_id, test_result_id, partition_time, attributed_skipped_test_run_count)
+			VALUES (
+				S.project,
+				S.test_result_system,
+				S.ingested_invocation_id,
+				S.test_result_id,
+				S.partition_time,
+				S.attributed_skipped_test_run_count
+			);
+	`)
+	q.Parameters = append(q.Parameters,
+		bigquery.QueryParameter{Name: "project", Value: project},
+		bigquery.QueryParameter{Name: "attributionWindowMs", Value: rule.attributionWindowDays * 24 * 60 * 60 * 1000},
+		bigquery.QueryParameter{Name: "delayThresholdMs", Value: ingestionDelayThresholdDays * 24 * 60 * 60 * 1000},
+	)
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return err
+	}
+
+	status, err := job.Wait(ctx)
+	if err != nil {
+		return err
+	}
+
+	return status.Err()
+}
