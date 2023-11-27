@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46468e89_4f6fc88c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-27T23:30:21Z",
+      "side": 1,
+      "message": "Patchset 2 uses `golang.org/x/exp/slices`.",
+      "revId": "15fbf30bde510b5aacf9bdbddf46bdcdee113281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
