@@ -66,6 +66,7 @@ type Creator struct {
 	Owner identity.Identity
 	// CreatedBy is the creator of the Run. Required.
 	CreatedBy identity.Identity
+
 	// Options is metadata of the Run. Required.
 	Options *run.Options
 	// ExpectedIncompleteRunIDs are a sorted slice of Run IDs which may be associated with

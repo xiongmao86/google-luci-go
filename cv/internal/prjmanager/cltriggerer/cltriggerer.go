@@ -17,6 +17,7 @@ package cltriggerer
 import (
 	"context"
 	"fmt"
+	"sort"
 	"sync/atomic"
 	"time"
 
@@ -35,8 +36,10 @@ import (
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/lease"
 	"go.chromium.org/luci/cv/internal/gerrit"
+	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/prjmanager/triager"
 	"go.chromium.org/luci/cv/internal/run"
 )
 
@@ -123,11 +126,9 @@ func (tr *Triggerer) makeDispatcherChannel(ctx context.Context, task *prjpb.Trig
 
 func (tr *Triggerer) process(ctx context.Context, task *prjpb.TriggeringCLDepsTask) error {
 	payload := task.GetTriggeringClDeps()
-	evt := &prjpb.TriggeringCLDepsCompleted{
-		OperationId: payload.GetOperationId(),
-		Origin:      payload.GetOriginClid(),
-	}
+	ctx = logging.SetField(ctx, "origin_cl", payload.GetOriginClid())
 	taskCtx, cancel := clock.WithDeadline(ctx, payload.GetDeadline().AsTime())
+	startTS := clock.Now(ctx)
 	defer cancel()
 
 	// It's necessary to find the originating CL before executing any ops.
@@ -135,9 +136,8 @@ func (tr *Triggerer) process(ctx context.Context, task *prjpb.TriggeringCLDepsTa
 	switch err := changelist.LoadCLs(taskCtx, []*changelist.CL{originCL}); errors.Unwrap(err) {
 	case nil:
 	case context.Canceled, context.DeadlineExceeded:
-		evt.Incompleted = append(evt.Incompleted, payload.GetDepClids()...)
 		// ctx instead of taskCtx.
-		return tr.pmNotifier.NotifyTriggeringCLDepsCompleted(ctx, task.GetLuciProject(), evt)
+		return tr.notifyTaskCompletion(ctx, task, nil, false, startTS)
 	default:
 		// always return a transient to retry fetching the originating CL
 		// until the deadline exceeds.
@@ -160,24 +160,9 @@ func (tr *Triggerer) process(ctx context.Context, task *prjpb.TriggeringCLDepsTa
 		// no need, but just for the sake.
 		isCanceled.Store(true)
 	}
-
-	for _, op := range ops {
-		switch {
-		case op.isSucceeded():
-			// It's possible that the origin CQ vote no longer exists.
-			// If so, OnTriggeringCLDepsCompleted() will check the origin vote
-			// status, and schedule PurgingCLTask for the successfully voted
-			// deps.
-			evt.Succeeded = append(evt.Succeeded, op.depCLID)
-		case op.isPermanentlyFailed():
-			evt.Failed = append(evt.Failed, op.getCLError())
-		default:
-			evt.Incompleted = append(evt.Incompleted, op.depCLID)
-		}
-	}
 	// ctx instead of taskCtx to send a notification even if the deadline
 	// exceeds.
-	return tr.pmNotifier.NotifyTriggeringCLDepsCompleted(ctx, task.GetLuciProject(), evt)
+	return tr.notifyTaskCompletion(ctx, task, ops, isCanceled.Load(), startTS)
 }
 
 func makeRetryFactory() retry.Factory {
@@ -229,4 +214,86 @@ func checkVoteStatus(ctx context.Context, originCLID int64, isCanceled *atomic.B
 			isCanceled.Store(ensureOriginCLVote(ctx, originCL))
 		}
 	}
+}
+
+var clCountBuckets = []int{
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+	10, 12, 16, 20, 24, 28, 32, 36, 40, 44,
+	50, 60, 70, 80, 90, 100,
+	120, 140, 160, 180,
+	200, 220,
+	triager.MaxAllowedDeps, triager.MaxAllowedDeps * 2,
+}
+
+func bucketizeCLCount(ctx context.Context, nCLs int) int {
+	idx := sort.SearchInts(clCountBuckets, nCLs)
+	if idx < len(clCountBuckets) {
+		return clCountBuckets[idx]
+	}
+	// This should not happen, because triager would have revoked the CQ vote
+	// if the CL has more than MaxALlowedDeps deps.
+	logging.Errorf(ctx, "bucketizeCLCount: nCL is > MaxAllowedDeps(%d)", nCLs)
+	return 2147483647
+}
+
+func taskMetricStatus(isCanceled bool, evt *prjpb.TriggeringCLDepsCompleted) string {
+	switch {
+	case isCanceled:
+		return "CANCELED"
+	case len(evt.GetFailed()) > 0:
+		return "FAILED"
+	case len(evt.GetIncompleted()) > 0:
+		// if isCancelled == false, len(Incompleted) > 0 can happen only if
+		// the context expires.
+		return "TIMEDOUT"
+	default:
+		return "SUCCEEDED"
+	}
+}
+
+func (tr *Triggerer) notifyTaskCompletion(ctx context.Context, task *prjpb.TriggeringCLDepsTask, ops []*triggerDepOp, isCanceled bool, startTS time.Time) error {
+	payload := task.GetTriggeringClDeps()
+	evt := &prjpb.TriggeringCLDepsCompleted{
+		OperationId: payload.GetOperationId(),
+		Origin:      payload.GetOriginClid(),
+	}
+	switch {
+	case ops == nil:
+		evt.Incompleted = append(evt.Incompleted, payload.GetDepClids()...)
+	default:
+		for _, op := range ops {
+			switch {
+			case op.isSucceeded():
+				evt.Succeeded = append(evt.Succeeded, op.depCLID)
+			case op.isPermanentlyFailed():
+				evt.Failed = append(evt.Failed, op.getCLError())
+			default:
+				evt.Incompleted = append(evt.Incompleted, op.depCLID)
+			}
+		}
+	}
+	status := taskMetricStatus(isCanceled, evt)
+	clCount := bucketizeCLCount(ctx, len(payload.GetDepClids()))
+	if err := tr.pmNotifier.NotifyTriggeringCLDepsCompleted(ctx, task.GetLuciProject(), evt); err != nil {
+		return err
+	}
+	metrics.Internal.CLTriggererTaskCompleted.Add(
+		ctx,
+		1,
+		task.GetLuciProject(),
+		payload.GetConfigGroupName(),
+		payload.GetTrigger().GetMode(),
+		clCount,
+		status,
+	)
+	metrics.Internal.CLTriggererTaskDuration.Add(
+		ctx,
+		float64(clock.Since(ctx, startTS).Milliseconds()),
+		task.GetLuciProject(),
+		payload.GetConfigGroupName(),
+		payload.GetTrigger().GetMode(),
+		clCount,
+		status,
+	)
+	return nil
 }
