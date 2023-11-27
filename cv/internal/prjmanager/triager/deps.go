@@ -30,12 +30,12 @@ import (
 	"go.chromium.org/luci/cv/internal/run"
 )
 
-// maxAllowedDeps limits how many non-submitted deps a CL may have for CV to
+// MaxAllowedDeps limits how many non-submitted deps a CL may have for CV to
 // consider it.
 //
 // This applies to both singular and combinable modes.
 // See also https://crbug.com/1217100.
-const maxAllowedDeps = 240
+const MaxAllowedDeps = 240
 
 // triagedDeps categorizes deps of a CL, referred to below as the "dependent"
 // CL.
@@ -78,13 +78,13 @@ func triageDeps(ctx context.Context, pcl *prjpb.PCL, cgIndex int32, pm pmState) 
 			}
 		}
 	}
-	if okDeps := len(pcl.GetDeps()) - len(res.submitted); okDeps > maxAllowedDeps {
+	if okDeps := len(pcl.GetDeps()) - len(res.submitted); okDeps > MaxAllowedDeps {
 		// Only declare this invalid if every non-submitted DEP is OK.
 		if res.invalidDeps == nil && len(res.notYetLoaded) == 0 {
 			res.ensureInvalidDeps()
 			res.invalidDeps.TooMany = &changelist.CLError_InvalidDeps_TooMany{
 				Actual:     int32(okDeps),
-				MaxAllowed: maxAllowedDeps,
+				MaxAllowed: MaxAllowedDeps,
 			}
 		}
 	}
