@@ -82,14 +82,15 @@ func main() {
 		// A config loader for the current process which reads configs from the
 		// datastore on launch (i.e. now) and then periodically refetches them in
 		// background.
-		cfg, err := cfg.NewProvider(srv.Context)
+		globalCfg, err := cfg.NewProvider(srv.Context)
 		if err != nil {
 			return err
 		}
-		srv.RunInBackground("swarming.config", cfg.RefreshPeriodically)
+		srv.RunInBackground("swarming.config", globalCfg.RefreshPeriodically)
 
-		// TODO(vadimsh): Pass &cfg to various RPC server implementations to allow
+		// Pass &globalCfg to the various RPC server implementations to allow
 		// them to grab server configs when necessary.
+		srv.Context = context.WithValue(srv.Context, "GlobalConfig", &globalCfg)
 
 		// Open *connPoolSize connections for SessionServer and one dedicated
 		// connection for ReservationServer.
