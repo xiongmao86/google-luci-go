@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21908004_bbfc443b",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T21:48:28Z",
+      "side": 1,
+      "message": "This breaks deployed to GAE: https://ci.chromium.org/ui/p/infradata-gae/builders/ci/gae-deploy/b8763238813419222289/overview\n\nSee b/304835621\n\nEither refactor to not use \"slices\" at all or switch to golang.org/x/exp/slices",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "22fa19cdd3f91377acc8ab4cf00e582504a3f34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
