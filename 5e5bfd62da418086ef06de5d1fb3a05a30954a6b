@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b200a09_40d2dbe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-27T19:53:02Z",
+      "side": 1,
+      "message": "sgtm. I\u0027m going to abandon this change and await the ACL stubs.",
+      "parentUuid": "996d7cd4_7099d0a1",
+      "revId": "5e5bfd62da418086ef06de5d1fb3a05a30954a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d53c8342_b64163ae",
