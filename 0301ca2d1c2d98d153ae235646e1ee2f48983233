@@ -39,6 +39,30 @@
       },
       "revId": "0301ca2d1c2d98d153ae235646e1ee2f48983233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0cba981_0b1c5c61",
+        "filename": "buildbucket/appengine/rpc/synthesize_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-27T22:59:26Z",
+      "side": 1,
+      "message": "See https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/builds_service.proto;l\u003d520\n\nShadowInput is an empty message for now (but making it a message is good for future extension). And we use its presence to indicate that the build needs to be scheduled using shadow info (shadow bucket, shadow dimensions, etc)",
+      "parentUuid": "f14503ec_fdfc3aa8",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 54
+      },
+      "revId": "0301ca2d1c2d98d153ae235646e1ee2f48983233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
