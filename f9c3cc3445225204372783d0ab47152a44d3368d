@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653b065e_09d3f658",
+        "filename": "buildbucket/appengine/rpc/get_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-27T23:12:08Z",
+      "side": 1,
+      "message": "I\u0027m kind of forget the detail. Is the builder name in shadow builds always the same as the one in original builder?",
+      "range": {
+        "startLine": 104,
+        "startChar": 14,
+        "endLine": 104,
+        "endChar": 39
+      },
+      "revId": "f9c3cc3445225204372783d0ab47152a44d3368d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
