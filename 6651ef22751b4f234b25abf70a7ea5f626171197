@@ -260,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1bab6a_9a50d3f8",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-27T03:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1af066e0_f7fe95c5",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 54
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ba2f933_b62c646e",
@@ -369,6 +393,30 @@
       "side": 1,
       "message": "Can\u0027t see a precedent in our code, so let\u0027s go with the shorter / less grammar one:\n\n`attributed_filtered_run_count`",
       "parentUuid": "a347723e_1b5c56d7",
+      "range": {
+        "startLine": 173,
+        "startChar": 14,
+        "endLine": 173,
+        "endChar": 40
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b4654a_677665c2",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-27T03:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8feecaf_80a7e448",
       "range": {
         "startLine": 173,
         "startChar": 14,
