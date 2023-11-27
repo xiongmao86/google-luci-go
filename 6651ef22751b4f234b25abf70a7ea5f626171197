@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9406fb_2149d1c0",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-27T00:14:15Z",
+      "side": 1,
+      "message": "If we are picking numbers - I think TestHaus uses 3 days which was based on some analysis they did.\nBut if you already have analysis for this figure, that SGTM.",
+      "range": {
+        "startLine": 71,
+        "startChar": 36,
+        "endLine": 71,
+        "endChar": 37
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ae7f9b_52112f0b",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-27T00:14:15Z",
+      "side": 1,
+      "message": "Copy paste error?",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 111,
+        "endChar": 45
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac25d0fa_e4787306",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-27T00:14:15Z",
+      "side": 1,
+      "message": "Can we use:\n```\nMERGE internal.failure_attributes T\nUSING (\n\n) S\n```\n\nto keep consistency with:\n- https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#merge_examples\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/changepoints/bqexporter/merge_table.go;l\u003d67?q\u003drunDMLMerge\u0026type\u003dcs \n?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f8570e_ad91c978",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-27T00:14:15Z",
+      "side": 1,
+      "message": "In case of duplicate rows exported to test_verdicts table (should be infrequent but can occur occasionally), I believe the MERGE statement will blow up, as more than one row will match.\n\nCan we do a little grouping/filtering/removal of duplicates in the source query above to ensure robustness?",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 54
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba2f933_b62c646e",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-27T00:14:15Z",
+      "side": 1,
+      "message": "Naming:\n- num_of_xyz -\u003e can we change to xyz_count (this is more consistent with our naming conventions elsewhere [1])\n- cq -\u003e would prefer \u0027presubmit\u0027 (more neutral terminology [2]). However, I think presubmit is less the important concept to convey than that this is an attributed figure?\n- test_run -\u003e if this is a count over test results, can we change this to \u0027result\u0027 (\u0027run\u0027 sometimes means swarming task). In other contexts, I have also seen us drop the word \u0027test_\u0027. [1]\n- I think we are missing something to identify these skips as specific to a test filtering policy.\n\nI.E. What about `attributed_filtered_results_count` or `attributed_policy_skipped_results_count`?\n\nSome context:\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/bq/test_variant_branch_row.proto;l\u003d137?q\u003dtest_variant_branch_row\u0026type\u003dcs\n\n[2] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/bq/clustered_failure_row.proto;l\u003d196",
+      "range": {
+        "startLine": 173,
+        "startChar": 14,
+        "endLine": 173,
+        "endChar": 40
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a24a026_8b34e960",
+        "filename": "analysis/server/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-27T00:14:15Z",
+      "side": 1,
+      "message": "maybe: update-failure-attributes (to make the connection between the table and the cron job clearer for folks new to system)",
+      "range": {
+        "startLine": 112,
+        "startChar": 24,
+        "endLine": 112,
+        "endChar": 55
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
