@@ -333,6 +333,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a347723e_1b5c56d7",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-27T02:46:54Z",
+      "side": 1,
+      "message": "is it more common to use a singular or a plural before count?\ni.e. `attributed_filtered_runs_count` or `attributed_filtered_run_count`?",
+      "parentUuid": "bebc47e9_84107696",
+      "range": {
+        "startLine": 173,
+        "startChar": 14,
+        "endLine": 173,
+        "endChar": 40
+      },
+      "revId": "6651ef22751b4f234b25abf70a7ea5f626171197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a24a026_8b34e960",
         "filename": "analysis/server/server.go",
         "patchSetId": 6
