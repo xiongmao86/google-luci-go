@@ -16,6 +16,253 @@
       "message": "CL creates the task which schedules exports to bigquery.\n\nI will address in the future:\n1. migrating from old BqState table to ExportSchedule cleanly\n2. the actual contents of \"export tasks\"\n\nMy goal is to get a tq and cron job working bc but not complete system which I\u0027ll continue working on. \n\nPlease see the python queue configurations CL here:\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-py/+/5063729",
       "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0230afb2_598e1893",
+        "filename": "swarming/proto/tasks/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "This is not a good location for this file. \"swarming/proto/*\" is essentially public protos (except \"swarming/proto/internals\" that exist because we need a place to share internal protos between Go and Python code).\n\nTQ tasks are internal implementation detail. \"tasks\" in the name can also be misinterpreted as Swarming tasks or something.\n\nConsider a \"local\" package just for BQ tasks: \"swarming/server/bq/tasksbq\". In theory nothing outside of swarming/server/bq will need to touch these protos.",
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95eed96c_95e05401",
+        "filename": "swarming/proto/tasks/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "maybe `swarming.internals.tq`",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197cc5c6_68773934",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "minAge\n\nor if exported, add a comment \"// MinAge is ...\"",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa3efb8b_bc6ab57e",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f52a71_94e3adc1",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "Please wrap comments to no exceed 80 chars per line. The code can exceed, but not comments (reading long comments is harder). This is the code style used throughout this repo.",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 103
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be00806_0800c07f",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "When exporting for real you\u0027ll actually need a fully qualified table name that looks like e.g. \"chromium-swarm-dev.swarming.test_tasks\" (\u003cproject\u003e.\u003cdataset\u003e.\u003ctable\u003e).\n\nBetter to do something like:\n\n```\nfunc ScheduleExportTasks(ctx context.Context, tableID string) error {\n  ...\n}\n\n// in main.go\n\ncron.RegisterHandler(\"bq-export\", func(ctx context.Context) error {\n  return bq.ScheduleExportTasks(ctx, fmt.Sprintf(\"%s.swarming.test_tasks\", srv.Options.CloudProject))\n})\n\n\n```\n\nor even expose the full table name as a CLI flag `-bq-export-tasks-table`\n\nThe advantage of the flag is that we can keep it unset, which will mean \"do not do any exports\". Will be useful on prod, since we probably don\u0027t want to do anything there until this thing works fully on dev.",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577207be_2d2c5f6f",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "`errors.Is(err, datastore.ErrNoSuchEntity)`\n\ndatastore.IsErrNoSuchEntity is old construct predating errors.Is",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5500d0_7f5fb47b",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "Repeatedly writing to the same entity in a loop is unstable in Cloud Datastore (there\u0027s 1 write per second per entity soft limit, exceeding it may result in timeouts).\n\nBetter to just write it once at the end. Nothing other than this cron job reads the entity anyway. Also if it crashes, we already have deduplication keys to deal with that.",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 32
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f24a74c_8ea2258f",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "Just `gae:\",noindex\"` and let it use default field name (which will match the struct field name). Elsewhere in code the full form is used mostly for compatibility with existing entities produced by Python. For new entities, it is better to stick with the default.",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "effc04ba_3758e85a",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "Not sure about that. Maybe it should be the type of a thing being exported (i.e. \"tasks\").\n\nIf we use the table name as the key, it means if we decide to change the table, we\u0027ll potentially have a data gap between old and new tables (entries that appear in neither of tables).",
+      "range": {
+        "startLine": 34,
+        "startChar": 51,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7289fdf8_21b8077b",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-27T19:49:31Z",
+      "side": 1,
+      "message": "`bq.ExportState`\n\nOne advantage of Go datastore library is ability to \"namespace\" entity kinds.",
+      "range": {
+        "startLine": 34,
+        "startChar": 31,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
