@@ -172,10 +172,10 @@ func TestDepsTriage(t *testing.T) {
 					})
 
 					Convey("Too many deps", func() {
-						// Create maxAllowedDeps+1 deps.
-						sup.pb.Pcls = make([]*prjpb.PCL, 0, maxAllowedDeps+2)
-						deps := make([]*changelist.Dep, 0, maxAllowedDeps+1)
-						for i := 1; i <= maxAllowedDeps+1; i++ {
+						// Create MaxAllowedDeps+1 deps.
+						sup.pb.Pcls = make([]*prjpb.PCL, 0, MaxAllowedDeps+2)
+						deps := make([]*changelist.Dep, 0, MaxAllowedDeps+1)
+						for i := 1; i <= MaxAllowedDeps+1; i++ {
 							sup.pb.Pcls = append(sup.pb.Pcls, &prjpb.PCL{
 								Clid:               int64(1000 + i),
 								ConfigGroupIndexes: []int32{cgIdx},
@@ -195,8 +195,8 @@ func TestDepsTriage(t *testing.T) {
 							lastCQVoteTriggered: epoch.Add(time.Second),
 							invalidDeps: &changelist.CLError_InvalidDeps{
 								TooMany: &changelist.CLError_InvalidDeps_TooMany{
-									Actual:     maxAllowedDeps + 1,
-									MaxAllowed: maxAllowedDeps,
+									Actual:     MaxAllowedDeps + 1,
+									MaxAllowed: MaxAllowedDeps,
 								},
 							},
 						})
