@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba091c7_55ffc9b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-27T17:37:38Z",
+      "side": 1,
+      "message": "CL creates the task which schedules exports to bigquery.\n\nI will address in the future:\n1. migrating from old BqState table to ExportSchedule cleanly\n2. the actual contents of \"export tasks\"\n\nMy goal is to get a tq and cron job working bc but not complete system which I\u0027ll continue working on. \n\nPlease see the python queue configurations CL here:\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-py/+/5063729",
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
