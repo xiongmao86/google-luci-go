@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6891a874_0cb6d9a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-27T05:48:09Z",
+      "side": 1,
+      "message": "Will wait for the other comments and then address them in one go.",
+      "revId": "2ef93e9f372f31969986ccb0f5f6329067bb3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e9e5092_9dbaf6b0",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-11-23T06:22:47Z",
       "side": 1,
       "message": "is this also symmetrical, or only in one direction?",
+      "range": {
+        "startLine": 750,
+        "startChar": 32,
+        "endLine": 750,
+        "endChar": 44
+      },
+      "revId": "2ef93e9f372f31969986ccb0f5f6329067bb3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7172597_3c9a31c6",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-27T05:48:09Z",
+      "side": 1,
+      "message": "Neither, it is not based on the queried commit position, it is literally the last 14 days. This is the entire dataset that this RPC will be querying over (we have 90 days in the table but we apply a partition time restriction to 14 days for performance).",
+      "parentUuid": "84fb7ffb_2c7bca93",
       "range": {
         "startLine": 750,
         "startChar": 32,
