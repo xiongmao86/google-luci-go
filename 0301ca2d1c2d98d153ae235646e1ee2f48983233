@@ -63,6 +63,30 @@
       },
       "revId": "0301ca2d1c2d98d153ae235646e1ee2f48983233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a10a4b6_41582985",
+        "filename": "buildbucket/appengine/rpc/synthesize_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-28T00:08:22Z",
+      "side": 1,
+      "message": "got it! thanks!",
+      "parentUuid": "b0cba981_0b1c5c61",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 54
+      },
+      "revId": "0301ca2d1c2d98d153ae235646e1ee2f48983233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
