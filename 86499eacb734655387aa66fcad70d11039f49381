@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336f7d1e_8fe99923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:48:22Z",
+      "side": 1,
+      "message": "Gentle but not urgent ping. FYI I have tested the new data format and it works.",
+      "revId": "86499eacb734655387aa66fcad70d11039f49381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6a479c_5fdcd61a",
+        "filename": "client/cmd/swarming/swarmingimpl/clipb/cli.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:48:22Z",
+      "side": 1,
+      "message": "IIUC, protos do have a `oneof` feature but I noticed that `ResultSummaryEntry` was not using it so decided to be similar to that. Is there a particular reason for the latter case?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "86499eacb734655387aa66fcad70d11039f49381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1c7f54_7947e652",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:48:22Z",
+      "side": 1,
+      "message": "I assume that this is fine because if we reach this point, there is probably no way that `workers.parrallel` crashed for any other reason besides failed requests.",
+      "range": {
+        "startLine": 103,
+        "startChar": 14,
+        "endLine": 103,
+        "endChar": 17
+      },
+      "revId": "86499eacb734655387aa66fcad70d11039f49381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
