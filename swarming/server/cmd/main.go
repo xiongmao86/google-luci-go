@@ -33,6 +33,7 @@ import (
 	"go.chromium.org/luci/swarming/internal/notifications"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/botsrv"
+	"go.chromium.org/luci/swarming/server/bq"
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/internals"
@@ -67,6 +68,12 @@ func main() {
 		"expose-integration-mocks",
 		false,
 		"If set, expose endpoints for running integration tests. Must be used locally only.",
+	)
+
+	useBqGolangExporter := flag.Bool(
+		"use-bq-exporter",
+		false,
+		"If true, use the golang bigquery exporter to populate analytics tables.",
 	)
 
 	server.Main(nil, modules, func(srv *server.Server) error {
@@ -115,6 +122,22 @@ func main() {
 		// Handlers for TQ tasks submitted by Python Swarming.
 		rbeReservations := rbe.NewReservationServer(srv.Context, reservationsConn, internals, srv.Options.ImageVersion())
 		rbeReservations.RegisterTQTasks(&tq.Default)
+
+		// Handlers for TQ tasks involving bigquery export.
+		bq.RegisterTQTasks()
+
+		// Schedule bq export cron.
+		resolveDataSetID := func(et bq.ExportType) string {
+			if (et == bq.Unspecified) {
+				return "unknown"
+			}
+			return fmt.Sprintf("%s.swarming.%s", srv.Options.CloudProject, et.ResolveTable())
+		}
+		if *useBqGolangExporter {
+			cron.RegisterHandler("bq-export", func(ctx context.Context) error {
+				return bq.ScheduleExportTasks(ctx, bq.Unspecified, resolveDataSetID(bq.Unspecified))
+			})
+		}
 
 		// PubSub push handler for notifications from the RBE scheduler.
 		pubsub.InstallHandler(
