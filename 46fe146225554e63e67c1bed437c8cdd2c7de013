@@ -116,6 +116,30 @@
       },
       "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a45a73_2ea7370f",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-28T23:35:13Z",
+      "side": 1,
+      "message": "Sorry, the partitioning settings can\u0027t be changed after creation, the others can.\n\nBut I think the rest of what I said still applies.",
+      "parentUuid": "9eb5df3a_9941939d",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 174,
+        "endChar": 43
+      },
+      "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
