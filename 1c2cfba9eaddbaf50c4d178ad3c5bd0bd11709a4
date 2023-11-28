@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a47317_2b45f846",
+        "filename": "analysis/frontend/cron.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-28T02:26:27Z",
+      "side": 1,
+      "message": "nit: +from 00:11 to 23:59 (preferred)\nor +synchronized \n\n- else the start time of this job will gradually change to be +15 mins from when it last finished?\n- +11 minute offset to shift BigQuery load off the top of the hour where BigQuery is generally slower",
+      "range": {
+        "startLine": 59,
+        "startChar": 27,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd87855_1b464ee2",
+        "filename": "analysis/internal/failureattributes/client.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-28T02:26:27Z",
+      "side": 1,
+      "message": "nit: There is only one close method, not relevant?",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 71
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56174de4_6870e505",
+        "filename": "analysis/internal/failureattributes/client.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-28T02:26:27Z",
+      "side": 1,
+      "message": "nit: Out of date / copy+paste error?",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 60
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806ed9cd_37cccdc3",
+        "filename": "analysis/internal/failureattributes/schema.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-28T02:26:27Z",
+      "side": 1,
+      "message": "maybe add \"to align with clustered_failures table\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b32d44_155b05d2",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-28T02:26:27Z",
+      "side": 1,
+      "message": "Maybe do a COUNT(DISTINCT IF(...)) here directly?\nhttps://cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#count\n\nThis is simpler and will probably perform a bit better than ARRAY_AGG and then UNNESTing...",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b2b39b_aaa84fa0",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-28T02:26:27Z",
+      "side": 1,
+      "message": "Maybe add a comment saying we are COUNT(DISTINCT ...)-ing to handle possibly duplicate entries in the internal.test_verdicts table? (or above, if this is moved)",
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3ae970_9ca5044d",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-28T02:26:27Z",
+      "side": 1,
+      "message": "Still missing GROUP BY to stop this query returning multiple rows per (partition_time, project, test_result_system, ingested_invocation_id, test_result_id), e.g. in case of duplicate rows exported to internal.test_verdicts?\n\nIf multiple rows match, the DML MERGE will error out.",
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14422c98_c2bbc45c",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-28T02:26:27Z",
+      "side": 1,
+      "message": "Please use the construction here:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/changepoints/bqexporter/merge_table.go;l\u003d100?q\u003d%22dml%20merge%22\n\nThis will try to cancel the job if it takes too long so we don\u0027t end up with a pile-up of DML Merges all running at the same time and conflicting with each other, which prevents service recovery from a BigQuery incident. (We had this experience with the other DML Merge job.)",
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
