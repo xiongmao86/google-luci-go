@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8041ff7d_09a5dffa",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Where can I actually set this value to try for `dev`? \n\nDoes the `default-service-go.yaml` have the same configuration for all swarming instances?",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "18ab48801e1dabd9d11c9d03257e7be45acf9af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

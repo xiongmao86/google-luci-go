@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17625b3_fd70f600",
+        "filename": "swarming/proto/tasks/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Done! Moved to local package.",
+      "parentUuid": "0230afb2_598e1893",
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95eed96c_95e05401",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-11-27T19:49:31Z",
       "side": 1,
       "message": "maybe `swarming.internals.tq`",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "943c4de5_e462095b",
+        "filename": "swarming/proto/tasks/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Used `swarming.bq.tasks` to keep with the theme of protos that are \"private\" to the `bq` package.",
+      "parentUuid": "95eed96c_95e05401",
       "range": {
         "startLine": 7,
         "startChar": 8,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b4c963_f92d7473",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "197cc5c6_68773934",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa3efb8b_bc6ab57e",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-11-27T19:49:31Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c3adf3_0c8091ab",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa3efb8b_bc6ab57e",
       "range": {
         "startLine": 46,
         "startChar": 6,
@@ -129,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e12c32b_d58177ca",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Done! Is there a linter or other tool which you can suggest that can autowrap these doc comments? I have basically been doing it manually in `vim` and was wondering if there is a better way.",
+      "parentUuid": "d0f52a71_94e3adc1",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 103
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5be00806_0800c07f",
         "filename": "swarming/server/bq/export.go",
         "patchSetId": 4
@@ -140,6 +254,30 @@
       "writtenOn": "2023-11-27T19:49:31Z",
       "side": 1,
       "message": "When exporting for real you\u0027ll actually need a fully qualified table name that looks like e.g. \"chromium-swarm-dev.swarming.test_tasks\" (\u003cproject\u003e.\u003cdataset\u003e.\u003ctable\u003e).\n\nBetter to do something like:\n\n```\nfunc ScheduleExportTasks(ctx context.Context, tableID string) error {\n  ...\n}\n\n// in main.go\n\ncron.RegisterHandler(\"bq-export\", func(ctx context.Context) error {\n  return bq.ScheduleExportTasks(ctx, fmt.Sprintf(\"%s.swarming.test_tasks\", srv.Options.CloudProject))\n})\n\n\n```\n\nor even expose the full table name as a CLI flag `-bq-export-tasks-table`\n\nThe advantage of the flag is that we can keep it unset, which will mean \"do not do any exports\". Will be useful on prod, since we probably don\u0027t want to do anything there until this thing works fully on dev.",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1c374e_a8911126",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Okay, so for now I created a \"global\" flag which can switch on the `task-requests` exporter. But for now it does nothing but setup the \"test run\".",
+      "parentUuid": "5be00806_0800c07f",
       "range": {
         "startLine": 51,
         "startChar": 41,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "669f79a1_a61b3606",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577207be_2d2c5f6f",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db5500d0_7f5fb47b",
@@ -196,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c06ef36_64f1fbfd",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5500d0_7f5fb47b",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 32
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f24a74c_8ea2258f",
@@ -209,6 +395,30 @@
       "writtenOn": "2023-11-27T19:49:31Z",
       "side": 1,
       "message": "Just `gae:\",noindex\"` and let it use default field name (which will match the struct field name). Elsewhere in code the full form is used mostly for compatibility with existing entities produced by Python. For new entities, it is better to stick with the default.",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e0c974_9e249ac5",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f24a74c_8ea2258f",
       "range": {
         "startLine": 30,
         "startChar": 22,
@@ -255,6 +465,54 @@
       "writtenOn": "2023-11-27T19:49:31Z",
       "side": 1,
       "message": "`bq.ExportState`\n\nOne advantage of Go datastore library is ability to \"namespace\" entity kinds.",
+      "range": {
+        "startLine": 34,
+        "startChar": 31,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde97371_2757163c",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Okay, using a \"export type\" enum in order to specify \"stringID\". Each `ExportType` will have a single possible datastore key. It turns out in `bq` docs that the value I was referring too as `tableName` is actually more accurately called the `datasetID` so I changed that in other places.\n\nI\u0027m not sure whether or not \"enums\" are the most `idiomatic` thing to use in `golang`.",
+      "parentUuid": "effc04ba_3758e85a",
+      "range": {
+        "startLine": 34,
+        "startChar": 51,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc472a82_17499fe6",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-11-28T17:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7289fdf8_21b8077b",
       "range": {
         "startLine": 34,
         "startChar": 31,
