@@ -67,6 +67,13 @@ func SendOnBuildStatusChange(ctx context.Context, bld *model.Build) error {
 	}
 	switch {
 	case bld.Proto.Status == pb.Status_STARTED:
+		// TODO(crbug.com/1502975): Uncomment the below code once the
+		// CheckHeartbeats task queue worker has implemented.
+		//
+		//if err := CheckHeartbeats(ctx, bld.ID, 0); err != nil {
+		//	return errors.Annotate(err, "failed to enqueue CheckHeartbeats task").Err()
+		//}
+
 		if err := NotifyPubSub(ctx, bld); err != nil {
 			logging.Debugf(ctx, "failed to notify pubsub about starting %d: %s", bld.ID, err)
 		}
