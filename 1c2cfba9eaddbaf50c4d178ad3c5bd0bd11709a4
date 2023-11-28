@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda441d7_4b9f2530",
+        "filename": "analysis/frontend/cron.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-28T04:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a47317_2b45f846",
+      "range": {
+        "startLine": 59,
+        "startChar": 27,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfd87855_1b464ee2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-28T02:26:27Z",
       "side": 1,
       "message": "nit: There is only one close method, not relevant?",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 71
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7969a8b_52607b27",
+        "filename": "analysis/internal/failureattributes/client.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-28T04:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfd87855_1b464ee2",
       "range": {
         "startLine": 51,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c5bf6a6_bd9a2f99",
+        "filename": "analysis/internal/failureattributes/client.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-28T04:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56174de4_6870e505",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 60
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "806ed9cd_37cccdc3",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-28T02:26:27Z",
       "side": 1,
       "message": "maybe add \"to align with clustered_failures table\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b6260b_f7f3e290",
+        "filename": "analysis/internal/failureattributes/schema.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-28T04:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "806ed9cd_37cccdc3",
       "range": {
         "startLine": 35,
         "startChar": 35,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19878a89_6208894c",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-28T04:37:46Z",
+      "side": 1,
+      "message": "BQ does not allow `ORDER BY` or framing clause in the window declaration when `DISTINCT` is used. Added a comment to explain this.",
+      "parentUuid": "06b32d44_155b05d2",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40b2b39b_aaa84fa0",
         "filename": "analysis/internal/failureattributes/test_filtering.go",
         "patchSetId": 11
@@ -129,6 +249,24 @@
       "writtenOn": "2023-11-28T02:26:27Z",
       "side": 1,
       "message": "Maybe add a comment saying we are COUNT(DISTINCT ...)-ing to handle possibly duplicate entries in the internal.test_verdicts table? (or above, if this is moved)",
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab9d5aa_08a8727d",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-28T04:37:46Z",
+      "side": 1,
+      "message": "`COUNT(DISTINCT ...)` here is to support `runCountSQL`, and `runCountSQL` naturally takes care of the duplicates.\nAdded a comment in the documentation for `rule.runCountSQL` above.",
+      "parentUuid": "40b2b39b_aaa84fa0",
       "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00bcb90a_3efd5b55",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-28T04:37:46Z",
+      "side": 1,
+      "message": "Fixed. Probably lost the change when I copy paste between cloud console and the query template in the code",
+      "parentUuid": "6d3ae970_9ca5044d",
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14422c98_c2bbc45c",
@@ -163,6 +319,24 @@
       "writtenOn": "2023-11-28T02:26:27Z",
       "side": 1,
       "message": "Please use the construction here:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/changepoints/bqexporter/merge_table.go;l\u003d100?q\u003d%22dml%20merge%22\n\nThis will try to cancel the job if it takes too long so we don\u0027t end up with a pile-up of DML Merges all running at the same time and conflicting with each other, which prevents service recovery from a BigQuery incident. (We had this experience with the other DML Merge job.)",
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a12fda_83d27281",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-28T04:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14422c98_c2bbc45c",
       "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
