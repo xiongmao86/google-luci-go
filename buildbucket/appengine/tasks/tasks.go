@@ -407,3 +407,18 @@ func SyncWithBackend(ctx context.Context, backend, project string) error {
 		},
 	})
 }
+
+func CheckHeartbeats(ctx context.Context, buildID, timeoutSecs int64) error {
+	switch {
+	case buildID <= 0:
+		return errors.Reason("build_id is invalid").Err()
+	case timeoutSecs < 0:
+		return errors.Reason("timeout_secs is invalid").Err()
+	}
+	return tq.AddTask(ctx, &tq.Task{
+		Payload: &taskdefs.CheckHeartbeats{
+			BuildId:     buildID,
+			TimeoutSecs: timeoutSecs,
+		},
+	})
+}
