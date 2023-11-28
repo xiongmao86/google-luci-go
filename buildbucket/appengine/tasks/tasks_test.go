@@ -312,5 +312,26 @@ func TestTasks(t *testing.T) {
 				So(sch.Tasks(), ShouldHaveLength, 1)
 			})
 		})
+
+		Convey("CheckHeartbeats", func() {
+			Convey("invalid", func() {
+				Convey("build id", func() {
+					So(CheckHeartbeats(ctx, 0, 0), ShouldErrLike, "build_id is invalid")
+					So(sch.Tasks(), ShouldBeEmpty)
+				})
+
+				Convey("negative timeout_secs", func() {
+					So(CheckHeartbeats(ctx, 123, -1), ShouldErrLike, "timeout_secs is invalid")
+					So(sch.Tasks(), ShouldBeEmpty)
+				})
+			})
+
+			Convey("valid", func() {
+				So(datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+					return CheckHeartbeats(ctx, 123, 1)
+				}, nil), ShouldBeNil)
+				So(sch.Tasks(), ShouldHaveLength, 1)
+			})
+		})
 	})
 }
