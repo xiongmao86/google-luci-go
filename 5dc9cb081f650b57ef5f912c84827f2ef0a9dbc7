@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b008fb61_5cc0cbff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-28T23:11:16Z",
+      "side": 1,
+      "message": "Can you also add the new field in the [test case](https://chromium.googlesource.com/infra/luci/luci-go/+/3708e0369f596a163f622043c9c0ce8913b9485f/lucicfg/testdata/full_example.star#516) and bump up the [lucicfg version](https://chromium.googlesource.com/infra/luci/luci-go/+/3708e0369f596a163f622043c9c0ce8913b9485f/lucicfg/version.go#27)",
+      "revId": "5dc9cb081f650b57ef5f912c84827f2ef0a9dbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee3fbcb_3ddda522",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-28T23:11:16Z",
+      "side": 1,
+      "message": "I don\u0027t think verifier is accessible at this point because it is out of the for loop in L1571. I\u0027d recommend checking the `check_all_revision_kinds` for all the verifiers inside the for loop and make sure they agree on the same value and then assign that value here.",
+      "range": {
+        "startLine": 1632,
+        "startChar": 39,
+        "endLine": 1632,
+        "endChar": 47
+      },
+      "revId": "5dc9cb081f650b57ef5f912c84827f2ef0a9dbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "575632f6_34418b61",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-28T23:11:16Z",
+      "side": 1,
+      "message": "I wouldn\u0027t recommend adding this new field as this is **NOT** a LUCI CV feature. I\u0027m wondering if we can reuse the existing disable_reuse field. i.e. if disable_reuse is true that means check_all_revision_kinds is true in tricium config.",
+      "revId": "5dc9cb081f650b57ef5f912c84827f2ef0a9dbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
