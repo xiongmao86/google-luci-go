@@ -22,6 +22,30 @@
       },
       "revId": "22fa19cdd3f91377acc8ab4cf00e582504a3f34c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce90a9e_0eb6c2fc",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-11-28T00:58:20Z",
+      "side": 1,
+      "message": "Thanks for the guidance! I created a reland that uses `golang.org/x/exp/slices`: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5064809",
+      "parentUuid": "21908004_bbfc443b",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "22fa19cdd3f91377acc8ab4cf00e582504a3f34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
