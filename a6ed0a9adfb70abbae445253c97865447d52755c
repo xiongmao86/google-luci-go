@@ -16,6 +16,115 @@
       "message": "gentle ping ;)",
       "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b635c52d_431b7f9c",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-28T22:54:50Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t// Config Group name\n```\nCG is not a common acronym in LUCI CV",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 7
+      },
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c419982f_6da0ae11",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-28T22:54:50Z",
+      "side": 1,
+      "message": "then should we just delete?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809f6290_0472b702",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-28T22:54:50Z",
+      "side": 1,
+      "message": "I\u0027d argue that we don\u0027t bucketizes it for now to reduce the complexity until it becomes a problem. iirc, 95% of the CL would have just \u003c5 dependencies (though I forgot where the source comes from). That means we should have a lot of combination.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 22
+      },
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f349516_2d4fd71a",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-28T22:54:50Z",
+      "side": 1,
+      "message": "```suggestion\n\tdefer cancel()\n\tstartTS :\u003d clock.Now(ctx)\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5704c02_9ac834ac",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-28T22:54:50Z",
+      "side": 1,
+      "message": "nit: would it be clearer if we emit metrics in a deferred operation here based on the status in the event rather than making it part of the notify function? You probably also need to move isCancelled declaration up here.",
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
