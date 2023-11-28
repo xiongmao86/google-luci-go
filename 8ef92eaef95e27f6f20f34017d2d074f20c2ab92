@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9100c0fd_66e8cfd3",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-28T21:44:28Z",
+      "side": 1,
+      "message": "Ideally, before putting into the task queue, it should fetch the builder configs to see if this build needs the heartbeat checks. It\u0027s a high frequent fetch operation, the builder entities should enable dscache. But `SendOnBuildStatusChange` func is \nalways inside a transaction. Dscache layer doesn\u0027t work inside a transaction. And for fetch operations in transaction, it might also have some locks.  \n\nAll in all, considering not increasing the rpc latency, just enqueue for all started builds. And let the Task queue handler to drop unwanted tasks.",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
