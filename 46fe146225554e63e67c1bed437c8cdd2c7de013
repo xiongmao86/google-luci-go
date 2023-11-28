@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6883690_0cbd95f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-28T23:29:04Z",
+      "side": 1,
+      "message": "An alternative is to \"version\" schemas using sequential integers and apply an update only if the currently existing version is older (storing it in a label or description or any other fitting place in the metadata). IIUC, this is how simpler SQL DB schema migration tools work.\n\nIn this case, the version will be supplied directly in code as an argument to EnsureTable(...).",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 60
+      },
+      "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c219c0_c2f1f5fe",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-28T23:29:04Z",
+      "side": 1,
+      "message": "Why is it not a problem when this option is **not** used?",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 69
+      },
+      "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d58ea7b_7a622854",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-28T23:29:04Z",
+      "side": 1,
+      "message": "This feels like there should be two separate methods:\n\nCreateTable\nUpdateTable",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 174,
+        "endChar": 43
+      },
+      "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
