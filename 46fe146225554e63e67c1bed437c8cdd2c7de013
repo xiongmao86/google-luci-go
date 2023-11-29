@@ -24,6 +24,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ed3124_0c573fd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-29T00:16:28Z",
+      "side": 1,
+      "message": "Schema version numbers seems like a good generic solution for preventing \"edit wars\"...",
+      "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c219c0_c2f1f5fe",
@@ -61,6 +78,30 @@
       "side": 1,
       "message": "It is not a problem, because for schema, we only add columns, not delete them. So edits converge to a schema that has the union of all columns.",
       "parentUuid": "30c219c0_c2f1f5fe",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 69
+      },
+      "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5fb663_ea56ded7",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-29T00:16:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b08b38e3_e60dd6ad",
       "range": {
         "startLine": 154,
         "startChar": 0,
@@ -137,6 +178,53 @@
         "startChar": 3,
         "endLine": 174,
         "endChar": 43
+      },
+      "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33431bcc_9227bdb2",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-29T00:16:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "60a45a73_2ea7370f",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 174,
+        "endChar": 43
+      },
+      "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd8abb8_9578d8bf",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-29T00:16:28Z",
+      "side": 1,
+      "message": "```\nfieldCopy :\u003d *fieldSchema\ncopy \u003d append(copy, \u0026fieldCopy)\n```\n\n(the same thing, slightly shorter)",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 32
       },
       "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
