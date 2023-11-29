@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd571cd7_43fbc3d4",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-29T01:16:45Z",
+      "side": 1,
+      "message": "\u003e Is that been controlled by [builder_config.expiration_secs](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/project_config.proto;l\u003d298-306;drc\u003de58d477e20556264d0f1ff72f734ab1e39de30ec)? In case, backend tasks are created but waiting for available bots/resources to serve it (e.g swarming task). They want a different time period. For heartbeats, usually only running builds need to send these reqs. \n\u003e \n\u003e For v1 builds like WebRTC, they can specify a shorter `builder_config.expiration_secs`. WDYT?\n\nYeah I agree. But maybe we could add the first task with expiration_secs as delay. And if you really want to make sure, check the build status in the CheckHeartbeats task.\n\n\u003e \n\u003e \u003d\u003d\u003d\u003d\n\u003e \n\u003e Another thing to confirm, do we agree on directly enqueue into CheckHeartbeats taskqueue for all builds due to the dscache reason?\n\nThat\u0027s why I suggested to add the first CheckHeartbeats task in https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/backend.go;l\u003d284. To avoid this.",
+      "parentUuid": "405a47cc_412b51dc",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "143f3301_1a250df9",
         "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
         "patchSetId": 3
