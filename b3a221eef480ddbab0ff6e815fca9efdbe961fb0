@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2434c27a_e7797455",
+        "filename": "milo/ui/src/common/tools/cluster_utils/cluster_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-11-29T04:40:42Z",
+      "side": 1,
+      "message": "Would it be better to create a `@/analytics/` package and move this util to there?",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "b3a221eef480ddbab0ff6e815fca9efdbe961fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
