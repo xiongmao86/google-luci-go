@@ -35,6 +35,7 @@ type BackendClient struct {
 }
 
 type TaskBackendClient interface {
+	CancelTasks(ctx context.Context, in *pb.CancelTasksRequest, opts ...grpc.CallOption) (*pb.CancelTasksResponse, error)
 	RunTask(ctx context.Context, taskReq *pb.RunTaskRequest, opts ...grpc.CallOption) (*pb.RunTaskResponse, error)
 	FetchTasks(ctx context.Context, in *pb.FetchTasksRequest, opts ...grpc.CallOption) (*pb.FetchTasksResponse, error)
 	ValidateConfigs(ctx context.Context, in *pb.ValidateConfigsRequest, opts ...grpc.CallOption) (*pb.ValidateConfigsResponse, error)
@@ -76,6 +77,11 @@ func NewBackendClient(ctx context.Context, project, target string, globalCfg *pb
 	return &BackendClient{
 		client: client,
 	}, nil
+}
+
+// CancelTasks sends a cancel request to the backend
+func (c *BackendClient) CancelTasks(ctx context.Context, in *pb.CancelTasksRequest, opts ...grpc.CallOption) (*pb.CancelTasksResponse, error) {
+	return c.client.CancelTasks(ctx, in, opts...)
 }
 
 // RunTask returns for the requested task.

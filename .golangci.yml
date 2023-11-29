@@ -5,6 +5,8 @@ linters:
     - errorlint
     - gci
     - stylecheck
+  disable:
+    goimports
 
 issues:
   # Independently from option `exclude` we use default exclude patterns,

@@ -312,5 +312,30 @@ func TestTasks(t *testing.T) {
 				So(sch.Tasks(), ShouldHaveLength, 1)
 			})
 		})
+
+		Convey("CancelBackendTask", func() {
+			Convey("invalid", func() {
+				Convey("empty target", func() {
+					So(CancelBackendTask(ctx, &taskdef.CancelBackendTask{
+						TaskId: "123",
+					}), ShouldErrLike, "target is required")
+				})
+
+				Convey("empty task_id", func() {
+					So(CancelBackendTask(ctx, &taskdef.CancelBackendTask{
+						Target: "123",
+					}), ShouldErrLike, "task_id is required")
+				})
+			})
+
+			Convey("valid", func() {
+				So(CancelBackendTask(ctx, &taskdef.CancelBackendTask{
+					Target: "abc",
+					TaskId: "123",
+					Realm:  "realm",
+				}), ShouldBeNil)
+				So(sch.Tasks(), ShouldHaveLength, 1)
+			})
+		})
 	})
 }
