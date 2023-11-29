@@ -22,6 +22,30 @@
       },
       "revId": "66e2ef358a3da5a0d2daf4504c5f2cc335e4bfe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a538fe0d_a23bff2a",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-29T17:58:28Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "12c985ab_4351d69e",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 11
+      },
+      "revId": "66e2ef358a3da5a0d2daf4504c5f2cc335e4bfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
