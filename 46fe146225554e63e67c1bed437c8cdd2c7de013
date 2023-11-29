@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69f9625_6ffda43d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-29T02:00:43Z",
+      "side": 1,
+      "message": "Agree, I was thinking about using the labels to track a schema version. Let me land this CL and loop back with a follow-up.\n\nOne of the things I want is an ability to do is periodically force a refresh of the BigQuery View as currently the schema shown in BigQuery studio is \u0027stuck\u0027 from the time the view is defined, even if the underlying table is updated (image the view being SELECT * FROM base_table WHERE project \u003d \u0027chromium\u0027).",
+      "parentUuid": "42ed3124_0c573fd2",
+      "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c219c0_c2f1f5fe",
@@ -220,6 +238,30 @@
       "writtenOn": "2023-11-29T00:16:28Z",
       "side": 1,
       "message": "```\nfieldCopy :\u003d *fieldSchema\ncopy \u003d append(copy, \u0026fieldCopy)\n```\n\n(the same thing, slightly shorter)",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 32
+      },
+      "revId": "46fe146225554e63e67c1bed437c8cdd2c7de013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142c9b05_334b88d8",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-29T02:00:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd8abb8_9578d8bf",
       "range": {
         "startLine": 363,
         "startChar": 2,
