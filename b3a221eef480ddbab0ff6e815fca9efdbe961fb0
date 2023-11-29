@@ -22,6 +22,30 @@
       },
       "revId": "b3a221eef480ddbab0ff6e815fca9efdbe961fb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b139c8_1099a8a6",
+        "filename": "milo/ui/src/common/tools/cluster_utils/cluster_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-11-29T04:58:11Z",
+      "side": 1,
+      "message": "analytics might not be the best name as I am going to work on adding some google analytics utils later on for clicks and other functionality based telemetry, I also think this might be ok as we are getting unique bugs from luci analysis clusters, I will rename the method to something that reflect that.",
+      "parentUuid": "2434c27a_e7797455",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "b3a221eef480ddbab0ff6e815fca9efdbe961fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
