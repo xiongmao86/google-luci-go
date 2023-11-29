@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4768e2d_bd34a64a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-29T08:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cc4e5a9_5146f324",
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b635c52d_431b7f9c",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-28T22:54:50Z",
       "side": 1,
       "message": "```suggestion\n\t\t// Config Group name\n```\nCG is not a common acronym in LUCI CV",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 7
+      },
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5adedb8_55665668",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-29T08:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b635c52d_431b7f9c",
       "range": {
         "startLine": 116,
         "startChar": 5,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc7d705_0599925a",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-29T08:22:04Z",
+      "side": 1,
+      "message": "It was for readability in the graph and in case we may add a support for other modes in the future, e.g., mega-run (I\u0027m sorry if it\u0027s N/A in this context.)\n\nI was actually on the fence, but now I agree to remove it.",
+      "parentUuid": "c419982f_6da0ae11",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "809f6290_0472b702",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-11-28T22:54:50Z",
       "side": 1,
       "message": "I\u0027d argue that we don\u0027t bucketizes it for now to reduce the complexity until it becomes a problem. iirc, 95% of the CL would have just \u003c5 dependencies (though I forgot where the source comes from). That means we should have a lot of combination.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 22
+      },
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce099fd5_c9e04045",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-29T08:22:04Z",
+      "side": 1,
+      "message": "Agreed; removed",
+      "parentUuid": "809f6290_0472b702",
       "range": {
         "startLine": 120,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18547cd4_5bee4cc1",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-29T08:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f349516_2d4fd71a",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5704c02_9ac834ac",
@@ -123,6 +237,24 @@
       "writtenOn": "2023-11-28T22:54:50Z",
       "side": 1,
       "message": "nit: would it be clearer if we emit metrics in a deferred operation here based on the status in the event rather than making it part of the notify function? You probably also need to move isCancelled declaration up here.",
+      "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546efacc_348637fb",
+        "filename": "cv/internal/prjmanager/cltriggerer/cltriggerer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-29T08:22:04Z",
+      "side": 1,
+      "message": "good call. done",
+      "parentUuid": "a5704c02_9ac834ac",
       "revId": "a6ed0a9adfb70abbae445253c97865447d52755c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
