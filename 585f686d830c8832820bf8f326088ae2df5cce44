@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5716a79_edd6a5a8",
+        "filename": "buildbucket/appengine/rpc/synthesize_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-29T01:02:16Z",
+      "side": 0,
+      "message": "This line doesn\u0027t have any effect. So remove it",
+      "revId": "585f686d830c8832820bf8f326088ae2df5cce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
