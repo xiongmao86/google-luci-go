@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f531b1fc_f249258f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-29T17:35:03Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "cb0517ef1f70ba3241882624b5f5024e686f8a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cbf9b09_ef9b802a",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-29T17:35:03Z",
+      "side": 1,
+      "message": "nit: consider naming it as `num_deps` which to me is more readable then n_deps",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "cb0517ef1f70ba3241882624b5f5024e686f8a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
