@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "961c77f3_7146b311",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-29T01:50:11Z",
+      "side": 1,
+      "message": "Chatted offline. Will move the `enqueuing` logic into `CreateBackendTask` outside of a transaction, so that dscache is able to use there.",
+      "parentUuid": "bd571cd7_43fbc3d4",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "143f3301_1a250df9",
         "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
         "patchSetId": 3
