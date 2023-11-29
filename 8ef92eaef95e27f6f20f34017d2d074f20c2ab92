@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f4b58b8_7dbce450",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-29T00:17:58Z",
+      "side": 1,
+      "message": "It\u0027s related to the comment I left here - https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5068183/comment/9100c0fd_66e8cfd3/.",
+      "parentUuid": "143f3301_1a250df9",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 31
+      },
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "359e9ab9_4fc108af",
         "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
         "patchSetId": 3
@@ -60,6 +84,24 @@
       "writtenOn": "2023-11-29T00:10:21Z",
       "side": 1,
       "message": "nit: add new line",
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc14e5d8_01e89155",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-29T00:17:58Z",
+      "side": 1,
+      "message": "going to add it",
+      "parentUuid": "359e9ab9_4fc108af",
       "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "763daa4a_8c4999cd",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-29T00:17:58Z",
+      "side": 1,
+      "message": "^ replied above. I left a comment in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5068183/comment/9100c0fd_66e8cfd3/, which briefly explain my thinking. With that comment, I send this CL first to get some high-level agreement to avoid some back-and-forth in the actual implementation.",
+      "parentUuid": "ec7603de_98b01aa7",
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "042a5303_fad5bebb",
         "filename": "buildbucket/appengine/tasks/tasks.go",
         "patchSetId": 3
@@ -94,6 +154,24 @@
       "writtenOn": "2023-11-29T00:10:21Z",
       "side": 1,
       "message": "Should there be a delay after each check?",
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4acf3ce0_f4010298",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-11-29T00:17:58Z",
+      "side": 1,
+      "message": "yep, there will be when it enqueue the next task.",
+      "parentUuid": "042a5303_fad5bebb",
       "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
