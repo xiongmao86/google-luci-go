@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "328d5b85_bc6f7dbe",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-11-29T09:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ee3fbcb_3ddda522",
+      "range": {
+        "startLine": 1632,
+        "startChar": 39,
+        "endLine": 1632,
+        "endChar": 47
+      },
+      "revId": "5dc9cb081f650b57ef5f912c84827f2ef0a9dbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "575632f6_34418b61",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-11-28T23:11:16Z",
       "side": 1,
       "message": "I wouldn\u0027t recommend adding this new field as this is **NOT** a LUCI CV feature. I\u0027m wondering if we can reuse the existing disable_reuse field. i.e. if disable_reuse is true that means check_all_revision_kinds is true in tricium config.",
+      "revId": "5dc9cb081f650b57ef5f912c84827f2ef0a9dbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c663279_5210ffa1",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-11-29T09:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "575632f6_34418b61",
       "revId": "5dc9cb081f650b57ef5f912c84827f2ef0a9dbc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
