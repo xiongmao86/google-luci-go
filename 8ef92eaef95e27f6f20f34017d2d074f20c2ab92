@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bae3038_ca6c2706",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-29T00:48:38Z",
+      "side": 1,
+      "message": "I\u0027d expect us start checking heartbeat after creating the backend task. Like what if the backend crashes before even starting the build?",
+      "parentUuid": "9100c0fd_66e8cfd3",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "143f3301_1a250df9",
         "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
         "patchSetId": 3
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "It\u0027s related to the comment I left here - https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5068183/comment/9100c0fd_66e8cfd3/.",
       "parentUuid": "143f3301_1a250df9",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 31
+      },
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ab962f_a90142a3",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-29T00:48:38Z",
+      "side": 1,
+      "message": "Ah I missed that... will move the discussion there",
+      "parentUuid": "0f4b58b8_7dbce450",
       "range": {
         "startLine": 150,
         "startChar": 0,
