@@ -296,6 +296,17 @@ func init() {
 			return SyncBuildsWithBackendTasks(ctx, t.Backend, t.Project)
 		},
 	})
+
+	tq.RegisterTaskClass(tq.TaskClass{
+		ID:        "check-build-liveness",
+		Kind:      tq.Transactional,
+		Prototype: (*taskdefs.CheckBuildLiveness)(nil),
+		Queue:     "backend-go-default",
+		Handler: func(ctx context.Context, payload proto.Message) error {
+			// TODO(crbug.com/1502975): implement it.
+			return errors.New("check-build-liveness hasn't been implemented")
+		},
+	})
 }
 
 // CancelSwarmingTask enqueues a task queue task to cancel the given Swarming
@@ -405,5 +416,22 @@ func SyncWithBackend(ctx context.Context, backend, project string) error {
 			Backend: backend,
 			Project: project,
 		},
+	})
+}
+
+// CheckBuildLiveness enqueues a task queue task to check a build's liveness.
+func CheckBuildLiveness(ctx context.Context, buildID int64, heartbeatTimeout, delay uint32) error {
+	switch {
+	case buildID <= 0:
+		return errors.Reason("build_id is invalid").Err()
+	case heartbeatTimeout == 0:
+		return errors.Reason("heartbeat timeout must larger than 0").Err()
+	}
+	return tq.AddTask(ctx, &tq.Task{
+		Payload: &taskdefs.CheckBuildLiveness{
+			BuildId:          buildID,
+			HeartbeatTimeout: heartbeatTimeout,
+		},
+		Delay: time.Duration(delay) * time.Second,
 	})
 }
