@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29637038_4d2043b5",
+        "filename": "analysis/proto/v1/sources.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-30T05:49:28Z",
+      "side": 1,
+      "message": "This is yuck, but we should be able to get away with it because this Sources message is currently only used:\n1. in BQ schema (for which type changes don\u0027t matter, only structure + field names matter)\n2. in stored failures in GCS.\n\nI.E. I believe it is not present on the pRPC interface.\n\nBecause we are doing this replacement, we need binary compatibility from Changelist -\u003e GerritChange.",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "18c9d1e06e10897445c5641366d54359209b9e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66b30be_118e61a3",
+        "filename": "analysis/proto/v1/sources.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-30T05:49:28Z",
+      "side": 1,
+      "message": "We need to dodge this, because this the field ID for owner_kind (see Changelist below).",
+      "revId": "18c9d1e06e10897445c5641366d54359209b9e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfdf0aa9_0e3f6d80",
+        "filename": "analysis/proto/v1/sources.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-30T05:49:28Z",
+      "side": 1,
+      "message": "FYI: int32 -\u003e int64 is a compatible change.\nhttps://protobuf.dev/programming-guides/proto3/#updating",
+      "revId": "18c9d1e06e10897445c5641366d54359209b9e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
