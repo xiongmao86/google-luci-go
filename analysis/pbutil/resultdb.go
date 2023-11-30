@@ -186,12 +186,12 @@ func GitilesCommitFromResultDB(c *rdbpb.GitilesCommit) *pb.GitilesCommit {
 
 // ChangelistFromResultDB returns the LUCI Analysis gerrit changelist
 // corresponding to a ResultDB gerrit changelist.
-func ChangelistFromResultDB(cl *rdbpb.GerritChange) *pb.Changelist {
-	return &pb.Changelist{
-		Host:      cl.Host,
-		Change:    cl.Change,
-		Patchset:  int32(cl.Patchset),
-		OwnerKind: pb.ChangelistOwnerKind_CHANGELIST_OWNER_UNSPECIFIED,
+func ChangelistFromResultDB(cl *rdbpb.GerritChange) *pb.GerritChange {
+	return &pb.GerritChange{
+		Host:     cl.Host,
+		Project:  cl.Project,
+		Change:   cl.Change,
+		Patchset: cl.Patchset,
 	}
 }
 
