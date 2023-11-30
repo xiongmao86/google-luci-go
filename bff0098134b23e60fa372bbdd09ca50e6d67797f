@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1922d13_d73ec214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-30T17:23:05Z",
+      "side": 1,
+      "message": "test for crbug.com/1506578\n- http://b/1234",
+      "revId": "bff0098134b23e60fa372bbdd09ca50e6d67797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
