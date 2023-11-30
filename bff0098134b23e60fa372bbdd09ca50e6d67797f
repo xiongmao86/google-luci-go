@@ -16,6 +16,41 @@
       "message": "test for crbug.com/1506578\n- http://b/1234",
       "revId": "bff0098134b23e60fa372bbdd09ca50e6d67797f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1311f707_9c7549cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-30T17:24:07Z",
+      "side": 1,
+      "message": "another",
+      "revId": "bff0098134b23e60fa372bbdd09ca50e6d67797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b73b11f_08642380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-30T17:24:07Z",
+      "side": 1,
+      "message": "another test, but with https://b/12345",
+      "parentUuid": "c1922d13_d73ec214",
+      "revId": "bff0098134b23e60fa372bbdd09ca50e6d67797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
