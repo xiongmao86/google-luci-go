@@ -328,7 +328,7 @@ func TestValidateProjectDetailed(t *testing.T) {
 			})
 
 			mode := &cfgpb.Mode{
-				Name:            "QUICK_DRY_RUN",
+				Name:            "TEST_RUN",
 				CqLabelValue:    1,
 				TriggeringLabel: "TEST_RUN_LABEL",
 				TriggeringValue: 2,
@@ -379,22 +379,10 @@ func TestValidateProjectDetailed(t *testing.T) {
 			// Tests for additional mode specific verifiers.
 			Convey("additional_modes", func() {
 				cfg.ConfigGroups[0].AdditionalModes = []*cfgpb.Mode{mode}
-				Convey("reserved names", func() {
-					Convey("DRY_RUN", func() { mode.Name = "DRY_RUN" })
-					Convey("FULL_RUN", func() { mode.Name = "FULL_RUN" })
-
-					validateProjectConfig(vctx, &cfg)
-					So(vctx.Finalize(), ShouldErrLike, "MUST be `QUICK_DRY_RUN`")
-				})
-				Convey("not QUICK_DRY_RUN", func() {
-					mode.Name = "TEST_RUN"
-					validateProjectConfig(vctx, &cfg)
-					So(vctx.Finalize(), ShouldErrLike, "MUST be `QUICK_DRY_RUN`")
-				})
 				Convey("duplicate names", func() {
 					cfg.ConfigGroups[0].AdditionalModes = []*cfgpb.Mode{mode, mode}
 					validateProjectConfig(vctx, &cfg)
-					So(vctx.Finalize(), ShouldErrLike, `"QUICK_DRY_RUN" is already in use`)
+					So(vctx.Finalize(), ShouldErrLike, `"TEST_RUN" is already in use`)
 				})
 			})
 
