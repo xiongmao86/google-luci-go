@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f301e4_94d16cac",
+        "filename": "buildbucket/appengine/internal/clients/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-30T18:53:22Z",
+      "side": 1,
+      "message": "nit, could you change this to in to be consistent with others?\n\nAnd we should also change the signitures below...",
+      "range": {
+        "startLine": 39,
+        "startChar": 30,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8665c6_83ae73c0",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-30T18:53:22Z",
+      "side": 1,
+      "message": "GetId()",
+      "range": {
+        "startLine": 182,
+        "startChar": 82,
+        "endLine": 182,
+        "endChar": 85
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da16d4ff_2f56ce00",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-30T18:53:22Z",
+      "side": 1,
+      "message": "We don\u0027t need to check hostname here, right?",
+      "range": {
+        "startLine": 182,
+        "startChar": 35,
+        "endLine": 182,
+        "endChar": 57
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f232300_c62e9ea6",
+        "filename": "buildbucket/appengine/tasks/cancel_backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-30T18:53:22Z",
+      "side": 1,
+      "message": "I\u0027d prefer if all validations happen at the same place...",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3317d757_6ca5ad8f",
+        "filename": "buildbucket/appengine/tasks/cancel_backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-30T18:53:22Z",
+      "side": 1,
+      "message": "Check the error like https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/swarming.go;l\u003d237?",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7e4d8f_231eee75",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-30T18:53:22Z",
+      "side": 1,
+      "message": "From the code the usage of realm is just to get project from it? Then why not directly pass in project?\n\n(I assume you try to follow the same practice as CancelSwarmingTaskGo, which supposedly followed CancelSwarmingTask, but I think passing project should be good enough)",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c7a8bc_33d8fcf8",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-11-30T18:53:22Z",
+      "side": 1,
+      "message": "Realm is also required, right?",
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
