@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b631720_892a4d75",
+        "filename": "buildbucket/appengine/internal/clients/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-30T19:22:52Z",
+      "side": 1,
+      "message": "sgtm. I changed them all!",
+      "parentUuid": "d4f301e4_94d16cac",
+      "range": {
+        "startLine": 39,
+        "startChar": 30,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb8665c6_83ae73c0",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ee57c4_ba872115",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-30T19:22:52Z",
+      "side": 1,
+      "message": "removed!",
+      "parentUuid": "da16d4ff_2f56ce00",
+      "range": {
+        "startLine": 182,
+        "startChar": 35,
+        "endLine": 182,
+        "endChar": 57
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f7b7d6_1aa595da",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-30T19:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb8665c6_83ae73c0",
+      "range": {
+        "startLine": 182,
+        "startChar": 82,
+        "endLine": 182,
+        "endChar": 85
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f232300_c62e9ea6",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-30T18:53:22Z",
       "side": 1,
       "message": "I\u0027d prefer if all validations happen at the same place...",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f583dd_c0cf56dd",
+        "filename": "buildbucket/appengine/tasks/cancel_backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-30T19:22:52Z",
+      "side": 1,
+      "message": "sgtm. moved this with the others.",
+      "parentUuid": "5f232300_c62e9ea6",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d29cc4c_ba3aad51",
+        "filename": "buildbucket/appengine/tasks/cancel_backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-30T19:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3317d757_6ca5ad8f",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed7e4d8f_231eee75",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32343fd2_80759eb5",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-30T19:22:52Z",
+      "side": 1,
+      "message": "So I thought that `ValidateRealm` was doing some fancier stuff, but I checked it and it\u0027s just string validation. So yes going to use project here.",
+      "parentUuid": "ed7e4d8f_231eee75",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c7a8bc_33d8fcf8",
@@ -152,6 +296,24 @@
       "writtenOn": "2023-11-30T18:53:22Z",
       "side": 1,
       "message": "Realm is also required, right?",
+      "revId": "5f3574463596fc67135cfedfdf68667038156207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d6d34d_55396f1b",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-30T19:22:52Z",
+      "side": 1,
+      "message": "removed realm, but put project validation in here now.",
+      "parentUuid": "f3c7a8bc_33d8fcf8",
       "revId": "5f3574463596fc67135cfedfdf68667038156207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
