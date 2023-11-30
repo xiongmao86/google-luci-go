@@ -16,6 +16,52 @@
       "message": "LGTM on bisection and LUCI analysis changes. I\u0027ll let Vadim review the changes on the other files.",
       "revId": "ca277da83ae786a3873a519d2f0ea5a2b09af162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80d660b_463760f6",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-30T01:57:19Z",
+      "side": 1,
+      "message": "I wonder if it will \"break\" some internal BQ view caches or something like that. I guess we\u0027ll never know.",
+      "range": {
+        "startLine": 173,
+        "startChar": 18,
+        "endLine": 175,
+        "endChar": 51
+      },
+      "revId": "ca277da83ae786a3873a519d2f0ea5a2b09af162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7230db_decfa182",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-30T01:57:19Z",
+      "side": 1,
+      "message": ":) very specific",
+      "range": {
+        "startLine": 198,
+        "startChar": 16,
+        "endLine": 198,
+        "endChar": 20
+      },
+      "revId": "ca277da83ae786a3873a519d2f0ea5a2b09af162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
