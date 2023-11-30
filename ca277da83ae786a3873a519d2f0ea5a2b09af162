@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb95b65c_f2d3aeb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-30T00:05:57Z",
+      "side": 1,
+      "message": "LGTM on bisection and LUCI analysis changes. I\u0027ll let Vadim review the changes on the other files.",
+      "revId": "ca277da83ae786a3873a519d2f0ea5a2b09af162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
