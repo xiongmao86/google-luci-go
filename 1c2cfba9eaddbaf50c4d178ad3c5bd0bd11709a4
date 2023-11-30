@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abdf613_a0124d54",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-30T04:16:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "19878a89_6208894c",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b2b39b_aaa84fa0",
@@ -267,6 +291,24 @@
       "side": 1,
       "message": "`COUNT(DISTINCT ...)` here is to support `runCountSQL`, and `runCountSQL` naturally takes care of the duplicates.\nAdded a comment in the documentation for `rule.runCountSQL` above.",
       "parentUuid": "40b2b39b_aaa84fa0",
+      "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4a4746_5459eb63",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-30T04:16:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bab9d5aa_08a8727d",
       "revId": "1c2cfba9eaddbaf50c4d178ad3c5bd0bd11709a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
