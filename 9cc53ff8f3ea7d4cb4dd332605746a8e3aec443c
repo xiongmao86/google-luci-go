@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b3454a6_2ac13a9a",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-11-30T04:16:12Z",
+      "side": 1,
+      "message": "optional: add \u0027IGNORE NULLS\u0027 to filter out elements you don\u0027t need early\n\nhttps://cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#array_agg",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 6
+      },
+      "revId": "9cc53ff8f3ea7d4cb4dd332605746a8e3aec443c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
