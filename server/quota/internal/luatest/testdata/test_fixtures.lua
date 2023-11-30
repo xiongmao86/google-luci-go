@@ -81,17 +81,6 @@ function redis.call(method, ...)
     return (redis.DATA[key] or {})[field]
   end
 
-  if method == "HMGET" then
-    local key, field, field2, field3 = check({
-      {"key", "string"},
-      {"field", "string"},
-      {"field2", "string"},
-      {"field3", "string"},
-    })
-    local subCache = (redis.DATA[key] or {})
-    return {subCache[field], subCache[field2], subCache[field3]}
-  end
-
   if method == "HSET" and arg.n == 3 then
     local key, field, value = check({
       {"key", "string"},
@@ -119,24 +108,6 @@ function redis.call(method, ...)
     end
     subCache[field] = tostring(value)
     subCache[field2] = tostring(value3)
-    return
-  end
-
-  if method == "HSET" then
-    local key, field, value, field2, value2, field3, value3 = check({
-      {"key", "string"},
-      {"field", "string"}, {"value", "string"},
-      {"field2", "string"}, {"value2", "string"},
-      {"field3", "string"}, {"value3", "string"},
-    })
-    local subCache = redis.DATA[key]
-    if subCache == nil then
-      subCache = {}
-      redis.DATA[key] = subCache
-    end
-    subCache[field] = tostring(value)
-    subCache[field2] = tostring(value2)
-    subCache[field3] = tostring(value3)
     return
   end
 

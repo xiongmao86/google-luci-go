@@ -271,16 +271,18 @@ function testAccountApplyOpFinitePolicy()
   local account = Account:get(KEYS[1])
 
   local updateAccountPolicy = function(config, key, limit)
+    local ref = PB.new("go.chromium.org.luci.server.quota.quotapb.PolicyRef", {
+      config = config,
+      key = key,
+    })
     local p = {
       pb = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy", {
         limit = limit,
       }),
-      policy_ref = PB.new("go.chromium.org.luci.server.quota.quotapb.PolicyRef", {
-        config = config,
-        key = key,
-      }),
+      policy_ref = ref,
     }
     account:setPolicy(p)
+    return ref
   end
 
   local setOp = function(cur, amt, options, relative_to, ref)
@@ -295,36 +297,36 @@ function testAccountApplyOpFinitePolicy()
 
   updateAccountPolicy("policy_key", "policy_name", 1000)
 
-  lu.assertEquals(account:applyOp(setOp(20, 300)), nil)  -- increase < limit
+  lu.assertEquals(account:applyOp(setOp(20, 300), {}), nil)  -- increase < limit
   lu.assertEquals(account.pb.balance, 300)
-  lu.assertEquals(account:applyOp(setOp(20, 5)), nil)    -- decrease > 0
+  lu.assertEquals(account:applyOp(setOp(20, 5), {}), nil)    -- decrease > 0
   lu.assertEquals(account.pb.balance, 5)
-  lu.assertEquals(account:applyOp(setOp(20, 1000)), nil) -- increase == limit
+  lu.assertEquals(account:applyOp(setOp(20, 1000), {}), nil) -- increase == limit
   lu.assertEquals(account.pb.balance, 1000)
-  lu.assertEquals(account:applyOp(setOp(20, 0)), nil)    -- decrease == 0
+  lu.assertEquals(account:applyOp(setOp(20, 0), {}), nil)    -- decrease == 0
   lu.assertEquals(account.pb.balance, 0)
 
-  lu.assertEquals(account:applyOp(setOp(-100, 300)), nil)  -- increase < limit
+  lu.assertEquals(account:applyOp(setOp(-100, 300), {}), nil)  -- increase < limit
   lu.assertEquals(account.pb.balance, 300)
-  lu.assertEquals(account:applyOp(setOp(-100, -50)), nil)  -- increase < limit
+  lu.assertEquals(account:applyOp(setOp(-100, -50), {}), nil)  -- increase < limit
   lu.assertEquals(account.pb.balance, -50)
-  lu.assertEquals(account:applyOp(setOp(-100, 0)), nil)    -- increase == 0
+  lu.assertEquals(account:applyOp(setOp(-100, 0), {}), nil)    -- increase == 0
   lu.assertEquals(account.pb.balance, 0)
-  lu.assertEquals(account:applyOp(setOp(-100, 1000)), nil) -- increase == limit
+  lu.assertEquals(account:applyOp(setOp(-100, 1000), {}), nil) -- increase == limit
   lu.assertEquals(account.pb.balance, 1000)
 
-  lu.assertEquals(account:applyOp(setOp(2000, 300)), nil)  -- decrease < limit
+  lu.assertEquals(account:applyOp(setOp(2000, 300), {}), nil)  -- decrease < limit
   lu.assertEquals(account.pb.balance, 300)
-  lu.assertEquals(account:applyOp(setOp(2000, 1000)), nil) -- decrease == limit
+  lu.assertEquals(account:applyOp(setOp(2000, 1000), {}), nil) -- decrease == limit
   lu.assertEquals(account.pb.balance, 1000)
-  lu.assertEquals(account:applyOp(setOp(2000, 0)), nil)    -- decrease == 0
+  lu.assertEquals(account:applyOp(setOp(2000, 0), {}), nil)    -- decrease == 0
   lu.assertEquals(account.pb.balance, 0)
 
   -- soft cap
-  lu.assertEquals(account:applyOp(setOp(2000, 1500)), nil) -- decrease < limit
+  lu.assertEquals(account:applyOp(setOp(2000, 1500), {}), nil) -- decrease < limit
   lu.assertEquals(account.pb.balance, 1000)
   -- hard cap
-  lu.assertEquals(account:applyOp(setOp(2000, 1500, DO_NOT_CAP_PROPOSED)), nil) -- decrease < limit
+  lu.assertEquals(account:applyOp(setOp(2000, 1500, DO_NOT_CAP_PROPOSED), {}), nil) -- decrease < limit
   lu.assertEquals(account.pb.balance, 1500)
 
   local rslt = {}
@@ -349,11 +351,13 @@ function testAccountApplyOpFinitePolicy()
 
   -- WITH_POLICY_LIMIT_DELTA test cases
   local rslt = {}
-  updateAccountPolicy("config1", "key1", 5)
+  local originalRef = updateAccountPolicy("config1", "key1", 5)
   local ref = setPolicy("config2", "key2", {limit = 10})
   Account.applyOp(account, setOp(3, -2, WITH_POLICY_LIMIT_DELTA, "CURRENT_BALANCE", ref), rslt) -- policy limit increase 5 < 10
   lu.assertEquals(rslt.previous_balance_adjusted, 8)
   lu.assertEquals(account.pb.balance, 6)
+  lu.assertEquals(rslt.new_policy_ref, ref)
+  lu.assertEquals(rslt.previous_policy_ref, originalRef)
 
   local rslt = {}
   local ref = setPolicy("config3", "key3", {limit = 5})
@@ -404,19 +408,19 @@ function testAccountApplyOpInfinitePolicy()
     })
   end
 
-  lu.assertEquals(account:applyOp(setOp(0)), nil)
+  lu.assertEquals(account:applyOp(setOp(0), {}), nil)
   lu.assertEquals(account.pb.balance, 1000)
-  lu.assertEquals(account:applyOp(setOp(1000)), nil)
+  lu.assertEquals(account:applyOp(setOp(1000), {}), nil)
   lu.assertEquals(account.pb.balance, 1000)
-  lu.assertEquals(account:applyOp(setOp(500)), nil)
+  lu.assertEquals(account:applyOp(setOp(500), {}), nil)
   lu.assertEquals(account.pb.balance, 1000)
-  lu.assertEquals(account:applyOp(setOp(1234)), nil)
+  lu.assertEquals(account:applyOp(setOp(1234), {}), nil)
   lu.assertEquals(account.pb.balance, 1000)
 
   -- we can, however, start with a higher than limit balance.
   local op = setOp(1234, DO_NOT_CAP_PROPOSED)
   account.pb.balance = 2000
-  lu.assertEquals(account:applyOp(op), nil)
+  lu.assertEquals(account:applyOp(op, {}), nil)
   lu.assertEquals(account.pb.balance, 1234)
 
   local rslt = {}
@@ -458,17 +462,17 @@ function testAccountApplyOpZeroPolicy()
     })
   end
 
-  lu.assertEquals(account:applyOp(setOp(0, 0)), nil)
+  lu.assertEquals(account:applyOp(setOp(0, 0), {}), nil)
   lu.assertEquals(account.pb.balance, 0)
-  lu.assertEquals(account:applyOp(setOp(100, 1)), nil)
+  lu.assertEquals(account:applyOp(setOp(100, 1), {}), nil)
   lu.assertEquals(account.pb.balance, 0)
-  lu.assertEquals(account:applyOp(setOp(100, 1, DO_NOT_CAP_PROPOSED)), nil)
+  lu.assertEquals(account:applyOp(setOp(100, 1, DO_NOT_CAP_PROPOSED), {}), nil)
   lu.assertEquals(account.pb.balance, 1)
-  lu.assertEquals(account:applyOp(setOp(2000, 1000)), nil)
+  lu.assertEquals(account:applyOp(setOp(2000, 1000), {}), nil)
   lu.assertEquals(account.pb.balance, 0)
-  lu.assertEquals(account:applyOp(setOp(2000, 1000, DO_NOT_CAP_PROPOSED)), nil)
+  lu.assertEquals(account:applyOp(setOp(2000, 1000, DO_NOT_CAP_PROPOSED), {}), nil)
   lu.assertEquals(account.pb.balance, 1000)
-  lu.assertEquals(account:applyOp(setOp(-2000, -1000)), nil)
+  lu.assertEquals(account:applyOp(setOp(-2000, -1000), {}), nil)
   lu.assertEquals(account.pb.balance, -1000)
 
   local rslt = {}
@@ -507,13 +511,16 @@ function testAccountApplyOpAddPolicy()
 
   local account = Account:get(KEYS[1])
 
+  local rslt = {}
   account:applyOp(mkOp({
     policy_ref = ref,
     relative_to = "CURRENT_BALANCE",
     delta = 13,
-  }))
+  }), rslt)
 
   lu.assertEquals(account.pb.balance, 33)
+
+  lu.assertEquals(rslt.new_policy_ref, ref)
 end
 
 function testApplyOpsOK()

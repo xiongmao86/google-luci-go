@@ -116,9 +116,16 @@ func TestFullFlow(t *testing.T) {
 					So(err, ShouldBeNil)
 					So(rsp, ShouldResembleProto, &quotapb.ApplyOpsResponse{
 						Results: []*quotapb.OpResult{
-							{NewBalance: 128, AccountStatus: quotapb.OpResult_CREATED},
+							{NewBalance: 128, AccountStatus: quotapb.OpResult_CREATED, NewPolicyRef: &quotapb.PolicyRef{
+								Config: cfgKey,
+								Key:    polKeyStr,
+							}},
 						},
 						OriginallySet: timestamppb.New(clock.Now(ctx)),
+						Fingerprint: &quotapb.ApplyOpsRequestFingerprint{
+							Scheme: 1,
+							Hash:   "1b5a91c0df489ab1ad379fe2107c628b574a1058e7518682bc375ba706eadbbc",
+						},
 					})
 					So(s.TTL(quotakeys.RequestDedupKey(&quotapb.RequestDedupKey{
 						Ident:     string(auth.CurrentIdentity(ctx)),

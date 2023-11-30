@@ -29,8 +29,13 @@ function testMillis()
   lu.assertEquals(Utils.Millis(dur), 127019)
 end
 
+local UpdateAccountsInput = "go.chromium.org.luci.server.quota.quotapb.UpdateAccountsInput"
+local ApplyOpsRequestFingerprint = "go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint"
+local ApplyOpsResponse = "go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse"
+local OpResult = "go.chromium.org.luci.server.quota.quotapb.OpResult"
+
 function testWithRequestIDNoKey()
-  local req = PB.new("go.chromium.org.luci.server.quota.quotapb.UpdateAccountsInput")
+  local req = PB.new(UpdateAccountsInput)
 
   local ret = Utils.WithRequestID(req, function()
     return PB.new("google.protobuf.Duration", {
@@ -43,67 +48,70 @@ function testWithRequestIDNoKey()
 end
 
 function testWithRequestIDWithKeyAndHash()
-  local req = PB.new("go.chromium.org.luci.server.quota.quotapb.UpdateAccountsInput", {
+  local req = PB.new(UpdateAccountsInput, {
     request_key = "thing",
     request_key_ttl = PB.new("google.protobuf.Duration", {
       seconds = 127,
       nanos = 19304658,
     }),
-    hash_scheme = 1,
-    hash = "i am a banana.",
+    fingerprint = PB.new(ApplyOpsRequestFingerprint, {
+      scheme = 1,
+      hash = "i am a banana.",
+    }),
   })
 
   local ret = Utils.WithRequestID(req, function()
-    return PB.new("google.protobuf.Duration", {
-      seconds = 100,
+    return PB.new(ApplyOpsResponse, {
+      results = {
+        PB.new(OpResult, {
+          new_balance = 100,
+        }),
+      },
     }), true
   end)
-  lu.assertEquals(ret, "\145d")
+  lu.assertEquals(ret, "\130\001\145\145d\004\146\001\174i am a banana.")
 
   lu.assertEquals(redis.DATA["thing"], {
-    hash="i am a banana.",
-    hash_scheme="1",
-    response="\145d",
+    response="\130\001\145\145d\004\146\001\174i am a banana.",
   })
   lu.assertEquals(redis.TTL["thing"], 127019)
 
   local ret = Utils.WithRequestID(req, function()
     error("no! this should be deduplicated!")
   end)
-  lu.assertEquals(ret, "\145d")
+  lu.assertEquals(ret, "\130\001\145\145d\004\146\001\174i am a banana.")
 
   req.hash = "not banana"
   local ret = Utils.WithRequestID(req, function()
     error("no! this should be deduplicated!")
   end)
-  lu.assertEquals(ret, {
-    error = "ERR REQUEST_HASH",
-  })
-
-  req.hash_scheme = 2 -- allowed
-  local ret = Utils.WithRequestID(req, function()
-    error("no! this should be deduplicated!")
-  end)
-  lu.assertEquals(ret, "\145d")
+  -- NOTE: cached response still has hash of 'i am a banana'
+  lu.assertEquals(ret, "\130\001\145\145d\004\146\001\174i am a banana.")
 end
 
 function testWithRequestIDError()
-  local req = PB.new("go.chromium.org.luci.server.quota.quotapb.UpdateAccountsInput", {
+  local req = PB.new(UpdateAccountsInput, {
     request_key = "thing",
     request_key_ttl = PB.new("google.protobuf.Duration", {
       seconds = 127,
       nanos = 19304658,
     }),
-    hash_scheme = 1,
-    hash = "i am a banana.",
+    fingerprint = PB.new(ApplyOpsRequestFingerprint, {
+      scheme = 1,
+      hash = "i am a banana.",
+    }),
   })
 
   local ret = Utils.WithRequestID(req, function()
-    return PB.new("google.protobuf.Duration", {
-      seconds = 100,
+    return PB.new(ApplyOpsResponse, {
+      results = {
+        PB.new(OpResult, {
+          new_balance = 100,
+        }),
+      },
     }), false
   end)
-  lu.assertEquals(ret, "\145d")
+  lu.assertEquals(ret, "\130\001\145\145d\004\146\001\174i am a banana.")
   lu.assertEquals(redis.DATA, {})
   lu.assertEquals(redis.TTL, {})
 end
