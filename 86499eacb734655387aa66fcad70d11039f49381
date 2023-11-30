@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "431be51c_88ad0048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-30T23:31:24Z",
+      "side": 1,
+      "message": "This will be problematic for flows that do \n```\nswarming spawn-tasks -json-output tasks.json\nswarming collect -requests-json tasks.json\n```\n\nAt very least `collect` implementation should learn to look inside tasksOrErrors. But I also don\u0027t like tasksOrErrors to begin with. It looks redundantly weird from JSON API perspective. Like, the objects already have \"task\" and \"error\" fields, why do we need to spell it out explicitly in the top-level field as well.\n\nI think we should use two different top-level protos:\n\n```\nmessage SpawnTasksOutputLegacy {\n  repeated swarming.v2.TaskRequestMetadataResponse tasks \u003d 1;\n}\n\nmessage SpawnTasksOutput {\n  repeated SpawnTaskResult tasks \u003d 1;\n}\n\nmessage SpawnTaskResult {\n  swarming.v2.TaskRequestMetadataResponse task \u003d 1;\n  google.rpc.Status error \u003d 2;\n}\n```\n\nThis will require adjusting `collect` to try parsing input as SpawnTasksOutput and falling back to SpawnTasksOutputLegacy on errors.\n\n`collect` doc should also be adjusted to clarify what it does if there are entries with \"error\" in the input JSON (skips them? fails the whole thing?)",
+      "revId": "86499eacb734655387aa66fcad70d11039f49381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10077d78_207852a3",
+        "filename": "client/cmd/swarming/swarmingimpl/clipb/cli.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-30T23:31:24Z",
+      "side": 1,
+      "message": "`task`\n\nthis is \"tasksOrErrors\" after all, not \"responsesOrErrors\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "86499eacb734655387aa66fcad70d11039f49381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca6a479c_5fdcd61a",
@@ -31,6 +71,30 @@
       "writtenOn": "2023-11-28T17:48:22Z",
       "side": 1,
       "message": "IIUC, protos do have a `oneof` feature but I noticed that `ResultSummaryEntry` was not using it so decided to be similar to that. Is there a particular reason for the latter case?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "86499eacb734655387aa66fcad70d11039f49381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5e453b_6bc91fc6",
+        "filename": "client/cmd/swarming/swarmingimpl/clipb/cli.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-30T23:31:24Z",
+      "side": 1,
+      "message": "For deserializing into JSON there\u0027s no difference. Just don\u0027t set multiple fields at once and the end result will be the same. Oneofs are awkward to work with in Go, so I ignored them here.",
+      "parentUuid": "ca6a479c_5fdcd61a",
       "range": {
         "startLine": 22,
         "startChar": 2,
