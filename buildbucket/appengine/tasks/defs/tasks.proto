@@ -137,3 +137,14 @@ message SyncBuildsWithBackendTasks {
   // LUCI project .
   string project = 2;
 }
+
+// CheckBuildLiveness is a task to check if any build updates are received for
+// the given build during the give time period.
+message CheckBuildLiveness {
+  // ID of a build in the datastore. See model.Build.
+  int64 build_id = 1;
+
+  // The maximum amount of time for not hearing any build updates before failing
+  // the build.
+  uint32 timeout_secs = 2;
+}
