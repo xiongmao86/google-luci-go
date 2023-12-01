@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50a6de8_530c3106",
+        "filename": "buildbucket/appengine/tasks/check_build_liveness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-01T20:33:41Z",
+      "side": 1,
+      "message": "I try to mark `ErrNoSuchEntity` and other type of datastore err with different `tq` tags. However, `common.GetBuild()` converts a datastore `ErrNoSuchEntity` to a `perm.NotFound` error, which the name is kind of weird to in this flow.  So using raw one",
+      "parentUuid": "b3983ab5_7d923bb1",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "d31c263190b1f8fdd23db297f2bab2c19e1b10e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb35b81c_88b04030",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14195964_b0679ac4",
+        "filename": "buildbucket/appengine/tasks/check_build_liveness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-01T20:33:41Z",
+      "side": 1,
+      "message": "right, should use a shorter one as well.",
+      "parentUuid": "cb35b81c_88b04030",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 103
+      },
+      "revId": "d31c263190b1f8fdd23db297f2bab2c19e1b10e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6193304_2a048659",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-12-01T18:58:42Z",
       "side": 1,
       "message": "Nit: maybe \"Build %d timed out, updating status: %s -\u003e %s\"?",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 55
+      },
+      "revId": "d31c263190b1f8fdd23db297f2bab2c19e1b10e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4852ce_56ac1346",
+        "filename": "buildbucket/appengine/tasks/check_build_liveness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-01T20:33:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6193304_2a048659",
       "range": {
         "startLine": 101,
         "startChar": 22,
