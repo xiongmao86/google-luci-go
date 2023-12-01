@@ -33,6 +33,24 @@
       "message": "LGTM, but I need some clarification on how to use this code.\n\nFrom my understanding, the latest acl config will live in context during the RPC call. So it is then up to each RPC to check the requestor against the perms in `perms.go` and the acl config?",
       "revId": "133eb5c1771422b056431777f47cf3d5d237bed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0f214e_329579cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-01T19:42:56Z",
+      "side": 1,
+      "message": "Yes, each RPC handler will need to:\n1. Extract IDs of relevant resources from the request body. For example, for ListBotTasks, the relevant resource is the bot with some ID. For CountBots the relevant resource is a list of pools to count bots in.\n2. Call corresponding State(ctx).ACL.CheckXXXPerm method. E.g. for counting bots, it would be `CheckAllPoolsPerm(ctx, pools, acls.)` (Python code has all these checks, e.g. [1] and [2]).\n3. If the request requires server-global permissions (e.g. counting bots across all pools), use `CheckServerPerm`.\n4. Check the error. `nil` means the permission is granted, `acls.IsDeniedErr(err) \u003d\u003d true` means it is denied. Any other error means the check failed internally (e.g. datastore error) and such error should be returned as is. For simple RPCs, acls.IsDeniedErr is not needed, just return the error from the ACL check directly.\n\nThis is all very hard to implement generically, what permissions to check and on what resources (and how to get them from the request) is part of the logic of each individual RPC.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/api_common.py;l\u003d628?q\u003dcount_bots%20lang:py\u0026ss\u003dchromium\n[2]: https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/realms.py;l\u003d374?q\u003dcheck_bots_list_acl%20lang:py\u0026ss\u003dchromium",
+      "parentUuid": "c35fe3a8_67e06e43",
+      "revId": "133eb5c1771422b056431777f47cf3d5d237bed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
