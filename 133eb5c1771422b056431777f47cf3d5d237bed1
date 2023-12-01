@@ -16,6 +16,23 @@
       "message": "PTAL. It will likely change, but this is the basic idea for ACLs.",
       "revId": "133eb5c1771422b056431777f47cf3d5d237bed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35fe3a8_67e06e43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-01T18:54:15Z",
+      "side": 1,
+      "message": "LGTM, but I need some clarification on how to use this code.\n\nFrom my understanding, the latest acl config will live in context during the RPC call. So it is then up to each RPC to check the requestor against the perms in `perms.go` and the acl config?",
+      "revId": "133eb5c1771422b056431777f47cf3d5d237bed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
