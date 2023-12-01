@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5760425_890c691a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-01T18:58:42Z",
+      "side": 1,
+      "message": "lgtm w/ small comments",
+      "revId": "d31c263190b1f8fdd23db297f2bab2c19e1b10e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3983ab5_7d923bb1",
+        "filename": "buildbucket/appengine/tasks/check_build_liveness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-01T18:58:42Z",
+      "side": 1,
+      "message": "use common.GetBuild()?",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "d31c263190b1f8fdd23db297f2bab2c19e1b10e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb35b81c_88b04030",
+        "filename": "buildbucket/appengine/tasks/check_build_liveness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-01T18:58:42Z",
+      "side": 1,
+      "message": "If heartbeatTimeout \u003e 0, should we also compare this value with heartbeatTimeout and use the shorter one as delay?",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 103
+      },
+      "revId": "d31c263190b1f8fdd23db297f2bab2c19e1b10e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6193304_2a048659",
+        "filename": "buildbucket/appengine/tasks/check_build_liveness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-01T18:58:42Z",
+      "side": 1,
+      "message": "Nit: maybe \"Build %d timed out, updating status: %s -\u003e %s\"?",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 55
+      },
+      "revId": "d31c263190b1f8fdd23db297f2bab2c19e1b10e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
