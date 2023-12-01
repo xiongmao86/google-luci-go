@@ -68,6 +68,24 @@
       "message": "(Ignore Tricium comments in this CL, it hasn\u0027t been updated yet to understand new configs. I\u0027ll land this CL only after updating Tricium.)",
       "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d93564_34dae188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-01T05:31:53Z",
+      "side": 1,
+      "message": "It sounded to me like fixing the outstanding errors will yield a \"fix me\" button in gerrit, which is currently not the case. But re-reading your comment, it is the \"Please fix\" button which is just a message to tell the author to fix the issue.\n\nAnyway, let\u0027s just standardise the import order and I will get used to it.",
+      "parentUuid": "fac4edea_09a25bb0",
+      "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
