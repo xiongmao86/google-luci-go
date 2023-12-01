@@ -288,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79f555c_eb39df25",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-01T21:51:53Z",
+      "side": 1,
+      "message": "speculatively marking resolved.",
+      "parentUuid": "c7a858e3_c0635f99",
+      "range": {
+        "startLine": 50,
+        "startChar": 33,
+        "endLine": 50,
+        "endChar": 69
+      },
+      "revId": "1593f8a2152cafc41daa30f17e511a0a2dcf0c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60f52b73_1f479f55",
