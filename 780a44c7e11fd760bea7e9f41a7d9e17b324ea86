@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50dc44f1_59462e2b",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-01T17:53:47Z",
+      "side": 1,
+      "message": "Oops 😄",
+      "parentUuid": "43473830_da7a6cf6",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "780a44c7e11fd760bea7e9f41a7d9e17b324ea86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a88ba2d2_f8ed5279",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-01T00:06:12Z",
       "side": 1,
       "message": "nit: just \"taskspb\" is probably good enough, considering this is already under \"bq\" package.\n\nAlso I\u0027d recommend to rename the directory to match the package name (i.e. be \"taskspb\" as well). This is default in Go.",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "780a44c7e11fd760bea7e9f41a7d9e17b324ea86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20effe7d_2689f8ec",
+        "filename": "swarming/server/bq/tasksbq/bq.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-01T17:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a88ba2d2_f8ed5279",
       "range": {
         "startLine": 11,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30406ed6_40b3a046",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-01T17:53:47Z",
+      "side": 1,
+      "message": "Done. I understood the discussion to mean that `_` imports will be at the end, ordered by \"stdlib, thirdparty, firstparty\"",
+      "parentUuid": "4db78fed_3f1e8886",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 67
+      },
+      "revId": "780a44c7e11fd760bea7e9f41a7d9e17b324ea86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9036013_69ae75e0",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a064b64c_4e088535",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-01T17:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9036013_69ae75e0",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 84
+      },
+      "revId": "780a44c7e11fd760bea7e9f41a7d9e17b324ea86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edf7da40_c8fb14ca",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-12-01T00:06:12Z",
       "side": 1,
       "message": "the handler will need to be registered no matter what, it just should do nothing if *bqExportTaskRequests is false. This is because there\u0027s no easy way to make cron.yaml be different across prod and dev instances. Without registered handler, there\u0027ll be errors when Cloud Scheduler calls the route.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 23
+      },
+      "revId": "780a44c7e11fd760bea7e9f41a7d9e17b324ea86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1be71c_0de7560b",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-01T17:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edf7da40_c8fb14ca",
       "range": {
         "startLine": 135,
         "startChar": 0,

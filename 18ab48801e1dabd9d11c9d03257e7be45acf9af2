@@ -46,6 +46,30 @@
       },
       "revId": "18ab48801e1dabd9d11c9d03257e7be45acf9af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a12e21ea_009a7cc9",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-01T17:53:47Z",
+      "side": 1,
+      "message": "Ah, thanks very much for this explanation:\n\nSee - https://chrome-internal-review.googlesource.com/c/infradata/gae/+/6728718\n\nIs there some existing documentation on this process ( I may have missed it when searching )? If not, I am happy to convert your comment into a \"how to add feature flag\" doc somewhere, maybe in the swarming deployment docs.",
+      "parentUuid": "3abc34cc_cee73829",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "18ab48801e1dabd9d11c9d03257e7be45acf9af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
