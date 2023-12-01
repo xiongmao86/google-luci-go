@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6e519f_bee61077",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-01T20:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc247dc_14b4918b",
+      "range": {
+        "startLine": 434,
+        "startChar": 49,
+        "endLine": 434,
+        "endChar": 51
+      },
+      "revId": "26a4243fc7cdcd593c701d014d3fe5c09028db5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7606469_9fd90034",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d935c35b_fb39996a",
+        "filename": "buildbucket/appengine/tasks/backend_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-01T20:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7606469_9fd90034",
+      "range": {
+        "startLine": 603,
+        "startChar": 15,
+        "endLine": 603,
+        "endChar": 22
+      },
+      "revId": "26a4243fc7cdcd593c701d014d3fe5c09028db5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fabeec3_ab3c969c",
@@ -94,6 +142,24 @@
       "writtenOn": "2023-12-01T18:58:15Z",
       "side": 1,
       "message": "also check heartbeatTimeout \u003e\u003d 0?",
+      "revId": "26a4243fc7cdcd593c701d014d3fe5c09028db5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00014cfa_715e6fee",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-01T20:01:13Z",
+      "side": 1,
+      "message": "It will \u003e\u003d0. `heartbeatTimeout` type has changed to `uint32` to match with the type in proto.",
+      "parentUuid": "0fabeec3_ab3c969c",
       "revId": "26a4243fc7cdcd593c701d014d3fe5c09028db5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
