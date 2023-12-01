@@ -34,11 +34,11 @@ type Snapshot struct {
 	GlobalConfig     *AuthGlobalConfig
 	Groups           []*AuthGroup
 	IPAllowlists     []*AuthIPAllowlist
+	RealmsGlobals    *AuthRealmsGlobals
+	ProjectRealms    []*AuthProjectRealms
 
 	// TODO:
 	//   IPAllowlistAssignments
-	//   RealmsGlobals
-	//   ProjectRealms
 }
 
 // TakeSnapshot takes a consistent snapshot of the replicated subset of AuthDB
@@ -81,11 +81,17 @@ func TakeSnapshot(ctx context.Context) (snap *Snapshot, err error) {
 			snap.IPAllowlists, err = GetAllAuthIPAllowlists(ctx)
 			return
 		})
+		gr.Go(func() (err error) {
+			snap.RealmsGlobals, err = GetAuthRealmsGlobals(ctx)
+			return
+		})
+		gr.Go(func() (err error) {
+			snap.ProjectRealms, err = GetAllAuthProjectRealms(ctx)
+			return
+		})
 
 		// TODO:
 		//  IPAllowlistAssignments
-		//  RealmsGlobals
-		//  ProjectRealms
 
 		return gr.Wait()
 	}, &datastore.TransactionOptions{ReadOnly: true})
@@ -127,6 +133,11 @@ func (s *Snapshot) ToAuthDBProto() *protocol.AuthDB {
 		}
 	}
 
+	realms, err := MergeRealms(s.RealmsGlobals, s.ProjectRealms)
+	if err != nil {
+		panic(err)
+	}
+
 	return &protocol.AuthDB{
 		OauthClientId:            s.GlobalConfig.OAuthClientID,
 		OauthClientSecret:        s.GlobalConfig.OAuthClientSecret,
@@ -135,8 +146,8 @@ func (s *Snapshot) ToAuthDBProto() *protocol.AuthDB {
 		SecurityConfig:           s.GlobalConfig.SecurityConfig,
 		Groups:                   groups,
 		IpWhitelists:             allowlists,
-		IpWhitelistAssignments:   nil, // TODO
-		Realms:                   nil, // TODO
+		IpWhitelistAssignments:   nil,    // TODO
+		Realms:                   realms, // TODO
 	}
 }
 
