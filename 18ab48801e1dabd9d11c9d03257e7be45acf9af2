@@ -22,6 +22,30 @@
       },
       "revId": "18ab48801e1dabd9d11c9d03257e7be45acf9af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abc34cc_cee73829",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-01T00:06:12Z",
+      "side": 1,
+      "message": "Boolean flags are iffy, since you\u0027ll need to make their presence conditional (not just their value). Or use a special form to set they value (see how the form we use is \"non-boolean flags only\" in https://pkg.go.dev/flag#hdr-Command_line_flag_syntax).\n\nI\u0027d suggest to change this to string \"-bq-export-dataset\". If empty or a literal \"none\", do nothing.\n\nThen in https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/cmd/service-default-go.yaml\n\n```\nluci_gae_vars:\n  chromium-swarm-dev:\n    ...\n    BQ_EXPORT_DATASET: swarming\n    \nentrypoint: \u003e\n  main\n  ...\n  -bq-export-dataset ${BQ_EXPORT_DATASET}\n```\n\n(These are values that will be used when deploying GAE service manually via `gae.py upload`).\n\nThen (or even before, to be safe) in https://chrome-internal.googlesource.com/infradata/gae/+/refs/heads/main/apps/swarming/swarming.star#65 something like:\n\n```\ndef _app(..., bq_export_dataset \u003d \"none\"):\n  ...\n  vars \u003d {\n     \"BQ_EXPORT_DATASET\": bq_export_dataset,\n  }\n  ...\n```\n\nAnd finally in https://chrome-internal.googlesource.com/infradata/gae/+/refs/heads/main/apps/swarming/chromium-swarm-dev/app.star pass `bq_export_dataset \u003d \"swarming\"`\n\nEasy!",
+      "parentUuid": "8041ff7d_09a5dffa",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "18ab48801e1dabd9d11c9d03257e7be45acf9af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

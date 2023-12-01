@@ -241,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f084e49f_1bdc8fff",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-01T00:06:12Z",
+      "side": 1,
+      "message": "There\u0027s no linter for this. I personally configured my editor to show a vertical line at 80 chars and I do wrapping manually.",
+      "parentUuid": "6e12c32b_d58177ca",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 103
+      },
+      "revId": "74496ce103ff40bbc01e9cdab369ee639de322d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5be00806_0800c07f",
