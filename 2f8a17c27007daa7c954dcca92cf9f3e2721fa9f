@@ -86,6 +86,24 @@
       "parentUuid": "fac4edea_09a25bb0",
       "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9d1713_b3893746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-01T05:34:40Z",
+      "side": 1,
+      "message": "By the way, has anyone looked into VSCode integration for golangci-lint run --fix, so I can get it to run automatically on save? It seems like the sort of thing that should be possible.",
+      "parentUuid": "f7d93564_34dae188",
+      "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
