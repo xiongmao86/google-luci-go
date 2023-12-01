@@ -27,7 +27,6 @@ import (
 	taskdef "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
 
 	. "github.com/smartystreets/goconvey/convey"
-
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -309,6 +308,22 @@ func TestTasks(t *testing.T) {
 
 			Convey("valid", func() {
 				So(SyncWithBackend(ctx, "backend", "project"), ShouldBeNil)
+				So(sch.Tasks(), ShouldHaveLength, 1)
+			})
+		})
+
+		Convey("CheckBuildLiveness", func() {
+			Convey("invalid", func() {
+				Convey("build id", func() {
+					So(CheckBuildLiveness(ctx, 0, 0, time.Duration(1)), ShouldErrLike, "build_id is invalid")
+					So(sch.Tasks(), ShouldBeEmpty)
+				})
+			})
+
+			Convey("valid", func() {
+				So(datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+					return CheckBuildLiveness(ctx, 123, 60, time.Duration(1))
+				}, nil), ShouldBeNil)
 				So(sch.Tasks(), ShouldHaveLength, 1)
 			})
 		})
