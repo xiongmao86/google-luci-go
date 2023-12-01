@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c6b9aae_20273cd4",
+        "filename": "buildbucket/appengine/tasks/check_build_liveness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-01T21:06:03Z",
+      "side": 1,
+      "message": "`perm.NotFoundErr` states `\"requested resource not found or %q does not have permission to view it\"`, which I do think is appropriate in this case.\n\nBut you are right about the tq flags.\n\nWe are using `common.GetBuildEntities` here and tq tags are not applied. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/backend.go;l\u003d285\n\nI think it\u0027s fine either way, but we should be consistent.",
+      "parentUuid": "e50a6de8_530c3106",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "d31c263190b1f8fdd23db297f2bab2c19e1b10e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb35b81c_88b04030",
         "filename": "buildbucket/appengine/tasks/check_build_liveness.go",
         "patchSetId": 1
