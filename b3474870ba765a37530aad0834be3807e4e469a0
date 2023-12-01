@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b82ace_81d3754c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-01T01:47:16Z",
+      "side": 1,
+      "message": "I\u0027m getting more and more frustrated by these defaults, since I don\u0027t want to submit to them, because I think they are worse than existing style in many (but not all) LUCI packages. Defaults work OK for simple projects, but they are not a good fit for monorepo-like codebases (where the repository has multiple distinct areas). \n\nIdeally I think we need to have a per-directory config that overrides or extends the root config, e.g. in the root config we\u0027ll have\n\n```\n    sections:\n      - standard\n      - default\n      - prefix(go.chromium.org)\n      - prefix(go.chromium.org/luci/swarming)\n```\n\nbut in .../swarming/.golangci.yml we\u0027ll have\n\n```\n    sections:\n      - standard\n      - default\n      - prefix(go.chromium.org)\n      - prefix(go.chromium.org/luci/swarming)\n```\n\nUnfortunately golangci-lint doesn\u0027t support this, at all, \"because of the architecture\", see e.g. https://github.com/golangci/golangci-lint/issues/2689\n\nhttps://github.com/golangci/golangci-lint/issues/828 raises similar problem for monorepo codebases with multiple go.mod files, and there\u0027s a workaround proposed there to basically run golangci-lint many times, per module.\n\nA problem with this workaround is that running \"golangci-lint run ...\" will do wrong thing, since it will use only the root config.\n\nOne additional consideration is that at least in luci-go each big \"project\" is in its own top-level directory (i.e. \"analysis\", \"cipd\", ...). Mostly. There are exceptions, but I think they are not important.\n\nConsider all this, I\u0027m proposing a hack:\n\n1. Remove root .golangci.yml config. Add \".go-lintable\" file instead with a list of local paths:\n```\nanalysis\ncipd\nswarming\nclient/whatever\n...\n```\n\n2. Add a script that would visit all such lintable paths and generate .golangci.yml in them based on some single template, but taking into account per-path differences we want to introduce. Put a scary warning in it to indicate it is auto-generated. The script is meant to be run manually when changing the template or adding a top-level directory. This happens rarely.\n\n3. Modify the linter recipe to read \".lintable\" and then group directories it wants to lint per lintable path. It means for large changes across the entire repo it will run the linter multiple times (once per lintable path). This is unavoidable, since we have multiple .golangci.yml. This shouldn\u0027t be very hard change, since the recipe already knows about touched directories [1].\n\n4. Since we actually check in individual .golangci.yml and we don\u0027t fully wrap golangci-lint in a custom layer, the individual suggestion from the linter should still all mostly work as is. I.e. right now it suggest to run\n\n```\ngolangci-lint run --fix swarming/server/rpcs\n```\n\nI believe this should work because \"GolangCI-Lint also searches for config files in all directories from the directory of the first analyzed path up to the root\" [2]. Removing the root .golangci.yml is necessary to make this work, since otherwise it is picked up first.\n\n5. For large scale fixes or manual lint checks, we\u0027ll have a script that will read \".lintable\" and run \"golangci-lint run --fix \u003cdir\u003e\" N times, once per directory there. \n\nWhat do you think? If you agree this is OK, I\u0027ll implement it.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/infra_checkout/api.py;l\u003d255?q\u003dapply_golangci_lint\n[2]: https://golangci-lint.run/usage/configuration/#config-file",
+      "revId": "b3474870ba765a37530aad0834be3807e4e469a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b5fd38a_f3b47c8b",
