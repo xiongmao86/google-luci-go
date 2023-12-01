@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd693d04_86c0f71b",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-01T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6b8d0a8_ec2a3357",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "143f3301_1a250df9",
@@ -274,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8f028a_00901734",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-01T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc14e5d8_01e89155",
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec7603de_98b01aa7",
@@ -309,6 +351,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34dd2d5a_5916581b",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-01T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "763daa4a_8c4999cd",
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "042a5303_fad5bebb",
@@ -340,6 +400,24 @@
       "side": 1,
       "message": "yep, there will be when it enqueue the next task.",
       "parentUuid": "042a5303_fad5bebb",
+      "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db60084c_090663ec",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-01T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4acf3ce0_f4010298",
       "revId": "8ef92eaef95e27f6f20f34017d2d074f20c2ab92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
