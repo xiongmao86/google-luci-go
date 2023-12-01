@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a0ab5c_8309c413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-12-01T05:20:31Z",
+      "side": 1,
+      "message": "I\u0027m fine with this. Thank you for the CL with detailed explanation.",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99435c14_9788618a",
+        "filename": "scripts/regen_golangci_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-12-01T05:20:31Z",
+      "side": 1,
+      "message": "Can we have OWNERS file for this and golangci dir?\n\nI think me, Robbie and you are good candidate for that.",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e3c16f_82cf14f4",
+        "filename": "scripts/regen_golangci_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-12-01T05:20:31Z",
+      "side": 1,
+      "message": "Is it possible to use\nhttps://docs.python.org/3/library/configparser.html\nrather than custom format for this?",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
