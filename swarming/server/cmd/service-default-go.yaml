@@ -35,3 +35,4 @@ entrypoint: >
   -frontend-client-id ${OAUTH_CLIENT_ID}
   -ts-mon-account ${TS_MON_ACCOUNT}
   -cloud-error-reporting
+  -bq-export-dataset ${BQ_EXPORT_DATASET}
