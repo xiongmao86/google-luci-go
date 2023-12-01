@@ -33,6 +33,41 @@
       "message": "Looks fine to me. If this makes it easier to get rid of those annoying linter warnings, fantastic.",
       "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac4edea_09a25bb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-01T05:16:55Z",
+      "side": 1,
+      "message": "They will still happen if imports are not ordered correctly. This is a matter of what to consider \"correctly\".\n\nPreviously, \"correctly\" was\n\n```\n  import (\n    \"stdlib1\"\n    \"stdlib2\"\n\n    \"github.com/third-party/pkg1\"\n    . \"github.com/third-party/pkg2\"\n    \"github.com/third-party/pkg3\"\n\n    _ \"go.chromium.org/luci/common/blank1\"\n    \"go.chromium.org/luci/common/pkg1\"\n    \"go.chromium.org/luci/common/pkg2\"\n    . \"go.chromium.org/luci/common/pkg3\"\n    _ \"go.chromium.org/luci/some-project/blank2\"\n    \"go.chromium.org/luci/some-project/pkg1\"\n    \"go.chromium.org/luci/some-project/pkg2\"\n  )\n```\n\nThe new \"correct\" will be:\n\n```\n  import (\n    \"stdlib1\"\n    \"stdlib2\"\n\n    \"github.com/third-party/pkg1\"\n    \"github.com/third-party/pkg3\"\n\n    \"go.chromium.org/luci/common/pkg1\"\n    \"go.chromium.org/luci/common/pkg2\"\n\n    \"go.chromium.org/luci/some-project/pkg1\"\n    \"go.chromium.org/luci/some-project/pkg2\"\n\n    _ \"go.chromium.org/luci/common/blank1\"\n    _ \"go.chromium.org/luci/some-project/blank2\"\n    \n    . \"github.com/third-party/pkg2\"\n    . \"go.chromium.org/luci/common/pkg3\"\n  )\n```\n\nwhich is what I personally been using most of the time already. So for me it will fix linter warnings. I wonder if it will make it better or worse for you (either way you can technically keep ignoring linter messages).",
+      "parentUuid": "84c9fc39_e7f5f6d5",
+      "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0a4160_c0925788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-01T05:16:55Z",
+      "side": 1,
+      "message": "(Ignore Tricium comments in this CL, it hasn\u0027t been updated yet to understand new configs. I\u0027ll land this CL only after updating Tricium.)",
+      "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
