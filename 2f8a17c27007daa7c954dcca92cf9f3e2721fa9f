@@ -16,6 +16,23 @@
       "message": "Please let me know if this style makes sense to you. This is the style used in most projects I initiated, and I believe it is more prevalent in luci-go.git than the currently enforced \"all luci-go in a single section\".\n\nIf yes, I intend to (eventually) submit this CL (and similar CLs for other sections of the repo) and then join the crowed that click \"Please fix\" button in Gerrit robot comments about wrong import order.",
       "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c9fc39_e7f5f6d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-01T05:10:32Z",
+      "side": 1,
+      "message": "Looks fine to me. If this makes it easier to get rid of those annoying linter warnings, fantastic.",
+      "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
