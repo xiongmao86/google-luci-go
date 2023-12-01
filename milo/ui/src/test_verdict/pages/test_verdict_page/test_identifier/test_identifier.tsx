@@ -19,53 +19,48 @@ import RemoveCircleIcon from '@mui/icons-material/RemoveCircle';
 import ReportIcon from '@mui/icons-material/Report';
 import WarningIcon from '@mui/icons-material/Warning';
 import Grid from '@mui/material/Grid';
+import { upperFirst } from 'lodash-es';
 
+import { VARIANT_STATUS_HUMAN_READABLE_MAP } from '@/common/constants';
 import { TestVariantStatus } from '@/common/services/resultdb';
 
 import { useTestVerdict } from '../context';
 
 import { CLInfo } from './cl_info';
 
+function getTestVariantStatusLabel(status: TestVariantStatus) {
+  return upperFirst(VARIANT_STATUS_HUMAN_READABLE_MAP[status]);
+}
+
 function getTestStatusIconLabel(status: TestVariantStatus) {
+  let icon;
   switch (status) {
     case TestVariantStatus.UNEXPECTED:
-      return (
-        <>
-          <CancelIcon className="unexpected" /> Unexpectedly failed:
-        </>
-      );
+      icon = <CancelIcon className="unexpected" />;
+      break;
     case TestVariantStatus.UNEXPECTEDLY_SKIPPED:
-      return (
-        <>
-          <ReportIcon className="unexpectedly-skipped" /> Unexpectedly skipped:
-        </>
-      );
+      icon = <ReportIcon className="unexpectedly-skipped" />;
+      break;
     case TestVariantStatus.FLAKY:
-      return (
-        <>
-          <WarningIcon className="flaky" /> Flaky:
-        </>
-      );
+      icon = <WarningIcon className="flaky" />;
+      break;
     case TestVariantStatus.EXONERATED:
-      return (
-        <>
-          <RemoveCircleIcon className="exonerated" /> Exonerated:
-        </>
-      );
+      icon = <RemoveCircleIcon className="exonerated" />;
+      break;
     case TestVariantStatus.EXPECTED:
-      return (
-        <>
-          <CheckCircleIcon className="expected" /> Expected:
-        </>
-      );
+      icon = <CheckCircleIcon className="expected" />;
+      break;
     case TestVariantStatus.TEST_VARIANT_STATUS_UNSPECIFIED:
     default:
-      return (
-        <>
-          <QuestionMarkIcon className="unspecified" /> Unknown status:
-        </>
-      );
+      icon = <QuestionMarkIcon className="unspecified" />;
   }
+
+  return (
+    <>
+      {icon}
+      {getTestVariantStatusLabel(status)}:
+    </>
+  );
 }
 
 export function TestIdentifier() {
