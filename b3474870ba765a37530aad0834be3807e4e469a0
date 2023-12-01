@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2cbbf8_763f6487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-01T05:10:02Z",
+      "side": 1,
+      "message": "This is roughly what I had in mind: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5078378\n\nStill need to clean it up a bit and modify the recipe to understand .go-lintable if it exists (falling back to the existing logic otherwise, since I don\u0027t plan to touch infra.git yet).\n\nAs an example, here\u0027s what \"golangci-lint run --fix analysis/...\" produced: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5078379 It makes sense to me (though I expected much smaller diff...).\n\nAs another example, here\u0027s \"swarming\" server codebase that mostly already follows the proposed style. The linter noticed few things I manually overlooked and also code that was written by non-me... https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5078758",
+      "parentUuid": "62b82ace_81d3754c",
+      "revId": "b3474870ba765a37530aad0834be3807e4e469a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b5fd38a_f3b47c8b",
