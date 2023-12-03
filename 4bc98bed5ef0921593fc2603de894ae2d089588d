@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b72681_e8dbdbd0",
+        "filename": "milo/ui/src/build/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-03T23:19:57Z",
+      "side": 1,
+      "message": "Is this a good fit as a user facing label?\nIf I haven\u0027t read the design doc, I would\u0027ve thought this means \"the health score has a low value\", which doesn\u0027t really mean much.\n\nMaybe we should change the presentation of the builder health score to a string. e.g. instead of a label-value pair: `Health: Low Value`, show a sentence: `the builder is unreliable`, or a tag: `unreliable builder`, and add a tooltip to show the explanation/instruction.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "4bc98bed5ef0921593fc2603de894ae2d089588d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
