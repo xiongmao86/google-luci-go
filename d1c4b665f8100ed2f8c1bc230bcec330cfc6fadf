@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aeb46f0_5b4142e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-04T22:12:02Z",
+      "side": 1,
+      "message": "Please also bump the version https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/client/cipd/client.go#131 to 2.6.16.",
+      "revId": "d1c4b665f8100ed2f8c1bc230bcec330cfc6fadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092f3621_1cef7527",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1879,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-04T22:12:02Z",
+      "side": 1,
+      "message": "I\u0027d like this to be a bit more robust:\n\n1. Metadata values can be multiline. I think multi-line metadata should be printed differently, e.g. \n\n```\n  some-key1: single-line-value\n  some-key2:\n    line1\n    line2\n    line3\n```\n\n(notice indentation)\n\n2. Please move content-type check into a separate `isPrintableContentType` function and detects `text/*` and also `application/json` and `application/jwt` as printable. These come from guessMetadataContentType: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/client/cli/main.go#848\n3. Non-printable metadata is not an exception. It is expected. Instead of showing \"internal exception\" I think it will be more useful to print `fmt.Sprintf(\"\u003c%s binary, %d bytes\u003e\", md.ContentType, len(value))` which will look like:\n\n```\n  some-key3: \u003cimages/jpeg binary, 123435 bytes\u003e\n```",
+      "range": {
+        "startLine": 1865,
+        "startChar": 1,
+        "endLine": 1879,
+        "endChar": 0
+      },
+      "revId": "d1c4b665f8100ed2f8c1bc230bcec330cfc6fadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
