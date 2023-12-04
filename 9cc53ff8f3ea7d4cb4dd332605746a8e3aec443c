@@ -22,6 +22,30 @@
       },
       "revId": "9cc53ff8f3ea7d4cb4dd332605746a8e3aec443c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edaef476_afc6a914",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T01:15:23Z",
+      "side": 1,
+      "message": "It seems like `IGNORE NULLS` cannot be used with ARRAY_AGG when its used with `OVER window`.\nGot the following error when running it.\n```\nQuery error: Analytic function array_agg does not support IGNORE NULLS or RESPECT NULLS. at [6:1]\n```",
+      "parentUuid": "6b3454a6_2ac13a9a",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 6
+      },
+      "revId": "9cc53ff8f3ea7d4cb4dd332605746a8e3aec443c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
