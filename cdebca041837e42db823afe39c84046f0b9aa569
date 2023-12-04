@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be25f951_85bac56a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-04T20:40:19Z",
+      "side": 1,
+      "message": "This seems like a good solution to bad tooling :/\n\n(but I agree, this tooling is probably the best there is, currently)",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5424072e_4c794892",
+        "filename": "scripts/regen_golangci_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-04T20:40:19Z",
+      "side": 1,
+      "message": "This probably needs a dry-run or PRESUBMIT kind of a check, too? Otherwise it will get out of sync pretty quickly.",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99435c14_9788618a",
@@ -31,6 +65,46 @@
       "writtenOn": "2023-12-01T05:20:31Z",
       "side": 1,
       "message": "Can we have OWNERS file for this and golangci dir?\n\nI think me, Robbie and you are good candidate for that.",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e07193_fbb3aa7f",
+        "filename": "scripts/regen_golangci_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-04T20:40:19Z",
+      "side": 1,
+      "message": "it would be good to add a docstring for future spelunkers, even just pointing at the .go-lintable and README.md would help.\n\ne.g. probably mention that we only do this because luci-go is a \u0027monorepo\u0027 of sorts with many different logical roots. We also didn\u0027t want to maintain the yaml configs by hand for each directory, and falling back to a root config would cause other failures.",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7dbb4e_a7a5c55d",
+        "filename": "scripts/regen_golangci_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-04T20:40:19Z",
+      "side": 1,
+      "message": "I think this will still allow for e.g. `common/blah` to be their own roots, just as long as `common` is removed?",
+      "range": {
+        "startLine": 78,
+        "startChar": 49,
+        "endLine": 78,
+        "endChar": 52
+      },
       "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
