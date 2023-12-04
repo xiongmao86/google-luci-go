@@ -192,3 +192,6 @@ luci.builder(
 #   name: "b2"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

@@ -110,6 +110,9 @@ luci.cq_group(
 # }
 # ===
 #
+# === resultdb.cfg
+# ===
+#
 # === tricium-prod.cfg
 # functions {
 #   type: ANALYZER

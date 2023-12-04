@@ -1012,6 +1012,7 @@ luci.project(
     logdog = None,
     milo = None,
     notify = None,
+    resultdb = None,
     scheduler = None,
     swarming = None,
     tricium = None,
@@ -1041,6 +1042,7 @@ be used to setup permissions that apply to all resources in the project. See
 * **logdog**: appspot hostname of a LogDog service to use (if any).
 * **milo**: appspot hostname of a Milo service to use (if any).
 * **notify**: appspot hostname of a LUCI Notify service to use (if any).
+* **resultdb**: appspot hostname of a LUCI ResultDB service to use (if any).
 * **scheduler**: appspot hostname of a LUCI Scheduler service to use (if any).
 * **swarming**: appspot hostname of a Swarming service to use by default (if any).
 * **tricium**: appspot hostname of a Tricium service to use by default (if any).

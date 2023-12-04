@@ -24,3 +24,6 @@ lucicfg.emit(
 #   name: "@root"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

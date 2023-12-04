@@ -281,3 +281,6 @@ luci.realm(
 #   permissions: "luci.dev.testing3"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

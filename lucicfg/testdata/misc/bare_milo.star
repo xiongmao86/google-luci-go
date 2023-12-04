@@ -22,3 +22,6 @@ luci.milo(
 #   name: "@root"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

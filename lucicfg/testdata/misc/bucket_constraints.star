@@ -206,3 +206,6 @@ luci.bucket(
 #   name: "one-more"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

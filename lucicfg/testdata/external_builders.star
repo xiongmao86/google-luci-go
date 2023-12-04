@@ -79,3 +79,6 @@ luci.list_view_entry(
 #   name: "bucket"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===
