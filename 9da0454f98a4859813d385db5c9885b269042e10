@@ -16,6 +16,24 @@
       "message": "Not sure how this jives with the AppEngine push. The command will fail and claim there\u0027s no metadata when there is if the server isn\u0027t updated.\n\nLMK when this can go in or if your builders automagically ensure ordering.",
       "revId": "9da0454f98a4859813d385db5c9885b269042e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8ee325_1ae984a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-04T22:56:02Z",
+      "side": 1,
+      "message": "It is probably fine to land this in any order. Server update is https://chrome-internal-review.googlesource.com/c/infradata/gae/+/6740875",
+      "parentUuid": "571d72bf_7d42e8c2",
+      "revId": "9da0454f98a4859813d385db5c9885b269042e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
