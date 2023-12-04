@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f6e9b9_3dfde3f7",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_identifier/test_identifier.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T00:15:43Z",
+      "side": 1,
+      "message": "tiny nit:\nmaybe don\u0027t combine the icon and label in this function.\nInstead call the two functions separately on L82.\n```\n{getTestStatusIcon(status)}\n{getTestVariantStatusLabel(status)}\n```\nSo we can avoid using a `let` in L36.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 4
+      },
+      "revId": "3d640df1436847c0f7107240b3bcda2fbba1fcc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
