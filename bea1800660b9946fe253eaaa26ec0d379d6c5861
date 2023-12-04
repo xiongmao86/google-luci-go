@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "871899be_cf64d6f6",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-04T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e37df9f_6e797fc2",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "bea1800660b9946fe253eaaa26ec0d379d6c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8067e5f_03db4d55",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3740e90_2d2dfe2d",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-04T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8067e5f_03db4d55",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "bea1800660b9946fe253eaaa26ec0d379d6c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f46b0be_e20ecb7f",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-12-04T00:09:47Z",
       "side": 1,
       "message": "outdated",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 32
+      },
+      "revId": "bea1800660b9946fe253eaaa26ec0d379d6c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd5a87d_fc0b671c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-04T04:12:41Z",
+      "side": 1,
+      "message": "this was copy and paste and I it was in several places as well, fixed.",
+      "parentUuid": "2f46b0be_e20ecb7f",
       "range": {
         "startLine": 91,
         "startChar": 7,
