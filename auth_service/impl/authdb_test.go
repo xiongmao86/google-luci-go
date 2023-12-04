@@ -45,7 +45,12 @@ func TestAuthDBProvider(t *testing.T) {
 					Parent:  model.RootKey(ctx),
 					Members: members,
 				}
-				return datastore.Put(ctx, globals, state, group)
+				realmsGlobals := &model.AuthRealmsGlobals{
+					Kind:   "AuthRealmsGlobals",
+					ID:     "globals",
+					Parent: model.RootKey(ctx),
+				}
+				return datastore.Put(ctx, globals, state, group, realmsGlobals)
 			}, nil)
 			So(err, ShouldBeNil)
 		}

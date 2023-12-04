@@ -19,7 +19,6 @@ import (
 	"fmt"
 	"testing"
 
-	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth/service/protocol"
@@ -37,7 +36,7 @@ func TestTakeSnapshot(t *testing.T) {
 		ctx := memory.Use(context.Background())
 
 		_, err := TakeSnapshot(ctx)
-		So(err.(errors.MultiError).First(), ShouldEqual, datastore.ErrNoSuchEntity)
+		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
 
 		So(datastore.Put(ctx,
 			testAuthReplicationState(ctx, testAuthDBRev),
@@ -46,6 +45,7 @@ func TestTakeSnapshot(t *testing.T) {
 			testAuthGroup(ctx, "group-1"),
 			testIPAllowlist(ctx, "ip-allowlist-2", nil),
 			testIPAllowlist(ctx, "ip-allowlist-1", nil),
+			testAuthRealmsGlobals(ctx),
 		), ShouldBeNil)
 
 		snap, err := TakeSnapshot(ctx)
@@ -62,6 +62,7 @@ func TestTakeSnapshot(t *testing.T) {
 				testIPAllowlist(ctx, "ip-allowlist-1", nil),
 				testIPAllowlist(ctx, "ip-allowlist-2", nil),
 			},
+			RealmsGlobals: testAuthRealmsGlobals(ctx),
 		})
 
 		Convey("ToAuthDBProto", func() {
@@ -98,6 +99,14 @@ func TestTakeSnapshot(t *testing.T) {
 				}
 			}
 
+			realmsProto := func() *protocol.Realms {
+				return &protocol.Realms{
+					ApiVersion:  RealmsAPIVersion,
+					Permissions: []*protocol.Permission{},
+					Realms:      []*protocol.Realm{},
+				}
+			}
+
 			So(snap.ToAuthDBProto(), ShouldResembleProto, &protocol.AuthDB{
 				OauthClientId:     "test-client-id",
 				OauthClientSecret: "test-client-secret",
@@ -115,6 +124,7 @@ func TestTakeSnapshot(t *testing.T) {
 					allowlistProto("ip-allowlist-1"),
 					allowlistProto("ip-allowlist-2"),
 				},
+				Realms: realmsProto(),
 			})
 		})
 
