@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51cd3ca_29dcec9d",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T04:17:32Z",
+      "side": 1,
+      "message": "The attrs belong to a test result ingested under a particular cluster, so I added this column into the grouping keys.\n\nWithout this key, if the test result is ingested multiple times under different root invocations resulting in vastly different attributed_filtered_run_count (e.g. when one invocation having associated CV run while the other don\u0027t, or when the invocations have different parition_time), the `has-attributed-filtered-test-runs` based policy will be activated and deactivated constantly depending on which cluster_failures row was last updated (therefore was selected as the latest row).\n\nIn practice, this probably won\u0027t matter, give that\n1. A test result is unlikely to be ingested under both invocations in CQ and invocations in post submit, and\n2. we already group by partition time.\n\nBut I think it\u0027s still more correct to group by `ingested_invocation_id`.\nWDYT? @meiring@google.com",
+      "range": {
+        "startLine": 156,
+        "startChar": 88,
+        "endLine": 156,
+        "endChar": 110
+      },
+      "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
