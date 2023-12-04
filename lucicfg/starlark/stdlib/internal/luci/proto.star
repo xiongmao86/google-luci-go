@@ -34,6 +34,7 @@ load("@proto//go.chromium.org/luci/logdog/api/config/svcconfig/project.proto", _
 load("@proto//go.chromium.org/luci/logdog/api/config/svcconfig/cloud_logging.proto", _logdog_cloud_logging_pb = "svcconfig")
 load("@proto//go.chromium.org/luci/luci_notify/api/config/notify.proto", _notify_pb = "notify")
 load("@proto//go.chromium.org/luci/milo/proto/projectconfig/project.proto", _milo_pb = "luci.milo.projectconfig")
+load("@proto//go.chromium.org/luci/resultdb/proto/config/project_config.proto", _resultdbconfig_pb = "luci.resultdb.config")
 load("@proto//go.chromium.org/luci/resultdb/proto/v1/invocation.proto", _resultdb_pb = "luci.resultdb.v1")
 load("@proto//go.chromium.org/luci/resultdb/proto/v1/predicate.proto", _predicate_pb = "luci.resultdb.v1")
 load("@proto//go.chromium.org/luci/scheduler/appengine/messages/config.proto", _scheduler_pb = "scheduler.config")
@@ -50,5 +51,6 @@ notify_pb = _notify_pb
 predicate_pb = _predicate_pb
 realms_pb = _realms_pb
 resultdb_pb = _resultdb_pb
+resultdbconfig_pb = _resultdbconfig_pb
 scheduler_pb = _scheduler_pb
 tricium_pb = _tricium_pb
