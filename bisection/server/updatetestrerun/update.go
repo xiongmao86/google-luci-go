@@ -329,7 +329,7 @@ func updateRerun(ctx context.Context, rerun *model.TestSingleRerun, tfa *model.T
 	divergedTestFailures := []*model.TestFailure{}
 	// rerunTestResults.Results should be pre-populate with test failure keys.
 	for i := range rerunTestResults.Results {
-		tf, err := datastoreutil.GetTestFailure(ctx, rerunTestResults.Results[i].TestFailureKey.IntID())
+		tf, err := datastoreutil.GetTestFailureByID(ctx, rerunTestResults.Results[i].TestFailureKey.IntID())
 		if err != nil {
 			return errors.Reason("could not find test failure %d", tf.ID).Err()
 		}
