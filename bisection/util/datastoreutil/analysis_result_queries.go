@@ -365,8 +365,8 @@ func GetTestSingleRerun(ctx context.Context, rerunID int64) (*model.TestSingleRe
 	return rerun, err
 }
 
-// GetTestFailure gets test failure by its ID.
-func GetTestFailure(ctx context.Context, failureID int64) (*model.TestFailure, error) {
+// GetTestFailureByID gets test failure by its ID.
+func GetTestFailureByID(ctx context.Context, failureID int64) (*model.TestFailure, error) {
 	failure := &model.TestFailure{
 		ID: failureID,
 	}
