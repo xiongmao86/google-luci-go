@@ -91,6 +91,30 @@
       },
       "revId": "66fa506f49bcae35a447bcd8392a1ce028e10a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beab7c80_350fc906",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/results_header/results_header.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T05:59:11Z",
+      "side": 1,
+      "message": "e.g.\n```\nexport function getSelectedResultIndex(params: URLSearchParams) {\n  const index \u003d params.get(RESULT_INDEX_SEARCH_PARAM_KEY);\n  return index ? parseInt(index) : null;\n}\n\nexport function createdSelectedResultIndexUpdater(newIndex: number) {\n  return (params: URLSearchParams) \u003d\u003e {\n    const searchParams \u003d new URLSearchParams(params);\n    searchParams.set(RESULT_INDEX_SEARCH_PARAM_KEY, newIndex.toString());\n    return searchParams;\n  };\n}\n```\n\nSo we have a single place to host all the logic for parsing/setting selected result index.\n\nCurrently, the logic for parsing the selected result index from the search param exist in two places, this component and the result details component. And the list may likely grow if we add more \"sections\" to the result tab.",
+      "parentUuid": "6edd2847_015a2490",
+      "range": {
+        "startLine": 94,
+        "startChar": 15,
+        "endLine": 94,
+        "endChar": 70
+      },
+      "revId": "66fa506f49bcae35a447bcd8392a1ce028e10a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
