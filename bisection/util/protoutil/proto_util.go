@@ -432,7 +432,7 @@ func rerunTestSingleResultToPb(ctx context.Context, singleResult model.RerunSing
 		ExpectedCount:   singleResult.ExpectedCount,
 		UnexpectedCount: singleResult.UnexpectedCount,
 	}
-	tf, err := datastoreutil.GetTestFailure(ctx, singleResult.TestFailureKey.IntID())
+	tf, err := datastoreutil.GetTestFailureByID(ctx, singleResult.TestFailureKey.IntID())
 	if err != nil {
 		return nil, errors.Annotate(err, "get test failure").Err()
 	}
