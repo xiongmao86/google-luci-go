@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9105ca88_7d1b2384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-04T15:04:53Z",
+      "side": 1,
+      "message": "can you add some validation after the backend gets validated here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/config/project.go;l\u003d729\n\nThe validaiton should check that a user can\u0027t set heartbeat_timeout if the backend they have selected for the builder isn\u0027t a LITE backend.",
+      "revId": "7a5ba854ec30b714c8596a4aa5be206326f9a459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
