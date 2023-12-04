@@ -43,6 +43,15 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
+func stripPolicyRefs(res *quotapb.OpResult) *quotapb.OpResult {
+	// TODO - stripPolicyRefs is currently hiding the indicator that the quota
+	// modified the account policy ref - for some of the tests this could be
+	// an important detail.
+	res.NewPolicyRef = nil
+	res.PreviousPolicyRef = nil
+	return res
+}
+
 func TestManager(t *testing.T) {
 	t.Parallel()
 
@@ -270,7 +279,7 @@ func TestManager(t *testing.T) {
 
 			res, err := qm.DebitRunQuota(ctx, r)
 			So(err, ShouldBeNil)
-			So(res, ShouldResembleProto, &quotapb.OpResult{
+			So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
@@ -302,7 +311,7 @@ func TestManager(t *testing.T) {
 
 			res, err := qm.CreditRunQuota(ctx, r)
 			So(err, ShouldBeNil)
-			So(res, ShouldResembleProto, &quotapb.OpResult{
+			So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 				NewBalance:    5,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
@@ -334,7 +343,7 @@ func TestManager(t *testing.T) {
 
 			res, err := qm.runQuotaOp(ctx, r, "foo1", -1)
 			So(err, ShouldBeNil)
-			So(res, ShouldResembleProto, &quotapb.OpResult{
+			So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
@@ -351,7 +360,7 @@ func TestManager(t *testing.T) {
 
 			res, err = qm.runQuotaOp(ctx, r, "foo2", -2)
 			So(err, ShouldBeNil)
-			So(res, ShouldResembleProto, &quotapb.OpResult{
+			So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 				NewBalance:              2,
 				PreviousBalance:         4,
 				PreviousBalanceAdjusted: 4,
@@ -382,7 +391,7 @@ func TestManager(t *testing.T) {
 
 			res, err := qm.runQuotaOp(ctx, r, "", -1)
 			So(err, ShouldBeNil)
-			So(res, ShouldResembleProto, &quotapb.OpResult{
+			So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 				NewBalance:    -1,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
@@ -403,7 +412,7 @@ func TestManager(t *testing.T) {
 			Convey("quota underflow", func() {
 				res, err := qm.runQuotaOp(ctx, r, "debit", -2)
 				So(err, ShouldEqual, quota.ErrQuotaApply)
-				So(res, ShouldResembleProto, &quotapb.OpResult{
+				So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 					AccountStatus: quotapb.OpResult_CREATED,
 					Status:        quotapb.OpResult_ERR_UNDERFLOW,
 				})
@@ -423,7 +432,7 @@ func TestManager(t *testing.T) {
 				// overflow doesn't err but gets capped.
 				res, err := qm.runQuotaOp(ctx, r, "credit", 10)
 				So(err, ShouldBeNil)
-				So(res, ShouldResembleProto, &quotapb.OpResult{
+				So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 					AccountStatus: quotapb.OpResult_CREATED,
 					NewBalance:    1,
 				})
@@ -456,7 +465,7 @@ func TestManager(t *testing.T) {
 
 			res, err := qm.runQuotaOp(ctx, r, "", -1)
 			So(err, ShouldBeNil)
-			So(res, ShouldResembleProto, &quotapb.OpResult{
+			So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
@@ -472,7 +481,7 @@ func TestManager(t *testing.T) {
 				// extreme examples.
 				res, err = qm.runQuotaOp(ctx, r, "", -2)
 				So(err, ShouldEqual, quota.ErrQuotaApply)
-				So(res, ShouldResembleProto, &quotapb.OpResult{
+				So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 					PreviousBalance:         4,
 					PreviousBalanceAdjusted: 1,
 					Status:                  quotapb.OpResult_ERR_UNDERFLOW,
@@ -488,7 +497,7 @@ func TestManager(t *testing.T) {
 
 				res, err = qm.runQuotaOp(ctx, r, "", -1)
 				So(err, ShouldBeNil)
-				So(res, ShouldResembleProto, &quotapb.OpResult{
+				So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 					NewBalance:              0,
 					PreviousBalance:         4,
 					PreviousBalanceAdjusted: 1,
@@ -505,7 +514,7 @@ func TestManager(t *testing.T) {
 
 				res, err = qm.runQuotaOp(ctx, r, "", -1)
 				So(err, ShouldBeNil)
-				So(res, ShouldResembleProto, &quotapb.OpResult{
+				So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 					NewBalance:              8,
 					PreviousBalance:         4,
 					PreviousBalanceAdjusted: 9,
@@ -524,7 +533,7 @@ func TestManager(t *testing.T) {
 				// extreme examples.
 				res, err = qm.runQuotaOp(ctx, r, "", 2)
 				So(err, ShouldBeNil)
-				So(res, ShouldResembleProto, &quotapb.OpResult{
+				So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 					NewBalance:              10,
 					PreviousBalance:         4,
 					PreviousBalanceAdjusted: 9,
@@ -549,21 +558,21 @@ func TestManager(t *testing.T) {
 
 			res, err := qm.runQuotaOp(ctx, r, "foo", -1)
 			So(err, ShouldBeNil)
-			So(res, ShouldResembleProto, &quotapb.OpResult{
+			So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
 
 			res, err = qm.runQuotaOp(ctx, r, "foo", -1)
 			So(err, ShouldBeNil)
-			So(res, ShouldResembleProto, &quotapb.OpResult{
+			So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 				NewBalance:    4,
 				AccountStatus: quotapb.OpResult_CREATED,
 			})
 
 			res, err = qm.runQuotaOp(ctx, r, "foo2", -2)
 			So(err, ShouldBeNil)
-			So(res, ShouldResembleProto, &quotapb.OpResult{
+			So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 				NewBalance:              2,
 				PreviousBalance:         4,
 				PreviousBalanceAdjusted: 4,
@@ -572,7 +581,7 @@ func TestManager(t *testing.T) {
 
 			res, err = qm.runQuotaOp(ctx, r, "foo2", -2)
 			So(err, ShouldBeNil)
-			So(res, ShouldResembleProto, &quotapb.OpResult{
+			So(stripPolicyRefs(res), ShouldResembleProto, &quotapb.OpResult{
 				NewBalance:              2,
 				PreviousBalance:         4,
 				PreviousBalanceAdjusted: 4,

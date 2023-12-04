@@ -22,6 +22,7 @@ import (
 
 	"github.com/gomodule/redigo/redis"
 	"github.com/vmihailenco/msgpack/v5"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -33,11 +34,20 @@ import (
 	"go.chromium.org/luci/server/quota/quotapb"
 )
 
-// ErrQuotaApply is returned by Apply when the updates were not
+// ErrQuotaApply is returned by ApplyOps when the updates were not
 // applied.
 //
 // See the returned ApplyOpsResponse for details.
-var ErrQuotaApply = errors.New("quota.Apply had errors")
+var ErrQuotaApply = errors.New("quota.ApplyOps had errors")
+
+// ErrApplyOpsFingerprintMismatch is returned by ApplyOps when the response was
+// deduplicated with the requestID, but where the original request differed from
+// the one provided to ApplyOps.
+//
+// See the returned ApplyOpsRequestFingerprint for details.
+var ErrApplyOpsFingerprintMismatch = errors.New(
+	"quota.ApplyOps deduplicated based on requestID against a different `ops`.",
+)
 
 // UpdateAccountsScript is a reference to the lua script used by the quota
 // library. This is only a public symbol in order to patch it with
@@ -123,8 +133,10 @@ func convertToInput(ctx context.Context, requestID string, requestTTL *durationp
 
 		KEYS.Add(ret.RequestKey)
 	}
-	ret.HashScheme = currentHashScheme
-	ret.Hash = hex.EncodeToString(h.Sum(nil))
+	ret.Fingerprint = &quotapb.ApplyOpsRequestFingerprint{
+		Scheme: currentHashScheme,
+		Hash:   hex.EncodeToString(h.Sum(nil)),
+	}
 
 	return ret, KEYS.ToSortedSlice(), nil
 }
@@ -139,6 +151,16 @@ func convertToInput(ctx context.Context, requestID string, requestTTL *durationp
 // operation is not idempotent.
 //
 // Policies must already be loaded with LoadPolicies.
+//
+// Returns ErrQuotaApply if there were errors applying the quota - see the
+// returned ApplyOpsResponse for details.
+//
+// Returns ErrApplyOpsFingerprintMismatch if the `ops` were deduplicated based
+// on requestID, but where the original request differs from the one provided.
+// This could happen in healthy applications where, for example, the same
+// requestID is used, but the policy for the ops changes between retries using
+// thes same requestID. This can be expected and simply handled by the
+// application without further error.
 func ApplyOps(ctx context.Context, requestID string, requestTTL *durationpb.Duration, ops []*quotapb.Op) (*quotapb.ApplyOpsResponse, error) {
 	inputMsg, keys, err := convertToInput(ctx, requestID, requestTTL, ops)
 	if err != nil {
@@ -165,11 +187,18 @@ func ApplyOps(ctx context.Context, requestID string, requestTTL *durationpb.Dura
 		if err := msgpackpb.Unmarshal(msgpack.RawMessage(respRaw), resp); err != nil {
 			return err
 		}
+		resp.Fingerprint = inputMsg.Fingerprint
+		if proto.Equal(resp.Fingerprint, resp.OriginalFingerprint) {
+			resp.OriginalFingerprint = nil
+		}
 		for _, result := range resp.Results {
 			if result.Status != quotapb.OpResult_SUCCESS {
 				err = ErrQuotaApply
 				break
 			}
+		}
+		if err == nil && resp.OriginalFingerprint != nil {
+			err = ErrApplyOpsFingerprintMismatch
 		}
 		return err
 	})

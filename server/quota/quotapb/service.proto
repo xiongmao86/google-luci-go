@@ -69,11 +69,6 @@ message ApplyOpsRequest {
 
 // OpResult contains the summary of applying a single Op as part of an
 // ApplyOpsRequest.
-//
-// Note that `previous_balance` and `balance` are first in this message to make
-// the success-case encoding of an OpResult with non-zero balances as compact as
-// possible (will be represented by a 2-number msgpack array, rather than
-// a msgpack object).
 message OpResult {
   // This will be set to the balance of the Account after the SUCCESS-ful
   // operation.
@@ -144,6 +139,57 @@ message OpResult {
   // is not set or if there is no change in policy_ref, or if the account has no
   // existing policy_ref, previous_balance_adjusted is same as previous_balance.
   int64 previous_balance_adjusted = 6;
+
+  // This is set to the policy_ref of the Account after the operation applied.
+  PolicyRef new_policy_ref = 8;
+
+  // This is set to the policy_ref of the Account prior to the application of
+  // the operation, IF the operation updated the policy.
+  PolicyRef previous_policy_ref = 9;
+}
+
+// ApplyOpsRequestFingerprint is a server-calculated fingerprint of an
+// ApplyOpsRequest.
+//
+// This is opaque, except that it can be used by the caller to detect the
+// following circumstances:
+//   * The ApplyOpsRequest used a request_id and this is a cached response, but
+//   the original ApplyOpsRequest that generated the response differed from the
+//   one the caller just sent.
+//   * The server updated it's fingerprint scheme - this will result in two
+//   diffirent fingerprints, but this may not mean that the ApplyOpsRequests
+//   actually different (this should be extremely rare and would only happen if
+//   there was a bug in the fingerprint calculation scheme which couldn't be
+//   fixed without updating the scheme version).
+//
+// The first case can happen in expected scenarios, such as when you are
+// attempting to apply a quota change on some 'edge' event. The quota change
+// goes through, but the remainder of the processing of this 'edge' event fails
+// transiently and is retried later. Between the original event and the retry,
+// the policy changes for the account in question. The application can
+// explicitly handle a differing fingerprint here and use the
+// new_policy_ref/previous_policy_ref fields in the results to see if this could
+// be the case. That is to say, a differing ApplyOpsRequestFingerprint COULD be
+// fatal, but it may not be (and depends on the application).
+message ApplyOpsRequestFingerprint {
+  // Version scheme indicates which algorithm was used to calculate `version`.
+  //
+  // Currently the ONLY ops_hash_scheme supported is `1`.
+  //
+  // If, in the future, more hash schemes are added, because request
+  // deduplication entries are transient, we do the following:
+  // If a request comes in, and req.ops_hash_scheme != self.ops_hash_scheme,
+  // return the cached response as if ops_hash matches.
+  //
+  // Note that the upshot of this is that requests with the same request_id, but
+  // differing contents, will be incorrectly served with an OK response when
+  // upgrading the hash_scheme.
+  uint32 scheme = 1;
+
+  // A hash calculated by the Go library of the following fields of
+  // ApplyOpsRequest in a deterministic way, according to scheme:
+  //   * ops
+  string hash = 2;
 }
 
 message ApplyOpsResponse {
@@ -160,6 +206,15 @@ message ApplyOpsResponse {
   // Note that for deduplicated requests, this could be fairly old (assuming the
   // original request was made a while ago).
   google.protobuf.Timestamp originally_set = 2;
+
+  // The fingerprint of the ApplyOpsRequest provided.
+  ApplyOpsRequestFingerprint fingerprint = 3;
+
+  // The fingerprint of the ApplyOpsRequest which originaly generated this
+  // response.
+  //
+  // If this is the same as `fingerprint`, it is omitted.
+  ApplyOpsRequestFingerprint original_fingerprint = 4;
 }
 
 message WritePolicyConfigRequest {

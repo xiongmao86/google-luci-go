@@ -579,6 +579,93 @@ PB.M = {
     },
   },
 
+  ["go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint"] = {
+    marshal = function(obj)
+      local acc, val, T = {}, nil, nil, nil
+
+      val = obj["scheme"] -- 1: uint32
+      if val ~= 0 then
+        local T = type(val)
+        if T ~= "number" then
+          error("field scheme: expected number, but got "..T)
+        end
+        if val < 0 then
+          error("field scheme: negative")
+        end
+        if val > 4294967295 then
+          error("field scheme: overflows max uint32")
+        end
+        acc[1] = val
+      end
+
+      val = obj["hash"] -- 2: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field hash: expected string, but got "..T)
+        end
+        acc[2] = val
+      end
+
+      local unknown = obj["$unknown"]
+      if unknown ~= nil then
+        for k, v in next, unknown do acc[k] = v end
+      end
+      return acc
+    end,
+
+    unmarshal = function(raw)
+      local defaults = {}
+      local ret =  {
+        ["$unknown"] = {},
+        ["$type"] = "go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint",
+        ["scheme"] = 0,
+        ["hash"] = "",
+      }
+      local dec = {
+        [1] = function(val) -- scheme: uint32
+          local T = type(val)
+          if T ~= "number" then
+            error("field scheme: expected number, but got "..T)
+          end
+          ret["scheme"] = val
+        end,
+        [2] = function(val) -- hash: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field hash: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field hash: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field hash: expected string, but got "..T)
+          end
+          ret["hash"] = val
+        end,
+      }
+      for k, v in next, raw do
+        local fn = dec[k]
+        if fn ~= nil then
+          fn(v)
+        else
+          ret["$unknown"][k] = v
+        end
+      end
+      return ret
+    end,
+    keys = {
+      ["scheme"] = true,
+      ["hash"] = true,
+    },
+  },
+
   ["go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse"] = {
     marshal = function(obj)
       local acc, val, T = {}, nil, nil, nil
@@ -633,6 +720,38 @@ PB.M = {
         acc[2] = val
       end
 
+      val = obj["fingerprint"] -- 3: go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint
+      if val ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field fingerprint: expected table, but got "..T)
+        end
+        if not val["$type"] then
+          error("field fingerprint: missing type")
+        end
+        if val["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint" then
+          error("field fingerprint: expected message type 'go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint', but got "..val["$type"])
+        end
+        val = PB.M["go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint"].marshal(val)
+        acc[3] = val
+      end
+
+      val = obj["original_fingerprint"] -- 4: go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint
+      if val ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field original_fingerprint: expected table, but got "..T)
+        end
+        if not val["$type"] then
+          error("field original_fingerprint: missing type")
+        end
+        if val["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint" then
+          error("field original_fingerprint: expected message type 'go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint', but got "..val["$type"])
+        end
+        val = PB.M["go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint"].marshal(val)
+        acc[4] = val
+      end
+
       local unknown = obj["$unknown"]
       if unknown ~= nil then
         for k, v in next, unknown do acc[k] = v end
@@ -647,6 +766,8 @@ PB.M = {
         ["$type"] = "go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse",
         ["results"] = {},
         ["originally_set"] = nil,
+        ["fingerprint"] = nil,
+        ["original_fingerprint"] = nil,
       }
       local dec = {
         [1] = function(val) -- results: repeated go.chromium.org.luci.server.quota.quotapb.OpResult
@@ -682,6 +803,20 @@ PB.M = {
           end
           ret["originally_set"] = PB.M["google.protobuf.Timestamp"].unmarshal(val)
         end,
+        [3] = function(val) -- fingerprint: go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint
+          local T = type(val)
+          if T ~= "table" then
+            error("field fingerprint: expected table, but got "..T)
+          end
+          ret["fingerprint"] = PB.M["go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint"].unmarshal(val)
+        end,
+        [4] = function(val) -- original_fingerprint: go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint
+          local T = type(val)
+          if T ~= "table" then
+            error("field original_fingerprint: expected table, but got "..T)
+          end
+          ret["original_fingerprint"] = PB.M["go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint"].unmarshal(val)
+        end,
       }
       for k, v in next, raw do
         local fn = dec[k]
@@ -696,6 +831,8 @@ PB.M = {
     keys = {
       ["results"] = true,
       ["originally_set"] = true,
+      ["fingerprint"] = true,
+      ["original_fingerprint"] = true,
     },
   },
 
@@ -959,6 +1096,38 @@ PB.M = {
         acc[6] = val
       end
 
+      val = obj["new_policy_ref"] -- 8: go.chromium.org.luci.server.quota.quotapb.PolicyRef
+      if val ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field new_policy_ref: expected table, but got "..T)
+        end
+        if not val["$type"] then
+          error("field new_policy_ref: missing type")
+        end
+        if val["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.PolicyRef" then
+          error("field new_policy_ref: expected message type 'go.chromium.org.luci.server.quota.quotapb.PolicyRef', but got "..val["$type"])
+        end
+        val = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyRef"].marshal(val)
+        acc[8] = val
+      end
+
+      val = obj["previous_policy_ref"] -- 9: go.chromium.org.luci.server.quota.quotapb.PolicyRef
+      if val ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field previous_policy_ref: expected table, but got "..T)
+        end
+        if not val["$type"] then
+          error("field previous_policy_ref: missing type")
+        end
+        if val["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.PolicyRef" then
+          error("field previous_policy_ref: expected message type 'go.chromium.org.luci.server.quota.quotapb.PolicyRef', but got "..val["$type"])
+        end
+        val = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyRef"].marshal(val)
+        acc[9] = val
+      end
+
       local unknown = obj["$unknown"]
       if unknown ~= nil then
         for k, v in next, unknown do acc[k] = v end
@@ -977,6 +1146,8 @@ PB.M = {
         ["status"] = "SUCCESS",
         ["status_msg"] = "",
         ["previous_balance_adjusted"] = 0,
+        ["new_policy_ref"] = nil,
+        ["previous_policy_ref"] = nil,
       }
       local dec = {
         [1] = function(val) -- new_balance: int64
@@ -1043,6 +1214,20 @@ PB.M = {
           end
           ret["previous_balance_adjusted"] = val
         end,
+        [8] = function(val) -- new_policy_ref: go.chromium.org.luci.server.quota.quotapb.PolicyRef
+          local T = type(val)
+          if T ~= "table" then
+            error("field new_policy_ref: expected table, but got "..T)
+          end
+          ret["new_policy_ref"] = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyRef"].unmarshal(val)
+        end,
+        [9] = function(val) -- previous_policy_ref: go.chromium.org.luci.server.quota.quotapb.PolicyRef
+          local T = type(val)
+          if T ~= "table" then
+            error("field previous_policy_ref: expected table, but got "..T)
+          end
+          ret["previous_policy_ref"] = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyRef"].unmarshal(val)
+        end,
       }
       for k, v in next, raw do
         local fn = dec[k]
@@ -1061,6 +1246,8 @@ PB.M = {
       ["status"] = true,
       ["status_msg"] = true,
       ["previous_balance_adjusted"] = true,
+      ["new_policy_ref"] = true,
+      ["previous_policy_ref"] = true,
     },
   },
 
@@ -1968,31 +2155,23 @@ PB.M = {
         acc[2] = val
       end
 
-      val = obj["hash_scheme"] -- 3: uint32
-      if val ~= 0 then
+      val = obj["fingerprint"] -- 3: go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint
+      if val ~= nil then
         local T = type(val)
-        if T ~= "number" then
-          error("field hash_scheme: expected number, but got "..T)
+        if T ~= "table" then
+          error("field fingerprint: expected table, but got "..T)
         end
-        if val < 0 then
-          error("field hash_scheme: negative")
+        if not val["$type"] then
+          error("field fingerprint: missing type")
         end
-        if val > 4294967295 then
-          error("field hash_scheme: overflows max uint32")
+        if val["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint" then
+          error("field fingerprint: expected message type 'go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint', but got "..val["$type"])
         end
+        val = PB.M["go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint"].marshal(val)
         acc[3] = val
       end
 
-      val = obj["hash"] -- 4: string
-      if val ~= "" then
-        local T = type(val)
-        if T ~= "string" then
-          error("field hash: expected string, but got "..T)
-        end
-        acc[4] = val
-      end
-
-      val = obj["ops"] -- 5: repeated go.chromium.org.luci.server.quota.quotapb.RawOp
+      val = obj["ops"] -- 4: repeated go.chromium.org.luci.server.quota.quotapb.RawOp
       if next(val) ~= nil then
         local T = type(val)
         if T ~= "table" then
@@ -2023,7 +2202,7 @@ PB.M = {
         if length ~= maxIdx then
           error("field ops: expected list[message], but got table")
         end
-        acc[5] = val
+        acc[4] = val
       end
 
       local unknown = obj["$unknown"]
@@ -2040,8 +2219,7 @@ PB.M = {
         ["$type"] = "go.chromium.org.luci.server.quota.quotapb.UpdateAccountsInput",
         ["request_key"] = "",
         ["request_key_ttl"] = nil,
-        ["hash_scheme"] = 0,
-        ["hash"] = "",
+        ["fingerprint"] = nil,
         ["ops"] = {},
       }
       local dec = {
@@ -2071,33 +2249,14 @@ PB.M = {
           end
           ret["request_key_ttl"] = PB.M["google.protobuf.Duration"].unmarshal(val)
         end,
-        [3] = function(val) -- hash_scheme: uint32
+        [3] = function(val) -- fingerprint: go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint
           local T = type(val)
-          if T ~= "number" then
-            error("field hash_scheme: expected number, but got "..T)
+          if T ~= "table" then
+            error("field fingerprint: expected table, but got "..T)
           end
-          ret["hash_scheme"] = val
+          ret["fingerprint"] = PB.M["go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequestFingerprint"].unmarshal(val)
         end,
-        [4] = function(val) -- hash: string
-          local T = type(val)
-          if T == "number" then
-            if not PB.internUnmarshalTable then
-              error("field hash: failed to look up interned string: intern table not set")
-            end
-            local origval = val
-            local newval = PB.internUnmarshalTable[val]
-            if newval == nil then
-              error("field hash: failed to look up interned string: "..origval)
-            end
-            val = newval
-            T = type(val)
-          end
-          if T ~= "string" then
-            error("field hash: expected string, but got "..T)
-          end
-          ret["hash"] = val
-        end,
-        [5] = function(val) -- ops: repeated go.chromium.org.luci.server.quota.quotapb.RawOp
+        [4] = function(val) -- ops: repeated go.chromium.org.luci.server.quota.quotapb.RawOp
           local T = type(val)
           if T ~= "table" then
             error("field ops: expected list[message], but got "..T)
@@ -2137,8 +2296,7 @@ PB.M = {
     keys = {
       ["request_key"] = true,
       ["request_key_ttl"] = true,
-      ["hash_scheme"] = true,
-      ["hash"] = true,
+      ["fingerprint"] = true,
       ["ops"] = true,
     },
   },
@@ -2392,31 +2550,20 @@ function Utils.WithRequestID(req, callback)
   local req_id_key = req.request_key
 
   if req_id_key ~= "" then
-    local hash_scheme, hash, response = unpack(redis.call(
-       "HMGET", req_id_key, "hash_scheme", "hash", "response"))
-    if hash_scheme ~= nil then
-      local my_scheme = tonumber(hash_scheme)
-      if response then
-        if req.hash_scheme ~= my_scheme then
-          return response
-        elseif req.hash_scheme == my_scheme and req.hash == hash then
-          return response
-        else
-          return redis.error_reply('REQUEST_HASH')
-        end
-      end
+    local response = unpack(redis.call("HMGET", req_id_key, "response"))
+    if response then
+      return response
     end
   end
 
   local ret, allOK = callback()
+  ret.original_fingerprint = req.fingerprint
 
   local response = PB.marshal(ret)
 
   if allOK and req_id_key ~= "" then
     redis.call(
       "HSET", req_id_key,
-      "hash_scheme", tostring(req.hash_scheme),
-      "hash", req.hash,
       "response", response
     )
     local ttl = Utils.Millis(req.request_key_ttl)
@@ -2606,6 +2753,7 @@ function Account:applyOp(op, result)
   local with_policy_limit_delta = (options/WITH_POLICY_LIMIT_DELTA)%2 >= 1
 
   if op.policy_ref ~= nil then
+    result.previous_policy_ref = self.pb.policy_ref
     local policy_raw = Policy.get(op.policy_ref)
     if not policy_raw then
       result.status = "ERR_UNKNOWN_POLICY"
@@ -2613,8 +2761,13 @@ function Account:applyOp(op, result)
     end
     self:setPolicy(policy_raw, result, with_policy_limit_delta)
   end
+
   local pb = self.pb
   local policy = pb.policy
+
+  if pb then
+    result.new_policy_ref = pb.policy_ref
+  end
 
   if ignore_bounds and no_cap then
     error("IGNORE_POLICY_BOUNDS and DO_NOT_CAP_PROPOSED both set")

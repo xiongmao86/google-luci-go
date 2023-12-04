@@ -195,6 +195,7 @@ function Account:applyOp(op, result)
 
   -- If there is a policy_ref attempt to set the policy.
   if op.policy_ref ~= nil then
+    result.previous_policy_ref = self.pb.policy_ref
     local policy_raw = Policy.get(op.policy_ref)
     if not policy_raw then
       result.status = "ERR_UNKNOWN_POLICY"
@@ -202,8 +203,13 @@ function Account:applyOp(op, result)
     end
     self:setPolicy(policy_raw, result, with_policy_limit_delta)
   end
+
   local pb = self.pb
   local policy = pb.policy
+
+  if pb then
+    result.new_policy_ref = pb.policy_ref
+  end
 
   if ignore_bounds and no_cap then
     error("IGNORE_POLICY_BOUNDS and DO_NOT_CAP_PROPOSED both set")

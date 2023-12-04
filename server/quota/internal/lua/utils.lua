@@ -44,34 +44,24 @@ function Utils.WithRequestID(req, callback)
   local req_id_key = req.request_key
 
   if req_id_key ~= "" then
-    local hash_scheme, hash, response = unpack(redis.call(
-       "HMGET", req_id_key, "hash_scheme", "hash", "response"))
-    if hash_scheme ~= nil then
-      local my_scheme = tonumber(hash_scheme)
-      if response then
-        if req.hash_scheme ~= my_scheme then
-          -- hash scheme mismatch; just return the response
-          return response
-        elseif req.hash_scheme == my_scheme and req.hash == hash then
-          -- hash match; return response.
-          return response
-        else
-          return redis.error_reply('REQUEST_HASH')
-        end
-      end
+    -- TODO: migrate this off of a hash to a plain key.
+    -- This is a hash for backwards compatibility where the lua code used to
+    -- check the fingerprint discrepancy, but that logic has now moved to Go.
+    local response = redis.call("HGET", req_id_key, "response")
+    if response then
+      return response
     end
   end
 
   -- either there was no request_key, or this is the first call.
   local ret, allOK = callback()
+  ret.original_fingerprint = req.fingerprint
 
   local response = PB.marshal(ret)
 
   if allOK and req_id_key ~= "" then
     redis.call(
       "HSET", req_id_key,
-      "hash_scheme", tostring(req.hash_scheme),
-      "hash", req.hash,
       "response", response
     )
     local ttl = Utils.Millis(req.request_key_ttl)
