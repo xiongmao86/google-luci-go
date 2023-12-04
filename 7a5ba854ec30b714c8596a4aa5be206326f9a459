@@ -16,6 +16,23 @@
       "message": "can you add some validation after the backend gets validated here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/config/project.go;l\u003d729\n\nThe validaiton should check that a user can\u0027t set heartbeat_timeout if the backend they have selected for the builder isn\u0027t a LITE backend.",
       "revId": "7a5ba854ec30b714c8596a4aa5be206326f9a459",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "567ad40b_02c8ef5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-04T19:22:07Z",
+      "side": 1,
+      "message": "I\u0027m wondering if there\u0027s actually any need to make this customizable per builder? \n\nSwarming has a similar setting and there are absolutely 0 callers who ever set it. Everyone use the default value.",
+      "revId": "7a5ba854ec30b714c8596a4aa5be206326f9a459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
