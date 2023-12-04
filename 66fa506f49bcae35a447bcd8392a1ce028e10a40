@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc95494_fe3e8866",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T04:33:38Z",
+      "side": 1,
+      "message": "maybe `useResultAtIndex(index: number) {`?\n\nIf we keep the result index setter out of the context, I think it makes more sense to keep the result index getter out as well.\n\nMDYT?",
+      "range": {
+        "startLine": 71,
+        "startChar": 16,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "66fa506f49bcae35a447bcd8392a1ce028e10a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c82321_5e9fd2a4",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/results_header/results_header.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T04:33:38Z",
+      "side": 1,
+      "message": "sorry for the back-and-forth but it just comes to me that: would it be better to keep the selected result index in path param rather than in the search param?\n\nIn other pages (build page, inv page) we keep the tab selection in path param rather than in search param.\n\nNot suggesting one is better than the other but I think it\u0027s worth having a discussion (happy to leave this discussion to a later date as well)",
+      "range": {
+        "startLine": 66,
+        "startChar": 42,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "66fa506f49bcae35a447bcd8392a1ce028e10a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c05aa93_802b1883",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/results_header/results_header.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T04:33:38Z",
+      "side": 1,
+      "message": "I was wondering how this works when the selected result index is set to 0. Won\u0027t it be treated as if `selectedResultIndex` were not set?\n\nThen I realized that `selectedResultIndex` is a string not a number yet. So this check be true IFF `selectedResultIndex` is not set.\n\nMaybe we should make this more explicit to avoid confusion.\n```\nif (selectedResultIndex \u003d\u003d\u003d null) {\n```\n\nThis also ensure the code behavior won\u0027t change if we decided to make `selectedResultIndex` an integer (i.e. `number | null` instead of `string | null`).",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "revId": "66fa506f49bcae35a447bcd8392a1ce028e10a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6edd2847_015a2490",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/results_header/results_header.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T04:33:38Z",
+      "side": 1,
+      "message": "maybe extract the parsing and setting of the resultIndex search param into two separate functions.",
+      "range": {
+        "startLine": 94,
+        "startChar": 15,
+        "endLine": 94,
+        "endChar": 70
+      },
+      "revId": "66fa506f49bcae35a447bcd8392a1ce028e10a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
