@@ -143,7 +143,7 @@ module.exports = {
     // But the prettier does not apply a hard limit.
     'max-len': [
       'error',
-      { code: 120, ignoreUrls: true, ignoreRegExpLiterals: true },
+      { code: 140, ignoreUrls: true, ignoreRegExpLiterals: true },
     ],
 
     // Ban `console.log` to encourage displaying message via DOM and prevent

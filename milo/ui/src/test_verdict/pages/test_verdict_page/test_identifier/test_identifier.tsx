@@ -20,7 +20,7 @@ import ReportIcon from '@mui/icons-material/Report';
 import WarningIcon from '@mui/icons-material/Warning';
 import Grid from '@mui/material/Grid';
 
-import { TestVariantStatus } from '@/common/services/resultdb';
+import { TestVariantStatus } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
 
 import { useTestVerdict } from '../context';
 
@@ -58,7 +58,7 @@ function getTestStatusIconLabel(status: TestVariantStatus) {
           <CheckCircleIcon className="expected" /> Expected:
         </>
       );
-    case TestVariantStatus.TEST_VARIANT_STATUS_UNSPECIFIED:
+    case TestVariantStatus.UNSPECIFIED:
     default:
       return (
         <>
