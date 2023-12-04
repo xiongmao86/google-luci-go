@@ -688,12 +688,12 @@ func TestGetTestFailure(t *testing.T) {
 	testutil.UpdateIndices(ctx)
 
 	Convey("Get test failure", t, func() {
-		_, err := GetTestFailure(ctx, 123)
+		_, err := GetTestFailureByID(ctx, 123)
 		So(err, ShouldNotBeNil)
 		testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
 			ID: 123,
 		})
-		rerun, err := GetTestFailure(ctx, 123)
+		rerun, err := GetTestFailureByID(ctx, 123)
 		So(err, ShouldBeNil)
 		So(rerun.ID, ShouldEqual, 123)
 	})
