@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1611bbd8_3d4c82bc",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-04T00:21:54Z",
+      "side": 1,
+      "message": "Added the word \u0027filtered\u0027 here and a reference at the bottom of the comment to the design doc.",
+      "parentUuid": "0e9e5092_9dbaf6b0",
+      "revId": "2ef93e9f372f31969986ccb0f5f6329067bb3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84fb7ffb_2c7bca93",
@@ -95,6 +113,30 @@
       "writtenOn": "2023-11-23T06:22:47Z",
       "side": 1,
       "message": "1% (0.01)",
+      "range": {
+        "startLine": 780,
+        "startChar": 7,
+        "endLine": 780,
+        "endChar": 12
+      },
+      "revId": "2ef93e9f372f31969986ccb0f5f6329067bb3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4e3b88_5d991e0b",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-04T00:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d4a185_903d48d3",
       "range": {
         "startLine": 780,
         "startChar": 7,
