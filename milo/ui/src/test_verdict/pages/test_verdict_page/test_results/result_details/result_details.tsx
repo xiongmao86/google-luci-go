@@ -14,13 +14,23 @@
 
 import Grid from '@mui/material/Grid';
 
-import { useSelectedResult } from '../context';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
+
+import { RESULT_INDEX_SEARCH_PARAM_KEY, useResults } from '../context';
 
 import { ResultBasicInfo } from './result_basic_info';
 import { ResultTags } from './result_tags';
 
 export function ResultDetails() {
-  const result = useSelectedResult();
+  const [searchParams] = useSyncedSearchParams();
+  const results = useResults();
+
+  const selecteResultIndex = parseInt(
+    searchParams.get(RESULT_INDEX_SEARCH_PARAM_KEY) || '0',
+  );
+
+  const result = results[selecteResultIndex];
+
   return (
     <Grid item container flexDirection="column">
       <ResultBasicInfo result={result.result} />
