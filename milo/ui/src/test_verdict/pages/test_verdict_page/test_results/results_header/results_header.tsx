@@ -21,14 +21,20 @@ import QuestionMarkIcon from '@mui/icons-material/QuestionMark';
 import Grid from '@mui/material/Grid';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
+import { useEffectOnce } from 'react-use';
 
 import { TEST_STATUS_DISPLAY_MAP } from '@/common/constants';
-import { TestResult, TestStatus } from '@/common/services/resultdb';
+import {
+  TestResult,
+  TestResultBundle,
+  TestStatus,
+} from '@/common/services/resultdb';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
 import {
+  RESULT_INDEX_SEARCH_PARAM_KEY,
   useResults,
-  useSelectedResultIndex,
-  useSetSelectedResultIndex,
+  useUpdateSelectedResultIndex,
 } from '../context';
 
 function getRunStatusIcon(status: TestStatus) {
@@ -55,11 +61,26 @@ function getTitle(result: TestResult) {
   }`;
 }
 
-// TODO(b/308716499): Make tabs navigatable.
+function getFirstFailedResult(results: readonly TestResultBundle[]) {
+  return results.findIndex((e) => !e.result?.expected) ?? 0;
+}
+
 export function ResultsHeader() {
-  const selectedResult = useSelectedResultIndex();
-  const setSelectedResult = useSetSelectedResultIndex();
+  const [searchParams] = useSyncedSearchParams();
+  const selectedResultIndex = searchParams.get(RESULT_INDEX_SEARCH_PARAM_KEY);
+  const updateSelectedResultIndex = useUpdateSelectedResultIndex();
   const results = useResults();
+
+  useEffectOnce(() => {
+    if (!selectedResultIndex) {
+      updateSelectedResultIndex(getFirstFailedResult(results));
+    }
+  });
+
+  function handleTabChange(newValue: number) {
+    updateSelectedResultIndex(newValue);
+  }
+
   return (
     <Grid
       item
@@ -68,12 +89,12 @@ export function ResultsHeader() {
       flexGrow="1"
     >
       <Tabs
-        value={selectedResult}
+        value={selectedResultIndex ? parseInt(selectedResultIndex) : 0}
         aria-label="Test verdict runs"
         sx={{
           minHeight: '30px',
         }}
-        onChange={(_, newValue: number) => setSelectedResult(newValue)}
+        onChange={(_, newValue: number) => handleTabChange(newValue)}
       >
         {results.map((result, i) => (
           <Tab

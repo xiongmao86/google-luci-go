@@ -12,23 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  Dispatch,
-  ReactNode,
-  SetStateAction,
-  createContext,
-  useContext,
-  useState,
-} from 'react';
+import { ReactNode, createContext, useContext } from 'react';
 
 import { Cluster } from '@/common/services/luci_analysis';
 import { TestResultBundle } from '@/common/services/resultdb';
+import { setSingleQueryParam } from '@/common/tools/url_utils';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
+
+export const RESULT_INDEX_SEARCH_PARAM_KEY = 'resultIndex';
 
 interface TestResultsContext {
   readonly results: readonly TestResultBundle[];
   readonly clustersMap?: ReadonlyMap<string, readonly Cluster[]>;
-  readonly selectedResultIndex: number;
-  readonly setSelectedResultIndex: Dispatch<SetStateAction<number>>;
+  readonly updateResultIndex: (index: number) => void;
 }
 
 export const TestResultsCtx = createContext<TestResultsContext | null>(null);
@@ -44,14 +40,24 @@ export function TestResultsProvider({
   results,
   clustersMap,
 }: TestResultsProviderProps) {
-  const [selectedResultIndex, setSelectedResultIndex] = useState(0);
+  const [searchParams, setSearchParams] = useSyncedSearchParams();
+
+  function updateResultIndex(index: number) {
+    setSearchParams(
+      setSingleQueryParam(
+        searchParams.toString(),
+        RESULT_INDEX_SEARCH_PARAM_KEY,
+        index.toString(),
+      ),
+    );
+  }
+
   return (
     <TestResultsCtx.Provider
       value={{
         results,
         clustersMap,
-        selectedResultIndex,
-        setSelectedResultIndex,
+        updateResultIndex,
       }}
     >
       {children}
@@ -62,9 +68,7 @@ export function TestResultsProvider({
 export function useResults() {
   const context = useContext(TestResultsCtx);
   if (!context) {
-    throw Error(
-      'useSelectedResultIndex can only be used in a TestResultsProvider.',
-    );
+    throw Error('useResults can only be used in a TestResultsProvider.');
   }
   return context.results;
 }
@@ -79,33 +83,24 @@ export function useClustersByResultId(resultId: string) {
   return context.clustersMap && context.clustersMap.get(resultId);
 }
 
-export function useSelectedResultIndex() {
+export function useUpdateSelectedResultIndex() {
   const context = useContext(TestResultsCtx);
   if (!context) {
     throw Error(
-      'useSelectedResultIndex can only be used in a TestResultsProvider.',
+      'useUpdateSelectedResultIndex can only be used in a TestResultsProvider.',
     );
   }
-  return context.selectedResultIndex;
-}
-
-export function useSetSelectedResultIndex() {
-  const context = useContext(TestResultsCtx);
-  if (!context) {
-    throw Error(
-      'useSetSelectedResultIndex can only be used in a TestResultsProvider.',
-    );
-  }
-  return context.setSelectedResultIndex;
+  return context.updateResultIndex;
 }
 
 export function useSelectedResult() {
   const context = useContext(TestResultsCtx);
+  const [searchParams] = useSyncedSearchParams();
   if (!context) {
-    throw Error(
-      'useSetSelectedResultIndex can only be used in a TestResultsProvider.',
-    );
+    throw Error('useSelectedResult can only be used in a TestResultsProvider.');
   }
-
-  return context.results[context.selectedResultIndex];
+  const resultIndex = parseInt(
+    searchParams.get(RESULT_INDEX_SEARCH_PARAM_KEY) || '0',
+  );
+  return context.results[resultIndex];
 }
