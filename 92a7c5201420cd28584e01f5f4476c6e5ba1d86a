@@ -16,6 +16,24 @@
       "message": "very optional:\n```\nWITH items AS (\n  SELECT\n    project,\n    rule_id,\n    ARRAY_AGG(rh1 ORDER BY rh1.last_update_time DESC LIMIT 1)[OFFSET(0)] as row\n    FROM internal.failure_association_rules_history rh1\n  GROUP BY rh1.project, rh1.rule_id\n)\nSELECT\n  project,\n  rule_id,\n  row.* EXCEPT(project, rule_id)\nFROM items\n```",
       "revId": "92a7c5201420cd28584e01f5f4476c6e5ba1d86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da6c743_4e77d5ed",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-12-04T02:20:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f2c831c_d63cae6d",
+      "revId": "92a7c5201420cd28584e01f5f4476c6e5ba1d86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
