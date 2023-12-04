@@ -1834,8 +1834,9 @@ func describeInstance(ctx context.Context, pkg, version string, clientOpts clien
 	}
 
 	desc, err := client.DescribeInstance(ctx, pin, &cipd.DescribeInstanceOpts{
-		DescribeRefs: true,
-		DescribeTags: true,
+		DescribeRefs:     true,
+		DescribeTags:     true,
+		DescribeMetadata: true,
 	})
 	if err != nil {
 		return nil, err
@@ -1860,6 +1861,20 @@ func describeInstance(ctx context.Context, pkg, version string, clientOpts clien
 		}
 	} else {
 		fmt.Printf("Tags:          none\n")
+	}
+	if len(desc.Metadata) != 0 {
+		fmt.Printf("Metadata:\n")
+		for _, md := range desc.Metadata {
+			value := string(md.Value)
+			if md.ContentType != "text/plain" {
+				// It's unreliable to assume the value is plain text.
+				// It could be a blob like an image file. Let's just skip it.
+				value = "internal exception: can't display binary data"
+			}
+			fmt.Printf("  %s:%s\n", md.Key, value)
+		}
+	} else {
+		fmt.Printf("Metadata:      none\n")
 	}
 
 	return desc, nil
