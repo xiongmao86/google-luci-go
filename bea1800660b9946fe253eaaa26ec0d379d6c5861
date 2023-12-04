@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b77f7c1_845b4b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T00:09:47Z",
+      "side": 1,
+      "message": "Added a comment on where to keep the search param setters.\nHaven\u0027t reviewed the rest of the CL.\nWill review the rest after we reach a decision on the question above.",
+      "revId": "bea1800660b9946fe253eaaa26ec0d379d6c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e37df9f_6e797fc2",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T00:09:47Z",
+      "side": 1,
+      "message": "maybe `RESULT_INDEX_SEARCH_PARAM_KEY`?\nIt\u0027s more common to use all caps for constants in JS/TS.\nAlso I think using `SEARCH_PARAM` is clearer than `PARAM`, which can also mean path param.",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "bea1800660b9946fe253eaaa26ec0d379d6c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8067e5f_03db4d55",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T00:09:47Z",
+      "side": 1,
+      "message": "is there any reason to keep this in the context?\nI think we can easily move all the utilities for setting/extracting test_verdict page specific search params to a separate file.",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "bea1800660b9946fe253eaaa26ec0d379d6c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f46b0be_e20ecb7f",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-04T00:09:47Z",
+      "side": 1,
+      "message": "outdated",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 32
+      },
+      "revId": "bea1800660b9946fe253eaaa26ec0d379d6c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
