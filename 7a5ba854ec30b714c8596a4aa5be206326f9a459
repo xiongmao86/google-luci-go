@@ -33,6 +33,52 @@
       "message": "I\u0027m wondering if there\u0027s actually any need to make this customizable per builder? \n\nSwarming has a similar setting and there are absolutely 0 callers who ever set it. Everyone use the default value.",
       "revId": "7a5ba854ec30b714c8596a4aa5be206326f9a459",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb0309b_08157a86",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-04T19:29:54Z",
+      "side": 1,
+      "message": "Nit: How long Buildbucket should wait for a running build to send any updates before forcefully fail it with `INFRA_FAILURE`.",
+      "range": {
+        "startLine": 171,
+        "startChar": 25,
+        "endLine": 172,
+        "endChar": 69
+      },
+      "revId": "7a5ba854ec30b714c8596a4aa5be206326f9a459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaeb0b94_da3d0b95",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-04T19:29:54Z",
+      "side": 1,
+      "message": "This field only takes effect for the builds that don\u0027t have Buildbucket managing their underlying backend tasks, namely the ones on TaskBackendLite - E.g. builds running on Swarming don\u0027t need to set this.",
+      "range": {
+        "startLine": 173,
+        "startChar": 53,
+        "endLine": 174,
+        "endChar": 43
+      },
+      "revId": "7a5ba854ec30b714c8596a4aa5be206326f9a459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
