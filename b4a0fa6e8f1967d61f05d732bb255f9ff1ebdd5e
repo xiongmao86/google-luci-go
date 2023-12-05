@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34dde33f_58ab2654",
+        "filename": "analysis/internal/analysis/cluster_history.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-05T23:29:21Z",
+      "side": 1,
+      "message": "Let\u0027s discuss this further in the other thread.",
+      "parentUuid": "f7ffe037_8ac37d05",
+      "range": {
+        "startLine": 132,
+        "startChar": 9,
+        "endLine": 132,
+        "endChar": 58
+      },
+      "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d51cd3ca_29dcec9d",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "I think you are right.\n\nBut if we make this change, let us make it consistently. A query like this is used in a number of other places:\nhttps://source.chromium.org/search?q\u003dlatest_failures\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra\n\nIt is also in our documentation here:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/bq/clustered_failure_row.proto;l\u003d86\n\nPerhaps we should also consider adding an additional view to each project\u0027s BigQuery dataset with the right query as otherwise our customers have little hope of getting details like this right...",
       "parentUuid": "d51cd3ca_29dcec9d",
+      "range": {
+        "startLine": 156,
+        "startChar": 88,
+        "endLine": 156,
+        "endChar": 110
+      },
+      "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7434d2_fa0dfc4a",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-05T23:29:21Z",
+      "side": 1,
+      "message": "updated the other queries and the doc in proto.\n\nRe: re-order to put result_system and result_id together\n\nIn my mind, we are not just adding the `ingested_invocation_id` to the grouping key. We are changing the identifier of a clustered failure to include the `ingested_invocation_id`. When we cluster the failure, we cluster the failure ingested under a particular invocation (AFAIK we don\u0027t dedupe results that are included by multiple invocations when we cluster the failures). When we calculate the metrics, we rely on the attributes that depends on the ingested invocation (e.g. presubmit owner, partition time, etc) to calculate the metrics. So it only make sense to add ingested invocation ID to the identifier of the test failure.\n\nUnder this model, the identifier is now (result_system, ingested_invocation_id, test_result_id), so its natural to order the keys like that. WDYT?",
+      "parentUuid": "8351f99b_c409de7d",
       "range": {
         "startLine": 156,
         "startChar": 88,
