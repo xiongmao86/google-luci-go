@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8d25ea_c79884b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T00:04:57Z",
+      "side": 1,
+      "message": "Empty resultdb.cfg config file is a problem. If a project doesn\u0027t use ResultDB it shouldn\u0027t have ResultDB config. Avoid emitting a config if it is empty (i.e. skip calling set_config in the generator).",
+      "revId": "7d357c8e511f7bdf09e4ce51006a63a685c0d64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
