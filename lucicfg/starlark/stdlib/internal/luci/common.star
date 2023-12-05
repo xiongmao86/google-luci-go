@@ -34,6 +34,7 @@ load("@stdlib//internal/validate.star", "validate")
 #   luci.project -> luci.logdog
 #   luci.project -> luci.milo
 #   luci.project -> luci.cq
+#   luci.project -> luci.resultdb
 #   luci.project -> [luci.bucket]
 #   luci.project -> [luci.milo_view]
 #   luci.project -> [luci.cq_group]
@@ -64,6 +65,8 @@ load("@stdlib//internal/validate.star", "validate")
 #   luci.cq_tryjob_verifier -> luci.builder_ref
 #   luci.cq_tryjob_verifier -> luci.cq_equivalent_builder
 #   luci.cq_equivalent_builder -> luci.builder_ref
+#   luci.resultdb -> luci.gcs_allow_list_root
+#   luci.gcs_allow_list_root -> [luci.gcs_allow_list_entry]
 #   luci.notifiable -> [luci.builder_ref]
 #   luci.notifiable -> luci.notifier_template
 
@@ -171,6 +174,9 @@ kinds = struct(
     SHADOW_OF = "luci.shadow_of",
     BUCKET_CONSTRAINTS = "luci.bucket_constraints",
     BUILDBUCKET_NOTIFICATION_TOPIC = "luci.buildbucket_notification_topic",
+    RESULTDB = "luci.resultdb",
+    GCS_ALLOW_LIST_ROOT = "luci.gcs_allow_list_root",
+    GCS_ALLOW_LIST_ENTRY = "luci.gcs_allow_list_entry",
 
     # Internal nodes (declared internally as dependency of other nodes).
     BUILDER_REF = "luci.builder_ref",
@@ -194,6 +200,7 @@ keys = struct(
     executable = lambda ref: _project_scoped_key(kinds.EXECUTABLE, "executable", ref),
     buildbucket_notification_topic = lambda ref: _project_scoped_key(kinds.BUILDBUCKET_NOTIFICATION_TOPIC, "buildbucket_notification_topic", ref),
     task_backend = lambda ref: _project_scoped_key(kinds.TASK_BACKEND, "task_backend", ref),
+    resultdb = lambda: _namespaced_key(kinds.RESULTDB, "..."),
 
     # TODO(vadimsh): Make them accept keysets if necessary. These currently
     # require strings, not keysets. They are currently not directly used by
@@ -212,6 +219,8 @@ keys = struct(
     notifier_template = lambda ref: _project_scoped_key(kinds.NOTIFIER_TEMPLATE, "template", ref),
     shadowed_bucket = lambda bucket_key: _namespaced_key(kinds.SHADOWED_BUCKET, bucket_key.id),
     shadow_of = lambda bucket_key: _namespaced_key(kinds.SHADOW_OF, bucket_key.id),
+    gcs_allow_list_root = lambda: _namespaced_key(kinds.GCS_ALLOW_LIST_ROOT, "..."),
+    gcs_allow_list_entry = lambda name: _namespaced_key(kinds.GCS_ALLOW_LIST_ENTRY, name),
 
     # Internal nodes (declared internally as dependency of other nodes).
     builder_ref = _builder_ref_key,

@@ -2695,6 +2695,38 @@ Specifies how Buildbucket should integrate with TaskBackend.
 
 
 
+### luci.resultdb {#luci.resultdb}
+
+```python
+luci.resultdb()
+```
+
+
+
+Enables configuration of the ResultDB service for this project.
+
+
+
+
+
+### luci.gcs_allow_list {#luci.gcs-allow-list}
+
+```python
+luci.gcs_allow_list(users = None, buckets = None)
+```
+
+
+
+GCS allow list authorizes users to access the configured buckets.
+
+#### Arguments {#luci.gcs-allow-list-args}
+
+* **users**: a single user or service account email or a list of emails.
+* **buckets**: a single bucket or a list of GCS buckets to grant the users access to.
+
+
+
+
 
 
 ## ACLs

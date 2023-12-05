@@ -43,6 +43,8 @@ luci.milo(
     bug_url_template = "https://bugs.chromium.org/p/tutu%%2C%%20all%%20aboard/issues/entry?summary=Bug%%20summary&description=Everything%%20is%%20broken&components=Stuff%%3EHard",
 )
 
+luci.resultdb()
+
 luci.buildbucket_notification_topic(
     name = "projects/my-cloud-project1/topics/my-topic1",
 )
@@ -580,6 +582,11 @@ luci.cq_tryjob_verifier(
     ],
     owner_whitelist = ["project-contributor"],
     mode_allowlist = [cq.MODE_ANALYZER_RUN, cq.MODE_FULL_RUN],
+)
+
+luci.gcs_allow_list(
+    users = ["a1@example.com", "a2@example.com"],
+    buckets = ["proj-test-logs-a1", "proj-test-logs-a2"],
 )
 
 # Emitting arbitrary configs,
@@ -1596,6 +1603,15 @@ lucicfg.emit(
 #     role: "role/buildbucket.triggerer"
 #     principals: "group:devs"
 #   }
+# }
+# ===
+#
+# === resultdb.cfg
+# gcs_allow_list {
+#   users: "a1@example.com"
+#   users: "a2@example.com"
+#   buckets: "proj-test-logs-a1"
+#   buckets: "proj-test-logs-a2"
 # }
 # ===
 #
