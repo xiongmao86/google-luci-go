@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffff4583_0fe1153a",
+        "filename": "auth_service/impl/model/realms.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-12-05T20:54:24Z",
+      "side": 1,
+      "message": "Theres this ConditionsSet here: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/auth_service/internal/realmsinternals/expansion.go;l\u003d55;drc\u003d4969a433b1a149c0f1fc85fe97c0bb5c37714575\n\nI\u0027m a bit confused about the distinction between the two at the moment, could you explain a bit more.",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "fabded43f6c2be2819ec2b5badd06d7e9346ba7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
