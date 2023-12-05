@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a40180c0_3f6b1316",
+        "filename": "scripts/regen_golangci_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T00:48:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5424072e_4c794892",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99435c14_9788618a",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d11e6b6_f1b064a9",
+        "filename": "scripts/regen_golangci_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T00:48:21Z",
+      "side": 1,
+      "message": "Added. Note that there are already some files in scripts/*.",
+      "parentUuid": "99435c14_9788618a",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18e07193_fbb3aa7f",
@@ -82,6 +118,24 @@
       "writtenOn": "2023-12-04T20:40:19Z",
       "side": 1,
       "message": "it would be good to add a docstring for future spelunkers, even just pointing at the .go-lintable and README.md would help.\n\ne.g. probably mention that we only do this because luci-go is a \u0027monorepo\u0027 of sorts with many different logical roots. We also didn\u0027t want to maintain the yaml configs by hand for each directory, and falling back to a root config would cause other failures.",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed35fbfe_d2b5a4f5",
+        "filename": "scripts/regen_golangci_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T00:48:21Z",
+      "side": 1,
+      "message": "Done. Copy-pasted the CL description with some edits.",
+      "parentUuid": "18e07193_fbb3aa7f",
       "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f11619_278440e3",
+        "filename": "scripts/regen_golangci_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T00:48:21Z",
+      "side": 1,
+      "message": "Yes. This is by design and one of the reasons why \".go-lintable\" exists: it points to all lint configs within the tree. Otherwise the linter recipe would have to do full tree traversal to discover them, which will be painful.",
+      "parentUuid": "0b7dbb4e_a7a5c55d",
+      "range": {
+        "startLine": 78,
+        "startChar": 49,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12e3c16f_82cf14f4",
@@ -122,6 +200,24 @@
       "writtenOn": "2023-12-01T05:20:31Z",
       "side": 1,
       "message": "Is it possible to use\nhttps://docs.python.org/3/library/configparser.html\nrather than custom format for this?",
+      "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc540fd3_1dafdc74",
+        "filename": "scripts/regen_golangci_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T00:48:21Z",
+      "side": 1,
+      "message": "Good idea. Anything would work as long as it is easy to read it from recipes and it supports comments.\n\nI considered YAML, but it requires an external package to read it. \nI also considered TOML, but it requires python3.11 and we still have 3.8 in many places (like depot_tools).\n\nBut configparser seems like a good compromise.",
+      "parentUuid": "12e3c16f_82cf14f4",
       "revId": "cdebca041837e42db823afe39c84046f0b9aa569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
