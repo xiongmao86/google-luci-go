@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9913256_513c2ea7",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-12-05T02:17:35Z",
+      "side": 1,
+      "message": "`test_variant_segments_unexpected_realtime` is already filtered by [has_recent_unexpected_results](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/bq/test_variant_branch_row.proto;l\u003d68?q\u003dtest_variant_branch_row.proto).\n\nAlso I think if the caller requested for a test variant that is not running for 2 month, returning the bisection does no harm. But not returning it add complexity.\n\nWDYT?",
+      "parentUuid": "f5f439f9_d96e51b9",
+      "revId": "af1e5779c1aad4a7743a2a9b9a8f6c9496b5d3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "216a9487_939aa64f",
         "filename": "bisection/proto/v1/analyses.proto",
         "patchSetId": 7
