@@ -84,10 +84,10 @@ type ClusteredFailureRow struct {
 	//
 	// To achieve deletion in an append-optimised datastore like BigQuery,
 	// a new row will be exported for a given (cluster_algorithm, cluster_id,
-	// test_result_system, test_result_id) tuple with a later last_updated
-	// time that changes the is_included and/or is_included_with_high_priority
-	// fields. A scheduled query periodically purges superseded rows, to
-	// avoid excessive growth in the table.
+	// test_result_system, ingested_invocation_id, test_result_id) tuple with a
+	// later last_updated time that changes the is_included and/or
+	// is_included_with_high_priority fields. A scheduled query periodically
+	// purges superseded rows, to avoid excessive growth in the table.
 	//
 	// Clients should filter the rows they read to ensure they only use the
 	// rows with the latest last_updated time.
@@ -101,7 +101,7 @@ type ClusteredFailureRow struct {
 	//	-- Recommended: Apply restriction on partitions (e.g. last 14 days) as
 	//	-- desired.
 	//	-- WHERE partition_time >= TIMESTAMP_SUB(@as_at_time, INTERVAL 14 DAY)
-	//	GROUP BY project, cluster_algorithm, cluster_id, test_result_system, test_result_id
+	//	GROUP BY project, cluster_algorithm, cluster_id, test_result_system, ingested_invocation_id, test_result_id
 	//	HAVING row.is_included
 	//
 	// This is based on the query design in [1].
