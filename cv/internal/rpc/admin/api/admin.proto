@@ -338,3 +338,7 @@ message DSMJob {
   string name = 1;
   luci.server.dsmapper.JobInfo info = 2;
 }
+
+message DSMJobs {
+  repeated DSMJob jobs = 1;
+}
