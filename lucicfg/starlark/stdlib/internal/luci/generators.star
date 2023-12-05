@@ -35,6 +35,7 @@ load(
     "milo_pb",
     "notify_pb",
     "realms_pb",
+    "resultdbconfig_pb",
     "scheduler_pb",
     "tricium_pb",
 )
@@ -66,6 +67,7 @@ def register():
     lucicfg.generator(impl = gen_cq_cfg)
     lucicfg.generator(impl = gen_notify_cfg)
     lucicfg.generator(impl = gen_tricium_cfg)
+    lucicfg.generator(impl = gen_resultdb_cfg)
 
 ################################################################################
 ## Utilities to be used from generators.
@@ -1691,3 +1693,45 @@ def _parse_location_filters_for_tricium(location_filters):
         if f.path_regexp and f.path_regexp.startswith(r".+\."):
             exts.append(f.path_regexp[len(r".+\."):])
     return sorted(set(host_and_projs)), sorted(set(exts))
+
+################################################################################
+## resultdb.cfg.
+
+def gen_resultdb_cfg(ctx):
+    """Generates resultdb.cfg.
+
+    Args:
+      ctx: the generator context.
+    """
+    proj = get_project(required = False)
+    if proj:
+        # Group by bucket
+        bucket_to_users = {}
+        for allow_list_entry in graph.children(keys.resultdb_gcs_allow_list_root(), kinds.RESULTDB_GCS_ALLOW_LIST_ENTRY):
+            bucket = allow_list_entry.props.bucket
+            user = allow_list_entry.props.user
+            bucket_to_users.setdefault(bucket, []).append(user)
+
+        # Group by buckets
+        users_to_buckets = {}
+        for bucket, users in bucket_to_users.items():
+            sorted_unique_users = tuple(sorted(set(users)))
+            users_to_buckets.setdefault(sorted_unique_users, []).append(bucket)
+
+        resultdb_gcs_allow_list_pb = []
+        for users, buckets in sorted(users_to_buckets.items()):
+            resultdb_gcs_allow_list_pb.append(resultdbconfig_pb.GcsAllowList(
+                users = users,
+                buckets = sorted(set(buckets)),
+            ))
+
+        if not resultdb_gcs_allow_list_pb:
+            return
+
+        set_config(
+            ctx = ctx,
+            path = "luci-resultdb-dev.cfg" if proj.props.dev else "luci-resultdb.cfg",
+            cfg = resultdbconfig_pb.ProjectConfig(
+                gcs_allow_list = resultdb_gcs_allow_list_pb,
+            ),
+        )

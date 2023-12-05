@@ -2695,6 +2695,28 @@ Specifies how Buildbucket should integrate with TaskBackend.
 
 
 
+### luci.resultdb_gcs_allow_list {#luci.resultdb-gcs-allow-list}
+
+```python
+luci.resultdb_gcs_allow_list(users = None, gcs_buckets = None)
+```
+
+
+
+ResultDB GCS allow list authorizes users to upload ResultDB artifacts located in any of the given GCS buckets.
+
+In particular, ResultDB will use this config to check that the user sending
+the create artifacts request is uploading artifacts with GCS URIs that
+reference only the allowed GCS buckets.
+
+#### Arguments {#luci.resultdb-gcs-allow-list-args}
+
+* **users**: a single user or service account email or a list of emails.
+* **gcs_buckets**: a single bucket or a list of GCS buckets to grant the users access to.
+
+
+
+
 
 
 ## ACLs

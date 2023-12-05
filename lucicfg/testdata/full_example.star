@@ -582,6 +582,11 @@ luci.cq_tryjob_verifier(
     mode_allowlist = [cq.MODE_ANALYZER_RUN, cq.MODE_FULL_RUN],
 )
 
+luci.resultdb_gcs_allow_list(
+    users = ["a1@example.com", "a2@example.com"],
+    gcs_buckets = ["proj-test-logs-a1", "proj-test-logs-a2"],
+)
+
 # Emitting arbitrary configs,
 
 lucicfg.emit(
@@ -1371,6 +1376,15 @@ lucicfg.emit(
 # Hello
 #
 # Hi
+# ===
+#
+# === luci-resultdb.cfg
+# gcs_allow_list {
+#   users: "a1@example.com"
+#   users: "a2@example.com"
+#   buckets: "proj-test-logs-a1"
+#   buckets: "proj-test-logs-a2"
+# }
 # ===
 #
 # === luci-scheduler.cfg
