@@ -24,6 +24,8 @@ import {
 import { Cluster } from '@/common/services/luci_analysis';
 import { TestResultBundle } from '@/common/services/resultdb';
 
+export const RESULT_INDEX_SEARCH_PARAM_KEY = 'resultIndex';
+
 interface TestResultsContext {
   readonly results: readonly TestResultBundle[];
   readonly clustersMap?: ReadonlyMap<string, readonly Cluster[]>;
