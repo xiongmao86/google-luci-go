@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84361a70_f444010d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-05T02:28:30Z",
+      "side": 1,
+      "message": "lgtm w/ Randy\u0027s comment",
+      "revId": "189bac90c85e052097ba32f4426bfef1a8d7cd10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea85d3df_506c7ed9",
