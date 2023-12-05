@@ -70,6 +70,30 @@
       },
       "revId": "18ab48801e1dabd9d11c9d03257e7be45acf9af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28ea076_bbe9a2af",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-05T16:23:30Z",
+      "side": 1,
+      "message": "Implemented other parts, will merge those first.",
+      "parentUuid": "a12e21ea_009a7cc9",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "18ab48801e1dabd9d11c9d03257e7be45acf9af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
