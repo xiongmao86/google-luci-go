@@ -14,13 +14,28 @@
 
 import Grid from '@mui/material/Grid';
 
-import { useSelectedResult } from '../context';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
+
+import { getSelectedResultIndex, useResults } from '../context';
 
 import { ResultBasicInfo } from './result_basic_info';
 import { ResultTags } from './result_tags';
 
 export function ResultDetails() {
-  const result = useSelectedResult();
+  const [searchParams] = useSyncedSearchParams();
+  const results = useResults();
+
+  const selecteResultIndex = getSelectedResultIndex(searchParams);
+
+  if (selecteResultIndex === null) {
+    // This component should not fail if there is no selected result
+    // as the default result will be selected auomatically,
+    // but it also should not render anything as that would load time.
+    return <></>;
+  }
+
+  const result = results[selecteResultIndex];
+
   return (
     <Grid item container flexDirection="column">
       <ResultBasicInfo result={result.result} />
