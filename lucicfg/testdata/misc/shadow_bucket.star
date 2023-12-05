@@ -69,3 +69,6 @@ luci.bucket(name = "adhoc", shadows = ["b1", "b2"])
 #   name: "self_shadow"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

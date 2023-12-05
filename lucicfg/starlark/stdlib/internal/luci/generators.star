@@ -35,6 +35,7 @@ load(
     "milo_pb",
     "notify_pb",
     "realms_pb",
+    "resultdbconfig_pb",
     "scheduler_pb",
     "tricium_pb",
 )
@@ -66,6 +67,7 @@ def register():
     lucicfg.generator(impl = gen_cq_cfg)
     lucicfg.generator(impl = gen_notify_cfg)
     lucicfg.generator(impl = gen_tricium_cfg)
+    lucicfg.generator(impl = gen_resultdb_cfg)
 
 ################################################################################
 ## Utilities to be used from generators.
@@ -1691,3 +1693,30 @@ def _parse_location_filters_for_tricium(location_filters):
         if f.path_regexp and f.path_regexp.startswith(r".+\."):
             exts.append(f.path_regexp[len(r".+\."):])
     return sorted(set(host_and_projs)), sorted(set(exts))
+
+################################################################################
+## resultdb.cfg.
+
+def gen_resultdb_cfg(ctx):
+    """Generates resultdb.cfg.
+
+    Args:
+      ctx: the generator context.
+    """
+
+    proj = get_project(required = False)
+    if proj:
+        gcs_allow_list_pb = []
+        for gcs_allow_list_entry in graph.children(keys.gcs_allow_list_root(), kinds.GCS_ALLOW_LIST_ENTRY):
+            gcs_allow_list_pb.append(resultdbconfig_pb.GcsAllowList(
+                users = gcs_allow_list_entry.props.users,
+                buckets = gcs_allow_list_entry.props.buckets,
+            ))
+
+        set_config(
+            ctx = ctx,
+            path = "resultdb.cfg",
+            cfg = resultdbconfig_pb.ProjectConfig(
+                gcs_allow_list = gcs_allow_list_pb,
+            ),
+        )

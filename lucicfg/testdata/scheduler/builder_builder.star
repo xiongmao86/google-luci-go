@@ -90,3 +90,6 @@ luci.builder(
 #   }
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

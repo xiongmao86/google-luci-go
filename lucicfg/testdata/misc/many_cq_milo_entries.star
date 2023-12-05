@@ -289,3 +289,6 @@ one("builder-a")
 #   }
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

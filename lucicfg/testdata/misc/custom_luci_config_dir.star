@@ -14,3 +14,6 @@ luci.project(
 #   name: "@root"
 # }
 # ===
+#
+# === abc/def/resultdb.cfg
+# ===

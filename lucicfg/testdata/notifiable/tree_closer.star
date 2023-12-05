@@ -115,3 +115,6 @@ luci.tree_closer(
 #   name: "bucket"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

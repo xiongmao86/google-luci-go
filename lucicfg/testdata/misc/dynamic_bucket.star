@@ -26,3 +26,6 @@ luci.bucket(name = "dynamic", dynamic = True)
 #   name: "dynamic"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

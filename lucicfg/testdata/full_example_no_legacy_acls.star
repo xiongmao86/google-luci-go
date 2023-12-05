@@ -1468,6 +1468,9 @@ lucicfg.emit(
 # }
 # ===
 #
+# === resultdb.cfg
+# ===
+#
 # === tricium-prod.cfg
 # functions {
 #   type: ANALYZER
