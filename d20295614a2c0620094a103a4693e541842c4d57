@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa105fb_d905a816",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-05T05:41:47Z",
+      "side": 1,
+      "message": "\u003e The default value is also not 0, it is the first failed result, and that is why we set that in the top component if none are selected.\n\nYou are right. That\u0027s a very good point.",
+      "parentUuid": "3db3c19e_8b18981c",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "d20295614a2c0620094a103a4693e541842c4d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a6306cf_5640c123",
