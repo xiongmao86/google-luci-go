@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7ffe037_8ac37d05",
+        "filename": "analysis/internal/analysis/cluster_history.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-05T06:03:53Z",
+      "side": 1,
+      "message": "nit: re-order to put result_system and result_id together?",
+      "range": {
+        "startLine": 132,
+        "startChar": 9,
+        "endLine": 132,
+        "endChar": 58
+      },
+      "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d51cd3ca_29dcec9d",
         "filename": "analysis/internal/analysis/clusters.go",
         "patchSetId": 1
@@ -14,6 +37,30 @@
       "writtenOn": "2023-12-04T04:17:32Z",
       "side": 1,
       "message": "The attrs belong to a test result ingested under a particular cluster, so I added this column into the grouping keys.\n\nWithout this key, if the test result is ingested multiple times under different root invocations resulting in vastly different attributed_filtered_run_count (e.g. when one invocation having associated CV run while the other don\u0027t, or when the invocations have different parition_time), the `has-attributed-filtered-test-runs` based policy will be activated and deactivated constantly depending on which cluster_failures row was last updated (therefore was selected as the latest row).\n\nIn practice, this probably won\u0027t matter, give that\n1. A test result is unlikely to be ingested under both invocations in CQ and invocations in post submit, and\n2. we already group by partition time.\n\nBut I think it\u0027s still more correct to group by `ingested_invocation_id`.\nWDYT? @meiring@google.com",
+      "range": {
+        "startLine": 156,
+        "startChar": 88,
+        "endLine": 156,
+        "endChar": 110
+      },
+      "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8351f99b_c409de7d",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-05T06:03:53Z",
+      "side": 1,
+      "message": "I think you are right.\n\nBut if we make this change, let us make it consistently. A query like this is used in a number of other places:\nhttps://source.chromium.org/search?q\u003dlatest_failures\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra\n\nIt is also in our documentation here:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/bq/clustered_failure_row.proto;l\u003d86\n\nPerhaps we should also consider adding an additional view to each project\u0027s BigQuery dataset with the right query as otherwise our customers have little hope of getting details like this right...",
+      "parentUuid": "d51cd3ca_29dcec9d",
       "range": {
         "startLine": 156,
         "startChar": 88,
