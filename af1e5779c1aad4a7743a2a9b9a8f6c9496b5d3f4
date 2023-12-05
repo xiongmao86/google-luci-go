@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cb0a46_90d5ec15",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T00:33:44Z",
+      "side": 1,
+      "message": "Nits: indentation",
+      "revId": "af1e5779c1aad4a7743a2a9b9a8f6c9496b5d3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90834a87_a72ae9e1",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T00:33:44Z",
+      "side": 1,
+      "message": "Do we want to limit how far we want to look back, just to be safe?",
+      "revId": "af1e5779c1aad4a7743a2a9b9a8f6c9496b5d3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "216a9487_939aa64f",
+        "filename": "bisection/proto/v1/analyses.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T00:33:44Z",
+      "side": 1,
+      "message": "Nits: perhaps specify here that an error will be returned if requested for more than 100?",
+      "revId": "af1e5779c1aad4a7743a2a9b9a8f6c9496b5d3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0598a22c_dcd1d1c3",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T00:33:44Z",
+      "side": 1,
+      "message": "I wonder if we should put some logging here to help us later debug why we are not returning an analysis for different reason (e.g. no longer deterministic, no longer ongoing...)",
+      "revId": "af1e5779c1aad4a7743a2a9b9a8f6c9496b5d3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c269f44_caf54c7f",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T00:33:44Z",
+      "side": 1,
+      "message": "I think the key should exist in changepoint result, but it helps to explain why this it the case here, or we can be defensive and check for the existence of the key.",
+      "range": {
+        "startLine": 307,
+        "startChar": 70,
+        "endLine": 311,
+        "endChar": 4
+      },
+      "revId": "af1e5779c1aad4a7743a2a9b9a8f6c9496b5d3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b2ef6f_3a377cf3",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T00:33:44Z",
+      "side": 1,
+      "message": "Nits: Perhaps use ValidateProject?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/util/common.go;l\u003d44?q\u003dValidateProject\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fbisection%2F",
+      "revId": "af1e5779c1aad4a7743a2a9b9a8f6c9496b5d3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c09e82_8f99cf25",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T00:33:44Z",
+      "side": 1,
+      "message": "Should we use codes.InvalidArgument where we already have it on line 268?",
+      "range": {
+        "startLine": 761,
+        "startChar": 23,
+        "endLine": 761,
+        "endChar": 44
+      },
+      "revId": "af1e5779c1aad4a7743a2a9b9a8f6c9496b5d3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
