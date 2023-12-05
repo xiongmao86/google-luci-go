@@ -52,6 +52,24 @@
       "parentUuid": "a0c8ea06_092c1b9e",
       "revId": "7d357c8e511f7bdf09e4ce51006a63a685c0d64c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a80be9_1c706d10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-12-05T20:33:46Z",
+      "side": 1,
+      "message": "Skipping on empty config now",
+      "parentUuid": "3603e0e2_ff4e3e66",
+      "revId": "7d357c8e511f7bdf09e4ce51006a63a685c0d64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
