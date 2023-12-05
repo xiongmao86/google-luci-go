@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5a0b28_6f85f0d3",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-05T05:20:46Z",
+      "side": 1,
+      "message": "nit: maybe move this to a separate file given that it\u0027s not in the context.",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "d20295614a2c0620094a103a4693e541842c4d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca992f4_59cbd284",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-05T05:20:46Z",
+      "side": 1,
+      "message": "would it be better to make `getSelectedResultIndex` return `0` when the value is not present in the search param?\n\nSome benefits are:\n1. we no longer need a hook to set the default value when its not set.\n2. we no longer need to have conditional rendering here.\n3. we render the content one cycle earlier due to 1).",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "d20295614a2c0620094a103a4693e541842c4d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6306cf_5640c123",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-05T05:20:46Z",
+      "side": 1,
+      "message": "that would increase load time?",
+      "range": {
+        "startLine": 33,
+        "startChar": 49,
+        "endLine": 33,
+        "endChar": 69
+      },
+      "revId": "d20295614a2c0620094a103a4693e541842c4d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9333b8_77ca559e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-05T05:20:46Z",
+      "side": 1,
+      "message": "given that the index can be set to arbitrary value via the query string, shall we check whether `result` is `undefined` here?\nOr maybe just fallback to the first result when the index is out of range.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "d20295614a2c0620094a103a4693e541842c4d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
