@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261357cd_e21b30e1",
+        "filename": "bisection/internal/lucianalysis/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T03:56:17Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "c9913256_513c2ea7",
+      "revId": "af1e5779c1aad4a7743a2a9b9a8f6c9496b5d3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "216a9487_939aa64f",
