@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d07d6b_480e97d8",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-05T05:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d5a0b28_6f85f0d3",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "d20295614a2c0620094a103a4693e541842c4d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aca992f4_59cbd284",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-05T05:20:46Z",
       "side": 1,
       "message": "would it be better to make `getSelectedResultIndex` return `0` when the value is not present in the search param?\n\nSome benefits are:\n1. we no longer need a hook to set the default value when its not set.\n2. we no longer need to have conditional rendering here.\n3. we render the content one cycle earlier due to 1).",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "d20295614a2c0620094a103a4693e541842c4d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db3c19e_8b18981c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-05T05:37:10Z",
+      "side": 1,
+      "message": "The benefit of not setting anything or using an internal default value  is that we don\u0027t have a source of truth for selection. Moreover, if the first render doesn\u0027t have the search param value (rendered before the search param hook was populated or the param hook population happened in a separate loop), then we will unnecessarily load components with the default value, only to change it later.\nThe default value is also not 0, it is the first failed result, and that is why we set that in the top component if none are selected.",
+      "parentUuid": "aca992f4_59cbd284",
       "range": {
         "startLine": 30,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a70ad69_4c22ae95",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-05T05:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a6306cf_5640c123",
+      "range": {
+        "startLine": 33,
+        "startChar": 49,
+        "endLine": 33,
+        "endChar": 69
+      },
+      "revId": "d20295614a2c0620094a103a4693e541842c4d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f9333b8_77ca559e",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-05T05:20:46Z",
       "side": 1,
       "message": "given that the index can be set to arbitrary value via the query string, shall we check whether `result` is `undefined` here?\nOr maybe just fallback to the first result when the index is out of range.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "d20295614a2c0620094a103a4693e541842c4d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c70af9e_36934be4",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-05T05:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f9333b8_77ca559e",
       "range": {
         "startLine": 37,
         "startChar": 8,
