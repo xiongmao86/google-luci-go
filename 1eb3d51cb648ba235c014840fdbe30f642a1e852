@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2539cd8_d43002d6",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T01:15:41Z",
+      "side": 1,
+      "message": "This will not work. ResultDB uses `${appid}.cfg` as a project config file name: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/internal/config/project_config.go;l\u003d214?q\u003dfetchLatestProjectConfigs\u0026ss\u003dchromium\n\n`${appid}` maps to the Cloud project name. It will be either luci-resultdb.cfg or luci-resultdb-dev.cfg. I think the simplest approach would be to hardcode luci-resultdb[-dev].cfg here:\n\n```\n\"luci-resultdb-dev.cfg\" if proj.props.dev else \"luci-resultdb.cfg\"\n```",
+      "range": {
+        "startLine": 1721,
+        "startChar": 19,
+        "endLine": 1721,
+        "endChar": 33
+      },
+      "revId": "1eb3d51cb648ba235c014840fdbe30f642a1e852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

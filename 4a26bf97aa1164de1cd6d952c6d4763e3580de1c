@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f9058c_3df00be3",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/gcs_allow_list.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T01:15:41Z",
+      "side": 1,
+      "message": "This is too generic. Maybe \"results_gcs_allowlist\"?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "4a26bf97aa1164de1cd6d952c6d4763e3580de1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2faff4d6_b0609297",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/gcs_allow_list.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T01:15:41Z",
+      "side": 1,
+      "message": "This is not very useful description. I read it and I still have no idea what it does exactly. This will end up in http://go/lucicfg doc which is the primary reference for configuring LUCI. It should contain more detailed explanation what this means, especially considering \"bucket\" has two meanings in LUCI context (there\u0027s buildbucket bucket and there\u0027s GCS bucket).\n\nBucket configured where? Access them how? What problem does this solve?",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 72
+      },
+      "revId": "4a26bf97aa1164de1cd6d952c6d4763e3580de1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65671ff_ac9bc583",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/gcs_allow_list.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T01:15:41Z",
+      "side": 1,
+      "message": "Consider requiring bucket names to be prefixed by \"gs://\", this will somewhat disambiguate them from buildbucket buckets in actual configs.",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "4a26bf97aa1164de1cd6d952c6d4763e3580de1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22a64c0_0fa2e092",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/gcs_allow_list.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T01:15:41Z",
+      "side": 1,
+      "message": "Are these two configs the same semantically?\n\n```\nluci.gcs_allow_list(users \u003d \"a\", buckets \u003d [\"b1\", \"b2\"])\n```\n\nand\n\n```\nluci.gcs_allow_list(users \u003d \"a\", \"b1\")\nluci.gcs_allow_list(users \u003d \"a\", \"b2\")\n```\n\n?\n\nIf yes, they should produce the exact same *.cfg output. For example, you can add each pair `(user, bucket)` as a separate node and then in the generator first group by bucket (getting a map `bucket \u003d\u003e users`, where `users` is a set of users) and then by `sorted(tuple(users))` (getting a map (`buckets \u003d\u003e users`, where `buckets` is a list now).\n\nThis is important to make sure refactorings of Starlark configs that introduce no semantic changes do not change the emitted config either.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 6
+      },
+      "revId": "4a26bf97aa1164de1cd6d952c6d4763e3580de1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
