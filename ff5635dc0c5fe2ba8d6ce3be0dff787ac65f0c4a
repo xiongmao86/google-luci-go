@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d4d0c3_c7de9507",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-12-05T22:41:26Z",
+      "side": 1,
+      "message": "Nit: `user` value is used in the error message only. Consider moving it inside `if` statement.",
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
