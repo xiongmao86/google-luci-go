@@ -66,3 +66,6 @@ luci.builder(
 #   name: "ci"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

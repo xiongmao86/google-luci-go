@@ -196,3 +196,6 @@ luci.builder(
 #   name: "bucket"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

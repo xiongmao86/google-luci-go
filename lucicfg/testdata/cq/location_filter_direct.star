@@ -118,3 +118,6 @@ luci.cq_group(
 #   name: "@root"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===

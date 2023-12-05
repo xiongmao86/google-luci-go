@@ -24,3 +24,6 @@ luci.bucket(name = "bucket")
 #   name: "bucket"
 # }
 # ===
+#
+# === resultdb.cfg
+# ===
