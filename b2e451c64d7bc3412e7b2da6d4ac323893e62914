@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4ce87d_345ffca3",
+        "filename": "auth_service/impl/model/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-12-05T20:52:12Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned about the panic here, is there another approach we could take to this?",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 12
+      },
+      "revId": "b2e451c64d7bc3412e7b2da6d4ac323893e62914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
