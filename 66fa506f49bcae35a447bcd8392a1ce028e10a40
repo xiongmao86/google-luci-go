@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39f599b_e35092f8",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-05T04:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fc95494_fe3e8866",
+      "range": {
+        "startLine": 71,
+        "startChar": 16,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "66fa506f49bcae35a447bcd8392a1ce028e10a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8c82321_5e9fd2a4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "330c7a13_a07bc52b",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/results_header/results_header.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-05T04:42:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a8c82321_5e9fd2a4",
+      "range": {
+        "startLine": 66,
+        "startChar": 42,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "66fa506f49bcae35a447bcd8392a1ce028e10a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c05aa93_802b1883",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-04T04:33:38Z",
       "side": 1,
       "message": "I was wondering how this works when the selected result index is set to 0. Won\u0027t it be treated as if `selectedResultIndex` were not set?\n\nThen I realized that `selectedResultIndex` is a string not a number yet. So this check be true IFF `selectedResultIndex` is not set.\n\nMaybe we should make this more explicit to avoid confusion.\n```\nif (selectedResultIndex \u003d\u003d\u003d null) {\n```\n\nThis also ensure the code behavior won\u0027t change if we decided to make `selectedResultIndex` an integer (i.e. `number | null` instead of `string | null`).",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "revId": "66fa506f49bcae35a447bcd8392a1ce028e10a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7b5424_f30da2ce",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/results_header/results_header.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-05T04:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c05aa93_802b1883",
       "range": {
         "startLine": 71,
         "startChar": 9,
@@ -107,6 +179,30 @@
       "side": 1,
       "message": "e.g.\n```\nexport function getSelectedResultIndex(params: URLSearchParams) {\n  const index \u003d params.get(RESULT_INDEX_SEARCH_PARAM_KEY);\n  return index ? parseInt(index) : null;\n}\n\nexport function createdSelectedResultIndexUpdater(newIndex: number) {\n  return (params: URLSearchParams) \u003d\u003e {\n    const searchParams \u003d new URLSearchParams(params);\n    searchParams.set(RESULT_INDEX_SEARCH_PARAM_KEY, newIndex.toString());\n    return searchParams;\n  };\n}\n```\n\nSo we have a single place to host all the logic for parsing/setting selected result index.\n\nCurrently, the logic for parsing the selected result index from the search param exist in two places, this component and the result details component. And the list may likely grow if we add more \"sections\" to the result tab.",
       "parentUuid": "6edd2847_015a2490",
+      "range": {
+        "startLine": 94,
+        "startChar": 15,
+        "endLine": 94,
+        "endChar": 70
+      },
+      "revId": "66fa506f49bcae35a447bcd8392a1ce028e10a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ae1720_cf19ca05",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/results_header/results_header.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-05T04:42:07Z",
+      "side": 1,
+      "message": "I am not sure we need this as the setter logic is only in the header and we will likely not have any other place where we update it.\n\nThe getter is a good idea, I will do that one.",
+      "parentUuid": "beab7c80_350fc906",
       "range": {
         "startLine": 94,
         "startChar": 15,
