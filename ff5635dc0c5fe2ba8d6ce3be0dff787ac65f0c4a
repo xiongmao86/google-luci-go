@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e2ded61_9c4b190c",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-06T16:56:38Z",
+      "side": 1,
+      "message": "IUUC, we don\u0027t actually return the `secret_bytes` so this code should be deleted. For current behaviour see: https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/message_conversion_prpc.py;l\u003d371?q\u003dfilepath:message_conversion_prpc.py",
+      "parentUuid": "54fa0f43_11d0dbbb",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 2
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f05e3b8d_9becbc9b",
         "filename": "swarming/server/model/taskrequest.go",
         "patchSetId": 1
