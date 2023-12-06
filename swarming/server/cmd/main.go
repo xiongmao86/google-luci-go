@@ -36,6 +36,7 @@ import (
 	"go.chromium.org/luci/swarming/internal/notifications"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/botsrv"
+	"go.chromium.org/luci/swarming/server/bq"
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/internals"
@@ -77,6 +78,12 @@ func main() {
 		"expose-integration-mocks",
 		false,
 		"If set, expose endpoints for running integration tests. Must be used locally only.",
+	)
+
+	bqExportTaskRequests := flag.String(
+		"bq-export-dataset",
+		"none",
+		"A comma separated list of datasets to export. Eg 'task_request,bots,task_results'.",
 	)
 
 	server.Main(nil, modules, func(srv *server.Server) error {
@@ -123,6 +130,24 @@ func main() {
 		rbeReservations := rbe.NewReservationServer(srv.Context, reservationsConn, internals, srv.Options.ImageVersion())
 		rbeReservations.RegisterTQTasks(&tq.Default)
 
+		// Handlers for TQ tasks involving bigquery export.
+		bq.RegisterTQTasks()
+
+		// Schedule bq export cron.
+		resolveTableID := func(et bq.ExportType) string {
+			if et == bq.NonExistentTestTable {
+				return "unknown"
+			}
+			return fmt.Sprintf("%s.swarming.%s", srv.Options.CloudProject, et.ResolveTable())
+		}
+		// TODO(jonahhooper) Make this flag actually export task-requests
+		cron.RegisterHandler("bq-export", func(ctx context.Context) error {
+			if *bqExportTaskRequests == "experiment" {
+				return bq.ScheduleExportTasks(ctx, bq.NonExistentTestTable, resolveTableID(bq.NonExistentTestTable))
+			} else {
+				return nil
+			}
+		})
 		// PubSub push handler for notifications from the RBE scheduler.
 		pubsub.InstallHandler(
 			srv.Routes,
