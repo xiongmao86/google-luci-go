@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c882097a_cfe5e13e",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d5f20ee_14521ce4",
+      "range": {
+        "startLine": 188,
+        "startChar": 22,
+        "endLine": 188,
+        "endChar": 29
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2838b917_d25a8e1b",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-05T23:04:30Z",
       "side": 1,
       "message": "please preallocate capacity of all slices with known final length\n\n```\ncaches :\u003d make([]*apipb.CacheEntry, len(tp.Cached))\nfor i, cache :\u003d range tp.Caches {\n  caches[i] \u003d cache.ToProto()\n}\n```\n\nThis slightly speeds up the code but (more importantly) reduces pressure on GC.",
+      "range": {
+        "startLine": 349,
+        "startChar": 5,
+        "endLine": 349,
+        "endChar": 11
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960b1f09_9e5049e2",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "SGTM. Done.",
+      "parentUuid": "2838b917_d25a8e1b",
       "range": {
         "startLine": 349,
         "startChar": 5,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b555a2cf_38734d99",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f05e3b8d_9becbc9b",
+      "range": {
+        "startLine": 591,
+        "startChar": 8,
+        "endLine": 591,
+        "endChar": 10
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e43bed2a_0b3e615c",
@@ -123,6 +195,30 @@
       "writtenOn": "2023-12-05T23:04:30Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 618,
+        "startChar": 8,
+        "endLine": 618,
+        "endChar": 10
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11868114_287e1e06",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e43bed2a_0b3e615c",
       "range": {
         "startLine": 618,
         "startChar": 8,
@@ -156,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "634d74b8_f3af97ad",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d518b9_581a5c1c",
+      "range": {
+        "startLine": 645,
+        "startChar": 8,
+        "endLine": 645,
+        "endChar": 10
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8406680e_d2c223da",
@@ -179,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e50e2f_f7001b97",
+        "filename": "swarming/server/model/taskrequest_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "Thought I did that but missed it in this test! Done.",
+      "parentUuid": "8406680e_d2c223da",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 34
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b97443d_f497dadd",
@@ -192,6 +336,30 @@
       "writtenOn": "2023-12-05T23:04:30Z",
       "side": 1,
       "message": "please use standard gRPC errors:\n\n```\nstatus.Errorf(codes.InvalidArgument, \"task ID is required\"))\n```\n\ngRPC servers must return gRPC errors. Returning appstatus in BB is a hack and it relies on a deprecated chunk of code. I\u0027m not convinced appstatus is useful.\n\nAnd alternative is to tag errors using grpcutil tags and convert all such tagged errors to read gRPC errors when returning the error https://source.chromium.org/search?q\u003dgrpcutil.GRPCifyAndLogErr\u0026ss\u003dchromium\n\nThe same can be done with appstatus.GRPCifyAndLog I guess, but I prefer grpcutil.GRPCifyAndLogErr since it is much simpler.",
+      "range": {
+        "startLine": 72,
+        "startChar": 14,
+        "endLine": 72,
+        "endChar": 34
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad3f3ca_4a1c557f",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "SGTM. I changed all the errors to use grpc status instead.",
+      "parentUuid": "1b97443d_f497dadd",
       "range": {
         "startLine": 72,
         "startChar": 14,
@@ -248,6 +416,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30877751_d297980a",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6aa3d5e_dd56c346",
+      "range": {
+        "startLine": 76,
+        "startChar": 37,
+        "endLine": 76,
+        "endChar": 45
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83c07c3_6d722098",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "good to know! done.",
+      "parentUuid": "e66a6535_9fc70cbb",
+      "range": {
+        "startLine": 76,
+        "startChar": 48,
+        "endLine": 76,
+        "endChar": 53
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00d4d0c3_c7de9507",
@@ -265,6 +481,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8362fbf8_94de93c4",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d4d0c3_c7de9507",
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b99d15d8_ba329899",
@@ -278,6 +512,30 @@
       "writtenOn": "2023-12-05T23:04:30Z",
       "side": 1,
       "message": "as CheckPoolPerm doc, errors from it must be returned **as is** This is a security/usability measure:\n1. Errors due to lack of permissions and due to absence of a resource must look identical, to avoid \"probing\" resource names by observing different errors messages (e.g. if a pool is named \"super-secret-project\", an attempt to access this pool without a permission should always produce \"No such pool or no permission to use it\", even if it exists). Returning errors as is makes it easer to enforce this (since they will be generated in a single place). One caveat is that it is not 100% strong rule for everything. For tasks (and for BB builds, as another example) it is OK to show \"not found\" and \"permission denied\" as two different errors, since task ID and (BB build IDs) are not really a secret (they are just numbers).\n2. Error message may be different based on user\u0027s permissions. For example, if a user is allowed to see the pool, but not submit tasks to it, the error message can be specific (\"You are not allowed to submit tasks to pool XXX in realm YYY because ZZZ\"), but if you are not allowed to see the pool at all, the error should be generic. Again, this is much simpler to enforce if all errors are generated in a single place.",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 159
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b782b2b_99aa5f56",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T16:52:05Z",
+      "side": 1,
+      "message": "SGTM. Changed and I will return errors as is in the future too. I added a comment to explain this too.",
+      "parentUuid": "b99d15d8_ba329899",
       "range": {
         "startLine": 90,
         "startChar": 14,
