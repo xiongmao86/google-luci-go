@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "2b3bff79cc7cdd3990c2b6f1cd72256187300fba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90697703_5cb846ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-06T23:25:37Z",
+      "side": 1,
+      "message": "lgtm, but left a comment for in-line comments.",
+      "revId": "2b3bff79cc7cdd3990c2b6f1cd72256187300fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de91c970_9e18f70d",
+        "filename": "cv/internal/run/mode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-06T23:25:37Z",
+      "side": 1,
+      "message": "nit; can this be named as `IsStandard()`",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "2b3bff79cc7cdd3990c2b6f1cd72256187300fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dba858c_64e79508",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-06T23:25:37Z",
+      "side": 1,
+      "message": "So..by keeping a copy of the Mode here, it will stay frozen during the lifetime of a run. I guess it\u0027s expected and sounds good. Maybe, it\u0027s good to mention that this is the definition of the mode at the time of the Run creation, and doesn\u0027t change even if the definition changes in project configs?",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "2b3bff79cc7cdd3990c2b6f1cd72256187300fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
