@@ -104,6 +104,24 @@
       "parentUuid": "f7d93564_34dae188",
       "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff24f45_b47bab28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T20:21:36Z",
+      "side": 1,
+      "message": "There are some docs https://golangci-lint.run/usage/integrations/\n\nBut I don\u0027t use VSCode and don\u0027t know if they work out of the box. \n\nI use Sublime and I had to tweak the plugin config a little bit to make sure it discovers correct linter config: the working directory for the plugin invocation should be the directory that contains the file being checked (or it should be a Go module directory and the path passed to the golangci-lint should be relative to the module root, but I\u0027m not sure if VSCode is smart enough to understand Go module roots).",
+      "parentUuid": "ed9d1713_b3893746",
+      "revId": "2f8a17c27007daa7c954dcca92cf9f3e2721fa9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
