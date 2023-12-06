@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1a63fc_f94b02d1",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T18:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1cfb5a2_c9789b79",
+      "range": {
+        "startLine": 49,
+        "startChar": 45,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "5945bef990f33755a567b233c4e0b829b056cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0379cb62_64c120f5",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-12-06T16:36:34Z",
       "side": 1,
       "message": "I noticed the `bot_monitoring` field is also being skipped validation. Is that intentional?",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 75
+      },
+      "revId": "5945bef990f33755a567b233c4e0b829b056cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edec0bab_5d553cdc",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T18:29:48Z",
+      "side": 1,
+      "message": "It is checked on line 81.",
+      "parentUuid": "0379cb62_64c120f5",
       "range": {
         "startLine": 118,
         "startChar": 2,
@@ -119,6 +167,30 @@
       "side": 1,
       "message": "Apologies, weird phrasing and can\u0027t edit. In the future import ordering (that you are working on) the current import ordering is correct. The ordering being suggested by the lint is being ignored as a consequence of that future work.",
       "parentUuid": "b6806eca_b80c2ae5",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "5945bef990f33755a567b233c4e0b829b056cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2871c237_a3fa5fd4",
+        "filename": "swarming/server/cfg/pools_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T18:29:48Z",
+      "side": 1,
+      "message": "Yes, I hope to land new linter rules today.",
+      "parentUuid": "52504fe6_5c8a7e5c",
       "range": {
         "startLine": 20,
         "startChar": 0,
