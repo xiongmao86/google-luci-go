@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dc91876_56ea90dc",
+        "filename": "bisection/internal/config/filter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-12-06T03:06:05Z",
+      "side": 1,
+      "message": "Is test analysis going to support this filter?",
+      "revId": "3161941b95962a26c0181eaa8604cb94f4449a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9bf260f_b9d0670b",
         "filename": "bisection/internal/config/filter.go",
         "patchSetId": 3
