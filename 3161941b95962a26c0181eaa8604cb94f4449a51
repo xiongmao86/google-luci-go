@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d4d523_d712271e",
+        "filename": "bisection/internal/config/filter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-06T03:36:39Z",
+      "side": 1,
+      "message": "Yes, based on https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1506497#c3",
+      "parentUuid": "7dc91876_56ea90dc",
+      "revId": "3161941b95962a26c0181eaa8604cb94f4449a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9bf260f_b9d0670b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e9d758_443f617f",
+        "filename": "bisection/internal/config/filter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-06T03:36:39Z",
+      "side": 1,
+      "message": "Thank you for spotting. Done.",
+      "parentUuid": "c9bf260f_b9d0670b",
+      "revId": "3161941b95962a26c0181eaa8604cb94f4449a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4219598_d2b97f06",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-12-06T03:04:49Z",
       "side": 1,
       "message": "maybe mention this field is only applicable for compile analysis",
+      "revId": "3161941b95962a26c0181eaa8604cb94f4449a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24169cd2_5f57d174",
+        "filename": "bisection/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-06T03:36:39Z",
+      "side": 1,
+      "message": "Actually it\u0027s for both. I am going to send another CL for test.",
+      "parentUuid": "b4219598_d2b97f06",
       "revId": "3161941b95962a26c0181eaa8604cb94f4449a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
