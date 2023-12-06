@@ -12,20 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { AssociatedBug, Cluster } from '@/common/services/luci_analysis';
+import { AssociatedBug } from '@/proto/go.chromium.org/luci/analysis/proto/v1/common.pb';
 
-export function getClustersUniqueBugs(clusters: readonly Cluster[]) {
+export function getUniqueBugs(bugs: readonly AssociatedBug[]) {
   const uniqueBugs: AssociatedBug[] = [];
   const seen = new Set<string>();
-  for (const cluster of clusters) {
-    if (!cluster.bug) {
+  for (const bug of bugs) {
+    if (seen.has(bug.url)) {
       continue;
     }
-    if (seen.has(cluster.bug.url)) {
-      continue;
-    }
-    seen.add(cluster.bug.url);
-    uniqueBugs.push(cluster.bug);
+    seen.add(bug.url);
+    uniqueBugs.push(bug);
   }
   return uniqueBugs;
 }
