@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bf679fa_2826b39c",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-06T23:59:13Z",
+      "side": 1,
+      "message": "that is payload for one VM. seems DrainVM is good.",
+      "parentUuid": "41d73799_5f49f01f",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2865073c_b602e08f",
         "filename": "gce/appengine/backend/cron.go",
         "patchSetId": 2
@@ -31,6 +49,46 @@
       "writtenOn": "2023-12-06T23:49:30Z",
       "side": 1,
       "message": "Nit: \"drain the VM if the VM is not needed\", VM or VMs?",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d55cbd8_6e48610f",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-06T23:59:13Z",
+      "side": 1,
+      "message": "i think better not create empty set as we mayb not find 100 vms. then line 137 can cause error as it has empty spots",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 37
+      },
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea12a2b_957d2a5f",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-06T23:59:13Z",
+      "side": 1,
+      "message": "please check that taskList is not empty to avoid errors",
       "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
