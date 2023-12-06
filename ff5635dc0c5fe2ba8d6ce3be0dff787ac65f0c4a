@@ -183,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "194a2636_3a4c3152",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-06T19:14:40Z",
+      "side": 1,
+      "message": "So in python we got away with that because there is no type restriction. In go we can\u0027t do that, so instead of returning `\"\u003cREDACTED\u003e\"` I am going to return `nil`. I am also passing a `withSecretBytes` flag to the `ToProto` function where if false, it will not retrieve secretBytes from datastore.",
+      "parentUuid": "5c71362c_ca6670d3",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 2
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f05e3b8d_9becbc9b",
