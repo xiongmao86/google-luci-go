@@ -16,6 +16,24 @@
       "message": "Optional: maybe extract this to a function `validateTestFailure()`?",
       "revId": "bc58f94d65107c9a227d28fc46a2604f59afa1e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4393e789_aeb6f8fd",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-12-06T06:09:58Z",
+      "side": 0,
+      "message": "I think validating the `pb.BatchGetTestAnalysesRequest_TestFailureIdentifier` type is not a common use case. I think it\u0027s fine to not create separate function for this.\n\nWDYT?",
+      "parentUuid": "7ccb0d33_dfffe076",
+      "revId": "bc58f94d65107c9a227d28fc46a2604f59afa1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
