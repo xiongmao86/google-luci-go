@@ -22,6 +22,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/gae/service/datastore"
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 func TestToJSONProperty(t *testing.T) {
@@ -97,4 +98,111 @@ func deflate(blob []byte) []byte {
 		panic(err)
 	}
 	return out.Bytes()
+}
+
+func TestSortStringListPairs(t *testing.T) {
+	t.Parallel()
+
+	Convey("null", t, func() {
+		in := []*apipb.StringListPair{}
+		SortStringListPairs(in)
+		So(in, ShouldResemble, []*apipb.StringListPair{})
+	})
+
+	Convey("one nil value", t, func() {
+		in := []*apipb.StringListPair{
+			{
+				Key:   "k2",
+				Value: []string{},
+			},
+			{
+				Key:   "k1",
+				Value: []string{"v1", "v2"},
+			},
+		}
+		SortStringListPairs(in)
+		So(in, ShouldResemble, []*apipb.StringListPair{
+			{
+				Key:   "k1",
+				Value: []string{"v1", "v2"},
+			},
+			{
+				Key:   "k2",
+				Value: []string{},
+			},
+		})
+	})
+
+	Convey("trivial", t, func() {
+		in := []*apipb.StringListPair{
+			{
+				Key:   "k2",
+				Value: []string{"v3", "v4"},
+			},
+			{
+				Key:   "k1",
+				Value: []string{"v1", "v2"},
+			},
+		}
+		SortStringListPairs(in)
+		So(in, ShouldResemble, []*apipb.StringListPair{
+			{
+				Key:   "k1",
+				Value: []string{"v1", "v2"},
+			},
+			{
+				Key:   "k2",
+				Value: []string{"v3", "v4"},
+			},
+		})
+	})
+
+	Convey("same keys", t, func() {
+		in := []*apipb.StringListPair{
+			{
+				Key:   "k2",
+				Value: []string{"v3", "v4"},
+			},
+			{
+				Key:   "k2",
+				Value: []string{"v1", "v2"},
+			},
+		}
+		SortStringListPairs(in)
+		So(in, ShouldResemble, []*apipb.StringListPair{
+			{
+				Key:   "k2",
+				Value: []string{"v1", "v2"},
+			},
+			{
+				Key:   "k2",
+				Value: []string{"v3", "v4"},
+			},
+		})
+	})
+
+	Convey("same keys; same first value", t, func() {
+		in := []*apipb.StringListPair{
+			{
+				Key:   "k2",
+				Value: []string{"v1", "v2"},
+			},
+			{
+				Key:   "k2",
+				Value: []string{"v1", "v3"},
+			},
+		}
+		SortStringListPairs(in)
+		So(in, ShouldResemble, []*apipb.StringListPair{
+			{
+				Key:   "k2",
+				Value: []string{"v1", "v2"},
+			},
+			{
+				Key:   "k2",
+				Value: []string{"v1", "v3"},
+			},
+		})
+	})
+
 }

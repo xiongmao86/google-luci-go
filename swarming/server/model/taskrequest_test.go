@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	configpb "go.chromium.org/luci/swarming/proto/config"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -93,14 +94,21 @@ func TestTaskRequest(t *testing.T) {
 	Convey("With datastore", t, func() {
 		ctx := memory.Use(context.Background())
 
-		taskSlice := func(val string, exp time.Time) TaskSlice {
+		taskSlice := func(val string, exp time.Time, pool, botID string) TaskSlice {
+			dims := TaskDimensions{
+				"d1": {"v1", "v2"},
+				"d2": {val},
+			}
+			if pool != "" {
+				dims["pool"] = []string{pool}
+			}
+			if botID != "" {
+				dims["id"] = []string{botID}
+			}
 			return TaskSlice{
 				Properties: TaskProperties{
-					Idempotent: true,
-					Dimensions: TaskDimensions{
-						"d1": {"v1", "v2"},
-						"d2": {val},
-					},
+					Idempotent:           true,
+					Dimensions:           dims,
 					ExecutionTimeoutSecs: 123,
 					GracePeriodSecs:      456,
 					IOTimeoutSecs:        789,
@@ -165,8 +173,8 @@ func TestTaskRequest(t *testing.T) {
 			Key:     key,
 			TxnUUID: "txn-uuid",
 			TaskSlices: []TaskSlice{
-				taskSlice("a", testTime.Add(10*time.Minute)),
-				taskSlice("b", testTime.Add(20*time.Minute)),
+				taskSlice("a", testTime.Add(10*time.Minute), "pool", "botID"),
+				taskSlice("b", testTime.Add(20*time.Minute), "pool", "botID"),
 			},
 			Created:              testTime,
 			Expiration:           testTime.Add(20 * time.Minute),
@@ -196,5 +204,109 @@ func TestTaskRequest(t *testing.T) {
 		loaded := TaskRequest{Key: key}
 		So(datastore.Get(ctx, &loaded), ShouldBeNil)
 		So(loaded, ShouldResemble, fullyPopulated)
+
+		partiallyPopulated := TaskRequest{
+			Key:     key,
+			TxnUUID: "txn-uuid",
+			TaskSlices: []TaskSlice{
+				taskSlice("a", testTime.Add(10*time.Minute), "", ""),
+				taskSlice("b", testTime.Add(20*time.Minute), "", ""),
+			},
+			Created:              testTime,
+			Expiration:           testTime.Add(20 * time.Minute),
+			Name:                 "name",
+			ParentTaskID:         datastore.NewIndexedNullable("parent-task-id"),
+			Authenticated:        "authenticated",
+			User:                 "user",
+			Tags:                 []string{"tag1", "tag2"},
+			ManualTags:           []string{"tag1"},
+			ServiceAccount:       "service-account",
+			Realm:                "realm",
+			RealmsEnabled:        true,
+			SchedulingAlgorithm:  configpb.Pool_SCHEDULING_ALGORITHM_FIFO,
+			Priority:             123,
+			BotPingToleranceSecs: 456,
+			RBEInstance:          "rbe-instance",
+			PubSubTopic:          "pubsub-topic",
+			PubSubAuthToken:      "pubsub-auth-token",
+			PubSubUserData:       "pubsub-user-data",
+			ResultDBUpdateToken:  "resultdb-update-token",
+			ResultDB:             ResultDBConfig{Enable: true},
+			HasBuildTask:         true,
+		}
+
+		Convey("TestGetters", func() {
+			Convey("ok", func() {
+				So(loaded.Pool(), ShouldEqual, "pool")
+				So(loaded.BotID(), ShouldEqual, "botID")
+			})
+			Convey("nil", func() {
+				So(partiallyPopulated.Pool(), ShouldEqual, "")
+				So(partiallyPopulated.BotID(), ShouldEqual, "")
+			})
+		})
+	})
+}
+
+func TestTaskSlice(t *testing.T) {
+	t.Parallel()
+
+	Convey("ToProto", t, func() {
+		ctx := memory.Use(context.Background())
+		testTime := time.Date(2023, time.January, 1, 2, 3, 4, 0, time.UTC)
+		taskSlice := TaskSlice{
+			Properties: TaskProperties{
+				Idempotent: true,
+				Dimensions: TaskDimensions{
+					"d1": {"v1", "v2"},
+					"d2": {"v1"},
+				},
+				Outputs:        []string{"o1", "o2"},
+				HasSecretBytes: false,
+				Containment: Containment{
+					LowerPriority:             true,
+					ContainmentType:           123,
+					LimitProcesses:            456,
+					LimitTotalCommittedMemory: 789,
+				},
+			},
+			ExpirationSecs:  int64(testTime.Add(20 * time.Minute).Sub(testTime).Seconds()),
+			WaitForCapacity: true,
+		}
+		key, err := UnpackTaskRequestKey(ctx, "65aba3a3e6b99310")
+		So(err, ShouldBeNil)
+
+		Convey("ok", func() {
+			p, err := taskSlice.ToProto(ctx, nil, false)
+			So(err, ShouldBeNil)
+			So(p, ShouldResembleProto, &apipb.TaskSlice{
+				Properties: &apipb.TaskProperties{
+					Idempotent: true,
+					Dimensions: []*apipb.StringPair{
+						{Key: "d1", Value: "v1"},
+						{Key: "d1", Value: "v2"},
+						{Key: "d2", Value: "v1"},
+					},
+					Outputs: []string{"o1", "o2"},
+					Containment: &apipb.Containment{
+						ContainmentType: 123,
+					},
+					CasInputRoot: &apipb.CASReference{
+						Digest: &apipb.Digest{},
+					},
+					CipdInput: &apipb.CipdInput{
+						ClientPackage: &apipb.CipdPackage{},
+					},
+				},
+				ExpirationSecs:  1200,
+				WaitForCapacity: true,
+			})
+		})
+
+		Convey("HasSecretBytes but no datastore entity", func() {
+			taskSlice.Properties.HasSecretBytes = true
+			_, err := taskSlice.ToProto(ctx, key, true)
+			So(err, ShouldErrLike, "datastore: no such entity")
+		})
 	})
 }
