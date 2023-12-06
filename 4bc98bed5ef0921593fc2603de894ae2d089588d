@@ -46,6 +46,30 @@
       },
       "revId": "4bc98bed5ef0921593fc2603de894ae2d089588d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f214b42b_5b380acb",
+        "filename": "milo/ui/src/build/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-06T19:11:35Z",
+      "side": 1,
+      "message": "Even better would be to discuss this in go/identify-low-value-chrome-builders-design\nThis is the running plan for the design, but we can update this code if it changes. For now, Low Value will not show anywhere, as it\u0027s not implemented yet. We only assign scores of 0, 5, and 10 in prod right now.",
+      "parentUuid": "2c0c165f_7b32a5db",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "4bc98bed5ef0921593fc2603de894ae2d089588d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
