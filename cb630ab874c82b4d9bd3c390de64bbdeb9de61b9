@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d73799_5f49f01f",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-12-06T23:49:30Z",
+      "side": 1,
+      "message": "Nit: Rename DrainVM as DrainVMs to be consistent.",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2865073c_b602e08f",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-12-06T23:49:30Z",
+      "side": 1,
+      "message": "Nit: \"drain the VM if the VM is not needed\", VM or VMs?",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef1b7de_b50e5533",
+        "filename": "gce/appengine/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-12-06T23:49:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be 2 since it\u0027s moving from manage-bots?",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
