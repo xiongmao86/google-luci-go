@@ -22,6 +22,30 @@
       },
       "revId": "fabded43f6c2be2819ec2b5badd06d7e9346ba7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b91f1d_765fc9d0",
+        "filename": "auth_service/impl/model/realms.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-12-06T05:24:24Z",
+      "side": 1,
+      "message": "Yeah, this was confusing for me too, as there are also two `ConditionsSet`s in the Python version.\n\nThis one mirrors (roughly) the one in `components/components/auth/realms.py`: https://source.corp.google.com/h/github/googlesource/codesearch/+/master:luci/luci-py/appengine/components/components/auth/realms.py;l\u003d91;drc\u003dfd0bb126c4accc4babaa35eed0184259db5e3d6d\n\nIt has a similar purpose of deduping conditions, but assumes the conditions have already been normalized, and retains the order they were added.",
+      "parentUuid": "ffff4583_0fe1153a",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "fabded43f6c2be2819ec2b5badd06d7e9346ba7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
