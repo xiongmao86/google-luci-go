@@ -22,6 +22,30 @@
       },
       "revId": "4bc98bed5ef0921593fc2603de894ae2d089588d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0c165f_7b32a5db",
+        "filename": "milo/ui/src/build/pages/builder_page/builder_health_indicator.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-06T16:36:57Z",
+      "side": 1,
+      "message": "I like the idea of adding the tooltip. Let me do that.\n\nI think your concern about the ambiguity of \"value\" is valid to a degree, but at this point, we\u0027re set on this design and I think we should finish landing it before redesigning. Anyway, the tooltip and the dashboard should help clarify what low value means.",
+      "parentUuid": "56b72681_e8dbdbd0",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "4bc98bed5ef0921593fc2603de894ae2d089588d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
