@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c0eb65_cbd1a0f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T00:24:29Z",
+      "side": 1,
+      "message": "I\u0027m sorry I have more questions that you probably don\u0027t like to see at this stage...",
+      "revId": "68ea3f552bc54869f5d4885970425d5c811f6480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c07dab_6964daec",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/resultdb_gcs_allow_list.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T00:24:29Z",
+      "side": 1,
+      "message": "This should probably also document that artifacts in these GCS bucket must be readable by... what exactly? ResultDB own service account (this would be bad)? LUCI project-scoped account? \n\nAnd also why this rule is necessary at all (what problem does it solve, why it is important to \"reference only the allowed GCS buckets\"). IIUC, to avoid indirectly leaking GCS data by asking ResultDB to read it.",
+      "revId": "68ea3f552bc54869f5d4885970425d5c811f6480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e41115_c05f799d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/resultdb_gcs_allow_list.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T00:24:29Z",
+      "side": 1,
+      "message": "It is not clear with the current doc why this exist. Will it ever be different from the set of principals that have \"resultdb.invocations.update\" permission? Will different users have different GCS prefixes allocated to them?\n\nMy another concern is that it introduces an adhoc ACL that may result in inconsistencies or duplication. For example, what happens if someone is in this list, but doesn\u0027t have resultdb.invocations.update permission? What happens if I want to use a group to specify the set of principals?\n\nA more luci-friendly approach that reuses existing ACL infrastructure instead of adding an adhoc check is:\n\n1. Introduce \"resultdb.invocations.attachGCSArtifact\" permission and \"roles/resultdb.artifactAttacher\" role that has it.\n2. Use GCS bucket as an attribute (e.g. \"resultdb.artifact.gcs.bucket\") in conditional check (see `attrs` in https://pkg.go.dev/go.chromium.org/luci/server/auth#HasPermission).\n3. Configure conditional bindings:\n\n```\nluci.binding(\n   roles \u003d \"roles/resultdb.artifactAttacher\",\n   users \u003d [...],\n   groups \u003d [...],\n   conditions \u003d [\n       luci.restrict_attribute(\n           attribute \u003d \"resultdb.artifact.gcs.bucket\",\n           values \u003d [\"bucket1\", \"bucket2\"],\n   ],\n)\n```\n\nYou can still keep luci.resultdb_gcs_allow_list(...), it can be changed to generate conditional bindings. But you won\u0027t need custom resultdb config or code to fetch it etc.",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "68ea3f552bc54869f5d4885970425d5c811f6480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
