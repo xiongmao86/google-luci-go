@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e310a9f6_52d160aa",
+        "filename": "auth_service/impl/model/realms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-12-06T18:10:32Z",
+      "side": 1,
+      "message": "I think this needs more explanation about the process / reasoning.",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 16
+      },
+      "revId": "d35eab0d109b18dd579b4be3c26b4b654de6fd1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49841d3d_1ab3d92d",
+        "filename": "auth_service/impl/model/realms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-12-06T18:10:32Z",
+      "side": 1,
+      "message": "lets annotate this error with MergeRealms or something of the sort to denote where we were inside when it failed",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 18
+      },
+      "revId": "d35eab0d109b18dd579b4be3c26b4b654de6fd1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
