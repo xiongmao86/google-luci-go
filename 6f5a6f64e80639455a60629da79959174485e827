@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67067ba5_2ba28883",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-06T06:35:58Z",
+      "side": 1,
+      "message": "I think we should disallow setting ShadowBuilderAdjustments in a dynamic builder template.",
+      "range": {
+        "startLine": 834,
+        "startChar": 6,
+        "endLine": 834,
+        "endChar": 30
+      },
+      "revId": "6f5a6f64e80639455a60629da79959174485e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1282344_f0f5fc44",
+        "filename": "buildbucket/appengine/internal/config/project_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-06T06:35:58Z",
+      "side": 1,
+      "message": "Use `So(vctx.Finalize(), ShouldBeNil)`?",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 30
+      },
+      "revId": "6f5a6f64e80639455a60629da79959174485e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8cc6dbd_aef8b27a",
+        "filename": "buildbucket/appengine/internal/config/project_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-06T06:35:58Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 30
+      },
+      "revId": "6f5a6f64e80639455a60629da79959174485e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1bf09e6_5873c320",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-06T06:35:58Z",
+      "side": 1,
+      "message": "Naming nit: I prefer `template` over `builder`",
+      "range": {
+        "startLine": 575,
+        "startChar": 18,
+        "endLine": 575,
+        "endChar": 25
+      },
+      "revId": "6f5a6f64e80639455a60629da79959174485e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
