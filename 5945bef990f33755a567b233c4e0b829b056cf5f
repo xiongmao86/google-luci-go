@@ -103,6 +103,30 @@
       },
       "revId": "5945bef990f33755a567b233c4e0b829b056cf5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52504fe6_5c8a7e5c",
+        "filename": "swarming/server/cfg/pools_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-06T16:39:37Z",
+      "side": 1,
+      "message": "Apologies, weird phrasing and can\u0027t edit. In the future import ordering (that you are working on) the current import ordering is correct. The ordering being suggested by the lint is being ignored as a consequence of that future work.",
+      "parentUuid": "b6806eca_b80c2ae5",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "5945bef990f33755a567b233c4e0b829b056cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
