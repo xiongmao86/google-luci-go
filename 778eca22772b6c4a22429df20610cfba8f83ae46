@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c2b473_059f5570",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-06T00:30:54Z",
+      "side": 1,
+      "message": "comment: this is fine, but IMO if someone is *exporting* CDPATH (rather than setting it \"locally\" in bashrc or whatever) they deserve what they get",
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb050629_5142ef04",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-06T00:30:54Z",
+      "side": 1,
+      "message": "Just make the export a separate line, don\u0027t use semicolons (not directly in the style, but IMO implied by case statement style https://google.github.io/styleguide/shellguide.html#case-statement)\n\n(Line is too long also)",
+      "range": {
+        "startLine": 27,
+        "startChar": 78,
+        "endLine": 27,
+        "endChar": 80
+      },
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9d34da_fbcf8445",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-06T00:30:54Z",
+      "side": 1,
+      "message": "Use local -r?",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3779bdf3_13ee60c5",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-06T00:30:54Z",
+      "side": 1,
+      "message": "use ${v} brackets for vars",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166d9182_93f88125",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-06T00:30:54Z",
+      "side": 1,
+      "message": "You should local all of these since bash",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c91dc0aa_84919cc4",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-06T00:30:54Z",
+      "side": 1,
+      "message": "What is this? need comment for context maye. defd variable name is bad, d implies daemon, at least use `dir`.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 6
+      },
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
