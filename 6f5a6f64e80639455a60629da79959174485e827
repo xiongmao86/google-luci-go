@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f747ab0_c0c5f351",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-06T22:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67067ba5_2ba28883",
+      "range": {
+        "startLine": 834,
+        "startChar": 6,
+        "endLine": 834,
+        "endChar": 30
+      },
+      "revId": "6f5a6f64e80639455a60629da79959174485e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1282344_f0f5fc44",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-06T06:35:58Z",
       "side": 1,
       "message": "Use `So(vctx.Finalize(), ShouldBeNil)`?",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 30
+      },
+      "revId": "6f5a6f64e80639455a60629da79959174485e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d067cd08_fef316f0",
+        "filename": "buildbucket/appengine/internal/config/project_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-06T22:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1282344_f0f5fc44",
       "range": {
         "startLine": 182,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2848880f_46abfc00",
+        "filename": "buildbucket/appengine/internal/config/project_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-06T22:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8cc6dbd_aef8b27a",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 30
+      },
+      "revId": "6f5a6f64e80639455a60629da79959174485e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1bf09e6_5873c320",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-12-06T06:35:58Z",
       "side": 1,
       "message": "Naming nit: I prefer `template` over `builder`",
+      "range": {
+        "startLine": 575,
+        "startChar": 18,
+        "endLine": 575,
+        "endChar": 25
+      },
+      "revId": "6f5a6f64e80639455a60629da79959174485e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e353d1d_57b71625",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-06T22:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1bf09e6_5873c320",
       "range": {
         "startLine": 575,
         "startChar": 18,
