@@ -14,20 +14,22 @@
 
 import { ReactNode, createContext, useContext } from 'react';
 
-import { Cluster } from '@/common/services/luci_analysis';
-import { TestResultBundle } from '@/common/services/resultdb';
+import {
+  QueriedClusterEntry,
+  QueriedTestResultBundle,
+} from '@/test_verdict/common';
 
 interface TestResultsContext {
-  readonly results: readonly TestResultBundle[];
-  readonly clustersMap?: ReadonlyMap<string, readonly Cluster[]>;
+  readonly results: readonly QueriedTestResultBundle[];
+  readonly clustersMap?: ReadonlyMap<string, readonly QueriedClusterEntry[]>;
 }
 
 export const TestResultsCtx = createContext<TestResultsContext | null>(null);
 
 interface TestResultsProviderProps {
   readonly children: ReactNode;
-  readonly results: readonly TestResultBundle[];
-  readonly clustersMap?: ReadonlyMap<string, readonly Cluster[]>;
+  readonly results: readonly QueriedTestResultBundle[];
+  readonly clustersMap?: ReadonlyMap<string, readonly QueriedClusterEntry[]>;
 }
 
 export function TestResultsProvider({

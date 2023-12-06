@@ -21,14 +21,15 @@ import {
   useState,
 } from 'react';
 
-import { Sources, TestVariant } from '@/common/services/resultdb';
+import { Sources } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/invocation.pb';
+import { QueriedTestVerdict } from '@/test_verdict/common';
 
 interface TestVerdictContext {
   readonly invocationID: string;
   readonly project: string;
-  readonly testVerdict: TestVariant;
-  readonly setTestVerdict: Dispatch<SetStateAction<TestVariant>>;
-  readonly sources: Sources;
+  readonly testVerdict: QueriedTestVerdict;
+  readonly setTestVerdict: Dispatch<SetStateAction<QueriedTestVerdict>>;
+  readonly sources: Sources | null;
 }
 
 const TestVerdictCtx = createContext<TestVerdictContext | null>(null);
@@ -37,8 +38,8 @@ export interface TestVerdictProviderProps {
   readonly children: ReactNode;
   readonly invocationID: string;
   readonly project: string;
-  readonly testVerdict: TestVariant;
-  readonly sources: Sources;
+  readonly testVerdict: QueriedTestVerdict;
+  readonly sources: Sources | null;
 }
 
 export function TestVerdictProvider({
