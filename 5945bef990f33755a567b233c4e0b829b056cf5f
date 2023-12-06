@@ -16,6 +16,93 @@
       "message": "LGTM!",
       "revId": "5945bef990f33755a567b233c4e0b829b056cf5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8194224_c3b6d37c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-06T16:36:34Z",
+      "side": 1,
+      "message": "Few more nit comments I noticed on second scan.",
+      "revId": "5945bef990f33755a567b233c4e0b829b056cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1cfb5a2_c9789b79",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-06T16:36:34Z",
+      "side": 1,
+      "message": "Nit: might be worth mentioning in the docs that this is a \"PoolName-\u003ePoolConfig\" mapping.",
+      "range": {
+        "startLine": 49,
+        "startChar": 45,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "5945bef990f33755a567b233c4e0b829b056cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0379cb62_64c120f5",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-06T16:36:34Z",
+      "side": 1,
+      "message": "I noticed the `bot_monitoring` field is also being skipped validation. Is that intentional?",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 75
+      },
+      "revId": "5945bef990f33755a567b233c4e0b829b056cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6806eca_b80c2ae5",
+        "filename": "swarming/server/cfg/pools_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-06T16:36:34Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix swarming/server/cfg` to fix this.\n\nAssuming the future ordering you are working on, this is correct?",
+      "parentUuid": "9ac95311_f50bd041",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "5945bef990f33755a567b233c4e0b829b056cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
