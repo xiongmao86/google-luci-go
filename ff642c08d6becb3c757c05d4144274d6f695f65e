@@ -1,0 +1,383 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85355b80_998cc805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I really try not to be very nitpicking (or at least mark my nitpicks explicitly, which means you are free to skip them if you want). But I still end up with large number of comments.",
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a2da5b_82c21d4a",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "nit: constants usually go right after imports, i.e. move this before RegisterTQTasks",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02bdfe4_d35f019a",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "These provide redundant information. Use \"datasetID\" instead of \"tableID\" and construct tableID inside.\n\n\"datasetID\" is `fmt.Sprintf(\"%s.%s\", srv.Options.CloudProject, *bqExportTaskRequests)`",
+      "range": {
+        "startLine": 57,
+        "startChar": 46,
+        "endLine": 57,
+        "endChar": 74
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606addb5_39235662",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "I wonder what problem does this solve? TaskRequest entities are immutable, there\u0027s no need to wait for them to \"stabilize\" or something. Is it to make sure we have large enough batch?",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c2bd46_9b5ab31b",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "Why minute? We need to \"quantize\" time based on exportDuration, not time.Minute. time.Minute works only because exportDuration divides time.Minute and exportDuration*maxTasksToSchedule is 5m sharp. These are fragile constraints, e.g. if we change maxTasksToSchedule to 25, I think it will start having gaps or do redundant calls.\n\nI think just using `Truncate(exportDuration)` is good enough, but I haven\u0027t thought very hard about this.",
+      "range": {
+        "startLine": 58,
+        "startChar": 38,
+        "endLine": 58,
+        "endChar": 60
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7d2ffc_9c9a07d1",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "We will need a solution to gracefully resume from where Python export finished to avoid gaps. It means Go code will need to read Python entities. Most likely we\u0027ll need to add a boolean flag inside the Python entity to act as a switch (so the switch from Python to Go happens \"atomically\"). This can be done later though.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77787cb0_91f3c985",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "we still need to store \u0026sch with last known dispatched time even if this failed, i.e. if we submitted 20 tasks, but failed on 21th, we still need to \"remember\" we submitted 20 tasks.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9656c44a_95c8fde3",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, we will just set BQ_EXPORT_DATASET to \"experimental\" or whatever",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1002a252_f85829a7",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "super nit: just Table()\n\nIt doesn\u0027t do any computation. See also https://google.github.io/styleguide/go/decisions.html#getters\n\nIt also needs some stupid doc strings like \"Table is BQ table name for exports of this type\".",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076218c1_5679812f",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "I think it will look better together with other constants in export.go, considering it is used only there.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dfc060a_bcb05d0d",
+        "filename": "swarming/server/bq/taskspb/gen.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "contains",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ca34a9_09c6c1e4",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "bqExportDataset\n\nThis will be dataset that will contains *all* exported tables, not just task requests. \n\nUnless you want to have a flag per table kind, in which case \"bq-export-dataset\" (and BQ_EXPORT_DATASET) should be renamed as well",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e33c587_0da42c8e",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "This looks incorrect. It is a single dataset, and we\u0027ll always populate all tables there. Also worth mentioning that \"none\" means \"do not export anything\".",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 86
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd2b07b_cbd0dd4b",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "Why is this necessary?",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 140,
+        "endChar": 4
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5409a41e_1df708ee",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "```\nif *bqExportTaskRequests !\u003d \"none\" {\n  return ...\n}\nreturn nil\n```\n\n\"none\" is the only magical value, \"experiment\" is not",
+      "range": {
+        "startLine": 145,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 4
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89379bd9_11f52519",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "super nit: \\n between sections",
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4a54b8_0025e248",
+        "filename": "swarming/server/cmd/service-default-go.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T23:11:35Z",
+      "side": 1,
+      "message": "add BQ_EXPORT_DATASET here as well (apparently set to \"none\" for now to match https://chrome-internal.googlesource.com/infradata/gae/+/b6c1ee9cb967db04ad2af31d075cdb89564e17bc%5E%21/#F3)\n\nThese values are used when the GAE app is deployed directly from the checkout via `gae.py` tool.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 106
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
