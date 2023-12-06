@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "875bfd56_1498e751",
+        "filename": "auth_service/impl/model/realms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-12-06T21:38:47Z",
+      "side": 1,
+      "message": "Nit: Add comment description to this since it\u0027s public.",
+      "revId": "d35eab0d109b18dd579b4be3c26b4b654de6fd1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4f42e7_11f7ac24",
+        "filename": "auth_service/impl/model/realms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-12-06T21:38:47Z",
+      "side": 1,
+      "message": "Should we also check if the conditionKey was \"\" ? since that is technically an error and maybe skip it? Or is it fine to add the key for \"\"",
+      "revId": "d35eab0d109b18dd579b4be3c26b4b654de6fd1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e310a9f6_52d160aa",
         "filename": "auth_service/impl/model/realms.go",
         "patchSetId": 3
