@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "971fd612cb2438709d9165008233e05b48dcac01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbfc04a_3e800db3",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-06T23:10:37Z",
+      "side": 1,
+      "message": "how about this. This field has noop in \n\n```suggestion\n  // ModeDefinition is the definition of the mode in case\n  // `mode` is an additional mode defined in the project config.\n  //\n  // This field is empty if `mode` is either DRY_RUN or FULL_RUN.\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "971fd612cb2438709d9165008233e05b48dcac01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
