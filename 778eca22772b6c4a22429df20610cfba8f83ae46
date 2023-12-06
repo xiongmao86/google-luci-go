@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f02bd1_d3799fba",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-06T00:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb050629_5142ef04",
+      "range": {
+        "startLine": 27,
+        "startChar": 78,
+        "endLine": 27,
+        "endChar": 80
+      },
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd9d34da_fbcf8445",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-06T00:30:54Z",
       "side": 1,
       "message": "Use local -r?",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb1c544_feebc361",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-06T00:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9d34da_fbcf8445",
       "range": {
         "startLine": 45,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f3f35f_8edb8ea0",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-06T00:50:40Z",
+      "side": 1,
+      "message": "I don\u0027t think I should use the bracket syntax. Using `${...}` here doesn\u0027t affect how the variable is parsed and doesn\u0027t make it easier to read in my opinion. Technically, the quotes are not necessary here either, but I like to leave them in because the lack of quotes looks like an oversight.",
+      "parentUuid": "3779bdf3_13ee60c5",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "166d9182_93f88125",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "523ecfc0_2086e890",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-06T00:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "166d9182_93f88125",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c91dc0aa_84919cc4",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-12-06T00:30:54Z",
       "side": 1,
       "message": "What is this? need comment for context maye. defd variable name is bad, d implies daemon, at least use `dir`.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 6
+      },
+      "revId": "778eca22772b6c4a22429df20610cfba8f83ae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc2e382_f79dbc3d",
+        "filename": "scripts/test-ftt",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-06T00:50:40Z",
+      "side": 1,
+      "message": "I renamed it to `defensive_dir` and added a comment.\n\nI like to write shell scripts that cd into directories that are not used for any purpose. It\u0027s a good way to make the script run the same way independently of where it was invoked.",
+      "parentUuid": "c91dc0aa_84919cc4",
       "range": {
         "startLine": 78,
         "startChar": 2,
