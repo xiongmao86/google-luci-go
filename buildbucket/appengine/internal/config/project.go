@@ -545,6 +545,9 @@ func validateProjectCfg(ctx *validation.Context, configSet, path string, content
 		if s := bucket.Swarming; s != nil {
 			validateProjectSwarming(ctx, s, wellKnownExperiments, project, globalCfg)
 		}
+		if builderTemp := bucket.DynamicBuilderTemplate.GetBuilder(); builderTemp != nil {
+			validateBuilderCfg(ctx, builderTemp, wellKnownExperiments, project, globalCfg, true)
+		}
 		ctx.Exit()
 	}
 
@@ -610,7 +613,7 @@ func validateProjectSwarming(ctx *validation.Context, s *pb.Swarming, wellKnownE
 	builderNames := stringset.New(len(s.Builders))
 	for i, b := range s.Builders {
 		ctx.Enter("builders #%d - %s", i, b.Name)
-		validateBuilderCfg(ctx, b, wellKnownExperiments, project, globalCfg)
+		validateBuilderCfg(ctx, b, wellKnownExperiments, project, globalCfg, false)
 		if builderNames.Has(b.Name) {
 			ctx.Errorf("name: duplicate")
 		} else {
@@ -700,12 +703,14 @@ func validateTaskBackend(ctx *validation.Context, backend *pb.BuilderConfig_Back
 }
 
 // validateBuilderCfg validate a Builder config message.
-func validateBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownExperiments stringset.Set, project string, globalCfg *pb.SettingsCfg) {
+func validateBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownExperiments stringset.Set, project string, globalCfg *pb.SettingsCfg, isDynamic bool) {
 	// TODO(iannucci): also validate builder allowed_property_overrides field. See
 	// //lucicfg/starlark/stdlib/internal/luci/rules/builder.star
 
 	// name
-	if !builderRegex.MatchString(b.Name) {
+	if isDynamic && b.Name != "" {
+		ctx.Errorf("builder name should not be set in a dynamic bucket")
+	} else if !isDynamic && !builderRegex.MatchString(b.Name) {
 		ctx.Errorf("name must match %s", builderRegex)
 	}
 
@@ -783,7 +788,7 @@ func validateBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownE
 
 	// exe and recipe
 	switch {
-	case (b.Exe == nil && b.Recipe == nil) || (b.Exe != nil && b.Recipe != nil):
+	case (b.Exe == nil && b.Recipe == nil && !isDynamic) || (b.Exe != nil && b.Recipe != nil):
 		ctx.Errorf("exactly one of exe or recipe must be specified")
 	case b.Exe != nil && b.Exe.CipdPackage == "":
 		ctx.Errorf("exe.cipd_package: unspecified")
