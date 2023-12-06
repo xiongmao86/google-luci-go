@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50de31b8_7c972fbd",
+        "filename": "milo/ui/.eslintrc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-06T06:04:32Z",
+      "side": 1,
+      "message": "why the increase?",
+      "revId": "3e36c4f9fbd1cad139ec8ce9c546f64c8b6623c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015ff8f1_1db61375",
+        "filename": "milo/ui/src/app/pages/build_page/overview_tab/failed_tests_section.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-06T06:04:32Z",
+      "side": 1,
+      "message": "should we even call it if there is no variant? it doesn\u0027t seem to return any values anyway",
+      "revId": "3e36c4f9fbd1cad139ec8ce9c546f64c8b6623c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7cbb9b_8dc24b9e",
+        "filename": "milo/ui/src/common/tools/time_utils/time_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-06T06:04:32Z",
+      "side": 1,
+      "message": "nit: `protobuf`",
+      "revId": "3e36c4f9fbd1cad139ec8ce9c546f64c8b6623c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a43358_72953c34",
+        "filename": "milo/ui/src/common/tools/time_utils/time_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-06T06:04:32Z",
+      "side": 1,
+      "message": "Q: does it work if we do not provide the millis? do we have a need to display to the granularity of a milli second? the issue is that JS numeric computations are not good, especially for precise and large numbers.",
+      "revId": "3e36c4f9fbd1cad139ec8ce9c546f64c8b6623c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500e64be_9f3ef84c",
+        "filename": "milo/ui/src/test_verdict/constants.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-06T06:04:32Z",
+      "side": 1,
+      "message": "why were these extracted? it seems that all instances of these should display the same values anywhere",
+      "revId": "3e36c4f9fbd1cad139ec8ce9c546f64c8b6623c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea374bd_2d4269c2",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_results.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-06T06:04:32Z",
+      "side": 1,
+      "message": "nit: we should probably extract the placeholder duration to a common place that creates those placeholders for testing.",
+      "revId": "3e36c4f9fbd1cad139ec8ce9c546f64c8b6623c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47245c60_a92cdc0d",
+        "filename": "milo/ui/src/test_verdict/types.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-06T06:04:32Z",
+      "side": 1,
+      "message": "maybe `ValidTestVerdictStatus`?",
+      "revId": "3e36c4f9fbd1cad139ec8ce9c546f64c8b6623c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8685601_9906c4c5",
+        "filename": "milo/ui/src/test_verdict/types.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-06T06:04:32Z",
+      "side": 1,
+      "message": "is this to ensure non-null values? perhaps the name should reflect that, as in \nNonNullTestResultBundle",
+      "revId": "3e36c4f9fbd1cad139ec8ce9c546f64c8b6623c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
