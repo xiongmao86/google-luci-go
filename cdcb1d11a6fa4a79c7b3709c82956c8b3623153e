@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbba0bd9_da01d07b",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-06T00:21:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5af276e_2be15375",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "cdcb1d11a6fa4a79c7b3709c82956c8b3623153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8210a6d9_316a481f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-05T06:22:43Z",
       "side": 1,
       "message": "does this need to be wrapper in a `\u003cGrid item /\u003e`? or is it going to be treated like an item by default?\n\nnot for this CL: if we do wrap the components in `\u003cGrid item /\u003e`, would it be better to wrap the children component with `\u003cGrid item /\u003e` in the parent component rather than having the child component declaring a `\u003cGrid item /\u003e` that wraps everything it renders? This allows the parent/child component to make less assumption about each other. The counter argument is that when the child component want to declare a `\u003cGrid container /\u003e` as well, declaring `\u003cGrid item /\u003e` in the child would allow us to combine them into a `\u003cGrid item container /\u003e`.\nIs there a guideline around this?",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "cdcb1d11a6fa4a79c7b3709c82956c8b3623153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77d705d_a8d96af8",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-06T00:21:30Z",
+      "side": 1,
+      "message": "It depends on what the child component is. If the child component is a section or mostly extracted to break a certain page into pieces or a certain container into pieces then we can make the child use whatever wrapper make sense for the  container it is expected to be used in.\nFor example, if we break a table into multiple parts, then it is fine to have component that are wrapped in tbody, td, or tr. Similarly, if the component is going to be used in a Grid, then it makes sense to wrap it in Grid item.\n\nOTOH, if the component is more generic or not a scaffolding component, and it needs to be used wherever the parent needs without making assumptions about how the parent is organized- for example a label, a button, or an alert- then we don\u0027t wrap that component in anything.",
+      "parentUuid": "8210a6d9_316a481f",
       "range": {
         "startLine": 85,
         "startChar": 7,
