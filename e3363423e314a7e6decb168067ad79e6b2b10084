@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb1a243_0db6d57f",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-06T23:30:22Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem clear that 2 has the special meaning, if I just look at the proto. Would you also update the proto description in this CL?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/config.proto;l\u003d324-326",
+      "range": {
+        "startLine": 101,
+        "startChar": 67,
+        "endLine": 101,
+        "endChar": 68
+      },
+      "revId": "e3363423e314a7e6decb168067ad79e6b2b10084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
