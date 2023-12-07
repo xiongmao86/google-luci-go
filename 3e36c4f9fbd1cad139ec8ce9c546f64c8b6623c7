@@ -230,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7882ff65_187c6319",
+        "filename": "milo/ui/src/test_verdict/constants.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-07T00:16:27Z",
+      "side": 1,
+      "message": "Will do this in a follow up CL.",
+      "parentUuid": "56dfe8c8_5dae8c98",
+      "revId": "3e36c4f9fbd1cad139ec8ce9c546f64c8b6623c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fea374bd_2d4269c2",
