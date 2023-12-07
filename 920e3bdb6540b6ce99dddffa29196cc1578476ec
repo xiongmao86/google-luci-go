@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb05751b_77823181",
+        "filename": "milo/ui/src/build/common.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-07T02:34:43Z",
+      "side": 1,
+      "message": "nit: `as BuildStatus` this makes it clearer and easier to move later",
+      "revId": "920e3bdb6540b6ce99dddffa29196cc1578476ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
