@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b13ad6_02573629",
+        "filename": "scripts/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T00:06:20Z",
+      "side": 1,
+      "message": "Actually, please keep only my @chromium.org here.\n\nI have both @google.com and @chromium.org registered in Gerrit and unliked, since I need to use @google.com for my git admin activities. But I use only @chromium.org for all reviews. I don\u0027t want \"Find Owners\" to suggest my @google.com account.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "c97eb4434da11f4b34e0b7f93825c4847a328333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
