@@ -231,6 +231,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5403664f_06b2fb29",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "Ok sgtm. I was going to use that, but `[]byte(\"\u003cREDACTED\u003e\")` when printed is `[60 82 69 68 65 67 84 69 68 62]`, so I figure that was not the same behavior as python swarming. I then tested `fmt.Println(string([]byte(\"\u003cREDACTED\u003e\")))` and it printed `\"\u003cREDACTED\u003e\"`, so this makes sense.\n\n\nSince we don\u0027t need `SecretBytes` from `ToProto`, I removed all of the input variables and it is much cleaner now :).",
+      "parentUuid": "c6c685ff_9337f92c",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 2
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f05e3b8d_9becbc9b",

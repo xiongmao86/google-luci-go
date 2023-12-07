@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2507ee6d_96bb6ec3",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ce48663_380bc2a3",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ded0cb_670338ec",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-07T01:31:12Z",
       "side": 1,
       "message": "```\n// BotID is a specific bot the task wants to run on, if any.\n```\n\nThis comment is especially important because tasks are also associated with bots that executed them, and generally `taskRequest.BotID()` is NOT that (most tasks have \"id\" dimension unset, for them `taskRequest.BotID() \u003d\u003d \"\"`).",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 196,
+        "endChar": 38
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b66671_b05bdefb",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "sgtm. I added \"Note that this is not guaranteed to be the bot that executes the task.\" lmk if I should change.",
+      "parentUuid": "15ded0cb_670338ec",
       "range": {
         "startLine": 196,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd483648_7429681d",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c3e83e7_45011ef0",
+      "range": {
+        "startLine": 371,
+        "startChar": 1,
+        "endLine": 378,
+        "endChar": 2
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b518a3c0_5a04be9f",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-07T01:31:12Z",
       "side": 1,
       "message": "preallocate capacity",
+      "range": {
+        "startLine": 445,
+        "startChar": 5,
+        "endLine": 445,
+        "endChar": 13
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fe55d4_4bfa7624",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b518a3c0_5a04be9f",
       "range": {
         "startLine": 445,
         "startChar": 5,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9789d1f_b512ea33",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "got it. I removed this sorting.",
+      "parentUuid": "557e86dd_580bde73",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbc56943_48c20fe1",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-12-07T01:31:12Z",
       "side": 1,
       "message": "This complicated branch can be avoided if you get rid of SortStringListPairs helper and just do the sorting inline in EnvPrefixes.ToProto, because there we know **for sure** all keys are different, because they come from a map[string]... \n\nWe can\u0027t make such assumption here, because who knows where []*apipb.StringListPair came from...",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 159,
+        "endChar": 4
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9ea01c_38320758",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "Ahhh yeah that makes more sense. I modified `(p *EnvPrefixes) ToProto()` to first sort the map keys, then return the `StringListPair` in the sorted order of the keys (with `[]string` values unsorted).",
+      "parentUuid": "cbc56943_48c20fe1",
       "range": {
         "startLine": 148,
         "startChar": 3,
@@ -163,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1078302d_843688b1",
+        "filename": "swarming/server/model/utils_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "SGTM. Done.",
+      "parentUuid": "2c7ea541_0de956b1",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91ba91e5_ca0fc756",
@@ -176,6 +344,30 @@
       "writtenOn": "2023-12-07T01:31:12Z",
       "side": 1,
       "message": "preallocate capacity",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfabfe74_80defaa2",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91ba91e5_ca0fc756",
       "range": {
         "startLine": 38,
         "startChar": 1,
@@ -209,6 +401,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973ea3de_af53a1f2",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "got it. Done.",
+      "parentUuid": "4da46fc7_95b6913a",
+      "range": {
+        "startLine": 56,
+        "startChar": 24,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c7dd3e4_3ec45792",
@@ -222,6 +438,30 @@
       "writtenOn": "2023-12-07T01:31:12Z",
       "side": 1,
       "message": "just something like `\"task_id %q: %s\", req.TaskId, err`\n\nThis error is returned to the users of the service. They don\u0027t know and don\u0027t care what \"TaskRequestKey\" is. UnpackTaskRequestKey already returns errors that look like `bad task ID: bad lowercase hex string`. In the end we\u0027ll get an error that looks like `task_id \"BAD\": bad task ID: bad lowercase hex string\"` which still sucks, but at least has all relevant information and doesn\u0027t have irrelevant details.",
+      "range": {
+        "startLine": 75,
+        "startChar": 51,
+        "endLine": 75,
+        "endChar": 118
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe19f20e_bfcd4d9b",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1c7dd3e4_3ec45792",
       "range": {
         "startLine": 75,
         "startChar": 51,
@@ -255,6 +495,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea68a9d_ce967f2d",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bc4a2396_cd87e0a9",
+      "range": {
+        "startLine": 81,
+        "startChar": 45,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d72d917f_063ec740",
@@ -278,6 +542,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a73709_99619c5f",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d72d917f_063ec740",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 119
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b261cff_e83c63b1",
@@ -291,6 +579,30 @@
       "writtenOn": "2023-12-07T01:31:12Z",
       "side": 1,
       "message": "This check is incomplete. It should be using `CheckTaskPerm` instead, where `TaskAuthInfo` is assembled based on `taskRequest` (e.g. add a method `TaskRequest.TaskAuthInfo()`). `CheckTaskPerm` will do all necessary checks (see https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/server/realms.py#447 which does lot more than just checks the pool ACL).\n\nThe reason it is structured that way is because sometimes we need to check access to a task, and we have `TaskResultSummary`, but don\u0027t have `TaskRequest`. In that case we\u0027ll be using `TaskResultSummary.TaskAuthInfo()`. This is Go conterpart of Python: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/server/realms.py#22",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 65
+      },
+      "revId": "cfa77569a51ff7f78be296778f3fd567053a34c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c63b328_f6d2ea9e",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-07T17:03:11Z",
+      "side": 1,
+      "message": "Thanks for this. I added `TaskRequest.TaskAuthInfo()` and when I implement `GetResult` I will add `TaskResultSummary.TaskAuthInfo()`",
+      "parentUuid": "9b261cff_e83c63b1",
       "range": {
         "startLine": 86,
         "startChar": 1,
