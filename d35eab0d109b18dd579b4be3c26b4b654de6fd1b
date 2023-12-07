@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc03b3f7_5b9b4b26",
+        "filename": "auth_service/impl/model/realms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-12-07T06:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875bfd56_1498e751",
+      "revId": "d35eab0d109b18dd579b4be3c26b4b654de6fd1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd4f42e7_11f7ac24",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-06T21:38:47Z",
       "side": 1,
       "message": "Should we also check if the conditionKey was \"\" ? since that is technically an error and maybe skip it? Or is it fine to add the key for \"\"",
+      "revId": "d35eab0d109b18dd579b4be3c26b4b654de6fd1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bf1574_c62f5b7a",
+        "filename": "auth_service/impl/model/realms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-12-07T06:46:35Z",
+      "side": 1,
+      "message": "Good point. I think it\u0027s an error, and returning it now as such.",
+      "parentUuid": "dd4f42e7_11f7ac24",
       "revId": "d35eab0d109b18dd579b4be3c26b4b654de6fd1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
