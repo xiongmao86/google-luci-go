@@ -209,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6c685ff_9337f92c",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T01:31:12Z",
+      "side": 1,
+      "message": "I don\u0027t think we will EVER need `ToProto(withSecretBytes\u003dtrue)` (because the part that need secret bytes doesn\u0027t use these protos). So I think we should indeed delete this code path.\n\nRegarding \"\u003cREDACTED\u003e\", the way to do it in Go is simply `taskProperties.SecretBytes \u003d []byte(\"\u003cREDACTED\u003e\")`.",
+      "parentUuid": "194a2636_3a4c3152",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 2
+      },
+      "revId": "ff5635dc0c5fe2ba8d6ce3be0dff787ac65f0c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f05e3b8d_9becbc9b",
         "filename": "swarming/server/model/taskrequest.go",
         "patchSetId": 1
