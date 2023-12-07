@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0034c7fa_b0412597",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "No worries! This is very good feedback 😊",
+      "parentUuid": "85355b80_998cc805",
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73a2da5b_82c21d4a",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c4eb13_062eb314",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a2da5b_82c21d4a",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e02bdfe4_d35f019a",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-12-06T23:11:35Z",
       "side": 1,
       "message": "These provide redundant information. Use \"datasetID\" instead of \"tableID\" and construct tableID inside.\n\n\"datasetID\" is `fmt.Sprintf(\"%s.%s\", srv.Options.CloudProject, *bqExportTaskRequests)`",
+      "range": {
+        "startLine": 57,
+        "startChar": 46,
+        "endLine": 57,
+        "endChar": 74
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8d9d1b_41ebcd93",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e02bdfe4_d35f019a",
       "range": {
         "startLine": 57,
         "startChar": 46,
@@ -112,6 +178,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "616b1c8f_45fb64b4",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "It is convenient from the perspective of writing this code to have a `cuttoff` that is definitely in the past. That way, we can choose to end the loop, knowing with confidence that `nextExport+ExportDuration` will always be a set of values which have already been created. \n\n`Truncate` is more convenient here because it gets closer to the `minute` interval. Another alternative would be to use `clock.Now().Add(-exportDuration)` but I think using `Truncate` is better than this because we will end up with a cuttoff closer to where we would like to end off. \n\nTo avoid missing data, we want to avoid having a `[nextExport, nextExport+duration)` which overlaps with the future. If there is every overlap with the future then we may have `dataloss` although I think this is unlikely to happen.  \n\nI guess, if we have some sort of odd clock drift scenarios happening then we could have a situation where:\n\n`clock.Now(ctx)` somehow reports `21sec` in the future - say \"01:21\" (say the actual time is \"00:59\". We `Truncate(01:21, 20)` to `01:20`. Then `01:20.After(01:20) \u003d False` and we end up not exporting that future period but think that we actually did.  \n\nOfc this is highly speculative, I don\u0027t know how much of a real problem this could be. So I just set `minAge` to the future.",
+      "parentUuid": "606addb5_39235662",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c95cbd_a7d6d152",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Spent some time thinking about this comment. This is what I came up with. \n\nI think the previous implementation did minute intervals which is why I initially chose this value. We don\u0027t loose much bc the cron runs every minute. \n\nI personally think there are desirable properties from truncating by the same duration as the cron job (1min). \n\n1. it\u0027s easy to figure out in your head what the `cuttoff` point will be. It should be closest minute to when the `cron` ran.\n\n2. Its easy to calculate how many exports will be scheduled per cron in ones head. It\u0027s simply `60s / exportDuration`. We know that when the cron runs successfully, `nextExport` will always end up on a minute interval. \n\n3. As long as `60s % exportDuration \u003d 0` we can maintain the \"minute\" property. There is a lot of flexibility here because 60s factors into `2, 3, 5, 10, 12, 15, 20, 30` - that is a large enough range of numbers IMO. \n\nFurther, if we consider miliseconds `6000` we can factor in many more ways. \n\nAs long as `Truncate(nextExportTime, 1min)\u003dnextExportTime` when the duration changes, then you get a \"clean\" switch and maintain these nice properties. \n\nSo that is my case for why we should have intervals 60s intervals. \n\nBut I do understand that this might seem a bit \"weird\" and maybe adds a bit of weirdness and complexity to duration changes. \n\nBut if we change the `exportDuration` to `25s` this will only have an effect on properties `1 \u0026 2`. We will not export duplicated values. This is bc all exportable ranges are `[NextExport, NextExport+Duration)`. We always start exporting from the previous `NextExport+Duration`. The only way we could have duplicates is the following:\n1. Create a bunch of exportTask with `oldDuration`, `nextExport\u003dk`\n2. Write of `\u0026sch` fails\n3. Create a bunch of exportTasks with `newDuration`, `nextExport\u003dk`\n\nThis case will cause duplicate writes to happen. So we will always need to be careful with `duration` changes. I did not design the algorithm to account for this cases bc I assume they will be extremely rare and quite low impact even if the duplication does happen. \n\nAnyways, I changed this to work with `Truncate(ExportDuration)` and it should work fine either way, it\u0027s a question of whether `60s` explanation is reasonable.  \n\nwdyt?",
+      "parentUuid": "74c2bd46_9b5ab31b",
+      "range": {
+        "startLine": 58,
+        "startChar": 38,
+        "endLine": 58,
+        "endChar": 60
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ff7d2ffc_9c9a07d1",
         "filename": "swarming/server/bq/export.go",
         "patchSetId": 11
@@ -123,6 +237,30 @@
       "writtenOn": "2023-12-06T23:11:35Z",
       "side": 1,
       "message": "We will need a solution to gracefully resume from where Python export finished to avoid gaps. It means Go code will need to read Python entities. Most likely we\u0027ll need to add a boolean flag inside the Python entity to act as a switch (so the switch from Python to Go happens \"atomically\"). This can be done later though.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3edda6_7da82c51",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Yes, I am planning something like that once we are more confident that everything is working. Leaving it out for now to reduce complexity.",
+      "parentUuid": "ff7d2ffc_9c9a07d1",
       "range": {
         "startLine": 63,
         "startChar": 2,
@@ -158,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f9980e0_ca4f6ef9",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "I think you mentioned in a previous comment that we should rather just do one write at the end to avoid writing too many times to the same entity - I may have misunderstood that comment? \n\nWe deduplicate based on:\n\n1. `DeduplicationKey` - while the task is still in a queue this key will be around.\n2. `ExportState` - ( I will add in later on cls ) this object will store the `WriteStreamName` and will be uniquely identified based on a hash derived from the `CreateExportTask` object. So even if a second task is created, if the previous task completed (or is even in a partial state) then the `ExportState` acts to deduplicate. \n\nI don\u0027t think it\u0027s 100% necessary to write the `sch` until the end since we are deduplicating in two places - so worse case is that a duplicated task is created if this takes \u003e 1hr to catch up after an outage but that will be handled by the existence of an `ExportState` object.\n\nDo you think we should write more often?",
+      "parentUuid": "77787cb0_91f3c985",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9656c44a_95c8fde3",
         "filename": "swarming/server/bq/state.go",
         "patchSetId": 11
@@ -169,6 +331,30 @@
       "writtenOn": "2023-12-06T23:11:35Z",
       "side": 1,
       "message": "I don\u0027t think this is necessary, we will just set BQ_EXPORT_DATASET to \"experimental\" or whatever",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "981d51dc_9b48b30b",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "So the `ExportType` is intended to be the \"type of data\" being exported. \n\nSo if we are exporting `TaskRequest` then it will be `TaskRequest`. If it is \"bots\" then it will be `Bot`. \n\nEventually, I plan on using this enum to help the `exportTask` function decide what data to export. \n\nI\u0027ve added in the other future values and docs so that this is more clear.",
+      "parentUuid": "9656c44a_95c8fde3",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b3f4e7_393230d9",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "I\u0027ve removed this. I think it should be the job of `main.go` to decide what the `tableName` should be based on the `ExportType`.",
+      "parentUuid": "1002a252_f85829a7",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "076218c1_5679812f",
@@ -215,6 +425,30 @@
       "writtenOn": "2023-12-06T23:11:35Z",
       "side": 1,
       "message": "I think it will look better together with other constants in export.go, considering it is used only there.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b759a1_613eff67",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "076218c1_5679812f",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -248,6 +482,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c1ea07_20074bda",
+        "filename": "swarming/server/bq/taskspb/gen.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dfc060a_bcb05d0d",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51ca34a9_09c6c1e4",
@@ -261,6 +519,30 @@
       "writtenOn": "2023-12-06T23:11:35Z",
       "side": 1,
       "message": "bqExportDataset\n\nThis will be dataset that will contains *all* exported tables, not just task requests. \n\nUnless you want to have a flag per table kind, in which case \"bq-export-dataset\" (and BQ_EXPORT_DATASET) should be renamed as well",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9d7479_200f5cad",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ca34a9_09c6c1e4",
       "range": {
         "startLine": 83,
         "startChar": 1,
@@ -294,6 +576,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c4040c_4e07fab2",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Oops! I forgot to update the documentation for this one.",
+      "parentUuid": "2e33c587_0da42c8e",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 86
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bd2b07b_cbd0dd4b",
@@ -307,6 +613,30 @@
       "writtenOn": "2023-12-06T23:11:35Z",
       "side": 1,
       "message": "Why is this necessary?",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 140,
+        "endChar": 4
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ceed24_943ebd7f",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bd2b07b_cbd0dd4b",
       "range": {
         "startLine": 138,
         "startChar": 3,
@@ -340,6 +670,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59762beb_d0f9d0b9",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5409a41e_1df708ee",
+      "range": {
+        "startLine": 145,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 4
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89379bd9_11f52519",
@@ -357,6 +711,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e566ec40_df51e1c9",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89379bd9_11f52519",
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d4a54b8_0025e248",
@@ -370,6 +742,30 @@
       "writtenOn": "2023-12-06T23:11:35Z",
       "side": 1,
       "message": "add BQ_EXPORT_DATASET here as well (apparently set to \"none\" for now to match https://chrome-internal.googlesource.com/infradata/gae/+/b6c1ee9cb967db04ad2af31d075cdb89564e17bc%5E%21/#F3)\n\nThese values are used when the GAE app is deployed directly from the checkout via `gae.py` tool.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 106
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27168fe8_82cf1581",
+        "filename": "swarming/server/cmd/service-default-go.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T21:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4a54b8_0025e248",
       "range": {
         "startLine": 16,
         "startChar": 2,
