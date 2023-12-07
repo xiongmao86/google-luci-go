@@ -22,6 +22,30 @@
       },
       "revId": "e3363423e314a7e6decb168067ad79e6b2b10084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a76bbb4_cf600110",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-07T17:12:17Z",
+      "side": 1,
+      "message": "Good findings! updated the proto.",
+      "parentUuid": "9cb1a243_0db6d57f",
+      "range": {
+        "startLine": 101,
+        "startChar": 67,
+        "endLine": 101,
+        "endChar": 68
+      },
+      "revId": "e3363423e314a7e6decb168067ad79e6b2b10084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
