@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8170f81d_0ec68547",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-07T22:16:40Z",
+      "side": 1,
+      "message": "yeah, make sense. adding it in another CL.",
+      "parentUuid": "6655c834_73c49d7c",
+      "range": {
+        "startLine": 628,
+        "startChar": 8,
+        "endLine": 628,
+        "endChar": 31
+      },
+      "revId": "65dbc2d277254b9ac3490ebc849d0ab3e4006735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd90e450_0b128fac",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-07T06:01:44Z",
       "side": 1,
       "message": "change this to cfg.GetName()",
+      "range": {
+        "startLine": 632,
+        "startChar": 15,
+        "endLine": 632,
+        "endChar": 19
+      },
+      "revId": "65dbc2d277254b9ac3490ebc849d0ab3e4006735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb071deb_ea8fce79",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-07T22:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd90e450_0b128fac",
       "range": {
         "startLine": 632,
         "startChar": 15,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d6ac82_2f03be6a",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-07T22:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560f049d_ff29533d",
+      "revId": "65dbc2d277254b9ac3490ebc849d0ab3e4006735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcbc8480_9979fee5",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-12-07T06:01:44Z",
       "side": 1,
       "message": "Nit: get both entities with one datastore get (so L5737 can be deleted )",
+      "revId": "65dbc2d277254b9ac3490ebc849d0ab3e4006735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "135c50c0_0f5f6a28",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5740,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-07T22:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcbc8480_9979fee5",
       "revId": "65dbc2d277254b9ac3490ebc849d0ab3e4006735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
