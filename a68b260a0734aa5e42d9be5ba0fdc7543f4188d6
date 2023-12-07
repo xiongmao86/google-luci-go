@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33b7f8e_4f6d889e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T20:14:53Z",
+      "side": 1,
+      "message": "Is this race related to this CL https://ci.chromium.org/ui/p/infra/builders/ci/luci-go-continuous-bionic-64/7875/overview ?",
+      "revId": "a68b260a0734aa5e42d9be5ba0fdc7543f4188d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
