@@ -16,6 +16,24 @@
       "message": "LGTM! Looks like most of the change was just removing `_` from different variable names right?",
       "revId": "0d3bf5105474692f2a2da8d342db3e15d56911ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7cc98fc_b3c495b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:10:45Z",
+      "side": 1,
+      "message": "Yes, the linter doesn\u0027t like TOK_LB and wants TokLb.",
+      "parentUuid": "0492ce50_01caecc1",
+      "revId": "0d3bf5105474692f2a2da8d342db3e15d56911ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
