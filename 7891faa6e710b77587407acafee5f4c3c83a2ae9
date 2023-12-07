@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8290b48c_db51e2dc",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3221326
+      },
+      "writtenOn": "2023-12-07T21:02:31Z",
+      "side": 1,
+      "message": "Maybe helpful to provide an example with branch or tag name? e.g.:\n\ngit+https://fuchsia.googlesource.com/infra/recipes@ref/heads/main",
+      "range": {
+        "startLine": 35,
+        "startChar": 122,
+        "endLine": 35,
+        "endChar": 213
+      },
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea2fdbe7_3ac428f8",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3221326
+      },
+      "writtenOn": "2023-12-07T21:02:31Z",
+      "side": 1,
+      "message": "Maybe add a note that it is a relative path from the root of the above repo?",
+      "range": {
+        "startLine": 36,
+        "startChar": 54,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
