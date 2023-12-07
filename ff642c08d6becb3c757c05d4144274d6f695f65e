@@ -224,6 +224,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "432296de_a4fcb4b7",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:46:05Z",
+      "side": 1,
+      "message": "I also thought more about this. I don\u0027t think this truncation is necessary at all here and I think it will be cleaner if we remove it completely. Less thinking about it.\n\nWe need something like:\n\n```\nif not in the datastore {\n  store(Export{\n    // Only this Truncate matters! It \"snaps\" NextExport to the \"grid\".\n    NextExport: clock.Now(ctx).Truncate(exportDuration),\n  })\n  return\n}\n\ncutoff :\u003d clock.Now(ctx).Add(-minAge)\nfor {\n  // We don\u0027t care here if cutoff is aligned with the grid or not.\n  if state.NextExport + exportDuration \u003e\u003d cutoff {\n    break\n  }\n  ...\n  state.NextExport +\u003d exportDuration // will be \"on to the grid\" automatically\n  // btw this assumes times are stored as int64 (not floats), so the math \n  // doesn\u0027t \"drift\" after many many many +\n}\n```\n\nIn fact, we don\u0027t really care about the initial Truncate either as long as it truncated up to seconds precision, because we use time.Unix() in the deduplication key and it has seconds precision. Truncating up to minute or up to exportDuration will just make numbers \"more round\", but it won\u0027t affect correctness.",
+      "parentUuid": "c5c95cbd_a7d6d152",
+      "range": {
+        "startLine": 58,
+        "startChar": 38,
+        "endLine": 58,
+        "endChar": 60
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf77833_fd643aca",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:46:05Z",
+      "side": 1,
+      "message": "Hm, I see in the latest patch set you removed minAge. I think we still actually needed it, I was just wondering how the value was chosen.\n\nThe problem is that exported entities are often saved slightly later then their recorded timestamp, e.g. a typical entity creation is:\n\n```\nnow :\u003d clock.Now() // e.g. 1:00 AM\n// do some computation or fetches or whatever\ndatastore.Put(Entity{\n  Now: now,  // stores 1:00 AM, but the current time 1:01 AM already\n})\n```\n\nThis is unavoidable.\n\nI think without minAge we can be missing such \"late\" writes, since they may not yet exist when the cron that exports them already runs.\n\nPlease put it back and set it to 2m, as it was 🙈 \n\n2m seems ~\u003d fine, since 1m is a limit on how long a GAE request can \"get stuck\" before it is killed. So all \"late\" writes (like the example above) should happen no later than 1m.",
+      "parentUuid": "616b1c8f_45fb64b4",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ff7d2ffc_9c9a07d1",
@@ -320,6 +368,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "629bba3d_e7d4f732",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:46:05Z",
+      "side": 1,
+      "message": "Yes, one write at the end. The problem here is that this one write is **skipped** because we do \"return err\". It is not hard not to skip it. Just do \"break\", store the state and only then return the error.\n\nEven though we have deduplication, we should not hit it if this can be easily avoided. This deduplication thing is for handling unexpected crashes.",
+      "parentUuid": "1f9980e0_ca4f6ef9",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9656c44a_95c8fde3",
         "filename": "swarming/server/bq/state.go",
         "patchSetId": 11
@@ -355,6 +427,30 @@
       "side": 1,
       "message": "So the `ExportType` is intended to be the \"type of data\" being exported. \n\nSo if we are exporting `TaskRequest` then it will be `TaskRequest`. If it is \"bots\" then it will be `Bot`. \n\nEventually, I plan on using this enum to help the `exportTask` function decide what data to export. \n\nI\u0027ve added in the other future values and docs so that this is more clear.",
       "parentUuid": "9656c44a_95c8fde3",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1af488_32cb3bdc",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:46:05Z",
+      "side": 1,
+      "message": "But what does NonExistentTestTable represent then? I was asking specifically about this value. I think we can just \"test\" by implementing task_requests export.",
+      "parentUuid": "981d51dc_9b48b30b",
       "range": {
         "startLine": 27,
         "startChar": 0,

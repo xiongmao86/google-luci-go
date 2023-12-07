@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac632be_207dff43",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:46:05Z",
+      "side": 1,
+      "message": "`clock.Now(ctx).UTC()...`\n\nIIRC, datastore wants UTC times",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "143b4e2753b32e2a8fb86c8b7f0c0a7cd05b2122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c15b5e7_6707b829",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:46:05Z",
+      "side": 1,
+      "message": "nit: not necessarily, it is implied by \"%s\"",
+      "range": {
+        "startLine": 64,
+        "startChar": 71,
+        "endLine": 64,
+        "endChar": 80
+      },
+      "revId": "143b4e2753b32e2a8fb86c8b7f0c0a7cd05b2122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c345b4bb_fec944ae",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:46:05Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 80,
+        "startChar": 72,
+        "endLine": 80,
+        "endChar": 81
+      },
+      "revId": "143b4e2753b32e2a8fb86c8b7f0c0a7cd05b2122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc62b1f_2f3f1fe3",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:46:05Z",
+      "side": 1,
+      "message": "Use dedupKey as Title as well. The title show up in logs.",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "143b4e2753b32e2a8fb86c8b7f0c0a7cd05b2122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f92bd35_d7b433b7",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:46:05Z",
+      "side": 1,
+      "message": "There\u0027s still some misunderstanding what this flag means.\n\nIt is literally the name of the BigQuery dataset within Swarming cloud project to export data into. In the final stage, it will be set to \"swarming\" because this is how the existing dataset called: https://screenshot.googleplex.com/7m3mynHkXi3GgUU\n\nThere\u0027s one magical value, \"none\", that means \"disable exports\". There are no other magical values. `-bq-export-dataset experimental` is no more special than `-bq-export-dataset swarming`. \"experimental\" is just something we will put in the configs during development. It shouldn\u0027t be mentioned in the source code, since it will not have any special treatment.\n\nAlso this dataset will have *many tables*. Dataset is a collection of tables. Names of these tables will be hardcoded (they will be \"task_requests\", \"bot_events\", etc). There will be one dataset with many tables. The name of the variable should be singular `bqExportDataset`.",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 2
+      },
+      "revId": "143b4e2753b32e2a8fb86c8b7f0c0a7cd05b2122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4225824_0361a0ee",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T22:46:05Z",
+      "side": 1,
+      "message": "`datasetID :\u003d fmt.Sprintf(\"%s.%s\", srv.Options.CloudProject, *bqExportDataset)` and no TODO is necessary",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 73
+      },
+      "revId": "143b4e2753b32e2a8fb86c8b7f0c0a7cd05b2122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
