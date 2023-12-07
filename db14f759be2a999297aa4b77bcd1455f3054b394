@@ -22,6 +22,30 @@
       },
       "revId": "db14f759be2a999297aa4b77bcd1455f3054b394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9856be_813a3296",
+        "filename": "analysis/proto/v1/test_variants.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-07T22:58:07Z",
+      "side": 1,
+      "message": "Explainability - currently we are hardcoding the UI explaining the exonerations to match the recipes, but this deosn\u0027t match exactly leading to incorrect UI sometimes.  If we put the configuration in one place we can eliminate this problem.",
+      "parentUuid": "34ce3a84_6d0c6983",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 39
+      },
+      "revId": "db14f759be2a999297aa4b77bcd1455f3054b394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
