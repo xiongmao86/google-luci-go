@@ -16,6 +16,24 @@
       "message": "nit: `as BuildStatus` this makes it clearer and easier to move later",
       "revId": "920e3bdb6540b6ce99dddffa29196cc1578476ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86433e1e_c6dd8b9a",
+        "filename": "milo/ui/src/build/common.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-07T02:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb05751b_77823181",
+      "revId": "920e3bdb6540b6ce99dddffa29196cc1578476ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
