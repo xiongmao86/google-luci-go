@@ -274,6 +274,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0f286bd8_b65f09ac",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-08T18:49:34Z",
+      "side": 1,
+      "message": "Ah, I see! Did not think of that case, so lets have it a lot earlier!",
+      "parentUuid": "eaf77833_fd643aca",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e7c2b4_a029e66e",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-08T18:49:34Z",
+      "side": 1,
+      "message": "I\u0027m going to stick with truncating the initial `ExportSchedule` to a minute so we will get \"round\" numbers initially - as you said, it does not affect correctness. \n\nI don\u0027t think we plan on storing time as anything but `time.Time` which is an `int64`. I did notice that old swarming uses `floats` for timestamps but I do not recall why.\n\nI\u0027ve also separated the initial value from the `cuttoff` since they are actually doing separate things. This would otherwise generate confusion.",
+      "parentUuid": "432296de_a4fcb4b7",
+      "range": {
+        "startLine": 58,
+        "startChar": 38,
+        "endLine": 58,
+        "endChar": 60
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ff7d2ffc_9c9a07d1",
         "filename": "swarming/server/bq/export.go",
         "patchSetId": 11
@@ -392,6 +440,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a038729_b5d64bfc",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-08T18:49:34Z",
+      "side": 1,
+      "message": "Ah okay! Updated the code to support this.\n\nIs there a good way to add this behaviour to `unittest`? I could not figure out how to get the `tq.TestingContext` to deliberately fail some tasks.",
+      "parentUuid": "629bba3d_e7d4f732",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9656c44a_95c8fde3",
         "filename": "swarming/server/bq/state.go",
         "patchSetId": 11
@@ -451,6 +523,30 @@
       "side": 1,
       "message": "But what does NonExistentTestTable represent then? I was asking specifically about this value. I think we can just \"test\" by implementing task_requests export.",
       "parentUuid": "981d51dc_9b48b30b",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51087c8_4b5c0aa2",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-08T18:49:34Z",
+      "side": 1,
+      "message": "Yeah, fair point. I guess I kinda just wanted `UTs` to have a \"test table\" that wasn\u0027t a meaningful table.",
+      "parentUuid": "0d1af488_32cb3bdc",
       "range": {
         "startLine": 27,
         "startChar": 0,
