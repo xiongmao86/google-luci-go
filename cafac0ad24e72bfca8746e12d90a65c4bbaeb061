@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bac9b95_2d260e7d",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-08T16:33:27Z",
+      "side": 1,
+      "message": "understood! done.",
+      "parentUuid": "44b370c2_46a0793a",
+      "range": {
+        "startLine": 200,
+        "startChar": 3,
+        "endLine": 200,
+        "endChar": 73
+      },
+      "revId": "cafac0ad24e72bfca8746e12d90a65c4bbaeb061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "209db17e_a4aed769",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-07T20:25:27Z",
       "side": 1,
       "message": "// TaskAuthInfo is information about the task for ACL checks.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 56
+      },
+      "revId": "cafac0ad24e72bfca8746e12d90a65c4bbaeb061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9b3344_8001d508",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-08T16:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "209db17e_a4aed769",
       "range": {
         "startLine": 209,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5260eced_69a4fed8",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-08T16:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f753b8df_f052367b",
+      "range": {
+        "startLine": 410,
+        "startChar": 23,
+        "endLine": 410,
+        "endChar": 30
+      },
+      "revId": "cafac0ad24e72bfca8746e12d90a65c4bbaeb061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d576b603_196f8908",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-07T20:25:27Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 447,
+        "startChar": 25,
+        "endLine": 447,
+        "endChar": 32
+      },
+      "revId": "cafac0ad24e72bfca8746e12d90a65c4bbaeb061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a6bcc2_324625a1",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-08T16:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d576b603_196f8908",
       "range": {
         "startLine": 447,
         "startChar": 25,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e75911a_e23e27b4",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-08T16:33:27Z",
+      "side": 1,
+      "message": "because `*p` is of type `map[string][]string`, when using range `for i, k :\u003d range *p`, `i` is the key (`string`) and `k` is the value (`[]string`), hence the use of `i :\u003d 0` here. If there is another way to do this please let me know!",
+      "parentUuid": "cb6c39c5_2f452793",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 651,
+        "endChar": 2
+      },
+      "revId": "cafac0ad24e72bfca8746e12d90a65c4bbaeb061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db0aaed9_c77d07cf",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-12-07T20:25:27Z",
       "side": 1,
       "message": "nit: task_id (since this is how proto field actually named)",
+      "range": {
+        "startLine": 69,
+        "startChar": 52,
+        "endLine": 69,
+        "endChar": 58
+      },
+      "revId": "cafac0ad24e72bfca8746e12d90a65c4bbaeb061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d590296e_6a514cfb",
+        "filename": "swarming/server/rpcs/tasks_get_request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-08T16:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db0aaed9_c77d07cf",
       "range": {
         "startLine": 69,
         "startChar": 52,
