@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58b0062_9a84e287",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-08T22:32:43Z",
+      "side": 1,
+      "message": "Changed `drainVMsQueue` to `drainVMQueue`. To maintain consistency the plural VMs will only be used in the cron job `drainVMsAsync`, as it handles multiple VMs. All other tasks are handling a single VM and therefore will be singular.",
+      "parentUuid": "7bf679fa_2826b39c",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2865073c_b602e08f",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-12-06T23:49:30Z",
       "side": 1,
       "message": "Nit: \"drain the VM if the VM is not needed\", VM or VMs?",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8de1a60_38f827ee",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-08T22:32:43Z",
+      "side": 1,
+      "message": "Changed drainVMsQueue to drainVMQueue. To maintain consistency the plural VMs will only be used in the cron job drainVMsAsync, as it handles multiple VMs. All other tasks are handling a single VM and therefore will be singular.",
+      "parentUuid": "2865073c_b602e08f",
       "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -76,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a142474_c161c2b1",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-08T22:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d55cbd8_6e48610f",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 37
+      },
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ea12a2b_957d2a5f",
@@ -93,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "679b8618_8582d077",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-08T22:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ea12a2b_957d2a5f",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef1b7de_b50e5533",
@@ -106,6 +184,24 @@
       "writtenOn": "2023-12-06T23:49:30Z",
       "side": 1,
       "message": "Shouldn\u0027t this be 2 since it\u0027s moving from manage-bots?",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb89c1e_dcffe8cf",
+        "filename": "gce/appengine/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-08T22:32:43Z",
+      "side": 1,
+      "message": "Will increase the frequency after sanity testing on dev",
+      "parentUuid": "fef1b7de_b50e5533",
       "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
