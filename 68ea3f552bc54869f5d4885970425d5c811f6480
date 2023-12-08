@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5796f77c_efd3afc0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/resultdb_gcs_allow_list.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-12-08T23:21:37Z",
+      "side": 1,
+      "message": "The bucket should be readable by the LUCI project-scoped account in prod. I\u0027m waiting on RDB team to know the account we\u0027ll be using in dev\n\nYes, we are trying to guard artifact uploads to avoid leaking GCS data",
+      "parentUuid": "82c07dab_6964daec",
+      "revId": "68ea3f552bc54869f5d4885970425d5c811f6480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57e41115_c05f799d",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/resultdb_gcs_allow_list.star",
         "patchSetId": 6
@@ -48,6 +66,30 @@
       "writtenOn": "2023-12-06T00:24:29Z",
       "side": 1,
       "message": "It is not clear with the current doc why this exist. Will it ever be different from the set of principals that have \"resultdb.invocations.update\" permission? Will different users have different GCS prefixes allocated to them?\n\nMy another concern is that it introduces an adhoc ACL that may result in inconsistencies or duplication. For example, what happens if someone is in this list, but doesn\u0027t have resultdb.invocations.update permission? What happens if I want to use a group to specify the set of principals?\n\nA more luci-friendly approach that reuses existing ACL infrastructure instead of adding an adhoc check is:\n\n1. Introduce \"resultdb.invocations.attachGCSArtifact\" permission and \"roles/resultdb.artifactAttacher\" role that has it.\n2. Use GCS bucket as an attribute (e.g. \"resultdb.artifact.gcs.bucket\") in conditional check (see `attrs` in https://pkg.go.dev/go.chromium.org/luci/server/auth#HasPermission).\n3. Configure conditional bindings:\n\n```\nluci.binding(\n   roles \u003d \"roles/resultdb.artifactAttacher\",\n   users \u003d [...],\n   groups \u003d [...],\n   conditions \u003d [\n       luci.restrict_attribute(\n           attribute \u003d \"resultdb.artifact.gcs.bucket\",\n           values \u003d [\"bucket1\", \"bucket2\"],\n   ],\n)\n```\n\nYou can still keep luci.resultdb_gcs_allow_list(...), it can be changed to generate conditional bindings. But you won\u0027t need custom resultdb config or code to fetch it etc.",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "68ea3f552bc54869f5d4885970425d5c811f6480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0999dc37_436bfa64",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/resultdb_gcs_allow_list.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-12-08T23:21:37Z",
+      "side": 1,
+      "message": "\u003e Will it ever be different from the set of principals that have \"resultdb.invocations.update\" permission?\n\nNo. However, the update permission is defined inside a realm. We want some users to update to the same realm without messing up with each other\u0027s logs, e.g. 2 partners uploading to the `brya-redrix` chromeos device realm\n\n\u003e Will different users have different GCS prefixes allocated to them?\n\nCorrect. For example, each partner has their own assigned bucket and service account\n\n\u003e what happens if someone is in this list, but doesn\u0027t have resultdb.invocations.update permission?\n\nNot sure about this, I believe RDB will reject the request since the GCS check comes after\n\n\u003e What happens if I want to use a group to specify the set of principals?\n\nI don\u0027t think that would work, the current implementation uses `auth.CurrentUser(ctx).Identity` to check for the requester. Is it possible for someone to authenticate as a group?\n\n\u003e A more luci-friendly approach that reuses existing ACL infrastructure instead of adding an adhoc check is...\n\nAt first sight it looks like a good solution, thank you for proposing it. The only con I see is that the permissions are checked per realm so each user would need a corresponding `\"roles/resultdb.artifactAttacher\"` binding:\n\n```\nluci.realm(\n    name \u003d \"brya-anahera\",\n    luci.binding(\n       roles \u003d \"roles/resultdb.artifactAttacher\",\n       users \u003d [\"user:partner@chromeos.com\"],\n       conditions \u003d [\n           luci.restrict_attribute(\n               attribute \u003d \"resultdb.artifact.gcs.bucket\",\n               values \u003d [\"partner-bucket\"],\n       ],\n    )\n)\nluci.realm(\n    name \u003d \"brya-aviko\",\n    luci.binding(\n       roles \u003d \"roles/resultdb.artifactAttacher\",\n       users \u003d [\"user:partner@chromeos.com\"],\n       conditions \u003d [\n           luci.restrict_attribute(\n               attribute \u003d \"resultdb.artifact.gcs.bucket\",\n               values \u003d [\"partner-bucket\"],\n       ],\n    )\n)\netc.\n```\n\nThis should be manageable with automatic generation\n\n@jkusuma@google.com @mwarton@google.com what do you think of Vadim\u0027s proposal?",
+      "parentUuid": "57e41115_c05f799d",
       "range": {
         "startLine": 35,
         "startChar": 6,
