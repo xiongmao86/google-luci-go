@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b986ed5_a53b1d5c",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-12-08T23:13:40Z",
+      "side": 1,
+      "message": "I see, from that standpoint it\u0027s consistent then. However, I\u0027d reconsider the naming of the queues and methods to make things a bit easier but it\u0027s a whole separate discussion. This CL looks good.",
+      "parentUuid": "4dd56860_7552a607",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2865073c_b602e08f",
