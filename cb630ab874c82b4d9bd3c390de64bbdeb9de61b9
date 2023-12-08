@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ac7c119_e4a37ad1",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-12-08T22:53:47Z",
+      "side": 1,
+      "message": "This doesn\u0027t match \"dsp.RegisterTask(\u0026tasks.CountVMs{}, countVMs, countVMsQueue, nil)\". If it\u0027s a single VM, shouldn\u0027t it be as follows?\ndsp.RegisterTask(\u0026tasks.DrainVM{}, drainVMQueueHandler, drainVMQueue, nil)",
+      "parentUuid": "7bf679fa_2826b39c",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2865073c_b602e08f",
         "filename": "gce/appengine/backend/cron.go",
         "patchSetId": 2
