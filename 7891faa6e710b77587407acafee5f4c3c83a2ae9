@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31753877_75c8709b",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-08T01:08:47Z",
+      "side": 1,
+      "message": "s/Fuchsia/LUCI/\n\nI think this should be `LUCI SLSA BuildType v1 spec` (emphasis on `BuildType`).\n\nWe are only \"customizing\" the buildType part, everything else should be compliant with upstream SLSA spec.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d91e44_2e2db3cc",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-08T01:08:47Z",
+      "side": 1,
+      "message": "nitpick related to the `BuildType` point, all of these are defined by SLSA v1, so we should at most link to upstream rather than duplicating it here.",
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8290b48c_db51e2dc",
         "filename": "provenance/slsa/buildConfig/v1/README.md",
         "patchSetId": 1
@@ -43,6 +83,40 @@
         "endLine": 36,
         "endChar": 73
       },
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42496988_6dccfc33",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-08T01:08:47Z",
+      "side": 1,
+      "message": "I think it\u0027d be better to match this with the builder config \n\nfor reference:\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.builder\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.recipe\n\ne.g.\n\n`externalParameters.executable.{cipdPackage,cipdVersion,recipe}`",
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f68f7e6_d117caf1",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-08T01:08:47Z",
+      "side": 1,
+      "message": "I don\u0027t think the `runDetails` field is covered by the `buildType`.  With that said AFAIU we also don\u0027t need to extend `runDetails` in any way, since it already has a `builder.id` field.",
       "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
