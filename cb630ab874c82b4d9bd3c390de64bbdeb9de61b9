@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dd56860_7552a607",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-08T23:00:38Z",
+      "side": 1,
+      "message": "That task does count more than one VM. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gce/appengine/backend/queues.go;l\u003d44?",
+      "parentUuid": "4ac7c119_e4a37ad1",
+      "revId": "cb630ab874c82b4d9bd3c390de64bbdeb9de61b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2865073c_b602e08f",
         "filename": "gce/appengine/backend/cron.go",
         "patchSetId": 2
