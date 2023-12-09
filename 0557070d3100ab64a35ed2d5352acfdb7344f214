@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e2c93e_66a821d9",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-09T01:15:25Z",
+      "side": 1,
+      "message": "i think we missing logic from http://cs/h/github/googlesource/codesearch/+/master:luci/luci-go/gce/appengine/backend/bots.go?l\u003d117\n\n```\n// A bot may be returned as deleted or dead if a bot with the same ID was previously connected to Swarming, but this new VM\u0027s bot hasn\u0027t connected yet\nif time.Since(time.Unix(vm.Created, 0)) \u003c\u003d minPendingForBotConnected {\n\tlogging.Debugf(c, \"bot %s is newly created, wait for %s minutes at least to destroy\", vm.Hostname, minPendingForBotConnected.Minutes())\n\treturn nil\n}\n```",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798116fa_c416e3e8",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-09T01:15:25Z",
+      "side": 1,
+      "message": "if you have cursor then you need provide Cursor if for second iteration to go from that.",
+      "range": {
+        "startLine": 264,
+        "startChar": 57,
+        "endLine": 264,
+        "endChar": 68
+      },
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8919b814_3ba2b917",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-09T01:15:25Z",
+      "side": 1,
+      "message": "maybe if there is no FirstSeenTs then the bot need to be decom, as we just need to know the id?",
+      "range": {
+        "startLine": 454,
+        "startChar": 1,
+        "endLine": 455,
+        "endChar": 82
+      },
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b52d27_fcd6cc67",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-09T01:15:25Z",
+      "side": 1,
+      "message": "did we move it down to reduce calls in case vm need to be terminated?",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
