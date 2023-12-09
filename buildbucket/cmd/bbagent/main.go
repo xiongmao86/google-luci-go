@@ -376,13 +376,14 @@ func downloadInputs(ctx context.Context, cwd, cacheBase string, c clientInput) i
 			}
 		}()
 		// Download CIPD.
+
 		if err := installCipd(ctx, c.input.Build, cwd, cacheBase, agent.Output.AgentPlatform); err != nil {
 			return err
 		}
 		if err := prependPath(c.input.Build, cwd); err != nil {
 			return err
 		}
-		if err := installCipdPackages(ctx, c.input.Build, cwd); err != nil {
+		if err := installCipdPackages(ctx, c.input.Build, cwd, cacheBase); err != nil {
 			return err
 		}
 		return downloadCasFiles(ctx, c.input.Build, cwd)
@@ -681,6 +682,7 @@ func mainImpl() int {
 	// Downloading cipd packages if any.
 	resolvedCacheBase := chooseCacheDir(bbclientInput.input, *cacheBase)
 	if stringset.NewFromSlice(bbclientInput.input.Build.Input.Experiments...).Has(buildbucket.ExperimentBBAgentDownloadCipd) {
+
 		if retcode := downloadInputs(cctx, cwd, resolvedCacheBase, bbclientInput); retcode != 0 {
 			return retcode
 		}
