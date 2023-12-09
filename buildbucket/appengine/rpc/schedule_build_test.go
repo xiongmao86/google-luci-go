@@ -1532,6 +1532,7 @@ func TestScheduleBuild(t *testing.T) {
 			tk, err := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_BUILD)
 			ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(bb.BuildbucketTokenHeader, tk))
 			So(err, ShouldBeNil)
+			// This is the parent led build of the newly requested led build.
 			So(datastore.Put(ctx, &model.Build{
 				Proto: &pb.Build{
 					Id: 1,
@@ -1590,6 +1591,10 @@ func TestScheduleBuild(t *testing.T) {
 							},
 							Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
 								"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+							},
+							CipdPackagesCache: &pb.CacheEntry{
+								Name: fmt.Sprintf("cipd_cache_%x", sha256.Sum256([]byte("shadow@chops-service-accounts.iam.gserviceaccount.com"))),
+								Path: "cipd_cache",
 							},
 						},
 					},
@@ -1651,6 +1656,7 @@ func TestScheduleBuild(t *testing.T) {
 						Buildbucket: &pb.BuildInfra_Buildbucket{
 							Hostname: "app.appspot.com",
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
+								// Inherited from its parent.
 								Input: &pb.BuildInfra_Buildbucket_Agent_Input{
 									Data: map[string]*pb.InputDataRef{
 										"cipd_bin_packages": {
@@ -1689,6 +1695,10 @@ func TestScheduleBuild(t *testing.T) {
 											Server:  "cipd server",
 										},
 									},
+								},
+								CipdPackagesCache: &pb.CacheEntry{
+									Name: fmt.Sprintf("cipd_cache_%x", sha256.Sum256([]byte("shadow@chops-service-accounts.iam.gserviceaccount.com"))),
+									Path: "cipd_cache",
 								},
 							},
 						},
@@ -7656,6 +7666,10 @@ func TestScheduleBuild(t *testing.T) {
 					Name: fmt.Sprintf("cipd_client_%x", sha256.Sum256([]byte("1canary"))),
 					Path: "cipd_client",
 				},
+				CipdPackagesCache: &pb.CacheEntry{
+					Name: fmt.Sprintf("cipd_cache_%x", sha256.Sum256([]byte(""))),
+					Path: "cipd_cache",
+				},
 			})
 		})
 
@@ -7964,6 +7978,10 @@ func TestScheduleBuild(t *testing.T) {
 				CipdClientCache: &pb.CacheEntry{
 					Name: fmt.Sprintf("cipd_client_%x", sha256.Sum256([]byte("1"))),
 					Path: "cipd_client",
+				},
+				CipdPackagesCache: &pb.CacheEntry{
+					Name: fmt.Sprintf("cipd_cache_%x", sha256.Sum256([]byte(""))),
+					Path: "cipd_cache",
 				},
 			})
 		})

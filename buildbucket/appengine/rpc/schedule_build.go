@@ -1215,6 +1215,10 @@ func setInfraAgent(build *pb.Build, globalCfg *pb.SettingsCfg) error {
 	}
 
 	setInfraAgentInputData(build, globalCfg, experiments, builderID)
+	if len(build.Infra.Buildbucket.Agent.Input.Data) > 0 {
+		setCipdPackagesCache(build)
+	}
+
 	return setInfraAgentSource(build, globalCfg, experiments, builderID)
 }
 
@@ -1579,6 +1583,9 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 				build.Infra.Buildbucket.Agent.Input = pInfra.Proto.Buildbucket.Agent.Input
 				build.Infra.Buildbucket.Agent.Source = pInfra.Proto.Buildbucket.Agent.Source
 				build.Exe = pBld.Proto.Exe
+				if len(build.Infra.Buildbucket.Agent.Input.Data) > 0 {
+					setCipdPackagesCache(build)
+				}
 			}
 		} else {
 			// TODO(crbug.com/1042991): Parallelize build creation from requests if necessary.
@@ -1858,4 +1865,17 @@ func extractCipdVersion(p *pb.SwarmingSettings_Package, b *pb.Build) string {
 		return p.VersionCanary
 	}
 	return p.Version
+}
+
+func setCipdPackagesCache(build *pb.Build) {
+	var taskServiceAccount string
+	if build.Infra.Swarming != nil {
+		taskServiceAccount = build.Infra.Swarming.TaskServiceAccount
+	} else if build.Infra.Backend.GetConfig() != nil {
+		taskServiceAccount = build.Infra.Backend.Config.Fields["service_account"].GetStringValue()
+	}
+	build.Infra.Buildbucket.Agent.CipdPackagesCache = &pb.CacheEntry{
+		Name: fmt.Sprintf("cipd_cache_%x", sha256.Sum256([]byte(taskServiceAccount))),
+		Path: "cipd_cache",
+	}
 }
