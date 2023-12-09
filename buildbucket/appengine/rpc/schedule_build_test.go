@@ -16,6 +16,8 @@ package rpc
 
 import (
 	"context"
+	"crypto/sha256"
+	"fmt"
 	"math/rand"
 	"sort"
 	"strconv"
@@ -7650,6 +7652,10 @@ func TestScheduleBuild(t *testing.T) {
 				Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
 					"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
 				},
+				CipdClientCache: &pb.CacheEntry{
+					Name: fmt.Sprintf("cipd_client_%x", sha256.Sum256([]byte("1canary"))),
+					Path: "cipd_client",
+				},
 			})
 		})
 
@@ -7811,6 +7817,10 @@ func TestScheduleBuild(t *testing.T) {
 					Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
 						"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
 					},
+					CipdClientCache: &pb.CacheEntry{
+						Name: fmt.Sprintf("cipd_client_%x", sha256.Sum256([]byte("1"))),
+						Path: "cipd_client",
+					},
 				})
 			})
 		})
@@ -7950,6 +7960,10 @@ func TestScheduleBuild(t *testing.T) {
 					"kitchen-checkout":                pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
 					"bbagent_utility_packages":        pb.BuildInfra_Buildbucket_Agent_PURPOSE_BBAGENT_UTILITY,
 					"bbagent_utility_packages/subdir": pb.BuildInfra_Buildbucket_Agent_PURPOSE_BBAGENT_UTILITY,
+				},
+				CipdClientCache: &pb.CacheEntry{
+					Name: fmt.Sprintf("cipd_client_%x", sha256.Sum256([]byte("1"))),
+					Path: "cipd_client",
 				},
 			})
 		})
