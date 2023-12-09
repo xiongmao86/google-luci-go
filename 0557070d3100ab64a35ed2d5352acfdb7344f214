@@ -113,6 +113,23 @@
       "message": "did we move it down to reduce calls in case vm need to be terminated?",
       "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8d23bd_eb812ed0",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-12-09T01:24:10Z",
+      "side": 1,
+      "message": "Would it be possible to find a better name for \"manage\"? The catch-all nature of it makes it hard to understand what this task really does.",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
