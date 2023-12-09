@@ -150,6 +150,7 @@ func TestDownloadInputs(t *testing.T) {
 
 			bbclient := &testBBClient{}
 			input := &bbpb.BBAgentArgs{Build: build}
+
 			rc := downloadInputs(ctx, tempDir, "cache", clientInput{bbclient, input})
 
 			So(rc, ShouldEqual, 0)
