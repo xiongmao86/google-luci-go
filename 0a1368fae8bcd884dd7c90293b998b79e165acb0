@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d515b2e_ae003e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-11T23:42:37Z",
+      "side": 1,
+      "message": "still LGTM",
+      "revId": "0a1368fae8bcd884dd7c90293b998b79e165acb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e958a225_2cc2ab37",
@@ -79,6 +96,30 @@
       "side": 1,
       "message": "Our config validation logic would [complain if 0 is provided](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/config.proto;l\u003d329;drc\u003da68b260a0734aa5e42d9be5ba0fdc7543f4188d6). Therefore, to me panic is warranted here as we don\u0027t expect any other value apart from 1 or 2.",
       "parentUuid": "e958a225_2cc2ab37",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 34
+      },
+      "revId": "0a1368fae8bcd884dd7c90293b998b79e165acb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb33f548_4f87455d",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-11T23:42:37Z",
+      "side": 1,
+      "message": "oh right; sounds good. Then, good to panic here; resolving",
+      "parentUuid": "93c57a01_3217c873",
       "range": {
         "startLine": 179,
         "startChar": 2,
