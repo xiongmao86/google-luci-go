@@ -16,6 +16,24 @@
       "message": "Please stamp again, I had to rebase.",
       "revId": "373710609fbc39c9d58e7a294d6a34f53e3d2455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b23472_d87b775c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-11T04:41:47Z",
+      "side": 1,
+      "message": "Apologies for the late re-approval, I was out Thursday and Friday. But it looks like you might have to rebase again...",
+      "parentUuid": "33b2d9e7_e211252f",
+      "revId": "373710609fbc39c9d58e7a294d6a34f53e3d2455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
