@@ -46,6 +46,30 @@
       },
       "revId": "e0bf14c5280c0884d4609d14dc26a2524b7cda76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5e33cc_a266dfcc",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-11T22:30:21Z",
+      "side": 1,
+      "message": "The version is part of the cache name, which is used by the bot to decide which cache to [install](https://source.chromium.org/chromium/infra/infra/+/main:luci/client/run_isolated.py;l\u003d1661?q\u003drun_isolated.py) to the directory when setting up for the task.",
+      "parentUuid": "c724539a_b9ae6692",
+      "range": {
+        "startLine": 133,
+        "startChar": 77,
+        "endLine": 133,
+        "endChar": 88
+      },
+      "revId": "e0bf14c5280c0884d4609d14dc26a2524b7cda76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
