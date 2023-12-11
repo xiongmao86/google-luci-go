@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "947453c824612c592970ba5e06fa87a8b2e8cf6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3c326c_c6ee8afa",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-11T21:21:16Z",
+      "side": 1,
+      "message": "nit: add `setSwarmingOrBackend` here too.",
+      "range": {
+        "startLine": 1187,
+        "startChar": 53,
+        "endLine": 1187,
+        "endChar": 104
+      },
+      "revId": "947453c824612c592970ba5e06fa87a8b2e8cf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e89582_74523182",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-11T21:21:16Z",
+      "side": 1,
+      "message": "nit: add a comment saying `Requires setSwarmingOrBackend`",
+      "range": {
+        "startLine": 1219,
+        "startChar": 2,
+        "endLine": 1219,
+        "endChar": 29
+      },
+      "revId": "947453c824612c592970ba5e06fa87a8b2e8cf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab76471c_eb8c6cc2",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-11T21:21:16Z",
+      "side": 1,
+      "message": "nit: Similar to your `if len(build.Infra.Buildbucket.Agent.Input.Data) \u003e 0` checks added, should we do a check on `len(globalCfg.GetSwarming().GetUserPackages())` and `len(globalCfg.GetSwarming().GetBbagentUtilityPackages())` so that this function can exit early if neither are set?\n\nIt would help in avoidig empty protos being set.\n\n(this can also be a later refactor/optimization)",
+      "range": {
+        "startLine": 1266,
+        "startChar": 5,
+        "endLine": 1266,
+        "endChar": 27
+      },
+      "revId": "947453c824612c592970ba5e06fa87a8b2e8cf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
