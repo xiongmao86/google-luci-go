@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722c148c_ba2af08f",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-11T21:04:42Z",
+      "side": 1,
+      "message": "forgot an argument for that",
+      "range": {
+        "startLine": 103,
+        "startChar": 57,
+        "endLine": 103,
+        "endChar": 59
+      },
+      "revId": "28c9d3fefd139a0ca6e0e6e2007ace6a040179de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345e0ebb_455bc31d",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-11T21:04:42Z",
+      "side": 1,
+      "message": "to",
+      "range": {
+        "startLine": 86,
+        "startChar": 80,
+        "endLine": 86,
+        "endChar": 83
+      },
+      "revId": "28c9d3fefd139a0ca6e0e6e2007ace6a040179de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11d0956_f549eedd",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-11T21:04:42Z",
+      "side": 1,
+      "message": "super nit: else is unnecessary, removing it reduces nesting a bit\n\n```\nif {\n  return\n}\nreturn\n```",
+      "range": {
+        "startLine": 139,
+        "startChar": 3,
+        "endLine": 145,
+        "endChar": 4
+      },
+      "revId": "28c9d3fefd139a0ca6e0e6e2007ace6a040179de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

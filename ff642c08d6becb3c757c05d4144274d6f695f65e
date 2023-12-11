@@ -464,6 +464,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "750941e9_341b5ed9",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-11T21:04:42Z",
+      "side": 1,
+      "message": "I think you\u0027ll need to install a custom Submitter into the context that returns errors. https://pkg.go.dev/go.chromium.org/luci/server/tq#UseSubmitter\n\nExcept you won\u0027t be able to define one in Swarming codebase because `*reminder.Payload` is in an internal package visible only from within luci/server/tq/...\n\nYou should be able to add `ErroringSubmitter` to https://pkg.go.dev/go.chromium.org/luci/server/tq/tqtesting though.",
+      "parentUuid": "0a038729_b5d64bfc",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9656c44a_95c8fde3",
         "filename": "swarming/server/bq/state.go",
         "patchSetId": 11
