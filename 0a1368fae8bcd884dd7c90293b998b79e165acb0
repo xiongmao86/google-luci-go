@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "0a1368fae8bcd884dd7c90293b998b79e165acb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e958a225_2cc2ab37",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-11T23:37:28Z",
+      "side": 1,
+      "message": "I don\u0027t know if this can ever be called with 0, but it wouldn\u0027t be ok to return false?\n\ne.g.,\n```\nfunc canCreateRun(..) ... {\n  switch ck.runMode {\n  ...\n  default:\n    switch {\n    ...\n    case ck.runModeDef.GetCqLabelValue() \u003d\u003d 0:\n        logging.Errorf(ctx, \"got 0?\")\n        return false\n    default:\n        ....\n    }\n  }\n}\n```",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 34
+      },
+      "revId": "0a1368fae8bcd884dd7c90293b998b79e165acb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
