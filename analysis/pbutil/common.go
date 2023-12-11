@@ -27,6 +27,7 @@ import (
 	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/errors"
 	cvv0 "go.chromium.org/luci/cv/api/v0"
+	"go.chromium.org/luci/resultdb/pbutil"
 )
 
 // EmptyJSON corresponds to a serialized, empty JSON object.
@@ -260,4 +261,9 @@ func ValidateProject(project string) error {
 		return errors.Reason("must match %s", projectRe).Err()
 	}
 	return nil
+}
+
+// ValidateSources validates a set of sources.
+func ValidateSources(sources *pb.Sources) error {
+	return pbutil.ValidateSources(SourcesToResultDB(sources))
 }
