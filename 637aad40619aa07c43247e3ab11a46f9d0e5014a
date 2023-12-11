@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "637aad40619aa07c43247e3ab11a46f9d0e5014a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3f0f89_af1d4c49",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-11T23:59:03Z",
+      "side": 1,
+      "message": "nit: use `infra` since this variable has been created at L788?",
+      "range": {
+        "startLine": 790,
+        "startChar": 19,
+        "endLine": 790,
+        "endChar": 36
+      },
+      "revId": "637aad40619aa07c43247e3ab11a46f9d0e5014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
