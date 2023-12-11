@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0343a7_22f34385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-11T18:03:54Z",
+      "side": 1,
+      "message": "PTAL. Rebase with taskID related stuff is now in effect.",
+      "revId": "8268af2e586cfe8a05d35b3b825388867b021a11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
