@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7d42db_22c694e5",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-11T21:47:45Z",
+      "side": 1,
+      "message": "the directory format will have version in path, like `cipd_client_\u003cclient_version\u003e` ?\nCan we change the comment to `// cache/cipd_client_\u003cclient_version\u003e` to be more clear? \n\nSame as the comments on the below two lines.",
+      "range": {
+        "startLine": 133,
+        "startChar": 77,
+        "endLine": 133,
+        "endChar": 88
+      },
+      "revId": "e0bf14c5280c0884d4609d14dc26a2524b7cda76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
