@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "585a74b9_62b75b84",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-11T18:04:15Z",
+      "side": 1,
+      "message": "Oops, right. In that case \n\n```\nkeys :\u003d make([]string, 0, len(*p))\nfor k :\u003d range *p {\n  keys \u003d append(keys, k)\n}\n```",
+      "parentUuid": "5e75911a_e23e27b4",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 651,
+        "endChar": 2
+      },
+      "revId": "cafac0ad24e72bfca8746e12d90a65c4bbaeb061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db0aaed9_c77d07cf",
         "filename": "swarming/server/rpcs/tasks_get_request.go",
         "patchSetId": 7
