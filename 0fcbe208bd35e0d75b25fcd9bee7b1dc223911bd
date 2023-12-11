@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d927257_630c83b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-12-11T15:29:06Z",
+      "side": 1,
+      "message": "This seems ok, I am just wondering a couple of things:\n\n1) I guess \"out\" (and any other variables, or just this one?) are a special case and cannot for example be imported from the host environment? Should this be documented anywhere?\n\n2) Especially if there are other such variables, would it make sense to use a prefix like \"_CIPKG_OUT\" to reduce the chances of an unintended collision?",
+      "revId": "0fcbe208bd35e0d75b25fcd9bee7b1dc223911bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
