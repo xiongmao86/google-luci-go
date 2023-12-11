@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a546ef84_c67727b8",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-11T19:00:19Z",
+      "side": 1,
+      "message": "The `ExportState` object stores a `WriteStream` so that we can make sure we don\u0027t do a duplicate write if something crashes or goes wrong somewhere else. \n\nI\u0027ve assumed that it will not be possible for two `exportTasks` to run at the exact same time. \n\nIf not, some additional state and some `transactions` will need to be setup.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843a2a49_51a230b1",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-11T19:00:19Z",
+      "side": 1,
+      "message": "My assumption behind doing this is:\n\n1. `sha256` will generate a reasonably distributed integer key.\n2. The hash function is decent enough performance (may be a better function to use in this regard). I feel like `sha256` is probably overkill, we don\u0027t need cryptographically secure hashfunction. But \"eh\". \n3. I actually need to do this, there may be a 1st / 3rd party library function I could use to achieve same effect based on key.",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d51c9ce_d8539cfb",
+        "filename": "swarming/server/bq/writer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-11T19:00:19Z",
+      "side": 1,
+      "message": "A lot of this code is extreme boilerplate for `unit` tests. I\u0027m not sure if there is a more `idiomatic` golang way of doing this.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290e9d40_f05e605b",
+        "filename": "swarming/server/bq/writer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-11T19:00:19Z",
+      "side": 1,
+      "message": "I assume we don\u0027t need to parallelize the query so designed this to be single threaded. \n\nHowever, we can cause this to be multithreaded by attaching a `mutex` to the `bqWriter` if we deem it necessary.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 64
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9210b052_0a866dc6",
+        "filename": "swarming/server/bq/writer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-11T19:00:19Z",
+      "side": 1,
+      "message": "I assumed a lot of how the underlying `managedwriter.ManagedStream.AppendRows` call works. But IUUC, the `GetResult` method will block until the `AppendRows` result succeeds. This is similar to the `bq` export example code.",
+      "range": {
+        "startLine": 181,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 25
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
