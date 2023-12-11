@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c920d4b_a0a7d918",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-11T02:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c04a77ae_158c0791",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "c751f7ef12e0ac46be788185613a39567d6757b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8546a05_4701eed4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec4b1ac_2466ac2c",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-11T02:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8546a05_4701eed4",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "c751f7ef12e0ac46be788185613a39567d6757b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f4ddc7b_c96fa216",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-11T01:07:23Z",
       "side": 1,
       "message": "This doesn\u0027t read very well to me, maybe:\n\nWhere this occurs, the test result may be ingested by LUCI Analysis\nmultiple times, once for each top-level invocation it appears in.",
+      "range": {
+        "startLine": 70,
+        "startChar": 39,
+        "endLine": 74,
+        "endChar": 63
+      },
+      "revId": "c751f7ef12e0ac46be788185613a39567d6757b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9660215_59343356",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-11T02:48:47Z",
+      "side": 1,
+      "message": "Done. Also added an additional line to signify that some attributes might be different depending on the top-level invocation.\n```\nThe same test result may have different\nattributes (e.g. presubmit_run_owner) depending on which top-level\ninvocation it is ingested under.\n```",
+      "parentUuid": "3f4ddc7b_c96fa216",
       "range": {
         "startLine": 70,
         "startChar": 39,

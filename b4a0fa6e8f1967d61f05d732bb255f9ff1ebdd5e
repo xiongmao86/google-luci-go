@@ -164,6 +164,30 @@
       },
       "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5b211a_8bee989c",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-11T02:48:47Z",
+      "side": 1,
+      "message": "I left it in here because it was here in the first place. I assumed it was due to query performance reason. Maybe it can stop BQ from trying to group across partitions?\nLet me test it and see if there\u0027s a performance difference.",
+      "parentUuid": "fef7b1ec_c6e69c04",
+      "range": {
+        "startLine": 156,
+        "startChar": 126,
+        "endLine": 156,
+        "endChar": 145
+      },
+      "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
