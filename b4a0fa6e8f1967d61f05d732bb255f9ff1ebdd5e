@@ -188,6 +188,30 @@
       },
       "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b170fc58_6410854a",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-11T02:53:06Z",
+      "side": 1,
+      "message": "Sounds good, though if it is hard to benchmark then no need to waste your time to satisfy me. Do whatever you want (leave it or delete it).",
+      "parentUuid": "3c5b211a_8bee989c",
+      "range": {
+        "startLine": 156,
+        "startChar": 126,
+        "endLine": 156,
+        "endChar": 145
+      },
+      "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
