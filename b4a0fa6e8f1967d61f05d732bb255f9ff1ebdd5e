@@ -212,6 +212,30 @@
       },
       "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57dc5e3_81b5c2bf",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-11T03:43:03Z",
+      "side": 1,
+      "message": "Removed it from the grouping key.\n\nThere\u0027s no change in the execution graph after removing the partition_time from the grouping key. And the joint time is 10s faster likely due to not having to compare the partition time.\n\nBQ Job ID:\nBefore: luci-analysis-dev:US.AoVBthSeQ2ED8EWuyq08lNlvT1G\nAfter: luci-analysis-dev:US.LHSEz50hfwWUv0nSzuuF9uinGUk",
+      "parentUuid": "b170fc58_6410854a",
+      "range": {
+        "startLine": 156,
+        "startChar": 126,
+        "endLine": 156,
+        "endChar": 145
+      },
+      "revId": "b4a0fa6e8f1967d61f05d732bb255f9ff1ebdd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
