@@ -70,6 +70,30 @@
       },
       "revId": "e0bf14c5280c0884d4609d14dc26a2524b7cda76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c44510a_7f80b6e6",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-11T23:51:38Z",
+      "side": 1,
+      "message": "I see. SG.",
+      "parentUuid": "ab5e33cc_a266dfcc",
+      "range": {
+        "startLine": 133,
+        "startChar": 77,
+        "endLine": 133,
+        "endChar": 88
+      },
+      "revId": "e0bf14c5280c0884d4609d14dc26a2524b7cda76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
