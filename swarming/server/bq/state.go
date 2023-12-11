@@ -16,9 +16,14 @@ package bq
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/binary"
+	"fmt"
 	"time"
 
 	"go.chromium.org/luci/gae/service/datastore"
+
+	"go.chromium.org/luci/swarming/server/bq/taskspb"
 )
 
 // ExportType specifies the type of data to export from datastore to bigquery.
@@ -60,4 +65,35 @@ type ExportSchedule struct {
 
 func (t ExportType) exportScheduleKey(ctx context.Context) *datastore.Key {
 	return datastore.NewKey(ctx, "bq.ExportSchedule", string(t), 0, nil)
+}
+
+// ExportState stores a WriteStreamName associated with exporting a specific
+// period.
+type ExportState struct {
+	// Extra are entity properties that didn't match any declared ones below.
+	//
+	// Should normally be empty.
+	Extra datastore.PropertyMap `gae:"-,extra"`
+
+	// Key is derived from fields in the taskpb.CreateExporTask task
+	// description.
+	// In the case of a tableID change or duration change, a new ExportState
+	// will need to be created to export from the startTime.
+	// The key does not protect against duplicate values for duration changes.
+	Key *datastore.Key `gae:"$key"`
+
+	// WriteStreamName is name of the writestream being exported too.
+	// When empty, it means we have yet to start exporting this time region.
+	// After the WriteStream has been committed, this can be checked using the
+	// bigquery managedwriter SDK.
+	WriteStreamName string `gae:",noindex"`
+}
+
+func exportStateKey(ctx context.Context, task *taskspb.CreateExportTask) *datastore.Key {
+	text := fmt.Sprintf("%s:%d:%d", task.TableId, task.Start.AsTime().Unix(), task.Duration.Nanos)
+	h := sha256.Sum256([]byte(text))
+	// We only care about the first 8 bytes. Smallish number of export states
+	// means we probably won't have any duplicates..
+	id := int64(binary.BigEndian.Uint64(h[0:8]))
+	return datastore.NewKey(ctx, "bq.ExportState", "", id, nil)
 }
