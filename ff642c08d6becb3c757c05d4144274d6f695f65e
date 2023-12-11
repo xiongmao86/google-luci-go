@@ -486,6 +486,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b770a5a7_d8e00ddd",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-11T21:23:34Z",
+      "side": 1,
+      "message": "Ah okay, I\u0027ll do this separately from this CL or else things may quickly go out of scope. But left a TODO to remind myself.",
+      "parentUuid": "750941e9_341b5ed9",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "ff642c08d6becb3c757c05d4144274d6f695f65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9656c44a_95c8fde3",
