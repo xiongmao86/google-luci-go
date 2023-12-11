@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "df084d701a41fec1615dc3f365cfcb2ca65f0647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3aacaf_816b91fc",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-11T16:37:12Z",
+      "side": 1,
+      "message": "why the sha here? `client_version` should already be a hash?",
+      "range": {
+        "startLine": 582,
+        "startChar": 67,
+        "endLine": 582,
+        "endChar": 70
+      },
+      "revId": "df084d701a41fec1615dc3f365cfcb2ca65f0647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c4a5d4_6e38be9d",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-11T16:37:12Z",
+      "side": 1,
+      "message": "sha here makes sense to normalize `task_service_account`",
+      "range": {
+        "startLine": 585,
+        "startChar": 66,
+        "endLine": 585,
+        "endChar": 69
+      },
+      "revId": "df084d701a41fec1615dc3f365cfcb2ca65f0647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
