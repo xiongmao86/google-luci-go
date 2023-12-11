@@ -260,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fdaf37_f5e2460b",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-11T18:21:52Z",
+      "side": 1,
+      "message": "SGTM. Done.",
+      "parentUuid": "585a74b9_62b75b84",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 651,
+        "endChar": 2
+      },
+      "revId": "cafac0ad24e72bfca8746e12d90a65c4bbaeb061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db0aaed9_c77d07cf",
