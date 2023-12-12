@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "545f6d7f_05993984",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-12T15:46:38Z",
+      "side": 1,
+      "message": "should the error be logged in this case?",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 19
+      },
+      "revId": "5a0f35cc4a9593a198657bd3123ca94fed9e7e5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
