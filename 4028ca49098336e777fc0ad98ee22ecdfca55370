@@ -46,6 +46,30 @@
       },
       "revId": "4028ca49098336e777fc0ad98ee22ecdfca55370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5786a70f_abd154bd",
+        "filename": "buildbucket/appengine/internal/clients/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-12T19:57:11Z",
+      "side": 1,
+      "message": "\u003eIs this needed?\n\nIt\u0027s interface embedding. I can keep the original `RunTask` in that interface. But It\u0027s better to show an inheritance relationship. So I put TaskCreator there.\n\n\u003e creating a new TaskBackendLiteClient interface\n\nMake `NewBackendClient` return a `TaskBackendLiteClient` doesn\u0027t sound right (when the backend is a actual full-featured Taskbackend). That\u0027s why I extract their common behavior (i.e. RunTask) of `TaskBackend` and `TaskBackendLite` into a separate interface.  So that the inheritance relationship is:\n```\n   \t                TaskCreator \n         \t        /           \\ \npb.TaskBackendLiteClient[1]        pb.TaskBackendLiteClient[2]\n```\n```\n\n\n                    TaskBackendClient\n                          |\n                     BackendClient (impl) \n```  \n                  \nNote: there is an exact same `pb.TaskBackendClient` interface in corresponding pb.go[2]. The `TaskBackendClient` defined the `backend.go` is kind of dup (I\u0027m lazy to clean it up).                  \n                    \n\n\n[1]https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/backend.pb.go;l\u003d1737;drc\u003d125b495ab74e49a1de536fb2244cc0157c45730e\n[2] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/backend.pb.go;l\u003d1458;drc\u003d125b495ab74e49a1de536fb2244cc0157c45730e",
+      "parentUuid": "731a4c92_663b9aca",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "4028ca49098336e777fc0ad98ee22ecdfca55370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
