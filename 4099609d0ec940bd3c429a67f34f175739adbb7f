@@ -16,6 +16,24 @@
       "message": "maybe name this file `view`?",
       "revId": "4099609d0ec940bd3c429a67f34f175739adbb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "369cdb3d_fe117f1d",
+        "filename": "milo/ui/src/common/constants/others.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-12T05:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65bbe25b_3c081b4d",
+      "revId": "4099609d0ec940bd3c429a67f34f175739adbb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
