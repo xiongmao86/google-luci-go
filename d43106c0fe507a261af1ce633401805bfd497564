@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "d43106c0fe507a261af1ce633401805bfd497564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e344886f_d8b6e185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-12T20:26:47Z",
+      "side": 1,
+      "message": "Build number does start at 0, but I think the `?` version will be better (catches null, 0, \u0027\u0027, etc)",
+      "revId": "d43106c0fe507a261af1ce633401805bfd497564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
