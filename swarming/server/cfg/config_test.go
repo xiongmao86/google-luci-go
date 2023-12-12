@@ -130,14 +130,23 @@ func TestParseAndValidateConfigs(t *testing.T) {
 				bot_group {
 					bot_id: "id1"
 					bot_config_script: "script1.py"
+					auth {
+						require_luci_machine_token: true
+					}
 				}
 				bot_group {
 					bot_id: "id2"
 					bot_config_script: "script1.py"
+					auth {
+						require_luci_machine_token: true
+					}
 				}
 				bot_group {
 					bot_id: "id3"
 					bot_config_script: "script2.py"
+					auth {
+						require_luci_machine_token: true
+					}
 				}
 			`,
 			"scripts/script1.py": "script1 body",
@@ -147,7 +156,7 @@ func TestParseAndValidateConfigs(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(bundle, ShouldResembleProto, &internalcfgpb.ConfigBundle{
 			Revision: "rev",
-			Digest:   "gqRBCV2RrzjkYIbzgEswbfB2JkDdQMx7CR0uLKbQoNM",
+			Digest:   "m7TMN3U6UWrxuLf4NmFz6Fn1+If3Zily2IS9335OY3I",
 			Settings: &configpb.SettingsCfg{
 				GoogleAnalytics: "boo",
 			},
@@ -158,9 +167,21 @@ func TestParseAndValidateConfigs(t *testing.T) {
 			},
 			Bots: &configpb.BotsCfg{
 				BotGroup: []*configpb.BotGroup{
-					{BotId: []string{"id1"}, BotConfigScript: "script1.py"},
-					{BotId: []string{"id2"}, BotConfigScript: "script1.py"},
-					{BotId: []string{"id3"}, BotConfigScript: "script2.py"},
+					{
+						BotId:           []string{"id1"},
+						BotConfigScript: "script1.py",
+						Auth:            []*configpb.BotAuth{{RequireLuciMachineToken: true}},
+					},
+					{
+						BotId:           []string{"id2"},
+						BotConfigScript: "script1.py",
+						Auth:            []*configpb.BotAuth{{RequireLuciMachineToken: true}},
+					},
+					{
+						BotId:           []string{"id3"},
+						BotConfigScript: "script2.py",
+						Auth:            []*configpb.BotAuth{{RequireLuciMachineToken: true}},
+					},
 				},
 			},
 			Scripts: map[string]string{
@@ -189,10 +210,16 @@ func TestParseAndValidateConfigs(t *testing.T) {
 				bot_group {
 					bot_id: "id1"
 					bot_config_script: "script1.py"
+					auth {
+						require_luci_machine_token: true
+					}
 				}
 				bot_group {
 					bot_id: "id2"
 					bot_config_script: "missing.py"
+					auth {
+						require_luci_machine_token: true
+					}
 				}
 			`,
 			"scripts/script1.py": "script1 body",
@@ -354,7 +381,25 @@ func TestBuildQueriableConfig(t *testing.T) {
 					},
 				},
 			},
-			Bots: &configpb.BotsCfg{},
+			Bots: &configpb.BotsCfg{
+				BotGroup: []*configpb.BotGroup{
+					{
+						BotId:      []string{"host-0-0", "host-0-1--abc"},
+						Dimensions: []string{"pool:a"},
+					},
+					{
+						BotIdPrefix: []string{"host-0-"},
+						Dimensions:  []string{"pool:b"},
+					},
+					{
+						BotIdPrefix: []string{"host-1-"},
+						Dimensions:  []string{"pool:c"},
+					},
+					{
+						Dimensions: []string{"pool:default"},
+					},
+				},
+			},
 		})
 		So(err, ShouldBeNil)
 
@@ -363,6 +408,16 @@ func TestBuildQueriableConfig(t *testing.T) {
 		So(cfg.Pool("a").Realm, ShouldEqual, "realm:a")
 		So(cfg.Pool("b").Realm, ShouldEqual, "realm:b")
 		So(cfg.Pool("unknown"), ShouldBeNil)
+
+		// Bots.cfg processed correctly.
+		botPool := func(botID string) string {
+			return cfg.BotGroup(botID).Dimensions["pool"][0]
+		}
+		So(botPool("host-0-0"), ShouldEqual, "a")
+		So(botPool("host-0-1--abc"), ShouldEqual, "a")
+		So(botPool("host-0-1"), ShouldEqual, "b")
+		So(botPool("host-1-0"), ShouldEqual, "c")
+		So(botPool("host-0"), ShouldEqual, "default")
 	})
 }
 
