@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aff9b4e8_61999233",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-12T22:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1af6ba05_2c32791c",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "2143818ba31374d787e66b417a259a2eeed387db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d67de11b_b48ba6dc",
         "filename": "swarming/server/bq/export.go",
         "patchSetId": 4
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2297b8c9_a41483b1",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-12T22:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae055fdc_25f6d765",
+      "range": {
+        "startLine": 106,
+        "startChar": 24,
+        "endLine": 106,
+        "endChar": 37
+      },
+      "revId": "2143818ba31374d787e66b417a259a2eeed387db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75b4fe02_32b95408",
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8ba00e_726a6650",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-12T22:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b4fe02_32b95408",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 66
+      },
+      "revId": "2143818ba31374d787e66b417a259a2eeed387db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6d98ec7_68738899",
@@ -106,6 +178,30 @@
       "writtenOn": "2023-12-12T22:12:17Z",
       "side": 1,
       "message": "this is not useful, it is testing 1 symbol in the code, and only because we already knew it was buggy. Chances of this 1 symbol regressing are small. The cutoff logic should be tested by tests for ScheduleExportTasks(...).",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 4
+      },
+      "revId": "2143818ba31374d787e66b417a259a2eeed387db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c61924_67807349",
+        "filename": "swarming/server/bq/export_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-12T22:42:34Z",
+      "side": 1,
+      "message": "Good point, added extra test so that we can\u0027t schedule tasks in the future.",
+      "parentUuid": "e6d98ec7_68738899",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -153,6 +249,30 @@
       "side": 1,
       "message": "`export_type` and `table_name` convey the exact same information. One of them should go away. I propose to keep only `table_name` and get rid of `export_type` enum completely. It just adds obstacles (e.g. awkward copy-pasty parseExportType function). If you want to avoid typos of magical literls, introduce a bunch of regular string constants in bq package:\n\n```\nconst (\n  TaskRequestsTable \u003d \"task_requests\"\n  ...\n)\n```",
       "parentUuid": "e2423825_b7771c38",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "2143818ba31374d787e66b417a259a2eeed387db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711d3cf8_ac86d7d2",
+        "filename": "swarming/server/bq/taskspb/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-12T22:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d1772d_21057159",
       "range": {
         "startLine": 17,
         "startChar": 2,
