@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5d7452_0024ff44",
+        "filename": "swarming/server/cfg/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-12T22:39:44Z",
+      "side": 1,
+      "message": "I\u0027ll move validateXXX function to `model` package in a separate CL, since I realized most of them will also be needed when validating RPC calls.",
+      "revId": "70c658cba42b2cc40bd0ae30e3e34b224d29a8ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
