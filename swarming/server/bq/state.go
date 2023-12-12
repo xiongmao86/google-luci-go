@@ -16,8 +16,10 @@ package bq
 
 import (
 	"context"
+	"fmt"
 	"time"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
@@ -43,6 +45,27 @@ const (
 // Table returns the tableName for the given ExportType
 func (t ExportType) Table() string {
 	return string(t)
+}
+
+func (t ExportType) TableID(cloudProject, dataset string) string {
+	return fmt.Sprintf("%s.%s.%s", cloudProject, dataset, t.Table())
+}
+
+// parseExportType converts a string to an ExportType and returns an error
+// if it fails.
+func parseExportType(s string) (ExportType, error) {
+	switch s {
+	case string(TaskRequests):
+		return TaskRequests, nil
+	case string(Bots):
+		return Bots, nil
+	case string(TaskRunResults):
+		return TaskRunResults, nil
+	case string(TaskResultSummaries):
+		return TaskResultSummaries, nil
+	default:
+		return TaskRequests, errors.Reason("Unknown ExportType %s", s).Err()
+	}
 }
 
 // ExportSchedule stores the highest timestamp which has been exported to
