@@ -52,37 +52,55 @@ func TestCreateExportTask(t *testing.T) {
 			ctx, skdr := tq.TestingContext(ctx, nil)
 			return ctx, tc, skdr
 		}
+		Convey("Cuttoff is always in the past", func() {
+			_, tc, _ := setup()
+			now := tc.Now().UTC()
+			So(cuttoff(now).Before(now), ShouldBeTrue)
+		})
 		Convey("Creates 4 ExportTasks", func() {
 			ctx, tc, skdr := setup()
-			start := tc.Now().Add(-latestAge - time.Minute).Truncate(time.Minute)
+			cutoff := tc.Now().UTC().Add(-latestAge)
+			start := cutoff.Add(-time.Minute)
+			// It appears that datastore testing implementation strips away
+			// nanosecond time precision.
+			// Truncate by microsecond matches this behaviour in UTs
+			start = start.Truncate(time.Microsecond)
 			state := ExportSchedule{
 				Key:        TaskRequests.exportScheduleKey(ctx),
 				NextExport: start,
 			}
 			err := datastore.Put(ctx, &state)
 			So(err, ShouldBeNil)
-			err = ScheduleExportTasks(ctx, TaskRequests, "foo")
+			err = ScheduleExportTasks(ctx, "foo", "bar", TaskRequests)
 			So(err, ShouldBeNil)
 			expected := []*taskspb.CreateExportTask{
 				{
-					TableId:  "foo.task_requests",
-					Start:    timestamppb.New(start),
-					Duration: durationpb.New(exportDuration),
+					CloudProject: "foo",
+					Dataset:      "bar",
+					ExportType:   "task_requests",
+					Start:        timestamppb.New(start),
+					Duration:     durationpb.New(exportDuration),
 				},
 				{
-					TableId:  "foo.task_requests",
-					Start:    timestamppb.New(start.Add(1 * exportDuration)),
-					Duration: durationpb.New(exportDuration),
+					CloudProject: "foo",
+					Dataset:      "bar",
+					ExportType:   "task_requests",
+					Start:        timestamppb.New(start.Add(1 * exportDuration)),
+					Duration:     durationpb.New(exportDuration),
 				},
 				{
-					TableId:  "foo.task_requests",
-					Start:    timestamppb.New(start.Add(2 * exportDuration)),
-					Duration: durationpb.New(exportDuration),
+					CloudProject: "foo",
+					Dataset:      "bar",
+					ExportType:   "task_requests",
+					Start:        timestamppb.New(start.Add(2 * exportDuration)),
+					Duration:     durationpb.New(exportDuration),
 				},
 				{
-					TableId:  "foo.task_requests",
-					Start:    timestamppb.New(start.Add(3 * exportDuration)),
-					Duration: durationpb.New(exportDuration),
+					CloudProject: "foo",
+					Dataset:      "bar",
+					ExportType:   "task_requests",
+					Start:        timestamppb.New(start.Add(3 * exportDuration)),
+					Duration:     durationpb.New(exportDuration),
 				},
 			}
 			So(skdr.Tasks(), ShouldHaveLength, len(expected))
@@ -102,7 +120,7 @@ func TestCreateExportTask(t *testing.T) {
 		})
 		Convey("Creates 0 export tasks if ExportSchedule doesn't exist", func() {
 			ctx, tc, skdr := setup()
-			err := ScheduleExportTasks(ctx, TaskRequests, "foo")
+			err := ScheduleExportTasks(ctx, "foo", "bar", TaskRequests)
 			So(err, ShouldBeNil)
 			So(skdr.Tasks(), ShouldBeEmpty)
 			state := ExportSchedule{Key: TaskRequests.exportScheduleKey(ctx)}
@@ -118,7 +136,7 @@ func TestCreateExportTask(t *testing.T) {
 				NextExport: start,
 			}
 			So(datastore.Put(ctx, &state), ShouldBeNil)
-			err := ScheduleExportTasks(ctx, TaskRequests, "foo")
+			err := ScheduleExportTasks(ctx, "foo", "bar", TaskRequests)
 			So(err, ShouldBeNil)
 			So(skdr.Tasks(), ShouldHaveLength, 20)
 		})
