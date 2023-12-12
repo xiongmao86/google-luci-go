@@ -140,7 +140,9 @@ func main() {
 			return bq.ScheduleExportTasks(
 				ctx,
 				bq.TaskRequests,
-				fmt.Sprintf("%s.%s", *bqExportDataset, srv.Options.CloudProject),
+				srv.Options.CloudProject,
+				*bqExportDataset,
+				bq.TaskRequests.Table(),
 			)
 		})
 
