@@ -39,6 +39,30 @@
       },
       "revId": "637aad40619aa07c43247e3ab11a46f9d0e5014a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faee8f48_6d24e781",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-12T00:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb3f0f89_af1d4c49",
+      "range": {
+        "startLine": 790,
+        "startChar": 19,
+        "endLine": 790,
+        "endChar": 36
+      },
+      "revId": "637aad40619aa07c43247e3ab11a46f9d0e5014a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
