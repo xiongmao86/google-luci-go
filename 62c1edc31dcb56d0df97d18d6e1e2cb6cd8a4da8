@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "62c1edc31dcb56d0df97d18d6e1e2cb6cd8a4da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f1a893_2be94b38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-12T19:24:57Z",
+      "side": 1,
+      "message": "LGTM, but left a comment to suggest a new option, which can be done in a separate CL.",
+      "revId": "62c1edc31dcb56d0df97d18d6e1e2cb6cd8a4da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f2efc8_88c11ab4",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-12T19:24:57Z",
+      "side": 1,
+      "message": "Let\u0027s say that the payload of req-ID-1 changed. So..\n1. `quota.ApplyOps(req-ID-1, updated_payload)` will be deduped and return this error. It means that the cached one won\u0027t be updated based on the updated payload.\n2. The application concludes that it\u0027s legit. So, it wants to apply the newly updated payload. However, using a new request ID will be necessary.\n\nIn CV\u0027s particular case, the requestID is based on the Run ID. To apply the updated payload, it can add a prefix like \"$run-id/updated-$n\", but it also means that one run may be associated with multiple request IDs, and CV will have to track what the last requestID was for a given Run.\n\nIt may sound like a problem specific to CV and CV would have to find its own solution. However, if server/quota acknowledges that it is a possible normal use case that can happen in a healthy application, it\u0027d be great to provide a way to update the cache.\n\nSo..I think it\u0027d be nice to support a flow like below.\ni.e., supporting an option, like IGNORE_REQ_CACHE to be used in the fallback in case this error happens.\n```\nfunc MyFunc(run *Run) {\n    reqID :\u003d fmt.Sprintf(\"%s/debit\", run.ID)\n    options :\u003d ...\n    quotaOp :\u003d []*quotapb.Op{\n    {\n        AccountId:  ...,\n        PolicyId:   ...,\n        ...,\n        Options:    uint32(options),\n    },\n\t\t\n    switch err :\u003d quota.ApplyOps(ctx, reqID, ttl, quotaOp); {\n    case err \u003d\u003d ErrApplyOpsFingerprintMismatch:\n        logging.Infof(ctx, \"payload changed? add some debugging info\")\n        opts +\u003d quotapb.IGNORE_REQ_CACHE\n        err :\u003d quota.ApplyOps(reqID, policyID, payload, opts)\n        if err !\u003d nil {\n            ....\n        }\n    ...\n}\n```",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 37
+      },
+      "revId": "62c1edc31dcb56d0df97d18d6e1e2cb6cd8a4da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
