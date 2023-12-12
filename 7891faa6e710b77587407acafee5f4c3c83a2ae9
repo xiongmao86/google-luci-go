@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fdc4059_313c9848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1582526
+      },
+      "writtenOn": "2023-12-12T17:28:20Z",
+      "side": 1,
+      "message": "I took another run at this. Some comments I left open as I don\u0027t think they\u0027re clearly open/shut, and may require input from Adam. PTAL.",
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31753877_75c8709b",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-12-08T01:08:47Z",
       "side": 1,
       "message": "s/Fuchsia/LUCI/\n\nI think this should be `LUCI SLSA BuildType v1 spec` (emphasis on `BuildType`).\n\nWe are only \"customizing\" the buildType part, everything else should be compliant with upstream SLSA spec.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd71279a_7fb0a679",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1582526
+      },
+      "writtenOn": "2023-12-12T17:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31753877_75c8709b",
       "range": {
         "startLine": 1,
         "startChar": 2,
@@ -43,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e3b5078_83fddd13",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1582526
+      },
+      "writtenOn": "2023-12-12T17:28:20Z",
+      "side": 1,
+      "message": "I did link to upstream for the static values, but I would like the doc to be self-documenting where possible. I\u0027d prefer it if we can have a doc that defines the schema and let\u0027s other people know why code/attestations look the way they do, without having to go upstream and now have to pick through the SLSA spec. It took me ages to figure out the spec, I\u0027d like to avoid forcing that on others if I can 😊",
+      "parentUuid": "f1d91e44_2e2db3cc",
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8290b48c_db51e2dc",
         "filename": "provenance/slsa/buildConfig/v1/README.md",
         "patchSetId": 1
@@ -54,6 +113,30 @@
       "writtenOn": "2023-12-07T21:02:31Z",
       "side": 1,
       "message": "Maybe helpful to provide an example with branch or tag name? e.g.:\n\ngit+https://fuchsia.googlesource.com/infra/recipes@ref/heads/main",
+      "range": {
+        "startLine": 35,
+        "startChar": 122,
+        "endLine": 35,
+        "endChar": 213
+      },
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e5a275_7714ea14",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1582526
+      },
+      "writtenOn": "2023-12-12T17:28:20Z",
+      "side": 1,
+      "message": "My guess is that is valid to spec but not to spirit: the commit at the branch/head can change what it points to, such that it won\u0027t necessarily be the same commit that the build occurred against. My preference is this stay as is.",
+      "parentUuid": "8290b48c_db51e2dc",
       "range": {
         "startLine": 35,
         "startChar": 122,
@@ -104,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36bdd98a_2c580950",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1582526
+      },
+      "writtenOn": "2023-12-12T17:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea2fdbe7_3ac428f8",
+      "range": {
+        "startLine": 36,
+        "startChar": 54,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f68f7e6_d117caf1",
@@ -117,6 +224,24 @@
       "writtenOn": "2023-12-08T01:08:47Z",
       "side": 1,
       "message": "I don\u0027t think the `runDetails` field is covered by the `buildType`.  With that said AFAIU we also don\u0027t need to extend `runDetails` in any way, since it already has a `builder.id` field.",
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa46f861_42b90dd6",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1582526
+      },
+      "writtenOn": "2023-12-12T17:28:20Z",
+      "side": 1,
+      "message": "Yeah, I whiffed this, it should have been `builder.id`, not an implied extension. My read of the spec is we need this to be defined: https://slsa.dev/spec/v1.0/provenance#rundetails\n\n`REQUIRED for SLSA Build L1: builder`\n\nchanged to `builder.id`.",
+      "parentUuid": "4f68f7e6_d117caf1",
       "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
