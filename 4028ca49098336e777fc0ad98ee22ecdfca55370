@@ -22,6 +22,30 @@
       },
       "revId": "4028ca49098336e777fc0ad98ee22ecdfca55370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731a4c92_663b9aca",
+        "filename": "buildbucket/appengine/internal/clients/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-12T15:53:42Z",
+      "side": 1,
+      "message": "+1\n\nI think that creating a new `TaskBackendLiteClient` interface (that only implements RunTask) would suffice. Maybe refactor `NewBackendClient` to return an interface.",
+      "parentUuid": "44d90376_3301b338",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "4028ca49098336e777fc0ad98ee22ecdfca55370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
