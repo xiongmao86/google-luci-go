@@ -16,6 +16,24 @@
       "message": "This seems ok, I am just wondering a couple of things:\n\n1) I guess \"out\" (and any other variables, or just this one?) are a special case and cannot for example be imported from the host environment? Should this be documented anywhere?\n\n2) Especially if there are other such variables, would it make sense to use a prefix like \"_CIPKG_OUT\" to reduce the chances of an unintended collision?",
       "revId": "0fcbe208bd35e0d75b25fcd9bee7b1dc223911bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11f0558_65886e3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-12-12T05:45:47Z",
+      "side": 1,
+      "message": "1) Only $out is a special case because it has to be calculated after we have a derivation. Also we rarely import env from host (cipd is one) because by default it will almost certainly make derivation cache useless unless we override the default hash generation. So this probably won\u0027t be a wide spreaded issue. The behaviour itself is documented in derivation\u0027s definition.\n\n2) If the collision keeps happenning maybe that\u0027s the way to go. For now I think using $out is ok. Considering e.g. any environment used in 3pp install.sh, user won\u0027t access $out and shadowing it in the install script won\u0027t affect the derivation\u0027s behaviour outside.",
+      "parentUuid": "6d927257_630c83b9",
+      "revId": "0fcbe208bd35e0d75b25fcd9bee7b1dc223911bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
