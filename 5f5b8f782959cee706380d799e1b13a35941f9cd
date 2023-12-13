@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea1027b_695e5328",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-13T21:56:51Z",
+      "side": 1,
+      "message": "add \")\" at end here",
+      "range": {
+        "startLine": 582,
+        "startChar": 85,
+        "endLine": 582,
+        "endChar": 86
+      },
+      "revId": "5f5b8f782959cee706380d799e1b13a35941f9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
