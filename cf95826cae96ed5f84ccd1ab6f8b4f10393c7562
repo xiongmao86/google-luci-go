@@ -16,6 +16,29 @@
       "message": "This won\u0027t work in the dev environment as there is no chromeos project scoped service account there. Are we planning to support GCS artifacts in dev or only in production?",
       "revId": "cf95826cae96ed5f84ccd1ab6f8b4f10393c7562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "723b9d69_99b485e0",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-13T18:19:44Z",
+      "side": 1,
+      "message": "I don\u0027t think this would work for signing as is. I\u0027m sorry I didn\u0027t realize it sooner.\n\nhttps://pkg.go.dev/cloud.google.com/go/storage#hdr-Credential_requirements_for_signing mentions \"Detecting GoogleAccessID may not be possible if you are authenticated using a token source or using option.WithHTTPClient.\"\n\nFor this we\u0027ll need to know the name of the project-scoped account. I\u0027m not sure if it is available via any existing API, but it can be added.\n\nIt also mentions requirement of iam.serviceAccounts.signBlob permissions (in this case, the project scoped account will need to have it for itself, so it can sign things as self). This will require adding lots of YAML copy-pasta to Latchkey configuration for luci-project-accounts cloud project.",
+      "range": {
+        "startLine": 115,
+        "startChar": 19,
+        "endLine": 115,
+        "endChar": 92
+      },
+      "revId": "cf95826cae96ed5f84ccd1ab6f8b4f10393c7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
