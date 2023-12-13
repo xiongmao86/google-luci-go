@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "60d06abb9ccf8606b03dba02444c0210666ac48e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81366a12_d7f54264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-13T20:44:33Z",
+      "side": 1,
+      "message": "was cipd_client version not being c",
+      "revId": "60d06abb9ccf8606b03dba02444c0210666ac48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd62f8a9_553cdcc0",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-13T20:44:33Z",
+      "side": 1,
+      "message": "so we ended up needing to sha to match the regex?\n\nI wonder what hashing algo cipd_client versions use then?",
+      "range": {
+        "startLine": 1294,
+        "startChar": 39,
+        "endLine": 1294,
+        "endChar": 52
+      },
+      "revId": "60d06abb9ccf8606b03dba02444c0210666ac48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
