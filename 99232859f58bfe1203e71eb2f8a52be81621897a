@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e85ef3_d1a50e89",
+        "filename": "scheduler/appengine/engine/policy/newest_first.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-13T21:47:40Z",
+      "side": 1,
+      "message": "`pending_timeout`",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 45
+      },
+      "revId": "99232859f58bfe1203e71eb2f8a52be81621897a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1133fac8_7c77428b",
+        "filename": "scheduler/appengine/engine/policy/newest_first.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-13T21:47:40Z",
+      "side": 1,
+      "message": "I think we need to do discarding here as well. If builds are running relatively long, it is possible a lot of triggers will accumulate before we try to discard any.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "99232859f58bfe1203e71eb2f8a52be81621897a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0fbdd4_16ae8a38",
+        "filename": "scheduler/appengine/engine/policy/newest_first.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-13T21:47:40Z",
+      "side": 1,
+      "message": "😮",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "99232859f58bfe1203e71eb2f8a52be81621897a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f6bbfe_c1438204",
+        "filename": "scheduler/appengine/engine/policy/newest_first.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-13T21:47:40Z",
+      "side": 1,
+      "message": "I wonder if https://pkg.go.dev/sort#Search will make this code shorter/clearer.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "99232859f58bfe1203e71eb2f8a52be81621897a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483781df_78d571c6",
+        "filename": "scheduler/appengine/engine/policy/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-13T21:47:40Z",
+      "side": 1,
+      "message": "need to check it is unset if `p.Kind !\u003d messages.TriggeringPolicy_NEWEST_FIRST` since setting it doesn\u0027t do anything",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "99232859f58bfe1203e71eb2f8a52be81621897a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
