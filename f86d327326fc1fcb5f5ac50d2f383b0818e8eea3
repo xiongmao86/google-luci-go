@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a5731c_7bc496fb",
+        "filename": "analysis/rpc/test_variant.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-13T03:32:33Z",
+      "side": 1,
+      "message": "I thought nil variant was `{def: {}}`?\nDo we have a standard around this?",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 15
+      },
+      "revId": "f86d327326fc1fcb5f5ac50d2f383b0818e8eea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
