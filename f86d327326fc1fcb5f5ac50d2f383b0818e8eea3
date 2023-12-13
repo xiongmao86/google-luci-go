@@ -22,6 +22,30 @@
       },
       "revId": "f86d327326fc1fcb5f5ac50d2f383b0818e8eea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0d4bc0_c9edb403",
+        "filename": "analysis/rpc/test_variant.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-13T03:46:41Z",
+      "side": 1,
+      "message": "In ResultDB, deserialisation logic defaults to \"nil\" variant when reading variant from Spanner and there is an empty list of key-value pairs:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/pbutil/variant.go;l\u003d78?q\u003dVariantFromStrings\u0026type\u003dcs\n\nSimilarly, in tests, I see we pass \u0027nil\u0027.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/pbutil/test_result_test.go;l\u003d143?q\u003d%22.Variant%20%3D%20nil%22\n\nThe other construction ({def: {}}) does also seem to work.",
+      "parentUuid": "89a5731c_7bc496fb",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 15
+      },
+      "revId": "f86d327326fc1fcb5f5ac50d2f383b0818e8eea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
