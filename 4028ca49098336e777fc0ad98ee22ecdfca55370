@@ -111,6 +111,30 @@
       },
       "revId": "4028ca49098336e777fc0ad98ee22ecdfca55370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ac5dde_bc10f239",
+        "filename": "buildbucket/appengine/internal/clients/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-13T20:39:24Z",
+      "side": 1,
+      "message": "Changed back to the original one.  But I think both should be fine. I was using TaskCreator to make \"class hierarchy\" more obvious.",
+      "parentUuid": "0b4cc2cd_d4460a79",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "4028ca49098336e777fc0ad98ee22ecdfca55370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
