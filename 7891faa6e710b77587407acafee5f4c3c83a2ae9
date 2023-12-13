@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30c0579_229c5dc2",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-12-13T02:29:00Z",
+      "side": 1,
+      "message": "that\u0027s fine, I don\u0027t feel strongly.  If I have to be the one to update this with upstream additions in the future though, forgive me because I will change it back to \"link only\" since I can\u0027t be bothered to manually sync the schemas.",
+      "parentUuid": "4e3b5078_83fddd13",
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8290b48c_db51e2dc",
