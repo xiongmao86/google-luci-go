@@ -22,6 +22,30 @@
       },
       "revId": "bc6930674f9bac3216512e18e82575d2fb3b4705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f60e199_51887d61",
+        "filename": "swarming/server/cfg/bots.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-13T19:32:00Z",
+      "side": 1,
+      "message": "Oops, added. PTAL.",
+      "parentUuid": "26668fef_20eeb6cf",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "bc6930674f9bac3216512e18e82575d2fb3b4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
