@@ -157,11 +157,20 @@ func createVM(c context.Context, payload proto.Message) error {
 	case task.GetConfig() == "":
 		return errors.Reason("config is required").Err()
 	}
+
+	// VMs paired with DUTs cannot rely on index for hostname uniqueness.
+	var hostname string
+	if task.DUT != "" {
+		hostname = task.Id
+	} else {
+		hostname = fmt.Sprintf("%s-%d-%s", task.Prefix, task.Index, getSuffix(c))
+	}
 	vm := &model.VM{
 		ID:         task.Id,
 		Config:     task.Config,
 		Configured: clock.Now(c).Unix(),
-		Hostname:   fmt.Sprintf("%s-%d-%s", task.Prefix, task.Index, getSuffix(c)),
+		DUT:        task.DUT,
+		Hostname:   hostname,
 		Index:      task.Index,
 		Lifetime:   task.Lifetime,
 		Prefix:     task.Prefix,
@@ -174,6 +183,9 @@ func createVM(c context.Context, payload proto.Message) error {
 		// TODO(crbug/942301): Auto-select zone if zone is unspecified.
 		vm.Attributes.SetZone(vm.Attributes.GetZone())
 		vm.IndexAttributes()
+		if task.DUT != "" {
+			vm.Attributes.AppendMetadata("DUT", task.DUT)
+		}
 	}
 	// createVM is called repeatedly, so do a fast check outside the transaction.
 	// In most cases, this will skip the more expensive transactional check.
