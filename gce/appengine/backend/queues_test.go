@@ -241,6 +241,56 @@ func TestQueues(t *testing.T) {
 						Zone:        "zone",
 					})
 				})
+
+				Convey("with DUT", func() {
+					c = mathrand.Set(c, rand.New(rand.NewSource(1)))
+					err := createVM(c, &tasks.CreateVM{
+						Id: "prefix-1702397513335-fpl",
+						Attributes: &config.VM{
+							Disk: []*config.Disk{
+								{
+									Image: "image",
+								},
+							},
+						},
+
+						Index:  2,
+						Config: "config",
+						DUT:    "dut1",
+						Prefix: "prefix",
+					})
+					So(err, ShouldBeNil)
+					v := &model.VM{
+						ID: "prefix-1702397513335-fpl",
+					}
+					So(datastore.Get(c, v), ShouldBeNil)
+					So(cmp.Diff(v, &model.VM{
+						ID: "prefix-1702397513335-fpl",
+						Attributes: config.VM{
+							Disk: []*config.Disk{
+								{
+									Image: "image",
+								},
+							},
+							Metadata: []*config.Metadata{
+								{
+									Metadata: &config.Metadata_FromText{
+										FromText: "DUT:dut1",
+									},
+								},
+							},
+						},
+						AttributesIndexed: []string{
+							"disk.image:image",
+						},
+						Config:     "config",
+						DUT:        "dut1",
+						Configured: testclock.TestTimeUTC.Unix(),
+						Hostname:   "prefix-1702397513335-fpl",
+						Index:      2,
+						Prefix:     "prefix",
+					}, cmpopts.IgnoreUnexported(*v), protocmp.Transform()), ShouldBeEmpty)
+				})
 			})
 		})
 
