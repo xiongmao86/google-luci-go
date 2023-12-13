@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "411b5e25_4807d6b2",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-13T18:03:42Z",
+      "side": 1,
+      "message": "I agreed. I\u0027ve updated the documentation to make it more readable. PTAL",
+      "parentUuid": "1f665e84_25f79a7c",
+      "range": {
+        "startLine": 152,
+        "startChar": 66,
+        "endLine": 152,
+        "endChar": 76
+      },
+      "revId": "bd205db394c559eedee819d8462de00abed647cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edab8ebf_f24d161d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-22T04:17:53Z",
       "side": 1,
       "message": "Pedantic: Given the new enum name, this should be TRYJOB_STATUS_UNSPECIFIED.\nhttps://google.aip.dev/126",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "bd205db394c559eedee819d8462de00abed647cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c758c3_4fcd0f64",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-13T18:03:42Z",
+      "side": 1,
+      "message": "good point. Done!",
+      "parentUuid": "edab8ebf_f24d161d",
       "range": {
         "startLine": 115,
         "startChar": 2,

@@ -158,6 +158,24 @@
       "parentUuid": "821f9d6b_2bf917b6",
       "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f095550_04d7ac80",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-13T18:03:42Z",
+      "side": 1,
+      "message": "Yes exactly. Sorry for the late follow up, I just got time to work on this change.",
+      "parentUuid": "bb2f908c_5104af47",
+      "revId": "527fdd5365394ecc5c64a6f6b479624a74def2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

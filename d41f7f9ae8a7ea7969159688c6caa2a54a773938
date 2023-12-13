@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0163ca6f_5bcc8f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-13T18:03:42Z",
+      "side": 1,
+      "message": "Noticeable diff in patchset 5:\n  1. removed TIMEOUT status, it\u0027s considered as FAILED. If the caller needs more granular status, they can query buildbucket.\n  2. fixed the proto used for config, it\u0027s `cv.config.Verifiers.Tryjob.Builder` instead of `cv.config.Verifiers.Tryjob`",
+      "revId": "d41f7f9ae8a7ea7969159688c6caa2a54a773938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
