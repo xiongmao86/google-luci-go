@@ -16,6 +16,7 @@ package resultdb
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -198,6 +199,24 @@ func TestQueryArtifacts(t *testing.T) {
 			actual, _ := mustFetch(req)
 			So(actual, ShouldHaveLength, 1)
 			So(actual[0].FetchUrl, ShouldStartWith, "https://storage.googleapis.com/bucket1/file1.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential")
+		})
+		Convey(`Fetch URL with GcsURI with artifacts in different projects`, func() {
+			testutil.MustApply(ctx,
+				insert.Artifact("inv1", "", "a", map[string]any{"GcsURI": "gs://bucket1/file1.txt"}),
+				insert.Inclusion("inv1", "inv3"),
+				insert.Artifact("inv3", "", "a", map[string]any{"GcsURI": "gs://bucket2/file2.txt"}),
+			)
+
+			actual, _ := mustFetch(req)
+			So(actual, ShouldHaveLength, 2)
+			// order is non-deterministic
+			if strings.HasPrefix(actual[0].FetchUrl, "https://storage.googleapis.com/bucket1") {
+				So(actual[0].FetchUrl, ShouldStartWith, "https://storage.googleapis.com/bucket1/file1.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential")
+				So(actual[1].FetchUrl, ShouldStartWith, "https://storage.googleapis.com/bucket2/file2.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential")
+			} else {
+				So(actual[0].FetchUrl, ShouldStartWith, "https://storage.googleapis.com/bucket2/file2.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential")
+				So(actual[1].FetchUrl, ShouldStartWith, "https://storage.googleapis.com/bucket1/file1.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential")
+			}
 		})
 	})
 }

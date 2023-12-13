@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/span"
 )
 
@@ -83,15 +84,34 @@ func (s *resultDBServer) QueryArtifacts(ctx context.Context, in *pb.QueryArtifac
 		return nil, err
 	}
 
-	realms := make([]string, 0, len(invs))
-	for id := range invs {
-		ri, ok := reachableInvs.Invocations[id]
-		if ok {
-			realms = append(realms, ri.Realm)
+	// For GCS referenced artifacts, we need to access GCS with the project scoped account.
+	// However, artifacts from invocations in different projects may be present.
+	// Create separate lists of artifacts to process on a per-project basis.
+	// Also caches the invocation -> project lookup to reduce Spanner calls to 1 per invocation.
+	projectArtifacts := map[string][]*pb.Artifact{}
+	invocationProjectsCache := map[string]string{}
+	for _, art := range arts {
+		inv, _, _, _ := artifacts.MustParseName(art.Name)
+		project, ok := invocationProjectsCache[inv.Name()]
+		if !ok {
+			realm, err := invocations.ReadRealm(ctx, inv)
+			if err != nil {
+				return nil, err
+			}
+			project, _ = realms.Split(realm)
+			invocationProjectsCache[inv.Name()] = project
 		}
+		as, ok := projectArtifacts[project]
+		if !ok {
+			as = []*pb.Artifact{}
+		}
+		projectArtifacts[project] = append(as, art)
 	}
-	if err := s.populateFetchURLs(ctx, realms, arts...); err != nil {
-		return nil, err
+
+	for project, artifacts := range projectArtifacts {
+		if err := s.populateFetchURLs(ctx, project, artifacts...); err != nil {
+			return nil, err
+		}
 	}
 
 	return &pb.QueryArtifactsResponse{

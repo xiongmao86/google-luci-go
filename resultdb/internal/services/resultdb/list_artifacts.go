@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/span"
 )
 
@@ -93,7 +94,9 @@ func (s *resultDBServer) ListArtifacts(ctx context.Context, in *pb.ListArtifacts
 	if err != nil {
 		return nil, err
 	}
-	if err := s.populateFetchURLs(ctx, []string{realm}, arts...); err != nil {
+	project, _ := realms.Split(realm)
+
+	if err := s.populateFetchURLs(ctx, project, arts...); err != nil {
 		return nil, err
 	}
 

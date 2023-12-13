@@ -16,9 +16,11 @@ package resultdb
 
 import (
 	"context"
+	"net/http"
 	"time"
 
 	"cloud.google.com/go/storage"
+	"google.golang.org/api/option"
 	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/common/clock"
@@ -31,6 +33,8 @@ import (
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/span"
 )
 
@@ -74,8 +78,9 @@ func (s *resultDBServer) GetArtifact(ctx context.Context, in *pb.GetArtifactRequ
 	if err != nil {
 		return nil, err
 	}
+	project, _ := realms.Split(realm)
 
-	if err := s.populateFetchURLs(ctx, []string{realm}, art); err != nil {
+	if err := s.populateFetchURLs(ctx, project, art); err != nil {
 		return nil, err
 	}
 
@@ -83,10 +88,10 @@ func (s *resultDBServer) GetArtifact(ctx context.Context, in *pb.GetArtifactRequ
 }
 
 // populateFetchURLs populates FetchUrl and FetchUrlExpiration fields
-// of the artifacts. Uses queriedRealms for GCS Artifacts ACL checking.
+// of the artifacts. Uses luciProject for GCS Artifacts ACL checking.
 //
 // Must be called from within some gRPC request handler.
-func (s *resultDBServer) populateFetchURLs(ctx context.Context, queriedRealms []string, artifacts ...*pb.Artifact) error {
+func (s *resultDBServer) populateFetchURLs(ctx context.Context, luciProjectID string, artifacts ...*pb.Artifact) error {
 	// Extract Host header (may be empty) from the request to use it as a basis
 	// for generating artifact URLs.
 	requestHost := ""
@@ -102,7 +107,12 @@ func (s *resultDBServer) populateFetchURLs(ctx context.Context, queriedRealms []
 	for _, a := range artifacts {
 		if a.GcsUri != "" {
 			if gsClient == nil {
-				client, err := storage.NewClient(ctx)
+				t, err := auth.GetRPCTransport(ctx,
+					auth.AsProject,
+					auth.WithProject(luciProjectID),
+					auth.WithScopes(auth.CloudOAuthScopes...),
+				)
+				client, err := storage.NewClient(ctx, option.WithHTTPClient(&http.Client{Transport: t}))
 				if err != nil {
 					return err
 				}
