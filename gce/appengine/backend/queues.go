@@ -280,11 +280,79 @@ func expandConfig(c context.Context, payload proto.Message) error {
 	if err != nil {
 		return err
 	}
+
+	var t []*tq.Task
+	// DUTs take priority.
+	if l := cfg.Config.GetDuts(); len(l) > 0 {
+		t, err = getTasksDUTs(c, vms, cfg, now)
+	} else {
+		t, err = getTasksAmount(c, vms, cfg, now)
+	}
+	if err != nil {
+		return err
+	}
+
+	logging.Debugf(c, "for config %s, creating %d VMs", cfg.Config.Prefix, len(t))
+	if err := getDispatcher(c).AddTask(c, t...); err != nil {
+		return errors.Annotate(err, "failed to schedule tasks").Err()
+	}
+	return nil
+}
+
+// getUniqueID returns a unique ID based on Unix time in milliseconds.
+func getUniqueID(c context.Context, prefix string) string {
+	ms := clock.Now(c).UnixMilli()
+	return fmt.Sprintf("%s-%d-%s", prefix, ms, getSuffix(c))
+}
+
+// getTasksDUTs returns a slice of CreateVM tasks based on config.Duts.
+func getTasksDUTs(c context.Context, vms []*model.VM, cfg *model.Config, now time.Time) ([]*tq.Task, error) {
+	logging.Debugf(c, "CloudBots flow entered for config %s", cfg.Config.Prefix)
+	if len(cfg.Config.Duts) == 0 {
+		return nil, errors.Reason("config.DUTs cannot be empty").Err()
+	}
+	existingVMs := stringset.New(len(vms))
+	for _, vm := range vms {
+		existingVMs.Add(vm.DUT)
+	}
+	var t []*tq.Task
+	var i int32 = 0
+	for dut := range cfg.Config.Duts {
+		if existingVMs.Has(dut) {
+			continue
+		}
+		t = append(t, &tq.Task{
+			Payload: &tasks.CreateVM{
+				Id:         getUniqueID(c, cfg.Config.Prefix),
+				Attributes: cfg.Config.Attributes,
+				Config:     cfg.ID,
+				Created: &timestamppb.Timestamp{
+					Seconds: now.Unix(),
+				},
+				DUT:      dut,
+				Lifetime: randomizeLifetime(cfg.Config.Lifetime.GetSeconds()),
+				Prefix:   cfg.Config.Prefix,
+				Revision: cfg.Config.Revision,
+				Swarming: cfg.Config.Swarming,
+				Timeout:  cfg.Config.Timeout.GetSeconds(),
+			},
+		})
+		i++
+	}
+	return t, nil
+}
+
+// getTasksAmount returns a slice of CreateVM tasks based on config.CurrentAmount.
+func getTasksAmount(c context.Context, vms []*model.VM, cfg *model.Config, now time.Time) ([]*tq.Task, error) {
+	logging.Debugf(c, "default flow entered for config %s", cfg.Config.Prefix)
+	if len(cfg.Config.Duts) > 0 {
+		return nil, errors.Reason("config.Duts should be empty").Err()
+	}
 	existingVMs := stringset.New(len(vms))
 	for _, vm := range vms {
 		existingVMs.Add(vm.ID)
 	}
-	t := make([]*tq.Task, 0)
+	var t []*tq.Task
 	for i := int32(0); i < cfg.Config.CurrentAmount; i++ {
 		id := fmt.Sprintf("%s-%d", cfg.Config.Prefix, i)
 		if !existingVMs.Has(id) {
@@ -292,7 +360,7 @@ func expandConfig(c context.Context, payload proto.Message) error {
 				Payload: &tasks.CreateVM{
 					Id:         id,
 					Attributes: cfg.Config.Attributes,
-					Config:     task.Id,
+					Config:     cfg.ID,
 					Created: &timestamppb.Timestamp{
 						Seconds: now.Unix(),
 					},
@@ -306,11 +374,7 @@ func expandConfig(c context.Context, payload proto.Message) error {
 			})
 		}
 	}
-	logging.Debugf(c, "for config %s, creating %d VMs", cfg.Config.Prefix, len(t))
-	if err := getDispatcher(c).AddTask(c, t...); err != nil {
-		return errors.Annotate(err, "failed to schedule tasks").Err()
-	}
-	return nil
+	return t, nil
 }
 
 // randomizeLifetime randomizes the specified lifetime within an interval.
