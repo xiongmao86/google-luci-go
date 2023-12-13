@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d546b5f_0d3594f3",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-13T18:20:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e3c326c_c6ee8afa",
+      "range": {
+        "startLine": 1187,
+        "startChar": 53,
+        "endLine": 1187,
+        "endChar": 104
+      },
+      "revId": "947453c824612c592970ba5e06fa87a8b2e8cf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e89582_74523182",
@@ -66,6 +90,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6a2eee00_7fa6ccd0",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-13T18:20:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e89582_74523182",
+      "range": {
+        "startLine": 1219,
+        "startChar": 2,
+        "endLine": 1219,
+        "endChar": 29
+      },
+      "revId": "947453c824612c592970ba5e06fa87a8b2e8cf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ab76471c_eb8c6cc2",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2023-12-11T21:21:16Z",
       "side": 1,
       "message": "nit: Similar to your `if len(build.Infra.Buildbucket.Agent.Input.Data) \u003e 0` checks added, should we do a check on `len(globalCfg.GetSwarming().GetUserPackages())` and `len(globalCfg.GetSwarming().GetBbagentUtilityPackages())` so that this function can exit early if neither are set?\n\nIt would help in avoidig empty protos being set.\n\n(this can also be a later refactor/optimization)",
+      "range": {
+        "startLine": 1266,
+        "startChar": 5,
+        "endLine": 1266,
+        "endChar": 27
+      },
+      "revId": "947453c824612c592970ba5e06fa87a8b2e8cf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7feb0798_3429a467",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-13T18:20:41Z",
+      "side": 1,
+      "message": "I think so far since we get the cipd packages from global setting, it\u0027s fine to not add the check.\n\nIn the future if we support per builder/per request setting of the cipd packages, we can then add the check",
+      "parentUuid": "ab76471c_eb8c6cc2",
       "range": {
         "startLine": 1266,
         "startChar": 5,
