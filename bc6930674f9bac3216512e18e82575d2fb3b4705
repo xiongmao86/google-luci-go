@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26668fef_20eeb6cf",
+        "filename": "swarming/server/cfg/bots.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-13T16:15:33Z",
+      "side": 1,
+      "message": "I\u0027m assuming this package still needs to be added to this CL, will take another look then.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "bc6930674f9bac3216512e18e82575d2fb3b4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
