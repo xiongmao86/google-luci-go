@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54c7a886_b5dc1fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-13T15:47:14Z",
+      "side": 1,
+      "message": "As a general comment, why put this in the BB folder then if it\u0027s going to spin up an entirely new appenigne service per the `service-taskbackendlite.yaml`.",
+      "revId": "d549cefd20d6fb05ec8ec91e6543b6a165403d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "647be584_b22fc604",
         "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
         "patchSetId": 3
@@ -36,6 +53,53 @@
         "startChar": 9,
         "endLine": 35,
         "endChar": 24
+      },
+      "revId": "d549cefd20d6fb05ec8ec91e6543b6a165403d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59087eea_59a4c5b3",
+        "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-13T15:47:14Z",
+      "side": 1,
+      "message": "I don\u0027t think that is 100% necessary here (at least the postlude). \n\nThe postlude would add some BQ logging, which I\u0027m not sure if it will mix with the buildbucket stuff? (also I\u0027m not even sure if anyone uses those BQ logs?)",
+      "parentUuid": "647be584_b22fc604",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "d549cefd20d6fb05ec8ec91e6543b6a165403d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99221a1_084441da",
+        "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-13T15:47:14Z",
+      "side": 1,
+      "message": "nit: You can just use `UnimplementedTaskBackendLiteServer` https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/backend.pb.go;l\u003d1796\n\nand not write this function until time to implement. But this also works.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 1
       },
       "revId": "d549cefd20d6fb05ec8ec91e6543b6a165403d43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
