@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43bea0e2_c40b6d6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-13T21:01:55Z",
+      "side": 1,
+      "message": "yeah sorry haha",
+      "parentUuid": "d37adf30_c2545c05",
+      "revId": "60d06abb9ccf8606b03dba02444c0210666ac48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd62f8a9_553cdcc0",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "The cipd_client version we use is normally in the format of \"git_revision:\u003crevision_sha\u003e\". So basically the \"git_revision:\" part makes the check fail.",
       "parentUuid": "cd62f8a9_553cdcc0",
+      "range": {
+        "startLine": 1294,
+        "startChar": 39,
+        "endLine": 1294,
+        "endChar": 52
+      },
+      "revId": "60d06abb9ccf8606b03dba02444c0210666ac48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30160587_eae84c81",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-13T21:01:55Z",
+      "side": 1,
+      "message": "ahh I see! ok lgtm. Maybe update the proto comment here? from https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5107608/comment/9e3aacaf_816b91fc/",
+      "parentUuid": "6931a1c4_421b65cf",
       "range": {
         "startLine": 1294,
         "startChar": 39,
