@@ -110,7 +110,12 @@ func drainVM(c context.Context, vm *model.VM) error {
 	case err != nil:
 		return errors.Annotate(err, "failed to fetch config").Err()
 	}
-	if cfg.Config.GetCurrentAmount() > vm.Index {
+	// DUT is still present in config.
+	duts := cfg.Config.GetDuts()
+	if _, ok := duts[vm.DUT]; ok {
+		return nil
+	}
+	if len(duts) == 0 && cfg.Config.GetCurrentAmount() > vm.Index {
 		return nil
 	}
 	logging.Debugf(c, "config %q only specifies %d VMs", cfg.ID, cfg.Config.GetCurrentAmount())
