@@ -87,6 +87,30 @@
       },
       "revId": "4028ca49098336e777fc0ad98ee22ecdfca55370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4cc2cd_d4460a79",
+        "filename": "buildbucket/appengine/internal/clients/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-13T02:23:27Z",
+      "side": 1,
+      "message": "\u003e \u003eIs this needed?\n\u003e \n\u003e It\u0027s interface embedding. I can keep the original `RunTask` in that interface. But It\u0027s better to show an inheritance relationship. So I put TaskCreator there.\n\nFrom the usage in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5114023/1/buildbucket/appengine/tasks/backend.go#335, you directly initialize a TaskCreator and use that. So It seems that you don\u0027t really need to include TaskCreator in the TaskBackendClient interface.",
+      "parentUuid": "5786a70f_abd154bd",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "4028ca49098336e777fc0ad98ee22ecdfca55370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
