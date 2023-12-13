@@ -27,7 +27,6 @@ import (
 	taskdef "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
 
 	. "github.com/smartystreets/goconvey/convey"
-
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -309,6 +308,55 @@ func TestTasks(t *testing.T) {
 
 			Convey("valid", func() {
 				So(SyncWithBackend(ctx, "backend", "project"), ShouldBeNil)
+				So(sch.Tasks(), ShouldHaveLength, 1)
+			})
+		})
+
+		Convey("CancelBackendTask", func() {
+			Convey("invalid", func() {
+				Convey("empty target", func() {
+					So(CancelBackendTask(ctx, &taskdef.CancelBackendTask{
+						Project: "project",
+						TaskId:  "123",
+					}), ShouldErrLike, "target is required")
+				})
+
+				Convey("empty task_id", func() {
+					So(CancelBackendTask(ctx, &taskdef.CancelBackendTask{
+						Project: "project",
+						Target:  "123",
+					}), ShouldErrLike, "task_id is required")
+				})
+				Convey("invalid project", func() {
+					So(CancelBackendTask(ctx, &taskdef.CancelBackendTask{
+						TaskId: "123",
+						Target: "123",
+					}), ShouldErrLike, "project is required")
+				})
+			})
+
+			Convey("valid", func() {
+				So(CancelBackendTask(ctx, &taskdef.CancelBackendTask{
+					Target:  "abc",
+					TaskId:  "123",
+					Project: "project",
+				}), ShouldBeNil)
+				So(sch.Tasks(), ShouldHaveLength, 1)
+			})
+		})
+
+		Convey("CheckBuildLiveness", func() {
+			Convey("invalid", func() {
+				Convey("build id", func() {
+					So(CheckBuildLiveness(ctx, 0, 0, time.Duration(1)), ShouldErrLike, "build_id is invalid")
+					So(sch.Tasks(), ShouldBeEmpty)
+				})
+			})
+
+			Convey("valid", func() {
+				So(datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+					return CheckBuildLiveness(ctx, 123, 60, time.Duration(1))
+				}, nil), ShouldBeNil)
 				So(sch.Tasks(), ShouldHaveLength, 1)
 			})
 		})
