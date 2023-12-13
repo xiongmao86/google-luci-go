@@ -39,6 +39,30 @@
       },
       "revId": "cf95826cae96ed5f84ccd1ab6f8b4f10393c7562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff4b79a_4d7dca37",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-13T20:20:01Z",
+      "side": 1,
+      "message": "Given this, on top of the uncertainties about signing quota and the fact that it may be required for comparative log analysis next year anyway, we might just change to have ResultDB read the files from GCS and proxy them to the user, similar to the current RBE-CAS setup.\n\nThanks",
+      "parentUuid": "723b9d69_99b485e0",
+      "range": {
+        "startLine": 115,
+        "startChar": 19,
+        "endLine": 115,
+        "endChar": 92
+      },
+      "revId": "cf95826cae96ed5f84ccd1ab6f8b4f10393c7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
