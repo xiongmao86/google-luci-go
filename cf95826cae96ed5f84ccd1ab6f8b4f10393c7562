@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d9315a_fb927306",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-12-13T17:27:09Z",
+      "side": 1,
+      "message": "This won\u0027t work in the dev environment as there is no chromeos project scoped service account there. Are we planning to support GCS artifacts in dev or only in production?",
+      "revId": "cf95826cae96ed5f84ccd1ab6f8b4f10393c7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
