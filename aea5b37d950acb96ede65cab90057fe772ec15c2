@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c6aa13_754499de",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-13T03:41:35Z",
+      "side": 1,
+      "message": "Do we need this check at all?\n\nPersonally I find it a bit surprising that we need to check cfg is in range after knowing it\u0027s 0.\n\nIf we want a special error message when cfg is unset and out of bound, maybe move this to L143 so it\u0027s clear that this is only to return a different error msg?\n\ne.g.\n```\nif cfg \u003c minInclusive || cfg \u003e maxInclusive {\n  if cfg \u003d\u003d 0 {\n    ctx.Errorf(unspecifiedMessage)\n  } else {\n    ctx.Errorf(\"must be in the range [%v, %v]\", minInclusive, maxInclusive)\n  }\n}\n```",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 60
+      },
+      "revId": "aea5b37d950acb96ede65cab90057fe772ec15c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
