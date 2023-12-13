@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9245607e_dee50265",
+        "filename": "buildbucket/appengine/internal/clients/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-13T22:46:13Z",
+      "side": 1,
+      "message": "This interface is named as `TaskBackendClient`. So make it not include `RunTask` sounds weird ( I mean, if it doesn\u0027t implement RunTask, it\u0027s not a complete TaskBackendClient). And there is harm to keep `RunTask` here. But I do add a comment to make it more clear.",
+      "parentUuid": "3cb9b48c_cc07ac29",
+      "revId": "0660154c67fa6ad721f07d7fec54d8567e63672e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c13cc779_6a3b7f3a",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-12-13T22:05:50Z",
       "side": 1,
       "message": "this can also be deleted",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 106
+      },
+      "revId": "0660154c67fa6ad721f07d7fec54d8567e63672e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c528558_bf795b58",
+        "filename": "buildbucket/appengine/internal/clients/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-13T22:46:13Z",
+      "side": 1,
+      "message": "^",
+      "parentUuid": "c13cc779_6a3b7f3a",
       "range": {
         "startLine": 40,
         "startChar": 1,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46256855_46b04974",
+        "filename": "buildbucket/appengine/internal/clients/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-13T22:46:13Z",
+      "side": 1,
+      "message": "^",
+      "parentUuid": "77b876b1_44c40c6a",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "0660154c67fa6ad721f07d7fec54d8567e63672e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71821910_b2a1dc48",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-12-13T22:05:50Z",
       "side": 1,
       "message": "nit: I think the old error message is still fine. TaskCreator does attempt to create a client for a backend service (lite or not). Moreover, TaskCreator is an implementation detail, where as \"connecting to a backend service\" is what actually is being done.",
+      "range": {
+        "startLine": 337,
+        "startChar": 46,
+        "endLine": 337,
+        "endChar": 76
+      },
+      "revId": "0660154c67fa6ad721f07d7fec54d8567e63672e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78bc521a_992a8aae",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-13T22:46:13Z",
+      "side": 1,
+      "message": "make sense",
+      "parentUuid": "71821910_b2a1dc48",
       "range": {
         "startLine": 337,
         "startChar": 46,
