@@ -15,6 +15,7 @@
 package config
 
 import (
+	"fmt"
 	"strings"
 
 	"google.golang.org/protobuf/proto"
@@ -88,4 +89,14 @@ func (v *VM) Validate(c *validation.Context) {
 	if v.GetZone() == "" {
 		c.Errorf("zone is required")
 	}
+}
+
+// AppendMetadata appends a new "key:value:" string to the VM's metadata.
+func (v *VM) AppendMetadata(key string, value string) {
+	m := &Metadata{
+		Metadata: &Metadata_FromText{
+			FromText: fmt.Sprintf("%s:%s", key, value),
+		},
+	}
+	v.Metadata = append(v.Metadata, m)
 }
