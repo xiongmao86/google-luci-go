@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25bf892d_def2bc05",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-14T02:50:04Z",
+      "side": 0,
+      "message": "Ack... it has been running in luci-analysis-dev fine for the last hour and a bit, so I think it is probably just an emulator bug.",
+      "parentUuid": "60c4b577_908fc4bb",
+      "revId": "9db25af3785d86cd0806466ee4ed9b13d5f5cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "475f98b0_fcb5bbdd",
         "filename": "analysis/internal/span/init_db.sql",
         "patchSetId": 2
@@ -49,6 +67,24 @@
       "writtenOn": "2023-12-14T01:57:01Z",
       "side": 0,
       "message": "Just checking... is this intentional?  I guess it is unused?",
+      "revId": "9db25af3785d86cd0806466ee4ed9b13d5f5cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220cbc4d_2372c52e",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-14T02:50:04Z",
+      "side": 0,
+      "message": "Correct.",
+      "parentUuid": "475f98b0_fcb5bbdd",
       "revId": "9db25af3785d86cd0806466ee4ed9b13d5f5cceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
