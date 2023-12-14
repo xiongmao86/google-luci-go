@@ -51,6 +51,29 @@
       "message": "Just checking... is this intentional?  I guess it is unused?",
       "revId": "9db25af3785d86cd0806466ee4ed9b13d5f5cceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77eb6da6_c5d2b30e",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-12-14T02:49:44Z",
+      "side": 0,
+      "message": "while this table may not be useful for test history view anymore, it might be useful for test verdict page, this table joins a lot of data from different sources that can be used by the test verdict page. That said, this can also be queries from the TestResults table.  WDYT @mdraz",
+      "range": {
+        "startLine": 494,
+        "startChar": 13,
+        "endLine": 494,
+        "endChar": 32
+      },
+      "revId": "9db25af3785d86cd0806466ee4ed9b13d5f5cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
