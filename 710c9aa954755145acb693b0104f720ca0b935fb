@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00fce3b_690b2ed5",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afbd4a32_78c419a8",
+      "range": {
+        "startLine": 77,
+        "startChar": 62,
+        "endLine": 77,
+        "endChar": 65
+      },
+      "revId": "710c9aa954755145acb693b0104f720ca0b935fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "255f857b_d5c9e1dd",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-14T19:19:03Z",
       "side": 1,
       "message": "nit: interval",
+      "range": {
+        "startLine": 78,
+        "startChar": 66,
+        "endLine": 78,
+        "endChar": 72
+      },
+      "revId": "710c9aa954755145acb693b0104f720ca0b935fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "310cb7c3_0d40f0fa",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "255f857b_d5c9e1dd",
       "range": {
         "startLine": 78,
         "startChar": 66,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4ef36c_ba8a774d",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ade8bc_a695ec93",
+      "range": {
+        "startLine": 87,
+        "startChar": 70,
+        "endLine": 87,
+        "endChar": 89
+      },
+      "revId": "710c9aa954755145acb693b0104f720ca0b935fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e6b1931_1dc84b3a",
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2541ba4_02bf8b4b",
+        "filename": "swarming/server/bq/testcommon.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Ah thanks! Was not aware of this.",
+      "parentUuid": "0e6b1931_1dc84b3a",
+      "revId": "710c9aa954755145acb693b0104f720ca0b935fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f07350d2_5a67c8c2",
@@ -117,6 +207,30 @@
       "writtenOn": "2023-12-14T19:19:03Z",
       "side": 1,
       "message": "typos",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 44
+      },
+      "revId": "710c9aa954755145acb693b0104f720ca0b935fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4619eefa_c7566ac8",
+        "filename": "swarming/server/bq/writer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f07350d2_5a67c8c2",
       "range": {
         "startLine": 64,
         "startChar": 13,
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e0bf56_5d67c204",
+        "filename": "swarming/server/bq/writer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Done. Agree, does look a lot better.",
+      "parentUuid": "ba388066_7d10aff1",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 2
+      },
+      "revId": "710c9aa954755145acb693b0104f720ca0b935fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "256d59d1_d3efe8f8",
@@ -163,6 +301,30 @@
       "writtenOn": "2023-12-14T19:19:03Z",
       "side": 1,
       "message": "this can potentially OOM or run out of some other resource (I dunno, number of parallel connections), since there\u0027s no limit on how many requests are in-flight.\n\nIt is probably not a big deal here, but generally a better approach would be to dispatch collected batches into a restricted gorouting pool right away in writeProtos (see https://pkg.go.dev/golang.org/x/sync/errgroup). The limit on the goroutine pool would act as a \"semaphore\"\n\n```\ng, gc :\u003d errgroup.WithContext(ctx)\ng.SetLimit(16)\n\nwhile ... {\n  g.Go(func() error {\n    res :\u003d AppendRows(...)\n    ...\n    return res.GetResult(...)\n  })\n}\n\n```",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "revId": "710c9aa954755145acb693b0104f720ca0b935fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17dc0cce_569002c4",
+        "filename": "swarming/server/bq/writer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Done. Will set this limit for actual implementation.",
+      "parentUuid": "256d59d1_d3efe8f8",
       "range": {
         "startLine": 112,
         "startChar": 1,

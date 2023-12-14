@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6613f0ab_a00592fb",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "I will add this in a follow up CL. \n\nWill need a separate cron and likely an indexed `Created` field.",
+      "parentUuid": "0993bb77_9bb3bc08",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "843a2a49_51a230b1",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Just use the hash as the string key directly. It is not worth optimizing/complicating storage of this entity, considering we\u0027ll have like 4 of them per minute. In fact the hash is also an overkill, you can just use the task deduplication key as the entity key. It will make debugging what is going on simpler.",
       "parentUuid": "843a2a49_51a230b1",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff61b8d_c392ba2c",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbea5a40_e2a00b9a",
       "range": {
         "startLine": 84,
         "startChar": 6,
@@ -142,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f257f832_21bf9069",
+        "filename": "swarming/server/bq/writer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caa9ea4f_9159d87a",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "290e9d40_f05e605b",
@@ -165,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53df0194_58b52bd2",
+        "filename": "swarming/server/bq/writer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290e9d40_f05e605b",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 64
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9210b052_0a866dc6",
@@ -178,6 +274,30 @@
       "writtenOn": "2023-12-11T19:00:19Z",
       "side": 1,
       "message": "I assumed a lot of how the underlying `managedwriter.ManagedStream.AppendRows` call works. But IUUC, the `GetResult` method will block until the `AppendRows` result succeeds. This is similar to the `bq` export example code.",
+      "range": {
+        "startLine": 181,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 25
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e7a23c_24277d63",
+        "filename": "swarming/server/bq/writer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-14T21:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9210b052_0a866dc6",
       "range": {
         "startLine": 181,
         "startChar": 9,
