@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e94020_2f5cae59",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-14T17:50:31Z",
+      "side": 1,
+      "message": "move to L24",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc67e746_1271660e",
+        "filename": "cv/internal/rpc/v0/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-14T17:50:31Z",
+      "side": 1,
+      "message": "Using",
+      "range": {
+        "startLine": 39,
+        "startChar": 33,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbff3c8_c27900df",
+        "filename": "cv/internal/rpc/v0/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-14T17:50:31Z",
+      "side": 1,
+      "message": "It\u0027d be handy to find the RunID in this error log, but I don\u0027t see logging.SetField() with the run ID. Maybe, it\u0027d be good to set it in cv/internal/rpc/v0/runs.go:L36.\n\n```\nfunc populateRunResponse(...) ... {\n    ctx \u003d logging.SetField(ctx, \"run\", r.ID)\n}\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 117
+      },
+      "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eeb9143_f4da5ff9",
+        "filename": "cv/internal/rpc/v0/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-14T17:50:31Z",
+      "side": 1,
+      "message": "```\nmessage TryjobInvocation {\n  ...\n  // Must contain at least one element.\n  repeated Attempt attempts \u003d 4;\n}\n```\n\nThe proto describes that the attempts must contain at least one element. However, this function can possibly return an empty slice of attempts.\n\n(1) if L35 was true\n(2) if L70 was true and somehow the loop ended up skipping all executions.\n\nYou may consider adding an extra check in the callsite to ensure that it returns an internal error if `makeTryjobInvocations()` returns an empty slice with nil error.\n(or, update the proto description)",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
