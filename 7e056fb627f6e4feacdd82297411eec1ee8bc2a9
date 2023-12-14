@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f832581b_ffa9b202",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-14T01:24:10Z",
+      "side": 1,
+      "message": "This is not new, I just moved it.",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 23
+      },
+      "revId": "7e056fb627f6e4feacdd82297411eec1ee8bc2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d985ce1_00770e82",
+        "filename": "analysis/internal/testresults/gerritchangelists/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-14T01:24:10Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "7e056fb627f6e4feacdd82297411eec1ee8bc2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
