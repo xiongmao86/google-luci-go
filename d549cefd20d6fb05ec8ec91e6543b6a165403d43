@@ -150,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe707b14_ad48722f",
+        "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-14T00:23:06Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "a2f64e1b_a32f82cf",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "d549cefd20d6fb05ec8ec91e6543b6a165403d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e99221a1_084441da",
         "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
         "patchSetId": 3
