@@ -22,6 +22,30 @@
       },
       "revId": "70a0d3581f992688f1516a5496b9b9bef91bdd2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df41e059_909ff28c",
+        "filename": "gae/filter/txnBuf/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-12-14T23:28:53Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "58bfb221_b36b9195",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "70a0d3581f992688f1516a5496b9b9bef91bdd2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
