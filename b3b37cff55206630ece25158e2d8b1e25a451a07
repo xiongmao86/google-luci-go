@@ -53,6 +53,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d695d2_d68ead32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-12-14T23:00:23Z",
+      "side": 1,
+      "message": "discussed offline but as a reminder to myself for later, we\u0027ll wait for Jan 2.",
+      "parentUuid": "fbd9ffa2_c55bbaf5",
+      "revId": "b3b37cff55206630ece25158e2d8b1e25a451a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df2d9a8_69d1b843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-12-14T23:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a75fbba6_795de551",
+      "revId": "b3b37cff55206630ece25158e2d8b1e25a451a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "558587d9_fca81da4",
@@ -76,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab07fb6_7b200ca0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/scheduler.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-12-14T23:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558587d9_fca81da4",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 70
+      },
+      "revId": "b3b37cff55206630ece25158e2d8b1e25a451a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c359ec04_ff21d754",
@@ -89,6 +149,30 @@
       "writtenOn": "2023-12-14T22:30:56Z",
       "side": 1,
       "message": "Looks to be unused.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "b3b37cff55206630ece25158e2d8b1e25a451a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac9b194_6706afc2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/scheduler.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-12-14T23:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c359ec04_ff21d754",
       "range": {
         "startLine": 19,
         "startChar": 0,
