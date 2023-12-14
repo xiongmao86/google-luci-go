@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0993bb77_9bb3bc08",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-14T19:19:03Z",
+      "side": 1,
+      "message": "We\u0027ll need a way to clean up old ExportState protos.",
+      "parentUuid": "a546ef84_c67727b8",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "843a2a49_51a230b1",
         "filename": "swarming/server/bq/state.go",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbea5a40_e2a00b9a",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-14T19:19:03Z",
+      "side": 1,
+      "message": "Just use the hash as the string key directly. It is not worth optimizing/complicating storage of this entity, considering we\u0027ll have like 4 of them per minute. In fact the hash is also an overkill, you can just use the task deduplication key as the entity key. It will make debugging what is going on simpler.",
+      "parentUuid": "843a2a49_51a230b1",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d51c9ce_d8539cfb",
         "filename": "swarming/server/bq/writer.go",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-11T19:00:19Z",
       "side": 1,
       "message": "A lot of this code is extreme boilerplate for `unit` tests. I\u0027m not sure if there is a more `idiomatic` golang way of doing this.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "01290c34674a7ca225b14b34626a7b01f74538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa9ea4f_9159d87a",
+        "filename": "swarming/server/bq/writer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-14T19:19:03Z",
+      "side": 1,
+      "message": "You don\u0027t need to mock exactly managedwriter interface. It can be a small adapter (as long as implementing it using the real prod API is trivial and won\u0027t need unit tests itself).\n\nIn this case returning *managedwriter.AppendResult is an unnecessary complication. It can just be \n\n```\nappendRows(...) (resultWaiter, error)\n\ntype resultWaiter func(ctx context.Context) error\n```\n\nAnd the production implementation would just do\n\n```\nfunc (...) appendRows(...) (resultWaiter, error) {\n  res, err :\u003d ...\n  return func(ctx context.Context) error {\n    _, err :\u003d res.GetResult(ctx)\n    return err\n  }, nil\n}\n```",
+      "parentUuid": "4d51c9ce_d8539cfb",
       "range": {
         "startLine": 27,
         "startChar": 0,
