@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e189e98e_d7d1da30",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-14T03:01:20Z",
+      "side": 0,
+      "message": "Keeping comment open to remind myself to apply second round of DDL",
+      "parentUuid": "25bf892d_def2bc05",
+      "revId": "9db25af3785d86cd0806466ee4ed9b13d5f5cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "475f98b0_fcb5bbdd",
         "filename": "analysis/internal/span/init_db.sql",
         "patchSetId": 2
@@ -102,6 +120,30 @@
       "writtenOn": "2023-12-14T02:49:44Z",
       "side": 0,
       "message": "while this table may not be useful for test history view anymore, it might be useful for test verdict page, this table joins a lot of data from different sources that can be used by the test verdict page. That said, this can also be queries from the TestResults table.  WDYT @mdraz",
+      "range": {
+        "startLine": 494,
+        "startChar": 13,
+        "endLine": 494,
+        "endChar": 32
+      },
+      "revId": "9db25af3785d86cd0806466ee4ed9b13d5f5cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc49a32f_608168e1",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-14T03:01:20Z",
+      "side": 0,
+      "message": "As I understand it, the verdicts page is going to be serviced by making RPCs to ResultDB for now.\n\nThe only thing I can see that is here that isn\u0027t in ResultDB is the build status and presubmit run outcome. This data can be fetched directly from buildbucket or LUCI CV if needed, or fetched from the test_verdicts table.",
+      "parentUuid": "77eb6da6_c5d2b30e",
       "range": {
         "startLine": 494,
         "startChar": 13,
