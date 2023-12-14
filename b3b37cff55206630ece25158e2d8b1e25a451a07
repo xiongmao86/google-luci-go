@@ -16,6 +16,69 @@
       "message": "I assume this is pending luci-scheduler rolling out?",
       "revId": "b3b37cff55206630ece25158e2d8b1e25a451a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75fbba6_795de551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-14T22:30:56Z",
+      "side": 1,
+      "message": "Please also update version in version.go, see https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/#updating-lucicfg-version",
+      "revId": "b3b37cff55206630ece25158e2d8b1e25a451a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558587d9_fca81da4",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/scheduler.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-14T22:30:56Z",
+      "side": 1,
+      "message": "generator.star is more like a script than a library, it shouldn\u0027t be loaded like that. I\u0027m surprised it didn\u0027t blow up. It would be better just to \"reimplement\" optional_duration_pb here or maybe add `time.as_proto(...)` to https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/time.star",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 70
+      },
+      "revId": "b3b37cff55206630ece25158e2d8b1e25a451a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c359ec04_ff21d754",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/scheduler.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-14T22:30:56Z",
+      "side": 1,
+      "message": "Looks to be unused.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "b3b37cff55206630ece25158e2d8b1e25a451a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
