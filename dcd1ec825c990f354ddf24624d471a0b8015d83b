@@ -204,6 +204,30 @@
       },
       "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389b31f5_8b106428",
+        "filename": "cv/internal/rpc/v0/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-14T18:18:20Z",
+      "side": 1,
+      "message": "ah you are right. resolving",
+      "parentUuid": "10dc757a_8020550b",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
