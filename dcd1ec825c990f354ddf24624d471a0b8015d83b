@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3ce2cc_98d50849",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-14T18:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e94020_2f5cae59",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc67e746_1271660e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-14T17:50:31Z",
       "side": 1,
       "message": "Using",
+      "range": {
+        "startLine": 39,
+        "startChar": 33,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3a7262_e758e4d5",
+        "filename": "cv/internal/rpc/v0/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-14T18:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc67e746_1271660e",
       "range": {
         "startLine": 39,
         "startChar": 33,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ce0e90_7c028be4",
+        "filename": "cv/internal/rpc/v0/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-14T18:11:51Z",
+      "side": 1,
+      "message": "Good point. I thought we already did but you are right. I added this to the top level directly so that it may cover all logic related to a run in the future.",
+      "parentUuid": "0cbff3c8_c27900df",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 117
+      },
+      "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eeb9143_f4da5ff9",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-12-14T17:50:31Z",
       "side": 1,
       "message": "```\nmessage TryjobInvocation {\n  ...\n  // Must contain at least one element.\n  repeated Attempt attempts \u003d 4;\n}\n```\n\nThe proto describes that the attempts must contain at least one element. However, this function can possibly return an empty slice of attempts.\n\n(1) if L35 was true\n(2) if L70 was true and somehow the loop ended up skipping all executions.\n\nYou may consider adding an extra check in the callsite to ensure that it returns an internal error if `makeTryjobInvocations()` returns an empty slice with nil error.\n(or, update the proto description)",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "dcd1ec825c990f354ddf24624d471a0b8015d83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10dc757a_8020550b",
+        "filename": "cv/internal/rpc/v0/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-14T18:11:51Z",
+      "side": 1,
+      "message": "hmm.. I don\u0027t believe we\u0027ll ever return empty attempt for this function.\n\n(1): This function is gonna return a nil slice of TryjobInvocation. So the caller of the rpc would never access TryjobInvocation.Attempts\n(2): If L70 is true and we skipped adding any executions(i.e. TryjobInvocation). It\u0027s the same as (1) because a user would never be able to access TryjobInvocation.Attempts cause if they do Run.TryjobInvocations[0], they will receive index out of range error.",
+      "parentUuid": "2eeb9143_f4da5ff9",
       "range": {
         "startLine": 87,
         "startChar": 1,
