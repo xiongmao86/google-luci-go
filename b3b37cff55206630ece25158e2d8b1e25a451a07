@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd9ffa2_c55bbaf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-14T22:34:19Z",
+      "side": 1,
+      "message": "This can land in any order, but the new field will be recognized only after the luci-scheduler rollout. We have a production freeze starting tomorrow. I can update luci-scheduler now, but if the new logic has bugs, you\u0027ll have to wait until the freeze is over (Jan 2). Should I touch luci-scheduler now or we can delay this whole thing until Jan 2?",
+      "parentUuid": "fbf22039_f2779478",
+      "revId": "b3b37cff55206630ece25158e2d8b1e25a451a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "558587d9_fca81da4",
