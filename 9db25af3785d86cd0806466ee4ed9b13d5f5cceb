@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59b2e28_0eb92d96",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-14T01:18:34Z",
+      "side": 0,
+      "message": "DDL to be applied before this CL lands:\n```\nALTER TABLE TestResults ALTER COLUMN BuildStatus INT64 NOT NULL DEFAULT(0);\n```\n\nDDL (later):\n```\nALTER TABLE TestResults DROP COLUMN BuildStatus;\nALTER TABLE TestResults DROP COLUMN PresubmitRunMode;\nALTER TABLE TestResults DROP COLUMN GitReferenceHash;\nALTER TABLE TestResults DROP COLUMN CommitPosition;\nDROP TABLE GitReferences;\nDROP TABLE IngestedInvocations;\n```",
+      "revId": "9db25af3785d86cd0806466ee4ed9b13d5f5cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
