@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55eac90e_7fe4cf4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-15T18:40:26Z",
+      "side": 1,
+      "message": "let talk about options before merge. as I try to avoid create new fields before migration.",
+      "revId": "f18d14dda1a8666c865e4eac8b41c74784689a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ebb0a2_c0d35a31",
+        "filename": "gce/api/config/v1/config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-15T18:40:26Z",
+      "side": 1,
+      "message": "can we set provide them by metadata?\n\nI think metadata is more flexible in this cases as allowed to provide data without affecting service it-self.",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 47
+      },
+      "revId": "f18d14dda1a8666c865e4eac8b41c74784689a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
