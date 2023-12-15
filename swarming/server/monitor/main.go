@@ -30,6 +30,7 @@ import (
 	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/dsmapper/dsmapperlite"
@@ -37,6 +38,7 @@ import (
 	"go.chromium.org/luci/server/module"
 	tsmonsrv "go.chromium.org/luci/server/tsmon"
 
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/model"
 )
 
@@ -78,6 +80,9 @@ func main() {
 		cron.RegisterHandler("report-bots", func(ctx context.Context) error {
 			return reportBots(ctx, state, srv.Options.TsMonServiceName)
 		})
+		cron.RegisterHandler("report-tasks", func(ctx context.Context) error {
+			return reportTasks(ctx, state, srv.Options.TsMonServiceName)
+		})
 		return nil
 	})
 }
@@ -94,6 +99,17 @@ var (
 	botsStatus         = metric.NewString("executors/status", "Status of a job executor.", nil)
 	botsDimensionsPool = metric.NewString("executors/pool", "Pool name for a given job executor.", nil)
 	botsRBEInstance    = metric.NewString("executors/rbe", "RBE instance of a job executor.", nil)
+	//https://source.corp.google.com/h/chrome-internal/infra/infra_internal/codesearch/+/main:infra/luci/appengine/swarming/ts_mon_metrics.py;l=168
+	jobsActives = metric.NewInt("jobs/active",
+		"Number of running, pending or otherwise active jobs.",
+		nil,
+		field.String("spec_name"),     // name of a job specification.
+		field.String("project_id"),    // e.g. "chromium".
+		field.String("subproject_id"), // e.g. "blink". Set to empty string if not used.
+		field.String("pool"),          // e.g. "Chrome".
+		field.String("rbe"),           // RBE instance of the task or literal "none".
+		field.String("status"),        // "pending", or "running".
+	)
 )
 
 //   - android_devices is a side effect of the health of each Android devices
@@ -290,4 +306,139 @@ func cleanUp(mctx context.Context, state *tsmon.State) {
 	state.Store().Reset(mctx, botsStatus)
 	state.Store().Reset(mctx, botsDimensionsPool)
 	state.Store().Reset(mctx, botsRBEInstance)
+}
+
+func cleanUpTask(mctx context.Context, state *tsmon.State) {
+	state.Store().Reset(mctx, jobsActives)
+}
+
+type taskCounterKey struct {
+	spec_name     string // name of a job specification.
+	project_id    string // e.g. "chromium".
+	subproject_id string // e.g. "blink". Set to empty string if not used.
+	pool          string // e.g. "Chrome".
+	rbe           string // RBE instance of the task or literal "none".
+	status        string // "pending", or "running".
+}
+type shardTaskResult struct {
+	counts map[taskCounterKey]int64
+	total  int64
+}
+
+func (s *shardTaskResult) mergeFrom(another *shardTaskResult) {
+	for key, counts := range another.counts {
+		s.counts[key] += counts
+	}
+	s.total += another.total
+}
+
+func newShardTaskResult() *shardTaskResult {
+	return &shardTaskResult{
+		counts: map[taskCounterKey]int64{},
+	}
+}
+
+func tagListToMap(tags []string) (tagsMap map[string]string) {
+	tagsMap = make(map[string]string)
+	for _, tag := range tags {
+		t := strings.SplitN(tag, ":", 2)
+		tagsMap[t[0]] = t[1]
+	}
+	return tagsMap
+}
+
+func getTagValue(tagsMap map[string]string, key, dv string) string {
+	if val, ok := tagsMap[key]; ok {
+		return val
+	}
+	return dv
+}
+
+func getSpecName(tagsMap map[string]string) string {
+	if s := getTagValue(tagsMap, "spec_name", ""); s != "" {
+		return s
+	}
+	b := getTagValue(tagsMap, "buildername", "")
+	if e := getTagValue(tagsMap, "build_is_experimental", ""); e == "true" {
+		b += ":experimental"
+	}
+	if b == "" {
+		if t := getTagValue(tagsMap, "terminate", ""); t == "1" {
+			return "swarming:terminate"
+		}
+	}
+	return b
+}
+
+func getTaskResultSummaryStatus(tsr *model.TaskResultSummary) (status string) {
+	switch tsr.TaskResultCommon.State {
+	case apipb.TaskState_RUNNING:
+		status = "running"
+	case apipb.TaskState_PENDING:
+		status = "pending"
+	default:
+		status = ""
+	}
+	return status
+}
+
+func (s *shardTaskResult) collect(ctx context.Context, tsr *model.TaskResultSummary) {
+
+	tagsMap := tagListToMap(tsr.Tags)
+	key := taskCounterKey{
+		spec_name:     getSpecName(tagsMap),
+		project_id:    getTagValue(tagsMap, "project", ""),
+		subproject_id: getTagValue(tagsMap, "subproject", ""),
+		pool:          getTagValue(tagsMap, "pool", ""),
+		rbe:           getTagValue(tagsMap, "rbe", "none"),
+		status:        getTaskResultSummaryStatus(tsr),
+	}
+	s.counts[key] += 1
+	s.total += 1
+}
+
+func reportTasks(ctx context.Context, state *tsmon.State, serviceName string) error {
+	const shardCount = 128
+
+	startTS := clock.Now(ctx)
+
+	taskShards := make([]*shardTaskResult, shardCount)
+	for i := range taskShards {
+		taskShards[i] = newShardTaskResult()
+	}
+
+	mctx := tsmon.WithState(ctx, state)
+	defer cleanUpTask(mctx, state)
+	q := model.TaskResultSummaryQuery().Lte("state", apipb.TaskState_PENDING)
+	err := datastore.RunBatch(ctx, 1000, q,
+		func(trs *model.TaskResultSummary) error {
+			//fmt.Println(trs.TaskResultCommon.State, trs)
+			taskShards[0].collect(ctx, trs)
+			return nil
+		},
+	)
+	if err != nil {
+		return errors.Annotate(err, "when visiting TaskResultSummary").Err()
+	}
+
+	// Merge all shards into a single set of counters.
+	total := newShardTaskResult()
+	for _, task := range taskShards {
+		total.mergeFrom(task)
+	}
+	logging.Infof(ctx, "Scan done in %s. Total visited bots: %d", clock.Since(ctx, startTS), total.total)
+
+	// Flush them to tsmon. Do not retain in memory after that.
+	flushTS := clock.Now(ctx)
+	for key, val := range total.counts {
+		jobsActives.Set(mctx, val, key.spec_name, key.project_id, key.subproject_id, key.pool, key.rbe, key.status)
+	}
+
+	// Note: use `ctx` here (not `mctx`) to report monitor's gRPC stats into
+	// the regular process-global tsmon state.
+	if err := state.ParallelFlush(ctx, nil, 32); err != nil {
+		return errors.Annotate(err, "failed to flush values to monitoring").Err()
+	}
+	logging.Infof(ctx, "Flushed to monitoring in %s.", clock.Since(ctx, flushTS))
+	return nil
 }
