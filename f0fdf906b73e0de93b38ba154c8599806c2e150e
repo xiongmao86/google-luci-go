@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16dbc0ba_b5d48e4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-15T00:36:18Z",
+      "side": 1,
+      "message": "I\u0027ve tested in Dev to make it publish task creation msg, which worked.",
+      "revId": "f0fdf906b73e0de93b38ba154c8599806c2e150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
