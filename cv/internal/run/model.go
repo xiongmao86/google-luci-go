@@ -55,6 +55,7 @@ type Run struct {
 	_kind  string                `gae:"$kind,Run"`
 	_extra datastore.PropertyMap `gae:"-,extra"`
 
+	// go/keep-sorted start
 	// ID is the RunID generated at triggering time.
 	//
 	// See doc for type `common.RunID` about the format.
@@ -77,6 +78,8 @@ type Run struct {
 	//
 	// It increments by one upon every successful modification.
 	EVersion int64 `gae:",noindex"`
+	// go/keep-sorted end
+
 	// CreateTime is the timestamp when this Run was created.
 	//
 	// This is the timestamp of the last vote, on a Gerrit CL, that triggers this Run.
