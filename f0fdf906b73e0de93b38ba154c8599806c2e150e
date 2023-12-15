@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ee803a7_2bdb2b3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-15T15:43:54Z",
+      "side": 1,
+      "message": "@chanli@chromium.org are we requiring idempotency for RunTask with taskbackendlite?",
+      "revId": "f0fdf906b73e0de93b38ba154c8599806c2e150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19acead4_c3c07fc1",
         "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
         "patchSetId": 1
@@ -48,6 +65,53 @@
       "writtenOn": "2023-12-15T05:06:32Z",
       "side": 1,
       "message": "Nit: add \"Implements pb.TaskBackendLiteServer.\" Looks like a convention in other RPC implementations.",
+      "revId": "f0fdf906b73e0de93b38ba154c8599806c2e150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937c53d9_228cf849",
+        "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-15T15:43:54Z",
+      "side": 1,
+      "message": "I think this part is needed before the CL lands. We don\u0027t want the RPC to be open to anyone.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 97
+      },
+      "revId": "f0fdf906b73e0de93b38ba154c8599806c2e150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3df558e_6b9f7c3b",
+        "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-15T15:43:54Z",
+      "side": 1,
+      "message": "\u003e comparing with \u003d\u003d will fail on wrapped errors. Use errors.Is to check for a specific error\n\nPlease fix.",
+      "parentUuid": "66f93945_f5a41dba",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
       "revId": "f0fdf906b73e0de93b38ba154c8599806c2e150e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
