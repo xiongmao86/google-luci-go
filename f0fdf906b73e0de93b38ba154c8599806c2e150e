@@ -16,6 +16,63 @@
       "message": "I\u0027ve tested in Dev to make it publish task creation msg, which worked.",
       "revId": "f0fdf906b73e0de93b38ba154c8599806c2e150e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e850694_807242a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-15T05:06:32Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "f0fdf906b73e0de93b38ba154c8599806c2e150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19acead4_c3c07fc1",
+        "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-15T05:06:32Z",
+      "side": 1,
+      "message": "Nit: add \"Implements pb.TaskBackendLiteServer.\" Looks like a convention in other RPC implementations.",
+      "revId": "f0fdf906b73e0de93b38ba154c8599806c2e150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febd83ac_4386af05",
+        "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-15T05:06:32Z",
+      "side": 1,
+      "message": "Nit: Pub/Sub client",
+      "range": {
+        "startLine": 105,
+        "startChar": 65,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "f0fdf906b73e0de93b38ba154c8599806c2e150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
