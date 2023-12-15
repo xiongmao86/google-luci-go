@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f080ed_7c08422c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-15T21:06:20Z",
+      "side": 1,
+      "message": "I guess this is technically idempotent. You do call out the potential of shooting ourselves in the foot with duplicate tasks if we fail to set the cache. I guess no action is needed then, was just ensuring we had idempotency.",
+      "parentUuid": "012215db_7dcd6a07",
+      "revId": "f0fdf906b73e0de93b38ba154c8599806c2e150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19acead4_c3c07fc1",
