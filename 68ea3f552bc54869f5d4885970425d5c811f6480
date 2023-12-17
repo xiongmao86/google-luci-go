@@ -98,6 +98,30 @@
       },
       "revId": "68ea3f552bc54869f5d4885970425d5c811f6480",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ad4356_a2c08a6e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/resultdb_gcs_allow_list.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-17T21:14:11Z",
+      "side": 1,
+      "message": "Vadim, are the conditional checks documented anywhere?  This is the first time I am learning of them.\n\nI also agree the current design doesn\u0027t fit well with the Realms model, which is why we went through 3 prior designs as well as two prior implementations, but all of them either didn\u0027t work (delegating to GCS IAM) or didn\u0027t cover all needed cases of the security model.  The implementation now is the eventual compromise, which was chosen for simplicity, as we couldn\u0027t find anything that fit well with the realms security model.",
+      "parentUuid": "0999dc37_436bfa64",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "68ea3f552bc54869f5d4885970425d5c811f6480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
