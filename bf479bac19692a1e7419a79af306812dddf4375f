@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff696c36_ae5d5c31",
+        "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-12-18T23:08:38Z",
+      "side": 1,
+      "message": "No unit test coverage for this piece of code. Because the fake pubsub server doesn\u0027t provide a way to inject the error we want it to return. But I\u0027ve tested in Dev, it works.",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 29
+      },
+      "revId": "bf479bac19692a1e7419a79af306812dddf4375f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
