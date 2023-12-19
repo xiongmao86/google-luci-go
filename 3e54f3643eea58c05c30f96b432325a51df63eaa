@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75c102d_d56da9d6",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-12-19T00:45:50Z",
+      "side": 1,
+      "message": "N.B. This is changing validation on an existing RPC. I am changing the uniqueness criteria so that gerrit_host + change_number must be unique, rather than the original gerrit_host + project + change_number.\n\nFor the gerrit instance, project information is generally advisory information and (host, change_num) is what uniquely identifies a change.\n\nI think risk of this change should be low, but flagging as it breaks backwards compatibility.",
+      "revId": "3e54f3643eea58c05c30f96b432325a51df63eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
