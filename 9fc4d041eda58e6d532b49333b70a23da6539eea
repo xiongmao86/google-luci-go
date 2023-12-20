@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2b70d3_22ef4428",
+        "filename": "auth_service/impl/model/realms.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2023-12-20T21:40:47Z",
+      "side": 1,
+      "message": "Random thought, do you think any debug logging here might be helpful at some point during cutover and testing? \n\nNot sure how noisy and or valuable it would be to log each processed project ID and its corresponding realm.",
+      "revId": "9fc4d041eda58e6d532b49333b70a23da6539eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
