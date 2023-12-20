@@ -268,6 +268,24 @@
       "parentUuid": "ba8d23bd_eb812ed0",
       "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32f6f38_f1f206ca",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-12-20T22:22:15Z",
+      "side": 1,
+      "message": "It seems that we\u0027re terminating stale bots with this code change (either by checking their exp date less than now or to be drained), right?",
+      "parentUuid": "efb1c619_9624568a",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
