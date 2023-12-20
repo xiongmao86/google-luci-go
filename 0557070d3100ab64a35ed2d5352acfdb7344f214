@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2dc963c_d3293e02",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-20T17:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "623c683a_99f59254",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5e2c93e_66a821d9",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2978c197_1186c442",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-20T17:55:52Z",
+      "side": 1,
+      "message": "This was intentional. Because these tasks are scheduled from List API. https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20231219001505-2cbab621ef90/common/api/swarming/swarming/v1#BotsService.List\n\nThis case should be covered in the next queue/task",
+      "parentUuid": "d5e2c93e_66a821d9",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "798116fa_c416e3e8",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-12-09T01:15:25Z",
       "side": 1,
       "message": "if you have cursor then you need provide Cursor if for second iteration to go from that.",
+      "range": {
+        "startLine": 264,
+        "startChar": 57,
+        "endLine": 264,
+        "endChar": 68
+      },
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb277c6e_59bfbc23",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-20T17:55:52Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "798116fa_c416e3e8",
       "range": {
         "startLine": 264,
         "startChar": 57,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e488a567_a79cf583",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-20T17:55:52Z",
+      "side": 1,
+      "message": "No, This task is created from swarming data. Swarming should have this as it\u0027s set when the bot first registers with swarming. If the bot isn\u0027t registered with swarming. This task shouldn\u0027t be scheduled.",
+      "parentUuid": "8919b814_3ba2b917",
+      "range": {
+        "startLine": 454,
+        "startChar": 1,
+        "endLine": 455,
+        "endChar": 82
+      },
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56a239fd_c40d113d",
@@ -94,6 +178,24 @@
       "writtenOn": "2023-12-09T01:22:13Z",
       "side": 1,
       "message": "Can there be more than 5 events, which may cause missing \"bot_terminate\" below?",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3b610c_25f651b9",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-20T17:55:52Z",
+      "side": 1,
+      "message": "Was introduced in crrev/c/1590498",
+      "parentUuid": "56a239fd_c40d113d",
       "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae28583_b56d5985",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-20T17:55:52Z",
+      "side": 1,
+      "message": "Yeah, Why do a DB write if we are terminating the VM",
+      "parentUuid": "12b52d27_fcd6cc67",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba8d23bd_eb812ed0",
@@ -128,6 +248,24 @@
       "writtenOn": "2023-12-09T01:24:10Z",
       "side": 1,
       "message": "Would it be possible to find a better name for \"manage\"? The catch-all nature of it makes it hard to understand what this task really does.",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb1c619_9624568a",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-20T17:55:52Z",
+      "side": 1,
+      "message": "Any suggestions?. I couldn\u0027t think of any great ones. `harvestSwarmingBot`, `purgeSwarmingBot`, `retireSwarmingBot`... (I\u0027m not pleased with these)",
+      "parentUuid": "ba8d23bd_eb812ed0",
       "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
