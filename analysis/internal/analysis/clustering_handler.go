@@ -22,12 +22,13 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/errors"
+
 	"go.chromium.org/luci/analysis/internal/clustering"
 	cpb "go.chromium.org/luci/analysis/internal/clustering/proto"
 	"go.chromium.org/luci/analysis/pbutil"
 	bqpb "go.chromium.org/luci/analysis/proto/bq"
 	pb "go.chromium.org/luci/analysis/proto/v1"
-	"go.chromium.org/luci/common/errors"
 )
 
 // ClusteringHandler handles test result (re-)clustering events, to
@@ -176,7 +177,6 @@ func entryFromUpdate(project, chunkID string, cluster clustering.ClusterID, fail
 
 		BuildStatus:                   ToBQBuildStatus(failure.BuildStatus),
 		BuildCritical:                 failure.BuildCritical != nil && *failure.BuildCritical,
-		Changelists:                   failure.Changelists,
 		IngestedInvocationId:          failure.IngestedInvocationId,
 		IngestedInvocationResultIndex: failure.IngestedInvocationResultIndex,
 		IngestedInvocationResultCount: failure.IngestedInvocationResultCount,

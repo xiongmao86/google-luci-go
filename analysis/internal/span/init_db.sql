@@ -364,197 +364,31 @@ CREATE TABLE TestResults (
   -- all results for a test variant in an ingested invocation.
   ExonerationReasons ARRAY<INT64>,
 
-  -- The following data is stored denormalised. It is guaranteed to be
-  -- the same for all results for the ingested invocation.
+  -- The following data from the invocation that is stored denormalised.
+  -- It is guaranteed to be the same for all results for the ingested invocation.
 
   -- The realm of the test result, excluding project. 62 as ResultDB allows
   -- at most 64 characters for the construction "<project>:<realm>" and project
   -- must be at least one character.
   SubRealm STRING(62) NOT NULL,
 
-  -- The status of the build that contained this test result. Can be used
-  -- to filter incomplete results (e.g. where build was cancelled or had
-  -- an infra failure).
-  -- See luci.analysis.v1.BuildStatus.
-  BuildStatus INT64 NOT NULL,
-
-  -- The run mode of the presubmit run (e.g. DRY RUN, FULL RUN).
-  -- Only populated for builds part of presubmit runs.
-  PresubmitRunMode INT64,
-
-  -- The identity of the git reference defining the code line that was tested.
-  -- This excludes any unsubmitted changes that were tested, which are
-  -- noted separately in the Changelist... fields below.
-  --
-  -- The details of the git reference is stored in the GitReferences table,
-  -- keyed by (Project, GitReferenceHash).
-  --
-  -- Only populated if CommitPosition is populated.
-  GitReferenceHash BYTES(8),
-
-  -- The commit position along the given git reference that was tested.
-  -- This excludes any unsubmitted changes that were tested, which are
-  -- noted separately in the Changelist... fields below.
-  -- This is populated from the buildbucket build outputs or inputs, usually
-  -- as calculated via goto.google.com/git-numberer.
-  --
-  -- Only populated if build reports the commit position as part of the
-  -- build outputs or inputs.
-  CommitPosition INT64,
-
-  -- The following fields capture information about any unsubmitted
-  -- changelists that were tested by the test execution. The arrays
-  -- are matched in length and correspond in index, i.e.
-  -- ChangelistHosts[OFFSET(0)] corresponds with ChangelistChanges[OFFSET(0)]
-  -- and ChangelistPatchsets[OFFSET(0)],
-  -- with the exception of ChangelistOwnerKinds, for which correspondance
-  -- is not guaranteed until March 2023 (as the column was retrofitted later).
-  --
-  -- Changelists are stored in ascending lexicographical order (over
-  -- (hostname, change, patchset)).
-  -- They will be set for all presubmit runs, and may be set for other
-  -- builds as well (even those outside a formal LUCI CV run) based on
-  -- buildbucket inputs. At most 10 changelists are included.
-
-  -- Hostname(s) of the gerrit instance of the changelist that was tested
-  -- (if any). For storage efficiency, the suffix "-review.googlesource.com"
-  -- is not stored if it is present. When reading, if the value read
-  -- does not contain dots ('.'), the suffix should be added back.
-  -- Otherwise, the value can be assumed to be complete.
-  ChangelistHosts ARRAY<STRING(255)> NOT NULL,
-
-  -- The changelist number(s), e.g. 12345.
-  ChangelistChanges ARRAY<INT64> NOT NULL,
-
-  -- The patchset number(s) of the changelist, e.g. 1.
-  ChangelistPatchsets ARRAY<INT64> NOT NULL,
-
-  -- The changelist owner kind(s). Elements in this array correspond to
-  -- one of the luci.analysis.v1.ChangelistOwnerKinds values.
-  -- 'U' corresponds to a User changelist, 'A' corresponds to an Automation
-  -- changelist, and '' corresponds to a changelist of unspecified origin.
-  ChangelistOwnerKinds ARRAY<STRING(1)>,
-
   -- Indicate if this test result is from LUCI Bisection run.
   -- Test results from LUCI Bisection will have an option to be filtered out
   -- from test history endpoints so that they do not show in the test history page.
   -- The value 'true' is used to encode true, and NULL encodes false.
   IsFromBisection BOOL,
-) PRIMARY KEY(Project, TestId, PartitionTime DESC, VariantHash, IngestedInvocationId, RunIndex, ResultIndex)
-, ROW DELETION POLICY (OLDER_THAN(PartitionTime, INTERVAL 90 DAY));
 
--- Stores git references. Git references represent a linear source code
--- history along which the position of commits can be measured
--- using an integer (where larger integer means later in history and
--- smaller integer means earlier in history).
-CREATE TABLE GitReferences (
-  -- The LUCI Project this git reference was used in.
-  -- Although the same git reference could be used in different projects,
-  -- it is stored namespaced by project to isolate projects from each other.
-  Project STRING(40) NOT NULL,
+  -- The following data from the test verdict stored denormalised. It is guaranteed
+  -- to be the same for all results for the same test verdict.
 
-  -- The identity of the git reference.
-  -- Constructed by hashing the following values:
-  -- - The gittiles hostname, e.g. "chromium.googlesource.com".
-  -- - The repository name, e.g. "chromium/src".
-  -- - The reference name, e.g. "refs/heads/main".
-  -- Using the following formula ([:8] indicates truncation to 8 bytes).
-  -- SHA256(hostname + "\n" + repository_name + "\n"  + ref_name)[:8].
-  GitReferenceHash BYTES(8) NOT NULL,
+  -- The identity of the source reference (e.g. git reference / branch) that was tested.
+  -- See go.chromium.org/luci/analysis/pbutil.SourceRefHash for details.
+  SourceRefHash BYTES(8),
 
-  -- The gittiles hostname. E.g. "chromium.googlesource.com".
-  -- 255 characters for max length of a domain name.
-  Hostname STRING(255) NOT NULL,
-
-  -- The gittiles repository name (also known as the gittiles "project").
-  -- E.g. "chromium/src".
-  -- 4096 for the maximum length of a linux path.
-  Repository STRING(4096) NOT NULL,
-
-  -- The git reference name, e.g. "refs/heads/main".
-  Reference STRING(4096) NOT NULL,
-
-  -- Last (ingestion) time this git reference was observed.
-  -- This value may be out of date by up to 24 hours to allow for contention-
-  -- reducing strategies.
-  LastIngestionTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
-) PRIMARY KEY(Project, GitReferenceHash)
--- Use a slightly longer retention period to prevent the git reference being
--- dropped before the associated TestResults.
-, ROW DELETION POLICY (OLDER_THAN(LastIngestionTime, INTERVAL 100 DAY));
-
--- Stores top-level invocations which were ingested.
---
--- TODO(crbug.com/1266759):
--- This forms part of an experiment embedded into the design.
--- If joining to this table is efficient, we may leave Changelist,
--- Build Status, realm and commit position data here and drop it
--- off the TestResults table.
--- If not, we may decide to delete this table.
-CREATE TABLE IngestedInvocations (
-  -- The LUCI Project the invocation is a part of.
-  Project STRING(40) NOT NULL,
-
-  -- The (top-level) invocation which was ingested.
-  IngestedInvocationId STRING(MAX) NOT NULL,
-
-  -- The realm of the invocation, excluding project. 62 as ResultDB allows
-  -- at most 64 characters for the construction "<project>:<realm>" and project
-  -- must be at least one character.
-  SubRealm STRING(62) NOT NULL,
-
-  -- Partition time, as determined by LUCI Analysis ingestion. Start time of
-  -- the ingested build (for postsubmit results) or start time of the
-  -- presubmit run (for presubmit results).
-  PartitionTime TIMESTAMP NOT NULL,
-
-  -- The status of the build that contained this test result. Can be used
-  -- to filter incomplete results (e.g. where build was cancelled or had
-  -- an infra failure).
-  -- See luci.analysis.v1.BuildStatus.
-  BuildStatus INT64,
-
-  -- The owner of the presubmit run.
-  -- This owner of the CL on which CQ+1/CQ+2 was clicked
-  -- (even in case of presubmit run with multiple CLs).
-  -- There is scope for this field to become an email address if privacy
-  -- approval is obtained, until then it is "automation" (for automation
-  -- service accounts) and "user" otherwise.
-  -- Only populated for builds part of presubmit runs.
-  PresubmitRunOwner STRING(320),
-
-  -- The run mode of the presubmit run (e.g. DRY RUN, FULL RUN).
-  -- Only populated for builds part of presubmit runs.
-  PresubmitRunMode INT64,
-
-
-  -- The identity of the git reference defining the code line that was tested.
+  -- The position along the given source reference that was tested.
   -- This excludes any unsubmitted changes that were tested, which are
   -- noted separately in the Changelist... fields below.
-  --
-  -- The details of the git reference is stored in the GitReferences table,
-  -- keyed by (Project, GitReferenceHash).
-  --
-  -- Only populated if CommitPosition is populated.
-  GitReferenceHash BYTES(8),
-
-  -- The commit position along the given git reference that was tested.
-  -- This excludes any unsubmitted changes that were tested, which are
-  -- noted separately in the Changelist... fields below.
-  -- This is populated from the buildbucket build outputs or inputs, usually
-  -- as calculated via goto.google.com/git-numberer.
-  --
-  -- Only populated if build reports the commit position as part of the
-  -- build outputs or inputs.
-  CommitPosition INT64,
-
-  -- The SHA-1 commit hash of the commit that was tested.
-  -- Encoded as a lowercase hexadecimal string.
-  -- This excludes any unsubmitted changes that were tested, which are
-  -- noted separately in the Changelist... fields below.
-  --
-  -- Only populated if CommitPosition is populated.
-  CommitHash STRING(40),
+  SourcePosition INT64,
 
   -- The following fields capture information about any unsubmitted
   -- changelists that were tested by the test execution. The arrays
@@ -588,10 +422,39 @@ CREATE TABLE IngestedInvocations (
   -- 'U' corresponds to a User changelist, 'A' corresponds to an Automation
   -- changelist, and '' corresponds to a changelist of unspecified origin.
   ChangelistOwnerKinds ARRAY<STRING(1)>,
-) PRIMARY KEY(Project, IngestedInvocationId)
--- Use a slightly longer retention period to prevent the invocation being
--- dropped before the associated TestResults.
-, ROW DELETION POLICY (OLDER_THAN(PartitionTime, INTERVAL 100 DAY));
+
+  -- Whether there were any changes made to the sources, not described above.
+  -- For example, a version of a dependency was uprevved in the build (e.g.
+  -- in an autoroller recipe).
+  --
+  -- Cherry-picking a changelist on top of the base checkout is not considered
+  -- making the sources dirty as it is reported separately above.
+  --
+  -- NULL is used to indicate false, TRUE indicates true.
+  HasDirtySources BOOL,
+) PRIMARY KEY(Project, TestId, PartitionTime DESC, VariantHash, IngestedInvocationId, RunIndex, ResultIndex)
+, ROW DELETION POLICY (OLDER_THAN(PartitionTime, INTERVAL 90 DAY));
+
+-- Stores whether gerrit changes are user or authomation authored.
+-- This is used as a cache to avoid excessive RPCs to gerrit.
+--
+-- The cache is per-project to avoid confused deputy issues.
+CREATE TABLE GerritChangelists (
+  -- LUCI Project on behalf of which the data was fetched.
+  -- This is the project we authenticated to gerrit as when we fetched
+  -- the data.
+  Project STRING(40) NOT NULL,
+  -- The gerrit host.
+  Host STRING(255) NOT NULL,
+  -- The gerrit change number.
+  Change INT64 NOT NULL,
+  -- The changelist owner kind. Corresponds to
+  -- one of the luci.analysis.v1.ChangelistOwnerKinds values.
+  OwnerKind INT64 NOT NULL,
+  -- Used to enforce a deletion policy on this data.
+  CreationTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
+) PRIMARY KEY (Project, Host, Change),
+  ROW DELETION POLICY (OLDER_THAN(CreationTime, INTERVAL 100 DAY));
 
 -- Serves two purposes:
 -- - Permits listing of distinct variants observed for a test in a project,

@@ -1,4 +1,4 @@
-// Copyright 2022 The LUCI Authors.
+// Copyright 2023 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,14 +12,4 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package gitreferences
-
-import (
-	"testing"
-
-	"go.chromium.org/luci/analysis/internal/testutil"
-)
-
-func TestMain(m *testing.M) {
-	testutil.SpannerTestMain(m)
-}
+export * from './build_num_column';

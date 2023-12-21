@@ -22,8 +22,19 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
-	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/timestamppb"
+
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/auth/realms"
+	"go.chromium.org/luci/server/caching"
+	"go.chromium.org/luci/server/secrets"
+	"go.chromium.org/luci/server/secrets/testsecrets"
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
@@ -42,18 +53,9 @@ import (
 	"go.chromium.org/luci/analysis/pbutil"
 	configpb "go.chromium.org/luci/analysis/proto/config"
 	pb "go.chromium.org/luci/analysis/proto/v1"
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/data/stringset"
-	"go.chromium.org/luci/common/errors"
+
+	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
-	"go.chromium.org/luci/gae/impl/memory"
-	"go.chromium.org/luci/resultdb/rdbperms"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/auth/authtest"
-	"go.chromium.org/luci/server/auth/realms"
-	"go.chromium.org/luci/server/caching"
-	"go.chromium.org/luci/server/secrets"
-	"go.chromium.org/luci/server/secrets/testsecrets"
 )
 
 func TestClusters(t *testing.T) {
@@ -1208,16 +1210,14 @@ func TestClusters(t *testing.T) {
 							PresubmitRunMode:  bqString(analysis.ToBQPresubmitRunMode(pb.PresubmitRunMode_QUICK_DRY_RUN)),
 							Changelists: []*analysis.Changelist{
 								{
-									Host:      bqString("testproject.googlesource.com"),
-									Change:    bigquery.NullInt64{Int64: 100006, Valid: true},
-									Patchset:  bigquery.NullInt64{Int64: 106, Valid: true},
-									OwnerKind: bqString(pb.ChangelistOwnerKind_AUTOMATION.String()),
+									Host:     bqString("testproject.googlesource.com"),
+									Change:   bigquery.NullInt64{Int64: 100006, Valid: true},
+									Patchset: bigquery.NullInt64{Int64: 106, Valid: true},
 								},
 								{
-									Host:      bqString("testproject-internal.googlesource.com"),
-									Change:    bigquery.NullInt64{Int64: 100007, Valid: true},
-									Patchset:  bigquery.NullInt64{Int64: 107, Valid: true},
-									OwnerKind: bqString(pb.ChangelistOwnerKind_HUMAN.String()),
+									Host:     bqString("testproject-internal.googlesource.com"),
+									Change:   bigquery.NullInt64{Int64: 100007, Valid: true},
+									Patchset: bigquery.NullInt64{Int64: 107, Valid: true},
 								},
 							},
 							PartitionTime: bigquery.NullTimestamp{Timestamp: time.Date(2123, time.April, 1, 2, 3, 4, 5, time.UTC), Valid: true},
@@ -1286,16 +1286,14 @@ func TestClusters(t *testing.T) {
 							IsIngestedInvocationBlocked: true,
 							Changelists: []*pb.Changelist{
 								{
-									Host:      "testproject.googlesource.com",
-									Change:    100006,
-									Patchset:  106,
-									OwnerKind: pb.ChangelistOwnerKind_AUTOMATION,
+									Host:     "testproject.googlesource.com",
+									Change:   100006,
+									Patchset: 106,
 								},
 								{
-									Host:      "testproject-internal.googlesource.com",
-									Change:    100007,
-									Patchset:  107,
-									OwnerKind: pb.ChangelistOwnerKind_HUMAN,
+									Host:     "testproject-internal.googlesource.com",
+									Change:   100007,
+									Patchset: 107,
 								},
 							},
 							Count: 15,

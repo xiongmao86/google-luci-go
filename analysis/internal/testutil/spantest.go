@@ -22,11 +22,13 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
-	. "github.com/smartystreets/goconvey/convey"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/spantest"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/server/span"
+
+	. "github.com/smartystreets/goconvey/convey"
 )
 
 // cleanupDatabase deletes all data from all tables.
@@ -35,12 +37,11 @@ func cleanupDatabase(ctx context.Context, client *spanner.Client) error {
 		// No need to explicitly delete interleaved tables.
 		spanner.Delete("ClusteringState", spanner.AllKeys()),
 		spanner.Delete("FailureAssociationRules", spanner.AllKeys()),
-		spanner.Delete("GitReferences", spanner.AllKeys()),
+		spanner.Delete("GerritChangelists", spanner.AllKeys()),
 		spanner.Delete("Ingestions", spanner.AllKeys()),
 		spanner.Delete("ReclusteringRuns", spanner.AllKeys()),
 		spanner.Delete("ReclusteringShards", spanner.AllKeys()),
 		spanner.Delete("TestResults", spanner.AllKeys()),
-		spanner.Delete("IngestedInvocations", spanner.AllKeys()),
 		spanner.Delete("TestVariantRealms", spanner.AllKeys()),
 		spanner.Delete("TestRealms", spanner.AllKeys()),
 		spanner.Delete("TestVariantBranch", spanner.AllKeys()),

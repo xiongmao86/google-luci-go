@@ -17,11 +17,11 @@ import { Link as RouterLink } from 'react-router-dom';
 
 import {
   getBuildURLPathFromBuildData,
-  getOldBuilderURLPath,
+  getBuilderURLPath,
   getProjectURLPath,
 } from '@/common/tools/url_utils';
 
-import { useBuild } from './context';
+import { useBuild } from '../context';
 
 export function BuildIdentifierHeadCell() {
   return <TableCell width="1px">Build</TableCell>;
@@ -39,12 +39,12 @@ export function BuildIdentifierContentCell() {
         {build.builder.project}
       </Link>
       /{build.builder.bucket}/
-      <Link href={getOldBuilderURLPath(build.builder)}>
+      <Link component={RouterLink} to={getBuilderURLPath(build.builder)}>
         {build.builder.builder}
       </Link>
       /
       <Link component={RouterLink} to={getBuildURLPathFromBuildData(build)}>
-        {build.number ?? 'b' + build.id}
+        {build.number ? build.number : 'b' + build.id}
       </Link>
     </TableCell>
   );

@@ -95,14 +95,15 @@ func NewCipdClient(ctx context.Context, host string, project string) (client *pr
 
 // computeTaskCaches computes the task caches.
 func computeTaskCaches(infra *model.BuildInfra) []*pb.CacheEntry {
-	caches := make([]*pb.CacheEntry, len(infra.Proto.Backend.GetCaches()))
-	for i, c := range infra.Proto.Backend.GetCaches() {
-		caches[i] = &pb.CacheEntry{
-			EnvVar:           c.GetEnvVar(),
-			Name:             c.GetName(),
-			Path:             c.GetPath(),
-			WaitForWarmCache: c.GetWaitForWarmCache(),
-		}
+	caches := make([]*pb.CacheEntry, 0, len(infra.Proto.Backend.GetCaches())+2)
+	if len(infra.Proto.Backend.GetCaches()) > 0 {
+		caches = append(caches, infra.Proto.Backend.Caches...)
+	}
+	if infra.Proto.Buildbucket.GetAgent().GetCipdClientCache() != nil {
+		caches = append(caches, infra.Proto.Buildbucket.Agent.CipdClientCache)
+	}
+	if infra.Proto.Buildbucket.GetAgent().GetCipdPackagesCache() != nil {
+		caches = append(caches, infra.Proto.Buildbucket.Agent.CipdPackagesCache)
 	}
 	return caches
 }
@@ -161,9 +162,6 @@ func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *mo
 		return nil, errors.New("infra.Proto.Backend isn't set")
 	}
 	caches := computeTaskCaches(infra)
-	if err != nil {
-		return nil, errors.Annotate(err, "RunTaskRequest.Caches could not be created").Err()
-	}
 	gracePeriod := &durationpb.Duration{
 		Seconds: build.Proto.GetGracePeriod().GetSeconds() + bbagentReservedGracePeriod,
 	}
@@ -330,8 +328,9 @@ func CreateBackendTask(ctx context.Context, buildID int64, requestID string) err
 		return tq.Fatal.Apply(errors.Reason("creating backend task for build %d has expired after %s", buildID, runTaskGiveUpTimeout.String()).Err())
 	}
 
-	// Create a backend task client
-	backend, err := clients.NewBackendClient(ctx, bld.Proto.Builder.Project, infra.Proto.Backend.Task.Id.Target, globalCfg)
+	// Initialize a TaskCreator for creating the backend task.
+	_, isLite := backendCfg.Mode.(*pb.BackendSetting_LiteMode_)
+	backend, err := clients.NewTaskCreator(ctx, bld.Proto.Builder.Project, infra.Proto.Backend.Task.Id.Target, globalCfg, isLite)
 	if err != nil {
 		return tq.Fatal.Apply(errors.Annotate(err, "failed to connect to backend service").Err())
 	}

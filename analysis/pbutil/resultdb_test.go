@@ -18,11 +18,12 @@ import (
 	"encoding/hex"
 	"testing"
 
-	. "github.com/smartystreets/goconvey/convey"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 
 	pb "go.chromium.org/luci/analysis/proto/v1"
+
+	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
-	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 func TestResultDB(t *testing.T) {
@@ -145,7 +146,7 @@ func TestResultDB(t *testing.T) {
 			So(converted.BugComponent.System.(*pb.BugComponent_Monorail).Monorail.Value, ShouldEqual, "Blink>Data")
 		})
 	})
-	Convey("SourcesFromResultDB", t, func() {
+	Convey("Sources to/from ResultDB", t, func() {
 		rdbSources := &rdbpb.Sources{
 			GitilesCommit: &rdbpb.GitilesCommit{
 				Host:       "project.googlesource.com",
@@ -164,8 +165,7 @@ func TestResultDB(t *testing.T) {
 			},
 			IsDirty: true,
 		}
-		converted := SourcesFromResultDB(rdbSources)
-		So(converted, ShouldResembleProto, &pb.Sources{
+		analysisSources := &pb.Sources{
 			GitilesCommit: &pb.GitilesCommit{
 				Host:       "project.googlesource.com",
 				Project:    "myproject/src",
@@ -182,7 +182,9 @@ func TestResultDB(t *testing.T) {
 				},
 			},
 			IsDirty: true,
-		})
+		}
+		So(SourcesFromResultDB(rdbSources), ShouldResembleProto, analysisSources)
+		So(SourcesToResultDB(analysisSources), ShouldResembleProto, rdbSources)
 	})
 	Convey("SourceRef to resultdb", t, func() {
 		sourceRef := &pb.SourceRef{
