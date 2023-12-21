@@ -33,6 +33,24 @@
       "message": "LGTM but can you add a test case that handles where output.Output is not valid UTF8",
       "revId": "a3474f9bc4870dc47f23f4b4a1780e47f4fef8b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1625f781_c8970412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-21T17:28:28Z",
+      "side": 1,
+      "message": "Done! Not merging this because changes to CLI technically end up getting deployed in a small number of chromeos builders 😐 So holding off due to deployment freeze.",
+      "parentUuid": "569b90fd_8c1b8c56",
+      "revId": "a3474f9bc4870dc47f23f4b4a1780e47f4fef8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
