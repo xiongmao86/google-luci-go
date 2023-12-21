@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb348f0_3c39fe0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-21T16:29:01Z",
+      "side": 1,
+      "message": "The command which used to fail due to invalid utf-8 was:\n\n```\n./swarming collect -server https://chromium-swarm.appspot.com -task-summary-json tmp8ve_m9at.json -task-output-stdout json -output-dir swarmingjgbctyhx -verbose -eager 668348430f70d610\n```\n\nI have tested that this does not break with new CLI version.",
+      "revId": "a3474f9bc4870dc47f23f4b4a1780e47f4fef8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
