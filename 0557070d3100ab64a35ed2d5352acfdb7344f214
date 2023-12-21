@@ -304,6 +304,24 @@
       "parentUuid": "b32f6f38_f1f206ca",
       "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32813ee_db5e7a1f",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-12-21T00:36:14Z",
+      "side": 1,
+      "message": "Would it make sense to call it deleteStaleSwarmingBot then?",
+      "parentUuid": "1d95f1ec_105c939a",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
