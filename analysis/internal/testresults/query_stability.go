@@ -1,0 +1,950 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package testresults
+
+import (
+	"context"
+	"math"
+	"time"
+
+	"cloud.google.com/go/spanner"
+
+	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/server/span"
+
+	spanutil "go.chromium.org/luci/analysis/internal/span"
+	"go.chromium.org/luci/analysis/pbutil"
+	pb "go.chromium.org/luci/analysis/proto/v1"
+)
+
+const (
+	// The maximum number of workers to run in parallel.
+	// Given 100 is the maximum number of test variants queried at once,
+	// it is desirable that maxQueryWorkers * queryBatchSize >= 100.
+	maxQueryWorkers = 10
+
+	// The size of each batch (in test variants).
+	queryBatchSize = 10
+)
+
+// QueryStabilityOptions specifies options for QueryStability().
+type QueryStabilityOptions struct {
+	// Project is the LUCI Project to query.
+	Project string
+	// SubRealms are the project-scoped realms (of the form "ci",
+	// NOT "chromium:ci") within the project to query.
+	SubRealms []string
+	// TestVariants are the test variant positions to query.
+	TestVariants []*pb.QueryTestVariantStabilityRequest_TestVariantPosition
+	// The test stability criteria to apply.
+	Criteria *pb.TestStabilityCriteria
+	// AsAtTime is latest parititon time to include in the results;
+	// outside of testing contexts, this should be the current time.
+	// QueryTestVariants returns data for the 14 day period leading
+	// up to this time.
+	AsAtTime time.Time
+}
+
+// QueryStability queries the stability of nominated test variants.
+// Used to inform exoneration decisions.
+//
+// Must be called in a Spanner transactional context. Context must
+// support multiple reads (i.e. NOT spanner.Single()) as request may
+// batched over multiple reads.
+func QueryStability(ctx context.Context, opts QueryStabilityOptions) (*pb.QueryTestVariantStabilityResponse, error) {
+	batches := partitionQueryIntoBatches(opts.TestVariants, queryBatchSize)
+
+	err := parallel.WorkPool(maxQueryWorkers, func(c chan<- func() error) {
+		for _, b := range batches {
+			// Assign batch to a local variable to ensure its current
+			// value is captured by function closures.
+			batch := b
+			c <- func() error {
+				var err error
+				batchOpts := opts
+				batchOpts.TestVariants = batch.input
+				// queryStabilityShard ensures test variants appear
+				// in the output in the same order as they appear in the
+				// input.
+				batch.output, err = queryStabilityShard(ctx, batchOpts)
+				return err
+			}
+		}
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	// The order of test variants in the output should be the
+	// same as the input. Perform the inverse to what we did
+	// in batching.
+	analysis := make([]*pb.TestVariantStabilityAnalysis, 0, len(opts.TestVariants))
+	for _, b := range batches {
+		analysis = append(analysis, b.output...)
+	}
+
+	response := &pb.QueryTestVariantStabilityResponse{
+		TestVariants: analysis,
+		Criteria:     opts.Criteria,
+	}
+	return response, nil
+}
+
+type queryStabilityBatch struct {
+	input  []*pb.QueryTestVariantStabilityRequest_TestVariantPosition
+	output []*pb.TestVariantStabilityAnalysis
+}
+
+// partitionQueryIntoBatches partitions a list of test variant positions
+// into batches.
+func partitionQueryIntoBatches(tvs []*pb.QueryTestVariantStabilityRequest_TestVariantPosition, batchSize int) []*queryStabilityBatch {
+	var batches []*queryStabilityBatch
+	batchInput := make([]*pb.QueryTestVariantStabilityRequest_TestVariantPosition, 0, batchSize)
+	for _, tv := range tvs {
+		if len(batchInput) >= batchSize {
+			batches = append(batches, &queryStabilityBatch{
+				input: batchInput,
+			})
+			batchInput = make([]*pb.QueryTestVariantStabilityRequest_TestVariantPosition, 0, batchSize)
+		}
+		batchInput = append(batchInput, tv)
+	}
+	if len(batchInput) > 0 {
+		batches = append(batches, &queryStabilityBatch{
+			input: batchInput,
+		})
+	}
+	return batches
+}
+
+// queryStabilityShard reads test stability statistics for test variants.
+// Must be called in a spanner transactional context.
+func queryStabilityShard(ctx context.Context, opts QueryStabilityOptions) ([]*pb.TestVariantStabilityAnalysis, error) {
+	type testVariant struct {
+		TestID        string
+		VariantHash   string
+		SourceRef     []byte
+		QueryPosition int64
+	}
+
+	tvs := make([]testVariant, 0, len(opts.TestVariants))
+	for _, ptv := range opts.TestVariants {
+		variantHash := ptv.VariantHash
+		if variantHash == "" {
+			variantHash = pbutil.VariantHash(ptv.Variant)
+		}
+
+		tvs = append(tvs, testVariant{
+			TestID:        ptv.TestId,
+			VariantHash:   variantHash,
+			SourceRef:     pbutil.SourceRefHash(pbutil.SourceRefFromSources(ptv.Sources)),
+			QueryPosition: pbutil.SourcePosition(ptv.Sources),
+		})
+	}
+
+	stmt := spanner.NewStatement(testStabilityQuery)
+	stmt.Params = map[string]any{
+		"project":      opts.Project,
+		"testVariants": tvs,
+		"subRealms":    opts.SubRealms,
+		"asAtTime":     opts.AsAtTime,
+		"skip":         int64(pb.TestResultStatus_SKIP),
+	}
+
+	results := make([]*pb.TestVariantStabilityAnalysis, 0, len(tvs))
+
+	index := 0
+	var b spanutil.Buffer
+	err := span.Query(ctx, stmt).Do(func(row *spanner.Row) error {
+		var (
+			testID, variantHash                           string
+			verdictsBefore, verdictsOnOrAfter             []*sourceVerdict
+			sourcePositionBuckets                         []*sourcePositionBucket
+			runFlakyVerdictsBefore, runFlakyVerdictsAfter []*sourceVerdict
+		)
+
+		err := b.FromSpanner(
+			row,
+			&testID,
+			&variantHash,
+			&verdictsBefore, &verdictsOnOrAfter,
+			&sourcePositionBuckets,
+			&runFlakyVerdictsBefore, &runFlakyVerdictsAfter,
+		)
+		if err != nil {
+			return err
+		}
+
+		analysis := &pb.TestVariantStabilityAnalysis{}
+		if testID != tvs[index].TestID || variantHash != tvs[index].VariantHash {
+			// This should never happen, as the SQL statement is designed
+			// to return results in the same order as test variants requested.
+			panic("results in incorrect order")
+		}
+		sourcePosition := tvs[index].QueryPosition
+
+		analysis.TestId = testID
+		analysis.Variant = opts.TestVariants[index].Variant
+		analysis.VariantHash = opts.TestVariants[index].VariantHash
+		analysis.FailureRate = failureRateCriteria(verdictsBefore, verdictsOnOrAfter, sourcePosition, opts.Criteria.FailureRate)
+		analysis.FlakeRate = flakeRateCriteria(sourcePositionBuckets, sourcePosition, runFlakyVerdictsBefore, runFlakyVerdictsAfter, opts.Criteria.FlakeRate)
+		results = append(results, analysis)
+		index++
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return results, nil
+}
+
+// truncateSourceVerdicts truncates verdicts such that the
+// total runs in the truncated slice is equal to maxRuns.
+//
+// If the total number of runs in verdicts is already less
+// than or equal to maxRuns, no truncation occurs.
+//
+// As individual source verdicts can represent more than one
+// run, truncation may occur inside a source verdict (dropping
+// some of its runs) to achieve the a total of maxRuns in
+// the returned slice.
+func truncateSourceVerdicts(verdicts []*sourceVerdict, maxRuns int) []*sourceVerdict {
+	var runs int
+	var result []*sourceVerdict
+	for _, verdict := range verdicts {
+		if runs >= maxRuns {
+			break
+		}
+
+		// Copy the verdict as we may drop some of its runs.
+		vc := *verdict
+
+		excessRuns := (int64(runs) + vc.ExpectedRuns + vc.UnexpectedRuns) - int64(maxRuns)
+		if excessRuns > 0 {
+			// Fairly share the runs to be removed between expected
+			// and unexpected runs.
+			unexpectedRunsToRemove := excessRuns * vc.UnexpectedRuns / (vc.ExpectedRuns + vc.UnexpectedRuns)
+			expectedRunsToRemove := excessRuns - unexpectedRunsToRemove
+
+			vc.UnexpectedRuns -= unexpectedRunsToRemove
+			vc.ExpectedRuns -= expectedRunsToRemove
+		}
+
+		runs += int(vc.ExpectedRuns + vc.UnexpectedRuns)
+		result = append(result, &vc)
+	}
+	return result
+}
+
+// flattenSourceVerdictsToRuns transforms a list of source verdicts
+// to a sequence of runs. As the order of runs within source verdicts
+// is not known, they are put in an arbitrary (fair) order.
+//
+// A value of true indicates the run was expected, false indicates
+// it was unexpected.
+func flattenSourceVerdictsToRuns(verdicts []*sourceVerdict) []bool {
+	var result []bool
+	for _, verdict := range verdicts {
+		unexpectedRuns := verdict.UnexpectedRuns
+		totalRuns := verdict.UnexpectedRuns + verdict.ExpectedRuns
+
+		var unexpectedOutput int64
+		var totalOutput int64
+		for totalOutput < totalRuns {
+			var expected bool
+
+			remainingUnexpectedRuns := (unexpectedRuns - unexpectedOutput)
+			remainingRuns := (totalRuns - totalOutput)
+
+			// What percentage of remaining runs are unexpected?
+			//
+			// In case of only unexpected runs, this will be 100.
+			// In case of only expected runs, this will be 0.
+			// Otherwise, it should be somewhere in the middle.
+			//
+			// Invariant: 0 <= remainingUnexpectedPercent <= 100.
+			remainingUnexpectedPercent := (remainingUnexpectedRuns * 100) / remainingRuns
+
+			// If we output an expected run now, what percentage
+			// of the runs output so far will be unexpected?
+			//
+			// Invariant: 0 <= unexpectedPercentIfOutputExpected < 100.
+			unexpectedPercentIfOutputExpected := (unexpectedOutput * 100) / (totalOutput + 1)
+
+			// Maintain fairness by alternating between expected
+			// and unexpected runs to keep the proportion of
+			// unexpected runs output so far and the proportion
+			// of unexpected runs remaining about equal.
+			//
+			// In case of only expected runs remaining, remainingUnexpectedPercent
+			// will equal zero so we will only output expected runs.
+			//
+			// In case of only unexpected runs remaining, remainingUnexpectedPercent
+			// will equal 100. As unexpectedPercentIfOutputExpected is
+			// always less than 100, we will only output unexpected runs.
+			if unexpectedPercentIfOutputExpected >= remainingUnexpectedPercent {
+				expected = true // output expected run.
+			} else {
+				expected = false // output unexpected run.
+			}
+
+			result = append(result, expected)
+			if !expected {
+				unexpectedOutput++
+			}
+			totalOutput++
+		}
+	}
+	return result
+}
+
+func reverseVerdicts(verdicts []*sourceVerdict) []*sourceVerdict {
+	reversed := make([]*sourceVerdict, 0, len(verdicts))
+	for i := len(verdicts) - 1; i >= 0; i-- {
+		reversed = append(reversed, verdicts[i])
+	}
+	return reversed
+}
+
+func reverseRuns(runs []bool) []bool {
+	reversed := make([]bool, 0, len(runs))
+	for i := len(runs) - 1; i >= 0; i-- {
+		reversed = append(reversed, runs[i])
+	}
+	return reversed
+}
+
+func splitOnAndAfterExamples(onOrAfterExamples []*sourceVerdict, sourcePosition int64) (on, after []*sourceVerdict) {
+	on = make([]*sourceVerdict, 0, len(onOrAfterExamples))
+	after = make([]*sourceVerdict, 0, len(onOrAfterExamples))
+
+	for _, v := range onOrAfterExamples {
+		if v.SourcePosition == sourcePosition {
+			on = append(on, v)
+		} else {
+			after = append(after, v)
+		}
+	}
+	return on, after
+}
+
+// failureRateCriteria applies the failure rate criteria to a test variant
+// at a given source position.
+//
+// beforeExamples is a list of (up to) 10 source verdicts with source position
+// just prior to the queried source position. The list shall be ordered with
+// the source verdict nearest the queried source position appearing first.
+//
+// afterExamples is a list of (up to) 10 source verdicts with source position
+// equal to,or just after, the queried source position. The list shall be
+// ordered with the source verdict nearest the queried source position
+// appearing first.
+//
+// criteria defines the failure rate thresholds to apply.
+func failureRateCriteria(beforeExamples, onOrAfterExamples []*sourceVerdict, sourcePosition int64, criteria *pb.TestStabilityCriteria_FailureRateCriteria) *pb.TestVariantStabilityAnalysis_FailureRate {
+	onExamples, afterExamples := splitOnAndAfterExamples(onOrAfterExamples, sourcePosition)
+	onExamples = truncateSourceVerdicts(onExamples, 10)
+
+	onRuns := flattenSourceVerdictsToRuns(onExamples)
+
+	// The window size is 10, and the window will always contain any runs on the queried
+	// source position. Additional runs may come from before or after.
+	// Note: For the passed examples, the first example is the one nearest to the query
+	// position, so truncating keeps only the examples closest to the queried source position.
+	beforeExamples = truncateSourceVerdicts(beforeExamples, 10-len(onRuns))
+	afterExamples = truncateSourceVerdicts(afterExamples, 10-len(onRuns))
+
+	beforeRuns := flattenSourceVerdictsToRuns(beforeExamples)
+	afterRuns := flattenSourceVerdictsToRuns(afterExamples)
+
+	consecutive := consecutiveFailures(reverseRuns(afterRuns), onRuns, beforeRuns)
+
+	// Put runs in chronological order:
+	// 0                 ....          len(runs)-1
+	// <--- more recent  <query position>  less recent --->
+	//
+	// We need to reverse afterRuns as it is sorted with the first element
+	// closest to the query position.
+	runs := append(append(reverseRuns(afterRuns), onRuns...), beforeRuns...)
+	maxFailuresInWindow := failuresInWindow(runs, 10)
+
+	// Also put source verdicts in chronological order.
+	// 0                 ....          len(examples)-1
+	// <--- more recent  <query position>  less recent --->
+	examples := append(append(reverseVerdicts(afterExamples), onExamples...), beforeExamples...)
+
+	return &pb.TestVariantStabilityAnalysis_FailureRate{
+		IsMet: (consecutive >= int(criteria.ConsecutiveFailureThreshold) ||
+			maxFailuresInWindow >= int(criteria.FailureThreshold)),
+		UnexpectedTestRuns:            int32(maxFailuresInWindow),
+		ConsecutiveUnexpectedTestRuns: int32(consecutive),
+		RecentVerdicts:                toPBFailureRateRecentVerdict(examples),
+	}
+}
+
+// failuresInWindow considers all sliding windows of size
+// windowSize over the slice runs, and returns the maximum number
+// of unexpected runs in any such window.
+//
+// Calling conventions:
+// - runs[i] is true iff the i-th run is expected.
+func failuresInWindow(runs []bool, windowSize int) int {
+	// If the number of runs is less than the window size, consider
+	// the runs that remain as a single window.
+	if len(runs) < windowSize {
+		windowSize = len(runs)
+	}
+
+	failureCount := 0
+	for i := 0; i < windowSize; i++ {
+		if !runs[i] {
+			failureCount++
+		}
+	}
+	// Now failureCount = COUNT_UNEXPECTED(runs[0:windowSize])
+
+	maxFailuresInWindow := failureCount
+	for i := 1; i+windowSize-1 < len(runs); i++ {
+		// Slide the window one position.
+		if !runs[i-1] {
+			failureCount--
+		}
+		if !runs[i+windowSize-1] {
+			failureCount++
+		}
+		// Now failureCount = COUNT_UNEXPECTED(runs[i:windowSize+i])
+
+		if failureCount > maxFailuresInWindow {
+			maxFailuresInWindow = failureCount
+		}
+	}
+	return maxFailuresInWindow
+}
+
+// consecutiveFailures returns the number of consecutive failures present
+// at the start or end of the runs slice, where those consecutive failures
+// also pass the query position.
+//
+// If the consecutive failures do not pass the query position, this method
+// returns 0.
+// If there are consecutive failures but none touch the start or end
+// of the runs slice, this method also returns 0.
+//
+// Example:
+//
+//	  [U U U U U E E U E E U U E] = runs
+//		      ^
+//	 	Query Position (queryIndex = 3)
+//
+// The method returns 5, because of there is a chain of 5 consecutive
+// failures starting at the start of the runs slice, and that chain
+// passes by the query position.
+//
+// The following conventions apply to arguments:
+//   - runs[i] is true iff the run at index i was expected.
+//   - the query position is interpreted as being between
+//     runs[queryIndex-1] and runs[queryIndex].
+func consecutiveFailures(afterRuns, onRuns, beforeRuns []bool) int {
+	for _, r := range onRuns {
+		if r {
+			// There is an expected run on the queried source position.
+			// The failures cannot be consecutive up to and including
+			// the source position from either side.
+			return 0
+		}
+	}
+
+	// The number of consecutive runs in afterRuns, starting from
+	// the side of the queried source position.
+	afterRunsConsecutive := len(afterRuns)
+	for i := len(afterRuns) - 1; i >= 0; i-- {
+		if afterRuns[i] {
+			// We encountered an expected run.
+			afterRunsConsecutive = (len(afterRuns) - 1) - i
+		}
+	}
+
+	beforeRunsConsecutive := len(beforeRuns)
+	for i := 0; i < len(beforeRuns); i++ {
+		if beforeRuns[i] {
+			// We encountered an expected run.
+			beforeRunsConsecutive = i
+		}
+	}
+
+	if len(afterRuns) == afterRunsConsecutive {
+		// All runs after the source position are unexpected.
+		// Additionally, we know all runs on the source position are unexpected.
+		return len(afterRuns) + len(onRuns) + beforeRunsConsecutive
+	}
+	if len(beforeRuns) == beforeRunsConsecutive {
+		// All runs before the source position are unexpected.
+		// Additionally, we know all runs on the source position are unexpected.
+		return len(beforeRuns) + len(onRuns) + afterRunsConsecutive
+	}
+	return 0
+}
+
+// failureRateCriteria applies the flake rate criteria to a test variant
+// at a given source position.
+func flakeRateCriteria(buckets []*sourcePositionBucket, querySourcePosition int64, beforeExamples, afterExamples []*sourceVerdict, criteria *pb.TestStabilityCriteria_FlakeRateCriteria) *pb.TestVariantStabilityAnalysis_FlakeRate {
+	// Query the soure position +/- 1 week.
+	window := queryBuckets(buckets, querySourcePosition, 7*24*time.Hour)
+
+	runFlaky, total := countVerdicts(window)
+	if total < int64(criteria.MinWindow) {
+		// If the sample size is not large enough, revert to querying the full
+		// 14 days of data. This exists to improve performance on infrequently
+		// run tests at the cost of some recency.
+		window = buckets
+		runFlaky, total = countVerdicts(window)
+	}
+
+	// Find examples from the window considered.
+	var examples []*sourceVerdict
+	if len(window) > 0 {
+		// Examples arrive sorted such that those closest to the queried source
+		// position are first.
+		// Flip and combine them so that the most recent (latest source position)
+		// are first.
+		allExamples := append(reverseVerdicts(afterExamples), beforeExamples...)
+
+		startPosition := window[0].StartSourcePosition
+		endPosition := window[len(window)-1].EndSourcePosition
+
+		for _, e := range allExamples {
+			if startPosition <= e.SourcePosition && e.SourcePosition <= endPosition {
+				examples = append(examples, e)
+			}
+		}
+	}
+
+	flakeRate := 0.0
+	if total > 0 {
+		flakeRate = float64(runFlaky) / float64(total)
+	}
+
+	return &pb.TestVariantStabilityAnalysis_FlakeRate{
+		IsMet:            runFlaky >= int64(criteria.FlakeThreshold) && flakeRate >= criteria.FlakeRateThreshold,
+		RunFlakyVerdicts: int32(runFlaky),
+		TotalVerdicts:    int32(total),
+		FlakeExamples:    toPBFlakeRateVerdictExample(examples),
+	}
+}
+
+func countVerdicts(buckets []*sourcePositionBucket) (runFlaky, total int64) {
+	for _, b := range buckets {
+		runFlaky += b.RunFlakyVerdicts
+		total += b.TotalVerdicts
+	}
+	return runFlaky, total
+}
+
+// queryBuckets returns the slice of buckets that corresponds to
+// querying a time interval `interval` before and after a specified
+// source position, `querySourcePosition`.
+//
+// For example, query position 123456 +/- 1 week.
+//
+// To convert a time interval to a range of source positions,
+// this method computes an approximate time corresponding to each
+// source position. The time assigned to a source position
+// is the earliest partition time that source position (or a
+// later position) has been observed.
+//
+// buckets should be in ascending order by source position.
+func queryBuckets(buckets []*sourcePositionBucket, querySourcePosition int64, interval time.Duration) []*sourcePositionBucket {
+	if len(buckets) == 0 {
+		return buckets
+	}
+
+	// earliestSourcePositionAvailability[i] represents the earliest partition time
+	// observed for a test result with a source position at or after buckets[i].StartSourcePosition.
+	//
+	// Intuitively, it represents a best guess estimate about the time a source position
+	// was first available in the repository. It is also consistent in the sense that
+	// an earlier source position will never have a later time associated with it than
+	// a later source position.
+	earliestSourcePositionAvailability := make([]time.Time, len(buckets))
+	earliestTime := time.Date(9999, 12, 31, 23, 59, 59, 0, time.UTC)
+
+	// Start at the more recent (larger) commit position and work backwards
+	// to the past.
+	for i := len(buckets) - 1; i >= 0; i-- {
+		b := buckets[i]
+		if b.EndSourcePosition < b.StartSourcePosition {
+			panic("end source position should be equal to or after start source position")
+		}
+		if i < len(buckets)-2 && !(buckets[i].EndSourcePosition < buckets[i+1].StartSourcePosition) {
+			panic("end source position of bucket should be before start source position of next bucket")
+		}
+		// Regardless of the earliest time a source position in this bucket was observed,
+		// if a bucket with a later source position had an earlier time, we should use that.
+		// This is because the later source positions build upon earlier sources positions,
+		// so the earlier source positions must have been available at that time too.
+		if b.EarliestPartitionTime.Before(earliestTime) {
+			earliestTime = b.EarliestPartitionTime
+		}
+		earliestSourcePositionAvailability[i] = earliestTime
+	}
+
+	// Find the nearest bucket that includes, or is prior to, the queried commit position.
+	queryIndex := 0
+	for i, b := range buckets {
+		if b.StartSourcePosition > querySourcePosition {
+			break
+		}
+		queryIndex = i
+	}
+
+	// The time approximately corresponding to the queried source position.
+	queryTime := earliestSourcePositionAvailability[queryIndex]
+	queryStartTime := queryTime.Add(-interval)
+	queryEndTime := queryTime.Add(interval)
+
+	startIndex := findIndexOfTime(earliestSourcePositionAvailability, queryStartTime)
+	endIndex := findIndexOfTime(earliestSourcePositionAvailability, queryEndTime)
+	return buckets[startIndex : endIndex+1]
+}
+
+// findIndexOfTime returns the index of the slice element which is closest to
+// the specified `query` time.
+// Returns -1 if the slice is empty.
+func findIndexOfTime(times []time.Time, query time.Time) int {
+	bestIndex := -1
+	bestDelta := time.Duration(math.MaxInt64)
+	for i, t := range times {
+		delta := query.Sub(t).Abs()
+		if delta < bestDelta {
+			bestDelta = delta
+			bestIndex = i
+		}
+	}
+	return bestIndex
+}
+
+// sourceVerdict is used to store an example source verdict returned by
+// a Spanner query.
+type sourceVerdict struct {
+	SourcePosition int64
+	// Verdicts considered by the analysis have at most one CL tested,
+	// which is set below (if present).
+	ChangelistHost        spanner.NullString
+	ChangelistChange      spanner.NullInt64
+	ChangelistPatchset    spanner.NullInt64
+	ChangelistOwnerKind   spanner.NullString
+	IngestedInvocationIds []string
+	UnexpectedRuns        int64
+	ExpectedRuns          int64
+}
+
+func toPBFailureRateRecentVerdict(verdicts []*sourceVerdict) []*pb.TestVariantStabilityAnalysis_FailureRate_RecentVerdict {
+	results := make([]*pb.TestVariantStabilityAnalysis_FailureRate_RecentVerdict, 0, len(verdicts))
+	for _, v := range verdicts {
+		var changelists []*pb.Changelist
+		if v.ChangelistHost.Valid {
+			changelists = append(changelists, &pb.Changelist{
+				Host:      decompressHost(v.ChangelistHost.StringVal),
+				Change:    v.ChangelistChange.Int64,
+				Patchset:  int32(v.ChangelistPatchset.Int64),
+				OwnerKind: ownerKindFromDB(v.ChangelistOwnerKind.StringVal),
+			})
+		}
+
+		results = append(results, &pb.TestVariantStabilityAnalysis_FailureRate_RecentVerdict{
+			Position:       v.SourcePosition,
+			Changelists:    changelists,
+			Invocations:    v.IngestedInvocationIds,
+			UnexpectedRuns: int32(v.UnexpectedRuns),
+			TotalRuns:      int32(v.ExpectedRuns + v.UnexpectedRuns),
+		})
+	}
+	return results
+}
+
+func toPBFlakeRateVerdictExample(verdicts []*sourceVerdict) []*pb.TestVariantStabilityAnalysis_FlakeRate_VerdictExample {
+	results := make([]*pb.TestVariantStabilityAnalysis_FlakeRate_VerdictExample, 0, len(verdicts))
+	for _, v := range verdicts {
+		var changelists []*pb.Changelist
+		if v.ChangelistHost.Valid {
+			changelists = append(changelists, &pb.Changelist{
+				Host:      decompressHost(v.ChangelistHost.StringVal),
+				Change:    v.ChangelistChange.Int64,
+				Patchset:  int32(v.ChangelistPatchset.Int64),
+				OwnerKind: ownerKindFromDB(v.ChangelistOwnerKind.StringVal),
+			})
+		}
+
+		results = append(results, &pb.TestVariantStabilityAnalysis_FlakeRate_VerdictExample{
+			Position:    v.SourcePosition,
+			Changelists: changelists,
+			Invocations: v.IngestedInvocationIds,
+		})
+	}
+	return results
+}
+
+// sourcePositionBucket represents a range of commit positions for
+// a given test variant.
+type sourcePositionBucket struct {
+	// Starting source position. Inclusive.
+	StartSourcePosition int64
+	// Ending source position. Inclusive.
+	EndSourcePosition int64
+	// The earliest partition time of a test result in the bucket.
+	EarliestPartitionTime time.Time
+	// The total number of source verdicts in the bucket.
+	TotalVerdicts int64
+	// The total number of run-flaky source verdicts in the bucket.
+	RunFlakyVerdicts int64
+}
+
+var testStabilityQuery = `
+WITH test_variant_verdicts AS (
+	SELECT
+		Index,
+		tv.TestId,
+		tv.VariantHash,
+		tv.QueryPosition,
+		ARRAY(
+			-- Filter verdicts to at most one per changelist under test.
+			-- Don't filter verdicts without an unsubmitted changelist
+			-- under test (i.e. postsubmit data).
+			SELECT
+				ANY_VALUE(
+					STRUCT(
+						SourcePosition,
+						ChangelistHost,
+						ChangelistChange,
+						ChangelistPatchset,
+						ChangelistOwnerKind,
+						IngestedInvocationIds,
+						MaxPartitionTime,
+						MinPartitionTime,
+						UnexpectedRuns,
+						ExpectedRuns
+					)
+					-- For any CL, prefer the verdict that is flaky.
+					-- Then prefer the verdict that is closest to the queried
+					-- source position.
+					HAVING MIN ABS(SourcePosition - tv.QueryPosition) + IF(UnexpectedRuns > 0 AND ExpectedRuns > 0, -1000 * 1000 * 1000, 0)
+				) AS Verdict,
+			FROM (
+				-- Flatten test runs to source verdicts.
+				SELECT
+					SourcePosition,
+					ChangelistHost,
+					ChangelistChange,
+					ChangelistPatchset,
+          ANY_VALUE(ChangelistOwnerKind) AS ChangelistOwnerKind,
+					ANY_VALUE(HasDirtySources) AS HasDirtySources,
+					ANY_VALUE(IF(HasDirtySources, IngestedInvocationId, NULL)) AS DirtySourcesUniqifier,
+					ARRAY_AGG(IngestedInvocationId) as IngestedInvocationIds,
+					MAX(PartitionTime) as MaxPartitionTime,
+					MIN(PartitionTime) as MinPartitionTime,
+					COUNTIF(UnexpectedRun) as UnexpectedRuns,
+					COUNTIF(NOT UnexpectedRun) as ExpectedRuns,
+				FROM (
+					-- Flatten test results to test runs.
+					SELECT
+						PartitionTime,
+						IngestedInvocationId,
+						RunIndex,
+						LOGICAL_AND(COALESCE(IsUnexpected, FALSE)) AS UnexpectedRun,
+						ANY_VALUE(SourcePosition) AS SourcePosition,
+						ANY_VALUE(ChangelistHosts)[SAFE_OFFSET(0)] AS ChangelistHost,
+						ANY_VALUE(ChangelistChanges)[SAFE_OFFSET(0)] AS ChangelistChange,
+						ANY_VALUE(ChangelistPatchsets)[SAFE_OFFSET(0)] AS ChangelistPatchset,
+						ANY_VALUE(ChangelistOwnerKinds)[SAFE_OFFSET(0)] AS ChangelistOwnerKind,
+						ANY_VALUE(HasDirtySources) AS HasDirtySources
+					FROM TestResults
+					WHERE Project = @project
+						AND PartitionTime >= TIMESTAMP_SUB(@asAtTime, INTERVAL 14 DAY)
+						AND PartitionTime < @asAtTime
+						AND TestId = tv.TestId
+						AND VariantHash = tv.VariantHash
+						AND SourceRefHash = tv.SourceRefHash
+						AND SubRealm IN UNNEST(@subRealms)
+						-- Exclude skipped results.
+						AND Status <> @skip
+						-- Exclude test results testing multiple CLs, as
+						-- we cannot ensure at most one verdict per CL for
+						-- them.
+						AND (
+							ChangelistHosts IS NULL OR
+							ARRAY_LENGTH(ChangelistHosts) = 0 OR
+
+							-- If there is a CL under test it may not be authored by automation.
+							-- Automatic uprev automation will happily upload out CL after CL
+							-- with essentially the same change, that breaks the same test.
+							-- This adds more noise than signal.
+							(ARRAY_LENGTH(ChangelistHosts) = 1 AND ChangelistOwnerKinds[SAFE_OFFSET(0)] <> 'A')
+						)
+					GROUP BY PartitionTime, IngestedInvocationId, RunIndex
+				)
+				GROUP BY
+					-- Base source position tested
+					SourcePosition,
+					-- Patchset applied ontop of base sources (if any)
+					ChangelistHost, ChangelistChange, ChangelistPatchset,
+					-- If sources are marked dirty, then sources must be treated as unique
+					-- per invocation. (I.E. then source verdict == test verdict).
+					IF(HasDirtySources, IngestedInvocationId, NULL)
+			)
+			-- Deduplicate to at most one per CL. For source verdicts not related
+			-- to a CL, no deduplication shall occur.
+			GROUP BY
+				-- Changelist applied ontop of base sources (if any), excluding patchset number.
+				ChangelistHost, ChangelistChange,
+				-- If there is no CL under test, then the original source verdicts
+				-- may be kept.
+				IF(ChangelistHost IS NULL, SourcePosition, NULL),
+				IF(ChangelistHost IS NULL, DirtySourcesUniqifier, NULL)
+			ORDER BY Verdict.SourcePosition DESC, Verdict.MaxPartitionTime DESC
+		) AS Verdicts,
+	FROM UNNEST(@testVariants) tv WITH OFFSET Index
+)
+
+SELECT
+	TestId,
+	VariantHash,
+	ARRAY(
+		SELECT AS STRUCT
+			SourcePosition,
+			ChangelistHost,
+			ChangelistChange,
+			ChangelistPatchset,
+			ChangelistOwnerKind,
+			IngestedInvocationIds,
+			UnexpectedRuns,
+			ExpectedRuns
+		FROM UNNEST(Verdicts) v
+		WHERE v.SourcePosition >= QueryPosition
+		ORDER BY SourcePosition ASC, MaxPartitionTime DESC
+		-- The actual criteria is for 10 runs, not 10 source verdicts,
+		-- but this is hard to implement in SQL so we'll do post-filtering
+		-- in the app.
+		LIMIT 10
+	) as FailureRateVerdictsOnOrAfter,
+	ARRAY(
+		SELECT AS STRUCT
+			SourcePosition,
+			ChangelistHost,
+			ChangelistChange,
+			ChangelistPatchset,
+			ChangelistOwnerKind,
+			IngestedInvocationIds,
+			UnexpectedRuns,
+			ExpectedRuns
+		FROM UNNEST(Verdicts) v
+		WHERE v.SourcePosition < QueryPosition
+		ORDER BY SourcePosition DESC, MaxPartitionTime DESC
+		-- The actual criteria is for 10 runs, not 10 source verdicts,
+		-- but this is hard to implement in SQL so we'll do post-filtering
+		-- in the app.
+		LIMIT 10
+	) as FailureRateVerdictsBefore,
+	ARRAY(
+		-- The design calls for us to:
+		-- 1. convert the query position to a partition time,
+		-- 2. calculate a window +/- 7 days from that time,
+		-- 3. convert that time window back to source position range
+		-- 4. query that source position range and count the number of
+		---   (and proportion of) flaky verdicts in the range.
+		--
+		-- As Spanner does not have analytic functions, steps 1-3 are
+		-- hard to do in Spanner.
+		--
+		-- Returning all verdicts the backend to run the analysis there
+		-- is also not viable, as a test variant may have up to ~10,000
+		-- source verdicts per two week period. This would imply a transfer
+		-- of around 1 MB per test variant (or 100 MB in total for 1
+		-- test variants) to the backend.
+		--
+		-- Therefore, we use an approximate implementation.
+		-- We partition the source verdicts into 100 source position ranges,
+		-- maintaining the earliest partition time for each. This allows
+		-- the window to be computed by AppEngine after the query returns.
+		--
+		-- Each bucket also maintains counts of flaky verdicts and total
+		-- source verdicts. Because of this, there is no need to perform
+		-- a follow-up query; once we determine the window, we simply count
+		-- the verdicts in the buckets we determined to be part of that window.
+		SELECT AS STRUCT
+			FLOOR(Index * 100 / ARRAY_LENGTH(SourcePositions)) as BucketKey,
+			MIN(SourcePosition) as StartSourcePosition,
+			MAX(SourcePosition) as EndSourcePosition,
+			MIN(EarliestPartitionTime) as EarliestPartitionTime,
+			SUM(TotalVerdicts) as TotalVerdicts,
+			SUM(FlakyVerdicts) as FlakyVerdicts,
+		FROM (
+			SELECT
+				ARRAY(
+					-- Group source verdicts by source position first,
+					-- so that buckets do not contain only part of a source
+					-- position.
+					SELECT AS STRUCT
+						SourcePosition,
+						MIN(MinPartitionTime) as EarliestPartitionTime,
+						COUNT(1) as TotalVerdicts,
+						COUNTIF(UnexpectedRuns > 0 AND ExpectedRuns > 0) as FlakyVerdicts,
+					FROM UNNEST(Verdicts) v
+					GROUP BY SourcePosition
+					ORDER BY SourcePosition
+				) AS SourcePositions
+		), UNNEST(SourcePositions) sp WITH OFFSET Index
+		GROUP BY 1
+		ORDER BY BucketKey
+	) AS FlakeRateBuckets,
+	-- We do not yet know exactly the range of commit positions
+	-- that we will end up using for the flake rate criteria.
+	-- Get (up to) 10 examples of flake each side of the
+	-- query position, so that regardless of where the
+	-- window falls, we will be able to get 10 examples.
+	ARRAY(
+		SELECT AS STRUCT
+			SourcePosition,
+			ChangelistHost,
+			ChangelistChange,
+			ChangelistPatchset,
+			ChangelistOwnerKind,
+			IngestedInvocationIds,
+			UnexpectedRuns,
+			ExpectedRuns
+		FROM UNNEST(Verdicts) v WITH OFFSET Index
+		WHERE UnexpectedRuns > 0 AND ExpectedRuns > 0
+		  AND v.SourcePosition >= QueryPosition
+		ORDER BY SourcePosition DESC, MaxPartitionTime DESC
+		LIMIT 10
+	) as FlakeExamplesBefore,
+	ARRAY(
+		SELECT AS STRUCT
+			SourcePosition,
+			ChangelistHost,
+			ChangelistChange,
+			ChangelistPatchset,
+			ChangelistOwnerKind,
+			IngestedInvocationIds,
+			UnexpectedRuns,
+			ExpectedRuns
+		FROM UNNEST(Verdicts) v WITH OFFSET Index
+		WHERE UnexpectedRuns > 0 AND ExpectedRuns > 0
+		  AND v.SourcePosition < QueryPosition
+		ORDER BY SourcePosition ASC, MaxPartitionTime DESC
+		LIMIT 10
+	) as FlakeExamplesAfter,
+FROM test_variant_verdicts
+ORDER BY Index
+`
