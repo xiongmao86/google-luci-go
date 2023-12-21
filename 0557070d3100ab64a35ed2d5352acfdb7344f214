@@ -286,6 +286,24 @@
       "parentUuid": "efb1c619_9624568a",
       "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d95f1ec_105c939a",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-12-21T00:33:15Z",
+      "side": 1,
+      "message": "Mostly, We also check if there was an explicit delete. And if none of these conditions are fulfilled we also set created time.",
+      "parentUuid": "b32f6f38_f1f206ca",
+      "revId": "0557070d3100ab64a35ed2d5352acfdb7344f214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
