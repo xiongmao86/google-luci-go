@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a34aae_9c900781",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-12-21T16:48:08Z",
+      "side": 1,
+      "message": "So I\u0027m a bit confused by the 0x9c here, It seems like we\u0027re checkinng here that it starts with blob[0] \u003d x and ends with one of the to possible headers for zlib, but 0x9c directly matches the bytes string they have in the description while 0x5e matches the conversion of the ^ character to hex.",
+      "range": {
+        "startLine": 1769,
+        "startChar": 26,
+        "endLine": 1769,
+        "endChar": 81
+      },
+      "revId": "9fc4d041eda58e6d532b49333b70a23da6539eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ce2b70d3_22ef4428",
