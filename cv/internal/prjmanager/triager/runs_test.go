@@ -17,10 +17,16 @@ package triager
 import (
 	"testing"
 
+	"go.chromium.org/luci/auth/identity"
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/cvtesting"
+	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/run"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestFindImmediateHardDeps(t *testing.T) {
@@ -117,6 +123,122 @@ func TestFindImmediateHardDeps(t *testing.T) {
 			So(rs.findImmediateHardDeps(cl2.pcl), ShouldEqual, CLIDs(cl1.pcl))
 			So(rs.findImmediateHardDeps(cl3.pcl), ShouldEqual, CLIDs(cl2.pcl))
 			So(rs.findImmediateHardDeps(cl4.pcl), ShouldEqual, CLIDs(cl3.pcl))
+		})
+	})
+}
+
+func TestQuotaPayer(t *testing.T) {
+	t.Parallel()
+
+	Convey("quotaPayer", t, func() {
+		cl := &changelist.CL{
+			ID: 1234,
+		}
+		owner := identity.Identity("user:user-1@example.com")
+		trigg := identity.Identity("user:user-2@example.com")
+		tr := &run.Trigger{}
+
+		Convey("panics", func() {
+			var expected string
+			Convey("if owner is empty", func() {
+				owner = ""
+				expected = "empty owner"
+			})
+			Convey("if owner is annoymous", func() {
+				owner = identity.AnonymousIdentity
+				expected = "the CL owner is anonymous"
+			})
+			Convey("if mode is not standard but definition is missing", func() {
+				tr.Mode = "custom-mode"
+				expected = `nil ModeDefinition for non-standard mode "custom-mode"`
+			})
+			Convey("if mode is not standard and the CQ value is invalid", func() {
+				tr.Mode = "custom-mode"
+				tr.ModeDefinition = &cfgpb.Mode{
+					Name:            "custom-mode",
+					CqLabelValue:    0,
+					TriggeringLabel: "custom-label",
+				}
+				expected = `invalid CQ value 0 on mode "custom-mode"`
+			})
+
+			So(func() { quotaPayer(cl, owner, trigg, tr) }, ShouldPanicLike, expected)
+		})
+
+		Convey("with NewPatchsetRun", func() {
+			// must be the owner always.
+			tr.Mode = string(run.NewPatchsetRun)
+			tr.AutoSubmitEnabled = false
+			So(quotaPayer(cl, owner, trigg, tr), ShouldEqual, owner)
+			tr.AutoSubmitEnabled = true
+			So(quotaPayer(cl, owner, trigg, tr), ShouldEqual, owner)
+		})
+
+		Convey("with Dry-Run", func() {
+			Convey("by the StandardMode with AS", func() {
+				tr.Mode = string(run.DryRun)
+				tr.AutoSubmitEnabled = true
+			})
+			Convey("by the StandardMode without AS", func() {
+				tr.Mode = string(run.DryRun)
+				tr.AutoSubmitEnabled = false
+			})
+			Convey("by the CustomMode with AS", func() {
+				tr.Mode = "custom-mode"
+				tr.ModeDefinition = &cfgpb.Mode{
+					Name:            "custom-mode",
+					CqLabelValue:    trigger.CQVoteByMode(run.DryRun),
+					TriggeringLabel: "custom-label",
+				}
+				tr.AutoSubmitEnabled = false
+			})
+			Convey("by the CustomMode without AS", func() {
+				tr.Mode = "custom-mode"
+				tr.ModeDefinition = &cfgpb.Mode{
+					Name:            "custom-mode",
+					CqLabelValue:    trigger.CQVoteByMode(run.DryRun),
+					TriggeringLabel: "custom-label",
+				}
+				tr.AutoSubmitEnabled = false
+			})
+
+			// Must be the triggerer always.
+			So(quotaPayer(cl, owner, trigg, tr), ShouldEqual, trigg)
+		})
+		Convey("with Full-Run", func() {
+			var expected identity.Identity
+			Convey("by the StandardMode with AS", func() {
+				tr.Mode = string(run.FullRun)
+				tr.AutoSubmitEnabled = true
+				expected = owner
+			})
+			Convey("by the StandardMode without AS", func() {
+				tr.Mode = string(run.FullRun)
+				tr.AutoSubmitEnabled = false
+				expected = trigg
+			})
+			Convey("by the CustomMode with AS", func() {
+				tr.Mode = "custom-mode"
+				tr.ModeDefinition = &cfgpb.Mode{
+					Name:            "custom-mode",
+					CqLabelValue:    trigger.CQVoteByMode(run.FullRun),
+					TriggeringLabel: "custom-label",
+				}
+				tr.AutoSubmitEnabled = true
+				expected = owner
+			})
+			Convey("by the CustomMode without AS", func() {
+				tr.Mode = "custom-mode"
+				tr.ModeDefinition = &cfgpb.Mode{
+					Name:            "custom-mode",
+					CqLabelValue:    trigger.CQVoteByMode(run.FullRun),
+					TriggeringLabel: "custom-label",
+				}
+				tr.AutoSubmitEnabled = false
+				expected = trigg
+			})
+
+			So(quotaPayer(cl, owner, trigg, tr), ShouldEqual, expected)
 		})
 	})
 }
