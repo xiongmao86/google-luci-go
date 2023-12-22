@@ -88,10 +88,29 @@ func TestFindCQTrigger(t *testing.T) {
 			}}
 			t := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
 			c.So(t, la.ShouldResembleProto, &run.Trigger{
-				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
-				Mode:            string(run.DryRun),
-				GerritAccountId: user1.GetAccountId(),
-				Email:           user1.GetEmail(),
+				Time:              timestamppb.New(now.Add(-15 * time.Minute)),
+				Mode:              string(run.DryRun),
+				GerritAccountId:   user1.GetAccountId(),
+				Email:             user1.GetEmail(),
+				AutoSubmitEnabled: false,
+			})
+
+			c.Convey("With AutoSubmit enabled", func() {
+				ci.Labels[AutoSubmitLabelName] = &gerritpb.LabelInfo{
+					All: []*gerritpb.ApprovalInfo{{
+						User:  user1,
+						Value: 1,
+						Date:  timestamppb.New(now.Add(-15 * time.Minute)),
+					}},
+				}
+				t := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
+				c.So(t, la.ShouldResembleProto, &run.Trigger{
+					Time:              timestamppb.New(now.Add(-15 * time.Minute)),
+					Mode:              string(run.DryRun),
+					GerritAccountId:   user1.GetAccountId(),
+					Email:             user1.GetEmail(),
+					AutoSubmitEnabled: true,
+				})
 			})
 		})
 		c.Convey(">CQ+2 is clamped to CQ+2", func() {
@@ -102,10 +121,11 @@ func TestFindCQTrigger(t *testing.T) {
 			}}
 			t := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
 			c.So(t, la.ShouldResembleProto, &run.Trigger{
-				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
-				Mode:            string(run.FullRun),
-				GerritAccountId: user1.GetAccountId(),
-				Email:           user1.GetEmail(),
+				Time:              timestamppb.New(now.Add(-15 * time.Minute)),
+				Mode:              string(run.FullRun),
+				GerritAccountId:   user1.GetAccountId(),
+				Email:             user1.GetEmail(),
+				AutoSubmitEnabled: false,
 			})
 		})
 		c.Convey("Earliest votes wins", func() {
@@ -123,10 +143,11 @@ func TestFindCQTrigger(t *testing.T) {
 			}
 			t := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
 			c.So(t, la.ShouldResembleProto, &run.Trigger{
-				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
-				Mode:            string(run.DryRun),
-				GerritAccountId: user1.GetAccountId(),
-				Email:           user1.GetEmail(),
+				Time:              timestamppb.New(now.Add(-15 * time.Minute)),
+				Mode:              string(run.DryRun),
+				GerritAccountId:   user1.GetAccountId(),
+				Email:             user1.GetEmail(),
+				AutoSubmitEnabled: false,
 			})
 			c.Convey("except when some later run was canceled via botdata message", func() {
 				cancelMsg, err := botdata.Append("", botdata.BotData{
@@ -138,10 +159,11 @@ func TestFindCQTrigger(t *testing.T) {
 				ci.Messages = append(ci.Messages, &gerritpb.ChangeMessageInfo{Message: cancelMsg})
 				t := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
 				c.So(t, la.ShouldResembleProto, &run.Trigger{
-					Time:            timestamppb.New(now.Add(-5 * time.Minute)),
-					Mode:            string(run.DryRun),
-					GerritAccountId: user2.GetAccountId(),
-					Email:           user2.GetEmail(),
+					Time:              timestamppb.New(now.Add(-5 * time.Minute)),
+					Mode:              string(run.DryRun),
+					GerritAccountId:   user2.GetAccountId(),
+					Email:             user2.GetEmail(),
+					AutoSubmitEnabled: false,
 				})
 			})
 		})
@@ -170,10 +192,11 @@ func TestFindCQTrigger(t *testing.T) {
 			}
 			t := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
 			c.So(t, la.ShouldResembleProto, &run.Trigger{
-				Time:            timestamppb.New(now.Add(-10 * time.Minute)),
-				Mode:            string(run.FullRun),
-				GerritAccountId: user2.GetAccountId(),
-				Email:           user2.GetEmail(),
+				Time:              timestamppb.New(now.Add(-10 * time.Minute)),
+				Mode:              string(run.FullRun),
+				GerritAccountId:   user2.GetAccountId(),
+				Email:             user2.GetEmail(),
+				AutoSubmitEnabled: false,
 			})
 		})
 		c.Convey("Sticky Vote bumps trigger time to cur revision creation time", func() {
@@ -189,10 +212,11 @@ func TestFindCQTrigger(t *testing.T) {
 			}
 			t := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
 			c.So(t, la.ShouldResembleProto, &run.Trigger{
-				Time:            timestamppb.New(now.Add(-10 * time.Minute)),
-				Mode:            string(run.FullRun),
-				GerritAccountId: user1.GetAccountId(),
-				Email:           user1.GetEmail(),
+				Time:              timestamppb.New(now.Add(-10 * time.Minute)),
+				Mode:              string(run.FullRun),
+				GerritAccountId:   user1.GetAccountId(),
+				Email:             user1.GetEmail(),
+				AutoSubmitEnabled: false,
 			})
 		})
 		c.Convey("Additional modes", func() {
@@ -223,11 +247,12 @@ func TestFindCQTrigger(t *testing.T) {
 			c.Convey("Simplest possible custom run", func() {
 				t := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
 				c.So(t, la.ShouldResembleProto, &run.Trigger{
-					Time:            timestamppb.New(now.Add(-15 * time.Minute)),
-					Mode:            customRunMode,
-					ModeDefinition:  cg.AdditionalModes[0],
-					GerritAccountId: user1.GetAccountId(),
-					Email:           user1.GetEmail(),
+					Time:              timestamppb.New(now.Add(-15 * time.Minute)),
+					Mode:              customRunMode,
+					ModeDefinition:    cg.AdditionalModes[0],
+					GerritAccountId:   user1.GetAccountId(),
+					Email:             user1.GetEmail(),
+					AutoSubmitEnabled: false,
 				})
 			})
 			c.Convey("Custom run despite other users' votes", func() {
@@ -355,9 +380,10 @@ func TestFindNewPatchsetRunTrigger(t *testing.T) {
 					findNewPatchsetRunTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg, TriggerNewPatchsetRunAfterPS: cle.TriggerNewPatchsetRunAfterPS}),
 					la.ShouldResembleProto,
 					&run.Trigger{
-						Mode:  string(run.NewPatchsetRun),
-						Time:  timestamppb.New(ts2),
-						Email: owner.Email,
+						Mode:              string(run.NewPatchsetRun),
+						Time:              timestamppb.New(ts2),
+						Email:             owner.Email,
+						AutoSubmitEnabled: false,
 					},
 				)
 			})

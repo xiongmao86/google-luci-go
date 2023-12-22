@@ -128,6 +128,8 @@ func (m *Trigger) validate(all bool) error {
 
 	// no validation rules for GerritAccountId
 
+	// no validation rules for AutoSubmitEnabled
+
 	if len(errors) > 0 {
 		return TriggerMultiError(errors)
 	}

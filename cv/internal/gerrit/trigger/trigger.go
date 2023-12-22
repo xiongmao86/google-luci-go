@@ -30,6 +30,10 @@ import (
 // known as CQ.
 const CQLabelName = "Commit-Queue"
 
+// AutoSubmitLabelName is the name of the Gerrit label used for triggering
+// auto submission on a given CL.
+const AutoSubmitLabelName = "Auto-Submit"
+
 var voteToMode = map[int32]run.Mode{
 	1: run.DryRun,
 	2: run.FullRun,
@@ -122,6 +126,13 @@ func findCQTrigger(input *FindInput) *run.Trigger {
 	if li == nil {
 		return nil
 	}
+	var isAS bool
+	for _, ai := range input.ChangeInfo.GetLabels()[AutoSubmitLabelName].GetAll() {
+		if ai.GetValue() > 0 {
+			isAS = true
+			break
+		}
+	}
 	curRevision := input.ChangeInfo.GetCurrentRevision()
 
 	// Check if there was a previous attempt that got canceled by means of a
@@ -167,10 +178,11 @@ func findCQTrigger(input *FindInput) *run.Trigger {
 			continue
 		}
 		cqTrigger = &run.Trigger{
-			Mode:            string(voteToMode[val]),
-			GerritAccountId: ai.GetUser().GetAccountId(),
-			Time:            ai.GetDate(),
-			Email:           ai.GetUser().GetEmail(),
+			Mode:              string(voteToMode[val]),
+			GerritAccountId:   ai.GetUser().GetAccountId(),
+			Time:              ai.GetDate(),
+			Email:             ai.GetUser().GetEmail(),
+			AutoSubmitEnabled: isAS,
 		}
 	}
 	if cqTrigger == nil {
