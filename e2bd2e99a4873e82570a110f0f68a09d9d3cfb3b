@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af781631_cec594d1",
+        "filename": "gce/appengine/rpc/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-22T02:07:16Z",
+      "side": 1,
+      "message": "is it expected that changes will stay till next config updates? \n\nif we need keep this data then we probably want to create separate field and keep data there?",
+      "revId": "e2bd2e99a4873e82570a110f0f68a09d9d3cfb3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5200520e_db7f6e6d",
         "filename": "gce/appengine/rpc/config.go",
         "patchSetId": 5
