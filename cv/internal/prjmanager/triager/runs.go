@@ -407,6 +407,7 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 		return nil, errors.Annotate(err, "failed to construct triggerer identity of %s", t.GetEmail()).Err()
 	}
 	sort.Sort(incompleteRuns)
+	payer := quotaPayer(cls[latestIndex], owner, triggererIdentity, t)
 	return &runcreator.Creator{
 		ConfigGroupID:            cg.ID,
 		LUCIProject:              cg.ProjectString(),
@@ -415,6 +416,7 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 		CreateTime:               t.GetTime().AsTime(),
 		Owner:                    owner,
 		CreatedBy:                triggererIdentity,
+		BilledTo:                 payer,
 		Options:                  opts,
 		ExpectedIncompleteRunIDs: incompleteRuns,
 		OperationID:              fmt.Sprintf("PM-%d", mathrand.Int63(ctx)),
@@ -696,4 +698,43 @@ func (rs *runStage) resolveDepRuns(ctx context.Context, rc *runcreator.Creator) 
 		}
 	}
 	return shouldCreateNow, depRuns
+}
+
+func quotaPayer(cl *changelist.CL, owner, triggerer identity.Identity, t *run.Trigger) identity.Identity {
+	switch owner {
+	case "":
+		panic(fmt.Errorf("CL %d: empty owner was given: %q", cl.ID, owner))
+	case identity.AnonymousIdentity:
+		panic(fmt.Errorf("CL %d: the CL owner is anonymous", cl.ID))
+	}
+
+	mode := run.Mode(t.GetMode())
+	if !mode.IsStandard() {
+		switch cqv := t.GetModeDefinition().GetCqLabelValue(); {
+		case t.GetModeDefinition() == nil:
+			panic(fmt.Errorf("CL %d: nil ModeDefinition for non-standard mode %q", cl.ID, mode))
+		case cqv == trigger.CQVoteByMode(run.DryRun):
+			mode = run.DryRun
+		case cqv == trigger.CQVoteByMode(run.FullRun):
+			mode = run.FullRun
+		default:
+			panic(fmt.Errorf("CL %d: invalid CQ value %d on mode %q", cl.ID, cqv, mode))
+		}
+	}
+
+	switch mode {
+	case run.NewPatchsetRun:
+		return owner
+	case run.DryRun:
+		return triggerer
+	case run.FullRun:
+		// If AS is set, the Run owner is the payer.
+		// Otherwise, the triggerer's quota will be consumed.
+		if t.GetAutoSubmitEnabled() {
+			return owner
+		}
+		return triggerer
+	default:
+		panic(fmt.Errorf("CL %d: unrecognized CQ Mode %q", cl.ID, mode))
+	}
 }
