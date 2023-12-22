@@ -1,4 +1,4 @@
-// Copyright 2021 The LUCI Authors.
+// Copyright 2020 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,9 +14,9 @@
 
 syntax = "proto3";
 
-package cv.internal.run;
+package cv.internal.run.query;
 
-option go_package = "go.chromium.org/luci/cv/internal/run;run";
+option go_package = "go.chromium.org/luci/cv/internal/run/runquery;runquery";
 
 
 // PageToken is a serializable page token for listing or searching Runs.
