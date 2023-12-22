@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5a43f01_065676d4",
+        "filename": "gce/appengine/rpc/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-12-22T02:31:13Z",
+      "side": 1,
+      "message": "a separate field from config.duts? I think saving the DUTs in the dut field created in the previous cl should be enough?",
+      "parentUuid": "af781631_cec594d1",
+      "revId": "e2bd2e99a4873e82570a110f0f68a09d9d3cfb3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5200520e_db7f6e6d",
         "filename": "gce/appengine/rpc/config.go",
         "patchSetId": 5
