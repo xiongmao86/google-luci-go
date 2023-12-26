@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5c33a1_abac7ad7",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-26T18:57:22Z",
+      "side": 1,
+      "message": "Can this logic be simplified to something like\n```\nswitch {\ncase mode !\u003d run.FullRun || t.GetModeDefinition().GetCqLabelValue() !\u003d trigger.CQVoteByMode(run.FullRun):\n  return triggerer\ncase t.GetAutoSubmitEnabled():\n  return owner\ndefault:\n  return triggerer\n}\n```",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 1
+      },
+      "revId": "abd0510ea2f8aeef95ca9f8ede0a6d39a6c1d041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
