@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ff6862_c3e93ffc",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-26T18:55:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this field would stay here eventually and it may open up a corner case that causing trigger to change if the CL owner remove the AS+1 vote while the full run is ongoing for whatever reason. I wonder if we should just make the quota selection logic self-contained at this moment before we start to introduce new field in the trigger. I.e. Can we move finding AS+1 vote logic to the `quotaPayer` function in your next CL?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "a20224d6c3860a3c4b3ab0051271ce2a4ff2b3f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
