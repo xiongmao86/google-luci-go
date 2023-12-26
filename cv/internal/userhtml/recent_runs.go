@@ -35,6 +35,9 @@ import (
 	"go.chromium.org/luci/cv/internal/run/runquery"
 )
 
+// runsPerPage is the number of runs displayed per page in the UI
+const runsPerPage = 20
+
 func recentsPage(c *router.Context) {
 	filter, token, err := parseParams(c)
 	if err != nil {
@@ -42,7 +45,7 @@ func recentsPage(c *router.Context) {
 		return
 	}
 
-	runs, nextToken, err := searchRuns(c.Request.Context(), filter, token)
+	runs, nextToken, err := searchNRuns(c.Request.Context(), filter, token, runsPerPage)
 	if err != nil {
 		errPage(c, err)
 		return
@@ -143,17 +146,12 @@ func (f *filter) match(r *run.Run) bool {
 	return true
 }
 
-func searchRuns(ctx context.Context, f *filter, token *runquery.PageToken) (runs []*run.Run, next *runquery.PageToken, err error) {
-	var qb interface {
-		LoadRuns(context.Context, ...run.LoadRunChecker) ([]*run.Run, *runquery.PageToken, error)
-	}
-	if f.project == "" {
-		qb = runquery.RecentQueryBuilder{
-			Limit:              50,
-			CheckProjectAccess: acls.CheckProjectAccess,
-			Status:             f.status,
-		}.PageToken(token)
-	} else {
+// search for n runs that matches the filter starting from the token.
+//
+// Keep paging the underlying database until n runs are found or the query has
+// exhausted all the runs.
+func searchNRuns(ctx context.Context, f *filter, token *runquery.PageToken, n int) (runs []*run.Run, next *runquery.PageToken, err error) {
+	if f.project != "" {
 		switch ok, err := acls.CheckProjectAccess(ctx, f.project); {
 		case err != nil:
 			return nil, nil, err
@@ -165,25 +163,54 @@ func searchRuns(ctx context.Context, f *filter, token *runquery.PageToken) (runs
 			// it may leak the existence of the project.
 			return nil, nil, status.Errorf(codes.NotFound, "Project %q not found", f.project)
 		}
-		qb = runquery.ProjectQueryBuilder{
-			Project: f.project,
-			Limit:   50,
-			Status:  f.status,
-		}.PageToken(token)
 	}
+	if n <= 0 {
+		return nil, nil, status.Errorf(codes.InvalidArgument, "expecting searching >0 of runs, got: %d", n)
+	}
+	for {
+		var qb interface {
+			LoadRuns(context.Context, ...run.LoadRunChecker) ([]*run.Run, *runquery.PageToken, error)
+		}
+		if f.project == "" {
+			qb = runquery.RecentQueryBuilder{
+				Limit:              int32(n),
+				CheckProjectAccess: acls.CheckProjectAccess,
+				Status:             f.status,
+			}.PageToken(token)
+		} else {
+			qb = runquery.ProjectQueryBuilder{
+				Project: f.project,
+				Limit:   int32(n),
+				Status:  f.status,
+			}.PageToken(token)
+		}
 
-	candidateRuns, next, err := qb.LoadRuns(ctx, acls.NewRunReadChecker())
-	if err != nil {
-		return nil, nil, status.Errorf(codes.Internal, "failed to load runs %s", err)
-	}
-	logging.Debugf(ctx, "%d runs retrieved", len(candidateRuns))
-	runs = candidateRuns[:0] // reuse the same slice
-	for _, r := range candidateRuns {
-		if f.match(r) {
-			runs = append(runs, r)
+		candidates, nextToken, err := qb.LoadRuns(ctx, acls.NewRunReadChecker())
+		if err != nil {
+			return nil, nil, status.Errorf(codes.Internal, "failed to load runs %s", err)
+		}
+		logging.Debugf(ctx, "%d runs retrieved", len(candidates))
+		for _, r := range candidates {
+			if f.match(r) {
+				runs = append(runs, r)
+			}
+			if len(runs) == n {
+				break
+			}
+		}
+		switch {
+		case nextToken == nil:
+			return runs, nil, nil
+		case len(runs) == n:
+			// synthesis the next token
+			nextToken = &runquery.PageToken{
+				Run: string(runs[len(runs)-1].ID),
+			}
+			return runs, nextToken, nil
+		default:
+			token = nextToken
 		}
 	}
-	return runs, next, nil
 }
 
 func resolveRunsCLs(ctx context.Context, runs []*run.Run) ([]runWithExternalCLs, error) {
