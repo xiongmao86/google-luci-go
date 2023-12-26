@@ -16,14 +16,14 @@ package userhtml
 
 import (
 	"context"
-	"fmt"
+	"html/template"
+	"net/url"
 	"strings"
 
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
-	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 
@@ -36,26 +36,16 @@ import (
 )
 
 func recentsPage(c *router.Context) {
-	project := c.Params.ByName("Project")
-	params, err := parseFormParams(c)
+	filter, token, err := parseParams(c)
 	if err != nil {
 		errPage(c, err)
 		return
 	}
 
-	runs, next, err := searchRuns(c.Request.Context(), project, params)
+	runs, nextToken, err := searchRuns(c.Request.Context(), filter, token)
 	if err != nil {
 		errPage(c, err)
 		return
-	}
-	if params.mode != "" {
-		var filteredRuns []*run.Run
-		for _, r := range runs {
-			if r.Mode == params.mode {
-				filteredRuns = append(filteredRuns, r)
-			}
-		}
-		runs = filteredRuns
 	}
 	runsWithCLs, err := resolveRunsCLs(c.Request.Context(), runs)
 	if err != nil {
@@ -63,106 +53,134 @@ func recentsPage(c *router.Context) {
 		return
 	}
 
+	nextURL, err := computeNextURL(c.Request.Context(), filter, nextToken)
+	if err != nil {
+		errPage(c, err)
+		return
+	}
+
 	templates.MustRender(c.Request.Context(), c.Writer, "pages/recent_runs.html", map[string]any{
-		"Runs":         runsWithCLs,
-		"Project":      project,
-		"NextPage":     next,
-		"FilterStatus": params.statusString(),
-		"FilterMode":   params.modeString(),
-		"Now":          startTime(c.Request.Context()),
+		"Runs":    runsWithCLs,
+		"NextURL": nextURL,
+		"Now":     startTime(c.Request.Context()),
 	})
 }
 
-type recentRunsParams struct {
-	status          run.Status
-	mode            run.Mode
-	pageTokenString string
-}
-
-func parseFormParams(c *router.Context) (recentRunsParams, error) {
-	params := recentRunsParams{}
-	if err := c.Request.ParseForm(); err != nil {
-		return params, errors.Annotate(err, "failed to parse form").Err()
+func computeNextURL(ctx context.Context, filter *filter, token *runquery.PageToken) (template.URL, error) {
+	params := url.Values{}
+	if filter.status != run.Status_STATUS_UNSPECIFIED {
+		params.Add("status", filter.status.String())
+	}
+	if filter.mode != "" {
+		params.Add("mode", string(filter.mode))
 	}
 
+	if token != nil {
+		tokenStr, err := pagination.EncryptPageToken(ctx, token)
+		if err != nil {
+			// Log but don't return to the user entire error to avoid any accidental
+			// leakage.
+			logging.Warningf(ctx, "failed to encrypt token: %s", err)
+			return "", status.Error(codes.InvalidArgument, "failed to encrypt token")
+		}
+		params.Add("page", tokenStr)
+	}
+	if len(params) == 0 {
+		return "", nil
+	}
+	return template.URL("?" + params.Encode()), nil
+}
+
+func parseParams(c *router.Context) (*filter, *runquery.PageToken, error) {
+	ctx := c.Request.Context()
+	if err := c.Request.ParseForm(); err != nil {
+		return nil, nil, status.Errorf(codes.InvalidArgument, "failed to parse form %s", err)
+	}
+
+	f := &filter{}
+	f.project = c.Params.ByName("Project")
 	s := c.Request.Form.Get("status")
 	switch val, ok := run.Status_value[strings.ToUpper(s)]; {
 	case s == "":
 	case ok:
-		params.status = run.Status(val)
+		f.status = run.Status(val)
 	default:
-		return params, fmt.Errorf("invalid Run status %q", s)
+		return nil, nil, status.Errorf(codes.InvalidArgument, "invalid Run status %q", s)
 	}
+	f.mode = run.Mode(c.Request.Form.Get("mode"))
 
-	if m := run.Mode(c.Request.Form.Get("mode")); m != "" {
-		params.mode = m
-	}
-
-	params.pageTokenString = strings.TrimSpace(c.Request.Form.Get("page"))
-	return params, nil
-}
-
-func (r *recentRunsParams) statusString() string {
-	if r.status == run.Status_STATUS_UNSPECIFIED {
-		return ""
-	}
-	return r.status.String()
-}
-
-func (r *recentRunsParams) modeString() string {
-	return string(r.mode)
-}
-
-func searchRuns(ctx context.Context, project string, params recentRunsParams) (runs []*run.Run, next string, err error) {
 	var pageToken *runquery.PageToken
-	if params.pageTokenString != "" {
+
+	if tokenStr := strings.TrimSpace(c.Request.Form.Get("page")); tokenStr != "" {
 		pageToken = &runquery.PageToken{}
-		if err = pagination.DecryptPageToken(ctx, params.pageTokenString, pageToken); err != nil {
+		if err := pagination.DecryptPageToken(ctx, tokenStr, pageToken); err != nil {
 			// Log but don't return to the user entire error to avoid any accidental
 			// leakage.
 			logging.Warningf(ctx, "bad page token: %s", err)
-			return nil, "", appstatus.Errorf(codes.InvalidArgument, "bad page token")
+			return nil, nil, status.Error(codes.InvalidArgument, "bad page token")
 		}
 	}
 
+	return f, pageToken, nil
+}
+
+type filter struct {
+	project string
+	status  run.Status
+	mode    run.Mode
+}
+
+func (f *filter) match(r *run.Run) bool {
+	switch {
+	case f.project != "" && r.ID.LUCIProject() != f.project:
+		return false
+	case f.status != run.Status_STATUS_UNSPECIFIED && r.Status != f.status:
+		return false
+	case f.mode != "" && r.Mode != f.mode:
+		return false
+	}
+	return true
+}
+
+func searchRuns(ctx context.Context, f *filter, token *runquery.PageToken) (runs []*run.Run, next *runquery.PageToken, err error) {
 	var qb interface {
 		LoadRuns(context.Context, ...run.LoadRunChecker) ([]*run.Run, *runquery.PageToken, error)
 	}
-	if project == "" {
+	if f.project == "" {
 		qb = runquery.RecentQueryBuilder{
 			Limit:              50,
 			CheckProjectAccess: acls.CheckProjectAccess,
-			Status:             params.status,
-		}.PageToken(pageToken)
+			Status:             f.status,
+		}.PageToken(token)
 	} else {
-		switch ok, err := acls.CheckProjectAccess(ctx, project); {
+		switch ok, err := acls.CheckProjectAccess(ctx, f.project); {
 		case err != nil:
-			return nil, "", err
+			return nil, nil, err
 		case !ok:
 			// Return NotFound error in the case of access denied.
 			//
 			// Rationale: the caller shouldn't be able to distinguish between
 			// project not existing and not having access to the project, because
 			// it may leak the existence of the project.
-			return nil, "", appstatus.Errorf(codes.NotFound, "Project %q not found", project)
+			return nil, nil, status.Errorf(codes.NotFound, "Project %q not found", f.project)
 		}
 		qb = runquery.ProjectQueryBuilder{
-			Project: project,
+			Project: f.project,
 			Limit:   50,
-			Status:  params.status,
-		}.PageToken(pageToken)
+			Status:  f.status,
+		}.PageToken(token)
 	}
 
-	var nextPageToken *runquery.PageToken
-	runs, nextPageToken, err = qb.LoadRuns(ctx, acls.NewRunReadChecker())
+	candidateRuns, next, err := qb.LoadRuns(ctx, acls.NewRunReadChecker())
 	if err != nil {
-		return
+		return nil, nil, status.Errorf(codes.Internal, "failed to load runs %s", err)
 	}
-	logging.Debugf(ctx, "%d runs retrieved", len(runs))
-
-	next, err = pagination.EncryptPageToken(ctx, nextPageToken)
-	if err != nil {
-		return nil, "", err
+	logging.Debugf(ctx, "%d runs retrieved", len(candidateRuns))
+	runs = candidateRuns[:0] // reuse the same slice
+	for _, r := range candidateRuns {
+		if f.match(r) {
+			runs = append(runs, r)
+		}
 	}
 	return runs, next, nil
 }
