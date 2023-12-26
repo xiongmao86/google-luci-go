@@ -22,6 +22,30 @@
       },
       "revId": "8e88bcff6e35914fd040e1b533733e44f5083b6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2951a811_d58918ce",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-26T19:00:51Z",
+      "side": 1,
+      "message": "Can you give an example where CV needs to look up Runs by this field?",
+      "parentUuid": "bb1d1543_22d07a8a",
+      "range": {
+        "startLine": 106,
+        "startChar": 35,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "8e88bcff6e35914fd040e1b533733e44f5083b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
