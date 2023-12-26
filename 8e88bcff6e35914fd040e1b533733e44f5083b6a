@@ -46,6 +46,30 @@
       },
       "revId": "8e88bcff6e35914fd040e1b533733e44f5083b6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462c20b2_490da468",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-26T19:10:41Z",
+      "side": 1,
+      "message": "I believe whenever a quota rejection happens, we want LUCI CV post a link similar to [this](https://luci-change-verifier.appspot.com/ui/recents?status\u003dRUNNING) but with query parameter like `quota_payer\u003dxyz`. Therefore, the user will be able to view all the pending runs. Without the index, the query would be extremely slow.\n\nMoreover, [this query](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/postaction/quota.go;l\u003d75-91;drc\u003dc44ecc902e529b79f5151ef8a0fe42f4b9ed1a88) can be modified to use the this new field instead of searching against all PENDING runs to make the query more efficient",
+      "parentUuid": "2951a811_d58918ce",
+      "range": {
+        "startLine": 106,
+        "startChar": 35,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "8e88bcff6e35914fd040e1b533733e44f5083b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
