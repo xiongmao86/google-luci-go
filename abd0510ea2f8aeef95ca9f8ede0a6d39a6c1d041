@@ -46,6 +46,30 @@
       },
       "revId": "abd0510ea2f8aeef95ca9f8ede0a6d39a6c1d041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98173958_dbbae0bf",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-12-26T19:12:58Z",
+      "side": 1,
+      "message": "I believe right now it is the owner (i.e. triggerer \u003d\u003d owner): https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/gerrit/trigger/trigger.go;l\u003d110;drc\u003dfe0c5b0285a2a42d60dde86c00464bac7889ef73\n\nThough, I\u0027d argue that it should be the uploader of the patchset if we want to be precise.",
+      "parentUuid": "8a467990_cef0f4e8",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 1
+      },
+      "revId": "abd0510ea2f8aeef95ca9f8ede0a6d39a6c1d041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
