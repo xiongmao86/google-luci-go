@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "82fd912f_98e9b234",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2023-12-26T21:56:53Z",
+      "side": 1,
+      "message": "There\u0027s two possible leading markers it can have depending on the level of compression that was used. Both `x\\x9c` and `x^` are valid. \n\nMaybe this check would be clearer if we performed the slicing of the first two markers and then checked if it matched either of the allowed patterns instead of checking the `x` separately which leads to a more complex comparison with both the `and` and `or`?",
+      "parentUuid": "90a34aae_9c900781",
+      "range": {
+        "startLine": 1769,
+        "startChar": 26,
+        "endLine": 1769,
+        "endChar": 81
+      },
+      "revId": "9fc4d041eda58e6d532b49333b70a23da6539eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ce2b70d3_22ef4428",
