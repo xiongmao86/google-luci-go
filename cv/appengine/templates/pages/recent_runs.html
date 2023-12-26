@@ -84,8 +84,8 @@
     </table>
 
     <div class="pager">
-      {{if .NextPage}}
-      <span><a href="?page={{.NextPage}}&mode={{.FilterMode}}&status={{.FilterStatus}}">Next&#10095;</a></span>
+      {{if .NextURL}}
+      <span><a href="{{.NextURL}}">Next&#10095;</a></span>
       {{end}}
     </div>
   </div>
