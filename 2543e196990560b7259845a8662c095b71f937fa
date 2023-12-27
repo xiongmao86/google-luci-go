@@ -66,6 +66,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cfeae8d_9c7e5537",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-27T01:54:57Z",
+      "side": 1,
+      "message": "i think we also need to verify that we do not create tasks which will create more VMs that allowed per prefix, probably check max and CurrentAmount as it can be count as leaks.",
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5eee3919_7042a6d7",
         "filename": "gce/appengine/backend/queues.go",
         "patchSetId": 5
