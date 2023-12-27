@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0620dac9_e18826e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-27T01:07:25Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "e2bd2e99a4873e82570a110f0f68a09d9d3cfb3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af781631_cec594d1",
@@ -49,6 +66,41 @@
       "side": 1,
       "message": "a separate field from config.duts? I think saving the DUTs in the dut field created in the previous cl should be enough?",
       "parentUuid": "af781631_cec594d1",
+      "revId": "e2bd2e99a4873e82570a110f0f68a09d9d3cfb3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0ac273_79a7e14d",
+        "filename": "gce/appengine/rpc/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-27T01:07:25Z",
+      "side": 1,
+      "message": "i thought, i saw the cl to provide DUts by config which confused me as change the data from 2 points is complicated. let me just go with you to where it goes first.",
+      "parentUuid": "b5a43f01_065676d4",
+      "revId": "e2bd2e99a4873e82570a110f0f68a09d9d3cfb3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd0be36_e612d207",
+        "filename": "gce/appengine/rpc/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-27T01:07:25Z",
+      "side": 1,
+      "message": "nit: i think usage switch here is complicate the code. probably without it it will be more readable.",
       "revId": "e2bd2e99a4873e82570a110f0f68a09d9d3cfb3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
