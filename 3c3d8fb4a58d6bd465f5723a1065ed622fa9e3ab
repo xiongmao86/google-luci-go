@@ -16,6 +16,29 @@
       "message": "blocking for now",
       "revId": "3c3d8fb4a58d6bd465f5723a1065ed622fa9e3ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa8e87c_dfad9671",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-27T02:33:58Z",
+      "side": 1,
+      "message": "I think foloowing will make code more readable and explain why we do not check something.\n```\nif vm.DUT !\u003d \"\" {\n   // DUT is still present in config.\n   // Index is not available for VM mapped to DUT due diffrent sequence of creation.  \n   duts :\u003d cfg.Config.GetDuts()\n   if _, ok :\u003d duts[vm.DUT]; ok {\n        ... log that DUT is not longe used ...\n\treturn nil\n   }\n} else {\n   // Index specified number of VM in the pool.\n   // Just to be sure that total amount is not more that expected.\n   if cfg.Config.GetCurrentAmount() \u003e vm.Index {\n        ... log that vm index is lover that current amount ...\n\treturn nil\n   }\n}\n```",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "3c3d8fb4a58d6bd465f5723a1065ed622fa9e3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
