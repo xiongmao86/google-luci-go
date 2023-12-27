@@ -106,6 +106,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7775169f_97bb2fd8",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-27T02:32:20Z",
+      "side": 1,
+      "message": "nit: please add blocked `Index` field with details why it is not used in this case.",
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "daf3c1bc_1e838e52",
         "filename": "gce/appengine/backend/queues.go",
         "patchSetId": 5
@@ -117,6 +134,24 @@
       "writtenOn": "2023-12-27T01:22:33Z",
       "side": 1,
       "message": "the id need to be predictable to avoid duplicated in the queue, please use `prefix+DUT` it will give unique id and helps avoid duplicates in the queue.",
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5ac0cc_dd5a5022",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-27T02:32:20Z",
+      "side": 1,
+      "message": "based on https://crrev.com/c/5120431 do you thing we can make it just dut-name as it expected to be unique among all pools?",
+      "parentUuid": "daf3c1bc_1e838e52",
       "revId": "2543e196990560b7259845a8662c095b71f937fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
