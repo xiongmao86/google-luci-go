@@ -107,6 +107,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "accab109_845e00f5",
+        "filename": "gce/appengine/rpc/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-27T01:51:18Z",
+      "side": 1,
+      "message": "do we want to update Current Amount to make it equal to DUTs count to avoid un-sync f pool size?",
+      "revId": "e2bd2e99a4873e82570a110f0f68a09d9d3cfb3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5200520e_db7f6e6d",
         "filename": "gce/appengine/rpc/config.go",
         "patchSetId": 5
