@@ -1,0 +1,49 @@
+import React from 'react';
+
+import { Alert, Button } from '@mui/material';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import CheckIcon from '@mui/icons-material/Check';
+
+interface DisableTestButtonProps {
+    failure_bbid: string;
+    testName: string;
+    testID: string;
+    bugs: Bug[];
+}
+
+interface Bug {
+    id: string;
+}
+
+export const DisableTestButton = (props: DisableTestButtonProps) => {
+    const [wasCopied, setWasCopied] = React.useState(false);
+    const [error, setError] = React.useState('');
+    const onClick = () => {
+        let command = "tools/disable_tests/disable";
+        if (props.bugs && props.bugs.length === 1) {
+            // Add the bug ID if present. Only do it if there's exactly one. If there
+            // are more than one we don't know which one to use.
+            command += " -b " + props.bugs[0].id;
+        }
+
+        command += " " + props.failure_bbid + " '" + props.testID + "'"
+
+        navigator.clipboard.writeText(command).catch(function (err) {
+            console.log(err);
+            setError(err);
+        });
+
+        setWasCopied(true);
+        setTimeout(() => setWasCopied(false), 1500);
+    }
+    return <>
+        <Button size="small" id="copy-disable-command-button"
+            title="Copy a command to run from the root of a chromium/src checkout to disable this test."
+            onClick={onClick} startIcon={wasCopied ? <CheckIcon /> : <ContentCopyIcon />}>
+            {wasCopied ? 'Copied' : 'Disable'}
+        </Button>
+        {error ?
+            <Alert severity='error' onClose={() => setError('')}>{error}</Alert> :
+            null}
+    </>
+}
