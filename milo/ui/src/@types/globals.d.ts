@@ -39,4 +39,7 @@ declare const SETTINGS: {
   readonly luciBisection: {
     readonly host: string;
   };
+  readonly sheriffOMatic: {
+    readonly host: string;
+  };
 };
