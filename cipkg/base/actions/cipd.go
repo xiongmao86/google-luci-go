@@ -37,7 +37,7 @@ func ActionCIPDExportTransformer(a *core.ActionCIPDExport, deps []Package) (*cor
 func ActionCIPDExportExecutor(ctx context.Context, a *core.ActionCIPDExport, out string) error {
 	env := environ.FromCtx(ctx)
 	env.Update(environ.New(a.Env))
-	cmd := cipdCommand(ctx, "export", "--root", out, "--ensure-file", "-")
+	cmd := CIPDCommand(ctx, "export", "--root", out, "--ensure-file", "-")
 	cmd.Env = env.Sorted()
 	cmd.Stdin = strings.NewReader(a.EnsureFile)
 	cmd.Stdout = os.Stdout
@@ -45,7 +45,10 @@ func ActionCIPDExportExecutor(ctx context.Context, a *core.ActionCIPDExport, out
 	return cmd.Run()
 }
 
-func cipdCommand(ctx context.Context, arg ...string) *exec.Cmd {
+// CIPDCommand generates a *exec.Cmd for cipd. It will lookup cipd and its
+// wrappers depending on platforms.
+// cipd command can be used outside cipkg for e.g. verifying specs.
+func CIPDCommand(ctx context.Context, arg ...string) *exec.Cmd {
 	cipd := lookup("cipd")
 
 	// Use cmd to execute batch file on windows.
