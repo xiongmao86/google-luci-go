@@ -70,6 +70,30 @@
       },
       "revId": "8e88bcff6e35914fd040e1b533733e44f5083b6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3984534_5609cf72",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-28T01:53:58Z",
+      "side": 1,
+      "message": "oh right. now I remember that you are building the UI to list all the Runs billed to a given user. Then, yes this should be indexed.",
+      "parentUuid": "462c20b2_490da468",
+      "range": {
+        "startLine": 106,
+        "startChar": 35,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "8e88bcff6e35914fd040e1b533733e44f5083b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
