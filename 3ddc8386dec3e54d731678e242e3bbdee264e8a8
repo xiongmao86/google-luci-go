@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd32fcd_5e5edd87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-28T23:06:44Z",
+      "side": 1,
+      "message": "It seems to be that loadRunsFromQuery() continues looping until it reaches the end of the query or limit.\n: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/runquery/common.go;l\u003d106-118\n\nWould this CL still be necessary if searchRuns() passes the mode filter as a checker, as suggested in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5152254/comment/278459f7_1748c524/",
+      "range": {
+        "startLine": 11,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "3ddc8386dec3e54d731678e242e3bbdee264e8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "844a54f8_95c9c96d",
