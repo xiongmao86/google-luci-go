@@ -22,6 +22,30 @@
       },
       "revId": "a20224d6c3860a3c4b3ab0051271ce2a4ff2b3f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7daf9364_64ec4cd9",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-28T01:54:30Z",
+      "side": 1,
+      "message": "Acked. I am abandoning this CL.",
+      "parentUuid": "00ff6862_c3e93ffc",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "a20224d6c3860a3c4b3ab0051271ce2a4ff2b3f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
