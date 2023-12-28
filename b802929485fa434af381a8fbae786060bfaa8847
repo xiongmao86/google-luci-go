@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b802929485fa434af381a8fbae786060bfaa8847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278459f7_1748c524",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-28T23:01:03Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be better to pass this as a checker?\n\nAt a glance, the returned token is based on the list of the fetched Runs satisfying the loader requirement.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/runquery/common.go;l\u003d108-143\n\nEven if it\u0027s ok to remove some Runs from the output in the current implementation, I\u0027d still feel safer to keep all the filtering conditions inside the run loader logic for future changes.\n\nAlso, I can see that f.match() checks (project, status, mode) of a given run, but the project and status are already checked by the loader. Maybe, the easiest solution could be to add a filtering field in `ProjectQuaryBuilder`. WDYT?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/runquery/project.go;l\u003d44-46\n\ne.g.,\n```\n// ProjectQueryBuilder builds datastore.Query for searching Runs scoped to a\n// LUCI project.\ntype ProjectQueryBuilder struct {\n\t// Project is the LUCI project. Required.\n\tProject string\n\t// Status optionally restricts query to Runs with this status.\n\tStatus run.Status\n\t// Mode optionally restricts query to ...\n\tMode run.Mode\n```",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 2
+      },
+      "revId": "b802929485fa434af381a8fbae786060bfaa8847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
