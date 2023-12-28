@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4c1a7bbf45ee4c46d694dbf3be102daa394aefa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a5b81c_3c0d720e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-12-28T17:30:47Z",
+      "side": 1,
+      "message": "Could you give me a summary of the flow that you are implementing? More specifically, I\u0027d like to find answers for the following questions.\n\nQ1. who/where/when set RootClid of a given Run.\nQ2. the code in pruns.go:L62 implies that the Run has been created already with RootCL. Why does PM need to copy the RootCL value to PRun such that projectmanager can triage a Run, differently, that was created with RootCL?",
+      "revId": "4c1a7bbf45ee4c46d694dbf3be102daa394aefa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
