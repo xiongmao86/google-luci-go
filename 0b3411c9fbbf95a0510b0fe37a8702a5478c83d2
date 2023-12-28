@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b749eb60_81999528",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-28T00:39:34Z",
+      "side": 1,
+      "message": "This is an exact copy of the SOM file",
+      "revId": "0b3411c9fbbf95a0510b0fe37a8702a5478c83d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665e709e_8feac515",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_dialog.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-28T00:39:34Z",
+      "side": 1,
+      "message": "This is mostly based on the SOM file, but has some functions moved out of it.",
+      "revId": "0b3411c9fbbf95a0510b0fe37a8702a5478c83d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a38f8f_adb9b406",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/luci_bisection_result.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-28T00:39:34Z",
+      "side": 1,
+      "message": "This is a copy of the file from SOM.",
+      "revId": "0b3411c9fbbf95a0510b0fe37a8702a5478c83d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e297eea_f92343a2",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-28T00:39:34Z",
+      "side": 1,
+      "message": "This is based on the file in SOM, but has been changed to also display the changepoint analysis data.",
+      "revId": "0b3411c9fbbf95a0510b0fe37a8702a5478c83d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e82123b_76f0ec4e",
+        "filename": "milo/ui/src/monitoring/util/alert_types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-28T00:39:34Z",
+      "side": 1,
+      "message": "This is a copy of the file from SOM",
+      "revId": "0b3411c9fbbf95a0510b0fe37a8702a5478c83d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb381e24_c7ea7a1a",
+        "filename": "milo/ui/src/monitoring/util/bug_annotations.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-28T00:39:34Z",
+      "side": 1,
+      "message": "These functions were taken from file_bug_dialog.tsx and extended.",
+      "revId": "0b3411c9fbbf95a0510b0fe37a8702a5478c83d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfca1190_db89c140",
+        "filename": "milo/ui/src/monitoring/util/server_json.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-28T00:39:34Z",
+      "side": 1,
+      "message": "Mostly copied from SOM, with a few additions for newer data like change point analysis.",
+      "revId": "0b3411c9fbbf95a0510b0fe37a8702a5478c83d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
