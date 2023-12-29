@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d983248_ffe377cf",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "Our directory design follows the structure of one component file per directory and and index.ts file that exports that component",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40268cd_ef2aa5fc",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "should we create a bug to track this TODO?",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2fb32c6_f87e647f",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "nit: new line after this one",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b9b3494_3a3d2ccf",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "this line looks quite long, can you run eslint on this? also we use the format:\n\n`function AlertSummaryRow(){}` to declare components.\n\nCan we also move this component to it\u0027s own file?",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d9db72_607d91d7",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "if we used `() \u003d\u003e e.target \u003d\u003d\u003d e.currentTarget \u0026\u0026 onExpand()` that may alleviate the need to keep doing `e.stopPropagation` on every cell and every clickable child element",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67a4956_9743de9e",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "please wrap the component after \u0026\u0026 in `()`. Also put the curly brackets on a new line, eslint should handle these I believe",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c94021_a04d8979",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "do we need to stop propagation here?",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9727410e_7ff0d8b3",
+        "filename": "milo/ui/src/monitoring/components/alert_table/bug_menu.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "I think we also need eslint on this file",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7626f32f_b8e714ee",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "nit: directly import `useState` as this is our convention",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e19afd05_05fafb89",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "a lot of this functions should probably be in a separate util file, that file can be in the same directory as the component or at the page level directory",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3002d2_3c4256bc",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/luci_bisection_result.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "that declaration perhaps belongs in a global file",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a39cb192_2bb8211d",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/luci_bisection_result.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "same comment here:\n1. Split components into multiple files and directories and use the index.ts file method.\n2. Run eslint\n3. add a util file for functins",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b79070f_9df0dbc7",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/luci_bisection_result.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-12-29T03:40:53Z",
+      "side": 1,
+      "message": "this should probably respect the luci bisection host used in all the app, right?",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
