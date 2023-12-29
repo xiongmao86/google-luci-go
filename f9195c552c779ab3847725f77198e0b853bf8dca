@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca1ed12_859c3b6b",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-12-29T18:25:19Z",
+      "side": 1,
+      "message": "Should we reset this to its original value (or clear it, if it was not set) after calling interceptWithArgs?",
+      "revId": "f9195c552c779ab3847725f77198e0b853bf8dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
