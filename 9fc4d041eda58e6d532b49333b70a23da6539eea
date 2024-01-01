@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f698c9e8_265202c1",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-01T22:53:22Z",
+      "side": 1,
+      "message": "Good suggestion, thanks. I\u0027ve refactored `isLegacyEncoded` to do this instead, and expanded the comment before the check to explicitly explain it.",
+      "parentUuid": "82fd912f_98e9b234",
+      "range": {
+        "startLine": 1769,
+        "startChar": 26,
+        "endLine": 1769,
+        "endChar": 81
+      },
+      "revId": "9fc4d041eda58e6d532b49333b70a23da6539eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ce2b70d3_22ef4428",
         "filename": "auth_service/impl/model/realms.go",
         "patchSetId": 2
