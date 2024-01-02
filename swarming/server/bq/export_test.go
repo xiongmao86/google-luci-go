@@ -22,6 +22,11 @@ import (
 	"testing"
 	"time"
 
+	"cloud.google.com/go/bigquery/storage/apiv1/storagepb"
+	"golang.org/x/sync/errgroup"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protodesc"
+	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -31,6 +36,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 	"go.chromium.org/luci/server/tq/tqtesting"
 
+	bqpb "go.chromium.org/luci/swarming/proto/api"
 	"go.chromium.org/luci/swarming/server/bq/taskspb"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -39,6 +45,13 @@ import (
 
 func init() {
 	RegisterTQTasks()
+}
+
+func setupExportMocks() (context.Context, testclock.TestClock, *tqtesting.Scheduler) {
+	ctx, tc := testclock.UseTime(context.Background(), testclock.TestRecentTimeUTC)
+	ctx = memory.Use(ctx)
+	ctx, skdr := tq.TestingContext(ctx, nil)
+	return ctx, tc, skdr
 }
 
 func TestExportStateCleanup(t *testing.T) {
@@ -110,14 +123,8 @@ func TestCreateExportTask(t *testing.T) {
 	// a task.
 	// See: https://crrev.com/c/5054492/11..14/swarming/server/bq/export.go#b97
 	Convey("With mocks", t, func() {
-		setup := func() (context.Context, testclock.TestClock, *tqtesting.Scheduler) {
-			ctx, tc := testclock.UseTime(context.Background(), testclock.TestRecentTimeUTC)
-			ctx = memory.Use(ctx)
-			ctx, skdr := tq.TestingContext(ctx, nil)
-			return ctx, tc, skdr
-		}
 		Convey("Creates 4 ExportTasks", func() {
-			ctx, tc, skdr := setup()
+			ctx, tc, skdr := setupExportMocks()
 			cutoff := tc.Now().UTC().Add(-latestAge)
 			start := cutoff.Add(-time.Minute)
 			// It appears that datastore testing implementation strips away
@@ -178,7 +185,7 @@ func TestCreateExportTask(t *testing.T) {
 			So(state.NextExport, ShouldEqual, start.Add(4*exportDuration))
 		})
 		Convey("Creates 0 export tasks if ExportSchedule doesn't exist", func() {
-			ctx, tc, skdr := setup()
+			ctx, tc, skdr := setupExportMocks()
 			err := ScheduleExportTasks(ctx, "foo", "bar", TaskRequests)
 			So(err, ShouldBeNil)
 			So(skdr.Tasks(), ShouldBeEmpty)
@@ -188,7 +195,7 @@ func TestCreateExportTask(t *testing.T) {
 			So(state.NextExport, ShouldEqual, tc.Now().Truncate(time.Minute))
 		})
 		Convey("We cannot create more than 20 tasks at a time", func() {
-			ctx, tc, skdr := setup()
+			ctx, tc, skdr := setupExportMocks()
 			start := tc.Now().Add(-(2 + 10) * time.Minute).Truncate(time.Minute)
 			state := ExportSchedule{
 				Key:        exportScheduleKey(ctx, TaskRequests),
@@ -200,7 +207,7 @@ func TestCreateExportTask(t *testing.T) {
 			So(skdr.Tasks(), ShouldHaveLength, 20)
 		})
 		Convey("We cannot schedule an exportTask in the future", func() {
-			ctx, tc, skdr := setup()
+			ctx, tc, skdr := setupExportMocks()
 			start := tc.Now().Add(5 * time.Minute)
 			state := ExportSchedule{
 				Key:        exportScheduleKey(ctx, TaskRequests),
@@ -210,6 +217,92 @@ func TestCreateExportTask(t *testing.T) {
 			err := ScheduleExportTasks(ctx, "foo", "bar", TaskRequests)
 			So(err, ShouldBeNil)
 			So(skdr.Tasks(), ShouldHaveLength, 0)
+		})
+	})
+}
+
+func TestExportToBigQuery(t *testing.T) {
+	Convey("With mocks", t, func() {
+		Convey(`Happy path: empty initial ExportState`, func() {
+			ctx, tc, _ := setupExportMocks()
+			task := &taskspb.CreateExportTask{
+				TableName:    "task_requests",
+				Dataset:  "foo",
+				CloudProject: "bar",
+				Start:        timestamppb.New(tc.Now()),
+				Duration:     durationpb.New(exportDuration),
+			}
+			results := []proto.Message{
+				&bqpb.TaskRequest{
+					Name: "task 1",
+				},
+				&bqpb.TaskRequest{
+					Name: "task 2",
+				},
+			}
+			expected := make([][]byte, 0, len(results))
+			for _, r := range results {
+				b, err := proto.Marshal(r)
+				So(err, ShouldBeNil)
+				expected = append(expected, b)
+			}
+			query := &mockQueryHandler{
+				queryDataMock: func(ctx context.Context, handleResults func(context.Context, []proto.Message) error) error {
+					for i := 0; i < len(results); i++ {
+						if err := handleResults(ctx, results[i:i+1]); err != nil {
+							return err
+						}
+					}
+					return nil
+				},
+				descriptorProtoMock: func() *descriptorpb.DescriptorProto {
+					tr := &bqpb.TaskRequest{}
+					return protodesc.ToDescriptorProto(tr.ProtoReflect().Descriptor())
+				},
+			}
+			wsn := "abc"
+			actual := make([][]byte, len(results))
+			i := 0
+			sc := &mockStreamClient{
+				streamNameMock: wsn,
+				appendRowsMock: func(ctx context.Context, rows [][]byte) (resultWaiter, error) {
+					idx := i
+					i += 1
+					return func(ctx context.Context) error {
+						actual[idx] = rows[0]
+						return nil
+					}, nil
+				},
+				finalizeMock: func(ctx context.Context) error {
+					return nil
+				},
+			}
+			client := &mockWriteClient{
+				getWriteStreamMock: func(ctx context.Context, name string) (*storagepb.WriteStream, error) {
+					return nil, nil
+				},
+				newStreamClientMock: func(ctx context.Context, tableID string, m *descriptorpb.DescriptorProto) (streamClient, error) {
+					return sc, nil
+				},
+				batchCommitStreamMock: func(ctx context.Context, tableID, writeStreamName string) error {
+					return nil
+				},
+			}
+			g, _ := errgroup.WithContext(ctx)
+			writer := &bqWriter{
+				maxSizePerWrite: defaultMaxSize,
+				stream: sc,
+				results: g,
+
+			}
+			err := exportToBigQuery(ctx, task, writer, query, client)
+			So(err, ShouldBeNil)
+			So(actual, ShouldContain, expected[0])
+			So(actual, ShouldContain, expected[1])
+			es := ExportState{ Key: exportStateKey(ctx, task) }
+			So(datastore.Get(ctx, &es), ShouldBeNil)
+			So(es.WriteStreamName, ShouldEqual, wsn)
+			So(es.CreatedAt, ShouldEqual, tc.Now().Truncate(time.Microsecond))
 		})
 	})
 }
