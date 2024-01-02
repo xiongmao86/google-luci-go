@@ -46,6 +46,30 @@
       },
       "revId": "7b1741cd2184145c28ded43e64c662eb7a6a91b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76e64a2_c2369d11",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-02T18:53:25Z",
+      "side": 0,
+      "message": "I was wondering if we could generalize this field more such that it would point to the CL that triggers this run when this Run is involved with more than one CLs.\n\ne.g.,\n```\n// OriginCL is the CL in `CLs` that triggers this Run.\n//\n// a Run is triggered from a single CL, but could include changes for more than\n// one CLs in certain conditions. e.g., combined mode. dry-run on a CL that has an open dependency.\n// If so, `CLs` includes all the CLs that are included and this field tells the CL\n// where the Run is triggered.\n```\n\nI think `CLs` may contain more than one CLs in both combined and non-combined mode, as long as the CL included changes from more than one CLs. If so, I think it\u0027d be more reasonable to populate this field, too, in both combined and non-combined mode.",
+      "parentUuid": "a11854f1_0a223310",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 57
+      },
+      "revId": "7b1741cd2184145c28ded43e64c662eb7a6a91b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
