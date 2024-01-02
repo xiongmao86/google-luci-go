@@ -16,6 +16,24 @@
       "message": "This needs to be approved by ResultDB owners. Maybe there\u0027s a reason to have 2d limit.",
       "revId": "27b3eb8ec86a0115e640a6e3ec0692ac55cf6911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e66d7fd3_d14a05a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-02T19:17:54Z",
+      "side": 1,
+      "message": "SGTM. I\u0027ll add mwarton.",
+      "parentUuid": "7129e7ae_36018156",
+      "revId": "27b3eb8ec86a0115e640a6e3ec0692ac55cf6911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
