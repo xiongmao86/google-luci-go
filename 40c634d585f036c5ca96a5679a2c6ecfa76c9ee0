@@ -16,6 +16,29 @@
       "message": "this is the function in use",
       "revId": "40c634d585f036c5ca96a5679a2c6ecfa76c9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034e2e78_5534a209",
+        "filename": "bisection/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-02T04:39:20Z",
+      "side": 1,
+      "message": "Do not start a new group when the failure rate delta is low.\n\n```\nif grouped[i] || failure_rate_delta \u003c 0.1 {\n    continue\n}\n```",
+      "range": {
+        "startLine": 370,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 3
+      },
+      "revId": "40c634d585f036c5ca96a5679a2c6ecfa76c9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
