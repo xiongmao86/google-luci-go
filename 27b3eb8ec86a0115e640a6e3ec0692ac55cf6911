@@ -34,6 +34,46 @@
       "parentUuid": "7129e7ae_36018156",
       "revId": "27b3eb8ec86a0115e640a6e3ec0692ac55cf6911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed11a693_d3b2521f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T20:07:09Z",
+      "side": 1,
+      "message": "I think the original intention was for users to extend the deadline periodically, but I don\u0027t see any reason we can\u0027t raise it to 5 days.",
+      "revId": "27b3eb8ec86a0115e640a6e3ec0692ac55cf6911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fa6be9_611a47b5",
+        "filename": "resultdb/internal/services/recorder/invocation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T20:07:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to change the default deadline, only the max deadline.  Can you introduce a new constant for the max and leave default at 48h?",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "27b3eb8ec86a0115e640a6e3ec0692ac55cf6911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
