@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22fb22d_a350ad01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-02T21:33:46Z",
+      "side": 1,
+      "message": "lgtm, but I don\u0027t see how BuildMaxCompletionTime is being propagated into ResultDB invocations. It is possible BB relied on the default deadline (which is still 2d). Consider tracking down where BB creates an invocation and making sure it passes correct deadline there.\n\nAlso, I\u0027m not sure how this would work w.r.t. Commit Queue invocations. IIUC, CQ creates a \"root\" invocation itself and then adds individual build invocations as child ones. Does this root need to live for 5d as well or can it live shorter?..",
+      "revId": "73920e7477bd5796fb062075e50f6c646af125f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
