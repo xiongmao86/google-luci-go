@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b5ffe4_6d0243c1",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Not sure I like with this part of the directory design, but updated everything to match anyway.",
+      "parentUuid": "3d983248_ffe377cf",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d40268cd_ef2aa5fc",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-29T03:40:53Z",
       "side": 1,
       "message": "should we create a bug to track this TODO?",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccbc6fe7_7c840c7f",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "This is actually a lot of work for not much benefit, especially since we want to move away from SOM backend.  I\u0027m going to remove this TODO.",
+      "parentUuid": "d40268cd_ef2aa5fc",
       "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "360e26bd_28964323",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2fb32c6_f87e647f",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b9b3494_3a3d2ccf",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-12-29T03:40:53Z",
       "side": 1,
       "message": "this line looks quite long, can you run eslint on this? also we use the format:\n\n`function AlertSummaryRow(){}` to declare components.\n\nCan we also move this component to it\u0027s own file?",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726db493_5804f223",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b9b3494_3a3d2ccf",
       "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f821f7_1cac96da",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d9db72_607d91d7",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a67a4956_9743de9e",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-12-29T03:40:53Z",
       "side": 1,
       "message": "please wrap the component after \u0026\u0026 in `()`. Also put the curly brackets on a new line, eslint should handle these I believe",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198e8460_95b708b9",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "ESLint removed the parentheses when I put them in.",
+      "parentUuid": "a67a4956_9743de9e",
       "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1110b287_9f6093fc",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42c94021_a04d8979",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9727410e_7ff0d8b3",
@@ -133,6 +259,24 @@
       "writtenOn": "2023-12-29T03:40:53Z",
       "side": 1,
       "message": "I think we also need eslint on this file",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68077f9a_f8af7f59",
+        "filename": "milo/ui/src/monitoring/components/alert_table/bug_menu.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9727410e_7ff0d8b3",
       "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea95983_6c7db95e",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7626f32f_b8e714ee",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e19afd05_05fafb89",
@@ -167,6 +329,24 @@
       "writtenOn": "2023-12-29T03:40:53Z",
       "side": 1,
       "message": "a lot of this functions should probably be in a separate util file, that file can be in the same directory as the component or at the page level directory",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e170572_1cae0b81",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e19afd05_05fafb89",
       "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84755c4f_4be01ca6",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/luci_bisection_result.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3002d2_3c4256bc",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a39cb192_2bb8211d",
@@ -205,6 +403,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3777a16a_e7919eb7",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/luci_bisection_result.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a39cb192_2bb8211d",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b79070f_9df0dbc7",
@@ -218,6 +434,24 @@
       "writtenOn": "2023-12-29T03:40:53Z",
       "side": 1,
       "message": "this should probably respect the luci bisection host used in all the app, right?",
+      "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c566a01d_3ce9cb88",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/luci_bisection_result.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-02T01:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b79070f_9df0dbc7",
       "revId": "9e3c827695608cb0b0f7c7be8df4cb460168f898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
