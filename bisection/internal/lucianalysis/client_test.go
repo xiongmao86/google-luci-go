@@ -69,6 +69,8 @@ func TestUpdateAnalysisStatus(t *testing.T) {
   ),
   builder_regression_groups_with_latest_build AS (
     SELECT
+      v.buildbucket_build.builder.bucket,
+      v.buildbucket_build.builder.builder,
       ANY_VALUE(g) AS regression_group,
       ANY_VALUE(v.buildbucket_build.id HAVING MAX v.partition_time) AS build_id,
       ANY_VALUE(REGEXP_EXTRACT(v.results[0].parent.id, r'^task-chromium-swarm.appspot.com-([0-9a-f]+)$') HAVING MAX v.partition_time) AS swarming_run_id,
@@ -92,9 +94,11 @@ func TestUpdateAnalysisStatus(t *testing.T) {
     -- 3 days is chosen as we expect tests run at least once every 3 days if they are not disabled.
     -- If this is found to be too restricted, we can increase it later.
     WHERE v.partition_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 3 DAY)
-    GROUP BY g.testVariants[0].TestId,  g.testVariants[0].VariantHash, g.RefHash
+    GROUP BY v.buildbucket_build.builder.bucket, v.buildbucket_build.builder.builder, g.testVariants[0].TestId,  g.testVariants[0].VariantHash, g.RefHash
   )
 SELECT regression_group.*,
+  bucket,
+  builder,
   -- use empty array instead of null so we can read into []NullString.
   IFNULL(SheriffRotations, []) as SheriffRotations
 FROM builder_regression_groups_with_latest_build
@@ -144,6 +148,8 @@ LIMIT 5000`)
   ),
   builder_regression_groups_with_latest_build AS (
     SELECT
+      v.buildbucket_build.builder.bucket,
+      v.buildbucket_build.builder.builder,
       ANY_VALUE(g) AS regression_group,
       ANY_VALUE(v.buildbucket_build.id HAVING MAX v.partition_time) AS build_id,
       ANY_VALUE(REGEXP_EXTRACT(v.results[0].parent.id, r'^task-chromium-swarm.appspot.com-([0-9a-f]+)$') HAVING MAX v.partition_time) AS swarming_run_id,
@@ -167,9 +173,11 @@ LIMIT 5000`)
     -- 3 days is chosen as we expect tests run at least once every 3 days if they are not disabled.
     -- If this is found to be too restricted, we can increase it later.
     WHERE v.partition_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 3 DAY)
-    GROUP BY g.testVariants[0].TestId,  g.testVariants[0].VariantHash, g.RefHash
+    GROUP BY v.buildbucket_build.builder.bucket, v.buildbucket_build.builder.builder, g.testVariants[0].TestId,  g.testVariants[0].VariantHash, g.RefHash
   )
 SELECT regression_group.*,
+  bucket,
+  builder,
   -- use empty array instead of null so we can read into []NullString.
   IFNULL(SheriffRotations, []) as SheriffRotations
 FROM builder_regression_groups_with_latest_build g
