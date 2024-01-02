@@ -33,6 +33,24 @@
       "message": "Could you give me a summary of the flow that you are implementing? More specifically, I\u0027d like to find answers for the following questions.\n\nQ1. who/where/when set RootClid of a given Run.\nQ2. the code in pruns.go:L62 implies that the Run has been created already with RootCL. Why does PM need to copy the RootCL value to PRun such that projectmanager can triage a Run, differently, that was created with RootCL?",
       "revId": "4c1a7bbf45ee4c46d694dbf3be102daa394aefa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf729b6_980eb99c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-02T18:39:42Z",
+      "side": 1,
+      "message": "Sure thing. The implementation is actually quite straightforward. Before staging new run, I will need to make sure the dep CL of a CL has active instant trigger is loaded to the component even if the dep CL itself doesn\u0027t have any trigger (i.e. no CQ vote on them). When staging a new run, If LUCI CV notice a CL has instant trigger, it will create a run containing this CL and all its transitive dependencies and setting this CL as root CL for the run.\n\n\u003e Q1. who/where/when set RootClid of a given Run.\n\nLike I mentioned above, when LUCI CV [stage new instant trigger run](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/triager/runs.go;l\u003d102;drc\u003d7bb5d7de170f73cf8a22b78c14503502ca5222a7), it will set the CL with trigger as RootCL of the run.\n\n\u003e Q2. the code in pruns.go:L62 implies that the Run has been created already with RootCL. Why does PM need to copy the RootCL value to PRun such that projectmanager can triage a Run, differently, that was created with RootCL?\n\n\nGood question, this will be used for deduplication purpose. If Project manager figures that there is already a run created for CL A using CL A as the root CL, it will not stage a new run at all. The [existing deduplication logic](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/triager/runs.go;l\u003d229-234;drc\u003d7bb5d7de170f73cf8a22b78c14503502ca5222a7) for multi-CL run is done by comparing if the run to be created has the same set of CLs of an existing run.",
+      "parentUuid": "40a5b81c_3c0d720e",
+      "revId": "4c1a7bbf45ee4c46d694dbf3be102daa394aefa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
