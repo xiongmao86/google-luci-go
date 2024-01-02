@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc24a5c_31e11018",
+        "filename": "resultdb/internal/services/recorder/invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-02T18:28:22Z",
+      "side": 1,
+      "message": "Looks like ResultDB has a 2d limit: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/recorder/create_invocation.go;l\u003d70?q\u003dvalidateInvocationDeadline%20lang:go\u0026ss\u003dchromium\n\nIt will have to be changed first.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "a22ca750e70f8a44b7f0ecfeb668155a2401635b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
