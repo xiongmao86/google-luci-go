@@ -592,3 +592,117 @@ func validateTestVerdictKeys(keys []TestVerdictKey) error {
 	}
 	return nil
 }
+
+type TestVariantV2 struct {
+	TestID                      bigquery.NullString
+	VariantHash                 bigquery.NullString
+	Variant                     bigquery.NullJSON
+	Ref                         bigquery.NullString
+	CurrentFirstFailureRate     float64
+	PreviousFirstFailureRate    float64
+	CurrentFlakeRate            float64
+	PreviousFlakeRate           float64
+	LatestVerdictsFailureRate   float64
+	CurrentVerdictsFailureRate  float64
+	PreviousVerdictsFailureRate float64
+	StartHour                   bigquery.NullTimestamp
+}
+
+type FailureRowIncludeFlakyV2 struct {
+	TestVariants   []*TestVariantV2
+	LowerBound99th bigquery.NullInt64
+	UpperBound99th bigquery.NullInt64
+}
+
+func (c *Client) ReadFailuresIncludeFlakyV2(ctx context.Context, prefix string) ([]*FailureRowIncludeFlakyV2, error) {
+	query := `WITH
+	segments_with_failure_rate AS (
+		SELECT
+			tv.project,
+			tv.test_id,
+			tv.variant_hash,
+			tv.variant as variant,
+			tv.ref_hash,
+			tv.ref,
+			idx,
+			segment,
+			SAFE_DIVIDE(segment.counts.flaky_runs, segment.counts.flaky_runs + segment.counts.unexpected_after_retry_runs) as flake_rate,
+			SAFE_DIVIDE(segment.counts.unexpected_unretried_runs + segment.counts.unexpected_after_retry_runs + segment.counts.flaky_runs, segment.counts.total_runs) as first_failure_rate,
+			SAFE_DIVIDE(segment.counts.unexpected_verdicts, segment.counts.total_verdicts) as verdicts_failure_rate,
+		FROM luci-analysis.chromium.test_variant_segments_unexpected_realtime tv, UNNEST(segments) segment WITH OFFSET idx
+		WHERE ARRAY_LENGTH(segments) >= 2 AND ARRAY_LENGTH(segments) <= 10 
+		      AND tv.test_id LIKE @prefix
+	),
+	-- A regression consists of two segments, where the later segment has a higher failure rate or flake rate than the earlier segment.
+	regressions AS (
+		SELECT
+			segment.project,
+			segment.test_id as TestID,
+			segment.variant_hash as VariantHash,
+			segment.ref_hash,
+			segment.ref.gitiles.ref as Ref,
+			segment.idx,
+			segment.variant as Variant,
+			TIMESTAMP_TRUNC(segment.segment.start_hour, HOUR) AS StartHour,
+			UNIX_SECONDS(segment.segment.start_hour) as hour_unix, 
+			DIV(UNIX_SECONDS(segment.segment.start_hour), 5 * 60 *  60) as hour5_unix, 
+			TIMESTAMP_TRUNC(segment.segment.start_hour, WEEK(MONDAY) ) as week_trunc,
+			segment.segment.start_position_lower_bound_99th AS regression_lower_bound,
+			segment.segment.start_position AS nominal_upper,
+			previous_segment.segment.end_position as nominal_lower,
+			segment.segment.start_position_upper_bound_99th AS regression_upper_bound,
+			COALESCE(segment.first_failure_rate,0) as CurrentFirstFailureRate,
+			COALESCE(segment.flake_rate,0) as CurrentFlakeRate,
+			COALESCE(previous_segment.first_failure_rate,0) as PreviousFirstFailureRate,
+			COALESCE(previous_segment.flake_rate,0) as PreviousFlakeRate,
+			segment.verdicts_failure_rate as CurrentVerdictsFailureRate,
+			previous_segment.verdicts_failure_rate as PreviousVerdictsFailureRate,
+			latest.verdicts_failure_rate as LatestVerdictsFailureRate,
+			previous_segment.idx as prev_idx
+		FROM segments_with_failure_rate segment
+		JOIN segments_with_failure_rate previous_segment ON segment.project = previous_segment.project AND segment.test_id = previous_segment.test_id AND segment.variant_hash = previous_segment.variant_hash AND segment.ref_hash = previous_segment.ref_hash AND previous_segment.idx = segment.idx + 1
+		-- get current failure rate.
+		left join (select * from segments_with_failure_rate where idx = 0) latest
+		on segment.project = latest.project 
+		and segment.test_id = latest.test_id
+		and segment.variant_hash = latest.variant_hash
+		and segment.ref_hash = latest.ref_hash
+		WHERE segment.verdicts_failure_rate -  previous_segment.verdicts_failure_rate > 0
+		and segment.segment.start_hour >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY)
+					-- and TIMESTAMP_TRUNC(segment.segment.start_hour, WEEK(MONDAY) ) =  "2023-12-04 00:00:00 UTC"
+	)
+	select regression_upper_bound as UpperBound99th,regression_lower_bound as LowerBound99th,
+	ARRAY_AGG(STRUCT(LatestVerdictsFailureRate,CurrentVerdictsFailureRate,PreviousVerdictsFailureRate, CurrentFirstFailureRate, PreviousFirstFailureRate, CurrentFlakeRate, PreviousFlakeRate, TestID, VariantHash,Variant,Ref, StartHour) order by TestID, VariantHash) as TestVariants,
+	from regressions
+	group by regression_upper_bound,regression_lower_bound
+	order by regression_lower_bound DESC, regression_upper_bound DESC
+  `
+	logging.Infof(ctx, "Running query %s", query)
+	q := c.client.Query(query)
+	q.DefaultDatasetID = "chromium"
+	q.DefaultProjectID = "luci-analysis"
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "prefix", Value: prefix + "%"},
+	}
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "running query").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "read").Err()
+	}
+	results := []*FailureRowIncludeFlakyV2{}
+	for {
+		row := &FailureRowIncludeFlakyV2{}
+		err := it.Next(row)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next changepoint row").Err()
+		}
+		results = append(results, row)
+	}
+	return results, nil
+}

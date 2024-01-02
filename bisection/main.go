@@ -18,9 +18,14 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"flag"
 	"fmt"
+	"math"
 	"net/http"
+	"os"
+	"strings"
+	"time"
 
 	"github.com/golang/protobuf/proto"
 	// Store auth sessions in the datastore.
@@ -132,6 +137,11 @@ func main() {
 			return errors.Annotate(err, "creating analysis client").Err()
 		}
 
+		// eg. /test/op=ninja://chrome/android:chrome_public_test_apk
+		srv.Routes.GET("/test", nil, func(ctx *router.Context) {
+			groupByOverlappingRegressionRangeIncludeFlaky(ctx, ac)
+		})
+
 		// Installs gRPC service.
 		pb.RegisterAnalysesServer(srv, &pb.DecoratedAnalyses{
 			Service: &server.AnalysesServer{
@@ -191,4 +201,151 @@ func (pg *LUCIAnalysisProject) Project(luciProject string) string {
 		return "luci-analysis"
 	}
 	return pg.DefaultProject
+}
+
+func groupByOverlappingRegressionRangeIncludeFlaky(ctx *router.Context, ac *lucianalysis.Client) {
+	c := ctx.Request.Context()
+	// query 30 day failures
+	prefix := ctx.Request.URL.Query().Get("p")
+	rows, err := ac.ReadFailuresIncludeFlakyV2(c, prefix)
+	if err != nil {
+		logging.Errorf(c, "read failure %v", err)
+		return
+	}
+	logging.Infof(c, "raw groups %d", len(rows))
+	// make groups
+	grouped := make([]bool, len(rows))
+	groups := [][]*lucianalysis.FailureRowIncludeFlakyV2{}
+	overlapss := [][]float64{}
+	for i, _ := range rows {
+		// not make new group for low failure rate regressions.
+		if grouped[i] || rows[i].TestVariants[0].CurrentVerdictsFailureRate-rows[i].TestVariants[0].PreviousVerdictsFailureRate < 0.1 {
+			continue
+		}
+		// not grouped
+		group := []*lucianalysis.FailureRowIncludeFlakyV2{rows[i]}
+		overlaps := []float64{0}
+		upper := rows[i].UpperBound99th.Int64
+		lower := rows[i].LowerBound99th.Int64
+		for j := 0; j < len(rows); j++ {
+			if grouped[j] {
+				continue
+			}
+			// overlap commits
+			overlap := testfailuredetection.NumberOfOverlapCommit(
+				lower, upper, rows[j].LowerBound99th.Int64, rows[j].UpperBound99th.Int64)
+			overlapPercentage := math.Max(overlap/float64(upper-lower), overlap/float64(rows[j].UpperBound99th.Int64-rows[j].LowerBound99th.Int64))
+			if overlapPercentage > 0.6 {
+				// group this
+				grouped[j] = true
+				group = append(group, rows[j])
+				overlaps = append(overlaps, overlapPercentage)
+			}
+		}
+		groups = append(groups, group)
+		overlapss = append(overlapss, overlaps)
+	}
+	logging.Infof(c, "after groups %d", len(groups))
+	fmt.Println("CSV file written successfully")
+	ctx.Writer.Write(toJson(groups))
+	ctx.Writer.Header().Set("Content-Type", "application/json")
+	ctx.Writer.WriteHeader(http.StatusOK)
+}
+
+func toJson(groups [][]*lucianalysis.FailureRowIncludeFlakyV2) []byte {
+	type Regression struct {
+		TestID                       string
+		VariantHash                  string
+		Variant                      string
+		Branch                       string
+		FailureRateAfterChangepoint  float64
+		FailureRateBeforeChangepoint float64
+		CurrentFailureRate           float64
+		StartHour                    time.Time
+		LowerBound99th               int64
+		UpperBound99th               int64
+	}
+	// Write JSON file
+	data := [][]Regression{}
+	for _, g := range groups {
+		onegroup := []Regression{}
+		for _, r := range g {
+			for _, t := range r.TestVariants {
+				onegroup = append(onegroup, Regression{
+					TestID:                       t.TestID.String(),
+					VariantHash:                  t.VariantHash.String(),
+					Variant:                      t.Variant.String(),
+					Branch:                       t.Ref.String(),
+					FailureRateAfterChangepoint:  t.CurrentVerdictsFailureRate,
+					FailureRateBeforeChangepoint: t.PreviousVerdictsFailureRate,
+					CurrentFailureRate:           t.LatestVerdictsFailureRate,
+					StartHour:                    t.StartHour.Timestamp,
+					LowerBound99th:               r.LowerBound99th.Int64,
+					UpperBound99th:               r.UpperBound99th.Int64,
+				})
+			}
+		}
+		data = append(data, onegroup)
+	}
+	jsonString, _ := json.Marshal(data)
+	return jsonString
+}
+
+func writeToJson(groups [][]*lucianalysis.FailureRowIncludeFlakyV2) {
+	os.WriteFile(fmt.Sprintf("grouping_flaky_%s.json", time.Now().String()), toJson(groups), os.ModePerm)
+	fmt.Println("JSON file written successfully")
+}
+
+func writeToCSV(groups [][]*lucianalysis.FailureRowIncludeFlakyV2, overlapss [][]float64) {
+	f, err := os.Create("overlap_grouping_flaky.txt")
+	if err != nil {
+		fmt.Println(err)
+		f.Close()
+		return
+	}
+	for i, g := range groups {
+		fmt.Fprintln(f, "----------------------------------new groups ------------------------------------------------------")
+		for j, r := range g {
+			fmt.Fprintf(f, "start hour %s, upper %d,lower %d,overlap %f\n", r.TestVariants[0].StartHour.Timestamp, r.LowerBound99th.Int64, r.UpperBound99th.Int64, overlapss[i][j])
+			for _, t := range r.TestVariants {
+				fmt.Fprintf(f, "%s,%s,%s,%f,%f\n", t.TestID.String(), t.VariantHash, t.Variant.String(), t.CurrentVerdictsFailureRate, t.PreviousVerdictsFailureRate)
+			}
+		}
+		//		fmt.Fprint(f, "\n")
+	}
+	err = f.Close()
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println("CSV file written successfully")
+}
+
+func writeToTXT(groups [][]*lucianalysis.FailureRowIncludeFlakyV2, overlapss [][]float64) {
+	// write to file
+	f, err := os.Create("overlap_grouping_flaky.csv")
+	if err != nil {
+		fmt.Println(err)
+		f.Close()
+		return
+	}
+	//header := []string{"groupID,subGroupID,overlap,testID,VariantHash,Variant,currentVerdictFailureRate,previousVerdictFailureRate"}
+	fmt.Fprintln(f, "groupID,99thLowrBound,99thUpperBound,overlap,testID,VariantHash,Variant,currentVerdictFailureRate,previousVerdictFailureRate")
+	for i, g := range groups {
+		//fmt.Fprintln(f, "----------------------------------new groups ------------------------------------------------------")
+		for j, r := range g {
+			//fmt.Fprintf(f, "upper %d,lower %d,overlap %f\n", r.LowerBound99th.Int64, r.UpperBound99th.Int64, overlapss[i][j])
+			for _, t := range r.TestVariants {
+
+				fmt.Fprintf(f, "%d,%d,%d,%f,\"%s\",%s,\"%s\",%f,%f\n", i, r.LowerBound99th.Int64, r.UpperBound99th.Int64, overlapss[i][j], strings.ReplaceAll(t.TestID.String(), "\"", "\"\""), t.VariantHash, strings.ReplaceAll(t.Variant.String(), "\"", "\"\""), t.CurrentVerdictsFailureRate, t.PreviousVerdictsFailureRate)
+			}
+		}
+		//		fmt.Fprint(f, "\n")
+	}
+	err = f.Close()
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println("TXT file written successfully")
 }
