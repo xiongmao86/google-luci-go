@@ -34,6 +34,24 @@
       "parentUuid": "c22fb22d_a350ad01",
       "revId": "73920e7477bd5796fb062075e50f6c646af125f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef39a6a_3fdcefca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-02T22:03:46Z",
+      "side": 1,
+      "message": "SGTM. This will be primarily used by satlab/external partners so I\u0027m not too sure if CQ will be used. @elijahtrexler@google.com would know better.\n\nThat being said I\u0027ll figure out a way to stress test CQ (or just ask them!).",
+      "parentUuid": "85623f84_04d6ae7f",
+      "revId": "73920e7477bd5796fb062075e50f6c646af125f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
