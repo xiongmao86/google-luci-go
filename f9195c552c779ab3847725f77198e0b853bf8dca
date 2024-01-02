@@ -16,6 +16,24 @@
       "message": "Should we reset this to its original value (or clear it, if it was not set) after calling interceptWithArgs?",
       "revId": "f9195c552c779ab3847725f77198e0b853bf8dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddfd4fb_48b42638",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-02T00:32:52Z",
+      "side": 1,
+      "message": "I\u0027m not totally sure. I think regardless the value of NoDefaultCurrentDirectoryInExePath tests shouldn\u0027t be affected. And if any test fails because of the absence of \"NoDefaultCurrentDirectoryInExePath\" we will set the value to fix that test anyway. \n\nMaybe we should set \"NoDefaultCurrentDirectoryInExePath\" in test Main globally.  Do you think that will better signal the intention?",
+      "parentUuid": "3ca1ed12_859c3b6b",
+      "revId": "f9195c552c779ab3847725f77198e0b853bf8dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
