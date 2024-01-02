@@ -18,7 +18,10 @@ import (
 	"context"
 
 	"golang.org/x/sync/errgroup"
+	"cloud.google.com/go/bigquery/storage/apiv1/storagepb"
+	"cloud.google.com/go/bigquery/storage/managedwriter"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/descriptorpb"
 
 	"go.chromium.org/luci/common/logging"
 )
@@ -97,4 +100,78 @@ func (w *bqWriter) finalize(ctx context.Context) error {
 	}
 	logging.Infof(ctx, "Finalizing writestream %s", w.stream.streamName())
 	return w.stream.finalize(ctx)
+}
+
+type managedStream struct {
+	stream *managedwriter.ManagedStream
+}
+
+func (s *managedStream) appendRows(ctx context.Context, rows [][]byte) (resultWaiter, error) {
+	r, err := s.stream.AppendRows(ctx, rows)
+	if err != nil {
+		return nil, err
+	}
+
+	return func(ctx context.Context) error {
+		_, err := r.GetResult(ctx)
+		if err != nil {
+			return err
+		}
+		return nil
+	}, nil
+}
+
+func (s *managedStream) streamName() string {
+	return s.stream.StreamName()
+}
+
+func (s *managedStream) finalize(ctx context.Context) error {
+	_, err := s.stream.Finalize(ctx)
+	return err
+}
+
+type writeClient interface {
+	getWriteStream(ctx context.Context, name string) (*storagepb.WriteStream, error)
+	newStreamClient(ctx context.Context, tableID string, m *descriptorpb.DescriptorProto) (streamClient, error)
+	batchCommitStream(ctx context.Context, tableID, writeStreamName string) error
+}
+
+type managedWriteClient struct {
+	client *managedwriter.Client
+}
+
+func (c *managedWriteClient) Init(ctx context.Context, projectID string) error {
+	client, err := managedwriter.NewClient(ctx, projectID)
+	if err != nil {
+		return err
+	}
+	c.client = client
+	return nil
+}
+
+func (c *managedWriteClient) getWriteStream(ctx context.Context, writeStreamName string) (*storagepb.WriteStream, error) {
+	return c.client.GetWriteStream(ctx, &storagepb.GetWriteStreamRequest{
+		Name: writeStreamName,
+	})
+}
+
+func (c *managedWriteClient) newStreamClient(ctx context.Context, tableID string, m *descriptorpb.DescriptorProto) (streamClient, error) {
+	stream, err := c.client.NewManagedStream(ctx,
+		managedwriter.WithDestinationTable(tableID),
+		managedwriter.WithSchemaDescriptor(m),
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &managedStream{
+		stream: stream,
+	}, nil
+}
+
+func (c *managedWriteClient) batchCommitStream(ctx context.Context, tableID, writeStreamName string) error {
+	_, err := c.client.BatchCommitWriteStreams(ctx, &storagepb.BatchCommitWriteStreamsRequest{
+		Parent:       tableID,
+		WriteStreams: []string{writeStreamName},
+	})
+	return err
 }

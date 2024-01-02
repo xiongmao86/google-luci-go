@@ -48,6 +48,9 @@ const latestAge = 2 * time.Minute
 // collected.
 const maxExportStateAge = 24 * time.Hour
 
+// defaultMaxSize is the maxium number of bytes allowed for each appendRows call
+const defaultMaxSize = 10_000_000
+
 func RegisterTQTasks() {
 	tq.RegisterTaskClass(tq.TaskClass{
 		ID:        "bq-export-interval",
@@ -170,9 +173,104 @@ func ScheduleExportTasks(ctx context.Context, cloudProject, dataset, tableName s
 }
 
 func exportTask(ctx context.Context, t *taskspb.CreateExportTask) error {
+	const nWorkers = 64
 	logging.Infof(ctx, "ExportTask started for %s:%s:%d",
 		tableID(t.CloudProject, t.Dataset, t.TableName),
 		t.Start.AsTime(),
 		t.Duration)
-	return nil
+
+	query := query(ctx, t.TableName)
+	client := &managedWriteClient{}
+	err := client.Init(ctx, t.CloudProject)
+	if err != nil {
+		return err
+	}
+
+	g, _ := errgroup.WithContext(ctx)
+	g.SetLimit(128)
+
+	writer := &bqWriter{
+		maxSizePerWrite: defaultMaxSize,
+		stream:          nil,
+		results:         g,
+	}
+
+	return exportToBigQuery(ctx, t, writer, query, client)
+}
+
+func exportToBigQuery(ctx context.Context,
+	task *taskspb.CreateExportTask,
+	writer *bqWriter,
+	query queryHandler,
+	client writeClient,
+) error {
+	es := ExportState{Key: exportStateKey(ctx, task)}
+	id := tableID(task.CloudProject, task.Dataset, task.TableName)
+	if err := datastore.Get(ctx, &es); err != nil {
+		if errors.Is(err, datastore.ErrNoSuchEntity) {
+			es.CreatedAt = clock.Now(ctx)
+			if err := datastore.Put(ctx, &es); err != nil {
+				return err
+			}
+		} else {
+			return err
+		}
+	}
+
+	// Handle the case where we encountered a previously written ExportTask
+	if es.WriteStreamName != "" {
+		logging.Infof(ctx, "Old ExportState encountered: %+v", es)
+		writeStream, err := client.getWriteStream(ctx, es.WriteStreamName)
+		if err != nil {
+			return err
+		}
+
+		// In this case, WriteStream was already committed. Previous task must
+		// have failed after committing WriteStream. Exit.
+		if writeStream.CommitTime != nil {
+			logging.Infof(ctx, "Encountered committed writestream")
+			return nil
+		}
+
+		// We encountered an uncommitted WriteStream. We don't know what the
+		// contents of this WriteStream are. So we cannot commit it without
+		// potentially writing duplicates. Therfore we disgard and try again.
+		logging.Warningf(ctx, "Encountered uncommitted writestream, discarding")
+		es.WriteStreamName = ""
+		if err = datastore.Put(ctx, &es); err != nil {
+			return err
+		}
+		return nil
+	}
+
+	logging.Infof(ctx, "Creating a new WriteStream")
+	stream, err := client.newStreamClient(ctx, id, query.descriptorProto())
+	if err != nil {
+		return err
+	}
+	writer.stream = stream
+	es.WriteStreamName = stream.streamName()
+
+	logging.Infof(ctx, "Querying for writestream %s", es.WriteStreamName)
+	err = query.queryData(ctx, func(ctx context.Context, results []proto.Message) error {
+		return writer.writeProtos(ctx, results)
+	})
+
+	if err != nil {
+		return err
+	}
+
+	if err = writer.finalize(ctx); err != nil {
+		return err
+	}
+
+	// We MUST store the WriteStream before committing.
+	// Failure to do so could result in duplicates being written for this range.
+	logging.Infof(ctx, "WriteStream finalized, saving ExportState: %+v", es)
+	if err = datastore.Put(ctx, &es); err != nil {
+		return err
+	}
+
+	logging.Infof(ctx, "Committing writestream %s", es.WriteStreamName)
+	return client.batchCommitStream(ctx, id, es.WriteStreamName)
 }
