@@ -592,3 +592,377 @@ func validateTestVerdictKeys(keys []TestVerdictKey) error {
 	}
 	return nil
 }
+
+// BuilderRegressionGroup contains a list of test variants
+// which use the same builder and have the same regression range.
+type FailureRow struct {
+	TestVariants []*TestVariant
+	NominalLower bigquery.NullInt64
+	NominalUpper bigquery.NullInt64
+	// CurrentFirstFailureRate  float64
+	// PreviousFirstFailureRate float64
+	// CurrentFlakeRate         float64
+	// PreviousFlake            float64
+	// StartHour                bigquery.NullTimestamp
+}
+
+func (c *Client) ReadFailures(ctx context.Context) ([]*FailureRow, error) {
+	query := `WITH
+  segments_with_failure_rate AS (
+    SELECT
+      c.*,
+      SAFE_DIVIDE(segments[0].counts.flaky_runs, segments[0].counts.flaky_runs + segments[0].counts.unexpected_after_retry_runs) as current_flake_rate,
+      SAFE_DIVIDE(segments[1].counts.flaky_runs, segments[1].counts.flaky_runs + segments[1].counts.unexpected_after_retry_runs) as previous_flake_rate,-- ignore expected runs 
+      SAFE_DIVIDE(segments[0].counts.unexpected_unretried_runs + segments[0].counts.unexpected_after_retry_runs + segments[0].counts.flaky_runs, segments[0].counts.total_runs) as current_first_failure_rate,
+      SAFE_DIVIDE(segments[1].counts.unexpected_unretried_runs + segments[1].counts.unexpected_after_retry_runs + segments[1].counts.flaky_runs, segments[1].counts.total_runs) as previous_first_failure_rate,
+    FROM luci-analysis.chromium.test_variant_segments_unexpected_realtime c
+     WHERE ARRAY_LENGTH(segments) >= 2 AND ARRAY_LENGTH(segments) <= 10
+  ),
+  segments AS (
+    SELECT
+      project,
+      test_id as TestID,
+      variant_hash as VariantHash,
+      variant as Variant,
+      segments,
+      segments[0].start_hour as StartHour,
+      segments[0].start_position_lower_bound_99th AS regression_lower_bound,
+      segments[0].start_position AS NominalUpper,
+      segments[1].end_position as NominalLower,
+      segments[0].start_position_upper_bound_99th AS regression_upper_bound,
+      current_first_failure_rate as CurrentFirstFailureRate,
+      previous_first_failure_rate as PreviousFirstFailureRate,
+      current_flake_rate as CurrentFlakeRate,
+      previous_flake_rate as PreviousFlakeRate,
+    FROM segments_with_failure_rate
+    WHERE
+      ((current_first_failure_rate > 0.99 AND previous_first_failure_rate < 0.01)  OR
+      (current_flake_rate > 0.99 AND previous_flake_rate < 0.01)) AND
+      -- current_failure_rate = 1
+      -- AND previous_failure_rate = 0
+      -- AND
+      segments[0].start_hour >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY)
+  )
+		SELECT
+		NominalLower,
+		NominalUpper,
+			ARRAY_AGG(STRUCT(CurrentFirstFailureRate, PreviousFirstFailureRate, CurrentFlakeRate, PreviousFlakeRate, TestID, VariantHash,Variant,StartHour) order by TestID, VariantHash) as TestVariants,
+		FROM segments
+		GROUP BY NominalLower, NominalUpper
+		ORDER BY NominalLower DESC, NominalUpper DESC
+  `
+	logging.Infof(ctx, "Running query %s", query)
+	q := c.client.Query(query)
+	q.DefaultDatasetID = "chromium"
+	q.DefaultProjectID = "luci-analysis"
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "running query").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "read").Err()
+	}
+	results := []*FailureRow{}
+	for {
+		row := &FailureRow{}
+		err := it.Next(row)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next changepoint row").Err()
+		}
+		results = append(results, row)
+	}
+	return results, nil
+}
+
+// BuilderRegressionGroup contains a list of test variants
+// which use the same builder and have the same regression range.
+type FailureRowPrefix struct {
+	TestPrefix      bigquery.NullString
+	ShortTestPrefix bigquery.NullString
+	TestVariants    []*TestVariant
+	NominalLower    bigquery.NullInt64
+	NominalUpper    bigquery.NullInt64
+	// CurrentFirstFailureRate  float64
+	// PreviousFirstFailureRate float64
+	// CurrentFlakeRate         float64
+	// PreviousFlake            float64
+	// StartHour                bigquery.NullTimestamp
+}
+
+func (c *Client) ReadFailuresPrefix(ctx context.Context) ([]*FailureRowPrefix, error) {
+	query := `WITH
+  segments_with_failure_rate AS (
+    SELECT
+      c.*,
+      REGEXP_SUBSTR(test_id, r'^ninja:\/\/[^\/]*\/[^\/]*\/' ) as test_prefix ,
+      REGEXP_SUBSTR(test_id, r'^ninja:\/\/[^\/]*\/' ) as short_test_prefix ,
+      SAFE_DIVIDE(segments[0].counts.flaky_runs, segments[0].counts.flaky_runs + segments[0].counts.unexpected_after_retry_runs) as current_flake_rate,
+      SAFE_DIVIDE(segments[1].counts.flaky_runs, segments[1].counts.flaky_runs + segments[1].counts.unexpected_after_retry_runs) as previous_flake_rate,-- ignore expected runs 
+      SAFE_DIVIDE(segments[0].counts.unexpected_unretried_runs + segments[0].counts.unexpected_after_retry_runs + segments[0].counts.flaky_runs, segments[0].counts.total_runs) as current_first_failure_rate,
+      SAFE_DIVIDE(segments[1].counts.unexpected_unretried_runs + segments[1].counts.unexpected_after_retry_runs + segments[1].counts.flaky_runs, segments[1].counts.total_runs) as previous_first_failure_rate,
+    FROM luci-analysis.chromium.test_variant_segments_unexpected_realtime c
+     WHERE ARRAY_LENGTH(segments) >= 2 AND ARRAY_LENGTH(segments) <= 10
+  ),
+  segments AS (
+    SELECT
+    test_prefix,
+    short_test_prefix,
+      project,
+      test_id as TestID,
+      variant_hash as VariantHash,
+      variant as Variant,
+      segments,
+      segments[0].start_hour as StartHour,
+      segments[0].start_position_lower_bound_99th AS regression_lower_bound,
+      segments[0].start_position AS NominalUpper,
+      segments[1].end_position as NominalLower,
+      segments[0].start_position_upper_bound_99th AS regression_upper_bound,
+      current_first_failure_rate as CurrentFirstFailureRate,
+      previous_first_failure_rate as PreviousFirstFailureRate,
+      current_flake_rate as CurrentFlakeRate,
+      previous_flake_rate as PreviousFlakeRate,
+    FROM segments_with_failure_rate
+    WHERE
+      ((current_first_failure_rate > 0.99 AND previous_first_failure_rate < 0.01)  OR
+      (current_flake_rate > 0.99 AND previous_flake_rate < 0.01)) AND
+      -- current_failure_rate = 1
+      -- AND previous_failure_rate = 0
+      -- AND
+      segments[0].start_hour >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY)
+  )
+		SELECT
+    test_prefix as TestPrefix,
+    ANY_VALUE(short_test_prefix) as ShortTestPrefix,
+		NominalLower,
+		NominalUpper,
+			ARRAY_AGG(STRUCT(CurrentFirstFailureRate, PreviousFirstFailureRate, CurrentFlakeRate, PreviousFlakeRate, TestID, VariantHash,Variant,StartHour) order by TestID, VariantHash) as TestVariants,
+		FROM segments
+		GROUP BY test_prefix,NominalLower, NominalUpper
+		ORDER BY NominalLower DESC, NominalUpper DESC
+  `
+	logging.Infof(ctx, "Running query %s", query)
+	q := c.client.Query(query)
+	q.DefaultDatasetID = "chromium"
+	q.DefaultProjectID = "luci-analysis"
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "running query").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "read").Err()
+	}
+	results := []*FailureRowPrefix{}
+	for {
+		row := &FailureRowPrefix{}
+		err := it.Next(row)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next changepoint row").Err()
+		}
+		results = append(results, row)
+	}
+	return results, nil
+}
+
+type TestVariantV2 struct {
+	TestID                      bigquery.NullString
+	VariantHash                 bigquery.NullString
+	Variant                     bigquery.NullJSON
+	CurrentFirstFailureRate     float64
+	PreviousFirstFailureRate    float64
+	CurrentFlakeRate            float64
+	PreviousFlakeRate           float64
+	CurrentVerdictsFailureRate  float64
+	PreviousVerdictsFailureRate float64
+	StartHour                   bigquery.NullTimestamp
+}
+
+// BuilderRegressionGroup contains a list of test variants
+// which use the same builder and have the same regression range.
+type FailureRowIncludeFlaky struct {
+	TestPrefix      bigquery.NullString
+	ShortTestPrefix bigquery.NullString
+	TestVariants    []*TestVariantV2
+	// NominalLower             bigquery.NullInt64
+	// NominalUpper             bigquery.NullInt64
+	LowerBound99th bigquery.NullInt64
+	UpperBound99th bigquery.NullInt64
+	// StartHour                bigquery.NullTimestamp
+}
+
+func (c *Client) ReadFailuresIncludeFlaky(ctx context.Context) ([]*FailureRowIncludeFlaky, error) {
+	query := `WITH
+  segments_with_failure_rate AS (
+    SELECT
+      c.*,
+      REGEXP_SUBSTR(test_id, r'^ninja:\/\/[^\/]*\/[^\/]*\/' ) as test_prefix ,
+      REGEXP_SUBSTR(test_id, r'^ninja:\/\/[^\/]*\/' ) as short_test_prefix ,
+      SAFE_DIVIDE(segments[0].counts.flaky_runs, segments[0].counts.flaky_runs + segments[0].counts.unexpected_after_retry_runs) as current_flake_rate,
+      SAFE_DIVIDE(segments[1].counts.flaky_runs, segments[1].counts.flaky_runs + segments[1].counts.unexpected_after_retry_runs) as previous_flake_rate,-- ignore expected runs 
+      SAFE_DIVIDE(segments[0].counts.unexpected_unretried_runs + segments[0].counts.unexpected_after_retry_runs + segments[0].counts.flaky_runs, segments[0].counts.total_runs) as current_first_failure_rate,
+      SAFE_DIVIDE(segments[1].counts.unexpected_unretried_runs + segments[1].counts.unexpected_after_retry_runs + segments[1].counts.flaky_runs, segments[1].counts.total_runs) as previous_first_failure_rate,
+    FROM luci-analysis.chromium.test_variant_segments_unexpected_realtime c
+     WHERE ARRAY_LENGTH(segments) >= 2 AND ARRAY_LENGTH(segments) <= 10
+  ),
+  segments AS (
+    SELECT
+    test_prefix,
+    short_test_prefix,
+      project,
+      test_id as TestID,
+      variant_hash as VariantHash,
+      variant as Variant,
+      segments,
+      segments[0].start_hour as StartHour,
+      segments[0].start_position_lower_bound_99th AS LowerBound99th,
+      segments[0].start_position AS NominalUpper,
+      segments[1].end_position as NominalLower,
+      segments[0].start_position_upper_bound_99th AS UpperBound99th,
+      current_first_failure_rate as CurrentFirstFailureRate,
+      previous_first_failure_rate as PreviousFirstFailureRate,
+      current_flake_rate as CurrentFlakeRate,
+      previous_flake_rate as PreviousFlakeRate,
+    FROM segments_with_failure_rate
+    WHERE
+      segments[0].start_hour >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY)
+  )
+		SELECT
+    test_prefix as TestPrefix,
+    ANY_VALUE(short_test_prefix) as ShortTestPrefix,
+		LowerBound99th,
+		UpperBound99th,
+			ARRAY_AGG(STRUCT(CurrentFirstFailureRate, PreviousFirstFailureRate, CurrentFlakeRate, PreviousFlakeRate, TestID, VariantHash,Variant,StartHour) order by TestID, VariantHash) as TestVariants,
+		FROM segments
+		GROUP BY test_prefix,LowerBound99th, UpperBound99th
+		ORDER BY LowerBound99th DESC, UpperBound99th DESC
+  `
+	logging.Infof(ctx, "Running query %s", query)
+	q := c.client.Query(query)
+	q.DefaultDatasetID = "chromium"
+	q.DefaultProjectID = "luci-analysis"
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "running query").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "read").Err()
+	}
+	results := []*FailureRowIncludeFlaky{}
+	for {
+		row := &FailureRowIncludeFlaky{}
+		err := it.Next(row)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next changepoint row").Err()
+		}
+		results = append(results, row)
+	}
+	return results, nil
+}
+
+// BuilderRegressionGroup contains a list of test variants
+// which use the same builder and have the same regression range.
+type FailureRowIncludeFlakyV2 struct {
+	TestVariants []*TestVariantV2
+	// NominalLower             bigquery.NullInt64
+	// NominalUpper             bigquery.NullInt64
+	LowerBound99th bigquery.NullInt64
+	UpperBound99th bigquery.NullInt64
+	// StartHour                bigquery.NullTimestamp
+}
+
+func (c *Client) ReadFailuresIncludeFlakyV2(ctx context.Context) ([]*FailureRowIncludeFlakyV2, error) {
+	query := `WITH
+	segments_with_failure_rate AS (
+		SELECT
+			tv.project,
+			tv.test_id,
+			tv.variant_hash,
+			ANY_VALUE(tv.variant) as variant,
+			tv.ref_hash,
+			idx,
+			ANY_VALUE(segment) as segment,
+			ANY_VALUE(SAFE_DIVIDE(segment.counts.flaky_runs, segment.counts.flaky_runs + segment.counts.unexpected_after_retry_runs)) as flake_rate,
+			ANY_VALUE(SAFE_DIVIDE(segment.counts.unexpected_unretried_runs + segment.counts.unexpected_after_retry_runs + segment.counts.flaky_runs, segment.counts.total_runs)) as first_failure_rate,
+			-- ANY_VALUE(SAFE_DIVIDE(segment.counts.unexpected_verdicts + segment.counts.flaky_verdicts, segment.counts.total_verdicts)) as verdicts_failure_rate,
+			ANY_VALUE(SAFE_DIVIDE(segment.counts.unexpected_verdicts, segment.counts.total_verdicts)) as verdicts_failure_rate,
+		FROM luci-analysis.chromium.test_variant_segments_unexpected_realtime tv, UNNEST(segments) segment WITH OFFSET idx
+		WHERE ARRAY_LENGTH(segments) >= 2 AND ARRAY_LENGTH(segments) <= 10 
+		GROUP BY project, test_id, variant_hash, ref_hash, idx
+	),
+	-- A regression consists of two segments, where the later segment has a higher failure rate or flake rate than the earlier segment.
+	regressions AS (
+		SELECT
+			segment.project,
+			segment.test_id as TestID,
+			segment.variant_hash as VariantHash,
+			segment.ref_hash,
+			segment.idx,
+			segment.variant as Variant,
+			TIMESTAMP_TRUNC(segment.segment.start_hour, HOUR) AS StartHour,
+			UNIX_SECONDS(segment.segment.start_hour) as hour_unix, 
+			DIV(UNIX_SECONDS(segment.segment.start_hour), 5 * 60 *  60) as hour5_unix, 
+			TIMESTAMP_TRUNC(segment.segment.start_hour, WEEK(MONDAY) ) as week_trunc,
+			segment.segment.start_position_lower_bound_99th AS regression_lower_bound,
+			segment.segment.start_position AS nominal_upper,
+			previous_segment.segment.end_position as nominal_lower,
+			segment.segment.start_position_upper_bound_99th AS regression_upper_bound,
+			COALESCE(segment.first_failure_rate,0) as CurrentFirstFailureRate,
+			COALESCE(segment.flake_rate,0) as CurrentFlakeRate,
+			COALESCE(previous_segment.first_failure_rate,0) as PreviousFirstFailureRate,
+			COALESCE(previous_segment.flake_rate,0) as PreviousFlakeRate,
+			segment.verdicts_failure_rate as CurrentVerdictsFailureRate,
+			previous_segment.verdicts_failure_rate as PreviousVerdictsFailureRate,
+			previous_segment.idx as prev_idx
+		FROM segments_with_failure_rate segment
+		JOIN segments_with_failure_rate previous_segment ON segment.project = previous_segment.project AND segment.test_id = previous_segment.test_id AND segment.variant_hash = previous_segment.variant_hash AND segment.ref_hash = previous_segment.ref_hash AND previous_segment.idx = segment.idx + 1
+		WHERE segment.verdicts_failure_rate -  previous_segment.verdicts_failure_rate > 0.1
+		and segment.segment.start_hour >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY)
+					-- and TIMESTAMP_TRUNC(segment.segment.start_hour, WEEK(MONDAY) ) =  "2023-12-04 00:00:00 UTC"
+	)
+	select regression_upper_bound as UpperBound99th,regression_lower_bound as LowerBound99th,
+	ARRAY_AGG(STRUCT(CurrentVerdictsFailureRate,PreviousVerdictsFailureRate, CurrentFirstFailureRate, PreviousFirstFailureRate, CurrentFlakeRate, PreviousFlakeRate, TestID, VariantHash,Variant,StartHour) order by TestID, VariantHash) as TestVariants,
+	from regressions
+	group by regression_upper_bound,regression_lower_bound
+	order by regression_lower_bound DESC, regression_upper_bound DESC
+  `
+	logging.Infof(ctx, "Running query %s", query)
+	q := c.client.Query(query)
+	q.DefaultDatasetID = "chromium"
+	q.DefaultProjectID = "luci-analysis"
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "running query").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "read").Err()
+	}
+	results := []*FailureRowIncludeFlakyV2{}
+	for {
+		row := &FailureRowIncludeFlakyV2{}
+		err := it.Next(row)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next changepoint row").Err()
+		}
+		results = append(results, row)
+	}
+	return results, nil
+}
