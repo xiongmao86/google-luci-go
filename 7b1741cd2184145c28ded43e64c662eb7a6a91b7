@@ -22,6 +22,30 @@
       },
       "revId": "7b1741cd2184145c28ded43e64c662eb7a6a91b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11854f1_0a223310",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-02T18:41:25Z",
+      "side": 0,
+      "message": "\u003e This sounds applicable to multi-CL dry-runs in Chromium repo, which is not configured with combined-mode.\n\nYou are absolutely right. The first line of comment scope this field to only runs in the combined mode. Do you think I should emphasize here again?\n\n\u003e I don\u0027t find any code for setting this field. Is it field used?\n\nA follow-up CL later will set this field :D",
+      "parentUuid": "237bb824_f8822183",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 57
+      },
+      "revId": "7b1741cd2184145c28ded43e64c662eb7a6a91b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
