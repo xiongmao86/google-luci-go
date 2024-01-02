@@ -34,6 +34,24 @@
       "parentUuid": "3ca1ed12_859c3b6b",
       "revId": "f9195c552c779ab3847725f77198e0b853bf8dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43a1920_2c4eaae8",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-02T00:37:52Z",
+      "side": 1,
+      "message": "LGTM as discussed offline",
+      "parentUuid": "fddfd4fb_48b42638",
+      "revId": "f9195c552c779ab3847725f77198e0b853bf8dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
