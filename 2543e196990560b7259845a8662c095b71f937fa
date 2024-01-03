@@ -176,6 +176,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f269ff9c_b0fd0c00",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-03T21:22:56Z",
+      "side": 1,
+      "message": "ack. syn offline with Sergey and got rest of details. thanks",
+      "parentUuid": "bbfab0c8_7f37c033",
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4e6bf63_a628a5a9",
         "filename": "gce/appengine/backend/queues.go",
         "patchSetId": 5
