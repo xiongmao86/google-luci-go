@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24862977_72158725",
+        "filename": "analysis/internal/testresults/gerritchangelists/fetch_owner_kinds.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-03T20:41:09Z",
+      "side": 1,
+      "message": "Is this likely to race in practice?  It seems like it might be as we would have a number of invocations on the same CL ingested at roughly the same time as they were all waiting to join with the CV data.\n\nWe may need to monitor for this and update the code to eliminate the races more aggressively if monitoring shows it to be a problem.",
+      "revId": "3e54f3643eea58c05c30f96b432325a51df63eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d75c102d_d56da9d6",
         "filename": "resultdb/pbutil/invocation.go",
         "patchSetId": 1
@@ -14,6 +31,24 @@
       "writtenOn": "2023-12-19T00:45:50Z",
       "side": 1,
       "message": "N.B. This is changing validation on an existing RPC. I am changing the uniqueness criteria so that gerrit_host + change_number must be unique, rather than the original gerrit_host + project + change_number.\n\nFor the gerrit instance, project information is generally advisory information and (host, change_num) is what uniquely identifies a change.\n\nI think risk of this change should be low, but flagging as it breaks backwards compatibility.",
+      "revId": "3e54f3643eea58c05c30f96b432325a51df63eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55afae57_175fa200",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-03T20:41:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d75c102d_d56da9d6",
       "revId": "3e54f3643eea58c05c30f96b432325a51df63eaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

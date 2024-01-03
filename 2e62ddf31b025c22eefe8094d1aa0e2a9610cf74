@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10bbbaae_5195f8d1",
+        "filename": "analysis/proto/v1/sources.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-03T20:41:09Z",
+      "side": 0,
+      "message": "We haven\u0027t reached this date yet, why are we reusing the field number?",
+      "revId": "2e62ddf31b025c22eefe8094d1aa0e2a9610cf74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
