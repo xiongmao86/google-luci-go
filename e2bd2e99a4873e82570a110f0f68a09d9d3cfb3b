@@ -124,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22b3ff84_25eed9fc",
+        "filename": "gce/appengine/rpc/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-01-03T19:51:28Z",
+      "side": 1,
+      "message": "I am worried that using the current amount in addition to the len(config.duts) may introduce two sources of truth. I think leaving the current amount to 0 is more clear and indicates that this config is used for cloudBots.",
+      "parentUuid": "accab109_845e00f5",
+      "revId": "e2bd2e99a4873e82570a110f0f68a09d9d3cfb3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5200520e_db7f6e6d",
         "filename": "gce/appengine/rpc/config.go",
         "patchSetId": 5
