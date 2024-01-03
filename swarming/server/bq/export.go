@@ -22,6 +22,7 @@ import (
 
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -48,6 +49,9 @@ const latestAge = 2 * time.Minute
 // collected.
 const maxExportStateAge = 24 * time.Hour
 
+// defaultMaxSize is the maxium number of bytes allowed for each appendRows call
+const defaultMaxSize = 10_000_000
+
 func RegisterTQTasks() {
 	tq.RegisterTaskClass(tq.TaskClass{
 		ID:        "bq-export-interval",
@@ -60,8 +64,13 @@ func RegisterTQTasks() {
 	})
 }
 
-func tableID(cloudProject, dataset, tableName string) string {
+// tableInfo is a string representation of a table for internal logging.
+func tableInfo(cloudProject, dataset, tableName string) string {
 	return fmt.Sprintf("%s.%s.%s", cloudProject, dataset, tableName)
+}
+
+func tableInfoFromTask(t *taskspb.CreateExportTask) string {
+	return tableInfo(t.CloudProject, t.Dataset, t.TableName)
 }
 
 // CleanupExportState deletes export states which are older than
@@ -119,8 +128,8 @@ func CleanupExportState(ctx context.Context) error {
 func ScheduleExportTasks(ctx context.Context, cloudProject, dataset, tableName string) error {
 	now := clock.Now(ctx).UTC()
 	cutoff := now.Add(-latestAge)
-	tableID := tableID(cloudProject, dataset, tableName)
-	logging.Infof(ctx, "Scheduling export tasks: %s - %s", tableID, cutoff)
+	ti := tableInfo(cloudProject, dataset, tableName)
+	logging.Infof(ctx, "Scheduling export tasks: %s - %s", ti, cutoff)
 	sch := ExportSchedule{Key: exportScheduleKey(ctx, tableName)}
 	err := datastore.Get(ctx, &sch)
 	if err != nil {
@@ -148,7 +157,7 @@ func ScheduleExportTasks(ctx context.Context, cloudProject, dataset, tableName s
 			TableName:    tableName,
 		}
 		ts := sch.NextExport.Unix()
-		dedupKey := fmt.Sprintf("%s:%d:%d", tableID, ts, exportDuration/time.Second)
+		dedupKey := fmt.Sprintf("%s:%d:%d", ti, ts, exportDuration/time.Second)
 		task := tq.Task{
 			Title:            dedupKey,
 			DeduplicationKey: dedupKey,
@@ -170,9 +179,81 @@ func ScheduleExportTasks(ctx context.Context, cloudProject, dataset, tableName s
 }
 
 func exportTask(ctx context.Context, t *taskspb.CreateExportTask) error {
+	const nWorkers = 128
 	logging.Infof(ctx, "ExportTask started for %s:%s:%d",
-		tableID(t.CloudProject, t.Dataset, t.TableName),
+		tableInfoFromTask(t),
 		t.Start.AsTime(),
 		t.Duration)
 	return nil
+}
+
+func exportToBigQuery(ctx context.Context,
+	t *taskspb.CreateExportTask,
+	writer *bqWriter,
+	query queryFn,
+	client writeClient,
+	dpb *descriptorpb.DescriptorProto,
+) error {
+	es := ExportState{Key: exportStateKey(ctx, t)}
+	err := datastore.Get(ctx, &es)
+	if err != nil && !errors.Is(err, datastore.ErrNoSuchEntity) {
+		return err
+	}
+	es.CreatedAt = clock.Now(ctx)
+
+	// Handle the case where we encountered a previously written ExportTask
+	if es.WriteStreamName != "" {
+		logging.Infof(ctx, "Old ExportState encountered: %+v", es)
+		writeStream, err := client.getWriteStream(ctx, es.WriteStreamName)
+		if err != nil {
+			return err
+		}
+
+		// In this case, WriteStream was already committed. Previous task must
+		// have failed after committing WriteStream. Exit.
+		if writeStream.CommitTime != nil {
+			logging.Infof(ctx, "Encountered committed writestream")
+			return nil
+		}
+
+		// We encountered an uncommitted WriteStream. We don't know what the
+		// contents of this WriteStream are. So we cannot commit it without
+		// potentially writing duplicates. Therfore we disgard and try again.
+		logging.Warningf(ctx, "Encountered uncommitted writestream, discarding")
+		es.WriteStreamName = ""
+		if err = datastore.Put(ctx, &es); err != nil {
+			return err
+		}
+	}
+
+	id := fmt.Sprintf("projects/%s/datasets/%s/tables/%s",
+		t.CloudProject,
+		t.Dataset,
+		t.TableName)
+	logging.Infof(ctx, "Creating a new WriteStream for %s", id)
+	stream, err := client.newStreamClient(ctx, id, dpb)
+	if err != nil {
+		return err
+	}
+	writer.stream = stream
+	es.WriteStreamName = stream.streamName()
+
+	logging.Infof(ctx, "Querying for writestream %s", es.WriteStreamName)
+	if err = query(ctx, writer); err != nil {
+		return err
+	}
+
+	if err = writer.finalize(ctx); err != nil {
+		return err
+	}
+
+	// We MUST store the ExportState with updated WriteStream before committing.
+	// Failure to do so could result in duplicates being written for this range.
+	logging.Infof(ctx, "WriteStream finalized, saving ExportState: %+v", es)
+	if err = datastore.Put(ctx, &es); err != nil {
+		return err
+	}
+
+	logging.Infof(ctx, "Committing writestream %s", es.WriteStreamName)
+	return client.batchCommitStream(ctx, id, es.WriteStreamName)
 }
