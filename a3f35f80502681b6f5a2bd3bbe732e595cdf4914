@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99666f06_303a7c0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-03T06:19:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this is true.\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/Win10%20Tests%20x64/86936/overview\nThe step summary works even if you expand/collapse it multiple times.\n\nMaybe the it was empty because you moved it to another place in the DOM?",
+      "range": {
+        "startLine": 12,
+        "startChar": 54,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "a3f35f80502681b6f5a2bd3bbe732e595cdf4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67973a1_eb640040",
+        "filename": "milo/ui/src/app/pages/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-03T06:19:14Z",
+      "side": 1,
+      "message": "Since we are going to render the entire summary markdown in the body when expanded, I think it might be better to get rid of the code where we split the summary markdown into header and content.\n\nWe can render the full (but overflow-hidden) summary markdown in the header when collapsed, and render the full summary markdown in the content when expanded.\n\nThis approach was not picked originally due to performance consideration. But now\n1. most steps should be elided anyway, and\n2. we already prerender the entire summary markdown into HTML before splitting them anyway (in the past, we tried to split header out before it got rendered as HTML).\n\nThe overflow-hidden approach might be acceptable or even have a better rendering performance than the splitting the summary markdown. The latter is also more complicated to implement.\n\nHappy to implement this as a follow up CL.",
+      "range": {
+        "startLine": 110,
+        "startChar": 43,
+        "endLine": 110,
+        "endChar": 44
+      },
+      "revId": "a3f35f80502681b6f5a2bd3bbe732e595cdf4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb9cf0a_0525efc1",
+        "filename": "milo/ui/src/app/pages/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-03T06:19:14Z",
+      "side": 1,
+      "message": "nit: this.step.header?.title\n```suggestion\n            this.step.header?.title !\u003d\u003d \u0027\u0027\n              ? html` \u003cmilo-copy-to-clipboard\n```",
+      "range": {
+        "startLine": 289,
+        "startChar": 12,
+        "endLine": 290,
+        "endChar": 41
+      },
+      "revId": "a3f35f80502681b6f5a2bd3bbe732e595cdf4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
