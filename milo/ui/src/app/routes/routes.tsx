@@ -206,6 +206,14 @@ export const routes: RouteObject[] = [
         path: 'p/:project/inv/:invID/test/:testID/variant/:vHash',
         lazy: () => import('@/test_verdict/pages/test_verdict_page'),
       },
+      {
+        path: 'history',
+        lazy: () => import('@/test_verdict/pages/history_page'),
+      },
+      {
+        path: 'recent-regressions',
+        lazy: () => import('@/test_verdict/pages/recent_regressions_page'),
+      },
     ],
   },
 ];
