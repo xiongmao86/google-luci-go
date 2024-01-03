@@ -94,6 +94,30 @@
       },
       "revId": "7b1741cd2184145c28ded43e64c662eb7a6a91b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaad2356_f319ded1",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-03T17:17:02Z",
+      "side": 0,
+      "message": "\u003e That\u0027s [not] quite true. For non-combined mode, CLs would have exactly one CL from CV PoV.\n\nI thought `CLs` would contain multiple CLs if a dry-run is triggered at a CL that has open dependencies, even in non-combined mode.\n\n\u003e But I feel like the origin CL in the chained CQ vote context is different from the root CL in combined mode\n\nYeah, I agree with you. I was just questioning about the statement of combined-mode, as I mentioned above. Maybe, I misunderstood. if so, then the current name and description sounds good to me.",
+      "parentUuid": "a9df2b54_446e976b",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 57
+      },
+      "revId": "7b1741cd2184145c28ded43e64c662eb7a6a91b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
