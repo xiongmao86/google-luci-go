@@ -231,7 +231,7 @@ func redundancyScore(c context.Context, tf *model.TestFailure) (float64, error) 
 		return 0, errors.Annotate(err, "get test failures of same test variant").Err()
 	}
 	for _, a := range sameTestVariant {
-		if numberOfOverlapCommit(tf.RegressionStartPosition, tf.RegressionEndPosition,
+		if NumberOfOverlapCommit(tf.RegressionStartPosition, tf.RegressionEndPosition,
 			a.RegressionStartPosition, a.RegressionEndPosition) > 0 {
 			return 1, nil
 		}
@@ -242,7 +242,7 @@ func redundancyScore(c context.Context, tf *model.TestFailure) (float64, error) 
 		return 0, errors.Annotate(err, "get test failures of same test").Err()
 	}
 	for _, t := range sameTest {
-		overlap := regressionRangeOverlap(tf.RegressionStartPosition, tf.RegressionEndPosition,
+		overlap := RegressionRangeOverlap(tf.RegressionStartPosition, tf.RegressionEndPosition,
 			t.RegressionStartPosition, t.RegressionEndPosition)
 		maxOverlap = math.Max(maxOverlap, overlap)
 	}
@@ -252,12 +252,12 @@ func redundancyScore(c context.Context, tf *model.TestFailure) (float64, error) 
 	return maxOverlap, nil
 }
 
-func numberOfOverlapCommit(rl1, ru1, rl2, ru2 int64) float64 {
-	return math.Min(float64(ru1), float64(ru2)) - math.Max(float64(rl1), float64(rl2)) + 1
+func NumberOfOverlapCommit(rl1, ru1, rl2, ru2 int64) float64 {
+	return math.Min(float64(ru1), float64(ru2)) - math.Max(float64(rl1), float64(rl2))
 }
 
-func regressionRangeOverlap(rl1, ru1, rl2, ru2 int64) float64 {
-	return math.Max(0, numberOfOverlapCommit(rl1, ru1, rl2, ru2)) / float64(ru1-rl1+ru2-rl2+2)
+func RegressionRangeOverlap(rl1, ru1, rl2, ru2 int64) float64 {
+	return math.Max(0, NumberOfOverlapCommit(rl1, ru1, rl2, ru2)) * 2 / float64(ru1-rl1+ru2-rl2+2)
 }
 
 func prepareFailureAnalysis(ctx context.Context, client analysisClient, bundle *model.TestFailureBundle) (*model.TestFailureAnalysis, error) {
