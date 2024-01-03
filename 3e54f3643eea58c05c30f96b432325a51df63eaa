@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fd2025_cf4276a8",
+        "filename": "analysis/internal/testresults/gerritchangelists/fetch_owner_kinds.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-03T23:09:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "24862977_72158725",
+      "revId": "3e54f3643eea58c05c30f96b432325a51df63eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d75c102d_d56da9d6",

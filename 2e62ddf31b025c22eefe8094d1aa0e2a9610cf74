@@ -16,6 +16,24 @@
       "message": "We haven\u0027t reached this date yet, why are we reusing the field number?",
       "revId": "2e62ddf31b025c22eefe8094d1aa0e2a9610cf74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bcd721f_011bd51d",
+        "filename": "analysis/proto/v1/sources.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-03T23:09:03Z",
+      "side": 0,
+      "message": "This field stored ChangelistOwnerKind. We are not re-using it, so much as we are restoring it.\n\nSee https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5076013 for context.",
+      "parentUuid": "10bbbaae_5195f8d1",
+      "revId": "2e62ddf31b025c22eefe8094d1aa0e2a9610cf74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
