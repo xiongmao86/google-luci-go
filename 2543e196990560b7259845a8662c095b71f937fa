@@ -158,6 +158,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbfab0c8_7f37c033",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-01-03T19:54:15Z",
+      "side": 1,
+      "message": "We discussed this with Sergey and we decided on not using the DUT name as id, two main reasons for that:\n- With Device Manager coming out soon, we cannot rely on DUT name in the VM name for uniqueness (DUT will no longer be coupled with VM). It makes more sense to find another solution that does not rely on the DUT name.\n- There is a max limit of characters allowed in the VM name (63 chars) with the current lab state, the longest name we have for a DUT reaches 52 chars. While this works, it is close to the limit and other solution might be better.",
+      "parentUuid": "1a5ac0cc_dd5a5022",
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4e6bf63_a628a5a9",
         "filename": "gce/appengine/backend/queues.go",
         "patchSetId": 5
