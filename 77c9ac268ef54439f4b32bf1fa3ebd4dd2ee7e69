@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49bcbb2e_e56e2ffc",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_details.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit: the convention for React props is to be lowerSnakeCase.\n\nAlso if some props don\u0027t need to be provided then make them optional",
+      "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8ed9ec_534fef69",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "Feel free to this in a separate CL, but it would be good to have some tests to validate the input and output rendering of this table.\n\nEspecially around expansion and other actions.",
+      "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c8c1f1_7fafa81c",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "Would it be quicker to use `display: none` instead of removing and adding all the elements?",
+      "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa65d20_cff9631c",
+        "filename": "milo/ui/src/monitoring/components/alert_table/bug_menu.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "do we need to update the year to 2024 as this CL has not been submitted yet? or does it to match the year of the CL creation?",
+      "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208ca775_375c7781",
+        "filename": "milo/ui/src/monitoring/components/alert_table/bug_menu.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit: Add bugs to track these todos",
+      "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

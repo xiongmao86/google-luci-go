@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3149ecc7_d1b3500e",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit: should we Use MUI Link component to standardize the look and feel? ditto below",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9cea53_753e3f28",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "is this needed or a style padding or margin would be better?",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26cafdf2_7a59daea",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "same here for margins vs space",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798d97df_6966096e",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit: this should be after the `Bug` interface",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380f78d6_60035045",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit: Extract props to variables here using {} method",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3244ef01_2412eca5",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit: The convention for event handlers is `handle[Event]` with event being a more descriptive name for the event",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0153c047_417bf6f8",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit use `  `` `",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461d9dc5_c8e62705",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_dialog.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "same here for interface order",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964c4128_84f4a828",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_dialog.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "same nit for props extraction",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b10741_d3ae4d90",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_link.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "is this a util file? I don\u0027t see a component here",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6d6863_f11408a2",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_link.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit: this can be `alerts[0].extension?.builders?.length \u003d\u003d\u003d 1`",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa64ace3_5c0bb59f",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_link.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit: would `alert.exntesion?.builders?.length \u003e 0` work?",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb3c4ce_052d80a3",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/heuristic_result.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit: use lowerSnakeCase",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b6c34a_545e1641",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/heuristic_result.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "nit: remove unnecessary wrapping component",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d799e23_7dc84400",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/luci_bisection_result.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "same nit for props extraction",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6597da36_b98bb092",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "please move the props closer to the component",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02de64c_1a87b656",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/monitoring_page.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-03T04:18:27Z",
+      "side": 1,
+      "message": "I think these components need to split into multiple files it would make this file much easier to review and read",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
