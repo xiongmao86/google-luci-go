@@ -17,6 +17,9 @@ package bq
 import (
 	"context"
 
+	"cloud.google.com/go/bigquery/storage/apiv1/storagepb"
+	"google.golang.org/protobuf/types/descriptorpb"
+
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/gae/impl/memory"
 )
@@ -47,4 +50,22 @@ func (s *mockStreamClient) streamName() string {
 func (s *mockStreamClient) finalize(ctx context.Context) error {
 	s.finalizeCalls += 1
 	return s.finalizeMock(ctx)
+}
+
+type mockWriteClient struct {
+	getWriteStreamMock    func(ctx context.Context, name string) (*storagepb.WriteStream, error)
+	newStreamClientMock   func(ctx context.Context, tableID string, m *descriptorpb.DescriptorProto) (streamClient, error)
+	batchCommitStreamMock func(ctx context.Context, tableID, writeStreamName string) error
+}
+
+func (c *mockWriteClient) getWriteStream(ctx context.Context, name string) (*storagepb.WriteStream, error) {
+	return c.getWriteStreamMock(ctx, name)
+}
+
+func (c *mockWriteClient) newStreamClient(ctx context.Context, tableID string, m *descriptorpb.DescriptorProto) (streamClient, error) {
+	return c.newStreamClientMock(ctx, tableID, m)
+}
+
+func (c *mockWriteClient) batchCommitStream(ctx context.Context, tableID, writeStreamName string) error {
+	return c.batchCommitStreamMock(ctx, tableID, writeStreamName)
 }
