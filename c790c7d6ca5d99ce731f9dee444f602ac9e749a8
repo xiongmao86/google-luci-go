@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d422e3_5c09bf5c",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-04T01:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6f4f59_e9b972a2",
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "809de8b8_2029e523",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-01-04T00:30:44Z",
       "side": 1,
       "message": "TestVariantPositions?",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a6fae7_7b75a913",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-04T01:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "809de8b8_2029e523",
       "range": {
         "startLine": 50,
         "startChar": 1,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c13aeac1_37d16040",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-04T01:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1076018_ed7059ab",
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f5231c6_a930c000",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27002f8_8f998947",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-04T01:04:29Z",
+      "side": 1,
+      "message": "Method isn\u0027t showing up for me yet, maybe I\u0027m on too old version of go.",
+      "parentUuid": "0f5231c6_a930c000",
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36552d8a_35179e81",
@@ -88,6 +166,30 @@
       "writtenOn": "2024-01-04T00:30:44Z",
       "side": 1,
       "message": "after?",
+      "range": {
+        "startLine": 355,
+        "startChar": 1,
+        "endLine": 355,
+        "endChar": 6
+      },
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08629cdb_0ca9ebb3",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-04T01:04:29Z",
+      "side": 1,
+      "message": "Renamed the arguments as this method does not need to know the verdicts are only \u0027on or after\u0027.",
+      "parentUuid": "36552d8a_35179e81",
       "range": {
         "startLine": 355,
         "startChar": 1,
@@ -121,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abd91f0_ba9e2c89",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-04T01:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e8df857_ba83051b",
+      "range": {
+        "startLine": 374,
+        "startChar": 3,
+        "endLine": 374,
+        "endChar": 16
+      },
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8caad0c5_65384023",
@@ -134,6 +260,30 @@
       "writtenOn": "2024-01-04T00:30:44Z",
       "side": 1,
       "message": "onOrAfterExamples?",
+      "range": {
+        "startLine": 532,
+        "startChar": 104,
+        "endLine": 532,
+        "endChar": 117
+      },
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce74134f_158e771f",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-04T01:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8caad0c5_65384023",
       "range": {
         "startLine": 532,
         "startChar": 104,
@@ -180,6 +330,24 @@
       "writtenOn": "2024-01-04T00:30:44Z",
       "side": 1,
       "message": "100",
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aff273b_fff0cffe",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-04T01:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e54f166_d1f62008",
       "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
