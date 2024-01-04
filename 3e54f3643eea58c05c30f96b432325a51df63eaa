@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7428c4c_ea12091a",
+        "filename": "analysis/internal/testresults/gerritchangelists/fetch_owner_kinds.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-04T00:02:00Z",
+      "side": 1,
+      "message": "So different builds may race, but making one gerrit RPC per CL per build ingested does not worry me so much (as opposed to only one gerrit RPC per CL per project).\n\nIt was making one gerrit RPC per page ingested (i.e. possibly hundreds per build) that concerned me and what this cache is designed to avoid.",
+      "parentUuid": "26fd2025_cf4276a8",
+      "revId": "3e54f3643eea58c05c30f96b432325a51df63eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d75c102d_d56da9d6",
