@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6f4f59_e9b972a2",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T00:30:44Z",
+      "side": 1,
+      "message": "This is kind of generic, should this be moved to a more specific package, e.g. teststability?",
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809de8b8_2029e523",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T00:30:44Z",
+      "side": 1,
+      "message": "TestVariantPositions?",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1076018_ed7059ab",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T00:30:44Z",
+      "side": 1,
+      "message": "maybe you should just return the analysis to keep the proto handling in the RPC handler?",
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5231c6_a930c000",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T00:30:44Z",
+      "side": 1,
+      "message": "slices.reverse?",
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36552d8a_35179e81",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T00:30:44Z",
+      "side": 1,
+      "message": "after?",
+      "range": {
+        "startLine": 355,
+        "startChar": 1,
+        "endLine": 355,
+        "endChar": 6
+      },
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8df857_ba83051b",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T00:30:44Z",
+      "side": 1,
+      "message": "the parameter is actually onOrAfterExamples...",
+      "range": {
+        "startLine": 374,
+        "startChar": 3,
+        "endLine": 374,
+        "endChar": 16
+      },
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8caad0c5_65384023",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T00:30:44Z",
+      "side": 1,
+      "message": "onOrAfterExamples?",
+      "range": {
+        "startLine": 532,
+        "startChar": 104,
+        "endLine": 532,
+        "endChar": 117
+      },
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9395523_7f961d05",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T00:30:44Z",
+      "side": 1,
+      "message": "I didn\u0027t know you could do this",
+      "range": {
+        "startLine": 849,
+        "startChar": 5,
+        "endLine": 849,
+        "endChar": 7
+      },
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e54f166_d1f62008",
+        "filename": "analysis/internal/testresults/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T00:30:44Z",
+      "side": 1,
+      "message": "100",
+      "revId": "c790c7d6ca5d99ce731f9dee444f602ac9e749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
