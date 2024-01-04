@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "030fdc65_675d6618",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3149ecc7_d1b3500e",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed9cea53_753e3f28",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-03T04:18:27Z",
       "side": 1,
       "message": "is this needed or a style padding or margin would be better?",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4367ff2_92bc0736",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed9cea53_753e3f28",
       "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a24bdbe_f25db7b6",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "in this case I think we would want the space if the user were to copy/paste, so I will leave it in.",
+      "parentUuid": "26cafdf2_7a59daea",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "798d97df_6966096e",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-01-03T04:18:27Z",
       "side": 1,
       "message": "nit: this should be after the `Bug` interface",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2681b7_4eef91da",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Bug interface was left over and is now deleted.",
+      "parentUuid": "798d97df_6966096e",
       "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "748f6c58_24ce4ed6",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "380f78d6_60035045",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3244ef01_2412eca5",
@@ -99,6 +189,24 @@
       "writtenOn": "2024-01-03T04:18:27Z",
       "side": 1,
       "message": "nit: The convention for event handlers is `handle[Event]` with event being a more descriptive name for the event",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bee1f41_5cda0d56",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3244ef01_2412eca5",
       "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4aed85_08e9928a",
+        "filename": "milo/ui/src/monitoring/components/disable_button/disable_button.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0153c047_417bf6f8",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "461d9dc5_c8e62705",
@@ -133,6 +259,24 @@
       "writtenOn": "2024-01-03T04:18:27Z",
       "side": 1,
       "message": "same here for interface order",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afedc3c4_0a28d043",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_dialog.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Bug was deleted from here too.",
+      "parentUuid": "461d9dc5_c8e62705",
       "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b6c453_edfc5596",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_dialog.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "964c4128_84f4a828",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98b10741_d3ae4d90",
@@ -167,6 +329,24 @@
       "writtenOn": "2024-01-03T04:18:27Z",
       "side": 1,
       "message": "is this a util file? I don\u0027t see a component here",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cdc8b73_f6508fab",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_link.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b10741_d3ae4d90",
       "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded303d2_511589f6",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_link.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c6d6863_f11408a2",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa64ace3_5c0bb59f",
@@ -201,6 +399,24 @@
       "writtenOn": "2024-01-03T04:18:27Z",
       "side": 1,
       "message": "nit: would `alert.exntesion?.builders?.length \u003e 0` work?",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34e7bb4_e65f65dc",
+        "filename": "milo/ui/src/monitoring/components/file_bug_dialog/file_bug_link.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa64ace3_5c0bb59f",
       "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d89f1c3_41f720f5",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/heuristic_result.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcb3c4ce_052d80a3",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87b6c34a_545e1641",
@@ -235,6 +469,24 @@
       "writtenOn": "2024-01-03T04:18:27Z",
       "side": 1,
       "message": "nit: remove unnecessary wrapping component",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85826dff_db19ed88",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/heuristic_result.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87b6c34a_545e1641",
       "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -256,6 +508,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d08667_f1fdf32b",
+        "filename": "milo/ui/src/monitoring/components/luci_bisection_result/luci_bisection_result.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d799e23_7dc84400",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6597da36_b98bb092",
@@ -273,6 +543,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d2e33f_91af0632",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6597da36_b98bb092",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a02de64c_1a87b656",
@@ -286,6 +574,24 @@
       "writtenOn": "2024-01-03T04:18:27Z",
       "side": 1,
       "message": "I think these components need to split into multiple files it would make this file much easier to review and read",
+      "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582ed785_f09c5603",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/monitoring_page.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02de64c_1a87b656",
       "revId": "80d937cf19b009ce15ad9000dac4d786fb3853f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

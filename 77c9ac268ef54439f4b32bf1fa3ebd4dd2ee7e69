@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c2f699_1bca2156",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_details.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "These weren\u0027t finished, thanks for pointing it out.  Done now.",
+      "parentUuid": "49bcbb2e_e56e2ffc",
+      "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf8ed9ec_534fef69",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "111a0ab5_51d89531",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "On page load these are all hidden, using display:none would force rendering potentially thousands of table rows that won\u0027t be displayed.  I think it is better to render them as needed (because they won\u0027t usually be needed).",
+      "parentUuid": "99c8c1f1_7fafa81c",
+      "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fa65d20_cff9631c",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-01-03T04:18:27Z",
       "side": 1,
       "message": "do we need to update the year to 2024 as this CL has not been submitted yet? or does it to match the year of the CL creation?",
+      "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c0a574_cc4f6cb0",
+        "filename": "milo/ui/src/monitoring/components/alert_table/bug_menu.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T04:34:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure.  I updated them all to 2024 for consistency.",
+      "parentUuid": "1fa65d20_cff9631c",
       "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
