@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c514b9_3ba02733",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T02:27:36Z",
+      "side": 1,
+      "message": "When I stashed all the changes in the CL I still saw the content disappear on the second expansion.\n\nI\u0027ll leave this in, but feel free to follow up if you like.",
+      "parentUuid": "99666f06_303a7c0d",
+      "range": {
+        "startLine": 12,
+        "startChar": 54,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "a3f35f80502681b6f5a2bd3bbe732e595cdf4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c67973a1_eb640040",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f37e336_33a87197",
+        "filename": "milo/ui/src/app/pages/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T02:27:36Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure if I should do this, but since you think so too I went ahead and made the change.",
+      "parentUuid": "c67973a1_eb640040",
+      "range": {
+        "startLine": 110,
+        "startChar": 43,
+        "endLine": 110,
+        "endChar": 44
+      },
+      "revId": "a3f35f80502681b6f5a2bd3bbe732e595cdf4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb9cf0a_0525efc1",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-03T06:19:14Z",
       "side": 1,
       "message": "nit: this.step.header?.title\n```suggestion\n            this.step.header?.title !\u003d\u003d \u0027\u0027\n              ? html` \u003cmilo-copy-to-clipboard\n```",
+      "range": {
+        "startLine": 289,
+        "startChar": 12,
+        "endLine": 290,
+        "endChar": 41
+      },
+      "revId": "a3f35f80502681b6f5a2bd3bbe732e595cdf4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbe8128_9834676e",
+        "filename": "milo/ui/src/app/pages/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-04T02:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb9cf0a_0525efc1",
       "range": {
         "startLine": 289,
         "startChar": 12,
