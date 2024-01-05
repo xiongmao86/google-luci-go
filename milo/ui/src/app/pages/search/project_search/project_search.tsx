@@ -14,13 +14,12 @@
 
 import { Alert, Link, Typography } from '@mui/material';
 import Box from '@mui/material/Box';
-import { ChangeEvent } from 'react';
 
 import { ANONYMOUS_IDENTITY } from '@/common/api/auth_state';
 import { useAuthState } from '@/common/components/auth_state_provider';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { PageMeta } from '@/common/components/page_meta';
-import { SearchInput } from '@/common/components/search_input';
+import { DelayedSearchInput } from '@/common/components/delayed_search_input';
 import { UiPage } from '@/common/constants/view';
 import { getLoginUrl } from '@/common/tools/url_utils';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
@@ -32,24 +31,24 @@ export const ProjectSearch = () => {
   const searchQuery = searchParams.get('q') || '';
   const authState = useAuthState();
 
-  const handleSearchQueryChange = (
-    e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>,
-  ) => {
-    const pendingSearchQuery = e.target.value;
-    if (pendingSearchQuery === '') {
-      searchParams.delete('q');
-    } else {
-      searchParams.set('q', pendingSearchQuery);
-    }
-    setSearchParams(searchParams);
+  const handleSearchQueryChange = (newSearchQuery: string) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (newSearchQuery === '') {
+        next.delete('q');
+      } else {
+        next.set('q', newSearchQuery);
+      }
+      return next;
+    });
   };
 
   return (
     <Box sx={{ px: 6, py: 5, maxWidth: '950px', margin: '0 auto' }}>
       <PageMeta title="Projects" selectedPage={UiPage.ProjectSearch} />
-      <SearchInput
+      <DelayedSearchInput
         placeholder="Filter projects"
-        onInputChange={handleSearchQueryChange}
+        onValueChange={handleSearchQueryChange}
         value={searchQuery}
         // This is the sole purpose of the page. It's OK to autofocus.
         // eslint-disable-next-line jsx-a11y/no-autofocus

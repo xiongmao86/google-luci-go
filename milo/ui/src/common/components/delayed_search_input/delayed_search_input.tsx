@@ -1,0 +1,108 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import Search from '@mui/icons-material/Search';
+import Box from '@mui/material/Box';
+import FormControl from '@mui/material/FormControl';
+import InputAdornment from '@mui/material/InputAdornment';
+import TextField from '@mui/material/TextField';
+import { useEffect, useRef, useState } from 'react';
+import { useDebounce, useLatest } from 'react-use';
+
+export interface DelayedSearchInputProps {
+  readonly placeholder?: string;
+  readonly value: string;
+  /**
+   * Invoked with the new value `initDelayMs`ms after the user stops editing.
+   */
+  readonly onValueChange: (newValue: string) => void;
+  readonly autoFocus?: boolean;
+  /**
+   * `onValueChange` will only be invoked `initDelayMs`ms after the user stops
+   * editing. Only the initial value is respected. Updating this value has no
+   * effect. Defaults to 500ms.
+   */
+  readonly initDelayMs?: number;
+}
+
+export function DelayedSearchInput({
+  placeholder,
+  value,
+  autoFocus,
+  initDelayMs = 500,
+  onValueChange,
+}: DelayedSearchInputProps) {
+  const [pendingValue, setPendingValue] = useState(value);
+
+  // Do not allow delayMs to be updated so we can make the implementation
+  // simpler.
+  const delayMs = useRef(initDelayMs).current;
+  // Store the function in ref so we don't need to keep resetting debounce when
+  // the callback is updated (especially when its not referentially stable).
+  const onValueChangeRef = useLatest(onValueChange);
+  const currentValueRef = useLatest(value);
+
+  useDebounce(
+    () => {
+      // No point calling the callback when the pending value is the same as the
+      // actual value. This can happen when the pending value is set by the
+      // parent, or when user discarded their edit.
+      if (currentValueRef.current === pendingValue) {
+        return;
+      }
+      onValueChangeRef.current(pendingValue);
+    },
+    delayMs,
+    [pendingValue],
+  );
+
+  // The value provided by the parent should be treated as the source of truth.
+  // If the parent provide a new value, discard the pending value by syncing it
+  // with the current value.
+  useEffect(() => setPendingValue(value), [value]);
+
+  return (
+    <Box sx={{ display: 'grid', mx: 20, gridTemplateColumns: '1fr' }}>
+      <FormControl>
+        <TextField
+          placeholder={placeholder}
+          value={pendingValue}
+          onChange={(e) => setPendingValue(e.target.value)}
+          // Let the caller decide whether `autoFocus` should be used or not.
+          // eslint-disable-next-line jsx-a11y/no-autofocus
+          autoFocus={autoFocus}
+          variant="outlined"
+          size="small"
+          inputProps={{
+            'data-testid': 'search-input',
+          }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search />
+              </InputAdornment>
+            ),
+          }}
+          sx={{
+            marginLeft: '-1px',
+            '& .MuiOutlinedInput-notchedOutline': {
+              borderTopLeftRadius: 0,
+              borderBottomLeftRadius: 0,
+            },
+          }}
+        />
+      </FormControl>
+    </Box>
+  );
+}
