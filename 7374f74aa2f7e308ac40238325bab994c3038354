@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c30ccb_9b9a50a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-05T17:12:11Z",
+      "side": 1,
+      "message": "Had some questions about the semantics of the `TQ` library which are important.",
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d44d460_ba91c5ff",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-05T17:12:11Z",
+      "side": 1,
+      "message": "If we need to improve efficiency we could save `ExportState` here and use `writeOffsets` to reuse the open writestream. \n\nEven the `finalize` or `appendRows` calls variously fail in 999/1000 (so 3 9s - not so great) then I don\u0027t think performance gains of this optimization would justify the increased complexity of the code.",
+      "range": {
+        "startLine": 253,
+        "startChar": 1,
+        "endLine": 253,
+        "endChar": 42
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

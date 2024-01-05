@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c007b1e3_11f79d3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-05T17:12:11Z",
+      "side": 1,
+      "message": "This is what I understand of the `TQ` libraries behaviour:\n\n1. We cannot enqueue a task which has recently been enqueued \"~\u003d1hr ago\" for a given dedupKey.  \n2. `TQ` tasks will retry infinitely until they succeed.\n3. If a `TQ` task is retried bc it failed, this counts as an `enqueue`. This means the `1hr` time is bumped by another hour. \n\nAs a consequence of (3.) we cannot have more than one `TQ` task running at the same time with the same `dedupKey`. Only time this could happen is if a `TQ` task dies for greater than 1hr and then comes alive again. \n\nI don\u0027t think this is likely - but is it something we should consider happening?\n\nIf these assumption is not correct, we will need to make changes to the `exportToBQ` function so that it can handle 2 or more exports running at the same time. That\u0027s not the end of the world, it just requires more complexity and some additional transactions.",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "e1400eaeff94b2d0b08479479d10b5c4c32e296e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f47306_3d9f1b39",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-05T17:12:11Z",
+      "side": 1,
+      "message": "Wanted this function to be completely independent of others so it\u0027s completely clear how the key is calculated by reading the function itself.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "e1400eaeff94b2d0b08479479d10b5c4c32e296e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
