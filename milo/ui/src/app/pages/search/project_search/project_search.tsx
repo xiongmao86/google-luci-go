@@ -24,7 +24,7 @@ import { UiPage } from '@/common/constants/view';
 import { getLoginUrl } from '@/common/tools/url_utils';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
-import { SearchInput } from '../search_input';
+import { SearchInput } from '../../../../common/components/search_input';
 
 import { ProjectList } from './project_list';
 
