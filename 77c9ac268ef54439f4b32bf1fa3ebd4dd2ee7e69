@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7835c38d_fbcebc53",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-05T02:07:10Z",
+      "side": 1,
+      "message": "Added basic tests to cover all components.",
+      "parentUuid": "bf8ed9ec_534fef69",
+      "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c8c1f1_7fafa81c",
