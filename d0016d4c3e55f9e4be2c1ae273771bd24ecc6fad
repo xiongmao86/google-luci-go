@@ -16,6 +16,24 @@
       "message": "Are these changes only for load testing and we will change them back to 15 afterwards?",
       "revId": "d0016d4c3e55f9e4be2c1ae273771bd24ecc6fad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa32ebc0_527103bf",
+        "filename": "gce/appengine/frontend/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-05T00:09:59Z",
+      "side": 1,
+      "message": "No, rough extrapolation suggests that this should work. Unless the queue is overloaded, we should not need to change it back to 15.",
+      "parentUuid": "08a6a4fb_6cbd3e3f",
+      "revId": "d0016d4c3e55f9e4be2c1ae273771bd24ecc6fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
