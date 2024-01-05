@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9043e597_9f565948",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1582526
+      },
+      "writtenOn": "2024-01-05T21:29:36Z",
+      "side": 1,
+      "message": "Yeah, this was because I was trying to encourage proto at the time, but I see that\u0027s not translatable. Done.",
+      "parentUuid": "c42858a1_1d2dedaf",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 7
+      },
+      "revId": "bdfcf188a9f6c1cdea5023405d0421c318bd505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62c9d28e_b625e3eb",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-04T22:13:55Z",
       "side": 1,
       "message": "not capitalized?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "bdfcf188a9f6c1cdea5023405d0421c318bd505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c560e330_313d537a",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1582526
+      },
+      "writtenOn": "2024-01-05T21:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62c9d28e_b625e3eb",
       "range": {
         "startLine": 22,
         "startChar": 3,

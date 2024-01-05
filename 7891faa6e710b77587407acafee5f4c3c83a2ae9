@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7e1f39e_ad86bbf9",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1582526
+      },
+      "writtenOn": "2024-01-05T21:29:36Z",
+      "side": 1,
+      "message": "SGTM, PTAL.",
+      "parentUuid": "0b594ae8_bc0a6179",
+      "range": {
+        "startLine": 35,
+        "startChar": 122,
+        "endLine": 35,
+        "endChar": 213
+      },
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea2fdbe7_3ac428f8",
         "filename": "provenance/slsa/buildConfig/v1/README.md",
         "patchSetId": 1
