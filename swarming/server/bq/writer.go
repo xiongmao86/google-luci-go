@@ -17,8 +17,10 @@ package bq
 import (
 	"context"
 
+	"cloud.google.com/go/bigquery/storage/apiv1/storagepb"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/descriptorpb"
 
 	"go.chromium.org/luci/common/logging"
 )
@@ -97,4 +99,10 @@ func (w *bqWriter) finalize(ctx context.Context) error {
 	}
 	logging.Infof(ctx, "Finalizing writestream %s", w.stream.streamName())
 	return w.stream.finalize(ctx)
+}
+
+type writeClient interface {
+	getWriteStream(ctx context.Context, name string) (*storagepb.WriteStream, error)
+	newStreamClient(ctx context.Context, tableID string, m *descriptorpb.DescriptorProto) (streamClient, error)
+	batchCommitStream(ctx context.Context, tableID, writeStreamName string) error
 }
