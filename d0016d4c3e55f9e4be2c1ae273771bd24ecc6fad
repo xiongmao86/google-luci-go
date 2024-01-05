@@ -34,6 +34,24 @@
       "parentUuid": "08a6a4fb_6cbd3e3f",
       "revId": "d0016d4c3e55f9e4be2c1ae273771bd24ecc6fad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a270d72_c62fe40d",
+        "filename": "gce/appengine/frontend/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2024-01-05T00:12:15Z",
+      "side": 1,
+      "message": "I see, this is based on 39 sec for 500, makes sense. \"This is to load test the\nnew jobs\" in CL description is not clear, what part of this CL is for load testing?",
+      "parentUuid": "fa32ebc0_527103bf",
+      "revId": "d0016d4c3e55f9e4be2c1ae273771bd24ecc6fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
