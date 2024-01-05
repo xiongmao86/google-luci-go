@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b594ae8_bc0a6179",
+        "filename": "provenance/slsa/buildConfig/v1/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3221326
+      },
+      "writtenOn": "2024-01-05T12:33:59Z",
+      "side": 1,
+      "message": "Oh to my understanding this is as designed -- the \"externalParameters\" are supposedly provided to the builder externally, i.e. from the user, so if a branch/tag is what the user gives, it should be recorded as-is.\n\nThis enables the BCID policy to specify checks against branch/tag names if desired, otherwise the provenance data doesn\u0027t have a well defined location for that which BCID knows how to fetch.\n\nOTOH, yes for verifiable (and potentially reproducible) build, the actual fully resolved commit hash must also be recorded in the build provenance, but that should go into the `resolvedDependencies` section.\n\nThat is, the top-level source repo will appear twice in a build provenance:\n- Once in the `externalParameters`, in user-provided form; and\n- Another time in the `resolvedDependencies`, in builder fully-resolved form.",
+      "parentUuid": "55e5a275_7714ea14",
+      "range": {
+        "startLine": 35,
+        "startChar": 122,
+        "endLine": 35,
+        "endChar": 213
+      },
+      "revId": "7891faa6e710b77587407acafee5f4c3c83a2ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea2fdbe7_3ac428f8",
         "filename": "provenance/slsa/buildConfig/v1/README.md",
         "patchSetId": 1
