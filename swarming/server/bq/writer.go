@@ -17,8 +17,10 @@ package bq
 import (
 	"context"
 
+	"cloud.google.com/go/bigquery/storage/apiv1/storagepb"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/descriptorpb"
 
 	"go.chromium.org/luci/common/logging"
 )
@@ -53,7 +55,7 @@ type bqWriter struct {
 func (w *bqWriter) writeProtos(ctx context.Context, msgs []proto.Message) error {
 	l := len(msgs)
 	encoded := make([][]byte, l)
-	logging.Infof(ctx, "Starting write of %d protos to writestream %s", l, w.stream.streamName())
+	logging.Debugf(ctx, "Starting write of %d protos to writestream %s", l, w.stream.streamName())
 	for i, msg := range msgs {
 		b, err := proto.Marshal(msg)
 		if err != nil {
@@ -62,7 +64,7 @@ func (w *bqWriter) writeProtos(ctx context.Context, msgs []proto.Message) error 
 		encoded[i] = b
 	}
 	write := func(batch [][]byte) error {
-		logging.Infof(ctx, "AppendRows for %d rows to writestream %s", len(batch), w.stream.streamName())
+		logging.Debugf(ctx, "AppendRows for %d rows to writestream %s", len(batch), w.stream.streamName())
 		r, err := w.stream.appendRows(ctx, batch)
 		if err != nil {
 			return err
@@ -90,11 +92,17 @@ func (w *bqWriter) writeProtos(ctx context.Context, msgs []proto.Message) error 
 
 // finalize waits for all appendRows operations to complete, then calls finalize on the writeStream.
 func (w *bqWriter) finalize(ctx context.Context) error {
-	logging.Infof(ctx, "Waiting on appendRow calls to writestream %s", w.stream.streamName())
+	logging.Debugf(ctx, "Waiting on appendRow calls to writestream %s", w.stream.streamName())
 	err := w.results.Wait()
 	if err != nil {
 		return err
 	}
-	logging.Infof(ctx, "Finalizing writestream %s", w.stream.streamName())
+	logging.Debugf(ctx, "Finalizing writestream %s", w.stream.streamName())
 	return w.stream.finalize(ctx)
+}
+
+type writeClient interface {
+	getWriteStream(ctx context.Context, name string) (*storagepb.WriteStream, error)
+	newStreamClient(ctx context.Context, tableID string, m *descriptorpb.DescriptorProto) (streamClient, error)
+	batchCommitStream(ctx context.Context, tableID, writeStreamName string) error
 }
