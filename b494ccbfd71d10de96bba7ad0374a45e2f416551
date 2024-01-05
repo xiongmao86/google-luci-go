@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45a3e71_271a36c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-05T02:35:59Z",
+      "side": 1,
+      "message": "I think if we deploy this as is, it will result in graphs (at least https://viceroy.corp.google.com/chrome_infra/Appengine/swarming#_VG_EU3J1wb4) doubling their values, because they sum all counters across all metric streams (and we are adding a new set of streams).\n\nI think we should roll this out similar to how we did with bot number metric:\n1. Append \"-new\" to the service name in Go metrics (in this CL).\n2. Deploy this, verify old and new metrics match.\n3. Make a change that a) turns off reporting from Python b) removes \"-new\" suffix here from Go.\n4. Deploy these changes \"at the same time.\n\nIn a comment below I\u0027m asking to have a separate tsmon state for task metrics. Such separate state will also simplify adding \"-new\" suffix only to task metrics (similar to https://chromium.googlesource.com/infra/luci/luci-go/+/fc3f206be97eff4509699f0ffe51a39822e6ec30/swarming/server/monitor/main.go#239).",
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdb0aa32_e15e3663",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-05T02:35:59Z",
+      "side": 1,
+      "message": "I think we\u0027ll need a dedicated state for task metrics. If we reuse the same state, it is possible (and likely) that `reportBots` and `reportTasks` will be running at the same time, inside the same process, flushing the same state. It will lead to weird results (what the comment above names \"conflicts\").\n\nThey can reuse the same NewProdXMonitor monitor though, monitors are stateless.\n\nPlease refactor server.Main to look like:\n\n```\nserver.Main(...., func(...) ... {\n  var mon monitor.Monitor\n  switch {\n  case srv.Options.Prod \u0026\u0026 srv.Options.TsMonAccount !\u003d \"\":\n    var err error\n    mon, err \u003d tsmonsrv.NewProdXMonitor(srv.Context, 4096, srv.Options.TsMonAccount)\n    if err !\u003d nil {\n      return err\n    }\n  case !srv.Options.Prod:\n    mon \u003d monitor.NewDebugMonitor(\"\")\n  default:\n    mon \u003d monitor.NewNilMonitor()\n  }\n\n  registerMetricsCron(srv, mon, \"report-bots\", reportBots)\n  registerMetricsCron(srv, mon, \"report-tasks\", reportTasks)\n\n  return nil\n})\n\n\nfunc registerMetricsCron(srv *server.Server, mon monitor.Monitor, id string, \n  report func(ctx context.Context, state *tsmon.State, serviceName string) error) {\n\n  state :\u003d tsmon.NewState()\n  state.SetStore(store.NewInMemory(\u0026target.Task{\n    ...\n  }))\n  state.InhibitGlobalCallbacksOnFlush()\n  state.SetMonitor(mon)\n\n  cron.RegisterHandler(id, func(ctx context.Context) error {\n    return report(ctx, state, srv.Options.TsMonServiceName)\n  })\n}\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 39
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6cfa63_33dd4a78",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-05T02:35:59Z",
+      "side": 1,
+      "message": "nit: rename to cleanUpBots for consistency",
+      "range": {
+        "startLine": 303,
+        "startChar": 5,
+        "endLine": 303,
+        "endChar": 12
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c8866c_e2a903c7",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-05T02:35:59Z",
+      "side": 1,
+      "message": "Strictly speaking it is not a shard, because there\u0027s only one instance of it.\n\nWhen collecting bots, dsmapperlite.Map runs multiple queries in parallel. Results of each query is collected in its own shard, and then all shards are merged. This is faster than writing all results into a single map, since it allows to avoid overhead on multithreading synchronization (though in practice effect of this optimization is likely minuscule).\n\nHere there\u0027s only one query, so maybe drop \"shard\" from the name to avoid confusion.",
+      "range": {
+        "startLine": 323,
+        "startChar": 5,
+        "endLine": 323,
+        "endChar": 10
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576b25ed_e409e396",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-05T02:35:59Z",
+      "side": 1,
+      "message": "preallocate capacity: `make(map[string]string, len(tags))`\n\nThis matters because this function will be called in a pretty tight loop and doing reallocs there is a waste of time. The performance difference will be tiny, but the fix is also trivial, so why not.",
+      "range": {
+        "startLine": 335,
+        "startChar": 11,
+        "endLine": 335,
+        "endChar": 34
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0facb82_9ba7b8b0",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-05T02:35:59Z",
+      "side": 1,
+      "message": "`key, val, _ :\u003d strings.Cut(tag, \":\")`\n\nwill be slightly faster by avoiding allocating extra slice, also slightly more readable",
+      "range": {
+        "startLine": 337,
+        "startChar": 7,
+        "endLine": 337,
+        "endChar": 21
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "426de41a_552af7a5",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-05T02:35:59Z",
+      "side": 1,
+      "message": "nit: when `dv \u003d\u003d \"\"` (which is all calls but one), this function is identical to just `tagsMap[key]` (reading non-existing key from a go map returns zero value).\n\nIMO it will be cleaner (and faster) to just do `tagsMap[key]` everywhere and then special-case \"rbe\":\n\n```\n\tkey :\u003d taskCounterKey{\n\t        ...\n\t\trbe: tagsMap[\"rbe\"],\n\t}\n\tif key.rbe \u003d\u003d \"\" {\n\t  key.rbe \u003d \"none\"\n\t}\n```",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 1
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08e15b55_4f4637dc",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-05T02:35:59Z",
+      "side": 1,
+      "message": "tasks\n\nalso logging `len(total.counts)` might be useful too",
+      "range": {
+        "startLine": 410,
+        "startChar": 52,
+        "endLine": 410,
+        "endChar": 56
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
