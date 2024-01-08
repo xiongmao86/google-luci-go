@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5789a1_e15ffa01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-08T23:35:10Z",
+      "side": 1,
+      "message": "Same as https://chromium-review.googlesource.com/c/infra/infra/+/5178135, but for luci-go repo.",
+      "revId": "25163c99ac5253148e55d0dd0b497dbf81a01680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
