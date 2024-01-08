@@ -15,9 +15,6 @@
 package main
 
 import (
-	"context"
-
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/cron"
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
@@ -27,6 +24,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 	pb "go.chromium.org/luci/tree_status/proto/v1"
+	"go.chromium.org/luci/tree_status/rpc"
 )
 
 func main() {
@@ -39,16 +37,7 @@ func main() {
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
-
-		pb.RegisterTreeStatusServer(srv, &treeStatusServer{})
-
+		pb.RegisterTreeStatusServer(srv, &rpc.TreeStatusServer{})
 		return nil
 	})
-}
-
-type treeStatusServer struct{}
-
-func (*treeStatusServer) Get(ctx context.Context, request *pb.TreeStatusGetRequest) (*pb.TreeStatusGetResponse, error) {
-	logging.Infof(ctx, "Get")
-	return &pb.TreeStatusGetResponse{}, nil
 }

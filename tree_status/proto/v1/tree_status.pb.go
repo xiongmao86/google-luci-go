@@ -24,6 +24,7 @@ import prpc "go.chromium.org/luci/grpc/prpc"
 
 import (
 	context "context"
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -40,14 +41,18 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type TreeStatusGetRequest struct {
+type CurrentStatusRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
+
+	// The parent tree to get the current status of.
+	// Format: trees/{tree}
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
 }
 
-func (x *TreeStatusGetRequest) Reset() {
-	*x = TreeStatusGetRequest{}
+func (x *CurrentStatusRequest) Reset() {
+	*x = CurrentStatusRequest{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[0]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -55,13 +60,13 @@ func (x *TreeStatusGetRequest) Reset() {
 	}
 }
 
-func (x *TreeStatusGetRequest) String() string {
+func (x *CurrentStatusRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TreeStatusGetRequest) ProtoMessage() {}
+func (*CurrentStatusRequest) ProtoMessage() {}
 
-func (x *TreeStatusGetRequest) ProtoReflect() protoreflect.Message {
+func (x *CurrentStatusRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[0]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -73,19 +78,43 @@ func (x *TreeStatusGetRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TreeStatusGetRequest.ProtoReflect.Descriptor instead.
-func (*TreeStatusGetRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use CurrentStatusRequest.ProtoReflect.Descriptor instead.
+func (*CurrentStatusRequest) Descriptor() ([]byte, []int) {
 	return file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_rawDescGZIP(), []int{0}
 }
 
-type TreeStatusGetResponse struct {
+func (x *CurrentStatusRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+// The Status of a tree for an interval of time.
+type Status struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
+
+	// The name of this status.
+	// Format: trees/{tree}/status/{id}
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// The general state of the tree.  Possible values are open, closed, throttled
+	// and maintenance.
+	GeneralState string `protobuf:"bytes,2,opt,name=general_state,json=generalState,proto3" json:"general_state,omitempty"`
+	// The date and time the status update was made in UTC ISO 8601 format.
+	Date string `protobuf:"bytes,3,opt,name=date,proto3" json:"date,omitempty"`
+	// The message explaining details about the status.  This may contain HTML,
+	// it is the responsibility of the caller to sanitize the HTML before display.
+	Message string `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
+	// The username of the user who added this.  May be empty if
+	// the reader does not have permission to see personal data.  Will also be
+	// empty if the username has been deleted due to TTL (of 30 days).
+	Username string `protobuf:"bytes,5,opt,name=username,proto3" json:"username,omitempty"`
 }
 
-func (x *TreeStatusGetResponse) Reset() {
-	*x = TreeStatusGetResponse{}
+func (x *Status) Reset() {
+	*x = Status{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[1]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -93,13 +122,13 @@ func (x *TreeStatusGetResponse) Reset() {
 	}
 }
 
-func (x *TreeStatusGetResponse) String() string {
+func (x *Status) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TreeStatusGetResponse) ProtoMessage() {}
+func (*Status) ProtoMessage() {}
 
-func (x *TreeStatusGetResponse) ProtoReflect() protoreflect.Message {
+func (x *Status) ProtoReflect() protoreflect.Message {
 	mi := &file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[1]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -111,9 +140,235 @@ func (x *TreeStatusGetResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TreeStatusGetResponse.ProtoReflect.Descriptor instead.
-func (*TreeStatusGetResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use Status.ProtoReflect.Descriptor instead.
+func (*Status) Descriptor() ([]byte, []int) {
 	return file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Status) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Status) GetGeneralState() string {
+	if x != nil {
+		return x.GeneralState
+	}
+	return ""
+}
+
+func (x *Status) GetDate() string {
+	if x != nil {
+		return x.Date
+	}
+	return ""
+}
+
+func (x *Status) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *Status) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+type ListStatusRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The parent tree which the status values belongs to.
+	// Format: trees/{tree}
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	// The maximum number of status values to return. The service may return fewer
+	// than this value. If unspecified, at most 50 status values will be returned.
+	// The maximum value is 1000; values above 1000 will be coerced to 1000.
+	PageSize int32 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// A page token, received from a previous `ListStatus` call.
+	// Provide this to retrieve the subsequent page.
+	//
+	// When paginating, all other parameters provided to `ListStatus` must match
+	// the call that provided the page token.
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+}
+
+func (x *ListStatusRequest) Reset() {
+	*x = ListStatusRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[2]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListStatusRequest) ProtoMessage() {}
+
+func (x *ListStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[2]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListStatusRequest.ProtoReflect.Descriptor instead.
+func (*ListStatusRequest) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListStatusRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *ListStatusRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListStatusRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+type ListStatusResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The status values of the tree.
+	Status []*Status `protobuf:"bytes,1,rep,name=status,proto3" json:"status,omitempty"`
+	// A token, which can be sent as `page_token` to retrieve the next page.
+	// If this field is omitted, there are no subsequent pages.
+	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+}
+
+func (x *ListStatusResponse) Reset() {
+	*x = ListStatusResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[3]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListStatusResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListStatusResponse) ProtoMessage() {}
+
+func (x *ListStatusResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[3]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListStatusResponse.ProtoReflect.Descriptor instead.
+func (*ListStatusResponse) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListStatusResponse) GetStatus() []*Status {
+	if x != nil {
+		return x.Status
+	}
+	return nil
+}
+
+func (x *ListStatusResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+type CreateStatusRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The parent tree which the status values belongs to.
+	// Format: trees/{tree}
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	// The status to create.
+	// Only the general state and message fields can be provided, the current date
+	// will be used for the date and the RPC caller will be used for the username.
+	Status *Status `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+}
+
+func (x *CreateStatusRequest) Reset() {
+	*x = CreateStatusRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[4]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CreateStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateStatusRequest) ProtoMessage() {}
+
+func (x *CreateStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[4]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateStatusRequest.ProtoReflect.Descriptor instead.
+func (*CreateStatusRequest) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CreateStatusRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *CreateStatusRequest) GetStatus() *Status {
+	if x != nil {
+		return x.Status
+	}
+	return nil
 }
 
 var File_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto protoreflect.FileDescriptor
@@ -124,20 +379,63 @@ var file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_rawDesc = [
 	0x75, 0x73, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x76, 0x31, 0x2f, 0x74, 0x72, 0x65, 0x65,
 	0x5f, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x12, 0x13, 0x6c,
 	0x75, 0x63, 0x69, 0x2e, 0x74, 0x72, 0x65, 0x65, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x2e,
-	0x76, 0x31, 0x22, 0x16, 0x0a, 0x14, 0x54, 0x72, 0x65, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73,
-	0x47, 0x65, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x22, 0x17, 0x0a, 0x15, 0x54, 0x72,
-	0x65, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x47, 0x65, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f,
-	0x6e, 0x73, 0x65, 0x32, 0x6c, 0x0a, 0x0a, 0x54, 0x72, 0x65, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75,
-	0x73, 0x12, 0x5e, 0x0a, 0x03, 0x47, 0x65, 0x74, 0x12, 0x29, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e,
-	0x74, 0x72, 0x65, 0x65, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x2e, 0x76, 0x31, 0x2e, 0x54,
-	0x72, 0x65, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x47, 0x65, 0x74, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x74, 0x72, 0x65, 0x65, 0x5f,
-	0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x72, 0x65, 0x65, 0x53, 0x74,
-	0x61, 0x74, 0x75, 0x73, 0x47, 0x65, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22,
-	0x00, 0x42, 0x2b, 0x5a, 0x29, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d,
-	0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x74, 0x72, 0x65, 0x65, 0x5f, 0x73,
-	0x74, 0x61, 0x74, 0x75, 0x73, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x76, 0x31, 0x62, 0x06,
-	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x76, 0x31, 0x1a, 0x1f, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2f, 0x61, 0x70, 0x69, 0x2f, 0x66,
+	0x69, 0x65, 0x6c, 0x64, 0x5f, 0x62, 0x65, 0x68, 0x61, 0x76, 0x69, 0x6f, 0x72, 0x2e, 0x70, 0x72,
+	0x6f, 0x74, 0x6f, 0x22, 0x2e, 0x0a, 0x14, 0x43, 0x75, 0x72, 0x72, 0x65, 0x6e, 0x74, 0x53, 0x74,
+	0x61, 0x74, 0x75, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x16, 0x0a, 0x06, 0x70,
+	0x61, 0x72, 0x65, 0x6e, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x70, 0x61, 0x72,
+	0x65, 0x6e, 0x74, 0x22, 0x9d, 0x01, 0x0a, 0x06, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x1a,
+	0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x42, 0x06, 0xe0, 0x41,
+	0x03, 0xe0, 0x41, 0x05, 0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x12, 0x23, 0x0a, 0x0d, 0x67, 0x65,
+	0x6e, 0x65, 0x72, 0x61, 0x6c, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x0c, 0x67, 0x65, 0x6e, 0x65, 0x72, 0x61, 0x6c, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12,
+	0x17, 0x0a, 0x04, 0x64, 0x61, 0x74, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x42, 0x03, 0xe0,
+	0x41, 0x03, 0x52, 0x04, 0x64, 0x61, 0x74, 0x65, 0x12, 0x18, 0x0a, 0x07, 0x6d, 0x65, 0x73, 0x73,
+	0x61, 0x67, 0x65, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61,
+	0x67, 0x65, 0x12, 0x1f, 0x0a, 0x08, 0x75, 0x73, 0x65, 0x72, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x05,
+	0x20, 0x01, 0x28, 0x09, 0x42, 0x03, 0xe0, 0x41, 0x03, 0x52, 0x08, 0x75, 0x73, 0x65, 0x72, 0x6e,
+	0x61, 0x6d, 0x65, 0x22, 0x67, 0x0a, 0x11, 0x4c, 0x69, 0x73, 0x74, 0x53, 0x74, 0x61, 0x74, 0x75,
+	0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x16, 0x0a, 0x06, 0x70, 0x61, 0x72, 0x65,
+	0x6e, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x70, 0x61, 0x72, 0x65, 0x6e, 0x74,
+	0x12, 0x1b, 0x0a, 0x09, 0x70, 0x61, 0x67, 0x65, 0x5f, 0x73, 0x69, 0x7a, 0x65, 0x18, 0x02, 0x20,
+	0x01, 0x28, 0x05, 0x52, 0x08, 0x70, 0x61, 0x67, 0x65, 0x53, 0x69, 0x7a, 0x65, 0x12, 0x1d, 0x0a,
+	0x0a, 0x70, 0x61, 0x67, 0x65, 0x5f, 0x74, 0x6f, 0x6b, 0x65, 0x6e, 0x18, 0x03, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x09, 0x70, 0x61, 0x67, 0x65, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x22, 0x71, 0x0a, 0x12,
+	0x4c, 0x69, 0x73, 0x74, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x33, 0x0a, 0x06, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x18, 0x01, 0x20, 0x03,
+	0x28, 0x0b, 0x32, 0x1b, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x74, 0x72, 0x65, 0x65, 0x5f, 0x73,
+	0x74, 0x61, 0x74, 0x75, 0x73, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x52,
+	0x06, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x26, 0x0a, 0x0f, 0x6e, 0x65, 0x78, 0x74, 0x5f,
+	0x70, 0x61, 0x67, 0x65, 0x5f, 0x74, 0x6f, 0x6b, 0x65, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x0d, 0x6e, 0x65, 0x78, 0x74, 0x50, 0x61, 0x67, 0x65, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x22,
+	0x62, 0x0a, 0x13, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x16, 0x0a, 0x06, 0x70, 0x61, 0x72, 0x65, 0x6e, 0x74,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x70, 0x61, 0x72, 0x65, 0x6e, 0x74, 0x12, 0x33,
+	0x0a, 0x06, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1b,
+	0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x74, 0x72, 0x65, 0x65, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x75,
+	0x73, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x52, 0x06, 0x73, 0x74, 0x61,
+	0x74, 0x75, 0x73, 0x32, 0xa1, 0x02, 0x0a, 0x0a, 0x54, 0x72, 0x65, 0x65, 0x53, 0x74, 0x61, 0x74,
+	0x75, 0x73, 0x12, 0x5f, 0x0a, 0x0a, 0x4c, 0x69, 0x73, 0x74, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73,
+	0x12, 0x26, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x74, 0x72, 0x65, 0x65, 0x5f, 0x73, 0x74, 0x61,
+	0x74, 0x75, 0x73, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x53, 0x74, 0x61, 0x74, 0x75,
+	0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e,
+	0x74, 0x72, 0x65, 0x65, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x2e, 0x76, 0x31, 0x2e, 0x4c,
+	0x69, 0x73, 0x74, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x22, 0x00, 0x12, 0x59, 0x0a, 0x0d, 0x43, 0x75, 0x72, 0x72, 0x65, 0x6e, 0x74, 0x53, 0x74,
+	0x61, 0x74, 0x75, 0x73, 0x12, 0x29, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x74, 0x72, 0x65, 0x65,
+	0x5f, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x75, 0x72, 0x72, 0x65,
+	0x6e, 0x74, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x1b, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x74, 0x72, 0x65, 0x65, 0x5f, 0x73, 0x74, 0x61, 0x74,
+	0x75, 0x73, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x22, 0x00, 0x12, 0x57,
+	0x0a, 0x0c, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x28,
+	0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x74, 0x72, 0x65, 0x65, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x75,
+	0x73, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75,
+	0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1b, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e,
+	0x74, 0x72, 0x65, 0x65, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x2e, 0x76, 0x31, 0x2e, 0x53,
+	0x74, 0x61, 0x74, 0x75, 0x73, 0x22, 0x00, 0x42, 0x2b, 0x5a, 0x29, 0x67, 0x6f, 0x2e, 0x63, 0x68,
+	0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f,
+	0x74, 0x72, 0x65, 0x65, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x2f, 0x70, 0x72, 0x6f, 0x74,
+	0x6f, 0x2f, 0x76, 0x31, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -152,19 +450,28 @@ func file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_rawDescGZI
 	return file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_goTypes = []interface{}{
-	(*TreeStatusGetRequest)(nil),  // 0: luci.tree_status.v1.TreeStatusGetRequest
-	(*TreeStatusGetResponse)(nil), // 1: luci.tree_status.v1.TreeStatusGetResponse
+	(*CurrentStatusRequest)(nil), // 0: luci.tree_status.v1.CurrentStatusRequest
+	(*Status)(nil),               // 1: luci.tree_status.v1.Status
+	(*ListStatusRequest)(nil),    // 2: luci.tree_status.v1.ListStatusRequest
+	(*ListStatusResponse)(nil),   // 3: luci.tree_status.v1.ListStatusResponse
+	(*CreateStatusRequest)(nil),  // 4: luci.tree_status.v1.CreateStatusRequest
 }
 var file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_depIdxs = []int32{
-	0, // 0: luci.tree_status.v1.TreeStatus.Get:input_type -> luci.tree_status.v1.TreeStatusGetRequest
-	1, // 1: luci.tree_status.v1.TreeStatus.Get:output_type -> luci.tree_status.v1.TreeStatusGetResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: luci.tree_status.v1.ListStatusResponse.status:type_name -> luci.tree_status.v1.Status
+	1, // 1: luci.tree_status.v1.CreateStatusRequest.status:type_name -> luci.tree_status.v1.Status
+	2, // 2: luci.tree_status.v1.TreeStatus.ListStatus:input_type -> luci.tree_status.v1.ListStatusRequest
+	0, // 3: luci.tree_status.v1.TreeStatus.CurrentStatus:input_type -> luci.tree_status.v1.CurrentStatusRequest
+	4, // 4: luci.tree_status.v1.TreeStatus.CreateStatus:input_type -> luci.tree_status.v1.CreateStatusRequest
+	3, // 5: luci.tree_status.v1.TreeStatus.ListStatus:output_type -> luci.tree_status.v1.ListStatusResponse
+	1, // 6: luci.tree_status.v1.TreeStatus.CurrentStatus:output_type -> luci.tree_status.v1.Status
+	1, // 7: luci.tree_status.v1.TreeStatus.CreateStatus:output_type -> luci.tree_status.v1.Status
+	5, // [5:8] is the sub-list for method output_type
+	2, // [2:5] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_init() }
@@ -174,7 +481,7 @@ func file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_init() {
 	}
 	if !protoimpl.UnsafeEnabled {
 		file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*TreeStatusGetRequest); i {
+			switch v := v.(*CurrentStatusRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -186,7 +493,43 @@ func file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*TreeStatusGetResponse); i {
+			switch v := v.(*Status); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ListStatusRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ListStatusResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*CreateStatusRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -204,7 +547,7 @@ func file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_tree_status_proto_v1_tree_status_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
@@ -230,7 +573,12 @@ const _ = grpc.SupportPackageIsVersion6
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type TreeStatusClient interface {
-	Get(ctx context.Context, in *TreeStatusGetRequest, opts ...grpc.CallOption) (*TreeStatusGetResponse, error)
+	// List all status values for a tree in chronological order.
+	ListStatus(ctx context.Context, in *ListStatusRequest, opts ...grpc.CallOption) (*ListStatusResponse, error)
+	// Get the current status for a tree.
+	CurrentStatus(ctx context.Context, in *CurrentStatusRequest, opts ...grpc.CallOption) (*Status, error)
+	// Create a new status update for the tree.
+	CreateStatus(ctx context.Context, in *CreateStatusRequest, opts ...grpc.CallOption) (*Status, error)
 }
 type treeStatusPRPCClient struct {
 	client *prpc.Client
@@ -240,9 +588,27 @@ func NewTreeStatusPRPCClient(client *prpc.Client) TreeStatusClient {
 	return &treeStatusPRPCClient{client}
 }
 
-func (c *treeStatusPRPCClient) Get(ctx context.Context, in *TreeStatusGetRequest, opts ...grpc.CallOption) (*TreeStatusGetResponse, error) {
-	out := new(TreeStatusGetResponse)
-	err := c.client.Call(ctx, "luci.tree_status.v1.TreeStatus", "Get", in, out, opts...)
+func (c *treeStatusPRPCClient) ListStatus(ctx context.Context, in *ListStatusRequest, opts ...grpc.CallOption) (*ListStatusResponse, error) {
+	out := new(ListStatusResponse)
+	err := c.client.Call(ctx, "luci.tree_status.v1.TreeStatus", "ListStatus", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *treeStatusPRPCClient) CurrentStatus(ctx context.Context, in *CurrentStatusRequest, opts ...grpc.CallOption) (*Status, error) {
+	out := new(Status)
+	err := c.client.Call(ctx, "luci.tree_status.v1.TreeStatus", "CurrentStatus", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *treeStatusPRPCClient) CreateStatus(ctx context.Context, in *CreateStatusRequest, opts ...grpc.CallOption) (*Status, error) {
+	out := new(Status)
+	err := c.client.Call(ctx, "luci.tree_status.v1.TreeStatus", "CreateStatus", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -257,9 +623,27 @@ func NewTreeStatusClient(cc grpc.ClientConnInterface) TreeStatusClient {
 	return &treeStatusClient{cc}
 }
 
-func (c *treeStatusClient) Get(ctx context.Context, in *TreeStatusGetRequest, opts ...grpc.CallOption) (*TreeStatusGetResponse, error) {
-	out := new(TreeStatusGetResponse)
-	err := c.cc.Invoke(ctx, "/luci.tree_status.v1.TreeStatus/Get", in, out, opts...)
+func (c *treeStatusClient) ListStatus(ctx context.Context, in *ListStatusRequest, opts ...grpc.CallOption) (*ListStatusResponse, error) {
+	out := new(ListStatusResponse)
+	err := c.cc.Invoke(ctx, "/luci.tree_status.v1.TreeStatus/ListStatus", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *treeStatusClient) CurrentStatus(ctx context.Context, in *CurrentStatusRequest, opts ...grpc.CallOption) (*Status, error) {
+	out := new(Status)
+	err := c.cc.Invoke(ctx, "/luci.tree_status.v1.TreeStatus/CurrentStatus", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *treeStatusClient) CreateStatus(ctx context.Context, in *CreateStatusRequest, opts ...grpc.CallOption) (*Status, error) {
+	out := new(Status)
+	err := c.cc.Invoke(ctx, "/luci.tree_status.v1.TreeStatus/CreateStatus", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -268,35 +652,82 @@ func (c *treeStatusClient) Get(ctx context.Context, in *TreeStatusGetRequest, op
 
 // TreeStatusServer is the server API for TreeStatus service.
 type TreeStatusServer interface {
-	Get(context.Context, *TreeStatusGetRequest) (*TreeStatusGetResponse, error)
+	// List all status values for a tree in chronological order.
+	ListStatus(context.Context, *ListStatusRequest) (*ListStatusResponse, error)
+	// Get the current status for a tree.
+	CurrentStatus(context.Context, *CurrentStatusRequest) (*Status, error)
+	// Create a new status update for the tree.
+	CreateStatus(context.Context, *CreateStatusRequest) (*Status, error)
 }
 
 // UnimplementedTreeStatusServer can be embedded to have forward compatible implementations.
 type UnimplementedTreeStatusServer struct {
 }
 
-func (*UnimplementedTreeStatusServer) Get(context.Context, *TreeStatusGetRequest) (*TreeStatusGetResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
+func (*UnimplementedTreeStatusServer) ListStatus(context.Context, *ListStatusRequest) (*ListStatusResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListStatus not implemented")
+}
+func (*UnimplementedTreeStatusServer) CurrentStatus(context.Context, *CurrentStatusRequest) (*Status, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CurrentStatus not implemented")
+}
+func (*UnimplementedTreeStatusServer) CreateStatus(context.Context, *CreateStatusRequest) (*Status, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateStatus not implemented")
 }
 
 func RegisterTreeStatusServer(s prpc.Registrar, srv TreeStatusServer) {
 	s.RegisterService(&_TreeStatus_serviceDesc, srv)
 }
 
-func _TreeStatus_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TreeStatusGetRequest)
+func _TreeStatus_ListStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListStatusRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(TreeStatusServer).Get(ctx, in)
+		return srv.(TreeStatusServer).ListStatus(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/luci.tree_status.v1.TreeStatus/Get",
+		FullMethod: "/luci.tree_status.v1.TreeStatus/ListStatus",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TreeStatusServer).Get(ctx, req.(*TreeStatusGetRequest))
+		return srv.(TreeStatusServer).ListStatus(ctx, req.(*ListStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TreeStatus_CurrentStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CurrentStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TreeStatusServer).CurrentStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/luci.tree_status.v1.TreeStatus/CurrentStatus",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TreeStatusServer).CurrentStatus(ctx, req.(*CurrentStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TreeStatus_CreateStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TreeStatusServer).CreateStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/luci.tree_status.v1.TreeStatus/CreateStatus",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TreeStatusServer).CreateStatus(ctx, req.(*CreateStatusRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -306,8 +737,16 @@ var _TreeStatus_serviceDesc = grpc.ServiceDesc{
 	HandlerType: (*TreeStatusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "Get",
-			Handler:    _TreeStatus_Get_Handler,
+			MethodName: "ListStatus",
+			Handler:    _TreeStatus_ListStatus_Handler,
+		},
+		{
+			MethodName: "CurrentStatus",
+			Handler:    _TreeStatus_CurrentStatus_Handler,
+		},
+		{
+			MethodName: "CreateStatus",
+			Handler:    _TreeStatus_CreateStatus_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
