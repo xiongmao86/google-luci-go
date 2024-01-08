@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2dc6475_b2aad785",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-08T18:45:13Z",
+      "side": 1,
+      "message": "yes, it will not skip fetch from Gerrit. What I mean here is even if the task fetch the CL from Gerrit it will not save a new snapshot because the snapshot has not changed at all comparing to what is currently in datastore.\n\nCode is here: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/updater.go;l\u003d169-170;drc\u003d7891e15baa8bfd8d7b369ff9cb6f21ef6a76ec61",
+      "parentUuid": "0d60ac09_af8f01a7",
+      "range": {
+        "startLine": 24,
+        "startChar": 40,
+        "endLine": 25,
+        "endChar": 57
+      },
+      "revId": "3e4c23f7b92647477401984d1d6c3f220ee3dcc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "715d8eb3_401ed627",
