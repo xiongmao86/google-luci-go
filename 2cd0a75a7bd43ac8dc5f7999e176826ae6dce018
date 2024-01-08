@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "758130a0_590c3e69",
+        "filename": "tree_status/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T23:34:38Z",
+      "side": 1,
+      "message": "I have this in the next CL, will leave it out of here for now.",
+      "parentUuid": "f445c974_1dea3e51",
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad8a5af8_d3594f38",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-08T21:58:50Z",
       "side": 1,
       "message": "This RPC could be designed as an AIP-131 \u0027Get\u0027 method supporting a Resource ID alias for the latest resource, e.g. trees/{tree}/status(es)/latest [1]\n\n[1] See https://google.aip.dev/122, \"Resource ID aliases\".\n\nAlternatively, the current design is fine (AIP-136 Custom method).\nIn this case, you may wish for the resource name to be of the status(es) collection, e.g. trees/{tree}/status(es). See below.",
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56a52dc_d18d43d6",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T23:34:38Z",
+      "side": 1,
+      "message": "Thanks, I missed the aliases part of that page.",
+      "parentUuid": "ad8a5af8_d3594f38",
       "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2321b7ea_d717b285",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T23:34:38Z",
+      "side": 1,
+      "message": "both are valid, but \u0027statuses\u0027 is apparently infrequently used so...",
+      "parentUuid": "6e21c063_68503c23",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b55f270f_1c42f6e3",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-01-08T21:58:50Z",
       "side": 1,
       "message": "An enum might be a more suitable type for this?",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1449acc8_918dda69",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T23:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b55f270f_1c42f6e3",
       "range": {
         "startLine": 50,
         "startChar": 2,
@@ -121,6 +205,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8c86d8_e3cb098e",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T23:34:38Z",
+      "side": 1,
+      "message": "I named it this way to preserve the field names from the existing service, but I think you are right, a clean break is probably better.",
+      "parentUuid": "d80e967d_c3f0761f",
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6634966_abe215f0",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T23:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ee1263_2aaa462f",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bdc62d5_a99e2f53",
@@ -134,6 +260,30 @@
       "writtenOn": "2024-01-08T21:58:50Z",
       "side": 1,
       "message": "nit: rename to create_user (to match above?)",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 17
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "354c3db3_eba05f0c",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T23:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bdc62d5_a99e2f53",
       "range": {
         "startLine": 59,
         "startChar": 9,
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea8e33c_f044205c",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T23:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5159c15_7e94a6af",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbb00ecf_ae0467d3",
@@ -190,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cd29ce_f2b0d960",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T23:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbb00ecf_ae0467d3",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f03e699_ab485f6a",
@@ -203,6 +401,30 @@
       "writtenOn": "2024-01-08T21:58:50Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 14,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ca3fa0_9c69c54c",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T23:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f03e699_ab485f6a",
       "range": {
         "startLine": 1,
         "startChar": 14,
