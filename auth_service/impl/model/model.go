@@ -20,6 +20,7 @@ import (
 	"compress/zlib"
 	"context"
 	"encoding/base64"
+	"encoding/hex"
 	stderrors "errors"
 	"fmt"
 	"io"
@@ -47,6 +48,11 @@ import (
 	"go.chromium.org/luci/auth_service/internal/permissions"
 
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
+)
+
+const (
+	// Max size of AuthDBShard.
+	MaxShardSize = 900 * 1024 // 900 kB.
 )
 
 // AuthVersionedEntityMixin is for AuthDB entities that
@@ -1331,6 +1337,117 @@ func GetAuthDBSnapshot(ctx context.Context, rev int64, skipBody bool) (*AuthDBSn
 	}
 }
 
+// StoreAuthDBSnapshot stores the AuthDB blob (serialized proto) into
+// Datastore.
+//
+// TODO(aredulla): remove dry run mode when turning off Python version.
+//
+// Args:
+//   - replicationState: the AuthReplicationState corresponding to the
+//     given authDBBlob.
+//   - authDBBlob: serialized protocol.ReplicationPushRequest message
+//     (has AuthDB inside).
+//   - dryRun: whether to write to "V2"-prefixed entities instead.
+func StoreAuthDBSnapshot(ctx context.Context, replicationState *AuthReplicationState, authDBBlob []byte, dryRun bool) (err error) {
+	logging.Debugf(ctx, "Deflating AuthDB (dry run: %v)", dryRun)
+
+	// Get the SHA256 hex digest of the AuthDB blob (before compression).
+	blobHexDigest := hex.EncodeToString(authDBBlob)
+
+	// Get the deflated serialized protocol.ReplicationPushRequest message.
+	var b bytes.Buffer
+	w := zlib.NewWriter(&b)
+	_, err = w.Write(authDBBlob)
+	if err != nil {
+		return errors.Annotate(err, "error compressing AuthDB").Err()
+	}
+	if err = w.Close(); err != nil {
+		return errors.Annotate(err, "error compressing AuthDB").Err()
+	}
+	deflated := b.Bytes()
+
+	// Split it into shards to avoid hitting entity size limits. Do it
+	// only if `deflated` is larger than the limit. Otherwise it is more
+	// efficient to store it inline in AuthDBSnapshot (it is also how it
+	// is stored in older entities, before sharding was introduced).
+	var shardIDs []string
+	if len(deflated) > MaxShardSize {
+		shardIDs, err = shardAuthDB(ctx, replicationState.AuthDBRev, deflated, MaxShardSize, dryRun)
+		if err != nil {
+			return errors.Annotate(err, "error sharding AuthDB").Err()
+		}
+	}
+
+	// Attempt to add the AuthDBSnapshot to datastore.
+	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		entityKind := "AuthDBSnapshot"
+		if dryRun {
+			entityKind = "V2" + entityKind
+		}
+
+		// Check for an existing snapshot at this revision.
+		authDBSnapshot := &AuthDBSnapshot{
+			Kind: entityKind,
+			ID:   replicationState.AuthDBRev,
+		}
+		err := datastore.Get(ctx, authDBSnapshot)
+		if err == nil {
+			// Already exists.
+			logging.Infof(ctx, "skipping storing of AuthDBSnapshot - already exists for Rev %d", replicationState.AuthDBRev)
+			return nil
+		} else if !errors.Is(err, datastore.ErrNoSuchEntity) {
+			// Unexpected error when checking datastore.
+			return errors.Annotate(err, "error when checking for existing AuthDBSnapshot").Err()
+		}
+
+		// AuthDBSnapshot does not exist for this revision, so it can be
+		// written.
+		authDBSnapshot.AuthDBSha256 = blobHexDigest
+		authDBSnapshot.CreatedTS = replicationState.ModifiedTS
+		// Set either AuthDBDeflated or ShardIDs.
+		if len(shardIDs) > 0 {
+			authDBSnapshot.ShardIDs = shardIDs
+		} else {
+			authDBSnapshot.AuthDBDeflated = deflated
+		}
+		return datastore.Put(ctx, authDBSnapshot)
+	}, nil)
+	if err != nil {
+		return errors.Annotate(err, "error storing AuthDBSnapshot").Err()
+	}
+
+	// Update AuthDBSnapshotLatest, if necessary.
+	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		entityKind := "AuthDBSnapshotLatest"
+		if dryRun {
+			entityKind = "V2" + entityKind
+		}
+
+		latest := &AuthDBSnapshotLatest{
+			Kind: entityKind,
+			ID:   "latest",
+		}
+		err := datastore.Get(ctx, latest)
+		if err != nil && !errors.Is(err, datastore.ErrNoSuchEntity) {
+			return err
+		}
+
+		if latest.AuthDBRev < replicationState.AuthDBRev {
+			latest.AuthDBRev = replicationState.AuthDBRev
+			latest.ModifiedTS = replicationState.ModifiedTS
+			latest.AuthDBSha256 = blobHexDigest
+			return datastore.Put(ctx, latest)
+		}
+
+		return nil
+	}, nil)
+	if err != nil {
+		return errors.Annotate(err, "error updating AuthDBSnapshotLatest").Err()
+	}
+
+	return nil
+}
+
 // GetAuthDBSnapshotLatest returns the AuthDBSnapshotLatest datastore entity.
 //
 // Returns datastore.ErrNoSuchEntity if the AuthDBSnapshotLatest is not present.
@@ -1648,6 +1765,48 @@ func GetAllAuthProjectRealmsMeta(ctx context.Context) ([]*AuthProjectRealmsMeta,
 		return nil, errors.Annotate(err, "error getting all AuthProjectRealmsMeta entities").Err()
 	}
 	return authProjectRealmsMeta, nil
+}
+
+// shardAuthDB splits the given blob into multiple AuthDBShard entities.
+//
+// Stores shards sequentially to avoid making a bunch of memory-hungry
+// RPCs in parallel.
+//
+// TODO(aredulla): remove dry run mode when turning off Python version.
+//
+// Args:
+//   - authDBRev: AuthDB revision to use in AuthDBShard entity keys.
+//   - blob: a blob to split.
+//   - maxSize: the maximum shard size.
+//   - dryRun: whether to write to "V2"-prefixed entities instead.
+//
+// Returns:
+//   - the IDs of the shards that the blob was sequentially written to.
+func shardAuthDB(ctx context.Context, authDBRev int64, blob []byte, maxSize int, dryRun bool) ([]string, error) {
+	logging.Debugf(ctx, "sharding AuthDB Rev %d (dry run: %v)", authDBRev, dryRun)
+	entityKind := "AuthDBShard"
+	if dryRun {
+		entityKind = "V2" + entityKind
+	}
+
+	var shard []byte
+	shardIDs := []string{}
+	for len(blob) > maxSize {
+		shard, blob = blob[:maxSize], blob[maxSize:]
+		shardID := fmt.Sprintf("%d:%s", authDBRev, hex.EncodeToString(shard))
+		authDBShard := &AuthDBShard{
+			Kind: entityKind,
+			ID:   shardID,
+			Blob: shard,
+		}
+
+		if err := datastore.Put(ctx, authDBShard); err != nil {
+			return []string{}, err
+		}
+		shardIDs = append(shardIDs, shardID)
+	}
+
+	return shardIDs, nil
 }
 
 // Fetches a list of AuthDBShard entities and merges their payload.
