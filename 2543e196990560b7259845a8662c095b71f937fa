@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda8363a_785db41f",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-01-08T18:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "957a3d63_d63e251f",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 286,
+        "endChar": 41
+      },
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcf43984_c19c6907",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-27T01:22:33Z",
       "side": 1,
       "message": "i think, `createTasksPerDUT` better name to explain func.",
+      "range": {
+        "startLine": 309,
+        "startChar": 5,
+        "endLine": 309,
+        "endChar": 17
+      },
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7670b39_da9d794c",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-01-08T18:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf43984_c19c6907",
       "range": {
         "startLine": 309,
         "startChar": 5,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ce52d0_fd55f9d0",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-01-08T18:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eee3919_7042a6d7",
+      "range": {
+        "startLine": 322,
+        "startChar": 3,
+        "endLine": 322,
+        "endChar": 11
+      },
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7775169f_97bb2fd8",
@@ -117,6 +189,24 @@
       "writtenOn": "2023-12-27T02:32:20Z",
       "side": 1,
       "message": "nit: please add blocked `Index` field with details why it is not used in this case.",
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b71aec_247fe5c7",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-01-08T18:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7775169f_97bb2fd8",
       "revId": "2543e196990560b7259845a8662c095b71f937fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -192,6 +282,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e7190d_2785974d",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-01-08T18:18:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f269ff9c_b0fd0c00",
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4e6bf63_a628a5a9",
@@ -205,6 +313,30 @@
       "writtenOn": "2023-12-27T01:22:33Z",
       "side": 1,
       "message": "probably rename it to `createTasksPerAmount`",
+      "range": {
+        "startLine": 346,
+        "startChar": 5,
+        "endLine": 346,
+        "endChar": 19
+      },
+      "revId": "2543e196990560b7259845a8662c095b71f937fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ddab52_14f1b610",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-01-08T18:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e6bf63_a628a5a9",
       "range": {
         "startLine": 346,
         "startChar": 5,
