@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d60ac09_af8f01a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-08T18:33:10Z",
+      "side": 1,
+      "message": "could you give a link to this check?\n\nI can see that trySkippingFetch() has a check with autoRefreshAfter, meaning that it\u0027s supposed not to skip if the snapshot is too old. Could it be a bug in the logic?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/updater.go;l\u003d649",
+      "range": {
+        "startLine": 24,
+        "startChar": 40,
+        "endLine": 25,
+        "endChar": 57
+      },
+      "revId": "3e4c23f7b92647477401984d1d6c3f220ee3dcc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "715d8eb3_401ed627",
