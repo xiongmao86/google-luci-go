@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f86de17_a5c9dd64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-08T17:19:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c45a3e71_271a36c2",
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb0aa32_e15e3663",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-01-05T02:35:59Z",
       "side": 1,
       "message": "I think we\u0027ll need a dedicated state for task metrics. If we reuse the same state, it is possible (and likely) that `reportBots` and `reportTasks` will be running at the same time, inside the same process, flushing the same state. It will lead to weird results (what the comment above names \"conflicts\").\n\nThey can reuse the same NewProdXMonitor monitor though, monitors are stateless.\n\nPlease refactor server.Main to look like:\n\n```\nserver.Main(...., func(...) ... {\n  var mon monitor.Monitor\n  switch {\n  case srv.Options.Prod \u0026\u0026 srv.Options.TsMonAccount !\u003d \"\":\n    var err error\n    mon, err \u003d tsmonsrv.NewProdXMonitor(srv.Context, 4096, srv.Options.TsMonAccount)\n    if err !\u003d nil {\n      return err\n    }\n  case !srv.Options.Prod:\n    mon \u003d monitor.NewDebugMonitor(\"\")\n  default:\n    mon \u003d monitor.NewNilMonitor()\n  }\n\n  registerMetricsCron(srv, mon, \"report-bots\", reportBots)\n  registerMetricsCron(srv, mon, \"report-tasks\", reportTasks)\n\n  return nil\n})\n\n\nfunc registerMetricsCron(srv *server.Server, mon monitor.Monitor, id string, \n  report func(ctx context.Context, state *tsmon.State, serviceName string) error) {\n\n  state :\u003d tsmon.NewState()\n  state.SetStore(store.NewInMemory(\u0026target.Task{\n    ...\n  }))\n  state.InhibitGlobalCallbacksOnFlush()\n  state.SetMonitor(mon)\n\n  cron.RegisterHandler(id, func(ctx context.Context) error {\n    return report(ctx, state, srv.Options.TsMonServiceName)\n  })\n}\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 39
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66cc86f1_6282411b",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-08T17:19:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cdb0aa32_e15e3663",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f51730_53a9b01e",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-08T17:19:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7c6cfa63_33dd4a78",
+      "range": {
+        "startLine": 303,
+        "startChar": 5,
+        "endLine": 303,
+        "endChar": 12
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7c8866c_e2a903c7",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-01-05T02:35:59Z",
       "side": 1,
       "message": "Strictly speaking it is not a shard, because there\u0027s only one instance of it.\n\nWhen collecting bots, dsmapperlite.Map runs multiple queries in parallel. Results of each query is collected in its own shard, and then all shards are merged. This is faster than writing all results into a single map, since it allows to avoid overhead on multithreading synchronization (though in practice effect of this optimization is likely minuscule).\n\nHere there\u0027s only one query, so maybe drop \"shard\" from the name to avoid confusion.",
+      "range": {
+        "startLine": 323,
+        "startChar": 5,
+        "endLine": 323,
+        "endChar": 10
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2bf7c25_7307baed",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-08T17:19:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e7c8866c_e2a903c7",
       "range": {
         "startLine": 323,
         "startChar": 5,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3e0fc8_1920ed36",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-08T17:19:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "576b25ed_e409e396",
+      "range": {
+        "startLine": 335,
+        "startChar": 11,
+        "endLine": 335,
+        "endChar": 34
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0facb82_9ba7b8b0",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-01-05T02:35:59Z",
       "side": 1,
       "message": "`key, val, _ :\u003d strings.Cut(tag, \":\")`\n\nwill be slightly faster by avoiding allocating extra slice, also slightly more readable",
+      "range": {
+        "startLine": 337,
+        "startChar": 7,
+        "endLine": 337,
+        "endChar": 21
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f127b2b_8c689a9c",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-08T17:19:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a0facb82_9ba7b8b0",
       "range": {
         "startLine": 337,
         "startChar": 7,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af6f340_0b889a32",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-08T17:19:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "426de41a_552af7a5",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 1
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08e15b55_4f4637dc",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-01-05T02:35:59Z",
       "side": 1,
       "message": "tasks\n\nalso logging `len(total.counts)` might be useful too",
+      "range": {
+        "startLine": 410,
+        "startChar": 52,
+        "endLine": 410,
+        "endChar": 56
+      },
+      "revId": "b494ccbfd71d10de96bba7ad0374a45e2f416551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3a9e1e_bf38b9f0",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-08T17:19:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "08e15b55_4f4637dc",
       "range": {
         "startLine": 410,
         "startChar": 52,
