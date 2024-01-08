@@ -39,6 +39,30 @@
       },
       "revId": "5ccd246f90324f9216a95b242db3a7ae904dc8ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90bc8645_060506c4",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-08T20:08:21Z",
+      "side": 1,
+      "message": "ah good catch! I meant to update the `ServiceName` but somehow just totally missed that.",
+      "parentUuid": "522d41ff_56e69286",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "5ccd246f90324f9216a95b242db3a7ae904dc8ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
