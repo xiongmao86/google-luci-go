@@ -16,6 +16,29 @@
       "message": "Refactored main the use different states. Also addressed all the rest of comments.",
       "revId": "5ccd246f90324f9216a95b242db3a7ae904dc8ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522d41ff_56e69286",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-08T19:50:07Z",
+      "side": 1,
+      "message": "this \"-new\" doesn\u0027t do anything useful, just renaming the cron job. Metrics will still be reported into the same place where Python reports them, resulting in double counting. Need to change ServiceName in target.Task: \n\n```\n\tstate.SetStore(store.NewInMemory(\u0026target.Task{\n\t\tDataCenter:  \"appengine\",\n\t\tServiceName: srv.Options.TsMonServiceName + \"-new\",\n```\n\nexcept this needs to be done only for reportTasks metrics, so registerMetricsCron will need a new argument.",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "5ccd246f90324f9216a95b242db3a7ae904dc8ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
