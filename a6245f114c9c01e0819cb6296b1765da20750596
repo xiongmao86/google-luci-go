@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "215472b2_2eb1ea95",
+        "filename": "milo/ui/src/app/pages/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T04:39:25Z",
+      "side": 1,
+      "message": "This didn\u0027t work and I didn\u0027t want to debug it, so I left it out of this CL.",
+      "parentUuid": "f6e83a94_06590272",
+      "range": {
+        "startLine": 287,
+        "startChar": 14,
+        "endLine": 287,
+        "endChar": 28
+      },
+      "revId": "a6245f114c9c01e0819cb6296b1765da20750596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6442a67b_52dd93f8",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-05T00:33:12Z",
       "side": 1,
       "message": "`summary`.\n```suggestion\n                  title\u003d\"Copy the step summary.\"\n```",
+      "range": {
+        "startLine": 290,
+        "startChar": 39,
+        "endLine": 290,
+        "endChar": 46
+      },
+      "revId": "a6245f114c9c01e0819cb6296b1765da20750596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4167e63d_6b5d27b6",
+        "filename": "milo/ui/src/app/pages/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-08T04:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6442a67b_52dd93f8",
       "range": {
         "startLine": 290,
         "startChar": 39,
