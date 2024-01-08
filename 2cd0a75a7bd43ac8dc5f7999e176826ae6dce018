@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f445c974_1dea3e51",
+        "filename": "tree_status/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-08T21:58:50Z",
+      "side": 1,
+      "message": "FYI - if we are supporting cross origin calls you normally have to set some server pRPC options in here.",
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8a5af8_d3594f38",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-08T21:58:50Z",
+      "side": 1,
+      "message": "This RPC could be designed as an AIP-131 \u0027Get\u0027 method supporting a Resource ID alias for the latest resource, e.g. trees/{tree}/status(es)/latest [1]\n\n[1] See https://google.aip.dev/122, \"Resource ID aliases\".\n\nAlternatively, the current design is fine (AIP-136 Custom method).\nIn this case, you may wish for the resource name to be of the status(es) collection, e.g. trees/{tree}/status(es). See below.",
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e21c063_68503c23",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-08T21:58:50Z",
+      "side": 1,
+      "message": "To match status or statuses, whatever is selected below.",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b55f270f_1c42f6e3",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-08T21:58:50Z",
+      "side": 1,
+      "message": "An enum might be a more suitable type for this?",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ee1263_2aaa462f",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-08T21:58:50Z",
+      "side": 1,
+      "message": "prefer google.protobuf.Timestamp [1]\n\n[1] See https://google.aip.dev/142",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80e967d_c3f0761f",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-08T21:58:50Z",
+      "side": 1,
+      "message": "what about create_time ? (more common name for this field)\ntiny nit: move down to username and renumber to keep audit fields together?",
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bdc62d5_a99e2f53",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-08T21:58:50Z",
+      "side": 1,
+      "message": "nit: rename to create_user (to match above?)",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 17
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5159c15_7e94a6af",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-08T21:58:50Z",
+      "side": 1,
+      "message": "This looks like the resource name for a tree itself, what about:\n`trees/{tree}/statuses` or `trees/{tree}/status` (as both are valid plural forms of `status`).\n\nhttps://google.aip.dev/122 (Resource name components should usually alternate between collection identifiers and resource IDs)",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb00ecf_ae0467d3",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-08T21:58:50Z",
+      "side": 1,
+      "message": "As above, update to `trees/{tree}/statuses` or `trees/{tree}/status`",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f03e699_ab485f6a",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-08T21:58:50Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 14,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "2cd0a75a7bd43ac8dc5f7999e176826ae6dce018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
