@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4381156_f405c5fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-08T21:33:58Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "dab42e680ca84154ceb320a77ba995b32a09b1db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3297b103_7c34e391",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-08T21:33:58Z",
+      "side": 1,
+      "message": "nit: use map can give advantage to know the it of VM and describe in the log message below. (348)",
+      "range": {
+        "startLine": 340,
+        "startChar": 1,
+        "endLine": 343,
+        "endChar": 2
+      },
+      "revId": "dab42e680ca84154ceb320a77ba995b32a09b1db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
