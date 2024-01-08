@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd38433a_95a87265",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-01-08T18:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85070e12_0191e140",
+      "range": {
+        "startLine": 164,
+        "startChar": 13,
+        "endLine": 164,
+        "endChar": 20
+      },
+      "revId": "9bbc77a5d2be7d7d1c77aa75ec30976b32b49992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "515cfdec_bfbf676f",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-27T02:27:11Z",
       "side": 1,
       "message": "i think it need to be applied in `getMetadata` func where to check if DUT is specified instead of here.\n\nI think by added to metadata we can generate issue with async data between 2 fields DUT and metadata. Consolidate logic in `getMetadata` simplify explanation of provided metadata and also allows checks for possible duplicate if someone specified the DUT as metadata.",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "9bbc77a5d2be7d7d1c77aa75ec30976b32b49992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99b66d8_6dc72acd",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-01-08T18:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "515cfdec_bfbf676f",
       "range": {
         "startLine": 186,
         "startChar": 2,
