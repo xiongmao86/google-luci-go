@@ -247,9 +247,10 @@ func groupByOverlappingRegressionRangeIncludeFlaky(ctx *router.Context, ac *luci
 	}
 	logging.Infof(c, "after groups %d", len(groups))
 	fmt.Println("CSV file written successfully")
-	ctx.Writer.Write(toJson(groups))
 	ctx.Writer.Header().Set("Content-Type", "application/json")
+	ctx.Writer.Header().Set("Access-Control-Allow-Origin", "*")
 	ctx.Writer.WriteHeader(http.StatusOK)
+	ctx.Writer.Write(toJson(groups))
 }
 
 func toJson(groups [][]*lucianalysis.FailureRowIncludeFlakyV2) []byte {
