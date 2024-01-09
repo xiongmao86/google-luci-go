@@ -70,3 +70,4 @@ paths =
     tokenserver
     tree_status
     vpython
+    vpython_ng
