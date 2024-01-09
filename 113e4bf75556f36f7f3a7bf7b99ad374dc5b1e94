@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12229edf_80020cec",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-09T00:47:29Z",
+      "side": 1,
+      "message": "Ref: https://google.aip.dev/126\n\nNote: exceptions to the latter case is the _UNSPECIFIED case and if we are worried about naming conflicts on some of the values.",
+      "parentUuid": "6a9894c6_247df28a",
+      "revId": "113e4bf75556f36f7f3a7bf7b99ad374dc5b1e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74725729_b6c7f7e4",
         "filename": "tree_status/proto/v1/tree_status.proto",
         "patchSetId": 4
