@@ -207,6 +207,30 @@
       },
       "revId": "dc11c67bfec56936e8328ae382c1a4a4daba37ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29da30fc_0fc37444",
+        "filename": "milo/frontend/static/buildbot/css/default.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2024-01-09T17:21:41Z",
+      "side": 1,
+      "message": "seems like i won\u0027t be able to get to this faster than the migration to the new UI, so not much point in finishing this up at this point",
+      "parentUuid": "d1ead31c_981024f0",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "dc11c67bfec56936e8328ae382c1a4a4daba37ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
