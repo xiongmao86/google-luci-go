@@ -696,7 +696,7 @@ func validateTaskBackend(ctx *validation.Context, backend *pb.BuilderConfig_Back
 	if err != nil {
 		ctx.Errorf("error validating task backend target: %s", err)
 	}
-	if backend.ConfigJson != "" {
+	if backend.ConfigJson != "" && !isLiteBackend(backend.GetTarget(), globalCfg) {
 		err = validateTaskBackendConfigJson(ctx, backend, project)
 		if err != nil {
 			ctx.Errorf("error validating task backend ConfigJson: %s", err)

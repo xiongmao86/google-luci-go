@@ -853,6 +853,11 @@ func TestValidateProject(t *testing.T) {
 				{
 					Target:   "swarming://chromium-swarm",
 					Hostname: "swarming_hostname",
+					Mode: &pb.BackendSetting_FullMode_{
+						FullMode: &pb.BackendSetting_FullMode{
+							PubsubId: "pubsub",
+						},
+					},
 				},
 			}
 			settingsCfg := &pb.SettingsCfg{Backends: backendSettings}
@@ -885,6 +890,11 @@ func TestValidateProject(t *testing.T) {
 				{
 					Target:   "swarming://chromium-swarm",
 					Hostname: "swarming_hostname",
+					Mode: &pb.BackendSetting_FullMode_{
+						FullMode: &pb.BackendSetting_FullMode{
+							PubsubId: "pubsub",
+						},
+					},
 				},
 			}
 			settingsCfg := &pb.SettingsCfg{Backends: backendSettings}
@@ -942,6 +952,10 @@ func TestValidateProject(t *testing.T) {
 					properties: "{}"
 					backend: {
 						target: "lite://foo-lite"
+						config_json:
+						'{'
+						'  "key": "val"'
+						'}'
 					}
 					heartbeat_timeout_secs: 30
 				}
