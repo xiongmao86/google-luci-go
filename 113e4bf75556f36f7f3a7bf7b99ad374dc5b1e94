@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1503da5_e76d58fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-09T00:45:26Z",
+      "side": 1,
+      "message": "Submitting with tiny nits for velocity, nits can be addressed asynchronously.",
+      "revId": "113e4bf75556f36f7f3a7bf7b99ad374dc5b1e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afc447b_f1c79514",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-09T00:45:26Z",
+      "side": 1,
+      "message": "tiny nits: missing \u0027.\u0027 and extra space below.\nNo need to waste your time fixing in this CL, can be done in a follow up.",
+      "range": {
+        "startLine": 40,
+        "startChar": 53,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "113e4bf75556f36f7f3a7bf7b99ad374dc5b1e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9894c6_247df28a",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-09T00:45:26Z",
+      "side": 1,
+      "message": "Tiny nits:\n\n- \"should document whether the enum is frozen or they expect to add values in the future\" (I guess this one is open.)\n- values generally not prefixed with name of enum itself, although I don\u0027t blame you if you are worried about OPEN/CLOSED conflicting with another enum later.",
+      "revId": "113e4bf75556f36f7f3a7bf7b99ad374dc5b1e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74725729_b6c7f7e4",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-09T00:45:26Z",
+      "side": 1,
+      "message": "tiny nit: Specify the length limit (I assume there will be one?)",
+      "revId": "113e4bf75556f36f7f3a7bf7b99ad374dc5b1e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
