@@ -156,6 +156,24 @@
       "message": "nit: Add bugs to track these todos",
       "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4481c30c_bcb0dd6c",
+        "filename": "milo/ui/src/monitoring/components/alert_table/bug_menu.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-09T23:19:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "208ca775_375c7781",
+      "revId": "77c9ac268ef54439f4b32bf1fa3ebd4dd2ee7e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
