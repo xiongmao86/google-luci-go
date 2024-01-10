@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c48adc_39d21543",
+        "filename": "analysis/frontend/ui/scripts/gen_proto.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-10T02:22:20Z",
+      "side": 1,
+      "message": "Just want to provide a bit of context on why I did not use the option. I thought having the exact method name might be useful in some other cases. e.g. constructing a pRPC call manually to prefetch the resource, etc. But that\u0027s not yet used.",
+      "range": {
+        "startLine": 36,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "7dd7b50b8882c91e6820bb5a5f3ea8b233a5e693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
