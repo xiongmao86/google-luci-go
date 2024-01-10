@@ -16,6 +16,23 @@
       "message": "Maybe add some test cases for shorter and longer durations like \u00271s\u0027 and \u00271.000000001s\u0027 which are also valid as per spec?",
       "revId": "3fa6bc961eff8208944cb3a0005078e5f38ac3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590ff7b2_e2947a47",
+        "filename": "milo/ui/src/proto_utils/duration_patch.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-10T23:02:31Z",
+      "side": 1,
+      "message": "can you state where exactly are you patching it and why?",
+      "revId": "3fa6bc961eff8208944cb3a0005078e5f38ac3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
