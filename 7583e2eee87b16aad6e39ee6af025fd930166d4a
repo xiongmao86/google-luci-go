@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure if this should be part of the primary key.\n\n- Tree names do not need to be globally unique\n- Trees can be used across multiple projects\n- ACLing is simpler if a tree is strongly owned by a single project (using the root realm)\n- names in RPCs are longer if project is part of primary key.",
       "revId": "7583e2eee87b16aad6e39ee6af025fd930166d4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ebc89c_06fdd42b",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-10T22:45:09Z",
+      "side": 1,
+      "message": "How are the trees created/configured? What does the existing system do?",
+      "parentUuid": "f0c50378_3387593e",
+      "revId": "7583e2eee87b16aad6e39ee6af025fd930166d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

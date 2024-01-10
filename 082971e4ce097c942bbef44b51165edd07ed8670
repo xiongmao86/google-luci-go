@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8b1989_cd77019d",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-10T22:45:09Z",
+      "side": 1,
+      "message": "Rename to GeneralStatus (per the proto name) to avoid re-using the name of the table?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c491db_ffc7eab9",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-10T22:45:09Z",
+      "side": 1,
+      "message": "elsewhere I think we usually encode enums as an INT64, but I don\u0027t mind much.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e330014c_6a5b3fae",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-10T22:45:09Z",
+      "side": 1,
+      "message": "optional: I often like to perform validation here to make it obvious by inspection that no invalid data can enter the database.",
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccfba962_9dbde078",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-10T22:45:09Z",
+      "side": 1,
+      "message": "optional: In more recent code, I have had the Create(...) method return the mutation and let the caller .BufferWrite it.\n\nI think this makes side-effects clearer -- the Create method becomes a pure functional method and the method with the ReadWriteTransaction does the BufferWrite.\n\n```suggestion\n\treturn spanner.InsertOrUpdateMap(\"Status\", row)\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79bba6e_22dd6af1",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-10T22:45:09Z",
+      "side": 1,
+      "message": "Get, GetLatest and List should be able to share essentially common implementations if the body is factored out.\n\nFor example, you could define a readWhere method similar to this:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/clustering/rules/span.go;l\u003d296\n(this method could accept a struct with a whereClause, params, limit/offset, or just a statement directly.)\n\nIn methods that read a single item, just set limit to 1 and try to return the first item.",
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d9545d_547b058b",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-10T22:45:09Z",
+      "side": 1,
+      "message": "For most RPC implementations, the \"no item\" error has to receive special treatment (e.g. returning a not found error) whereas other errors (e.g. Spanner error) are converted to server errors.\n\nCurrently the this library does not allow callers to distinguish.\n\nSuggest defining an exported `NotExistsErr` and returning that here. Ditto for get above.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/clustering/rules/span.go;l\u003d180",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 53
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02f73c6_3fe50772",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-10T22:45:09Z",
+      "side": 1,
+      "message": "optional: renumber 1, 2, 3, 4, 5 as nobody is using this proto yet?",
+      "range": {
+        "startLine": 78,
+        "startChar": 18,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
