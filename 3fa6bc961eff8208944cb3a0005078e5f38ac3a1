@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce7021b_5bb5f29c",
+        "filename": "milo/ui/src/proto_utils/duration_patch.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-10T23:30:52Z",
+      "side": 1,
+      "message": "Added and fixed some bugs.",
+      "parentUuid": "ef7a2ac2_bc3b1655",
+      "revId": "3fa6bc961eff8208944cb3a0005078e5f38ac3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "590ff7b2_e2947a47",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-10T23:02:31Z",
       "side": 1,
       "message": "can you state where exactly are you patching it and why?",
+      "revId": "3fa6bc961eff8208944cb3a0005078e5f38ac3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab3a483_4dff46b7",
+        "filename": "milo/ui/src/proto_utils/duration_patch.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-10T23:30:52Z",
+      "side": 1,
+      "message": "Added fileoverview.",
+      "parentUuid": "590ff7b2_e2947a47",
       "revId": "3fa6bc961eff8208944cb3a0005078e5f38ac3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
