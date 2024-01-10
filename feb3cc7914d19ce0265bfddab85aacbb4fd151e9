@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87cc299c_5d7034d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-10T17:37:01Z",
+      "side": 1,
+      "message": "Hopefully this won\u0027t break anything: https://source.chromium.org/search?q\u003d%22%5C%22golang.org%2Fx%2Fcrypto%22\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2F",
+      "revId": "feb3cc7914d19ce0265bfddab85aacbb4fd151e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
