@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5174e5b8_4e1c69d1",
+        "filename": "milo/ui/src/generic_libs/tools/prpc_client/prpc_client.test.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-10T00:59:42Z",
+      "side": 1,
+      "message": "nit: PrpcClient",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "37fa4b4a155a980e2bac441ee9d2f180839d99cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
