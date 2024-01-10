@@ -21,6 +21,7 @@ import fetchMock from 'fetch-mock-jest';
 
 import { screen } from '@testing-library/react';
 
+import { ReclusteringProgress } from '@/proto/go.chromium.org/luci/analysis/proto/v1/clusters.pb';
 import { renderWithRouterAndClient } from '@/testing_tools/libs/mock_router';
 import { mockFetchAuthState } from '@/testing_tools/mocks/authstate_mock';
 import {
@@ -42,7 +43,7 @@ describe('Test ReclusteringProgressIndicator component', () => {
       headers: {
         'X-Prpc-Grpc-Code': '0',
       },
-      body: ')]}\''+JSON.stringify(createMockDoneProgress()),
+      body: ')]}\'\n'+JSON.stringify(ReclusteringProgress.toJSON(createMockDoneProgress())),
     });
     renderWithRouterAndClient(
         <ReclusteringProgressIndicator
@@ -60,7 +61,7 @@ describe('Test ReclusteringProgressIndicator component', () => {
       headers: {
         'X-Prpc-Grpc-Code': '0',
       },
-      body: ')]}\''+JSON.stringify(createMockProgress(800)),
+      body: ')]}\'\n'+JSON.stringify(ReclusteringProgress.toJSON(createMockProgress(800))),
     });
     renderWithRouterAndClient(
         <ReclusteringProgressIndicator
@@ -83,7 +84,7 @@ describe('Test ReclusteringProgressIndicator component', () => {
       headers: {
         'X-Prpc-Grpc-Code': '0',
       },
-      body: ')]}\''+JSON.stringify(createMockProgress(800)),
+      body: ')]}\'\n'+JSON.stringify(ReclusteringProgress.toJSON(createMockProgress(800))),
     });
     renderWithRouterAndClient(
         <ReclusteringProgressIndicator
@@ -98,7 +99,7 @@ describe('Test ReclusteringProgressIndicator component', () => {
       headers: {
         'X-Prpc-Grpc-Code': '0',
       },
-      body: ')]}\''+JSON.stringify(createMockDoneProgress()),
+      body: ')]}\'\n'+JSON.stringify(ReclusteringProgress.toJSON(createMockDoneProgress())),
     }, { overwriteRoutes: true });
 
     await screen.findByRole('button');

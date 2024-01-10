@@ -35,6 +35,7 @@ import {
   useOrderByParam,
   useSelectedMetricsParam,
 } from '../hooks';
+import { ClusterSummaryView } from '@/proto/go.chromium.org/luci/analysis/proto/v1/clusters.pb';
 
 interface Props {
   project: string,
@@ -64,12 +65,12 @@ const ClustersTableContent = ({
     isSuccess: isBasicSummariesSuccess,
     data: basicSummaries,
     error: basicSummariesError,
-  } = useFetchClusterSummaries(fetchOptions, 'BASIC');
+  } = useFetchClusterSummaries(fetchOptions, ClusterSummaryView.BASIC);
   const {
     isLoading: isFullSummariesLoading,
     isSuccess: isFullSummariesSuccess,
     data: fullSummaries,
-  } = useFetchClusterSummaries(fetchOptions, 'FULL');
+  } = useFetchClusterSummaries(fetchOptions, ClusterSummaryView.FULL);
   // Note: it is expected that the call for basic cluster summaries will return
   // before the call for full cluster summaries. Full cluster summaries will be
   // displayed when available, and will replace basic cluster summaries.
@@ -100,7 +101,7 @@ const ClustersTableContent = ({
               {
                 rows.map((row) => {
                   return <ClustersTableRow
-                    key={`${row.clusterId.algorithm}:${row.clusterId.id}`}
+                    key={`${row.clusterId!.algorithm}:${row.clusterId!.id}`}
                     project={project}
                     cluster={row}
                     isBreakdownLoading={isFullSummariesLoading}

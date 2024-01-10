@@ -68,7 +68,6 @@ const ClustersTable = ({
   return (
     <ClusterTableContextWrapper metrics={metrics}>
       <Grid container columnGap={2} rowGap={2}>
-        <ClustersTableForm />
         {
           error && (
             <LoadErrorAlert
@@ -89,6 +88,7 @@ const ClustersTable = ({
             />
           )
         }
+        <ClustersTableForm />
       </Grid>
     </ClusterTableContextWrapper>
   );
