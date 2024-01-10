@@ -342,7 +342,7 @@ export interface Variant {
   readonly def: { [key: string]: string };
 }
 
-export interface Variant_DefEntry {
+export interface VariantDefEntry {
   readonly key: string;
   readonly value: string;
 }
@@ -597,7 +597,7 @@ function createBaseVariant(): Variant {
 export const Variant = {
   encode(message: Variant, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     Object.entries(message.def).forEach(([key, value]) => {
-      Variant_DefEntry.encode({ key: key as any, value }, writer.uint32(10).fork()).ldelim();
+      VariantDefEntry.encode({ key: key as any, value }, writer.uint32(10).fork()).ldelim();
     });
     return writer;
   },
@@ -614,7 +614,7 @@ export const Variant = {
             break;
           }
 
-          const entry1 = Variant_DefEntry.decode(reader, reader.uint32());
+          const entry1 = VariantDefEntry.decode(reader, reader.uint32());
           if (entry1.value !== undefined) {
             message.def[entry1.key] = entry1.value;
           }
@@ -668,12 +668,12 @@ export const Variant = {
   },
 };
 
-function createBaseVariant_DefEntry(): Variant_DefEntry {
+function createBaseVariantDefEntry(): VariantDefEntry {
   return { key: "", value: "" };
 }
 
-export const Variant_DefEntry = {
-  encode(message: Variant_DefEntry, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const VariantDefEntry = {
+  encode(message: VariantDefEntry, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.key !== "") {
       writer.uint32(10).string(message.key);
     }
@@ -683,10 +683,10 @@ export const Variant_DefEntry = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): Variant_DefEntry {
+  decode(input: _m0.Reader | Uint8Array, length?: number): VariantDefEntry {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseVariant_DefEntry() as any;
+    const message = createBaseVariantDefEntry() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -713,14 +713,14 @@ export const Variant_DefEntry = {
     return message;
   },
 
-  fromJSON(object: any): Variant_DefEntry {
+  fromJSON(object: any): VariantDefEntry {
     return {
       key: isSet(object.key) ? globalThis.String(object.key) : "",
       value: isSet(object.value) ? globalThis.String(object.value) : "",
     };
   },
 
-  toJSON(message: Variant_DefEntry): unknown {
+  toJSON(message: VariantDefEntry): unknown {
     const obj: any = {};
     if (message.key !== "") {
       obj.key = message.key;
@@ -731,11 +731,11 @@ export const Variant_DefEntry = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<Variant_DefEntry>, I>>(base?: I): Variant_DefEntry {
-    return Variant_DefEntry.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<VariantDefEntry>, I>>(base?: I): VariantDefEntry {
+    return VariantDefEntry.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<Variant_DefEntry>, I>>(object: I): Variant_DefEntry {
-    const message = createBaseVariant_DefEntry() as any;
+  fromPartial<I extends Exact<DeepPartial<VariantDefEntry>, I>>(object: I): VariantDefEntry {
+    const message = createBaseVariantDefEntry() as any;
     message.key = object.key ?? "";
     message.value = object.value ?? "";
     return message;

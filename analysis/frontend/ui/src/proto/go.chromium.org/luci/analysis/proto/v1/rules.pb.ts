@@ -127,11 +127,11 @@ export interface Rule {
 /** BugManagementState is the state of bug management for a rule. */
 export interface BugManagementState {
   /** The state of each bug management policy. */
-  readonly policyState: readonly BugManagementState_PolicyState[];
+  readonly policyState: readonly BugManagementStatePolicyState[];
 }
 
 /** The state of a bug management policy for a rule. */
-export interface BugManagementState_PolicyState {
+export interface BugManagementStatePolicyState {
   /** The identifier of the bug management policy. */
   readonly policyId: string;
   /**
@@ -590,7 +590,7 @@ function createBaseBugManagementState(): BugManagementState {
 export const BugManagementState = {
   encode(message: BugManagementState, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     for (const v of message.policyState) {
-      BugManagementState_PolicyState.encode(v!, writer.uint32(10).fork()).ldelim();
+      BugManagementStatePolicyState.encode(v!, writer.uint32(10).fork()).ldelim();
     }
     return writer;
   },
@@ -607,7 +607,7 @@ export const BugManagementState = {
             break;
           }
 
-          message.policyState.push(BugManagementState_PolicyState.decode(reader, reader.uint32()));
+          message.policyState.push(BugManagementStatePolicyState.decode(reader, reader.uint32()));
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -621,7 +621,7 @@ export const BugManagementState = {
   fromJSON(object: any): BugManagementState {
     return {
       policyState: globalThis.Array.isArray(object?.policyState)
-        ? object.policyState.map((e: any) => BugManagementState_PolicyState.fromJSON(e))
+        ? object.policyState.map((e: any) => BugManagementStatePolicyState.fromJSON(e))
         : [],
     };
   },
@@ -629,7 +629,7 @@ export const BugManagementState = {
   toJSON(message: BugManagementState): unknown {
     const obj: any = {};
     if (message.policyState?.length) {
-      obj.policyState = message.policyState.map((e) => BugManagementState_PolicyState.toJSON(e));
+      obj.policyState = message.policyState.map((e) => BugManagementStatePolicyState.toJSON(e));
     }
     return obj;
   },
@@ -639,17 +639,17 @@ export const BugManagementState = {
   },
   fromPartial<I extends Exact<DeepPartial<BugManagementState>, I>>(object: I): BugManagementState {
     const message = createBaseBugManagementState() as any;
-    message.policyState = object.policyState?.map((e) => BugManagementState_PolicyState.fromPartial(e)) || [];
+    message.policyState = object.policyState?.map((e) => BugManagementStatePolicyState.fromPartial(e)) || [];
     return message;
   },
 };
 
-function createBaseBugManagementState_PolicyState(): BugManagementState_PolicyState {
+function createBaseBugManagementStatePolicyState(): BugManagementStatePolicyState {
   return { policyId: "", isActive: false, lastActivationTime: undefined, lastDeactivationTime: undefined };
 }
 
-export const BugManagementState_PolicyState = {
-  encode(message: BugManagementState_PolicyState, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const BugManagementStatePolicyState = {
+  encode(message: BugManagementStatePolicyState, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.policyId !== "") {
       writer.uint32(10).string(message.policyId);
     }
@@ -665,10 +665,10 @@ export const BugManagementState_PolicyState = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): BugManagementState_PolicyState {
+  decode(input: _m0.Reader | Uint8Array, length?: number): BugManagementStatePolicyState {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBugManagementState_PolicyState() as any;
+    const message = createBaseBugManagementStatePolicyState() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -709,7 +709,7 @@ export const BugManagementState_PolicyState = {
     return message;
   },
 
-  fromJSON(object: any): BugManagementState_PolicyState {
+  fromJSON(object: any): BugManagementStatePolicyState {
     return {
       policyId: isSet(object.policyId) ? globalThis.String(object.policyId) : "",
       isActive: isSet(object.isActive) ? globalThis.Boolean(object.isActive) : false,
@@ -720,7 +720,7 @@ export const BugManagementState_PolicyState = {
     };
   },
 
-  toJSON(message: BugManagementState_PolicyState): unknown {
+  toJSON(message: BugManagementStatePolicyState): unknown {
     const obj: any = {};
     if (message.policyId !== "") {
       obj.policyId = message.policyId;
@@ -737,13 +737,13 @@ export const BugManagementState_PolicyState = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<BugManagementState_PolicyState>, I>>(base?: I): BugManagementState_PolicyState {
-    return BugManagementState_PolicyState.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<BugManagementStatePolicyState>, I>>(base?: I): BugManagementStatePolicyState {
+    return BugManagementStatePolicyState.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<BugManagementState_PolicyState>, I>>(
+  fromPartial<I extends Exact<DeepPartial<BugManagementStatePolicyState>, I>>(
     object: I,
-  ): BugManagementState_PolicyState {
-    const message = createBaseBugManagementState_PolicyState() as any;
+  ): BugManagementStatePolicyState {
+    const message = createBaseBugManagementStatePolicyState() as any;
     message.policyId = object.policyId ?? "";
     message.isActive = object.isActive ?? false;
     message.lastActivationTime = object.lastActivationTime ?? undefined;

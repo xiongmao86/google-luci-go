@@ -34,6 +34,7 @@ protoc \
   --ts_proto_opt=removeEnumPrefix=true,unrecognizedEnum=false \
   --ts_proto_opt=useDate=string,useReadonlyTypes=true \
   --ts_proto_opt=lowerCaseServiceMethods=true \
+  --ts_proto_opt=useSnakeTypeName=false \
   \
   ./go.chromium.org/luci/analysis/proto/v1/clusters.proto \
   ./go.chromium.org/luci/analysis/proto/v1/metrics.proto \

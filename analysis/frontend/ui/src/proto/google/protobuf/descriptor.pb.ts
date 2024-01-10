@@ -58,10 +58,10 @@ export interface DescriptorProto {
   readonly extension: readonly FieldDescriptorProto[];
   readonly nestedType: readonly DescriptorProto[];
   readonly enumType: readonly EnumDescriptorProto[];
-  readonly extensionRange: readonly DescriptorProto_ExtensionRange[];
+  readonly extensionRange: readonly DescriptorProtoExtensionRange[];
   readonly oneofDecl: readonly OneofDescriptorProto[];
   readonly options: MessageOptions | undefined;
-  readonly reservedRange: readonly DescriptorProto_ReservedRange[];
+  readonly reservedRange: readonly DescriptorProtoReservedRange[];
   /**
    * Reserved field names, which may not be used by fields in the same message.
    * A given name may only be reserved once.
@@ -69,7 +69,7 @@ export interface DescriptorProto {
   readonly reservedName: readonly string[];
 }
 
-export interface DescriptorProto_ExtensionRange {
+export interface DescriptorProtoExtensionRange {
   /** Inclusive. */
   readonly start: number;
   /** Exclusive. */
@@ -82,7 +82,7 @@ export interface DescriptorProto_ExtensionRange {
  * fields or extension ranges in the same message. Reserved ranges may
  * not overlap.
  */
-export interface DescriptorProto_ReservedRange {
+export interface DescriptorProtoReservedRange {
   /** Inclusive. */
   readonly start: number;
   /** Exclusive. */
@@ -98,12 +98,12 @@ export interface ExtensionRangeOptions {
 export interface FieldDescriptorProto {
   readonly name: string;
   readonly number: number;
-  readonly label: FieldDescriptorProto_Label;
+  readonly label: FieldDescriptorProtoLabel;
   /**
    * If type_name is set, this need not be set.  If both this and type_name
    * are set, this must be one of TYPE_ENUM, TYPE_MESSAGE or TYPE_GROUP.
    */
-  readonly type: FieldDescriptorProto_Type;
+  readonly type: FieldDescriptorProtoType;
   /**
    * For message and enum types, this is the name of the type.  If the name
    * starts with a '.', it is fully-qualified.  Otherwise, C++-like scoping
@@ -165,7 +165,7 @@ export interface FieldDescriptorProto {
   readonly proto3Optional: boolean;
 }
 
-export enum FieldDescriptorProto_Type {
+export enum FieldDescriptorProtoType {
   /**
    * DOUBLE - 0 is reserved for errors.
    * Order is weird for historical reasons.
@@ -208,143 +208,143 @@ export enum FieldDescriptorProto_Type {
   SINT64 = 18,
 }
 
-export function fieldDescriptorProto_TypeFromJSON(object: any): FieldDescriptorProto_Type {
+export function fieldDescriptorProtoTypeFromJSON(object: any): FieldDescriptorProtoType {
   switch (object) {
     case 1:
     case "TYPE_DOUBLE":
-      return FieldDescriptorProto_Type.DOUBLE;
+      return FieldDescriptorProtoType.DOUBLE;
     case 2:
     case "TYPE_FLOAT":
-      return FieldDescriptorProto_Type.FLOAT;
+      return FieldDescriptorProtoType.FLOAT;
     case 3:
     case "TYPE_INT64":
-      return FieldDescriptorProto_Type.INT64;
+      return FieldDescriptorProtoType.INT64;
     case 4:
     case "TYPE_UINT64":
-      return FieldDescriptorProto_Type.UINT64;
+      return FieldDescriptorProtoType.UINT64;
     case 5:
     case "TYPE_INT32":
-      return FieldDescriptorProto_Type.INT32;
+      return FieldDescriptorProtoType.INT32;
     case 6:
     case "TYPE_FIXED64":
-      return FieldDescriptorProto_Type.FIXED64;
+      return FieldDescriptorProtoType.FIXED64;
     case 7:
     case "TYPE_FIXED32":
-      return FieldDescriptorProto_Type.FIXED32;
+      return FieldDescriptorProtoType.FIXED32;
     case 8:
     case "TYPE_BOOL":
-      return FieldDescriptorProto_Type.BOOL;
+      return FieldDescriptorProtoType.BOOL;
     case 9:
     case "TYPE_STRING":
-      return FieldDescriptorProto_Type.STRING;
+      return FieldDescriptorProtoType.STRING;
     case 10:
     case "TYPE_GROUP":
-      return FieldDescriptorProto_Type.GROUP;
+      return FieldDescriptorProtoType.GROUP;
     case 11:
     case "TYPE_MESSAGE":
-      return FieldDescriptorProto_Type.MESSAGE;
+      return FieldDescriptorProtoType.MESSAGE;
     case 12:
     case "TYPE_BYTES":
-      return FieldDescriptorProto_Type.BYTES;
+      return FieldDescriptorProtoType.BYTES;
     case 13:
     case "TYPE_UINT32":
-      return FieldDescriptorProto_Type.UINT32;
+      return FieldDescriptorProtoType.UINT32;
     case 14:
     case "TYPE_ENUM":
-      return FieldDescriptorProto_Type.ENUM;
+      return FieldDescriptorProtoType.ENUM;
     case 15:
     case "TYPE_SFIXED32":
-      return FieldDescriptorProto_Type.SFIXED32;
+      return FieldDescriptorProtoType.SFIXED32;
     case 16:
     case "TYPE_SFIXED64":
-      return FieldDescriptorProto_Type.SFIXED64;
+      return FieldDescriptorProtoType.SFIXED64;
     case 17:
     case "TYPE_SINT32":
-      return FieldDescriptorProto_Type.SINT32;
+      return FieldDescriptorProtoType.SINT32;
     case 18:
     case "TYPE_SINT64":
-      return FieldDescriptorProto_Type.SINT64;
+      return FieldDescriptorProtoType.SINT64;
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldDescriptorProto_Type");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldDescriptorProtoType");
   }
 }
 
-export function fieldDescriptorProto_TypeToJSON(object: FieldDescriptorProto_Type): string {
+export function fieldDescriptorProtoTypeToJSON(object: FieldDescriptorProtoType): string {
   switch (object) {
-    case FieldDescriptorProto_Type.DOUBLE:
+    case FieldDescriptorProtoType.DOUBLE:
       return "TYPE_DOUBLE";
-    case FieldDescriptorProto_Type.FLOAT:
+    case FieldDescriptorProtoType.FLOAT:
       return "TYPE_FLOAT";
-    case FieldDescriptorProto_Type.INT64:
+    case FieldDescriptorProtoType.INT64:
       return "TYPE_INT64";
-    case FieldDescriptorProto_Type.UINT64:
+    case FieldDescriptorProtoType.UINT64:
       return "TYPE_UINT64";
-    case FieldDescriptorProto_Type.INT32:
+    case FieldDescriptorProtoType.INT32:
       return "TYPE_INT32";
-    case FieldDescriptorProto_Type.FIXED64:
+    case FieldDescriptorProtoType.FIXED64:
       return "TYPE_FIXED64";
-    case FieldDescriptorProto_Type.FIXED32:
+    case FieldDescriptorProtoType.FIXED32:
       return "TYPE_FIXED32";
-    case FieldDescriptorProto_Type.BOOL:
+    case FieldDescriptorProtoType.BOOL:
       return "TYPE_BOOL";
-    case FieldDescriptorProto_Type.STRING:
+    case FieldDescriptorProtoType.STRING:
       return "TYPE_STRING";
-    case FieldDescriptorProto_Type.GROUP:
+    case FieldDescriptorProtoType.GROUP:
       return "TYPE_GROUP";
-    case FieldDescriptorProto_Type.MESSAGE:
+    case FieldDescriptorProtoType.MESSAGE:
       return "TYPE_MESSAGE";
-    case FieldDescriptorProto_Type.BYTES:
+    case FieldDescriptorProtoType.BYTES:
       return "TYPE_BYTES";
-    case FieldDescriptorProto_Type.UINT32:
+    case FieldDescriptorProtoType.UINT32:
       return "TYPE_UINT32";
-    case FieldDescriptorProto_Type.ENUM:
+    case FieldDescriptorProtoType.ENUM:
       return "TYPE_ENUM";
-    case FieldDescriptorProto_Type.SFIXED32:
+    case FieldDescriptorProtoType.SFIXED32:
       return "TYPE_SFIXED32";
-    case FieldDescriptorProto_Type.SFIXED64:
+    case FieldDescriptorProtoType.SFIXED64:
       return "TYPE_SFIXED64";
-    case FieldDescriptorProto_Type.SINT32:
+    case FieldDescriptorProtoType.SINT32:
       return "TYPE_SINT32";
-    case FieldDescriptorProto_Type.SINT64:
+    case FieldDescriptorProtoType.SINT64:
       return "TYPE_SINT64";
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldDescriptorProto_Type");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldDescriptorProtoType");
   }
 }
 
-export enum FieldDescriptorProto_Label {
+export enum FieldDescriptorProtoLabel {
   /** OPTIONAL - 0 is reserved for errors */
   OPTIONAL = 1,
   REQUIRED = 2,
   REPEATED = 3,
 }
 
-export function fieldDescriptorProto_LabelFromJSON(object: any): FieldDescriptorProto_Label {
+export function fieldDescriptorProtoLabelFromJSON(object: any): FieldDescriptorProtoLabel {
   switch (object) {
     case 1:
     case "LABEL_OPTIONAL":
-      return FieldDescriptorProto_Label.OPTIONAL;
+      return FieldDescriptorProtoLabel.OPTIONAL;
     case 2:
     case "LABEL_REQUIRED":
-      return FieldDescriptorProto_Label.REQUIRED;
+      return FieldDescriptorProtoLabel.REQUIRED;
     case 3:
     case "LABEL_REPEATED":
-      return FieldDescriptorProto_Label.REPEATED;
+      return FieldDescriptorProtoLabel.REPEATED;
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldDescriptorProto_Label");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldDescriptorProtoLabel");
   }
 }
 
-export function fieldDescriptorProto_LabelToJSON(object: FieldDescriptorProto_Label): string {
+export function fieldDescriptorProtoLabelToJSON(object: FieldDescriptorProtoLabel): string {
   switch (object) {
-    case FieldDescriptorProto_Label.OPTIONAL:
+    case FieldDescriptorProtoLabel.OPTIONAL:
       return "LABEL_OPTIONAL";
-    case FieldDescriptorProto_Label.REQUIRED:
+    case FieldDescriptorProtoLabel.REQUIRED:
       return "LABEL_REQUIRED";
-    case FieldDescriptorProto_Label.REPEATED:
+    case FieldDescriptorProtoLabel.REPEATED:
       return "LABEL_REPEATED";
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldDescriptorProto_Label");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldDescriptorProtoLabel");
   }
 }
 
@@ -366,7 +366,7 @@ export interface EnumDescriptorProto {
    * by enum values in the same enum declaration. Reserved ranges may not
    * overlap.
    */
-  readonly reservedRange: readonly EnumDescriptorProto_EnumReservedRange[];
+  readonly reservedRange: readonly EnumDescriptorProtoEnumReservedRange[];
   /**
    * Reserved enum value names, which may not be reused. A given name may only
    * be reserved once.
@@ -382,7 +382,7 @@ export interface EnumDescriptorProto {
  * is inclusive such that it can appropriately represent the entire int32
  * domain.
  */
-export interface EnumDescriptorProto_EnumReservedRange {
+export interface EnumDescriptorProtoEnumReservedRange {
   /** Inclusive. */
   readonly start: number;
   /** Inclusive. */
@@ -461,7 +461,7 @@ export interface FileOptions {
    * This option has no effect on when used with the lite runtime.
    */
   readonly javaStringCheckUtf8: boolean;
-  readonly optimizeFor: FileOptions_OptimizeMode;
+  readonly optimizeFor: FileOptionsOptimizeMode;
   /**
    * Sets the Go package where structs generated from this .proto will be
    * placed. If omitted, the Go package will be derived from the following:
@@ -543,7 +543,7 @@ export interface FileOptions {
 }
 
 /** Generated classes can be optimized for speed or code size. */
-export enum FileOptions_OptimizeMode {
+export enum FileOptionsOptimizeMode {
   /** SPEED - Generate complete code for parsing, serialization, */
   SPEED = 1,
   /** CODE_SIZE - etc. */
@@ -552,32 +552,32 @@ export enum FileOptions_OptimizeMode {
   LITE_RUNTIME = 3,
 }
 
-export function fileOptions_OptimizeModeFromJSON(object: any): FileOptions_OptimizeMode {
+export function fileOptionsOptimizeModeFromJSON(object: any): FileOptionsOptimizeMode {
   switch (object) {
     case 1:
     case "SPEED":
-      return FileOptions_OptimizeMode.SPEED;
+      return FileOptionsOptimizeMode.SPEED;
     case 2:
     case "CODE_SIZE":
-      return FileOptions_OptimizeMode.CODE_SIZE;
+      return FileOptionsOptimizeMode.CODE_SIZE;
     case 3:
     case "LITE_RUNTIME":
-      return FileOptions_OptimizeMode.LITE_RUNTIME;
+      return FileOptionsOptimizeMode.LITE_RUNTIME;
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FileOptions_OptimizeMode");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FileOptionsOptimizeMode");
   }
 }
 
-export function fileOptions_OptimizeModeToJSON(object: FileOptions_OptimizeMode): string {
+export function fileOptionsOptimizeModeToJSON(object: FileOptionsOptimizeMode): string {
   switch (object) {
-    case FileOptions_OptimizeMode.SPEED:
+    case FileOptionsOptimizeMode.SPEED:
       return "SPEED";
-    case FileOptions_OptimizeMode.CODE_SIZE:
+    case FileOptionsOptimizeMode.CODE_SIZE:
       return "CODE_SIZE";
-    case FileOptions_OptimizeMode.LITE_RUNTIME:
+    case FileOptionsOptimizeMode.LITE_RUNTIME:
       return "LITE_RUNTIME";
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FileOptions_OptimizeMode");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FileOptionsOptimizeMode");
   }
 }
 
@@ -651,7 +651,7 @@ export interface FieldOptions {
    * options below.  This option is not yet implemented in the open source
    * release -- sorry, we'll try to include it in a future version!
    */
-  readonly ctype: FieldOptions_CType;
+  readonly ctype: FieldOptionsCType;
   /**
    * The packed option can be enabled for repeated primitive fields to enable
    * a more efficient representation on the wire. Rather than repeatedly
@@ -673,7 +673,7 @@ export interface FieldOptions {
    * This option is an enum to permit additional types to be added, e.g.
    * goog.math.Integer.
    */
-  readonly jstype: FieldOptions_JSType;
+  readonly jstype: FieldOptionsJSType;
   /**
    * Should this field be parsed lazily?  Lazy applies only to message-type
    * fields.  It means that when the outer message is initially parsed, the
@@ -729,43 +729,43 @@ export interface FieldOptions {
   readonly uninterpretedOption: readonly UninterpretedOption[];
 }
 
-export enum FieldOptions_CType {
+export enum FieldOptionsCType {
   /** STRING - Default mode. */
   STRING = 0,
   CORD = 1,
   STRING_PIECE = 2,
 }
 
-export function fieldOptions_CTypeFromJSON(object: any): FieldOptions_CType {
+export function fieldOptionsCTypeFromJSON(object: any): FieldOptionsCType {
   switch (object) {
     case 0:
     case "STRING":
-      return FieldOptions_CType.STRING;
+      return FieldOptionsCType.STRING;
     case 1:
     case "CORD":
-      return FieldOptions_CType.CORD;
+      return FieldOptionsCType.CORD;
     case 2:
     case "STRING_PIECE":
-      return FieldOptions_CType.STRING_PIECE;
+      return FieldOptionsCType.STRING_PIECE;
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldOptions_CType");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldOptionsCType");
   }
 }
 
-export function fieldOptions_CTypeToJSON(object: FieldOptions_CType): string {
+export function fieldOptionsCTypeToJSON(object: FieldOptionsCType): string {
   switch (object) {
-    case FieldOptions_CType.STRING:
+    case FieldOptionsCType.STRING:
       return "STRING";
-    case FieldOptions_CType.CORD:
+    case FieldOptionsCType.CORD:
       return "CORD";
-    case FieldOptions_CType.STRING_PIECE:
+    case FieldOptionsCType.STRING_PIECE:
       return "STRING_PIECE";
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldOptions_CType");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldOptionsCType");
   }
 }
 
-export enum FieldOptions_JSType {
+export enum FieldOptionsJSType {
   /** JS_NORMAL - Use the default type. */
   JS_NORMAL = 0,
   /** JS_STRING - Use JavaScript strings. */
@@ -774,32 +774,32 @@ export enum FieldOptions_JSType {
   JS_NUMBER = 2,
 }
 
-export function fieldOptions_JSTypeFromJSON(object: any): FieldOptions_JSType {
+export function fieldOptionsJSTypeFromJSON(object: any): FieldOptionsJSType {
   switch (object) {
     case 0:
     case "JS_NORMAL":
-      return FieldOptions_JSType.JS_NORMAL;
+      return FieldOptionsJSType.JS_NORMAL;
     case 1:
     case "JS_STRING":
-      return FieldOptions_JSType.JS_STRING;
+      return FieldOptionsJSType.JS_STRING;
     case 2:
     case "JS_NUMBER":
-      return FieldOptions_JSType.JS_NUMBER;
+      return FieldOptionsJSType.JS_NUMBER;
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldOptions_JSType");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldOptionsJSType");
   }
 }
 
-export function fieldOptions_JSTypeToJSON(object: FieldOptions_JSType): string {
+export function fieldOptionsJSTypeToJSON(object: FieldOptionsJSType): string {
   switch (object) {
-    case FieldOptions_JSType.JS_NORMAL:
+    case FieldOptionsJSType.JS_NORMAL:
       return "JS_NORMAL";
-    case FieldOptions_JSType.JS_STRING:
+    case FieldOptionsJSType.JS_STRING:
       return "JS_STRING";
-    case FieldOptions_JSType.JS_NUMBER:
+    case FieldOptionsJSType.JS_NUMBER:
       return "JS_NUMBER";
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldOptions_JSType");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum FieldOptionsJSType");
   }
 }
 
@@ -857,7 +857,7 @@ export interface MethodOptions {
    * this is a formalization for deprecating methods.
    */
   readonly deprecated: boolean;
-  readonly idempotencyLevel: MethodOptions_IdempotencyLevel;
+  readonly idempotencyLevel: MethodOptionsIdempotencyLevel;
   /** The parser stores options it doesn't recognize here. See above. */
   readonly uninterpretedOption: readonly UninterpretedOption[];
 }
@@ -867,7 +867,7 @@ export interface MethodOptions {
  * or neither? HTTP based RPC implementation may choose GET verb for safe
  * methods, and PUT verb for idempotent methods instead of the default POST.
  */
-export enum MethodOptions_IdempotencyLevel {
+export enum MethodOptionsIdempotencyLevel {
   IDEMPOTENCY_UNKNOWN = 0,
   /** NO_SIDE_EFFECTS - implies idempotent */
   NO_SIDE_EFFECTS = 1,
@@ -875,32 +875,32 @@ export enum MethodOptions_IdempotencyLevel {
   IDEMPOTENT = 2,
 }
 
-export function methodOptions_IdempotencyLevelFromJSON(object: any): MethodOptions_IdempotencyLevel {
+export function methodOptionsIdempotencyLevelFromJSON(object: any): MethodOptionsIdempotencyLevel {
   switch (object) {
     case 0:
     case "IDEMPOTENCY_UNKNOWN":
-      return MethodOptions_IdempotencyLevel.IDEMPOTENCY_UNKNOWN;
+      return MethodOptionsIdempotencyLevel.IDEMPOTENCY_UNKNOWN;
     case 1:
     case "NO_SIDE_EFFECTS":
-      return MethodOptions_IdempotencyLevel.NO_SIDE_EFFECTS;
+      return MethodOptionsIdempotencyLevel.NO_SIDE_EFFECTS;
     case 2:
     case "IDEMPOTENT":
-      return MethodOptions_IdempotencyLevel.IDEMPOTENT;
+      return MethodOptionsIdempotencyLevel.IDEMPOTENT;
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum MethodOptions_IdempotencyLevel");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum MethodOptionsIdempotencyLevel");
   }
 }
 
-export function methodOptions_IdempotencyLevelToJSON(object: MethodOptions_IdempotencyLevel): string {
+export function methodOptionsIdempotencyLevelToJSON(object: MethodOptionsIdempotencyLevel): string {
   switch (object) {
-    case MethodOptions_IdempotencyLevel.IDEMPOTENCY_UNKNOWN:
+    case MethodOptionsIdempotencyLevel.IDEMPOTENCY_UNKNOWN:
       return "IDEMPOTENCY_UNKNOWN";
-    case MethodOptions_IdempotencyLevel.NO_SIDE_EFFECTS:
+    case MethodOptionsIdempotencyLevel.NO_SIDE_EFFECTS:
       return "NO_SIDE_EFFECTS";
-    case MethodOptions_IdempotencyLevel.IDEMPOTENT:
+    case MethodOptionsIdempotencyLevel.IDEMPOTENT:
       return "IDEMPOTENT";
     default:
-      throw new globalThis.Error("Unrecognized enum value " + object + " for enum MethodOptions_IdempotencyLevel");
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum MethodOptionsIdempotencyLevel");
   }
 }
 
@@ -913,7 +913,7 @@ export function methodOptions_IdempotencyLevelToJSON(object: MethodOptions_Idemp
  * in them.
  */
 export interface UninterpretedOption {
-  readonly name: readonly UninterpretedOption_NamePart[];
+  readonly name: readonly UninterpretedOptionNamePart[];
   /**
    * The value of the uninterpreted option, in whatever type the tokenizer
    * identified it as during parsing. Exactly one of these should be set.
@@ -933,7 +933,7 @@ export interface UninterpretedOption {
  * E.g.,{ ["foo", false], ["bar.baz", true], ["moo", false] } represents
  * "foo.(bar.baz).moo".
  */
-export interface UninterpretedOption_NamePart {
+export interface UninterpretedOptionNamePart {
   readonly namePart: string;
   readonly isExtension: boolean;
 }
@@ -988,10 +988,10 @@ export interface SourceCodeInfo {
    *   ignore those that it doesn't understand, as more types of locations could
    *   be recorded in the future.
    */
-  readonly location: readonly SourceCodeInfo_Location[];
+  readonly location: readonly SourceCodeInfoLocation[];
 }
 
-export interface SourceCodeInfo_Location {
+export interface SourceCodeInfoLocation {
   /**
    * Identifies which part of the FileDescriptorProto was defined at this
    * location.
@@ -1090,10 +1090,10 @@ export interface GeneratedCodeInfo {
    * An Annotation connects some span of text in generated code to an element
    * of its generating .proto file.
    */
-  readonly annotation: readonly GeneratedCodeInfo_Annotation[];
+  readonly annotation: readonly GeneratedCodeInfoAnnotation[];
 }
 
-export interface GeneratedCodeInfo_Annotation {
+export interface GeneratedCodeInfoAnnotation {
   /**
    * Identifies the element in the original source .proto file. This field
    * is formatted the same as SourceCodeInfo.Location.path.
@@ -1485,7 +1485,7 @@ export const DescriptorProto = {
       EnumDescriptorProto.encode(v!, writer.uint32(34).fork()).ldelim();
     }
     for (const v of message.extensionRange) {
-      DescriptorProto_ExtensionRange.encode(v!, writer.uint32(42).fork()).ldelim();
+      DescriptorProtoExtensionRange.encode(v!, writer.uint32(42).fork()).ldelim();
     }
     for (const v of message.oneofDecl) {
       OneofDescriptorProto.encode(v!, writer.uint32(66).fork()).ldelim();
@@ -1494,7 +1494,7 @@ export const DescriptorProto = {
       MessageOptions.encode(message.options, writer.uint32(58).fork()).ldelim();
     }
     for (const v of message.reservedRange) {
-      DescriptorProto_ReservedRange.encode(v!, writer.uint32(74).fork()).ldelim();
+      DescriptorProtoReservedRange.encode(v!, writer.uint32(74).fork()).ldelim();
     }
     for (const v of message.reservedName) {
       writer.uint32(82).string(v!);
@@ -1549,7 +1549,7 @@ export const DescriptorProto = {
             break;
           }
 
-          message.extensionRange.push(DescriptorProto_ExtensionRange.decode(reader, reader.uint32()));
+          message.extensionRange.push(DescriptorProtoExtensionRange.decode(reader, reader.uint32()));
           continue;
         case 8:
           if (tag !== 66) {
@@ -1570,7 +1570,7 @@ export const DescriptorProto = {
             break;
           }
 
-          message.reservedRange.push(DescriptorProto_ReservedRange.decode(reader, reader.uint32()));
+          message.reservedRange.push(DescriptorProtoReservedRange.decode(reader, reader.uint32()));
           continue;
         case 10:
           if (tag !== 82) {
@@ -1604,14 +1604,14 @@ export const DescriptorProto = {
         ? object.enumType.map((e: any) => EnumDescriptorProto.fromJSON(e))
         : [],
       extensionRange: globalThis.Array.isArray(object?.extensionRange)
-        ? object.extensionRange.map((e: any) => DescriptorProto_ExtensionRange.fromJSON(e))
+        ? object.extensionRange.map((e: any) => DescriptorProtoExtensionRange.fromJSON(e))
         : [],
       oneofDecl: globalThis.Array.isArray(object?.oneofDecl)
         ? object.oneofDecl.map((e: any) => OneofDescriptorProto.fromJSON(e))
         : [],
       options: isSet(object.options) ? MessageOptions.fromJSON(object.options) : undefined,
       reservedRange: globalThis.Array.isArray(object?.reservedRange)
-        ? object.reservedRange.map((e: any) => DescriptorProto_ReservedRange.fromJSON(e))
+        ? object.reservedRange.map((e: any) => DescriptorProtoReservedRange.fromJSON(e))
         : [],
       reservedName: globalThis.Array.isArray(object?.reservedName)
         ? object.reservedName.map((e: any) => globalThis.String(e))
@@ -1637,7 +1637,7 @@ export const DescriptorProto = {
       obj.enumType = message.enumType.map((e) => EnumDescriptorProto.toJSON(e));
     }
     if (message.extensionRange?.length) {
-      obj.extensionRange = message.extensionRange.map((e) => DescriptorProto_ExtensionRange.toJSON(e));
+      obj.extensionRange = message.extensionRange.map((e) => DescriptorProtoExtensionRange.toJSON(e));
     }
     if (message.oneofDecl?.length) {
       obj.oneofDecl = message.oneofDecl.map((e) => OneofDescriptorProto.toJSON(e));
@@ -1646,7 +1646,7 @@ export const DescriptorProto = {
       obj.options = MessageOptions.toJSON(message.options);
     }
     if (message.reservedRange?.length) {
-      obj.reservedRange = message.reservedRange.map((e) => DescriptorProto_ReservedRange.toJSON(e));
+      obj.reservedRange = message.reservedRange.map((e) => DescriptorProtoReservedRange.toJSON(e));
     }
     if (message.reservedName?.length) {
       obj.reservedName = message.reservedName;
@@ -1664,23 +1664,23 @@ export const DescriptorProto = {
     message.extension = object.extension?.map((e) => FieldDescriptorProto.fromPartial(e)) || [];
     message.nestedType = object.nestedType?.map((e) => DescriptorProto.fromPartial(e)) || [];
     message.enumType = object.enumType?.map((e) => EnumDescriptorProto.fromPartial(e)) || [];
-    message.extensionRange = object.extensionRange?.map((e) => DescriptorProto_ExtensionRange.fromPartial(e)) || [];
+    message.extensionRange = object.extensionRange?.map((e) => DescriptorProtoExtensionRange.fromPartial(e)) || [];
     message.oneofDecl = object.oneofDecl?.map((e) => OneofDescriptorProto.fromPartial(e)) || [];
     message.options = (object.options !== undefined && object.options !== null)
       ? MessageOptions.fromPartial(object.options)
       : undefined;
-    message.reservedRange = object.reservedRange?.map((e) => DescriptorProto_ReservedRange.fromPartial(e)) || [];
+    message.reservedRange = object.reservedRange?.map((e) => DescriptorProtoReservedRange.fromPartial(e)) || [];
     message.reservedName = object.reservedName?.map((e) => e) || [];
     return message;
   },
 };
 
-function createBaseDescriptorProto_ExtensionRange(): DescriptorProto_ExtensionRange {
+function createBaseDescriptorProtoExtensionRange(): DescriptorProtoExtensionRange {
   return { start: 0, end: 0, options: undefined };
 }
 
-export const DescriptorProto_ExtensionRange = {
-  encode(message: DescriptorProto_ExtensionRange, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const DescriptorProtoExtensionRange = {
+  encode(message: DescriptorProtoExtensionRange, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.start !== 0) {
       writer.uint32(8).int32(message.start);
     }
@@ -1693,10 +1693,10 @@ export const DescriptorProto_ExtensionRange = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): DescriptorProto_ExtensionRange {
+  decode(input: _m0.Reader | Uint8Array, length?: number): DescriptorProtoExtensionRange {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseDescriptorProto_ExtensionRange() as any;
+    const message = createBaseDescriptorProtoExtensionRange() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1730,7 +1730,7 @@ export const DescriptorProto_ExtensionRange = {
     return message;
   },
 
-  fromJSON(object: any): DescriptorProto_ExtensionRange {
+  fromJSON(object: any): DescriptorProtoExtensionRange {
     return {
       start: isSet(object.start) ? globalThis.Number(object.start) : 0,
       end: isSet(object.end) ? globalThis.Number(object.end) : 0,
@@ -1738,7 +1738,7 @@ export const DescriptorProto_ExtensionRange = {
     };
   },
 
-  toJSON(message: DescriptorProto_ExtensionRange): unknown {
+  toJSON(message: DescriptorProtoExtensionRange): unknown {
     const obj: any = {};
     if (message.start !== 0) {
       obj.start = Math.round(message.start);
@@ -1752,13 +1752,13 @@ export const DescriptorProto_ExtensionRange = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<DescriptorProto_ExtensionRange>, I>>(base?: I): DescriptorProto_ExtensionRange {
-    return DescriptorProto_ExtensionRange.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<DescriptorProtoExtensionRange>, I>>(base?: I): DescriptorProtoExtensionRange {
+    return DescriptorProtoExtensionRange.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<DescriptorProto_ExtensionRange>, I>>(
+  fromPartial<I extends Exact<DeepPartial<DescriptorProtoExtensionRange>, I>>(
     object: I,
-  ): DescriptorProto_ExtensionRange {
-    const message = createBaseDescriptorProto_ExtensionRange() as any;
+  ): DescriptorProtoExtensionRange {
+    const message = createBaseDescriptorProtoExtensionRange() as any;
     message.start = object.start ?? 0;
     message.end = object.end ?? 0;
     message.options = (object.options !== undefined && object.options !== null)
@@ -1768,12 +1768,12 @@ export const DescriptorProto_ExtensionRange = {
   },
 };
 
-function createBaseDescriptorProto_ReservedRange(): DescriptorProto_ReservedRange {
+function createBaseDescriptorProtoReservedRange(): DescriptorProtoReservedRange {
   return { start: 0, end: 0 };
 }
 
-export const DescriptorProto_ReservedRange = {
-  encode(message: DescriptorProto_ReservedRange, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const DescriptorProtoReservedRange = {
+  encode(message: DescriptorProtoReservedRange, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.start !== 0) {
       writer.uint32(8).int32(message.start);
     }
@@ -1783,10 +1783,10 @@ export const DescriptorProto_ReservedRange = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): DescriptorProto_ReservedRange {
+  decode(input: _m0.Reader | Uint8Array, length?: number): DescriptorProtoReservedRange {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseDescriptorProto_ReservedRange() as any;
+    const message = createBaseDescriptorProtoReservedRange() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1813,14 +1813,14 @@ export const DescriptorProto_ReservedRange = {
     return message;
   },
 
-  fromJSON(object: any): DescriptorProto_ReservedRange {
+  fromJSON(object: any): DescriptorProtoReservedRange {
     return {
       start: isSet(object.start) ? globalThis.Number(object.start) : 0,
       end: isSet(object.end) ? globalThis.Number(object.end) : 0,
     };
   },
 
-  toJSON(message: DescriptorProto_ReservedRange): unknown {
+  toJSON(message: DescriptorProtoReservedRange): unknown {
     const obj: any = {};
     if (message.start !== 0) {
       obj.start = Math.round(message.start);
@@ -1831,13 +1831,11 @@ export const DescriptorProto_ReservedRange = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<DescriptorProto_ReservedRange>, I>>(base?: I): DescriptorProto_ReservedRange {
-    return DescriptorProto_ReservedRange.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<DescriptorProtoReservedRange>, I>>(base?: I): DescriptorProtoReservedRange {
+    return DescriptorProtoReservedRange.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<DescriptorProto_ReservedRange>, I>>(
-    object: I,
-  ): DescriptorProto_ReservedRange {
-    const message = createBaseDescriptorProto_ReservedRange() as any;
+  fromPartial<I extends Exact<DeepPartial<DescriptorProtoReservedRange>, I>>(object: I): DescriptorProtoReservedRange {
+    const message = createBaseDescriptorProtoReservedRange() as any;
     message.start = object.start ?? 0;
     message.end = object.end ?? 0;
     return message;
@@ -2056,8 +2054,8 @@ export const FieldDescriptorProto = {
     return {
       name: isSet(object.name) ? globalThis.String(object.name) : "",
       number: isSet(object.number) ? globalThis.Number(object.number) : 0,
-      label: isSet(object.label) ? fieldDescriptorProto_LabelFromJSON(object.label) : 1,
-      type: isSet(object.type) ? fieldDescriptorProto_TypeFromJSON(object.type) : 1,
+      label: isSet(object.label) ? fieldDescriptorProtoLabelFromJSON(object.label) : 1,
+      type: isSet(object.type) ? fieldDescriptorProtoTypeFromJSON(object.type) : 1,
       typeName: isSet(object.typeName) ? globalThis.String(object.typeName) : "",
       extendee: isSet(object.extendee) ? globalThis.String(object.extendee) : "",
       defaultValue: isSet(object.defaultValue) ? globalThis.String(object.defaultValue) : "",
@@ -2077,10 +2075,10 @@ export const FieldDescriptorProto = {
       obj.number = Math.round(message.number);
     }
     if (message.label !== 1) {
-      obj.label = fieldDescriptorProto_LabelToJSON(message.label);
+      obj.label = fieldDescriptorProtoLabelToJSON(message.label);
     }
     if (message.type !== 1) {
-      obj.type = fieldDescriptorProto_TypeToJSON(message.type);
+      obj.type = fieldDescriptorProtoTypeToJSON(message.type);
     }
     if (message.typeName !== "") {
       obj.typeName = message.typeName;
@@ -2220,7 +2218,7 @@ export const EnumDescriptorProto = {
       EnumOptions.encode(message.options, writer.uint32(26).fork()).ldelim();
     }
     for (const v of message.reservedRange) {
-      EnumDescriptorProto_EnumReservedRange.encode(v!, writer.uint32(34).fork()).ldelim();
+      EnumDescriptorProtoEnumReservedRange.encode(v!, writer.uint32(34).fork()).ldelim();
     }
     for (const v of message.reservedName) {
       writer.uint32(42).string(v!);
@@ -2261,7 +2259,7 @@ export const EnumDescriptorProto = {
             break;
           }
 
-          message.reservedRange.push(EnumDescriptorProto_EnumReservedRange.decode(reader, reader.uint32()));
+          message.reservedRange.push(EnumDescriptorProtoEnumReservedRange.decode(reader, reader.uint32()));
           continue;
         case 5:
           if (tag !== 42) {
@@ -2287,7 +2285,7 @@ export const EnumDescriptorProto = {
         : [],
       options: isSet(object.options) ? EnumOptions.fromJSON(object.options) : undefined,
       reservedRange: globalThis.Array.isArray(object?.reservedRange)
-        ? object.reservedRange.map((e: any) => EnumDescriptorProto_EnumReservedRange.fromJSON(e))
+        ? object.reservedRange.map((e: any) => EnumDescriptorProtoEnumReservedRange.fromJSON(e))
         : [],
       reservedName: globalThis.Array.isArray(object?.reservedName)
         ? object.reservedName.map((e: any) => globalThis.String(e))
@@ -2307,7 +2305,7 @@ export const EnumDescriptorProto = {
       obj.options = EnumOptions.toJSON(message.options);
     }
     if (message.reservedRange?.length) {
-      obj.reservedRange = message.reservedRange.map((e) => EnumDescriptorProto_EnumReservedRange.toJSON(e));
+      obj.reservedRange = message.reservedRange.map((e) => EnumDescriptorProtoEnumReservedRange.toJSON(e));
     }
     if (message.reservedName?.length) {
       obj.reservedName = message.reservedName;
@@ -2325,19 +2323,18 @@ export const EnumDescriptorProto = {
     message.options = (object.options !== undefined && object.options !== null)
       ? EnumOptions.fromPartial(object.options)
       : undefined;
-    message.reservedRange = object.reservedRange?.map((e) => EnumDescriptorProto_EnumReservedRange.fromPartial(e)) ||
-      [];
+    message.reservedRange = object.reservedRange?.map((e) => EnumDescriptorProtoEnumReservedRange.fromPartial(e)) || [];
     message.reservedName = object.reservedName?.map((e) => e) || [];
     return message;
   },
 };
 
-function createBaseEnumDescriptorProto_EnumReservedRange(): EnumDescriptorProto_EnumReservedRange {
+function createBaseEnumDescriptorProtoEnumReservedRange(): EnumDescriptorProtoEnumReservedRange {
   return { start: 0, end: 0 };
 }
 
-export const EnumDescriptorProto_EnumReservedRange = {
-  encode(message: EnumDescriptorProto_EnumReservedRange, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const EnumDescriptorProtoEnumReservedRange = {
+  encode(message: EnumDescriptorProtoEnumReservedRange, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.start !== 0) {
       writer.uint32(8).int32(message.start);
     }
@@ -2347,10 +2344,10 @@ export const EnumDescriptorProto_EnumReservedRange = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): EnumDescriptorProto_EnumReservedRange {
+  decode(input: _m0.Reader | Uint8Array, length?: number): EnumDescriptorProtoEnumReservedRange {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseEnumDescriptorProto_EnumReservedRange() as any;
+    const message = createBaseEnumDescriptorProtoEnumReservedRange() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -2377,14 +2374,14 @@ export const EnumDescriptorProto_EnumReservedRange = {
     return message;
   },
 
-  fromJSON(object: any): EnumDescriptorProto_EnumReservedRange {
+  fromJSON(object: any): EnumDescriptorProtoEnumReservedRange {
     return {
       start: isSet(object.start) ? globalThis.Number(object.start) : 0,
       end: isSet(object.end) ? globalThis.Number(object.end) : 0,
     };
   },
 
-  toJSON(message: EnumDescriptorProto_EnumReservedRange): unknown {
+  toJSON(message: EnumDescriptorProtoEnumReservedRange): unknown {
     const obj: any = {};
     if (message.start !== 0) {
       obj.start = Math.round(message.start);
@@ -2395,15 +2392,15 @@ export const EnumDescriptorProto_EnumReservedRange = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<EnumDescriptorProto_EnumReservedRange>, I>>(
+  create<I extends Exact<DeepPartial<EnumDescriptorProtoEnumReservedRange>, I>>(
     base?: I,
-  ): EnumDescriptorProto_EnumReservedRange {
-    return EnumDescriptorProto_EnumReservedRange.fromPartial(base ?? ({} as any));
+  ): EnumDescriptorProtoEnumReservedRange {
+    return EnumDescriptorProtoEnumReservedRange.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<EnumDescriptorProto_EnumReservedRange>, I>>(
+  fromPartial<I extends Exact<DeepPartial<EnumDescriptorProtoEnumReservedRange>, I>>(
     object: I,
-  ): EnumDescriptorProto_EnumReservedRange {
-    const message = createBaseEnumDescriptorProto_EnumReservedRange() as any;
+  ): EnumDescriptorProtoEnumReservedRange {
+    const message = createBaseEnumDescriptorProtoEnumReservedRange() as any;
     message.start = object.start ?? 0;
     message.end = object.end ?? 0;
     return message;
@@ -3003,7 +3000,7 @@ export const FileOptions = {
         ? globalThis.Boolean(object.javaGenerateEqualsAndHash)
         : false,
       javaStringCheckUtf8: isSet(object.javaStringCheckUtf8) ? globalThis.Boolean(object.javaStringCheckUtf8) : false,
-      optimizeFor: isSet(object.optimizeFor) ? fileOptions_OptimizeModeFromJSON(object.optimizeFor) : 1,
+      optimizeFor: isSet(object.optimizeFor) ? fileOptionsOptimizeModeFromJSON(object.optimizeFor) : 1,
       goPackage: isSet(object.goPackage) ? globalThis.String(object.goPackage) : "",
       ccGenericServices: isSet(object.ccGenericServices) ? globalThis.Boolean(object.ccGenericServices) : false,
       javaGenericServices: isSet(object.javaGenericServices) ? globalThis.Boolean(object.javaGenericServices) : false,
@@ -3042,7 +3039,7 @@ export const FileOptions = {
       obj.javaStringCheckUtf8 = message.javaStringCheckUtf8;
     }
     if (message.optimizeFor !== 1) {
-      obj.optimizeFor = fileOptions_OptimizeModeToJSON(message.optimizeFor);
+      obj.optimizeFor = fileOptionsOptimizeModeToJSON(message.optimizeFor);
     }
     if (message.goPackage !== "") {
       obj.goPackage = message.goPackage;
@@ -3369,9 +3366,9 @@ export const FieldOptions = {
 
   fromJSON(object: any): FieldOptions {
     return {
-      ctype: isSet(object.ctype) ? fieldOptions_CTypeFromJSON(object.ctype) : 0,
+      ctype: isSet(object.ctype) ? fieldOptionsCTypeFromJSON(object.ctype) : 0,
       packed: isSet(object.packed) ? globalThis.Boolean(object.packed) : false,
-      jstype: isSet(object.jstype) ? fieldOptions_JSTypeFromJSON(object.jstype) : 0,
+      jstype: isSet(object.jstype) ? fieldOptionsJSTypeFromJSON(object.jstype) : 0,
       lazy: isSet(object.lazy) ? globalThis.Boolean(object.lazy) : false,
       unverifiedLazy: isSet(object.unverifiedLazy) ? globalThis.Boolean(object.unverifiedLazy) : false,
       deprecated: isSet(object.deprecated) ? globalThis.Boolean(object.deprecated) : false,
@@ -3385,13 +3382,13 @@ export const FieldOptions = {
   toJSON(message: FieldOptions): unknown {
     const obj: any = {};
     if (message.ctype !== 0) {
-      obj.ctype = fieldOptions_CTypeToJSON(message.ctype);
+      obj.ctype = fieldOptionsCTypeToJSON(message.ctype);
     }
     if (message.packed === true) {
       obj.packed = message.packed;
     }
     if (message.jstype !== 0) {
-      obj.jstype = fieldOptions_JSTypeToJSON(message.jstype);
+      obj.jstype = fieldOptionsJSTypeToJSON(message.jstype);
     }
     if (message.lazy === true) {
       obj.lazy = message.lazy;
@@ -3791,7 +3788,7 @@ export const MethodOptions = {
     return {
       deprecated: isSet(object.deprecated) ? globalThis.Boolean(object.deprecated) : false,
       idempotencyLevel: isSet(object.idempotencyLevel)
-        ? methodOptions_IdempotencyLevelFromJSON(object.idempotencyLevel)
+        ? methodOptionsIdempotencyLevelFromJSON(object.idempotencyLevel)
         : 0,
       uninterpretedOption: globalThis.Array.isArray(object?.uninterpretedOption)
         ? object.uninterpretedOption.map((e: any) => UninterpretedOption.fromJSON(e))
@@ -3805,7 +3802,7 @@ export const MethodOptions = {
       obj.deprecated = message.deprecated;
     }
     if (message.idempotencyLevel !== 0) {
-      obj.idempotencyLevel = methodOptions_IdempotencyLevelToJSON(message.idempotencyLevel);
+      obj.idempotencyLevel = methodOptionsIdempotencyLevelToJSON(message.idempotencyLevel);
     }
     if (message.uninterpretedOption?.length) {
       obj.uninterpretedOption = message.uninterpretedOption.map((e) => UninterpretedOption.toJSON(e));
@@ -3840,7 +3837,7 @@ function createBaseUninterpretedOption(): UninterpretedOption {
 export const UninterpretedOption = {
   encode(message: UninterpretedOption, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     for (const v of message.name) {
-      UninterpretedOption_NamePart.encode(v!, writer.uint32(18).fork()).ldelim();
+      UninterpretedOptionNamePart.encode(v!, writer.uint32(18).fork()).ldelim();
     }
     if (message.identifierValue !== "") {
       writer.uint32(26).string(message.identifierValue);
@@ -3875,7 +3872,7 @@ export const UninterpretedOption = {
             break;
           }
 
-          message.name.push(UninterpretedOption_NamePart.decode(reader, reader.uint32()));
+          message.name.push(UninterpretedOptionNamePart.decode(reader, reader.uint32()));
           continue;
         case 3:
           if (tag !== 26) {
@@ -3931,7 +3928,7 @@ export const UninterpretedOption = {
   fromJSON(object: any): UninterpretedOption {
     return {
       name: globalThis.Array.isArray(object?.name)
-        ? object.name.map((e: any) => UninterpretedOption_NamePart.fromJSON(e))
+        ? object.name.map((e: any) => UninterpretedOptionNamePart.fromJSON(e))
         : [],
       identifierValue: isSet(object.identifierValue) ? globalThis.String(object.identifierValue) : "",
       positiveIntValue: isSet(object.positiveIntValue) ? globalThis.String(object.positiveIntValue) : "0",
@@ -3945,7 +3942,7 @@ export const UninterpretedOption = {
   toJSON(message: UninterpretedOption): unknown {
     const obj: any = {};
     if (message.name?.length) {
-      obj.name = message.name.map((e) => UninterpretedOption_NamePart.toJSON(e));
+      obj.name = message.name.map((e) => UninterpretedOptionNamePart.toJSON(e));
     }
     if (message.identifierValue !== "") {
       obj.identifierValue = message.identifierValue;
@@ -3973,7 +3970,7 @@ export const UninterpretedOption = {
   },
   fromPartial<I extends Exact<DeepPartial<UninterpretedOption>, I>>(object: I): UninterpretedOption {
     const message = createBaseUninterpretedOption() as any;
-    message.name = object.name?.map((e) => UninterpretedOption_NamePart.fromPartial(e)) || [];
+    message.name = object.name?.map((e) => UninterpretedOptionNamePart.fromPartial(e)) || [];
     message.identifierValue = object.identifierValue ?? "";
     message.positiveIntValue = object.positiveIntValue ?? "0";
     message.negativeIntValue = object.negativeIntValue ?? "0";
@@ -3984,12 +3981,12 @@ export const UninterpretedOption = {
   },
 };
 
-function createBaseUninterpretedOption_NamePart(): UninterpretedOption_NamePart {
+function createBaseUninterpretedOptionNamePart(): UninterpretedOptionNamePart {
   return { namePart: "", isExtension: false };
 }
 
-export const UninterpretedOption_NamePart = {
-  encode(message: UninterpretedOption_NamePart, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const UninterpretedOptionNamePart = {
+  encode(message: UninterpretedOptionNamePart, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.namePart !== "") {
       writer.uint32(10).string(message.namePart);
     }
@@ -3999,10 +3996,10 @@ export const UninterpretedOption_NamePart = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): UninterpretedOption_NamePart {
+  decode(input: _m0.Reader | Uint8Array, length?: number): UninterpretedOptionNamePart {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseUninterpretedOption_NamePart() as any;
+    const message = createBaseUninterpretedOptionNamePart() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -4029,14 +4026,14 @@ export const UninterpretedOption_NamePart = {
     return message;
   },
 
-  fromJSON(object: any): UninterpretedOption_NamePart {
+  fromJSON(object: any): UninterpretedOptionNamePart {
     return {
       namePart: isSet(object.namePart) ? globalThis.String(object.namePart) : "",
       isExtension: isSet(object.isExtension) ? globalThis.Boolean(object.isExtension) : false,
     };
   },
 
-  toJSON(message: UninterpretedOption_NamePart): unknown {
+  toJSON(message: UninterpretedOptionNamePart): unknown {
     const obj: any = {};
     if (message.namePart !== "") {
       obj.namePart = message.namePart;
@@ -4047,11 +4044,11 @@ export const UninterpretedOption_NamePart = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<UninterpretedOption_NamePart>, I>>(base?: I): UninterpretedOption_NamePart {
-    return UninterpretedOption_NamePart.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<UninterpretedOptionNamePart>, I>>(base?: I): UninterpretedOptionNamePart {
+    return UninterpretedOptionNamePart.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<UninterpretedOption_NamePart>, I>>(object: I): UninterpretedOption_NamePart {
-    const message = createBaseUninterpretedOption_NamePart() as any;
+  fromPartial<I extends Exact<DeepPartial<UninterpretedOptionNamePart>, I>>(object: I): UninterpretedOptionNamePart {
+    const message = createBaseUninterpretedOptionNamePart() as any;
     message.namePart = object.namePart ?? "";
     message.isExtension = object.isExtension ?? false;
     return message;
@@ -4065,7 +4062,7 @@ function createBaseSourceCodeInfo(): SourceCodeInfo {
 export const SourceCodeInfo = {
   encode(message: SourceCodeInfo, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     for (const v of message.location) {
-      SourceCodeInfo_Location.encode(v!, writer.uint32(10).fork()).ldelim();
+      SourceCodeInfoLocation.encode(v!, writer.uint32(10).fork()).ldelim();
     }
     return writer;
   },
@@ -4082,7 +4079,7 @@ export const SourceCodeInfo = {
             break;
           }
 
-          message.location.push(SourceCodeInfo_Location.decode(reader, reader.uint32()));
+          message.location.push(SourceCodeInfoLocation.decode(reader, reader.uint32()));
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -4096,7 +4093,7 @@ export const SourceCodeInfo = {
   fromJSON(object: any): SourceCodeInfo {
     return {
       location: globalThis.Array.isArray(object?.location)
-        ? object.location.map((e: any) => SourceCodeInfo_Location.fromJSON(e))
+        ? object.location.map((e: any) => SourceCodeInfoLocation.fromJSON(e))
         : [],
     };
   },
@@ -4104,7 +4101,7 @@ export const SourceCodeInfo = {
   toJSON(message: SourceCodeInfo): unknown {
     const obj: any = {};
     if (message.location?.length) {
-      obj.location = message.location.map((e) => SourceCodeInfo_Location.toJSON(e));
+      obj.location = message.location.map((e) => SourceCodeInfoLocation.toJSON(e));
     }
     return obj;
   },
@@ -4114,17 +4111,17 @@ export const SourceCodeInfo = {
   },
   fromPartial<I extends Exact<DeepPartial<SourceCodeInfo>, I>>(object: I): SourceCodeInfo {
     const message = createBaseSourceCodeInfo() as any;
-    message.location = object.location?.map((e) => SourceCodeInfo_Location.fromPartial(e)) || [];
+    message.location = object.location?.map((e) => SourceCodeInfoLocation.fromPartial(e)) || [];
     return message;
   },
 };
 
-function createBaseSourceCodeInfo_Location(): SourceCodeInfo_Location {
+function createBaseSourceCodeInfoLocation(): SourceCodeInfoLocation {
   return { path: [], span: [], leadingComments: "", trailingComments: "", leadingDetachedComments: [] };
 }
 
-export const SourceCodeInfo_Location = {
-  encode(message: SourceCodeInfo_Location, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const SourceCodeInfoLocation = {
+  encode(message: SourceCodeInfoLocation, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     writer.uint32(10).fork();
     for (const v of message.path) {
       writer.int32(v);
@@ -4147,10 +4144,10 @@ export const SourceCodeInfo_Location = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): SourceCodeInfo_Location {
+  decode(input: _m0.Reader | Uint8Array, length?: number): SourceCodeInfoLocation {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseSourceCodeInfo_Location() as any;
+    const message = createBaseSourceCodeInfoLocation() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -4218,7 +4215,7 @@ export const SourceCodeInfo_Location = {
     return message;
   },
 
-  fromJSON(object: any): SourceCodeInfo_Location {
+  fromJSON(object: any): SourceCodeInfoLocation {
     return {
       path: globalThis.Array.isArray(object?.path) ? object.path.map((e: any) => globalThis.Number(e)) : [],
       span: globalThis.Array.isArray(object?.span) ? object.span.map((e: any) => globalThis.Number(e)) : [],
@@ -4230,7 +4227,7 @@ export const SourceCodeInfo_Location = {
     };
   },
 
-  toJSON(message: SourceCodeInfo_Location): unknown {
+  toJSON(message: SourceCodeInfoLocation): unknown {
     const obj: any = {};
     if (message.path?.length) {
       obj.path = message.path.map((e) => Math.round(e));
@@ -4250,11 +4247,11 @@ export const SourceCodeInfo_Location = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<SourceCodeInfo_Location>, I>>(base?: I): SourceCodeInfo_Location {
-    return SourceCodeInfo_Location.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<SourceCodeInfoLocation>, I>>(base?: I): SourceCodeInfoLocation {
+    return SourceCodeInfoLocation.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<SourceCodeInfo_Location>, I>>(object: I): SourceCodeInfo_Location {
-    const message = createBaseSourceCodeInfo_Location() as any;
+  fromPartial<I extends Exact<DeepPartial<SourceCodeInfoLocation>, I>>(object: I): SourceCodeInfoLocation {
+    const message = createBaseSourceCodeInfoLocation() as any;
     message.path = object.path?.map((e) => e) || [];
     message.span = object.span?.map((e) => e) || [];
     message.leadingComments = object.leadingComments ?? "";
@@ -4271,7 +4268,7 @@ function createBaseGeneratedCodeInfo(): GeneratedCodeInfo {
 export const GeneratedCodeInfo = {
   encode(message: GeneratedCodeInfo, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     for (const v of message.annotation) {
-      GeneratedCodeInfo_Annotation.encode(v!, writer.uint32(10).fork()).ldelim();
+      GeneratedCodeInfoAnnotation.encode(v!, writer.uint32(10).fork()).ldelim();
     }
     return writer;
   },
@@ -4288,7 +4285,7 @@ export const GeneratedCodeInfo = {
             break;
           }
 
-          message.annotation.push(GeneratedCodeInfo_Annotation.decode(reader, reader.uint32()));
+          message.annotation.push(GeneratedCodeInfoAnnotation.decode(reader, reader.uint32()));
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -4302,7 +4299,7 @@ export const GeneratedCodeInfo = {
   fromJSON(object: any): GeneratedCodeInfo {
     return {
       annotation: globalThis.Array.isArray(object?.annotation)
-        ? object.annotation.map((e: any) => GeneratedCodeInfo_Annotation.fromJSON(e))
+        ? object.annotation.map((e: any) => GeneratedCodeInfoAnnotation.fromJSON(e))
         : [],
     };
   },
@@ -4310,7 +4307,7 @@ export const GeneratedCodeInfo = {
   toJSON(message: GeneratedCodeInfo): unknown {
     const obj: any = {};
     if (message.annotation?.length) {
-      obj.annotation = message.annotation.map((e) => GeneratedCodeInfo_Annotation.toJSON(e));
+      obj.annotation = message.annotation.map((e) => GeneratedCodeInfoAnnotation.toJSON(e));
     }
     return obj;
   },
@@ -4320,17 +4317,17 @@ export const GeneratedCodeInfo = {
   },
   fromPartial<I extends Exact<DeepPartial<GeneratedCodeInfo>, I>>(object: I): GeneratedCodeInfo {
     const message = createBaseGeneratedCodeInfo() as any;
-    message.annotation = object.annotation?.map((e) => GeneratedCodeInfo_Annotation.fromPartial(e)) || [];
+    message.annotation = object.annotation?.map((e) => GeneratedCodeInfoAnnotation.fromPartial(e)) || [];
     return message;
   },
 };
 
-function createBaseGeneratedCodeInfo_Annotation(): GeneratedCodeInfo_Annotation {
+function createBaseGeneratedCodeInfoAnnotation(): GeneratedCodeInfoAnnotation {
   return { path: [], sourceFile: "", begin: 0, end: 0 };
 }
 
-export const GeneratedCodeInfo_Annotation = {
-  encode(message: GeneratedCodeInfo_Annotation, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const GeneratedCodeInfoAnnotation = {
+  encode(message: GeneratedCodeInfoAnnotation, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     writer.uint32(10).fork();
     for (const v of message.path) {
       writer.int32(v);
@@ -4348,10 +4345,10 @@ export const GeneratedCodeInfo_Annotation = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): GeneratedCodeInfo_Annotation {
+  decode(input: _m0.Reader | Uint8Array, length?: number): GeneratedCodeInfoAnnotation {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGeneratedCodeInfo_Annotation() as any;
+    const message = createBaseGeneratedCodeInfoAnnotation() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -4402,7 +4399,7 @@ export const GeneratedCodeInfo_Annotation = {
     return message;
   },
 
-  fromJSON(object: any): GeneratedCodeInfo_Annotation {
+  fromJSON(object: any): GeneratedCodeInfoAnnotation {
     return {
       path: globalThis.Array.isArray(object?.path) ? object.path.map((e: any) => globalThis.Number(e)) : [],
       sourceFile: isSet(object.sourceFile) ? globalThis.String(object.sourceFile) : "",
@@ -4411,7 +4408,7 @@ export const GeneratedCodeInfo_Annotation = {
     };
   },
 
-  toJSON(message: GeneratedCodeInfo_Annotation): unknown {
+  toJSON(message: GeneratedCodeInfoAnnotation): unknown {
     const obj: any = {};
     if (message.path?.length) {
       obj.path = message.path.map((e) => Math.round(e));
@@ -4428,11 +4425,11 @@ export const GeneratedCodeInfo_Annotation = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<GeneratedCodeInfo_Annotation>, I>>(base?: I): GeneratedCodeInfo_Annotation {
-    return GeneratedCodeInfo_Annotation.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<GeneratedCodeInfoAnnotation>, I>>(base?: I): GeneratedCodeInfoAnnotation {
+    return GeneratedCodeInfoAnnotation.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<GeneratedCodeInfo_Annotation>, I>>(object: I): GeneratedCodeInfo_Annotation {
-    const message = createBaseGeneratedCodeInfo_Annotation() as any;
+  fromPartial<I extends Exact<DeepPartial<GeneratedCodeInfoAnnotation>, I>>(object: I): GeneratedCodeInfoAnnotation {
+    const message = createBaseGeneratedCodeInfoAnnotation() as any;
     message.path = object.path?.map((e) => e) || [];
     message.sourceFile = object.sourceFile ?? "";
     message.begin = object.begin ?? 0;
