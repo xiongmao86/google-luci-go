@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f6db8f_25d0af09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-10T14:24:48Z",
+      "side": 1,
+      "message": "what if a backend lite does have a config_json though? \n\nI think that a comment here: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/project_config.proto;l\u003d186\n\nletting people know that config_json will be validated if it is a full backend, but to use at their own risk for lite backends since it will not be validated.",
+      "revId": "0977ed49e1bb930cd5470ff0af17d0de93a0e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
