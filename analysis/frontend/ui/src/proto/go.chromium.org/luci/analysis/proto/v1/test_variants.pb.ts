@@ -62,7 +62,7 @@ export interface QueryTestVariantFailureRateResponse {
    * Otherwise, X is on a Tuesday to Friday (in UTC), the period
    * will cover the last 24 hours.
    */
-  readonly intervals: readonly QueryTestVariantFailureRateResponse_Interval[];
+  readonly intervals: readonly QueryTestVariantFailureRateResponseInterval[];
   /**
    * The test variant failure rate analysis requested.
    * Test variants are returned in the order they were requested.
@@ -74,7 +74,7 @@ export interface QueryTestVariantFailureRateResponse {
  * Interval defines the time buckets used for time interval
  * data.
  */
-export interface QueryTestVariantFailureRateResponse_Interval {
+export interface QueryTestVariantFailureRateResponseInterval {
   /**
    * The interval being defined. age=1 is the most recent
    * interval, age=2 is the interval immediately before that,
@@ -117,7 +117,7 @@ export interface TestVariantFailureRateAnalysis {
    * - Verdicts are filtered to at most one per unique CL under test,
    *   with verdicts for multi-CL tryjob runs excluded.
    */
-  readonly intervalStats: readonly TestVariantFailureRateAnalysis_IntervalStats[];
+  readonly intervalStats: readonly TestVariantFailureRateAnalysisIntervalStats[];
   /**
    * Examples of verdicts which had both expected and unexpected runs.
    *
@@ -127,7 +127,7 @@ export interface TestVariantFailureRateAnalysis {
    * since 5 weekdays ago (this corresponds to the exact same time range
    * as for which interval data is provided).
    */
-  readonly runFlakyVerdictExamples: readonly TestVariantFailureRateAnalysis_VerdictExample[];
+  readonly runFlakyVerdictExamples: readonly TestVariantFailureRateAnalysisVerdictExample[];
   /**
    * The most recent verdicts for the test variant.
    *
@@ -143,10 +143,10 @@ export interface TestVariantFailureRateAnalysis {
    * since 5 weekdays ago (this corresponds to the exact same time range
    * as for which interval data is provided).
    */
-  readonly recentVerdicts: readonly TestVariantFailureRateAnalysis_RecentVerdict[];
+  readonly recentVerdicts: readonly TestVariantFailureRateAnalysisRecentVerdict[];
 }
 
-export interface TestVariantFailureRateAnalysis_IntervalStats {
+export interface TestVariantFailureRateAnalysisIntervalStats {
   /**
    * The age of the interval. 1 is the most recent interval,
    * 2 is the interval immediately before that, and so on.
@@ -180,7 +180,7 @@ export interface TestVariantFailureRateAnalysis_IntervalStats {
 }
 
 /** VerdictExample describes a verdict that is part of a statistic. */
-export interface TestVariantFailureRateAnalysis_VerdictExample {
+export interface TestVariantFailureRateAnalysisVerdictExample {
   /**
    * The partition time of the verdict. This the time associated with the
    * test result for test history purposes, usually the build or presubmit
@@ -195,7 +195,7 @@ export interface TestVariantFailureRateAnalysis_VerdictExample {
   readonly changelists: readonly Changelist[];
 }
 
-export interface TestVariantFailureRateAnalysis_RecentVerdict {
+export interface TestVariantFailureRateAnalysisRecentVerdict {
   /**
    * The partition time of the verdict. This the time associated with the
    * test result for test history purposes, usually the build or presubmit
@@ -226,11 +226,11 @@ export interface QueryTestVariantStabilityRequest {
   /** The LUCI Project for which test variants should be looked up. */
   readonly project: string;
   /** The test variant positions to query. */
-  readonly testVariants: readonly QueryTestVariantStabilityRequest_TestVariantPosition[];
+  readonly testVariants: readonly QueryTestVariantStabilityRequestTestVariantPosition[];
 }
 
 /** Represents a test variant at a particular source position. */
-export interface QueryTestVariantStabilityRequest_TestVariantPosition {
+export interface QueryTestVariantStabilityRequestTestVariantPosition {
   /** The unique identifier of the test in a LUCI project. */
   readonly testId: string;
   /**
@@ -286,10 +286,10 @@ export interface QueryTestVariantStabilityResponse {
 export interface TestStabilityCriteria {
   /** The failure rate criteria to apply. Mandatory. */
   readonly failureRate:
-    | TestStabilityCriteria_FailureRateCriteria
+    | TestStabilityCriteriaFailureRateCriteria
     | undefined;
   /** The flake rate criteria to apply. Mandatory. */
-  readonly flakeRate: TestStabilityCriteria_FlakeRateCriteria | undefined;
+  readonly flakeRate: TestStabilityCriteriaFlakeRateCriteria | undefined;
 }
 
 /**
@@ -306,7 +306,7 @@ export interface TestStabilityCriteria {
  *
  * See go/luci-exoneration-v2 for more detail.
  */
-export interface TestStabilityCriteria_FailureRateCriteria {
+export interface TestStabilityCriteriaFailureRateCriteria {
   /**
    * The number of unexpected test runs that must be
    * found in a sliding window of size 10 containing the
@@ -376,7 +376,7 @@ export interface TestStabilityCriteria_FailureRateCriteria {
  * include any verdict in the last 14 days. This is to improve
  * detection performance on tests with a low volume of results.
  */
-export interface TestStabilityCriteria_FlakeRateCriteria {
+export interface TestStabilityCriteriaFlakeRateCriteria {
   /**
    * The minimum number of source verdicts desired
    * for the analysis window.
@@ -445,16 +445,16 @@ export interface TestVariantStabilityAnalysis {
    * criteria, if this criteria was considered.
    */
   readonly failureRate:
-    | TestVariantStabilityAnalysis_FailureRate
+    | TestVariantStabilityAnalysisFailureRate
     | undefined;
   /**
    * Information related to the application of flake rate
    * criteria, if this criteria was considered.
    */
-  readonly flakeRate: TestVariantStabilityAnalysis_FlakeRate | undefined;
+  readonly flakeRate: TestVariantStabilityAnalysisFlakeRate | undefined;
 }
 
-export interface TestVariantStabilityAnalysis_FailureRate {
+export interface TestVariantStabilityAnalysisFailureRate {
   /**
    * Whether the failure rate criteria was met. If set, this means the
    * test is unstable by this criteria.
@@ -473,10 +473,10 @@ export interface TestVariantStabilityAnalysis_FailureRate {
    * Relevant source verdicts used in the analysis. Limited to 20 runs,
    * which may span between 1 and 20 source verdicts.
    */
-  readonly recentVerdicts: readonly TestVariantStabilityAnalysis_FailureRate_RecentVerdict[];
+  readonly recentVerdicts: readonly TestVariantStabilityAnalysisFailureRateRecentVerdict[];
 }
 
-export interface TestVariantStabilityAnalysis_FailureRate_RecentVerdict {
+export interface TestVariantStabilityAnalysisFailureRateRecentVerdict {
   /** The commit position of the source verdict on the queried branch. */
   readonly position: string;
   /** The changelist(s) tested, if any. */
@@ -499,7 +499,7 @@ export interface TestVariantStabilityAnalysis_FailureRate_RecentVerdict {
   readonly totalRuns: number;
 }
 
-export interface TestVariantStabilityAnalysis_FlakeRate {
+export interface TestVariantStabilityAnalysisFlakeRate {
   /**
    * Whether the flake rate criteria was met. If set, this means the
    * test was deemed unstable by this criteria.
@@ -517,7 +517,7 @@ export interface TestVariantStabilityAnalysis_FlakeRate {
    *
    * Limited to at most 10 examples.
    */
-  readonly flakeExamples: readonly TestVariantStabilityAnalysis_FlakeRate_VerdictExample[];
+  readonly flakeExamples: readonly TestVariantStabilityAnalysisFlakeRateVerdictExample[];
   /**
    * The least source position included in the analysis window. Inclusive.
    * If the analysis window is empty (e.g. because there is no data), this is zero.
@@ -535,7 +535,7 @@ export interface TestVariantStabilityAnalysis_FlakeRate {
  * Note that a source verdict may contain data from multiple test verdicts,
  * such as in the case of retried presubmit runs on the same patchset.
  */
-export interface TestVariantStabilityAnalysis_FlakeRate_VerdictExample {
+export interface TestVariantStabilityAnalysisFlakeRateVerdictExample {
   /** The commit position of the verdict on the queried branch. */
   readonly position: string;
   /** The changelist(s) tested, if any. */
@@ -722,7 +722,7 @@ function createBaseQueryTestVariantFailureRateResponse(): QueryTestVariantFailur
 export const QueryTestVariantFailureRateResponse = {
   encode(message: QueryTestVariantFailureRateResponse, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     for (const v of message.intervals) {
-      QueryTestVariantFailureRateResponse_Interval.encode(v!, writer.uint32(10).fork()).ldelim();
+      QueryTestVariantFailureRateResponseInterval.encode(v!, writer.uint32(10).fork()).ldelim();
     }
     for (const v of message.testVariants) {
       TestVariantFailureRateAnalysis.encode(v!, writer.uint32(18).fork()).ldelim();
@@ -742,7 +742,7 @@ export const QueryTestVariantFailureRateResponse = {
             break;
           }
 
-          message.intervals.push(QueryTestVariantFailureRateResponse_Interval.decode(reader, reader.uint32()));
+          message.intervals.push(QueryTestVariantFailureRateResponseInterval.decode(reader, reader.uint32()));
           continue;
         case 2:
           if (tag !== 18) {
@@ -763,7 +763,7 @@ export const QueryTestVariantFailureRateResponse = {
   fromJSON(object: any): QueryTestVariantFailureRateResponse {
     return {
       intervals: globalThis.Array.isArray(object?.intervals)
-        ? object.intervals.map((e: any) => QueryTestVariantFailureRateResponse_Interval.fromJSON(e))
+        ? object.intervals.map((e: any) => QueryTestVariantFailureRateResponseInterval.fromJSON(e))
         : [],
       testVariants: globalThis.Array.isArray(object?.testVariants)
         ? object.testVariants.map((e: any) => TestVariantFailureRateAnalysis.fromJSON(e))
@@ -774,7 +774,7 @@ export const QueryTestVariantFailureRateResponse = {
   toJSON(message: QueryTestVariantFailureRateResponse): unknown {
     const obj: any = {};
     if (message.intervals?.length) {
-      obj.intervals = message.intervals.map((e) => QueryTestVariantFailureRateResponse_Interval.toJSON(e));
+      obj.intervals = message.intervals.map((e) => QueryTestVariantFailureRateResponseInterval.toJSON(e));
     }
     if (message.testVariants?.length) {
       obj.testVariants = message.testVariants.map((e) => TestVariantFailureRateAnalysis.toJSON(e));
@@ -791,18 +791,18 @@ export const QueryTestVariantFailureRateResponse = {
     object: I,
   ): QueryTestVariantFailureRateResponse {
     const message = createBaseQueryTestVariantFailureRateResponse() as any;
-    message.intervals = object.intervals?.map((e) => QueryTestVariantFailureRateResponse_Interval.fromPartial(e)) || [];
+    message.intervals = object.intervals?.map((e) => QueryTestVariantFailureRateResponseInterval.fromPartial(e)) || [];
     message.testVariants = object.testVariants?.map((e) => TestVariantFailureRateAnalysis.fromPartial(e)) || [];
     return message;
   },
 };
 
-function createBaseQueryTestVariantFailureRateResponse_Interval(): QueryTestVariantFailureRateResponse_Interval {
+function createBaseQueryTestVariantFailureRateResponseInterval(): QueryTestVariantFailureRateResponseInterval {
   return { intervalAge: 0, startTime: undefined, endTime: undefined };
 }
 
-export const QueryTestVariantFailureRateResponse_Interval = {
-  encode(message: QueryTestVariantFailureRateResponse_Interval, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const QueryTestVariantFailureRateResponseInterval = {
+  encode(message: QueryTestVariantFailureRateResponseInterval, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.intervalAge !== 0) {
       writer.uint32(8).int32(message.intervalAge);
     }
@@ -815,10 +815,10 @@ export const QueryTestVariantFailureRateResponse_Interval = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryTestVariantFailureRateResponse_Interval {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryTestVariantFailureRateResponseInterval {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseQueryTestVariantFailureRateResponse_Interval() as any;
+    const message = createBaseQueryTestVariantFailureRateResponseInterval() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -852,7 +852,7 @@ export const QueryTestVariantFailureRateResponse_Interval = {
     return message;
   },
 
-  fromJSON(object: any): QueryTestVariantFailureRateResponse_Interval {
+  fromJSON(object: any): QueryTestVariantFailureRateResponseInterval {
     return {
       intervalAge: isSet(object.intervalAge) ? globalThis.Number(object.intervalAge) : 0,
       startTime: isSet(object.startTime) ? globalThis.String(object.startTime) : undefined,
@@ -860,7 +860,7 @@ export const QueryTestVariantFailureRateResponse_Interval = {
     };
   },
 
-  toJSON(message: QueryTestVariantFailureRateResponse_Interval): unknown {
+  toJSON(message: QueryTestVariantFailureRateResponseInterval): unknown {
     const obj: any = {};
     if (message.intervalAge !== 0) {
       obj.intervalAge = Math.round(message.intervalAge);
@@ -874,15 +874,15 @@ export const QueryTestVariantFailureRateResponse_Interval = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<QueryTestVariantFailureRateResponse_Interval>, I>>(
+  create<I extends Exact<DeepPartial<QueryTestVariantFailureRateResponseInterval>, I>>(
     base?: I,
-  ): QueryTestVariantFailureRateResponse_Interval {
-    return QueryTestVariantFailureRateResponse_Interval.fromPartial(base ?? ({} as any));
+  ): QueryTestVariantFailureRateResponseInterval {
+    return QueryTestVariantFailureRateResponseInterval.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<QueryTestVariantFailureRateResponse_Interval>, I>>(
+  fromPartial<I extends Exact<DeepPartial<QueryTestVariantFailureRateResponseInterval>, I>>(
     object: I,
-  ): QueryTestVariantFailureRateResponse_Interval {
-    const message = createBaseQueryTestVariantFailureRateResponse_Interval() as any;
+  ): QueryTestVariantFailureRateResponseInterval {
+    const message = createBaseQueryTestVariantFailureRateResponseInterval() as any;
     message.intervalAge = object.intervalAge ?? 0;
     message.startTime = object.startTime ?? undefined;
     message.endTime = object.endTime ?? undefined;
@@ -913,13 +913,13 @@ export const TestVariantFailureRateAnalysis = {
       writer.uint32(26).string(message.variantHash);
     }
     for (const v of message.intervalStats) {
-      TestVariantFailureRateAnalysis_IntervalStats.encode(v!, writer.uint32(34).fork()).ldelim();
+      TestVariantFailureRateAnalysisIntervalStats.encode(v!, writer.uint32(34).fork()).ldelim();
     }
     for (const v of message.runFlakyVerdictExamples) {
-      TestVariantFailureRateAnalysis_VerdictExample.encode(v!, writer.uint32(42).fork()).ldelim();
+      TestVariantFailureRateAnalysisVerdictExample.encode(v!, writer.uint32(42).fork()).ldelim();
     }
     for (const v of message.recentVerdicts) {
-      TestVariantFailureRateAnalysis_RecentVerdict.encode(v!, writer.uint32(50).fork()).ldelim();
+      TestVariantFailureRateAnalysisRecentVerdict.encode(v!, writer.uint32(50).fork()).ldelim();
     }
     return writer;
   },
@@ -957,7 +957,7 @@ export const TestVariantFailureRateAnalysis = {
             break;
           }
 
-          message.intervalStats.push(TestVariantFailureRateAnalysis_IntervalStats.decode(reader, reader.uint32()));
+          message.intervalStats.push(TestVariantFailureRateAnalysisIntervalStats.decode(reader, reader.uint32()));
           continue;
         case 5:
           if (tag !== 42) {
@@ -965,7 +965,7 @@ export const TestVariantFailureRateAnalysis = {
           }
 
           message.runFlakyVerdictExamples.push(
-            TestVariantFailureRateAnalysis_VerdictExample.decode(reader, reader.uint32()),
+            TestVariantFailureRateAnalysisVerdictExample.decode(reader, reader.uint32()),
           );
           continue;
         case 6:
@@ -973,7 +973,7 @@ export const TestVariantFailureRateAnalysis = {
             break;
           }
 
-          message.recentVerdicts.push(TestVariantFailureRateAnalysis_RecentVerdict.decode(reader, reader.uint32()));
+          message.recentVerdicts.push(TestVariantFailureRateAnalysisRecentVerdict.decode(reader, reader.uint32()));
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -990,13 +990,13 @@ export const TestVariantFailureRateAnalysis = {
       variant: isSet(object.variant) ? Variant.fromJSON(object.variant) : undefined,
       variantHash: isSet(object.variantHash) ? globalThis.String(object.variantHash) : "",
       intervalStats: globalThis.Array.isArray(object?.intervalStats)
-        ? object.intervalStats.map((e: any) => TestVariantFailureRateAnalysis_IntervalStats.fromJSON(e))
+        ? object.intervalStats.map((e: any) => TestVariantFailureRateAnalysisIntervalStats.fromJSON(e))
         : [],
       runFlakyVerdictExamples: globalThis.Array.isArray(object?.runFlakyVerdictExamples)
-        ? object.runFlakyVerdictExamples.map((e: any) => TestVariantFailureRateAnalysis_VerdictExample.fromJSON(e))
+        ? object.runFlakyVerdictExamples.map((e: any) => TestVariantFailureRateAnalysisVerdictExample.fromJSON(e))
         : [],
       recentVerdicts: globalThis.Array.isArray(object?.recentVerdicts)
-        ? object.recentVerdicts.map((e: any) => TestVariantFailureRateAnalysis_RecentVerdict.fromJSON(e))
+        ? object.recentVerdicts.map((e: any) => TestVariantFailureRateAnalysisRecentVerdict.fromJSON(e))
         : [],
     };
   },
@@ -1013,15 +1013,15 @@ export const TestVariantFailureRateAnalysis = {
       obj.variantHash = message.variantHash;
     }
     if (message.intervalStats?.length) {
-      obj.intervalStats = message.intervalStats.map((e) => TestVariantFailureRateAnalysis_IntervalStats.toJSON(e));
+      obj.intervalStats = message.intervalStats.map((e) => TestVariantFailureRateAnalysisIntervalStats.toJSON(e));
     }
     if (message.runFlakyVerdictExamples?.length) {
       obj.runFlakyVerdictExamples = message.runFlakyVerdictExamples.map((e) =>
-        TestVariantFailureRateAnalysis_VerdictExample.toJSON(e)
+        TestVariantFailureRateAnalysisVerdictExample.toJSON(e)
       );
     }
     if (message.recentVerdicts?.length) {
-      obj.recentVerdicts = message.recentVerdicts.map((e) => TestVariantFailureRateAnalysis_RecentVerdict.toJSON(e));
+      obj.recentVerdicts = message.recentVerdicts.map((e) => TestVariantFailureRateAnalysisRecentVerdict.toJSON(e));
     }
     return obj;
   },
@@ -1039,21 +1039,21 @@ export const TestVariantFailureRateAnalysis = {
       : undefined;
     message.variantHash = object.variantHash ?? "";
     message.intervalStats =
-      object.intervalStats?.map((e) => TestVariantFailureRateAnalysis_IntervalStats.fromPartial(e)) || [];
+      object.intervalStats?.map((e) => TestVariantFailureRateAnalysisIntervalStats.fromPartial(e)) || [];
     message.runFlakyVerdictExamples =
-      object.runFlakyVerdictExamples?.map((e) => TestVariantFailureRateAnalysis_VerdictExample.fromPartial(e)) || [];
+      object.runFlakyVerdictExamples?.map((e) => TestVariantFailureRateAnalysisVerdictExample.fromPartial(e)) || [];
     message.recentVerdicts =
-      object.recentVerdicts?.map((e) => TestVariantFailureRateAnalysis_RecentVerdict.fromPartial(e)) || [];
+      object.recentVerdicts?.map((e) => TestVariantFailureRateAnalysisRecentVerdict.fromPartial(e)) || [];
     return message;
   },
 };
 
-function createBaseTestVariantFailureRateAnalysis_IntervalStats(): TestVariantFailureRateAnalysis_IntervalStats {
+function createBaseTestVariantFailureRateAnalysisIntervalStats(): TestVariantFailureRateAnalysisIntervalStats {
   return { intervalAge: 0, totalRunExpectedVerdicts: 0, totalRunFlakyVerdicts: 0, totalRunUnexpectedVerdicts: 0 };
 }
 
-export const TestVariantFailureRateAnalysis_IntervalStats = {
-  encode(message: TestVariantFailureRateAnalysis_IntervalStats, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const TestVariantFailureRateAnalysisIntervalStats = {
+  encode(message: TestVariantFailureRateAnalysisIntervalStats, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.intervalAge !== 0) {
       writer.uint32(8).int32(message.intervalAge);
     }
@@ -1069,10 +1069,10 @@ export const TestVariantFailureRateAnalysis_IntervalStats = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantFailureRateAnalysis_IntervalStats {
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantFailureRateAnalysisIntervalStats {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTestVariantFailureRateAnalysis_IntervalStats() as any;
+    const message = createBaseTestVariantFailureRateAnalysisIntervalStats() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1113,7 +1113,7 @@ export const TestVariantFailureRateAnalysis_IntervalStats = {
     return message;
   },
 
-  fromJSON(object: any): TestVariantFailureRateAnalysis_IntervalStats {
+  fromJSON(object: any): TestVariantFailureRateAnalysisIntervalStats {
     return {
       intervalAge: isSet(object.intervalAge) ? globalThis.Number(object.intervalAge) : 0,
       totalRunExpectedVerdicts: isSet(object.totalRunExpectedVerdicts)
@@ -1126,7 +1126,7 @@ export const TestVariantFailureRateAnalysis_IntervalStats = {
     };
   },
 
-  toJSON(message: TestVariantFailureRateAnalysis_IntervalStats): unknown {
+  toJSON(message: TestVariantFailureRateAnalysisIntervalStats): unknown {
     const obj: any = {};
     if (message.intervalAge !== 0) {
       obj.intervalAge = Math.round(message.intervalAge);
@@ -1143,15 +1143,15 @@ export const TestVariantFailureRateAnalysis_IntervalStats = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<TestVariantFailureRateAnalysis_IntervalStats>, I>>(
+  create<I extends Exact<DeepPartial<TestVariantFailureRateAnalysisIntervalStats>, I>>(
     base?: I,
-  ): TestVariantFailureRateAnalysis_IntervalStats {
-    return TestVariantFailureRateAnalysis_IntervalStats.fromPartial(base ?? ({} as any));
+  ): TestVariantFailureRateAnalysisIntervalStats {
+    return TestVariantFailureRateAnalysisIntervalStats.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<TestVariantFailureRateAnalysis_IntervalStats>, I>>(
+  fromPartial<I extends Exact<DeepPartial<TestVariantFailureRateAnalysisIntervalStats>, I>>(
     object: I,
-  ): TestVariantFailureRateAnalysis_IntervalStats {
-    const message = createBaseTestVariantFailureRateAnalysis_IntervalStats() as any;
+  ): TestVariantFailureRateAnalysisIntervalStats {
+    const message = createBaseTestVariantFailureRateAnalysisIntervalStats() as any;
     message.intervalAge = object.intervalAge ?? 0;
     message.totalRunExpectedVerdicts = object.totalRunExpectedVerdicts ?? 0;
     message.totalRunFlakyVerdicts = object.totalRunFlakyVerdicts ?? 0;
@@ -1160,12 +1160,12 @@ export const TestVariantFailureRateAnalysis_IntervalStats = {
   },
 };
 
-function createBaseTestVariantFailureRateAnalysis_VerdictExample(): TestVariantFailureRateAnalysis_VerdictExample {
+function createBaseTestVariantFailureRateAnalysisVerdictExample(): TestVariantFailureRateAnalysisVerdictExample {
   return { partitionTime: undefined, ingestedInvocationId: "", changelists: [] };
 }
 
-export const TestVariantFailureRateAnalysis_VerdictExample = {
-  encode(message: TestVariantFailureRateAnalysis_VerdictExample, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const TestVariantFailureRateAnalysisVerdictExample = {
+  encode(message: TestVariantFailureRateAnalysisVerdictExample, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.partitionTime !== undefined) {
       Timestamp.encode(toTimestamp(message.partitionTime), writer.uint32(10).fork()).ldelim();
     }
@@ -1178,10 +1178,10 @@ export const TestVariantFailureRateAnalysis_VerdictExample = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantFailureRateAnalysis_VerdictExample {
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantFailureRateAnalysisVerdictExample {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTestVariantFailureRateAnalysis_VerdictExample() as any;
+    const message = createBaseTestVariantFailureRateAnalysisVerdictExample() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1215,7 +1215,7 @@ export const TestVariantFailureRateAnalysis_VerdictExample = {
     return message;
   },
 
-  fromJSON(object: any): TestVariantFailureRateAnalysis_VerdictExample {
+  fromJSON(object: any): TestVariantFailureRateAnalysisVerdictExample {
     return {
       partitionTime: isSet(object.partitionTime) ? globalThis.String(object.partitionTime) : undefined,
       ingestedInvocationId: isSet(object.ingestedInvocationId) ? globalThis.String(object.ingestedInvocationId) : "",
@@ -1225,7 +1225,7 @@ export const TestVariantFailureRateAnalysis_VerdictExample = {
     };
   },
 
-  toJSON(message: TestVariantFailureRateAnalysis_VerdictExample): unknown {
+  toJSON(message: TestVariantFailureRateAnalysisVerdictExample): unknown {
     const obj: any = {};
     if (message.partitionTime !== undefined) {
       obj.partitionTime = message.partitionTime;
@@ -1239,15 +1239,15 @@ export const TestVariantFailureRateAnalysis_VerdictExample = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<TestVariantFailureRateAnalysis_VerdictExample>, I>>(
+  create<I extends Exact<DeepPartial<TestVariantFailureRateAnalysisVerdictExample>, I>>(
     base?: I,
-  ): TestVariantFailureRateAnalysis_VerdictExample {
-    return TestVariantFailureRateAnalysis_VerdictExample.fromPartial(base ?? ({} as any));
+  ): TestVariantFailureRateAnalysisVerdictExample {
+    return TestVariantFailureRateAnalysisVerdictExample.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<TestVariantFailureRateAnalysis_VerdictExample>, I>>(
+  fromPartial<I extends Exact<DeepPartial<TestVariantFailureRateAnalysisVerdictExample>, I>>(
     object: I,
-  ): TestVariantFailureRateAnalysis_VerdictExample {
-    const message = createBaseTestVariantFailureRateAnalysis_VerdictExample() as any;
+  ): TestVariantFailureRateAnalysisVerdictExample {
+    const message = createBaseTestVariantFailureRateAnalysisVerdictExample() as any;
     message.partitionTime = object.partitionTime ?? undefined;
     message.ingestedInvocationId = object.ingestedInvocationId ?? "";
     message.changelists = object.changelists?.map((e) => Changelist.fromPartial(e)) || [];
@@ -1255,12 +1255,12 @@ export const TestVariantFailureRateAnalysis_VerdictExample = {
   },
 };
 
-function createBaseTestVariantFailureRateAnalysis_RecentVerdict(): TestVariantFailureRateAnalysis_RecentVerdict {
+function createBaseTestVariantFailureRateAnalysisRecentVerdict(): TestVariantFailureRateAnalysisRecentVerdict {
   return { partitionTime: undefined, ingestedInvocationId: "", changelists: [], hasUnexpectedRuns: false };
 }
 
-export const TestVariantFailureRateAnalysis_RecentVerdict = {
-  encode(message: TestVariantFailureRateAnalysis_RecentVerdict, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const TestVariantFailureRateAnalysisRecentVerdict = {
+  encode(message: TestVariantFailureRateAnalysisRecentVerdict, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.partitionTime !== undefined) {
       Timestamp.encode(toTimestamp(message.partitionTime), writer.uint32(10).fork()).ldelim();
     }
@@ -1276,10 +1276,10 @@ export const TestVariantFailureRateAnalysis_RecentVerdict = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantFailureRateAnalysis_RecentVerdict {
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantFailureRateAnalysisRecentVerdict {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTestVariantFailureRateAnalysis_RecentVerdict() as any;
+    const message = createBaseTestVariantFailureRateAnalysisRecentVerdict() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1320,7 +1320,7 @@ export const TestVariantFailureRateAnalysis_RecentVerdict = {
     return message;
   },
 
-  fromJSON(object: any): TestVariantFailureRateAnalysis_RecentVerdict {
+  fromJSON(object: any): TestVariantFailureRateAnalysisRecentVerdict {
     return {
       partitionTime: isSet(object.partitionTime) ? globalThis.String(object.partitionTime) : undefined,
       ingestedInvocationId: isSet(object.ingestedInvocationId) ? globalThis.String(object.ingestedInvocationId) : "",
@@ -1331,7 +1331,7 @@ export const TestVariantFailureRateAnalysis_RecentVerdict = {
     };
   },
 
-  toJSON(message: TestVariantFailureRateAnalysis_RecentVerdict): unknown {
+  toJSON(message: TestVariantFailureRateAnalysisRecentVerdict): unknown {
     const obj: any = {};
     if (message.partitionTime !== undefined) {
       obj.partitionTime = message.partitionTime;
@@ -1348,15 +1348,15 @@ export const TestVariantFailureRateAnalysis_RecentVerdict = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<TestVariantFailureRateAnalysis_RecentVerdict>, I>>(
+  create<I extends Exact<DeepPartial<TestVariantFailureRateAnalysisRecentVerdict>, I>>(
     base?: I,
-  ): TestVariantFailureRateAnalysis_RecentVerdict {
-    return TestVariantFailureRateAnalysis_RecentVerdict.fromPartial(base ?? ({} as any));
+  ): TestVariantFailureRateAnalysisRecentVerdict {
+    return TestVariantFailureRateAnalysisRecentVerdict.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<TestVariantFailureRateAnalysis_RecentVerdict>, I>>(
+  fromPartial<I extends Exact<DeepPartial<TestVariantFailureRateAnalysisRecentVerdict>, I>>(
     object: I,
-  ): TestVariantFailureRateAnalysis_RecentVerdict {
-    const message = createBaseTestVariantFailureRateAnalysis_RecentVerdict() as any;
+  ): TestVariantFailureRateAnalysisRecentVerdict {
+    const message = createBaseTestVariantFailureRateAnalysisRecentVerdict() as any;
     message.partitionTime = object.partitionTime ?? undefined;
     message.ingestedInvocationId = object.ingestedInvocationId ?? "";
     message.changelists = object.changelists?.map((e) => Changelist.fromPartial(e)) || [];
@@ -1375,7 +1375,7 @@ export const QueryTestVariantStabilityRequest = {
       writer.uint32(10).string(message.project);
     }
     for (const v of message.testVariants) {
-      QueryTestVariantStabilityRequest_TestVariantPosition.encode(v!, writer.uint32(18).fork()).ldelim();
+      QueryTestVariantStabilityRequestTestVariantPosition.encode(v!, writer.uint32(18).fork()).ldelim();
     }
     return writer;
   },
@@ -1400,7 +1400,7 @@ export const QueryTestVariantStabilityRequest = {
           }
 
           message.testVariants.push(
-            QueryTestVariantStabilityRequest_TestVariantPosition.decode(reader, reader.uint32()),
+            QueryTestVariantStabilityRequestTestVariantPosition.decode(reader, reader.uint32()),
           );
           continue;
       }
@@ -1416,7 +1416,7 @@ export const QueryTestVariantStabilityRequest = {
     return {
       project: isSet(object.project) ? globalThis.String(object.project) : "",
       testVariants: globalThis.Array.isArray(object?.testVariants)
-        ? object.testVariants.map((e: any) => QueryTestVariantStabilityRequest_TestVariantPosition.fromJSON(e))
+        ? object.testVariants.map((e: any) => QueryTestVariantStabilityRequestTestVariantPosition.fromJSON(e))
         : [],
     };
   },
@@ -1427,9 +1427,7 @@ export const QueryTestVariantStabilityRequest = {
       obj.project = message.project;
     }
     if (message.testVariants?.length) {
-      obj.testVariants = message.testVariants.map((e) =>
-        QueryTestVariantStabilityRequest_TestVariantPosition.toJSON(e)
-      );
+      obj.testVariants = message.testVariants.map((e) => QueryTestVariantStabilityRequestTestVariantPosition.toJSON(e));
     }
     return obj;
   },
@@ -1445,18 +1443,18 @@ export const QueryTestVariantStabilityRequest = {
     const message = createBaseQueryTestVariantStabilityRequest() as any;
     message.project = object.project ?? "";
     message.testVariants =
-      object.testVariants?.map((e) => QueryTestVariantStabilityRequest_TestVariantPosition.fromPartial(e)) || [];
+      object.testVariants?.map((e) => QueryTestVariantStabilityRequestTestVariantPosition.fromPartial(e)) || [];
     return message;
   },
 };
 
-function createBaseQueryTestVariantStabilityRequest_TestVariantPosition(): QueryTestVariantStabilityRequest_TestVariantPosition {
+function createBaseQueryTestVariantStabilityRequestTestVariantPosition(): QueryTestVariantStabilityRequestTestVariantPosition {
   return { testId: "", variant: undefined, variantHash: "", sources: undefined };
 }
 
-export const QueryTestVariantStabilityRequest_TestVariantPosition = {
+export const QueryTestVariantStabilityRequestTestVariantPosition = {
   encode(
-    message: QueryTestVariantStabilityRequest_TestVariantPosition,
+    message: QueryTestVariantStabilityRequestTestVariantPosition,
     writer: _m0.Writer = _m0.Writer.create(),
   ): _m0.Writer {
     if (message.testId !== "") {
@@ -1474,10 +1472,10 @@ export const QueryTestVariantStabilityRequest_TestVariantPosition = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryTestVariantStabilityRequest_TestVariantPosition {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryTestVariantStabilityRequestTestVariantPosition {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseQueryTestVariantStabilityRequest_TestVariantPosition() as any;
+    const message = createBaseQueryTestVariantStabilityRequestTestVariantPosition() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1518,7 +1516,7 @@ export const QueryTestVariantStabilityRequest_TestVariantPosition = {
     return message;
   },
 
-  fromJSON(object: any): QueryTestVariantStabilityRequest_TestVariantPosition {
+  fromJSON(object: any): QueryTestVariantStabilityRequestTestVariantPosition {
     return {
       testId: isSet(object.testId) ? globalThis.String(object.testId) : "",
       variant: isSet(object.variant) ? Variant.fromJSON(object.variant) : undefined,
@@ -1527,7 +1525,7 @@ export const QueryTestVariantStabilityRequest_TestVariantPosition = {
     };
   },
 
-  toJSON(message: QueryTestVariantStabilityRequest_TestVariantPosition): unknown {
+  toJSON(message: QueryTestVariantStabilityRequestTestVariantPosition): unknown {
     const obj: any = {};
     if (message.testId !== "") {
       obj.testId = message.testId;
@@ -1544,15 +1542,15 @@ export const QueryTestVariantStabilityRequest_TestVariantPosition = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<QueryTestVariantStabilityRequest_TestVariantPosition>, I>>(
+  create<I extends Exact<DeepPartial<QueryTestVariantStabilityRequestTestVariantPosition>, I>>(
     base?: I,
-  ): QueryTestVariantStabilityRequest_TestVariantPosition {
-    return QueryTestVariantStabilityRequest_TestVariantPosition.fromPartial(base ?? ({} as any));
+  ): QueryTestVariantStabilityRequestTestVariantPosition {
+    return QueryTestVariantStabilityRequestTestVariantPosition.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<QueryTestVariantStabilityRequest_TestVariantPosition>, I>>(
+  fromPartial<I extends Exact<DeepPartial<QueryTestVariantStabilityRequestTestVariantPosition>, I>>(
     object: I,
-  ): QueryTestVariantStabilityRequest_TestVariantPosition {
-    const message = createBaseQueryTestVariantStabilityRequest_TestVariantPosition() as any;
+  ): QueryTestVariantStabilityRequestTestVariantPosition {
+    const message = createBaseQueryTestVariantStabilityRequestTestVariantPosition() as any;
     message.testId = object.testId ?? "";
     message.variant = (object.variant !== undefined && object.variant !== null)
       ? Variant.fromPartial(object.variant)
@@ -1654,10 +1652,10 @@ function createBaseTestStabilityCriteria(): TestStabilityCriteria {
 export const TestStabilityCriteria = {
   encode(message: TestStabilityCriteria, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.failureRate !== undefined) {
-      TestStabilityCriteria_FailureRateCriteria.encode(message.failureRate, writer.uint32(10).fork()).ldelim();
+      TestStabilityCriteriaFailureRateCriteria.encode(message.failureRate, writer.uint32(10).fork()).ldelim();
     }
     if (message.flakeRate !== undefined) {
-      TestStabilityCriteria_FlakeRateCriteria.encode(message.flakeRate, writer.uint32(18).fork()).ldelim();
+      TestStabilityCriteriaFlakeRateCriteria.encode(message.flakeRate, writer.uint32(18).fork()).ldelim();
     }
     return writer;
   },
@@ -1674,14 +1672,14 @@ export const TestStabilityCriteria = {
             break;
           }
 
-          message.failureRate = TestStabilityCriteria_FailureRateCriteria.decode(reader, reader.uint32());
+          message.failureRate = TestStabilityCriteriaFailureRateCriteria.decode(reader, reader.uint32());
           continue;
         case 2:
           if (tag !== 18) {
             break;
           }
 
-          message.flakeRate = TestStabilityCriteria_FlakeRateCriteria.decode(reader, reader.uint32());
+          message.flakeRate = TestStabilityCriteriaFlakeRateCriteria.decode(reader, reader.uint32());
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -1695,10 +1693,10 @@ export const TestStabilityCriteria = {
   fromJSON(object: any): TestStabilityCriteria {
     return {
       failureRate: isSet(object.failureRate)
-        ? TestStabilityCriteria_FailureRateCriteria.fromJSON(object.failureRate)
+        ? TestStabilityCriteriaFailureRateCriteria.fromJSON(object.failureRate)
         : undefined,
       flakeRate: isSet(object.flakeRate)
-        ? TestStabilityCriteria_FlakeRateCriteria.fromJSON(object.flakeRate)
+        ? TestStabilityCriteriaFlakeRateCriteria.fromJSON(object.flakeRate)
         : undefined,
     };
   },
@@ -1706,10 +1704,10 @@ export const TestStabilityCriteria = {
   toJSON(message: TestStabilityCriteria): unknown {
     const obj: any = {};
     if (message.failureRate !== undefined) {
-      obj.failureRate = TestStabilityCriteria_FailureRateCriteria.toJSON(message.failureRate);
+      obj.failureRate = TestStabilityCriteriaFailureRateCriteria.toJSON(message.failureRate);
     }
     if (message.flakeRate !== undefined) {
-      obj.flakeRate = TestStabilityCriteria_FlakeRateCriteria.toJSON(message.flakeRate);
+      obj.flakeRate = TestStabilityCriteriaFlakeRateCriteria.toJSON(message.flakeRate);
     }
     return obj;
   },
@@ -1720,21 +1718,21 @@ export const TestStabilityCriteria = {
   fromPartial<I extends Exact<DeepPartial<TestStabilityCriteria>, I>>(object: I): TestStabilityCriteria {
     const message = createBaseTestStabilityCriteria() as any;
     message.failureRate = (object.failureRate !== undefined && object.failureRate !== null)
-      ? TestStabilityCriteria_FailureRateCriteria.fromPartial(object.failureRate)
+      ? TestStabilityCriteriaFailureRateCriteria.fromPartial(object.failureRate)
       : undefined;
     message.flakeRate = (object.flakeRate !== undefined && object.flakeRate !== null)
-      ? TestStabilityCriteria_FlakeRateCriteria.fromPartial(object.flakeRate)
+      ? TestStabilityCriteriaFlakeRateCriteria.fromPartial(object.flakeRate)
       : undefined;
     return message;
   },
 };
 
-function createBaseTestStabilityCriteria_FailureRateCriteria(): TestStabilityCriteria_FailureRateCriteria {
+function createBaseTestStabilityCriteriaFailureRateCriteria(): TestStabilityCriteriaFailureRateCriteria {
   return { failureThreshold: 0, consecutiveFailureThreshold: 0 };
 }
 
-export const TestStabilityCriteria_FailureRateCriteria = {
-  encode(message: TestStabilityCriteria_FailureRateCriteria, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const TestStabilityCriteriaFailureRateCriteria = {
+  encode(message: TestStabilityCriteriaFailureRateCriteria, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.failureThreshold !== 0) {
       writer.uint32(8).int32(message.failureThreshold);
     }
@@ -1744,10 +1742,10 @@ export const TestStabilityCriteria_FailureRateCriteria = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): TestStabilityCriteria_FailureRateCriteria {
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestStabilityCriteriaFailureRateCriteria {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTestStabilityCriteria_FailureRateCriteria() as any;
+    const message = createBaseTestStabilityCriteriaFailureRateCriteria() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1774,7 +1772,7 @@ export const TestStabilityCriteria_FailureRateCriteria = {
     return message;
   },
 
-  fromJSON(object: any): TestStabilityCriteria_FailureRateCriteria {
+  fromJSON(object: any): TestStabilityCriteriaFailureRateCriteria {
     return {
       failureThreshold: isSet(object.failureThreshold) ? globalThis.Number(object.failureThreshold) : 0,
       consecutiveFailureThreshold: isSet(object.consecutiveFailureThreshold)
@@ -1783,7 +1781,7 @@ export const TestStabilityCriteria_FailureRateCriteria = {
     };
   },
 
-  toJSON(message: TestStabilityCriteria_FailureRateCriteria): unknown {
+  toJSON(message: TestStabilityCriteriaFailureRateCriteria): unknown {
     const obj: any = {};
     if (message.failureThreshold !== 0) {
       obj.failureThreshold = Math.round(message.failureThreshold);
@@ -1794,27 +1792,27 @@ export const TestStabilityCriteria_FailureRateCriteria = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<TestStabilityCriteria_FailureRateCriteria>, I>>(
+  create<I extends Exact<DeepPartial<TestStabilityCriteriaFailureRateCriteria>, I>>(
     base?: I,
-  ): TestStabilityCriteria_FailureRateCriteria {
-    return TestStabilityCriteria_FailureRateCriteria.fromPartial(base ?? ({} as any));
+  ): TestStabilityCriteriaFailureRateCriteria {
+    return TestStabilityCriteriaFailureRateCriteria.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<TestStabilityCriteria_FailureRateCriteria>, I>>(
+  fromPartial<I extends Exact<DeepPartial<TestStabilityCriteriaFailureRateCriteria>, I>>(
     object: I,
-  ): TestStabilityCriteria_FailureRateCriteria {
-    const message = createBaseTestStabilityCriteria_FailureRateCriteria() as any;
+  ): TestStabilityCriteriaFailureRateCriteria {
+    const message = createBaseTestStabilityCriteriaFailureRateCriteria() as any;
     message.failureThreshold = object.failureThreshold ?? 0;
     message.consecutiveFailureThreshold = object.consecutiveFailureThreshold ?? 0;
     return message;
   },
 };
 
-function createBaseTestStabilityCriteria_FlakeRateCriteria(): TestStabilityCriteria_FlakeRateCriteria {
+function createBaseTestStabilityCriteriaFlakeRateCriteria(): TestStabilityCriteriaFlakeRateCriteria {
   return { minWindow: 0, flakeThreshold: 0, flakeRateThreshold: 0 };
 }
 
-export const TestStabilityCriteria_FlakeRateCriteria = {
-  encode(message: TestStabilityCriteria_FlakeRateCriteria, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const TestStabilityCriteriaFlakeRateCriteria = {
+  encode(message: TestStabilityCriteriaFlakeRateCriteria, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.minWindow !== 0) {
       writer.uint32(8).int32(message.minWindow);
     }
@@ -1827,10 +1825,10 @@ export const TestStabilityCriteria_FlakeRateCriteria = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): TestStabilityCriteria_FlakeRateCriteria {
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestStabilityCriteriaFlakeRateCriteria {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTestStabilityCriteria_FlakeRateCriteria() as any;
+    const message = createBaseTestStabilityCriteriaFlakeRateCriteria() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1864,7 +1862,7 @@ export const TestStabilityCriteria_FlakeRateCriteria = {
     return message;
   },
 
-  fromJSON(object: any): TestStabilityCriteria_FlakeRateCriteria {
+  fromJSON(object: any): TestStabilityCriteriaFlakeRateCriteria {
     return {
       minWindow: isSet(object.minWindow) ? globalThis.Number(object.minWindow) : 0,
       flakeThreshold: isSet(object.flakeThreshold) ? globalThis.Number(object.flakeThreshold) : 0,
@@ -1872,7 +1870,7 @@ export const TestStabilityCriteria_FlakeRateCriteria = {
     };
   },
 
-  toJSON(message: TestStabilityCriteria_FlakeRateCriteria): unknown {
+  toJSON(message: TestStabilityCriteriaFlakeRateCriteria): unknown {
     const obj: any = {};
     if (message.minWindow !== 0) {
       obj.minWindow = Math.round(message.minWindow);
@@ -1886,15 +1884,15 @@ export const TestStabilityCriteria_FlakeRateCriteria = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<TestStabilityCriteria_FlakeRateCriteria>, I>>(
+  create<I extends Exact<DeepPartial<TestStabilityCriteriaFlakeRateCriteria>, I>>(
     base?: I,
-  ): TestStabilityCriteria_FlakeRateCriteria {
-    return TestStabilityCriteria_FlakeRateCriteria.fromPartial(base ?? ({} as any));
+  ): TestStabilityCriteriaFlakeRateCriteria {
+    return TestStabilityCriteriaFlakeRateCriteria.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<TestStabilityCriteria_FlakeRateCriteria>, I>>(
+  fromPartial<I extends Exact<DeepPartial<TestStabilityCriteriaFlakeRateCriteria>, I>>(
     object: I,
-  ): TestStabilityCriteria_FlakeRateCriteria {
-    const message = createBaseTestStabilityCriteria_FlakeRateCriteria() as any;
+  ): TestStabilityCriteriaFlakeRateCriteria {
+    const message = createBaseTestStabilityCriteriaFlakeRateCriteria() as any;
     message.minWindow = object.minWindow ?? 0;
     message.flakeThreshold = object.flakeThreshold ?? 0;
     message.flakeRateThreshold = object.flakeRateThreshold ?? 0;
@@ -1918,10 +1916,10 @@ export const TestVariantStabilityAnalysis = {
       writer.uint32(26).string(message.variantHash);
     }
     if (message.failureRate !== undefined) {
-      TestVariantStabilityAnalysis_FailureRate.encode(message.failureRate, writer.uint32(34).fork()).ldelim();
+      TestVariantStabilityAnalysisFailureRate.encode(message.failureRate, writer.uint32(34).fork()).ldelim();
     }
     if (message.flakeRate !== undefined) {
-      TestVariantStabilityAnalysis_FlakeRate.encode(message.flakeRate, writer.uint32(42).fork()).ldelim();
+      TestVariantStabilityAnalysisFlakeRate.encode(message.flakeRate, writer.uint32(42).fork()).ldelim();
     }
     return writer;
   },
@@ -1959,14 +1957,14 @@ export const TestVariantStabilityAnalysis = {
             break;
           }
 
-          message.failureRate = TestVariantStabilityAnalysis_FailureRate.decode(reader, reader.uint32());
+          message.failureRate = TestVariantStabilityAnalysisFailureRate.decode(reader, reader.uint32());
           continue;
         case 5:
           if (tag !== 42) {
             break;
           }
 
-          message.flakeRate = TestVariantStabilityAnalysis_FlakeRate.decode(reader, reader.uint32());
+          message.flakeRate = TestVariantStabilityAnalysisFlakeRate.decode(reader, reader.uint32());
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -1983,11 +1981,9 @@ export const TestVariantStabilityAnalysis = {
       variant: isSet(object.variant) ? Variant.fromJSON(object.variant) : undefined,
       variantHash: isSet(object.variantHash) ? globalThis.String(object.variantHash) : "",
       failureRate: isSet(object.failureRate)
-        ? TestVariantStabilityAnalysis_FailureRate.fromJSON(object.failureRate)
+        ? TestVariantStabilityAnalysisFailureRate.fromJSON(object.failureRate)
         : undefined,
-      flakeRate: isSet(object.flakeRate)
-        ? TestVariantStabilityAnalysis_FlakeRate.fromJSON(object.flakeRate)
-        : undefined,
+      flakeRate: isSet(object.flakeRate) ? TestVariantStabilityAnalysisFlakeRate.fromJSON(object.flakeRate) : undefined,
     };
   },
 
@@ -2003,10 +1999,10 @@ export const TestVariantStabilityAnalysis = {
       obj.variantHash = message.variantHash;
     }
     if (message.failureRate !== undefined) {
-      obj.failureRate = TestVariantStabilityAnalysis_FailureRate.toJSON(message.failureRate);
+      obj.failureRate = TestVariantStabilityAnalysisFailureRate.toJSON(message.failureRate);
     }
     if (message.flakeRate !== undefined) {
-      obj.flakeRate = TestVariantStabilityAnalysis_FlakeRate.toJSON(message.flakeRate);
+      obj.flakeRate = TestVariantStabilityAnalysisFlakeRate.toJSON(message.flakeRate);
     }
     return obj;
   },
@@ -2022,21 +2018,21 @@ export const TestVariantStabilityAnalysis = {
       : undefined;
     message.variantHash = object.variantHash ?? "";
     message.failureRate = (object.failureRate !== undefined && object.failureRate !== null)
-      ? TestVariantStabilityAnalysis_FailureRate.fromPartial(object.failureRate)
+      ? TestVariantStabilityAnalysisFailureRate.fromPartial(object.failureRate)
       : undefined;
     message.flakeRate = (object.flakeRate !== undefined && object.flakeRate !== null)
-      ? TestVariantStabilityAnalysis_FlakeRate.fromPartial(object.flakeRate)
+      ? TestVariantStabilityAnalysisFlakeRate.fromPartial(object.flakeRate)
       : undefined;
     return message;
   },
 };
 
-function createBaseTestVariantStabilityAnalysis_FailureRate(): TestVariantStabilityAnalysis_FailureRate {
+function createBaseTestVariantStabilityAnalysisFailureRate(): TestVariantStabilityAnalysisFailureRate {
   return { isMet: false, unexpectedTestRuns: 0, consecutiveUnexpectedTestRuns: 0, recentVerdicts: [] };
 }
 
-export const TestVariantStabilityAnalysis_FailureRate = {
-  encode(message: TestVariantStabilityAnalysis_FailureRate, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const TestVariantStabilityAnalysisFailureRate = {
+  encode(message: TestVariantStabilityAnalysisFailureRate, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.isMet === true) {
       writer.uint32(8).bool(message.isMet);
     }
@@ -2047,15 +2043,15 @@ export const TestVariantStabilityAnalysis_FailureRate = {
       writer.uint32(24).int32(message.consecutiveUnexpectedTestRuns);
     }
     for (const v of message.recentVerdicts) {
-      TestVariantStabilityAnalysis_FailureRate_RecentVerdict.encode(v!, writer.uint32(34).fork()).ldelim();
+      TestVariantStabilityAnalysisFailureRateRecentVerdict.encode(v!, writer.uint32(34).fork()).ldelim();
     }
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantStabilityAnalysis_FailureRate {
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantStabilityAnalysisFailureRate {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTestVariantStabilityAnalysis_FailureRate() as any;
+    const message = createBaseTestVariantStabilityAnalysisFailureRate() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -2086,7 +2082,7 @@ export const TestVariantStabilityAnalysis_FailureRate = {
           }
 
           message.recentVerdicts.push(
-            TestVariantStabilityAnalysis_FailureRate_RecentVerdict.decode(reader, reader.uint32()),
+            TestVariantStabilityAnalysisFailureRateRecentVerdict.decode(reader, reader.uint32()),
           );
           continue;
       }
@@ -2098,7 +2094,7 @@ export const TestVariantStabilityAnalysis_FailureRate = {
     return message;
   },
 
-  fromJSON(object: any): TestVariantStabilityAnalysis_FailureRate {
+  fromJSON(object: any): TestVariantStabilityAnalysisFailureRate {
     return {
       isMet: isSet(object.isMet) ? globalThis.Boolean(object.isMet) : false,
       unexpectedTestRuns: isSet(object.unexpectedTestRuns) ? globalThis.Number(object.unexpectedTestRuns) : 0,
@@ -2106,12 +2102,12 @@ export const TestVariantStabilityAnalysis_FailureRate = {
         ? globalThis.Number(object.consecutiveUnexpectedTestRuns)
         : 0,
       recentVerdicts: globalThis.Array.isArray(object?.recentVerdicts)
-        ? object.recentVerdicts.map((e: any) => TestVariantStabilityAnalysis_FailureRate_RecentVerdict.fromJSON(e))
+        ? object.recentVerdicts.map((e: any) => TestVariantStabilityAnalysisFailureRateRecentVerdict.fromJSON(e))
         : [],
     };
   },
 
-  toJSON(message: TestVariantStabilityAnalysis_FailureRate): unknown {
+  toJSON(message: TestVariantStabilityAnalysisFailureRate): unknown {
     const obj: any = {};
     if (message.isMet === true) {
       obj.isMet = message.isMet;
@@ -2124,37 +2120,37 @@ export const TestVariantStabilityAnalysis_FailureRate = {
     }
     if (message.recentVerdicts?.length) {
       obj.recentVerdicts = message.recentVerdicts.map((e) =>
-        TestVariantStabilityAnalysis_FailureRate_RecentVerdict.toJSON(e)
+        TestVariantStabilityAnalysisFailureRateRecentVerdict.toJSON(e)
       );
     }
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<TestVariantStabilityAnalysis_FailureRate>, I>>(
+  create<I extends Exact<DeepPartial<TestVariantStabilityAnalysisFailureRate>, I>>(
     base?: I,
-  ): TestVariantStabilityAnalysis_FailureRate {
-    return TestVariantStabilityAnalysis_FailureRate.fromPartial(base ?? ({} as any));
+  ): TestVariantStabilityAnalysisFailureRate {
+    return TestVariantStabilityAnalysisFailureRate.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<TestVariantStabilityAnalysis_FailureRate>, I>>(
+  fromPartial<I extends Exact<DeepPartial<TestVariantStabilityAnalysisFailureRate>, I>>(
     object: I,
-  ): TestVariantStabilityAnalysis_FailureRate {
-    const message = createBaseTestVariantStabilityAnalysis_FailureRate() as any;
+  ): TestVariantStabilityAnalysisFailureRate {
+    const message = createBaseTestVariantStabilityAnalysisFailureRate() as any;
     message.isMet = object.isMet ?? false;
     message.unexpectedTestRuns = object.unexpectedTestRuns ?? 0;
     message.consecutiveUnexpectedTestRuns = object.consecutiveUnexpectedTestRuns ?? 0;
     message.recentVerdicts =
-      object.recentVerdicts?.map((e) => TestVariantStabilityAnalysis_FailureRate_RecentVerdict.fromPartial(e)) || [];
+      object.recentVerdicts?.map((e) => TestVariantStabilityAnalysisFailureRateRecentVerdict.fromPartial(e)) || [];
     return message;
   },
 };
 
-function createBaseTestVariantStabilityAnalysis_FailureRate_RecentVerdict(): TestVariantStabilityAnalysis_FailureRate_RecentVerdict {
+function createBaseTestVariantStabilityAnalysisFailureRateRecentVerdict(): TestVariantStabilityAnalysisFailureRateRecentVerdict {
   return { position: "0", changelists: [], invocations: [], unexpectedRuns: 0, totalRuns: 0 };
 }
 
-export const TestVariantStabilityAnalysis_FailureRate_RecentVerdict = {
+export const TestVariantStabilityAnalysisFailureRateRecentVerdict = {
   encode(
-    message: TestVariantStabilityAnalysis_FailureRate_RecentVerdict,
+    message: TestVariantStabilityAnalysisFailureRateRecentVerdict,
     writer: _m0.Writer = _m0.Writer.create(),
   ): _m0.Writer {
     if (message.position !== "0") {
@@ -2175,10 +2171,10 @@ export const TestVariantStabilityAnalysis_FailureRate_RecentVerdict = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantStabilityAnalysis_FailureRate_RecentVerdict {
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantStabilityAnalysisFailureRateRecentVerdict {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTestVariantStabilityAnalysis_FailureRate_RecentVerdict() as any;
+    const message = createBaseTestVariantStabilityAnalysisFailureRateRecentVerdict() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -2226,7 +2222,7 @@ export const TestVariantStabilityAnalysis_FailureRate_RecentVerdict = {
     return message;
   },
 
-  fromJSON(object: any): TestVariantStabilityAnalysis_FailureRate_RecentVerdict {
+  fromJSON(object: any): TestVariantStabilityAnalysisFailureRateRecentVerdict {
     return {
       position: isSet(object.position) ? globalThis.String(object.position) : "0",
       changelists: globalThis.Array.isArray(object?.changelists)
@@ -2240,7 +2236,7 @@ export const TestVariantStabilityAnalysis_FailureRate_RecentVerdict = {
     };
   },
 
-  toJSON(message: TestVariantStabilityAnalysis_FailureRate_RecentVerdict): unknown {
+  toJSON(message: TestVariantStabilityAnalysisFailureRateRecentVerdict): unknown {
     const obj: any = {};
     if (message.position !== "0") {
       obj.position = message.position;
@@ -2260,15 +2256,15 @@ export const TestVariantStabilityAnalysis_FailureRate_RecentVerdict = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<TestVariantStabilityAnalysis_FailureRate_RecentVerdict>, I>>(
+  create<I extends Exact<DeepPartial<TestVariantStabilityAnalysisFailureRateRecentVerdict>, I>>(
     base?: I,
-  ): TestVariantStabilityAnalysis_FailureRate_RecentVerdict {
-    return TestVariantStabilityAnalysis_FailureRate_RecentVerdict.fromPartial(base ?? ({} as any));
+  ): TestVariantStabilityAnalysisFailureRateRecentVerdict {
+    return TestVariantStabilityAnalysisFailureRateRecentVerdict.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<TestVariantStabilityAnalysis_FailureRate_RecentVerdict>, I>>(
+  fromPartial<I extends Exact<DeepPartial<TestVariantStabilityAnalysisFailureRateRecentVerdict>, I>>(
     object: I,
-  ): TestVariantStabilityAnalysis_FailureRate_RecentVerdict {
-    const message = createBaseTestVariantStabilityAnalysis_FailureRate_RecentVerdict() as any;
+  ): TestVariantStabilityAnalysisFailureRateRecentVerdict {
+    const message = createBaseTestVariantStabilityAnalysisFailureRateRecentVerdict() as any;
     message.position = object.position ?? "0";
     message.changelists = object.changelists?.map((e) => Changelist.fromPartial(e)) || [];
     message.invocations = object.invocations?.map((e) => e) || [];
@@ -2278,7 +2274,7 @@ export const TestVariantStabilityAnalysis_FailureRate_RecentVerdict = {
   },
 };
 
-function createBaseTestVariantStabilityAnalysis_FlakeRate(): TestVariantStabilityAnalysis_FlakeRate {
+function createBaseTestVariantStabilityAnalysisFlakeRate(): TestVariantStabilityAnalysisFlakeRate {
   return {
     isMet: false,
     runFlakyVerdicts: 0,
@@ -2289,8 +2285,8 @@ function createBaseTestVariantStabilityAnalysis_FlakeRate(): TestVariantStabilit
   };
 }
 
-export const TestVariantStabilityAnalysis_FlakeRate = {
-  encode(message: TestVariantStabilityAnalysis_FlakeRate, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const TestVariantStabilityAnalysisFlakeRate = {
+  encode(message: TestVariantStabilityAnalysisFlakeRate, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.isMet === true) {
       writer.uint32(8).bool(message.isMet);
     }
@@ -2301,7 +2297,7 @@ export const TestVariantStabilityAnalysis_FlakeRate = {
       writer.uint32(24).int32(message.totalVerdicts);
     }
     for (const v of message.flakeExamples) {
-      TestVariantStabilityAnalysis_FlakeRate_VerdictExample.encode(v!, writer.uint32(34).fork()).ldelim();
+      TestVariantStabilityAnalysisFlakeRateVerdictExample.encode(v!, writer.uint32(34).fork()).ldelim();
     }
     if (message.startPosition !== "0") {
       writer.uint32(40).int64(message.startPosition);
@@ -2312,10 +2308,10 @@ export const TestVariantStabilityAnalysis_FlakeRate = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantStabilityAnalysis_FlakeRate {
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantStabilityAnalysisFlakeRate {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTestVariantStabilityAnalysis_FlakeRate() as any;
+    const message = createBaseTestVariantStabilityAnalysisFlakeRate() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -2346,7 +2342,7 @@ export const TestVariantStabilityAnalysis_FlakeRate = {
           }
 
           message.flakeExamples.push(
-            TestVariantStabilityAnalysis_FlakeRate_VerdictExample.decode(reader, reader.uint32()),
+            TestVariantStabilityAnalysisFlakeRateVerdictExample.decode(reader, reader.uint32()),
           );
           continue;
         case 5:
@@ -2372,20 +2368,20 @@ export const TestVariantStabilityAnalysis_FlakeRate = {
     return message;
   },
 
-  fromJSON(object: any): TestVariantStabilityAnalysis_FlakeRate {
+  fromJSON(object: any): TestVariantStabilityAnalysisFlakeRate {
     return {
       isMet: isSet(object.isMet) ? globalThis.Boolean(object.isMet) : false,
       runFlakyVerdicts: isSet(object.runFlakyVerdicts) ? globalThis.Number(object.runFlakyVerdicts) : 0,
       totalVerdicts: isSet(object.totalVerdicts) ? globalThis.Number(object.totalVerdicts) : 0,
       flakeExamples: globalThis.Array.isArray(object?.flakeExamples)
-        ? object.flakeExamples.map((e: any) => TestVariantStabilityAnalysis_FlakeRate_VerdictExample.fromJSON(e))
+        ? object.flakeExamples.map((e: any) => TestVariantStabilityAnalysisFlakeRateVerdictExample.fromJSON(e))
         : [],
       startPosition: isSet(object.startPosition) ? globalThis.String(object.startPosition) : "0",
       endPosition: isSet(object.endPosition) ? globalThis.String(object.endPosition) : "0",
     };
   },
 
-  toJSON(message: TestVariantStabilityAnalysis_FlakeRate): unknown {
+  toJSON(message: TestVariantStabilityAnalysisFlakeRate): unknown {
     const obj: any = {};
     if (message.isMet === true) {
       obj.isMet = message.isMet;
@@ -2398,7 +2394,7 @@ export const TestVariantStabilityAnalysis_FlakeRate = {
     }
     if (message.flakeExamples?.length) {
       obj.flakeExamples = message.flakeExamples.map((e) =>
-        TestVariantStabilityAnalysis_FlakeRate_VerdictExample.toJSON(e)
+        TestVariantStabilityAnalysisFlakeRateVerdictExample.toJSON(e)
       );
     }
     if (message.startPosition !== "0") {
@@ -2410,33 +2406,33 @@ export const TestVariantStabilityAnalysis_FlakeRate = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<TestVariantStabilityAnalysis_FlakeRate>, I>>(
+  create<I extends Exact<DeepPartial<TestVariantStabilityAnalysisFlakeRate>, I>>(
     base?: I,
-  ): TestVariantStabilityAnalysis_FlakeRate {
-    return TestVariantStabilityAnalysis_FlakeRate.fromPartial(base ?? ({} as any));
+  ): TestVariantStabilityAnalysisFlakeRate {
+    return TestVariantStabilityAnalysisFlakeRate.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<TestVariantStabilityAnalysis_FlakeRate>, I>>(
+  fromPartial<I extends Exact<DeepPartial<TestVariantStabilityAnalysisFlakeRate>, I>>(
     object: I,
-  ): TestVariantStabilityAnalysis_FlakeRate {
-    const message = createBaseTestVariantStabilityAnalysis_FlakeRate() as any;
+  ): TestVariantStabilityAnalysisFlakeRate {
+    const message = createBaseTestVariantStabilityAnalysisFlakeRate() as any;
     message.isMet = object.isMet ?? false;
     message.runFlakyVerdicts = object.runFlakyVerdicts ?? 0;
     message.totalVerdicts = object.totalVerdicts ?? 0;
     message.flakeExamples =
-      object.flakeExamples?.map((e) => TestVariantStabilityAnalysis_FlakeRate_VerdictExample.fromPartial(e)) || [];
+      object.flakeExamples?.map((e) => TestVariantStabilityAnalysisFlakeRateVerdictExample.fromPartial(e)) || [];
     message.startPosition = object.startPosition ?? "0";
     message.endPosition = object.endPosition ?? "0";
     return message;
   },
 };
 
-function createBaseTestVariantStabilityAnalysis_FlakeRate_VerdictExample(): TestVariantStabilityAnalysis_FlakeRate_VerdictExample {
+function createBaseTestVariantStabilityAnalysisFlakeRateVerdictExample(): TestVariantStabilityAnalysisFlakeRateVerdictExample {
   return { position: "0", changelists: [], invocations: [] };
 }
 
-export const TestVariantStabilityAnalysis_FlakeRate_VerdictExample = {
+export const TestVariantStabilityAnalysisFlakeRateVerdictExample = {
   encode(
-    message: TestVariantStabilityAnalysis_FlakeRate_VerdictExample,
+    message: TestVariantStabilityAnalysisFlakeRateVerdictExample,
     writer: _m0.Writer = _m0.Writer.create(),
   ): _m0.Writer {
     if (message.position !== "0") {
@@ -2451,10 +2447,10 @@ export const TestVariantStabilityAnalysis_FlakeRate_VerdictExample = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantStabilityAnalysis_FlakeRate_VerdictExample {
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestVariantStabilityAnalysisFlakeRateVerdictExample {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTestVariantStabilityAnalysis_FlakeRate_VerdictExample() as any;
+    const message = createBaseTestVariantStabilityAnalysisFlakeRateVerdictExample() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -2488,7 +2484,7 @@ export const TestVariantStabilityAnalysis_FlakeRate_VerdictExample = {
     return message;
   },
 
-  fromJSON(object: any): TestVariantStabilityAnalysis_FlakeRate_VerdictExample {
+  fromJSON(object: any): TestVariantStabilityAnalysisFlakeRateVerdictExample {
     return {
       position: isSet(object.position) ? globalThis.String(object.position) : "0",
       changelists: globalThis.Array.isArray(object?.changelists)
@@ -2500,7 +2496,7 @@ export const TestVariantStabilityAnalysis_FlakeRate_VerdictExample = {
     };
   },
 
-  toJSON(message: TestVariantStabilityAnalysis_FlakeRate_VerdictExample): unknown {
+  toJSON(message: TestVariantStabilityAnalysisFlakeRateVerdictExample): unknown {
     const obj: any = {};
     if (message.position !== "0") {
       obj.position = message.position;
@@ -2514,15 +2510,15 @@ export const TestVariantStabilityAnalysis_FlakeRate_VerdictExample = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<TestVariantStabilityAnalysis_FlakeRate_VerdictExample>, I>>(
+  create<I extends Exact<DeepPartial<TestVariantStabilityAnalysisFlakeRateVerdictExample>, I>>(
     base?: I,
-  ): TestVariantStabilityAnalysis_FlakeRate_VerdictExample {
-    return TestVariantStabilityAnalysis_FlakeRate_VerdictExample.fromPartial(base ?? ({} as any));
+  ): TestVariantStabilityAnalysisFlakeRateVerdictExample {
+    return TestVariantStabilityAnalysisFlakeRateVerdictExample.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<TestVariantStabilityAnalysis_FlakeRate_VerdictExample>, I>>(
+  fromPartial<I extends Exact<DeepPartial<TestVariantStabilityAnalysisFlakeRateVerdictExample>, I>>(
     object: I,
-  ): TestVariantStabilityAnalysis_FlakeRate_VerdictExample {
-    const message = createBaseTestVariantStabilityAnalysis_FlakeRate_VerdictExample() as any;
+  ): TestVariantStabilityAnalysisFlakeRateVerdictExample {
+    const message = createBaseTestVariantStabilityAnalysisFlakeRateVerdictExample() as any;
     message.position = object.position ?? "0";
     message.changelists = object.changelists?.map((e) => Changelist.fromPartial(e)) || [];
     message.invocations = object.invocations?.map((e) => e) || [];

@@ -37,19 +37,19 @@ describe('Test RuleTopPanel component', () => {
       headers: {
         'X-Prpc-Grpc-Code': '0',
       },
-      body: ')]}\''+JSON.stringify(createMockDoneProgress()),
+      body: ')]}\'\n'+JSON.stringify(createMockDoneProgress()),
     });
     fetchMock.post('https://api-dot-crbug.com/prpc/monorail.v3.Issues/GetIssue', {
       headers: {
         'X-Prpc-Grpc-Code': '0',
       },
-      body: ')]}\'' + JSON.stringify(createMockBug()),
+      body: ')]}\'\n' + JSON.stringify(createMockBug()),
     });
     fetchMock.post('http://localhost/prpc/luci.analysis.v1.Rules/Get', {
       headers: {
         'X-Prpc-Grpc-Code': '0',
       },
-      body: ')]}\''+JSON.stringify(mockRule),
+      body: ')]}\'\n'+JSON.stringify(mockRule),
     });
 
     renderWithRouterAndClient(

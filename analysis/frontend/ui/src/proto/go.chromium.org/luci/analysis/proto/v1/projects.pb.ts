@@ -185,16 +185,16 @@ export interface BugManagementPolicy {
    * excluding failures for which a bug has already been filed. This is to
    * avoid duplicate bug filing.
    */
-  readonly metrics: readonly BugManagementPolicy_Metric[];
+  readonly metrics: readonly BugManagementPolicyMetric[];
   /**
    * Expanatory text of the problem the policy identified, shown on the
    * user interface when the user requests more information. Required.
    */
-  readonly explanation: BugManagementPolicy_Explanation | undefined;
+  readonly explanation: BugManagementPolicyExplanation | undefined;
 }
 
 /** A metric used to control activation of a bug-filing policy. */
-export interface BugManagementPolicy_Metric {
+export interface BugManagementPolicyMetric {
   /**
    * The identifier of the metric.
    *
@@ -225,7 +225,7 @@ export interface BugManagementPolicy_Metric {
  * Content displayed on the user interface, to explain the problem and
  * guide a developer to fix it.
  */
-export interface BugManagementPolicy_Explanation {
+export interface BugManagementPolicyExplanation {
   /**
    * A longer human-readable description of the problem this policy
    * has identified, in HTML.
@@ -627,10 +627,10 @@ export const BugManagementPolicy = {
       writer.uint32(24).int32(message.priority);
     }
     for (const v of message.metrics) {
-      BugManagementPolicy_Metric.encode(v!, writer.uint32(34).fork()).ldelim();
+      BugManagementPolicyMetric.encode(v!, writer.uint32(34).fork()).ldelim();
     }
     if (message.explanation !== undefined) {
-      BugManagementPolicy_Explanation.encode(message.explanation, writer.uint32(42).fork()).ldelim();
+      BugManagementPolicyExplanation.encode(message.explanation, writer.uint32(42).fork()).ldelim();
     }
     return writer;
   },
@@ -675,14 +675,14 @@ export const BugManagementPolicy = {
             break;
           }
 
-          message.metrics.push(BugManagementPolicy_Metric.decode(reader, reader.uint32()));
+          message.metrics.push(BugManagementPolicyMetric.decode(reader, reader.uint32()));
           continue;
         case 5:
           if (tag !== 42) {
             break;
           }
 
-          message.explanation = BugManagementPolicy_Explanation.decode(reader, reader.uint32());
+          message.explanation = BugManagementPolicyExplanation.decode(reader, reader.uint32());
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -700,9 +700,9 @@ export const BugManagementPolicy = {
       humanReadableName: isSet(object.humanReadableName) ? globalThis.String(object.humanReadableName) : "",
       priority: isSet(object.priority) ? buganizerPriorityFromJSON(object.priority) : 0,
       metrics: globalThis.Array.isArray(object?.metrics)
-        ? object.metrics.map((e: any) => BugManagementPolicy_Metric.fromJSON(e))
+        ? object.metrics.map((e: any) => BugManagementPolicyMetric.fromJSON(e))
         : [],
-      explanation: isSet(object.explanation) ? BugManagementPolicy_Explanation.fromJSON(object.explanation) : undefined,
+      explanation: isSet(object.explanation) ? BugManagementPolicyExplanation.fromJSON(object.explanation) : undefined,
     };
   },
 
@@ -721,10 +721,10 @@ export const BugManagementPolicy = {
       obj.priority = buganizerPriorityToJSON(message.priority);
     }
     if (message.metrics?.length) {
-      obj.metrics = message.metrics.map((e) => BugManagementPolicy_Metric.toJSON(e));
+      obj.metrics = message.metrics.map((e) => BugManagementPolicyMetric.toJSON(e));
     }
     if (message.explanation !== undefined) {
-      obj.explanation = BugManagementPolicy_Explanation.toJSON(message.explanation);
+      obj.explanation = BugManagementPolicyExplanation.toJSON(message.explanation);
     }
     return obj;
   },
@@ -738,20 +738,20 @@ export const BugManagementPolicy = {
     message.owners = object.owners?.map((e) => e) || [];
     message.humanReadableName = object.humanReadableName ?? "";
     message.priority = object.priority ?? 0;
-    message.metrics = object.metrics?.map((e) => BugManagementPolicy_Metric.fromPartial(e)) || [];
+    message.metrics = object.metrics?.map((e) => BugManagementPolicyMetric.fromPartial(e)) || [];
     message.explanation = (object.explanation !== undefined && object.explanation !== null)
-      ? BugManagementPolicy_Explanation.fromPartial(object.explanation)
+      ? BugManagementPolicyExplanation.fromPartial(object.explanation)
       : undefined;
     return message;
   },
 };
 
-function createBaseBugManagementPolicy_Metric(): BugManagementPolicy_Metric {
+function createBaseBugManagementPolicyMetric(): BugManagementPolicyMetric {
   return { metricId: "", activationThreshold: undefined, deactivationThreshold: undefined };
 }
 
-export const BugManagementPolicy_Metric = {
-  encode(message: BugManagementPolicy_Metric, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const BugManagementPolicyMetric = {
+  encode(message: BugManagementPolicyMetric, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.metricId !== "") {
       writer.uint32(10).string(message.metricId);
     }
@@ -764,10 +764,10 @@ export const BugManagementPolicy_Metric = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): BugManagementPolicy_Metric {
+  decode(input: _m0.Reader | Uint8Array, length?: number): BugManagementPolicyMetric {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBugManagementPolicy_Metric() as any;
+    const message = createBaseBugManagementPolicyMetric() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -801,7 +801,7 @@ export const BugManagementPolicy_Metric = {
     return message;
   },
 
-  fromJSON(object: any): BugManagementPolicy_Metric {
+  fromJSON(object: any): BugManagementPolicyMetric {
     return {
       metricId: isSet(object.metricId) ? globalThis.String(object.metricId) : "",
       activationThreshold: isSet(object.activationThreshold)
@@ -813,7 +813,7 @@ export const BugManagementPolicy_Metric = {
     };
   },
 
-  toJSON(message: BugManagementPolicy_Metric): unknown {
+  toJSON(message: BugManagementPolicyMetric): unknown {
     const obj: any = {};
     if (message.metricId !== "") {
       obj.metricId = message.metricId;
@@ -827,11 +827,11 @@ export const BugManagementPolicy_Metric = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<BugManagementPolicy_Metric>, I>>(base?: I): BugManagementPolicy_Metric {
-    return BugManagementPolicy_Metric.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<BugManagementPolicyMetric>, I>>(base?: I): BugManagementPolicyMetric {
+    return BugManagementPolicyMetric.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<BugManagementPolicy_Metric>, I>>(object: I): BugManagementPolicy_Metric {
-    const message = createBaseBugManagementPolicy_Metric() as any;
+  fromPartial<I extends Exact<DeepPartial<BugManagementPolicyMetric>, I>>(object: I): BugManagementPolicyMetric {
+    const message = createBaseBugManagementPolicyMetric() as any;
     message.metricId = object.metricId ?? "";
     message.activationThreshold = (object.activationThreshold !== undefined && object.activationThreshold !== null)
       ? MetricThreshold.fromPartial(object.activationThreshold)
@@ -844,12 +844,12 @@ export const BugManagementPolicy_Metric = {
   },
 };
 
-function createBaseBugManagementPolicy_Explanation(): BugManagementPolicy_Explanation {
+function createBaseBugManagementPolicyExplanation(): BugManagementPolicyExplanation {
   return { problemHtml: "", actionHtml: "" };
 }
 
-export const BugManagementPolicy_Explanation = {
-  encode(message: BugManagementPolicy_Explanation, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const BugManagementPolicyExplanation = {
+  encode(message: BugManagementPolicyExplanation, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.problemHtml !== "") {
       writer.uint32(10).string(message.problemHtml);
     }
@@ -859,10 +859,10 @@ export const BugManagementPolicy_Explanation = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): BugManagementPolicy_Explanation {
+  decode(input: _m0.Reader | Uint8Array, length?: number): BugManagementPolicyExplanation {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBugManagementPolicy_Explanation() as any;
+    const message = createBaseBugManagementPolicyExplanation() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -889,14 +889,14 @@ export const BugManagementPolicy_Explanation = {
     return message;
   },
 
-  fromJSON(object: any): BugManagementPolicy_Explanation {
+  fromJSON(object: any): BugManagementPolicyExplanation {
     return {
       problemHtml: isSet(object.problemHtml) ? globalThis.String(object.problemHtml) : "",
       actionHtml: isSet(object.actionHtml) ? globalThis.String(object.actionHtml) : "",
     };
   },
 
-  toJSON(message: BugManagementPolicy_Explanation): unknown {
+  toJSON(message: BugManagementPolicyExplanation): unknown {
     const obj: any = {};
     if (message.problemHtml !== "") {
       obj.problemHtml = message.problemHtml;
@@ -907,13 +907,13 @@ export const BugManagementPolicy_Explanation = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<BugManagementPolicy_Explanation>, I>>(base?: I): BugManagementPolicy_Explanation {
-    return BugManagementPolicy_Explanation.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<BugManagementPolicyExplanation>, I>>(base?: I): BugManagementPolicyExplanation {
+    return BugManagementPolicyExplanation.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<BugManagementPolicy_Explanation>, I>>(
+  fromPartial<I extends Exact<DeepPartial<BugManagementPolicyExplanation>, I>>(
     object: I,
-  ): BugManagementPolicy_Explanation {
-    const message = createBaseBugManagementPolicy_Explanation() as any;
+  ): BugManagementPolicyExplanation {
+    const message = createBaseBugManagementPolicyExplanation() as any;
     message.problemHtml = object.problemHtml ?? "";
     message.actionHtml = object.actionHtml ?? "";
     return message;

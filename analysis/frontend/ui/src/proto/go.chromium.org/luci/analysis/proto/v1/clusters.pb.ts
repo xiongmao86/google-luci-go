@@ -77,7 +77,7 @@ export interface ClusterRequest {
    * The test results to cluster. At most 1000 test results may be
    * clustered in one request.
    */
-  readonly testResults: readonly ClusterRequest_TestResult[];
+  readonly testResults: readonly ClusterRequestTestResult[];
 }
 
 /**
@@ -85,7 +85,7 @@ export interface ClusterRequest {
  * cluster it. The fields requested here may be expanded over time.
  * For example, variant information may be requested in future.
  */
-export interface ClusterRequest_TestResult {
+export interface ClusterRequestTestResult {
   /**
    * Opaque tag supplied by the caller, to be returned in the
    * response. Provided to assist correlating responses with requests.
@@ -109,7 +109,7 @@ export interface ClusterResponse {
    * the i-th ClusteredTestResult corresponds to the i-th
    * TestResult in the request.
    */
-  readonly clusteredTestResults: readonly ClusterResponse_ClusteredTestResult[];
+  readonly clusteredTestResults: readonly ClusterResponseClusteredTestResult[];
   /**
    * The versions of clustering algorithms, rules and project configuration
    * used to service this request. For debugging purposes only.
@@ -118,18 +118,18 @@ export interface ClusterResponse {
 }
 
 /** The cluster(s) a test result is contained in. */
-export interface ClusterResponse_ClusteredTestResult {
+export interface ClusterResponseClusteredTestResult {
   /**
    * Opaque tag supplied by the caller in the request. Provided to assist
    * the caller correlate responses with requests.
    */
   readonly requestTag: string;
   /** The clusters the test result is contained within. */
-  readonly clusters: readonly ClusterResponse_ClusteredTestResult_ClusterEntry[];
+  readonly clusters: readonly ClusterResponseClusteredTestResultClusterEntry[];
 }
 
 /** An individual cluster a test result is contained in. */
-export interface ClusterResponse_ClusteredTestResult_ClusterEntry {
+export interface ClusterResponseClusteredTestResultClusterEntry {
   /**
    * The unique identifier of the cluster.
    * If the algorithm is "rules", the cluster ID is also a rule ID.
@@ -213,7 +213,7 @@ export interface Cluster {
    *   abort or fail, so by definition the only test results counted here
    *   will be an unexpected fail/crash/abort.
    */
-  readonly metrics: { [key: string]: Cluster_TimewiseCounts };
+  readonly metrics: { [key: string]: ClusterTimewiseCounts };
   /**
    * The failure association rule equivalent to the cluster. Populated only
    * for suggested clusters where has_example = true.
@@ -226,27 +226,27 @@ export interface Cluster {
   readonly equivalentFailureAssociationRule: string;
 }
 
-export interface Cluster_Counts {
+export interface ClusterCounts {
   /** The value of the metric (summed over all failures). */
   readonly nominal: string;
 }
 
-export interface Cluster_TimewiseCounts {
+export interface ClusterTimewiseCounts {
   /** The impact value for the last day. */
   readonly oneDay:
-    | Cluster_Counts
+    | ClusterCounts
     | undefined;
   /** The impact value for the last three days. */
   readonly threeDay:
-    | Cluster_Counts
+    | ClusterCounts
     | undefined;
   /** The impact value for the last week. */
-  readonly sevenDay: Cluster_Counts | undefined;
+  readonly sevenDay: ClusterCounts | undefined;
 }
 
-export interface Cluster_MetricsEntry {
+export interface ClusterMetricsEntry {
   readonly key: string;
-  readonly value: Cluster_TimewiseCounts | undefined;
+  readonly value: ClusterTimewiseCounts | undefined;
 }
 
 /** Designed to conform with aip.dev/131. */
@@ -401,10 +401,10 @@ export interface ClusterSummary {
    * See the metrics field on the luci.analysis.v1.Cluster message for details
    * about valid metric identifiers.
    */
-  readonly metrics: { [key: string]: ClusterSummary_MetricValue };
+  readonly metrics: { [key: string]: ClusterSummaryMetricValue };
 }
 
-export interface ClusterSummary_MetricValue {
+export interface ClusterSummaryMetricValue {
   /**
    * The residual value of the cluster metric.
    * For bug clusters, the residual metric value is the metric value
@@ -424,9 +424,9 @@ export interface ClusterSummary_MetricValue {
   readonly dailyBreakdown: readonly string[];
 }
 
-export interface ClusterSummary_MetricsEntry {
+export interface ClusterSummaryMetricsEntry {
   readonly key: string;
-  readonly value: ClusterSummary_MetricValue | undefined;
+  readonly value: ClusterSummaryMetricValue | undefined;
 }
 
 export interface QueryClusterFailuresRequest {
@@ -481,7 +481,7 @@ export interface DistinctClusterFailure {
     | undefined;
   /** Details if the presubmit run associated with these results (if any). */
   readonly presubmitRun:
-    | DistinctClusterFailure_PresubmitRun
+    | DistinctClusterFailurePresubmitRun
     | undefined;
   /**
    * Whether the build was critical to a presubmit run succeeding.
@@ -490,7 +490,7 @@ export interface DistinctClusterFailure {
    */
   readonly isBuildCritical: boolean;
   /** The exonerations applied to the test variant verdict. */
-  readonly exonerations: readonly DistinctClusterFailure_Exoneration[];
+  readonly exonerations: readonly DistinctClusterFailureExoneration[];
   /**
    * The status of the build that contained this test result. Can be used
    * to filter incomplete results (e.g. where build was cancelled or had
@@ -533,13 +533,13 @@ export interface DistinctClusterFailure {
  * the test (e.g. a CL) is absolved from blame for the unexpected results
  * of the test variant.
  */
-export interface DistinctClusterFailure_Exoneration {
+export interface DistinctClusterFailureExoneration {
   /** The machine-readable reason for the exoneration. */
   readonly reason: ExonerationReason;
 }
 
 /** Representation of a presubmit run (e.g. LUCI CV Run). */
-export interface DistinctClusterFailure_PresubmitRun {
+export interface DistinctClusterFailurePresubmitRun {
   /**
    * Identity of the presubmit run that contains this test result.
    * This should be unique per "CQ+1"/"CQ+2" attempt on gerrit.
@@ -728,7 +728,7 @@ export interface ClusterHistoryDay {
   readonly date: string;
 }
 
-export interface ClusterHistoryDay_MetricsEntry {
+export interface ClusterHistoryDayMetricsEntry {
   readonly key: string;
   readonly value: number;
 }
@@ -743,7 +743,7 @@ export const ClusterRequest = {
       writer.uint32(10).string(message.project);
     }
     for (const v of message.testResults) {
-      ClusterRequest_TestResult.encode(v!, writer.uint32(18).fork()).ldelim();
+      ClusterRequestTestResult.encode(v!, writer.uint32(18).fork()).ldelim();
     }
     return writer;
   },
@@ -767,7 +767,7 @@ export const ClusterRequest = {
             break;
           }
 
-          message.testResults.push(ClusterRequest_TestResult.decode(reader, reader.uint32()));
+          message.testResults.push(ClusterRequestTestResult.decode(reader, reader.uint32()));
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -782,7 +782,7 @@ export const ClusterRequest = {
     return {
       project: isSet(object.project) ? globalThis.String(object.project) : "",
       testResults: globalThis.Array.isArray(object?.testResults)
-        ? object.testResults.map((e: any) => ClusterRequest_TestResult.fromJSON(e))
+        ? object.testResults.map((e: any) => ClusterRequestTestResult.fromJSON(e))
         : [],
     };
   },
@@ -793,7 +793,7 @@ export const ClusterRequest = {
       obj.project = message.project;
     }
     if (message.testResults?.length) {
-      obj.testResults = message.testResults.map((e) => ClusterRequest_TestResult.toJSON(e));
+      obj.testResults = message.testResults.map((e) => ClusterRequestTestResult.toJSON(e));
     }
     return obj;
   },
@@ -804,17 +804,17 @@ export const ClusterRequest = {
   fromPartial<I extends Exact<DeepPartial<ClusterRequest>, I>>(object: I): ClusterRequest {
     const message = createBaseClusterRequest() as any;
     message.project = object.project ?? "";
-    message.testResults = object.testResults?.map((e) => ClusterRequest_TestResult.fromPartial(e)) || [];
+    message.testResults = object.testResults?.map((e) => ClusterRequestTestResult.fromPartial(e)) || [];
     return message;
   },
 };
 
-function createBaseClusterRequest_TestResult(): ClusterRequest_TestResult {
+function createBaseClusterRequestTestResult(): ClusterRequestTestResult {
   return { requestTag: "", testId: "", failureReason: undefined };
 }
 
-export const ClusterRequest_TestResult = {
-  encode(message: ClusterRequest_TestResult, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const ClusterRequestTestResult = {
+  encode(message: ClusterRequestTestResult, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.requestTag !== "") {
       writer.uint32(10).string(message.requestTag);
     }
@@ -827,10 +827,10 @@ export const ClusterRequest_TestResult = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterRequest_TestResult {
+  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterRequestTestResult {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseClusterRequest_TestResult() as any;
+    const message = createBaseClusterRequestTestResult() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -864,7 +864,7 @@ export const ClusterRequest_TestResult = {
     return message;
   },
 
-  fromJSON(object: any): ClusterRequest_TestResult {
+  fromJSON(object: any): ClusterRequestTestResult {
     return {
       requestTag: isSet(object.requestTag) ? globalThis.String(object.requestTag) : "",
       testId: isSet(object.testId) ? globalThis.String(object.testId) : "",
@@ -872,7 +872,7 @@ export const ClusterRequest_TestResult = {
     };
   },
 
-  toJSON(message: ClusterRequest_TestResult): unknown {
+  toJSON(message: ClusterRequestTestResult): unknown {
     const obj: any = {};
     if (message.requestTag !== "") {
       obj.requestTag = message.requestTag;
@@ -886,11 +886,11 @@ export const ClusterRequest_TestResult = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<ClusterRequest_TestResult>, I>>(base?: I): ClusterRequest_TestResult {
-    return ClusterRequest_TestResult.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<ClusterRequestTestResult>, I>>(base?: I): ClusterRequestTestResult {
+    return ClusterRequestTestResult.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<ClusterRequest_TestResult>, I>>(object: I): ClusterRequest_TestResult {
-    const message = createBaseClusterRequest_TestResult() as any;
+  fromPartial<I extends Exact<DeepPartial<ClusterRequestTestResult>, I>>(object: I): ClusterRequestTestResult {
+    const message = createBaseClusterRequestTestResult() as any;
     message.requestTag = object.requestTag ?? "";
     message.testId = object.testId ?? "";
     message.failureReason = (object.failureReason !== undefined && object.failureReason !== null)
@@ -907,7 +907,7 @@ function createBaseClusterResponse(): ClusterResponse {
 export const ClusterResponse = {
   encode(message: ClusterResponse, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     for (const v of message.clusteredTestResults) {
-      ClusterResponse_ClusteredTestResult.encode(v!, writer.uint32(10).fork()).ldelim();
+      ClusterResponseClusteredTestResult.encode(v!, writer.uint32(10).fork()).ldelim();
     }
     if (message.clusteringVersion !== undefined) {
       ClusteringVersion.encode(message.clusteringVersion, writer.uint32(18).fork()).ldelim();
@@ -927,7 +927,7 @@ export const ClusterResponse = {
             break;
           }
 
-          message.clusteredTestResults.push(ClusterResponse_ClusteredTestResult.decode(reader, reader.uint32()));
+          message.clusteredTestResults.push(ClusterResponseClusteredTestResult.decode(reader, reader.uint32()));
           continue;
         case 2:
           if (tag !== 18) {
@@ -948,7 +948,7 @@ export const ClusterResponse = {
   fromJSON(object: any): ClusterResponse {
     return {
       clusteredTestResults: globalThis.Array.isArray(object?.clusteredTestResults)
-        ? object.clusteredTestResults.map((e: any) => ClusterResponse_ClusteredTestResult.fromJSON(e))
+        ? object.clusteredTestResults.map((e: any) => ClusterResponseClusteredTestResult.fromJSON(e))
         : [],
       clusteringVersion: isSet(object.clusteringVersion)
         ? ClusteringVersion.fromJSON(object.clusteringVersion)
@@ -959,7 +959,7 @@ export const ClusterResponse = {
   toJSON(message: ClusterResponse): unknown {
     const obj: any = {};
     if (message.clusteredTestResults?.length) {
-      obj.clusteredTestResults = message.clusteredTestResults.map((e) => ClusterResponse_ClusteredTestResult.toJSON(e));
+      obj.clusteredTestResults = message.clusteredTestResults.map((e) => ClusterResponseClusteredTestResult.toJSON(e));
     }
     if (message.clusteringVersion !== undefined) {
       obj.clusteringVersion = ClusteringVersion.toJSON(message.clusteringVersion);
@@ -973,7 +973,7 @@ export const ClusterResponse = {
   fromPartial<I extends Exact<DeepPartial<ClusterResponse>, I>>(object: I): ClusterResponse {
     const message = createBaseClusterResponse() as any;
     message.clusteredTestResults =
-      object.clusteredTestResults?.map((e) => ClusterResponse_ClusteredTestResult.fromPartial(e)) || [];
+      object.clusteredTestResults?.map((e) => ClusterResponseClusteredTestResult.fromPartial(e)) || [];
     message.clusteringVersion = (object.clusteringVersion !== undefined && object.clusteringVersion !== null)
       ? ClusteringVersion.fromPartial(object.clusteringVersion)
       : undefined;
@@ -981,25 +981,25 @@ export const ClusterResponse = {
   },
 };
 
-function createBaseClusterResponse_ClusteredTestResult(): ClusterResponse_ClusteredTestResult {
+function createBaseClusterResponseClusteredTestResult(): ClusterResponseClusteredTestResult {
   return { requestTag: "", clusters: [] };
 }
 
-export const ClusterResponse_ClusteredTestResult = {
-  encode(message: ClusterResponse_ClusteredTestResult, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const ClusterResponseClusteredTestResult = {
+  encode(message: ClusterResponseClusteredTestResult, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.requestTag !== "") {
       writer.uint32(10).string(message.requestTag);
     }
     for (const v of message.clusters) {
-      ClusterResponse_ClusteredTestResult_ClusterEntry.encode(v!, writer.uint32(18).fork()).ldelim();
+      ClusterResponseClusteredTestResultClusterEntry.encode(v!, writer.uint32(18).fork()).ldelim();
     }
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterResponse_ClusteredTestResult {
+  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterResponseClusteredTestResult {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseClusterResponse_ClusteredTestResult() as any;
+    const message = createBaseClusterResponseClusteredTestResult() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1015,7 +1015,7 @@ export const ClusterResponse_ClusteredTestResult = {
             break;
           }
 
-          message.clusters.push(ClusterResponse_ClusteredTestResult_ClusterEntry.decode(reader, reader.uint32()));
+          message.clusters.push(ClusterResponseClusteredTestResultClusterEntry.decode(reader, reader.uint32()));
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -1026,49 +1026,48 @@ export const ClusterResponse_ClusteredTestResult = {
     return message;
   },
 
-  fromJSON(object: any): ClusterResponse_ClusteredTestResult {
+  fromJSON(object: any): ClusterResponseClusteredTestResult {
     return {
       requestTag: isSet(object.requestTag) ? globalThis.String(object.requestTag) : "",
       clusters: globalThis.Array.isArray(object?.clusters)
-        ? object.clusters.map((e: any) => ClusterResponse_ClusteredTestResult_ClusterEntry.fromJSON(e))
+        ? object.clusters.map((e: any) => ClusterResponseClusteredTestResultClusterEntry.fromJSON(e))
         : [],
     };
   },
 
-  toJSON(message: ClusterResponse_ClusteredTestResult): unknown {
+  toJSON(message: ClusterResponseClusteredTestResult): unknown {
     const obj: any = {};
     if (message.requestTag !== "") {
       obj.requestTag = message.requestTag;
     }
     if (message.clusters?.length) {
-      obj.clusters = message.clusters.map((e) => ClusterResponse_ClusteredTestResult_ClusterEntry.toJSON(e));
+      obj.clusters = message.clusters.map((e) => ClusterResponseClusteredTestResultClusterEntry.toJSON(e));
     }
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<ClusterResponse_ClusteredTestResult>, I>>(
+  create<I extends Exact<DeepPartial<ClusterResponseClusteredTestResult>, I>>(
     base?: I,
-  ): ClusterResponse_ClusteredTestResult {
-    return ClusterResponse_ClusteredTestResult.fromPartial(base ?? ({} as any));
+  ): ClusterResponseClusteredTestResult {
+    return ClusterResponseClusteredTestResult.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<ClusterResponse_ClusteredTestResult>, I>>(
+  fromPartial<I extends Exact<DeepPartial<ClusterResponseClusteredTestResult>, I>>(
     object: I,
-  ): ClusterResponse_ClusteredTestResult {
-    const message = createBaseClusterResponse_ClusteredTestResult() as any;
+  ): ClusterResponseClusteredTestResult {
+    const message = createBaseClusterResponseClusteredTestResult() as any;
     message.requestTag = object.requestTag ?? "";
-    message.clusters = object.clusters?.map((e) => ClusterResponse_ClusteredTestResult_ClusterEntry.fromPartial(e)) ||
-      [];
+    message.clusters = object.clusters?.map((e) => ClusterResponseClusteredTestResultClusterEntry.fromPartial(e)) || [];
     return message;
   },
 };
 
-function createBaseClusterResponse_ClusteredTestResult_ClusterEntry(): ClusterResponse_ClusteredTestResult_ClusterEntry {
+function createBaseClusterResponseClusteredTestResultClusterEntry(): ClusterResponseClusteredTestResultClusterEntry {
   return { clusterId: undefined, bug: undefined };
 }
 
-export const ClusterResponse_ClusteredTestResult_ClusterEntry = {
+export const ClusterResponseClusteredTestResultClusterEntry = {
   encode(
-    message: ClusterResponse_ClusteredTestResult_ClusterEntry,
+    message: ClusterResponseClusteredTestResultClusterEntry,
     writer: _m0.Writer = _m0.Writer.create(),
   ): _m0.Writer {
     if (message.clusterId !== undefined) {
@@ -1080,10 +1079,10 @@ export const ClusterResponse_ClusteredTestResult_ClusterEntry = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterResponse_ClusteredTestResult_ClusterEntry {
+  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterResponseClusteredTestResultClusterEntry {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseClusterResponse_ClusteredTestResult_ClusterEntry() as any;
+    const message = createBaseClusterResponseClusteredTestResultClusterEntry() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1110,14 +1109,14 @@ export const ClusterResponse_ClusteredTestResult_ClusterEntry = {
     return message;
   },
 
-  fromJSON(object: any): ClusterResponse_ClusteredTestResult_ClusterEntry {
+  fromJSON(object: any): ClusterResponseClusteredTestResultClusterEntry {
     return {
       clusterId: isSet(object.clusterId) ? ClusterId.fromJSON(object.clusterId) : undefined,
       bug: isSet(object.bug) ? AssociatedBug.fromJSON(object.bug) : undefined,
     };
   },
 
-  toJSON(message: ClusterResponse_ClusteredTestResult_ClusterEntry): unknown {
+  toJSON(message: ClusterResponseClusteredTestResultClusterEntry): unknown {
     const obj: any = {};
     if (message.clusterId !== undefined) {
       obj.clusterId = ClusterId.toJSON(message.clusterId);
@@ -1128,15 +1127,15 @@ export const ClusterResponse_ClusteredTestResult_ClusterEntry = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<ClusterResponse_ClusteredTestResult_ClusterEntry>, I>>(
+  create<I extends Exact<DeepPartial<ClusterResponseClusteredTestResultClusterEntry>, I>>(
     base?: I,
-  ): ClusterResponse_ClusteredTestResult_ClusterEntry {
-    return ClusterResponse_ClusteredTestResult_ClusterEntry.fromPartial(base ?? ({} as any));
+  ): ClusterResponseClusteredTestResultClusterEntry {
+    return ClusterResponseClusteredTestResultClusterEntry.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<ClusterResponse_ClusteredTestResult_ClusterEntry>, I>>(
+  fromPartial<I extends Exact<DeepPartial<ClusterResponseClusteredTestResultClusterEntry>, I>>(
     object: I,
-  ): ClusterResponse_ClusteredTestResult_ClusterEntry {
-    const message = createBaseClusterResponse_ClusteredTestResult_ClusterEntry() as any;
+  ): ClusterResponseClusteredTestResultClusterEntry {
+    const message = createBaseClusterResponseClusteredTestResultClusterEntry() as any;
     message.clusterId = (object.clusterId !== undefined && object.clusterId !== null)
       ? ClusterId.fromPartial(object.clusterId)
       : undefined;
@@ -1307,7 +1306,7 @@ export const Cluster = {
       writer.uint32(26).string(message.title);
     }
     Object.entries(message.metrics).forEach(([key, value]) => {
-      Cluster_MetricsEntry.encode({ key: key as any, value }, writer.uint32(82).fork()).ldelim();
+      ClusterMetricsEntry.encode({ key: key as any, value }, writer.uint32(82).fork()).ldelim();
     });
     if (message.equivalentFailureAssociationRule !== "") {
       writer.uint32(58).string(message.equivalentFailureAssociationRule);
@@ -1348,7 +1347,7 @@ export const Cluster = {
             break;
           }
 
-          const entry10 = Cluster_MetricsEntry.decode(reader, reader.uint32());
+          const entry10 = ClusterMetricsEntry.decode(reader, reader.uint32());
           if (entry10.value !== undefined) {
             message.metrics[entry10.key] = entry10.value;
           }
@@ -1375,8 +1374,8 @@ export const Cluster = {
       hasExample: isSet(object.hasExample) ? globalThis.Boolean(object.hasExample) : false,
       title: isSet(object.title) ? globalThis.String(object.title) : "",
       metrics: isObject(object.metrics)
-        ? Object.entries(object.metrics).reduce<{ [key: string]: Cluster_TimewiseCounts }>((acc, [key, value]) => {
-          acc[key] = Cluster_TimewiseCounts.fromJSON(value);
+        ? Object.entries(object.metrics).reduce<{ [key: string]: ClusterTimewiseCounts }>((acc, [key, value]) => {
+          acc[key] = ClusterTimewiseCounts.fromJSON(value);
           return acc;
         }, {})
         : {},
@@ -1402,7 +1401,7 @@ export const Cluster = {
       if (entries.length > 0) {
         obj.metrics = {};
         entries.forEach(([k, v]) => {
-          obj.metrics[k] = Cluster_TimewiseCounts.toJSON(v);
+          obj.metrics[k] = ClusterTimewiseCounts.toJSON(v);
         });
       }
     }
@@ -1420,10 +1419,10 @@ export const Cluster = {
     message.name = object.name ?? "";
     message.hasExample = object.hasExample ?? false;
     message.title = object.title ?? "";
-    message.metrics = Object.entries(object.metrics ?? {}).reduce<{ [key: string]: Cluster_TimewiseCounts }>(
+    message.metrics = Object.entries(object.metrics ?? {}).reduce<{ [key: string]: ClusterTimewiseCounts }>(
       (acc, [key, value]) => {
         if (value !== undefined) {
-          acc[key] = Cluster_TimewiseCounts.fromPartial(value);
+          acc[key] = ClusterTimewiseCounts.fromPartial(value);
         }
         return acc;
       },
@@ -1434,22 +1433,22 @@ export const Cluster = {
   },
 };
 
-function createBaseCluster_Counts(): Cluster_Counts {
+function createBaseClusterCounts(): ClusterCounts {
   return { nominal: "0" };
 }
 
-export const Cluster_Counts = {
-  encode(message: Cluster_Counts, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const ClusterCounts = {
+  encode(message: ClusterCounts, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.nominal !== "0") {
       writer.uint32(8).int64(message.nominal);
     }
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): Cluster_Counts {
+  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterCounts {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseCluster_Counts() as any;
+    const message = createBaseClusterCounts() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1469,11 +1468,11 @@ export const Cluster_Counts = {
     return message;
   },
 
-  fromJSON(object: any): Cluster_Counts {
+  fromJSON(object: any): ClusterCounts {
     return { nominal: isSet(object.nominal) ? globalThis.String(object.nominal) : "0" };
   },
 
-  toJSON(message: Cluster_Counts): unknown {
+  toJSON(message: ClusterCounts): unknown {
     const obj: any = {};
     if (message.nominal !== "0") {
       obj.nominal = message.nominal;
@@ -1481,38 +1480,38 @@ export const Cluster_Counts = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<Cluster_Counts>, I>>(base?: I): Cluster_Counts {
-    return Cluster_Counts.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<ClusterCounts>, I>>(base?: I): ClusterCounts {
+    return ClusterCounts.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<Cluster_Counts>, I>>(object: I): Cluster_Counts {
-    const message = createBaseCluster_Counts() as any;
+  fromPartial<I extends Exact<DeepPartial<ClusterCounts>, I>>(object: I): ClusterCounts {
+    const message = createBaseClusterCounts() as any;
     message.nominal = object.nominal ?? "0";
     return message;
   },
 };
 
-function createBaseCluster_TimewiseCounts(): Cluster_TimewiseCounts {
+function createBaseClusterTimewiseCounts(): ClusterTimewiseCounts {
   return { oneDay: undefined, threeDay: undefined, sevenDay: undefined };
 }
 
-export const Cluster_TimewiseCounts = {
-  encode(message: Cluster_TimewiseCounts, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const ClusterTimewiseCounts = {
+  encode(message: ClusterTimewiseCounts, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.oneDay !== undefined) {
-      Cluster_Counts.encode(message.oneDay, writer.uint32(18).fork()).ldelim();
+      ClusterCounts.encode(message.oneDay, writer.uint32(18).fork()).ldelim();
     }
     if (message.threeDay !== undefined) {
-      Cluster_Counts.encode(message.threeDay, writer.uint32(26).fork()).ldelim();
+      ClusterCounts.encode(message.threeDay, writer.uint32(26).fork()).ldelim();
     }
     if (message.sevenDay !== undefined) {
-      Cluster_Counts.encode(message.sevenDay, writer.uint32(34).fork()).ldelim();
+      ClusterCounts.encode(message.sevenDay, writer.uint32(34).fork()).ldelim();
     }
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): Cluster_TimewiseCounts {
+  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterTimewiseCounts {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseCluster_TimewiseCounts() as any;
+    const message = createBaseClusterTimewiseCounts() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1521,21 +1520,21 @@ export const Cluster_TimewiseCounts = {
             break;
           }
 
-          message.oneDay = Cluster_Counts.decode(reader, reader.uint32());
+          message.oneDay = ClusterCounts.decode(reader, reader.uint32());
           continue;
         case 3:
           if (tag !== 26) {
             break;
           }
 
-          message.threeDay = Cluster_Counts.decode(reader, reader.uint32());
+          message.threeDay = ClusterCounts.decode(reader, reader.uint32());
           continue;
         case 4:
           if (tag !== 34) {
             break;
           }
 
-          message.sevenDay = Cluster_Counts.decode(reader, reader.uint32());
+          message.sevenDay = ClusterCounts.decode(reader, reader.uint32());
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -1546,65 +1545,65 @@ export const Cluster_TimewiseCounts = {
     return message;
   },
 
-  fromJSON(object: any): Cluster_TimewiseCounts {
+  fromJSON(object: any): ClusterTimewiseCounts {
     return {
-      oneDay: isSet(object.oneDay) ? Cluster_Counts.fromJSON(object.oneDay) : undefined,
-      threeDay: isSet(object.threeDay) ? Cluster_Counts.fromJSON(object.threeDay) : undefined,
-      sevenDay: isSet(object.sevenDay) ? Cluster_Counts.fromJSON(object.sevenDay) : undefined,
+      oneDay: isSet(object.oneDay) ? ClusterCounts.fromJSON(object.oneDay) : undefined,
+      threeDay: isSet(object.threeDay) ? ClusterCounts.fromJSON(object.threeDay) : undefined,
+      sevenDay: isSet(object.sevenDay) ? ClusterCounts.fromJSON(object.sevenDay) : undefined,
     };
   },
 
-  toJSON(message: Cluster_TimewiseCounts): unknown {
+  toJSON(message: ClusterTimewiseCounts): unknown {
     const obj: any = {};
     if (message.oneDay !== undefined) {
-      obj.oneDay = Cluster_Counts.toJSON(message.oneDay);
+      obj.oneDay = ClusterCounts.toJSON(message.oneDay);
     }
     if (message.threeDay !== undefined) {
-      obj.threeDay = Cluster_Counts.toJSON(message.threeDay);
+      obj.threeDay = ClusterCounts.toJSON(message.threeDay);
     }
     if (message.sevenDay !== undefined) {
-      obj.sevenDay = Cluster_Counts.toJSON(message.sevenDay);
+      obj.sevenDay = ClusterCounts.toJSON(message.sevenDay);
     }
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<Cluster_TimewiseCounts>, I>>(base?: I): Cluster_TimewiseCounts {
-    return Cluster_TimewiseCounts.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<ClusterTimewiseCounts>, I>>(base?: I): ClusterTimewiseCounts {
+    return ClusterTimewiseCounts.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<Cluster_TimewiseCounts>, I>>(object: I): Cluster_TimewiseCounts {
-    const message = createBaseCluster_TimewiseCounts() as any;
+  fromPartial<I extends Exact<DeepPartial<ClusterTimewiseCounts>, I>>(object: I): ClusterTimewiseCounts {
+    const message = createBaseClusterTimewiseCounts() as any;
     message.oneDay = (object.oneDay !== undefined && object.oneDay !== null)
-      ? Cluster_Counts.fromPartial(object.oneDay)
+      ? ClusterCounts.fromPartial(object.oneDay)
       : undefined;
     message.threeDay = (object.threeDay !== undefined && object.threeDay !== null)
-      ? Cluster_Counts.fromPartial(object.threeDay)
+      ? ClusterCounts.fromPartial(object.threeDay)
       : undefined;
     message.sevenDay = (object.sevenDay !== undefined && object.sevenDay !== null)
-      ? Cluster_Counts.fromPartial(object.sevenDay)
+      ? ClusterCounts.fromPartial(object.sevenDay)
       : undefined;
     return message;
   },
 };
 
-function createBaseCluster_MetricsEntry(): Cluster_MetricsEntry {
+function createBaseClusterMetricsEntry(): ClusterMetricsEntry {
   return { key: "", value: undefined };
 }
 
-export const Cluster_MetricsEntry = {
-  encode(message: Cluster_MetricsEntry, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const ClusterMetricsEntry = {
+  encode(message: ClusterMetricsEntry, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.key !== "") {
       writer.uint32(10).string(message.key);
     }
     if (message.value !== undefined) {
-      Cluster_TimewiseCounts.encode(message.value, writer.uint32(18).fork()).ldelim();
+      ClusterTimewiseCounts.encode(message.value, writer.uint32(18).fork()).ldelim();
     }
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): Cluster_MetricsEntry {
+  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterMetricsEntry {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseCluster_MetricsEntry() as any;
+    const message = createBaseClusterMetricsEntry() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -1620,7 +1619,7 @@ export const Cluster_MetricsEntry = {
             break;
           }
 
-          message.value = Cluster_TimewiseCounts.decode(reader, reader.uint32());
+          message.value = ClusterTimewiseCounts.decode(reader, reader.uint32());
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -1631,32 +1630,32 @@ export const Cluster_MetricsEntry = {
     return message;
   },
 
-  fromJSON(object: any): Cluster_MetricsEntry {
+  fromJSON(object: any): ClusterMetricsEntry {
     return {
       key: isSet(object.key) ? globalThis.String(object.key) : "",
-      value: isSet(object.value) ? Cluster_TimewiseCounts.fromJSON(object.value) : undefined,
+      value: isSet(object.value) ? ClusterTimewiseCounts.fromJSON(object.value) : undefined,
     };
   },
 
-  toJSON(message: Cluster_MetricsEntry): unknown {
+  toJSON(message: ClusterMetricsEntry): unknown {
     const obj: any = {};
     if (message.key !== "") {
       obj.key = message.key;
     }
     if (message.value !== undefined) {
-      obj.value = Cluster_TimewiseCounts.toJSON(message.value);
+      obj.value = ClusterTimewiseCounts.toJSON(message.value);
     }
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<Cluster_MetricsEntry>, I>>(base?: I): Cluster_MetricsEntry {
-    return Cluster_MetricsEntry.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<ClusterMetricsEntry>, I>>(base?: I): ClusterMetricsEntry {
+    return ClusterMetricsEntry.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<Cluster_MetricsEntry>, I>>(object: I): Cluster_MetricsEntry {
-    const message = createBaseCluster_MetricsEntry() as any;
+  fromPartial<I extends Exact<DeepPartial<ClusterMetricsEntry>, I>>(object: I): ClusterMetricsEntry {
+    const message = createBaseClusterMetricsEntry() as any;
     message.key = object.key ?? "";
     message.value = (object.value !== undefined && object.value !== null)
-      ? Cluster_TimewiseCounts.fromPartial(object.value)
+      ? ClusterTimewiseCounts.fromPartial(object.value)
       : undefined;
     return message;
   },
@@ -2044,7 +2043,7 @@ export const ClusterSummary = {
       AssociatedBug.encode(message.bug, writer.uint32(26).fork()).ldelim();
     }
     Object.entries(message.metrics).forEach(([key, value]) => {
-      ClusterSummary_MetricsEntry.encode({ key: key as any, value }, writer.uint32(58).fork()).ldelim();
+      ClusterSummaryMetricsEntry.encode({ key: key as any, value }, writer.uint32(58).fork()).ldelim();
     });
     return writer;
   },
@@ -2082,7 +2081,7 @@ export const ClusterSummary = {
             break;
           }
 
-          const entry7 = ClusterSummary_MetricsEntry.decode(reader, reader.uint32());
+          const entry7 = ClusterSummaryMetricsEntry.decode(reader, reader.uint32());
           if (entry7.value !== undefined) {
             message.metrics[entry7.key] = entry7.value;
           }
@@ -2102,8 +2101,8 @@ export const ClusterSummary = {
       title: isSet(object.title) ? globalThis.String(object.title) : "",
       bug: isSet(object.bug) ? AssociatedBug.fromJSON(object.bug) : undefined,
       metrics: isObject(object.metrics)
-        ? Object.entries(object.metrics).reduce<{ [key: string]: ClusterSummary_MetricValue }>((acc, [key, value]) => {
-          acc[key] = ClusterSummary_MetricValue.fromJSON(value);
+        ? Object.entries(object.metrics).reduce<{ [key: string]: ClusterSummaryMetricValue }>((acc, [key, value]) => {
+          acc[key] = ClusterSummaryMetricValue.fromJSON(value);
           return acc;
         }, {})
         : {},
@@ -2126,7 +2125,7 @@ export const ClusterSummary = {
       if (entries.length > 0) {
         obj.metrics = {};
         entries.forEach(([k, v]) => {
-          obj.metrics[k] = ClusterSummary_MetricValue.toJSON(v);
+          obj.metrics[k] = ClusterSummaryMetricValue.toJSON(v);
         });
       }
     }
@@ -2143,10 +2142,10 @@ export const ClusterSummary = {
       : undefined;
     message.title = object.title ?? "";
     message.bug = (object.bug !== undefined && object.bug !== null) ? AssociatedBug.fromPartial(object.bug) : undefined;
-    message.metrics = Object.entries(object.metrics ?? {}).reduce<{ [key: string]: ClusterSummary_MetricValue }>(
+    message.metrics = Object.entries(object.metrics ?? {}).reduce<{ [key: string]: ClusterSummaryMetricValue }>(
       (acc, [key, value]) => {
         if (value !== undefined) {
-          acc[key] = ClusterSummary_MetricValue.fromPartial(value);
+          acc[key] = ClusterSummaryMetricValue.fromPartial(value);
         }
         return acc;
       },
@@ -2156,12 +2155,12 @@ export const ClusterSummary = {
   },
 };
 
-function createBaseClusterSummary_MetricValue(): ClusterSummary_MetricValue {
+function createBaseClusterSummaryMetricValue(): ClusterSummaryMetricValue {
   return { value: "0", dailyBreakdown: [] };
 }
 
-export const ClusterSummary_MetricValue = {
-  encode(message: ClusterSummary_MetricValue, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const ClusterSummaryMetricValue = {
+  encode(message: ClusterSummaryMetricValue, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.value !== "0") {
       writer.uint32(8).int64(message.value);
     }
@@ -2173,10 +2172,10 @@ export const ClusterSummary_MetricValue = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterSummary_MetricValue {
+  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterSummaryMetricValue {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseClusterSummary_MetricValue() as any;
+    const message = createBaseClusterSummaryMetricValue() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -2213,7 +2212,7 @@ export const ClusterSummary_MetricValue = {
     return message;
   },
 
-  fromJSON(object: any): ClusterSummary_MetricValue {
+  fromJSON(object: any): ClusterSummaryMetricValue {
     return {
       value: isSet(object.value) ? globalThis.String(object.value) : "0",
       dailyBreakdown: globalThis.Array.isArray(object?.dailyBreakdown)
@@ -2222,7 +2221,7 @@ export const ClusterSummary_MetricValue = {
     };
   },
 
-  toJSON(message: ClusterSummary_MetricValue): unknown {
+  toJSON(message: ClusterSummaryMetricValue): unknown {
     const obj: any = {};
     if (message.value !== "0") {
       obj.value = message.value;
@@ -2233,36 +2232,36 @@ export const ClusterSummary_MetricValue = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<ClusterSummary_MetricValue>, I>>(base?: I): ClusterSummary_MetricValue {
-    return ClusterSummary_MetricValue.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<ClusterSummaryMetricValue>, I>>(base?: I): ClusterSummaryMetricValue {
+    return ClusterSummaryMetricValue.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<ClusterSummary_MetricValue>, I>>(object: I): ClusterSummary_MetricValue {
-    const message = createBaseClusterSummary_MetricValue() as any;
+  fromPartial<I extends Exact<DeepPartial<ClusterSummaryMetricValue>, I>>(object: I): ClusterSummaryMetricValue {
+    const message = createBaseClusterSummaryMetricValue() as any;
     message.value = object.value ?? "0";
     message.dailyBreakdown = object.dailyBreakdown?.map((e) => e) || [];
     return message;
   },
 };
 
-function createBaseClusterSummary_MetricsEntry(): ClusterSummary_MetricsEntry {
+function createBaseClusterSummaryMetricsEntry(): ClusterSummaryMetricsEntry {
   return { key: "", value: undefined };
 }
 
-export const ClusterSummary_MetricsEntry = {
-  encode(message: ClusterSummary_MetricsEntry, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const ClusterSummaryMetricsEntry = {
+  encode(message: ClusterSummaryMetricsEntry, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.key !== "") {
       writer.uint32(10).string(message.key);
     }
     if (message.value !== undefined) {
-      ClusterSummary_MetricValue.encode(message.value, writer.uint32(18).fork()).ldelim();
+      ClusterSummaryMetricValue.encode(message.value, writer.uint32(18).fork()).ldelim();
     }
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterSummary_MetricsEntry {
+  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterSummaryMetricsEntry {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseClusterSummary_MetricsEntry() as any;
+    const message = createBaseClusterSummaryMetricsEntry() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -2278,7 +2277,7 @@ export const ClusterSummary_MetricsEntry = {
             break;
           }
 
-          message.value = ClusterSummary_MetricValue.decode(reader, reader.uint32());
+          message.value = ClusterSummaryMetricValue.decode(reader, reader.uint32());
           continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -2289,32 +2288,32 @@ export const ClusterSummary_MetricsEntry = {
     return message;
   },
 
-  fromJSON(object: any): ClusterSummary_MetricsEntry {
+  fromJSON(object: any): ClusterSummaryMetricsEntry {
     return {
       key: isSet(object.key) ? globalThis.String(object.key) : "",
-      value: isSet(object.value) ? ClusterSummary_MetricValue.fromJSON(object.value) : undefined,
+      value: isSet(object.value) ? ClusterSummaryMetricValue.fromJSON(object.value) : undefined,
     };
   },
 
-  toJSON(message: ClusterSummary_MetricsEntry): unknown {
+  toJSON(message: ClusterSummaryMetricsEntry): unknown {
     const obj: any = {};
     if (message.key !== "") {
       obj.key = message.key;
     }
     if (message.value !== undefined) {
-      obj.value = ClusterSummary_MetricValue.toJSON(message.value);
+      obj.value = ClusterSummaryMetricValue.toJSON(message.value);
     }
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<ClusterSummary_MetricsEntry>, I>>(base?: I): ClusterSummary_MetricsEntry {
-    return ClusterSummary_MetricsEntry.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<ClusterSummaryMetricsEntry>, I>>(base?: I): ClusterSummaryMetricsEntry {
+    return ClusterSummaryMetricsEntry.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<ClusterSummary_MetricsEntry>, I>>(object: I): ClusterSummary_MetricsEntry {
-    const message = createBaseClusterSummary_MetricsEntry() as any;
+  fromPartial<I extends Exact<DeepPartial<ClusterSummaryMetricsEntry>, I>>(object: I): ClusterSummaryMetricsEntry {
+    const message = createBaseClusterSummaryMetricsEntry() as any;
     message.key = object.key ?? "";
     message.value = (object.value !== undefined && object.value !== null)
-      ? ClusterSummary_MetricValue.fromPartial(object.value)
+      ? ClusterSummaryMetricValue.fromPartial(object.value)
       : undefined;
     return message;
   },
@@ -2483,13 +2482,13 @@ export const DistinctClusterFailure = {
       Timestamp.encode(toTimestamp(message.partitionTime), writer.uint32(26).fork()).ldelim();
     }
     if (message.presubmitRun !== undefined) {
-      DistinctClusterFailure_PresubmitRun.encode(message.presubmitRun, writer.uint32(34).fork()).ldelim();
+      DistinctClusterFailurePresubmitRun.encode(message.presubmitRun, writer.uint32(34).fork()).ldelim();
     }
     if (message.isBuildCritical === true) {
       writer.uint32(40).bool(message.isBuildCritical);
     }
     for (const v of message.exonerations) {
-      DistinctClusterFailure_Exoneration.encode(v!, writer.uint32(50).fork()).ldelim();
+      DistinctClusterFailureExoneration.encode(v!, writer.uint32(50).fork()).ldelim();
     }
     if (message.buildStatus !== 0) {
       writer.uint32(56).int32(message.buildStatus);
@@ -2542,7 +2541,7 @@ export const DistinctClusterFailure = {
             break;
           }
 
-          message.presubmitRun = DistinctClusterFailure_PresubmitRun.decode(reader, reader.uint32());
+          message.presubmitRun = DistinctClusterFailurePresubmitRun.decode(reader, reader.uint32());
           continue;
         case 5:
           if (tag !== 40) {
@@ -2556,7 +2555,7 @@ export const DistinctClusterFailure = {
             break;
           }
 
-          message.exonerations.push(DistinctClusterFailure_Exoneration.decode(reader, reader.uint32()));
+          message.exonerations.push(DistinctClusterFailureExoneration.decode(reader, reader.uint32()));
           continue;
         case 7:
           if (tag !== 56) {
@@ -2608,11 +2607,11 @@ export const DistinctClusterFailure = {
       variant: isSet(object.variant) ? Variant.fromJSON(object.variant) : undefined,
       partitionTime: isSet(object.partitionTime) ? globalThis.String(object.partitionTime) : undefined,
       presubmitRun: isSet(object.presubmitRun)
-        ? DistinctClusterFailure_PresubmitRun.fromJSON(object.presubmitRun)
+        ? DistinctClusterFailurePresubmitRun.fromJSON(object.presubmitRun)
         : undefined,
       isBuildCritical: isSet(object.isBuildCritical) ? globalThis.Boolean(object.isBuildCritical) : false,
       exonerations: globalThis.Array.isArray(object?.exonerations)
-        ? object.exonerations.map((e: any) => DistinctClusterFailure_Exoneration.fromJSON(e))
+        ? object.exonerations.map((e: any) => DistinctClusterFailureExoneration.fromJSON(e))
         : [],
       buildStatus: isSet(object.buildStatus) ? buildStatusFromJSON(object.buildStatus) : 0,
       ingestedInvocationId: isSet(object.ingestedInvocationId) ? globalThis.String(object.ingestedInvocationId) : "",
@@ -2638,13 +2637,13 @@ export const DistinctClusterFailure = {
       obj.partitionTime = message.partitionTime;
     }
     if (message.presubmitRun !== undefined) {
-      obj.presubmitRun = DistinctClusterFailure_PresubmitRun.toJSON(message.presubmitRun);
+      obj.presubmitRun = DistinctClusterFailurePresubmitRun.toJSON(message.presubmitRun);
     }
     if (message.isBuildCritical === true) {
       obj.isBuildCritical = message.isBuildCritical;
     }
     if (message.exonerations?.length) {
-      obj.exonerations = message.exonerations.map((e) => DistinctClusterFailure_Exoneration.toJSON(e));
+      obj.exonerations = message.exonerations.map((e) => DistinctClusterFailureExoneration.toJSON(e));
     }
     if (message.buildStatus !== 0) {
       obj.buildStatus = buildStatusToJSON(message.buildStatus);
@@ -2675,10 +2674,10 @@ export const DistinctClusterFailure = {
       : undefined;
     message.partitionTime = object.partitionTime ?? undefined;
     message.presubmitRun = (object.presubmitRun !== undefined && object.presubmitRun !== null)
-      ? DistinctClusterFailure_PresubmitRun.fromPartial(object.presubmitRun)
+      ? DistinctClusterFailurePresubmitRun.fromPartial(object.presubmitRun)
       : undefined;
     message.isBuildCritical = object.isBuildCritical ?? false;
-    message.exonerations = object.exonerations?.map((e) => DistinctClusterFailure_Exoneration.fromPartial(e)) || [];
+    message.exonerations = object.exonerations?.map((e) => DistinctClusterFailureExoneration.fromPartial(e)) || [];
     message.buildStatus = object.buildStatus ?? 0;
     message.ingestedInvocationId = object.ingestedInvocationId ?? "";
     message.isIngestedInvocationBlocked = object.isIngestedInvocationBlocked ?? false;
@@ -2688,22 +2687,22 @@ export const DistinctClusterFailure = {
   },
 };
 
-function createBaseDistinctClusterFailure_Exoneration(): DistinctClusterFailure_Exoneration {
+function createBaseDistinctClusterFailureExoneration(): DistinctClusterFailureExoneration {
   return { reason: 0 };
 }
 
-export const DistinctClusterFailure_Exoneration = {
-  encode(message: DistinctClusterFailure_Exoneration, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const DistinctClusterFailureExoneration = {
+  encode(message: DistinctClusterFailureExoneration, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.reason !== 0) {
       writer.uint32(8).int32(message.reason);
     }
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): DistinctClusterFailure_Exoneration {
+  decode(input: _m0.Reader | Uint8Array, length?: number): DistinctClusterFailureExoneration {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseDistinctClusterFailure_Exoneration() as any;
+    const message = createBaseDistinctClusterFailureExoneration() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -2723,11 +2722,11 @@ export const DistinctClusterFailure_Exoneration = {
     return message;
   },
 
-  fromJSON(object: any): DistinctClusterFailure_Exoneration {
+  fromJSON(object: any): DistinctClusterFailureExoneration {
     return { reason: isSet(object.reason) ? exonerationReasonFromJSON(object.reason) : 0 };
   },
 
-  toJSON(message: DistinctClusterFailure_Exoneration): unknown {
+  toJSON(message: DistinctClusterFailureExoneration): unknown {
     const obj: any = {};
     if (message.reason !== 0) {
       obj.reason = exonerationReasonToJSON(message.reason);
@@ -2735,26 +2734,26 @@ export const DistinctClusterFailure_Exoneration = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<DistinctClusterFailure_Exoneration>, I>>(
+  create<I extends Exact<DeepPartial<DistinctClusterFailureExoneration>, I>>(
     base?: I,
-  ): DistinctClusterFailure_Exoneration {
-    return DistinctClusterFailure_Exoneration.fromPartial(base ?? ({} as any));
+  ): DistinctClusterFailureExoneration {
+    return DistinctClusterFailureExoneration.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<DistinctClusterFailure_Exoneration>, I>>(
+  fromPartial<I extends Exact<DeepPartial<DistinctClusterFailureExoneration>, I>>(
     object: I,
-  ): DistinctClusterFailure_Exoneration {
-    const message = createBaseDistinctClusterFailure_Exoneration() as any;
+  ): DistinctClusterFailureExoneration {
+    const message = createBaseDistinctClusterFailureExoneration() as any;
     message.reason = object.reason ?? 0;
     return message;
   },
 };
 
-function createBaseDistinctClusterFailure_PresubmitRun(): DistinctClusterFailure_PresubmitRun {
+function createBaseDistinctClusterFailurePresubmitRun(): DistinctClusterFailurePresubmitRun {
   return { presubmitRunId: undefined, owner: "", mode: 0, status: 0 };
 }
 
-export const DistinctClusterFailure_PresubmitRun = {
-  encode(message: DistinctClusterFailure_PresubmitRun, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const DistinctClusterFailurePresubmitRun = {
+  encode(message: DistinctClusterFailurePresubmitRun, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.presubmitRunId !== undefined) {
       PresubmitRunId.encode(message.presubmitRunId, writer.uint32(10).fork()).ldelim();
     }
@@ -2770,10 +2769,10 @@ export const DistinctClusterFailure_PresubmitRun = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): DistinctClusterFailure_PresubmitRun {
+  decode(input: _m0.Reader | Uint8Array, length?: number): DistinctClusterFailurePresubmitRun {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseDistinctClusterFailure_PresubmitRun() as any;
+    const message = createBaseDistinctClusterFailurePresubmitRun() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -2814,7 +2813,7 @@ export const DistinctClusterFailure_PresubmitRun = {
     return message;
   },
 
-  fromJSON(object: any): DistinctClusterFailure_PresubmitRun {
+  fromJSON(object: any): DistinctClusterFailurePresubmitRun {
     return {
       presubmitRunId: isSet(object.presubmitRunId) ? PresubmitRunId.fromJSON(object.presubmitRunId) : undefined,
       owner: isSet(object.owner) ? globalThis.String(object.owner) : "",
@@ -2823,7 +2822,7 @@ export const DistinctClusterFailure_PresubmitRun = {
     };
   },
 
-  toJSON(message: DistinctClusterFailure_PresubmitRun): unknown {
+  toJSON(message: DistinctClusterFailurePresubmitRun): unknown {
     const obj: any = {};
     if (message.presubmitRunId !== undefined) {
       obj.presubmitRunId = PresubmitRunId.toJSON(message.presubmitRunId);
@@ -2840,15 +2839,15 @@ export const DistinctClusterFailure_PresubmitRun = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<DistinctClusterFailure_PresubmitRun>, I>>(
+  create<I extends Exact<DeepPartial<DistinctClusterFailurePresubmitRun>, I>>(
     base?: I,
-  ): DistinctClusterFailure_PresubmitRun {
-    return DistinctClusterFailure_PresubmitRun.fromPartial(base ?? ({} as any));
+  ): DistinctClusterFailurePresubmitRun {
+    return DistinctClusterFailurePresubmitRun.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<DistinctClusterFailure_PresubmitRun>, I>>(
+  fromPartial<I extends Exact<DeepPartial<DistinctClusterFailurePresubmitRun>, I>>(
     object: I,
-  ): DistinctClusterFailure_PresubmitRun {
-    const message = createBaseDistinctClusterFailure_PresubmitRun() as any;
+  ): DistinctClusterFailurePresubmitRun {
+    const message = createBaseDistinctClusterFailurePresubmitRun() as any;
     message.presubmitRunId = (object.presubmitRunId !== undefined && object.presubmitRunId !== null)
       ? PresubmitRunId.fromPartial(object.presubmitRunId)
       : undefined;
@@ -3547,7 +3546,7 @@ function createBaseClusterHistoryDay(): ClusterHistoryDay {
 export const ClusterHistoryDay = {
   encode(message: ClusterHistoryDay, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     Object.entries(message.metrics).forEach(([key, value]) => {
-      ClusterHistoryDay_MetricsEntry.encode({ key: key as any, value }, writer.uint32(10).fork()).ldelim();
+      ClusterHistoryDayMetricsEntry.encode({ key: key as any, value }, writer.uint32(10).fork()).ldelim();
     });
     if (message.date !== "") {
       writer.uint32(18).string(message.date);
@@ -3567,7 +3566,7 @@ export const ClusterHistoryDay = {
             break;
           }
 
-          const entry1 = ClusterHistoryDay_MetricsEntry.decode(reader, reader.uint32());
+          const entry1 = ClusterHistoryDayMetricsEntry.decode(reader, reader.uint32());
           if (entry1.value !== undefined) {
             message.metrics[entry1.key] = entry1.value;
           }
@@ -3633,12 +3632,12 @@ export const ClusterHistoryDay = {
   },
 };
 
-function createBaseClusterHistoryDay_MetricsEntry(): ClusterHistoryDay_MetricsEntry {
+function createBaseClusterHistoryDayMetricsEntry(): ClusterHistoryDayMetricsEntry {
   return { key: "", value: 0 };
 }
 
-export const ClusterHistoryDay_MetricsEntry = {
-  encode(message: ClusterHistoryDay_MetricsEntry, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+export const ClusterHistoryDayMetricsEntry = {
+  encode(message: ClusterHistoryDayMetricsEntry, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
     if (message.key !== "") {
       writer.uint32(10).string(message.key);
     }
@@ -3648,10 +3647,10 @@ export const ClusterHistoryDay_MetricsEntry = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterHistoryDay_MetricsEntry {
+  decode(input: _m0.Reader | Uint8Array, length?: number): ClusterHistoryDayMetricsEntry {
     const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
     let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseClusterHistoryDay_MetricsEntry() as any;
+    const message = createBaseClusterHistoryDayMetricsEntry() as any;
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -3678,14 +3677,14 @@ export const ClusterHistoryDay_MetricsEntry = {
     return message;
   },
 
-  fromJSON(object: any): ClusterHistoryDay_MetricsEntry {
+  fromJSON(object: any): ClusterHistoryDayMetricsEntry {
     return {
       key: isSet(object.key) ? globalThis.String(object.key) : "",
       value: isSet(object.value) ? globalThis.Number(object.value) : 0,
     };
   },
 
-  toJSON(message: ClusterHistoryDay_MetricsEntry): unknown {
+  toJSON(message: ClusterHistoryDayMetricsEntry): unknown {
     const obj: any = {};
     if (message.key !== "") {
       obj.key = message.key;
@@ -3696,13 +3695,13 @@ export const ClusterHistoryDay_MetricsEntry = {
     return obj;
   },
 
-  create<I extends Exact<DeepPartial<ClusterHistoryDay_MetricsEntry>, I>>(base?: I): ClusterHistoryDay_MetricsEntry {
-    return ClusterHistoryDay_MetricsEntry.fromPartial(base ?? ({} as any));
+  create<I extends Exact<DeepPartial<ClusterHistoryDayMetricsEntry>, I>>(base?: I): ClusterHistoryDayMetricsEntry {
+    return ClusterHistoryDayMetricsEntry.fromPartial(base ?? ({} as any));
   },
-  fromPartial<I extends Exact<DeepPartial<ClusterHistoryDay_MetricsEntry>, I>>(
+  fromPartial<I extends Exact<DeepPartial<ClusterHistoryDayMetricsEntry>, I>>(
     object: I,
-  ): ClusterHistoryDay_MetricsEntry {
-    const message = createBaseClusterHistoryDay_MetricsEntry() as any;
+  ): ClusterHistoryDayMetricsEntry {
+    const message = createBaseClusterHistoryDayMetricsEntry() as any;
     message.key = object.key ?? "";
     message.value = object.value ?? 0;
     return message;
