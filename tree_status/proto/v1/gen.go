@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package v1 contains the proto definitions for the tree status PRPC API.
 package v1
 
 //go:generate cproto
