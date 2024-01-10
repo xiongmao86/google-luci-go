@@ -22,6 +22,29 @@
       },
       "revId": "b68c8cf96ef4d743fe848073f5a87e17e73a7d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86621b4_dabdada7",
+        "filename": "analysis/frontend/ui/src/services/prpc_client.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-10T22:48:29Z",
+      "side": 1,
+      "message": "to use the JSON encoding, you also need to patch Duration\u0027s toJSON/fromJSON methods.",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "b68c8cf96ef4d743fe848073f5a87e17e73a7d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
