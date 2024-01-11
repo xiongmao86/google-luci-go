@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16d336f_d6130b33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-11T02:11:38Z",
+      "side": 1,
+      "message": "PTAL\n\nThis RPC is moronic. It makes 4 things at once with a weird logic dictated by how UI calls. I\u0027m especially annoying that it always needs to scan through all pools, even if the caller just wants to check if a task is visible. \n\nWe should get rid of it (e.g. replace by 4 simpler RPCs) when we redo the UI.",
+      "revId": "d11399059e6c037405a422b2836299ab5d36d4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
