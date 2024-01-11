@@ -52,6 +52,24 @@
       "parentUuid": "a1ebc89c_06fdd42b",
       "revId": "7583e2eee87b16aad6e39ee6af025fd930166d4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2165aed_5d0d5a81",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-11T02:58:09Z",
+      "side": 1,
+      "message": "Let\u0027s chat more offline. Seems like an important decision but I don\u0027t yet have all the context to advise.",
+      "parentUuid": "feee9e66_7219af71",
+      "revId": "7583e2eee87b16aad6e39ee6af025fd930166d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

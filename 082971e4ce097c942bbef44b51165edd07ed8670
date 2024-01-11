@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "629ee4f7_92023d61",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-11T02:58:09Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/clustering/rules/span.go?q\u003d%22func%20Create%22\u0026start\u003d21\n\nThis reminds me... \n\n- I\u0027d suggest including Project and TreeName as fields of `Status` (this makes life generally easier as you add more methods, some of which do not require project or tree name as keys. E.g. For tests it is often convenient to have a ReadAllForTesting() method so you can assert the contents of the table.)\n- Along with the above, there would be no need for this method to take the project and treeName separately.",
+      "parentUuid": "a297f416_2e441d9f",
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccfba962_9dbde078",
         "filename": "tree_status/internal/status/status.go",
         "patchSetId": 4
@@ -172,6 +190,29 @@
         "startChar": 2,
         "endLine": 58,
         "endChar": 17
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d599534_57a174a7",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-11T02:58:09Z",
+      "side": 1,
+      "message": "nit: prefer naming these methods Read, ReadLatest as methods starting with Get(...) are generally not idiomatic go\n\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 8
       },
       "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -254,6 +295,29 @@
         "startChar": 14,
         "endLine": 105,
         "endChar": 53
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e40bed9_31907c9f",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-11T02:58:09Z",
+      "side": 1,
+      "message": "optional: drop \"error \" from all these annotations, usually it will be clear that it is an error already",
+      "range": {
+        "startLine": 112,
+        "startChar": 36,
+        "endLine": 112,
+        "endChar": 41
       },
       "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

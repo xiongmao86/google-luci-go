@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b1e47e_cc856b7d",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-11T02:58:09Z",
+      "side": 1,
+      "message": "Is it username or email address?",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45454d0c_a6f17811",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-11T02:58:09Z",
+      "side": 1,
+      "message": "Maybe comment where the 140 comes from?",
+      "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0631299_b1de4a98",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-11T02:58:09Z",
+      "side": 1,
+      "message": "I\u0027d suggest hardcoding CreateTime here to spanner.CommitTimestamp, and CreateUser to a passed-in user. By always setting the timestamp and requiring the user to be passed out of band it is harder to forget or stuff up (and it is easier when reading the code to verify the correctness of audit data).\n\n(Out of band audit user is more relevant for Update methods as lack of create user on creation can be caught by validation, whereas failure to update LastUpdatedUser on update cannot be detected with validation. Still, I\u0027ve gotten into a habit of setting out band user on create+update everywhere for consistency...)\n\nFor testing, that may mean you need a separate copy of the create that allows you to set anything, e.g in your builder.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ac743d_ed7abf0b",
+        "filename": "tree_status/internal/status/status_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-11T02:58:09Z",
+      "side": 1,
+      "message": "FYI, all Status objects built with this builder are an alias of the same variable... could do a local assignment to avoid this.\n\ns :\u003d b.status\nreturn \u0026s",
+      "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
