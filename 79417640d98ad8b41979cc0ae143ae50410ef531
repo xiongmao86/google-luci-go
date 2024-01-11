@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c8314d_3957e4ce",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-11T23:01:40Z",
+      "side": 1,
+      "message": "I just kept the same max shard size from the Python version: https://source.corp.google.com/h/github/googlesource/codesearch/+/master:luci/luci-py/appengine/auth_service/replication.py;l\u003d39",
+      "parentUuid": "d04d348b_306b129c",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "79417640d98ad8b41979cc0ae143ae50410ef531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e35a19b9_773000a8",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-01-11T22:50:57Z",
       "side": 1,
       "message": "lets just get rid of decodeLegacyData? If it\u0027s just a passthrough function like this. Or leave a TODO to get rid and replace uses of.",
+      "revId": "79417640d98ad8b41979cc0ae143ae50410ef531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbf0efe_258873d6",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-11T23:01:40Z",
+      "side": 1,
+      "message": "Done, removed.",
+      "parentUuid": "e35a19b9_773000a8",
       "revId": "79417640d98ad8b41979cc0ae143ae50410ef531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
