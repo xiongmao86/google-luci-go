@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "e45b2ddd7ac6fb9e3e57123b2cd21d9cc0993e7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b989f8_0aa254ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-11T18:11:57Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "e45b2ddd7ac6fb9e3e57123b2cd21d9cc0993e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe4094a_2de1bfe3",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-11T18:11:57Z",
+      "side": 1,
+      "message": "Why not `return err` ?",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 374,
+        "endChar": 16
+      },
+      "revId": "e45b2ddd7ac6fb9e3e57123b2cd21d9cc0993e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
