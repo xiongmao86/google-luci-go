@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8dabcec_55072fed",
+        "filename": "analysis/frontend/ui/scripts/gen_proto.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-11T04:22:24Z",
+      "side": 1,
+      "message": "\u003e Can this lead to potential name collision?\n\nYes.\n\n\u003e I prefer relaxing the eslint rule than using this option.\n\nAgreed. Done",
+      "parentUuid": "c0bca3b6_6c2594ee",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "6c4de20d85503eb9bee75d0906ee6b2340c395ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56f97e7b_c7c37c42",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-11T03:00:16Z",
       "side": 1,
       "message": "Depends on whether you want to explicitly declare all fields, you can also use\n```\nQueryClusterFailuresRequest.fromPartial({\n  parent: \u0027projects/chrome/clusters/rules/rule-123345/failures\u0027,\n})\n```\nto avoid specifying all the default value.",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "6c4de20d85503eb9bee75d0906ee6b2340c395ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1456713_43c3b9e6",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/failures_tab/failures_tab.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-11T04:22:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "56f97e7b_c7c37c42",
       "range": {
         "startLine": 51,
         "startChar": 6,
