@@ -148,6 +148,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d42d91c_75e8eb2d",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T20:19:34Z",
+      "side": 1,
+      "message": "Leaving this as a TODO for now, as I will look at validation in the next CL (RPC handlers), and reuse the functions here.\n\nModified TreeName to be in the Status object as you suggest.",
+      "parentUuid": "629ee4f7_92023d61",
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccfba962_9dbde078",
@@ -208,6 +226,30 @@
       "writtenOn": "2024-01-11T02:58:09Z",
       "side": 1,
       "message": "nit: prefer naming these methods Read, ReadLatest as methods starting with Get(...) are generally not idiomatic go\n\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55262d6f_62c19c62",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T20:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d599534_57a174a7",
       "range": {
         "startLine": 62,
         "startChar": 5,
@@ -313,6 +355,30 @@
       "writtenOn": "2024-01-11T02:58:09Z",
       "side": 1,
       "message": "optional: drop \"error \" from all these annotations, usually it will be clear that it is an error already",
+      "range": {
+        "startLine": 112,
+        "startChar": 36,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6b173f_40f9d743",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T20:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e40bed9_31907c9f",
       "range": {
         "startLine": 112,
         "startChar": 36,

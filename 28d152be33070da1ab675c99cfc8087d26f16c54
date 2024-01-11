@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19f9837_bb2dc464",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T20:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72b1e47e_cc856b7d",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45454d0c_a6f17811",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-01-11T02:58:09Z",
       "side": 1,
       "message": "Maybe comment where the 140 comes from?",
+      "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78671c9_162a91f2",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T20:19:34Z",
+      "side": 1,
+      "message": "Comment is at the top of the table.",
+      "parentUuid": "45454d0c_a6f17811",
       "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "881ecb01_c97c7054",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T20:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0631299_b1de4a98",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06ac743d_ed7abf0b",
@@ -77,6 +143,24 @@
       "writtenOn": "2024-01-11T02:58:09Z",
       "side": 1,
       "message": "FYI, all Status objects built with this builder are an alias of the same variable... could do a local assignment to avoid this.\n\ns :\u003d b.status\nreturn \u0026s",
+      "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbb5409_0bcac81a",
+        "filename": "tree_status/internal/status/status_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T20:19:34Z",
+      "side": 1,
+      "message": "Calling Build is meant to consume the builder, although Go doesn\u0027t allow to enforce this at the language level.\n\nChanged as you suggested.",
+      "parentUuid": "06ac743d_ed7abf0b",
       "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
