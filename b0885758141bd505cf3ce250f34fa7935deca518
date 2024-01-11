@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b154781_89fb94f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-11T16:04:26Z",
+      "side": 1,
+      "message": "Test build is failing to create a backend task due to a nil-pointer in the DescribeBootstrapBundle response. It\u0027s not as simple as using a getter since this is vita information to the build. Logging it for now to see what is returned from the RPC\n\nhttps://screenshot.googleplex.com/8hk2v6MmqNnKXK2",
+      "revId": "b0885758141bd505cf3ce250f34fa7935deca518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
