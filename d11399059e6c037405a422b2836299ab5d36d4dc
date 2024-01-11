@@ -16,6 +16,46 @@
       "message": "PTAL\n\nThis RPC is moronic. It makes 4 things at once with a weird logic dictated by how UI calls. I\u0027m especially annoying that it always needs to scan through all pools, even if the caller just wants to check if a task is visible. \n\nWe should get rid of it (e.g. replace by 4 simpler RPCs) when we redo the UI.",
       "revId": "d11399059e6c037405a422b2836299ab5d36d4dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4450686_b4bafdba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-11T18:20:34Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d11399059e6c037405a422b2836299ab5d36d4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb56431_f27c6f96",
+        "filename": "swarming/server/rpcs/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-11T18:20:34Z",
+      "side": 1,
+      "message": "Agree with your other comment about this being weird / doing too much in one `rpc`. \n\nIs it useful for the user to know that they can cancel a task in one of the pools they sent through? But not which one, just if one of them matches. \n\nThe `poolsWithPerms` calls should probably be in their own `rpc`...",
+      "range": {
+        "startLine": 123,
+        "startChar": 50,
+        "endLine": 125,
+        "endChar": 74
+      },
+      "revId": "d11399059e6c037405a422b2836299ab5d36d4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
