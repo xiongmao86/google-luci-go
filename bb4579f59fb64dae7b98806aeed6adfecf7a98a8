@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017f8cf0_aa247dca",
+        "filename": "client/cmd/swarming/swarmingimpl/cancel_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-11T16:39:26Z",
+      "side": 1,
+      "message": "Nit: Might be clearer to break this into two sentences. Like `Mass cancels tasks. Only cancels running tasks if -kill-running is set.`\n\nI\u0027m not sure if my suggestion is actually better so feel free to use your discretion.",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "bb4579f59fb64dae7b98806aeed6adfecf7a98a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f33004_109362f5",
+        "filename": "client/cmd/swarming/swarmingimpl/cancel_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-11T16:39:26Z",
+      "side": 1,
+      "message": "I think we should do `cursor` handling in the `cli` tool itself. The `cli` should continue the cancellation rpc calls until the `cursor` is empty. \n\nOtherwise users will need to implement this themselves, either in `bash` or `python`, in which case they can just use the `prpc` tool instead. \n\nIMO the `swarming cli` is doing a more \"high touch\" integration with swarming itself while `prpc` tool would be for more low level interactions like this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 86
+      },
+      "revId": "bb4579f59fb64dae7b98806aeed6adfecf7a98a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80647bea_66f4046b",
+        "filename": "swarming/client/swarming/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-11T16:39:26Z",
+      "side": 1,
+      "message": "See other comment on `cursor` handling.",
+      "range": {
+        "startLine": 330,
+        "startChar": 76,
+        "endLine": 330,
+        "endChar": 90
+      },
+      "revId": "bb4579f59fb64dae7b98806aeed6adfecf7a98a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
