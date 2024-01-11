@@ -28,6 +28,7 @@ type Client struct {
 	CountTasksMock     func(ctx context.Context, start float64, state swarmingv2.StateQuery, tags []string) (*swarmingv2.TasksCount, error)
 	ListTasksMock      func(ctx context.Context, limit int32, start float64, state swarmingv2.StateQuery, tags []string) ([]*swarmingv2.TaskResultResponse, error)
 	CancelTaskMock     func(ctx context.Context, taskID string, killRunning bool) (*swarmingv2.CancelResponse, error)
+	CancelTasksMock    func(ctx context.Context, limit int32, tags []string, killRunning bool) (*swarmingv2.TasksCancelResponse, error)
 	TaskRequestMock    func(ctx context.Context, taskID string) (*swarmingv2.TaskRequestResponse, error)
 	TaskOutputMock     func(ctx context.Context, taskID string) (*swarmingv2.TaskOutputResponse, error)
 	TaskResultMock     func(ctx context.Context, taskID string, fields *swarming.TaskResultFields) (*swarmingv2.TaskResultResponse, error)
@@ -57,6 +58,10 @@ func (c *Client) ListTasks(ctx context.Context, limit int32, start float64, stat
 
 func (c *Client) CancelTask(ctx context.Context, taskID string, killRunning bool) (*swarmingv2.CancelResponse, error) {
 	return c.CancelTaskMock(ctx, taskID, killRunning)
+}
+
+func (c *Client) CancelTasks(ctx context.Context, limit int32, tags []string, killRunning bool) (*swarmingv2.TasksCancelResponse, error) {
+	return c.CancelTasksMock(ctx, limit, tags, killRunning)
 }
 
 func (c *Client) TaskRequest(ctx context.Context, taskID string) (*swarmingv2.TaskRequestResponse, error) {
