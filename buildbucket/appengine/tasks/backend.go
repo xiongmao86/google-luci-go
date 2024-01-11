@@ -254,6 +254,7 @@ func extractCipdDetails(ctx context.Context, project string, infra *pb.BuildInfr
 		if err != nil {
 			return nil, 0, err
 		}
+		logging.Infof(ctx, "CIPD DescribeBootstrapBundleResponse: %v", out)
 		resp := make(cipdPackageDetailsMap, len(out.Files))
 		for _, file := range out.Files {
 			resp[file.Package] = &cipdPackageDetails{
