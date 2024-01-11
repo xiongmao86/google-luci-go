@@ -84,6 +84,7 @@ type Client interface {
 	CountTasks(ctx context.Context, start float64, state swarmingv2.StateQuery, tags []string) (*swarmingv2.TasksCount, error)
 	ListTasks(ctx context.Context, limit int32, start float64, state swarmingv2.StateQuery, tags []string) ([]*swarmingv2.TaskResultResponse, error)
 	CancelTask(ctx context.Context, taskID string, killRunning bool) (*swarmingv2.CancelResponse, error)
+	CancelTasks(ctx context.Context, limit int32, cursor string, tags []string, killRunning bool) (*swarmingv2.TasksCancelResponse, error)
 
 	TaskRequest(ctx context.Context, taskID string) (*swarmingv2.TaskRequestResponse, error)
 	TaskOutput(ctx context.Context, taskID string) (*swarmingv2.TaskOutputResponse, error)
@@ -323,6 +324,15 @@ func (s *swarmingServiceImpl) CancelTask(ctx context.Context, taskID string, kil
 	return s.tasksClient.CancelTask(ctx, &swarmingv2.TaskCancelRequest{
 		KillRunning: killRunning,
 		TaskId:      taskID,
+	})
+}
+
+func (s *swarmingServiceImpl) CancelTasks(ctx context.Context, limit int32, cursor string, tags []string, killRunning bool) (res *swarmingv2.TasksCancelResponse, err error) {
+	return s.tasksClient.CancelTasks(ctx, &swarmingv2.TasksCancelRequest{
+		Limit:       limit,
+		Cursor:      cursor,
+		Tags:        tags,
+		KillRunning: killRunning,
 	})
 }
 
