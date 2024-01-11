@@ -17,6 +17,7 @@ package model
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"google.golang.org/protobuf/reflect/protoreflect"
 
@@ -27,7 +28,16 @@ import (
 )
 
 func init() {
-	dryRun := true
+	// Only disable dry run of task queue processing if explicitly specified.
+	dryRunChangelog := true
+	if os.Getenv("DRY_RUN_CHANGELOG") == "false" {
+		dryRunChangelog = false
+	}
+	dryRunReplication := true
+	if os.Getenv("DRY_RUN_REPLICATION") == "false" {
+		dryRunReplication = false
+	}
+
 	tq.RegisterTaskClass(tq.TaskClass{
 		ID:        "process-change-task",
 		Prototype: (*taskspb.ProcessChangeTask)(nil),
@@ -36,7 +46,7 @@ func init() {
 		Handler: func(ctx context.Context, payload protoreflect.ProtoMessage) error {
 			task := payload.(*taskspb.ProcessChangeTask)
 			logging.Infof(ctx, "got revision %d", task.AuthDbRev)
-			return handleProcessChangeTask(ctx, payload.(*taskspb.ProcessChangeTask), dryRun)
+			return handleProcessChangeTask(ctx, payload.(*taskspb.ProcessChangeTask), dryRunChangelog)
 		},
 		Custom: func(ctx context.Context, payload protoreflect.ProtoMessage) (*tq.CustomPayload, error) {
 			task := payload.(*taskspb.ProcessChangeTask)
@@ -54,7 +64,7 @@ func init() {
 		Handler: func(ctx context.Context, payload protoreflect.ProtoMessage) error {
 			task := payload.(*taskspb.ReplicationTask)
 			logging.Infof(ctx, "got revision %d", task.AuthDbRev)
-			return handleReplicationTask(ctx, payload.(*taskspb.ReplicationTask), dryRun)
+			return handleReplicationTask(ctx, payload.(*taskspb.ReplicationTask), dryRunReplication)
 		},
 		Custom: func(ctx context.Context, payload protoreflect.ProtoMessage) (*tq.CustomPayload, error) {
 			task := payload.(*taskspb.ReplicationTask)

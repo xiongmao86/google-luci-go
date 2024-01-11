@@ -65,6 +65,15 @@ func main() {
 		encryptedcookies.NewModuleFromFlags(), // for authenticating web UI calls
 	}
 
+	// Only disable dry run of API changes if explicitly specified.
+	dryRunAPIChange := true
+	if os.Getenv("DRY_RUN_API_CHANGES") == "false" {
+		dryRunAPIChange = false
+	}
+
+	// Only enable group imports if explicitly specified.
+	enableGroupImports := os.Getenv("ENABLE_GROUP_IMPORTS") == "true"
+
 	impl.Main(modules, func(srv *server.Server) error {
 		// On GAE '/static' is served by GAE itself (see app.yaml). When running
 		// locally in dev mode we need to do it ourselves.
@@ -106,7 +115,7 @@ func main() {
 		// Register all RPC servers.
 		internalspb.RegisterInternalsServer(srv, &internals.Server{})
 		rpcpb.RegisterAccountsServer(srv, &accounts.Server{})
-		rpcpb.RegisterGroupsServer(srv, groups.NewServer(false))
+		rpcpb.RegisterGroupsServer(srv, groups.NewServer(dryRunAPIChange))
 		rpcpb.RegisterAllowlistsServer(srv, &allowlists.Server{})
 		rpcpb.RegisterAuthDBServer(srv, authdbServer)
 		rpcpb.RegisterChangeLogsServer(srv, &changelogs.Server{})
@@ -158,7 +167,9 @@ func main() {
 		// TODO(cjacomet): Add smoke test for this endpoint
 		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", apiMw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
 		srv.Routes.GET("/auth/api/v1/server/oauth_config", nil, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
-		srv.Routes.PUT("/auth_service/api/v1/importer/ingest_tarball/:tarballName", apiMw, adaptGrpcErr(imports.HandleTarballIngestHandler))
+		if enableGroupImports {
+			srv.Routes.PUT("/auth_service/api/v1/importer/ingest_tarball/:tarballName", apiMw, adaptGrpcErr(imports.HandleTarballIngestHandler))
+		}
 		return nil
 	})
 }

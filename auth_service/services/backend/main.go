@@ -23,6 +23,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 	"time"
 
 	"go.chromium.org/luci/auth_service/impl"
@@ -51,8 +52,17 @@ func main() {
 		cron.NewModuleFromFlags(),
 	}
 
+	// Only disable dry run of cron tasks if explicitly specified.
+	dryRunCronConfig := true
+	if os.Getenv("DRY_RUN_CRON_CONFIG") == "false" {
+		dryRunCronConfig = false
+	}
+	dryRunCronRealms := true
+	if os.Getenv("DRY_RUN_CRON_REALMS") == "false" {
+		dryRunCronRealms = false
+	}
+
 	impl.Main(modules, func(srv *server.Server) error {
-		dryRun := true
 		cron.RegisterHandler("update-config", func(ctx context.Context) error {
 			historicalComment := "Updated from update-config cron"
 
@@ -68,7 +78,7 @@ func main() {
 			if err != nil {
 				return err
 			}
-			if err := model.UpdateAllowlistEntities(ctx, subnets, dryRun, historicalComment); err != nil {
+			if err := model.UpdateAllowlistEntities(ctx, subnets, dryRunCronConfig, historicalComment); err != nil {
 				return err
 			}
 
@@ -90,7 +100,7 @@ func main() {
 				return err
 			}
 
-			if err := model.UpdateAuthGlobalConfig(ctx, oauthcfg, securitycfg, dryRun, historicalComment); err != nil {
+			if err := model.UpdateAuthGlobalConfig(ctx, oauthcfg, securitycfg, dryRunCronConfig, historicalComment); err != nil {
 				return err
 			}
 			return nil
@@ -107,7 +117,7 @@ func main() {
 			if err != nil {
 				return err
 			}
-			if err := model.UpdateAuthRealmsGlobals(ctx, permsCfg, dryRun, historicalComment); err != nil {
+			if err := model.UpdateAuthRealmsGlobals(ctx, permsCfg, dryRunCronRealms, historicalComment); err != nil {
 				return err
 			}
 
@@ -119,7 +129,7 @@ func main() {
 			if err != nil {
 				return err
 			}
-			jobs, err := realmsinternals.CheckConfigChanges(ctx, permsDB, latestRealms, storedRealms, dryRun, historicalComment)
+			jobs, err := realmsinternals.CheckConfigChanges(ctx, permsDB, latestRealms, storedRealms, dryRunCronRealms, historicalComment)
 			if err != nil {
 				return err
 			}
