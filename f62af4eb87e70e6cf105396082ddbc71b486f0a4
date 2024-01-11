@@ -22,6 +22,30 @@
       },
       "revId": "f62af4eb87e70e6cf105396082ddbc71b486f0a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35ab44a_9985f661",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-11T23:04:01Z",
+      "side": 1,
+      "message": "Thought it\u0027d be easier to keep this to just adding the arg to the model functions.\n\nSetting of the dry run flag is done in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5185825",
+      "parentUuid": "cf1175ca_7d90dd47",
+      "range": {
+        "startLine": 109,
+        "startChar": 50,
+        "endLine": 109,
+        "endChar": 57
+      },
+      "revId": "f62af4eb87e70e6cf105396082ddbc71b486f0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
