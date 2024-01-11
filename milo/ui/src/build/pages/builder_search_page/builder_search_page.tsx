@@ -13,12 +13,10 @@
 // limitations under the License.
 
 import Box from '@mui/material/Box';
-import { ChangeEvent, useState } from 'react';
-import { useDebounce } from 'react-use';
 
+import { DelayedSearchInput } from '@/common/components/delayed_search_input';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { PageMeta } from '@/common/components/page_meta';
-import { SearchInput } from '@/common/components/search_input';
 import { UiPage } from '@/common/constants/view';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
@@ -27,34 +25,26 @@ import { BuilderList } from './builder_list';
 export const BuilderSearch = () => {
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const searchQuery = searchParams.get('q') || '';
-  const [pendingSearchQuery, setPendingSearchQuery] = useState(searchQuery);
 
-  useDebounce(
-    () => {
-      if (pendingSearchQuery === '') {
-        searchParams.delete('q');
+  const handleSearchQueryChange = (newSearchQuery: string) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (newSearchQuery === '') {
+        next.delete('q');
       } else {
-        searchParams.set('q', pendingSearchQuery);
+        next.set('q', newSearchQuery);
       }
-      setSearchParams(searchParams);
-    },
-    300,
-    [pendingSearchQuery],
-  );
-
-  const handleSearchQueryChange = (
-    e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>,
-  ) => {
-    setPendingSearchQuery(e.target.value);
+      return next;
+    });
   };
 
   return (
     <Box sx={{ px: 6, py: 5 }}>
       <PageMeta title="Builder search" selectedPage={UiPage.BuilderSearch} />
-      <SearchInput
+      <DelayedSearchInput
         placeholder="Search builders"
-        onInputChange={handleSearchQueryChange}
-        value={pendingSearchQuery}
+        onValueChange={(v) => handleSearchQueryChange(v)}
+        value={searchQuery}
       />
       <Box sx={{ mt: 5 }}>
         <BuilderList searchQuery={searchQuery} />
