@@ -34,6 +34,24 @@
       "parentUuid": "f0c50378_3387593e",
       "revId": "7583e2eee87b16aad6e39ee6af025fd930166d4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feee9e66_7219af71",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T01:54:50Z",
+      "side": 1,
+      "message": "The existing system is one GCP project per tree - we don\u0027t want to do that.\n\nI\u0027m thinking of defining trees in the projects lucicfg - which requires that the tree belongs to a project.\n\nMost trees are used by multiple projects though, so the model doesn\u0027t fit exactly.",
+      "parentUuid": "a1ebc89c_06fdd42b",
+      "revId": "7583e2eee87b16aad6e39ee6af025fd930166d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

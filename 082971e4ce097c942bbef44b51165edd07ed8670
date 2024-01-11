@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef4a722_9d205500",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T01:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d8b1989_cd77019d",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079af802_133fd56c",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T01:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c491db_ffc7eab9",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e330014c_6a5b3fae",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-01-10T22:45:09Z",
       "side": 1,
       "message": "optional: I often like to perform validation here to make it obvious by inspection that no invalid data can enter the database.",
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a297f416_2e441d9f",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T01:54:50Z",
+      "side": 1,
+      "message": "Can you point to a good example?",
+      "parentUuid": "e330014c_6a5b3fae",
       "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccbcd99_969055a6",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T01:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccfba962_9dbde078",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f79bba6e_22dd6af1",
@@ -100,6 +190,24 @@
       "writtenOn": "2024-01-10T22:45:09Z",
       "side": 1,
       "message": "Get, GetLatest and List should be able to share essentially common implementations if the body is factored out.\n\nFor example, you could define a readWhere method similar to this:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/clustering/rules/span.go;l\u003d296\n(this method could accept a struct with a whereClause, params, limit/offset, or just a statement directly.)\n\nIn methods that read a single item, just set limit to 1 and try to return the first item.",
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94fb49f_6d438bcb",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T01:54:50Z",
+      "side": 1,
+      "message": "I factored out the conversion of row to status, but when I tried a common implementation it was harder to understand due to all the edge cases (e.g. I don\u0027t want to read 2 items to see if there is a \"next page\" for GetLatest.\n\nLeaving as is.",
+      "parentUuid": "f79bba6e_22dd6af1",
       "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aeb1ef6_b934b389",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T01:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d9545d_547b058b",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 53
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a02f73c6_3fe50772",
@@ -140,6 +272,30 @@
       "writtenOn": "2024-01-10T22:45:09Z",
       "side": 1,
       "message": "optional: renumber 1, 2, 3, 4, 5 as nobody is using this proto yet?",
+      "range": {
+        "startLine": 78,
+        "startChar": 18,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "082971e4ce097c942bbef44b51165edd07ed8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86d2658_6fd32095",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-11T01:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02f73c6_3fe50772",
       "range": {
         "startLine": 78,
         "startChar": 18,
