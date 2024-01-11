@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0b0413_f46a3a9f",
+        "filename": "cv/internal/retention/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-11T00:02:10Z",
+      "side": 1,
+      "message": "is not referenced by any runs.\n```suggestion\n//     is not referenced by any runs.\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 56
+      },
+      "revId": "b08ac384e1eb45c8aebc0b25ddd61ee021b69502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3955ff_f92ee820",
+        "filename": "cv/internal/retention/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-11T00:02:10Z",
+      "side": 1,
+      "message": "```\n//     and none of the existing runs is referring to this tryjob.\n```\n\nOR,\n\n```suggestion\n//     and is not referenced by any runs.\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 60
+      },
+      "revId": "b08ac384e1eb45c8aebc0b25ddd61ee021b69502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
