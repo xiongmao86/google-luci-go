@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c317f98_0034b3ae",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-11T05:13:24Z",
+      "side": 1,
+      "message": "what do you think about\n1. exporting the Props.\n2. qualify the Props with the component name (e.g. `SearchAnalysisTableProps`).\n3. make the properties under Props readonly.\n\n1) is required to avoid name collision if we do 2).\n2) is occasionally useful when we spy/mock the component in unit tests, and when the component props is passed around (e.g. from the parent).\n3) is conceptually more correct since we should never update the props, but given that we destruct the props into keys most of the times, likely won\u0027t matter.\n\nHappy to leave those as is as well.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "59cf1fb6e4d783ab331da954c9974a9f922740f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
