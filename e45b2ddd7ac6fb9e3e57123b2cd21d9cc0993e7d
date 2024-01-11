@@ -56,6 +56,30 @@
       },
       "revId": "e45b2ddd7ac6fb9e3e57123b2cd21d9cc0993e7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ebce1e_b55c93bb",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-11T19:16:04Z",
+      "side": 1,
+      "message": "To signify there can be only one kind of error (internal), when this function returns false.",
+      "parentUuid": "ebe4094a_2de1bfe3",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 374,
+        "endChar": 16
+      },
+      "revId": "e45b2ddd7ac6fb9e3e57123b2cd21d9cc0993e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
