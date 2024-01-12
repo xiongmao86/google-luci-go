@@ -16,6 +16,24 @@
       "message": "I probably missed this change in infra/tools, how is it that we no longer need the setupFn to call PreserveExec on the lock handle for linux/mac?",
       "revId": "6ee805529ed1e576445a48c52970de0fd114f3b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b6c999_83f67ff9",
+        "filename": "vpython/application/system_posix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-12T03:17:38Z",
+      "side": 0,
+      "message": "ah good catch. I think we need to call PreserveExec somewhere in here: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cipkg/base/workflow/packages.go;l\u003d171 or wrapper around the handler.",
+      "parentUuid": "7d5d28cf_aae55ab9",
+      "revId": "6ee805529ed1e576445a48c52970de0fd114f3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
