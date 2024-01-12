@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19cd8273_e1a3bc11",
+        "filename": "swarming/server/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-12T01:56:44Z",
+      "side": 1,
+      "message": "nit: remove this argument, it is not needed anymore",
+      "range": {
+        "startLine": 73,
+        "startChar": 47,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "763a8cb9b055ba91b0ee42c12e2c71ceb7422200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
