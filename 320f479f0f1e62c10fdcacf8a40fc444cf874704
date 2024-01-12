@@ -34,6 +34,24 @@
       "parentUuid": "37c900bd_5383128d",
       "revId": "320f479f0f1e62c10fdcacf8a40fc444cf874704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed71c00_f272d193",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-12T00:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e282e1f_40e059ef",
+      "revId": "320f479f0f1e62c10fdcacf8a40fc444cf874704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
