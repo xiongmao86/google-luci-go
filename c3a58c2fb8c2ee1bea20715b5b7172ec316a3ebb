@@ -16,6 +16,63 @@
       "message": "Substantial updates, PTAL",
       "revId": "c3a58c2fb8c2ee1bea20715b5b7172ec316a3ebb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee9e81a_eb40c168",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-12T00:30:45Z",
+      "side": 1,
+      "message": "Maybe:\n```suggestion\n  -- The unique identifier for the status. This is a randomly generated\n  -- 128-bit ID, encoded as 32 lowercase hexadecimal characters.\n```",
+      "revId": "c3a58c2fb8c2ee1bea20715b5b7172ec316a3ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926576a9_d38635cc",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-12T00:30:45Z",
+      "side": 1,
+      "message": "maybe add: 32 lowercase hexadecimal characters, randomly generated.",
+      "revId": "c3a58c2fb8c2ee1bea20715b5b7172ec316a3ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353072e8_feac65ae",
+        "filename": "tree_status/internal/status/status_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-12T00:30:45Z",
+      "side": 1,
+      "message": "It may be cleaner to group these, e.g.\n\n```suggestion\nConvey(\"List\", t, func() {\n  Convey(\"Empty\", func() {\n     ...\n  })\n  Convey(\"Single page\", func() {\n     ...\n  })\n  Convey(\"Paginated\", func() {\n     ...\n  })\n})\n```\n\nDitto for Read, ReadLatest method test cases",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 3
+      },
+      "revId": "c3a58c2fb8c2ee1bea20715b5b7172ec316a3ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

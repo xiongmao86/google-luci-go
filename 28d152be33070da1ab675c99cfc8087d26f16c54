@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "955b146f_1712d2cf",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-12T00:30:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45454d0c_a6f17811",
+      "revId": "28d152be33070da1ab675c99cfc8087d26f16c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0631299_b1de4a98",
