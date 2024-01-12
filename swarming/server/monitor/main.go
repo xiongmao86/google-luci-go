@@ -71,7 +71,7 @@ func main() {
 		}
 
 		registerMetricsCron(srv, mon, "report-bots", "", reportBots)
-		registerMetricsCron(srv, mon, "report-tasks", "-new", reportTasks)
+		registerMetricsCron(srv, mon, "report-tasks", "", reportTasks)
 		return nil
 	})
 }
