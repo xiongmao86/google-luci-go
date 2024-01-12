@@ -46,6 +46,30 @@
       },
       "revId": "0143be44497d11debf4b4a8f1ff7ef8ccdfee697",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4194a76f_0cef8297",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-12T18:08:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "7e2051c6_3e6bfc20",
+      "range": {
+        "startLine": 300,
+        "startChar": 1,
+        "endLine": 306,
+        "endChar": 2
+      },
+      "revId": "0143be44497d11debf4b4a8f1ff7ef8ccdfee697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
