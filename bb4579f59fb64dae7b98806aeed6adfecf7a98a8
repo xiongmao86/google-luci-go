@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "388a81b0_ed0cdbe5",
+        "filename": "client/cmd/swarming/swarmingimpl/cancel_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-12T00:04:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "017f8cf0_aa247dca",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "bb4579f59fb64dae7b98806aeed6adfecf7a98a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25f33004_109362f5",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f99e3c65_82ff29a8",
+        "filename": "client/cmd/swarming/swarmingimpl/cancel_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-12T00:04:12Z",
+      "side": 1,
+      "message": "yah that makes perfect sense. I had a gut feeling that I shouldn\u0027t just pass the same call through all these layers.",
+      "parentUuid": "25f33004_109362f5",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 86
+      },
+      "revId": "bb4579f59fb64dae7b98806aeed6adfecf7a98a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80647bea_66f4046b",
         "filename": "swarming/client/swarming/client.go",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-11T16:39:26Z",
       "side": 1,
       "message": "See other comment on `cursor` handling.",
+      "range": {
+        "startLine": 330,
+        "startChar": 76,
+        "endLine": 330,
+        "endChar": 90
+      },
+      "revId": "bb4579f59fb64dae7b98806aeed6adfecf7a98a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2883b6a0_51ae39df",
+        "filename": "swarming/client/swarming/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-12T00:04:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "80647bea_66f4046b",
       "range": {
         "startLine": 330,
         "startChar": 76,
