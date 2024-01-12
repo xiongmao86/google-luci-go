@@ -322,6 +322,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b15d9378_b9e4d464",
+        "filename": "common/testing/assert/assertimpl/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-12T00:14:24Z",
+      "side": 1,
+      "message": "I agree with Robbie.\n\nI think that the small overhead of having an extra variable is worth greater predictability (and having a single representation for semantically identical elements.)",
+      "parentUuid": "01620cff_11cdd2a4",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 10
+      },
+      "revId": "ab36b8a75a43cea9c03cbb471c74c5f41b3b9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18b73e77_30c86de1",
         "filename": "common/testing/assert/assertimpl/diff.go",
         "patchSetId": 1
