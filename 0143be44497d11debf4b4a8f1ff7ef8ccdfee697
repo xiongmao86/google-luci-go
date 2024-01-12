@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2165b25f_f96f30d3",
+        "filename": "gce/appengine/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-12T17:34:44Z",
+      "side": 1,
+      "message": "This would make it easier to read. Just my opinion though.\n```suggestion\n\tif vm.Attributes.GetEnableConfidentialCompute() || vm.Attributes.GetTerminateOnMaintenance() {\n\t\tscheduling.OnHostMaintenance \u003d \"TERMINATE\"\n\t}\n\tif len(scheduling.NodeAffinities) \u003e 0 || vm.Attributes.GetEnableConfidentialCompute() || vm.Attributes.GetTerminateOnMaintenance(){\n\t\treturn scheduling\n\t}\n```",
+      "range": {
+        "startLine": 300,
+        "startChar": 1,
+        "endLine": 306,
+        "endChar": 2
+      },
+      "revId": "0143be44497d11debf4b4a8f1ff7ef8ccdfee697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
