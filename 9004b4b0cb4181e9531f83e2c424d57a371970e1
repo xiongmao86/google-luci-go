@@ -22,6 +22,30 @@
       },
       "revId": "9004b4b0cb4181e9531f83e2c424d57a371970e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee076bf_4481fb57",
+        "filename": "analysis/frontend/ui/src/tools/rules.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-12T04:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2db3e18_cdd5a944",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "9004b4b0cb4181e9531f83e2c424d57a371970e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
