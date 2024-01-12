@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2db3e18_cdd5a944",
+        "filename": "analysis/frontend/ui/src/tools/rules.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-12T04:45:19Z",
+      "side": 1,
+      "message": "nit: missing space before RuleKey.\nAlso `function` is more readable than arrow function when the return type is specified (and slightly shorter).\n```suggestion\nexport function parseRuleName(name: string): RuleKey {\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "9004b4b0cb4181e9531f83e2c424d57a371970e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
