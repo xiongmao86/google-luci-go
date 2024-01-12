@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5923550d_b32c9345",
+        "filename": "client/cmd/swarming/swarmingimpl/cancel_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-12T17:16:13Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix client/cmd/swarming/swarmingimpl` to fix this.\n\nPlease fix.",
+      "parentUuid": "8c9fbaa7_c590900c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "945af2c6cb1d9e36fb5657b2676356b160f8c94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c264d23_1e9d1326",
+        "filename": "client/cmd/swarming/swarmingimpl/cancel_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-12T17:16:13Z",
+      "side": 1,
+      "message": "We should also add the ability to `cancel` based on a `start` and `end` time which are features of the `API`. I think that would be useful for users if they know that every task in a specific time period should be cancelled bc of a bug or bad deployment etc.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 92
+      },
+      "revId": "945af2c6cb1d9e36fb5657b2676356b160f8c94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1259fbc9_1d032191",
+        "filename": "client/cmd/swarming/swarmingimpl/cancel_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-12T17:16:13Z",
+      "side": 1,
+      "message": "I think most users will probably want to cancel all tasks when using this. \n\nPerhaps the default of this could be `\u003c\u003d0` in which case we cancel all tasks.",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "945af2c6cb1d9e36fb5657b2676356b160f8c94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0416bd_cfeb92ea",
+        "filename": "swarming/client/swarming/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-12T17:16:13Z",
+      "side": 1,
+      "message": "We should change this to be `1000` since we can cancel up to 1k tasks per batch.",
+      "range": {
+        "startLine": 331,
+        "startChar": 17,
+        "endLine": 331,
+        "endChar": 27
+      },
+      "revId": "945af2c6cb1d9e36fb5657b2676356b160f8c94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
