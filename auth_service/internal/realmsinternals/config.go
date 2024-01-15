@@ -520,6 +520,7 @@ func GetConfigs(ctx context.Context) ([]*model.RealmsCfgRev, []*model.RealmsCfgR
 	if err != nil {
 		return nil, nil, err
 	}
+	logging.Debugf(ctx, "projects with %s (count: %d): %v", cfgPath(ctx), len(projects), projects)
 
 	// client to fetch configs
 	client := cfgclient.Client(ctx)
@@ -552,14 +553,22 @@ func GetConfigs(ctx context.Context) ([]*model.RealmsCfgRev, []*model.RealmsCfgR
 
 	// Get self config i.e. services/chrome-infra-auth/realms.cfg
 	eg.Go(func() error {
-		return latestMap.getLatestConfig(childCtx, client, self(ctx))
+		err := latestMap.getLatestConfig(childCtx, client, self(ctx))
+		if err != nil {
+			logging.Debugf(ctx, "error getting latest config for self")
+		}
+		return err
 	})
 
 	// Get Project Configs
 	for _, project := range projects {
 		project := project
 		eg.Go(func() error {
-			return latestMap.getLatestConfig(childCtx, client, project)
+			err := latestMap.getLatestConfig(childCtx, client, project)
+			if err != nil {
+				logging.Debugf(ctx, "error getting latest config for project %s", project)
+			}
+			return err
 		})
 	}
 
@@ -568,10 +577,17 @@ func GetConfigs(ctx context.Context) ([]*model.RealmsCfgRev, []*model.RealmsCfgR
 		return nil, nil, err
 	}
 
+	logging.Debugf(ctx, "fetched realms metadata for %d projects", len(storedMeta))
+	for _, meta := range storedMeta {
+		metaProj, _ := meta.ProjectID()
+		logging.Debugf(ctx, "AuthProjectRealmsMeta exists for project %s", metaProj)
+	}
+
 	storedRevs := make([]*model.RealmsCfgRev, len(storedMeta))
 
 	idx := 0
 	for projID, cfg := range latestMap.cfgMap {
+		logging.Debugf(ctx, "fetched latest config for project %s", projID)
 		latestRevs[idx] = &model.RealmsCfgRev{
 			ProjectID:    projID,
 			ConfigRev:    cfg.Revision,
