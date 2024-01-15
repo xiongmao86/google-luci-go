@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5cfcbbf_a415311e",
+        "filename": "tree_status/internal/span/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-15T22:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ee9e81a_eb40c168",
+      "revId": "c3a58c2fb8c2ee1bea20715b5b7172ec316a3ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "926576a9_d38635cc",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "415c95dd_b54ae698",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-15T22:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "926576a9_d38635cc",
+      "revId": "c3a58c2fb8c2ee1bea20715b5b7172ec316a3ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "353072e8_feac65ae",
@@ -82,6 +118,30 @@
       "writtenOn": "2024-01-12T00:30:45Z",
       "side": 1,
       "message": "It may be cleaner to group these, e.g.\n\n```suggestion\nConvey(\"List\", t, func() {\n  Convey(\"Empty\", func() {\n     ...\n  })\n  Convey(\"Single page\", func() {\n     ...\n  })\n  Convey(\"Paginated\", func() {\n     ...\n  })\n})\n```\n\nDitto for Read, ReadLatest method test cases",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 3
+      },
+      "revId": "c3a58c2fb8c2ee1bea20715b5b7172ec316a3ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f711e07c_e7803b37",
+        "filename": "tree_status/internal/status/status_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-15T22:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "353072e8_feac65ae",
       "range": {
         "startLine": 85,
         "startChar": 1,
