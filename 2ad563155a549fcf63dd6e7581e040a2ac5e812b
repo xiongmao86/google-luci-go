@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925c70bc_c197d3dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-15T00:38:11Z",
+      "side": 1,
+      "message": "Looks fine from a ResultDB perspective, but I am not sure of impact on chromium builders.\n\nJeff - I assume you have done some analysis to satisfy yourself this is not going to cause significant issues on flake endorser or are otherwise prepared to disable that service if the rollout causes issues?\n\nWe should be prepared for any effects to happen with a delay -- deletion of tests from the baseline will happen a few days after this lands in prod.",
+      "revId": "2ad563155a549fcf63dd6e7581e040a2ac5e812b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
