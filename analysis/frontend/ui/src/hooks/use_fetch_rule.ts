@@ -14,13 +14,13 @@
 
 import { useQuery } from 'react-query';
 
-import { prpcRetrier } from '@/legacy_services/shared_models';
 import { getRulesService } from '@/services/services';
+import { prpcRetrier } from '@/tools/prpc_retrier';
 
-const useFetchRule = (ruleId: string | undefined, project: string | undefined) => {
+const useFetchRule = (project: string, ruleId: string) => {
   const rulesService = getRulesService();
 
-  return useQuery(['rule', project, ruleId], async () => await rulesService.get(
+  return useQuery(['rules', project, ruleId], async () => await rulesService.get(
       {
         name: `projects/${project}/rules/${ruleId}`,
       },
