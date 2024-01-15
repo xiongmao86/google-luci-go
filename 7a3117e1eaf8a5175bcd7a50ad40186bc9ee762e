@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133a7fc4_f802dd02",
+        "filename": "analysis/frontend/ui/src/tools/variant_tools.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-15T04:46:54Z",
+      "side": 1,
+      "message": "nit: use `Object.keys(v.def)`\n\n```suggestion\n  for (const key of Object.keys(v.def)) {\n    const value \u003d v.def[key] || \u0027\u0027;\n    result.push({ key: key, value: value });\n  }\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "7a3117e1eaf8a5175bcd7a50ad40186bc9ee762e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef9af15_89ee1ac2",
+        "filename": "analysis/frontend/ui/src/tools/variant_tools.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-15T04:46:54Z",
+      "side": 1,
+      "message": "nit; likewise",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "7a3117e1eaf8a5175bcd7a50ad40186bc9ee762e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
