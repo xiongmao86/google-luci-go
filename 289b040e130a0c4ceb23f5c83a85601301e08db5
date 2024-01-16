@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4ea78b_1c96c844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-16T23:22:30Z",
+      "side": 1,
+      "message": "PTAL.\nI think this is more flexible (properties and be overwritten if needed), versatile (one hook only).\nMore importantly, allow us to share client instance between components, therefore we can store states in the clients. This is important to use the batch client defined in the previous CL.\n\nI migrated one usePrpcQuery call, one useInfinitePrpcQuery call, and one usePrpcQueries call. If we agree on the approach, I can migrate the rest and add some unit tests.",
+      "revId": "289b040e130a0c4ceb23f5c83a85601301e08db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
