@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fe56bf3_f0e8214a",
+        "filename": "client/cmd/swarming/swarmingimpl/cancel_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-16T20:51:26Z",
+      "side": 1,
+      "message": "Good point! Maybe we could make the user explicitly pass a flag like \"-cancel-all\"? `-1` would also be fine.\n\nWe could also add a \"Cancelling X tasks, you sure? [Y/N]\" But I think just having it default off by default should be fine for now since it limits damage.",
+      "parentUuid": "aa77eb8c_5650dbb2",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "945af2c6cb1d9e36fb5657b2676356b160f8c94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e0416bd_cfeb92ea",
         "filename": "swarming/client/swarming/client.go",
         "patchSetId": 5

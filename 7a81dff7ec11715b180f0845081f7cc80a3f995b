@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e2015a_17c83b21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-16T20:51:26Z",
+      "side": 1,
+      "message": "LGTM! Just one more comment about adding \"cancel-all\" option.",
+      "revId": "7a81dff7ec11715b180f0845081f7cc80a3f995b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
