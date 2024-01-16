@@ -39,6 +39,30 @@
       },
       "revId": "1c82b17f06e7a2a286a1b808a52b3efec6f2cf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9187958a_10689089",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-16T23:13:25Z",
+      "side": 1,
+      "message": "yeah, I think what you suggest doesn\u0027t pass \"complexity vs benefits\" check, especially considering that `len(pools) \u003e 1` case is relatively rare for hot code paths \n\nStrictly speaking even the optimization I added is kind of pointless in a grand scheme of things (consider all other overheads), but it was an easy one, so why not...",
+      "parentUuid": "f7060112_e109712a",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 73
+      },
+      "revId": "1c82b17f06e7a2a286a1b808a52b3efec6f2cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
