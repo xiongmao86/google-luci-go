@@ -167,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b31349a_9e104a3a",
+        "filename": "client/cmd/swarming/swarmingimpl/cancel_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-16T22:22:36Z",
+      "side": 1,
+      "message": "We can add this for the next fixit day. b/320541589",
+      "parentUuid": "2fe56bf3_f0e8214a",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "945af2c6cb1d9e36fb5657b2676356b160f8c94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e0416bd_cfeb92ea",
