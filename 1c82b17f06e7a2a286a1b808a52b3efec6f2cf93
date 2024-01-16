@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022b5b07_3564d9cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-16T23:01:52Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "1c82b17f06e7a2a286a1b808a52b3efec6f2cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7060112_e109712a",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-16T23:01:52Z",
+      "side": 1,
+      "message": "I thought I\u0027d suggest another micro-optimization if this code is very performance sensitive. \n\nIUUC, when `golang` creates a `map` with small number of values, it ends up allocating a single bucket at first. \nIf we have `\u003c8` realms to check for most cases, `map` will allocate a single `bucket` which will always be linearly searched. \nWe could in theory just allocate a `[]struct{k string, outcome bool}` and save extra allocations of hashmap and hashing of the string.\n\nIt\u0027s fairly hard to test this theory and also it may make code a quite a bit more difficult to read. So feel free to ignore suggestion.",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 73
+      },
+      "revId": "1c82b17f06e7a2a286a1b808a52b3efec6f2cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
