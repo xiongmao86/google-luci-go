@@ -16,6 +16,7 @@ package resultdb
 
 import (
 	"context"
+	"regexp"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
@@ -63,13 +64,31 @@ func (s *resultDBServer) QueryArtifacts(ctx context.Context, in *pb.QueryArtifac
 		return nil, err
 	}
 
-	reachableInvIDs, err := reachableInvs.IDSet()
+	queryInvIDs, err := reachableInvs.IDSet()
 	if err != nil {
 		return nil, err
 	}
+
+	// If an invocation ID regexp was specified, filter the IDs accordingly.
+	if in.Predicate.InvocationPredicate.InvocationIdRegexp != "" {
+		re, err := regexp.Compile("^" + in.Predicate.InvocationPredicate.InvocationIdRegexp + "$")
+		if err != nil {
+			return nil, appstatus.BadRequest(err)
+		}
+
+		matchedInvIDs := invocations.NewIDSet()
+		for id := range queryInvIDs {
+			if re.Match([]byte(string(id))) {
+				matchedInvIDs.Add(id)
+			}
+		}
+
+		queryInvIDs = matchedInvIDs
+	}
+
 	// Query artifacts.
 	q := artifacts.Query{
-		InvocationIDs:       reachableInvIDs,
+		InvocationIDs:       queryInvIDs,
 		TestResultPredicate: in.GetPredicate().GetTestResultPredicate(),
 		PageSize:            pagination.AdjustPageSize(in.PageSize),
 		PageToken:           in.PageToken,

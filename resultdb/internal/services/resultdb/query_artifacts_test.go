@@ -137,6 +137,23 @@ func TestQueryArtifacts(t *testing.T) {
 			})
 		})
 
+		Convey(`InvocationId filter works`, func() {
+			testutil.MustApply(ctx,
+				insert.Artifact("inv1", "", "a", nil),
+				insert.Artifact("inv1", "tr/t t/r", "aa", nil),
+				insert.Artifact("inv2", "", "baa", nil),
+				insert.Artifact("inv2", "tr/t t/r", "aaa", nil),
+			)
+
+			req.Predicate.InvocationPredicate.InvocationIdRegexp = "inv1"
+
+			actual := mustFetchNames(req)
+			So(actual, ShouldResemble, []string{
+				"invocations/inv1/artifacts/a",
+				"invocations/inv1/tests/t%20t/results/r/artifacts/aa",
+			})
+		})
+
 		Convey(`Reads test result artifacts by invocation with included invocation`, func() {
 			testutil.MustApply(ctx,
 				insert.Artifact("inv1", "", "a", nil),
