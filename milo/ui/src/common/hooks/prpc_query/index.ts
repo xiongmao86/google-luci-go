@@ -15,3 +15,4 @@
 export * from './use_prpc_query';
 export * from './use_prpc_queries';
 export * from './use_infinite_prpc_query';
+export * from './use_prpc_client';
