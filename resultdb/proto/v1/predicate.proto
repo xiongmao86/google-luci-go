@@ -123,12 +123,25 @@ message ArtifactPredicate {
   // An artifact must have an ID matching this regular expression entirely, i.e.
   // the expression is implicitly wrapped with ^ and $.  Defaults to ".*".
   string artifact_id_regexp = 4;
-}
 
+  // If an Artifact belongs to an Invocation, then the invocation must satisfy
+  // this predicate.
+  // Note: this predicate applies to both test-result-level and
+  // invocation-level artifacts.
+  InvocationPredicate invocation_predicate = 5;
+}
 
 // Represents a function TestMetadata -> bool.
 // Empty message matches all test metadata.
 message TestMetadataPredicate {
   // A test metadata must have the test id in this list.
   repeated string test_ids = 1;
+}
+
+// Represents a function Invocation -> bool.
+// Empty message matches all invocations.
+message InvocationPredicate {
+  // An invocation must have an invocation id matching this regular expression
+  // entirely, i.e. the expression is implicitly wrapped with ^ and $.
+  string invocation_id_regexp = 1;
 }

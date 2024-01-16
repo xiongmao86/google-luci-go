@@ -89,6 +89,7 @@ func TestQueryArtifacts(t *testing.T) {
 			PageSize:    100,
 			Predicate: &pb.ArtifactPredicate{
 				TestResultPredicate: &pb.TestResultPredicate{},
+				InvocationPredicate: &pb.InvocationPredicate{},
 			},
 		}
 
@@ -134,6 +135,23 @@ func TestQueryArtifacts(t *testing.T) {
 				"invocations/inv1/artifacts/a",
 				"invocations/inv1/tests/t%20t/results/r/artifacts/aa",
 				"invocations/inv2/tests/t%20t/results/r/artifacts/aaa",
+			})
+		})
+
+		Convey(`InvocationId filter works`, func() {
+			testutil.MustApply(ctx,
+				insert.Artifact("inv1", "", "a", nil),
+				insert.Artifact("inv1", "tr/t t/r", "aa", nil),
+				insert.Artifact("inv2", "", "baa", nil),
+				insert.Artifact("inv2", "tr/t t/r", "aaa", nil),
+			)
+
+			req.Predicate.InvocationPredicate.InvocationIdRegexp = "inv1"
+
+			actual := mustFetchNames(req)
+			So(actual, ShouldResemble, []string{
+				"invocations/inv1/artifacts/a",
+				"invocations/inv1/tests/t%20t/results/r/artifacts/aa",
 			})
 		})
 
