@@ -34,6 +34,24 @@
       "parentUuid": "9fddf06f_1583aec1",
       "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32c83e0_913ac5ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-17T23:49:10Z",
+      "side": 1,
+      "message": "\u003e This means after a milestone is cut, postsubmit test failures from before the cut can\u0027t be attributed to filtering that happens after?\nYes.\n\n\u003e is this how the filtering logic works?\nYes. It\u0027s per test ID + board + milestone combination.\nhttps://docs.google.com/document/d/18cPjXG0azDwwzklXmhACKXEyzsgzdm_4MB9k0ZFfd24/edit?tab\u003dt.0#heading\u003dh.e64hlhbg22ce\n\ncc: dbeckett@google.com",
+      "parentUuid": "8b51780f_24bd5167",
+      "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
