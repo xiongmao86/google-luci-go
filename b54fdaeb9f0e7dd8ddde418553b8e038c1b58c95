@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf0736b_c7aae134",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-17T21:03:39Z",
+      "side": 1,
+      "message": "Is it safe to ignore errors here? Is it possible that this could be an `invalid` value?",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 47
+      },
+      "revId": "b54fdaeb9f0e7dd8ddde418553b8e038c1b58c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b6cb4f_9bcd255e",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-17T21:03:39Z",
+      "side": 1,
+      "message": "\u003e SA1019: out.Setup is deprecated: use setup_overhead instead. Task environment setup overhead. This is the task state RUNNING_OVERHEAD_SETUP. \n\nIs there a way to `mute` these warnings? These fields are a mess and I can\u0027t tell whether they are still used.",
+      "parentUuid": "867ece0d_b555cd92",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 0
+      },
+      "revId": "b54fdaeb9f0e7dd8ddde418553b8e038c1b58c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
