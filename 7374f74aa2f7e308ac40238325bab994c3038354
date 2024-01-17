@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6fd84963_8f64e777",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-17T21:12:07Z",
+      "side": 1,
+      "message": "A gentle ping.",
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815548ff_d66b9c82",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-17T21:12:07Z",
+      "side": 1,
+      "message": "Is it wise to `wrap` errors here with `fmt.Errorf`? My impression is that the answer is no because we are using `log.Infof` and the error will contain a stacktrace.",
+      "range": {
+        "startLine": 222,
+        "startChar": 3,
+        "endLine": 222,
+        "endChar": 13
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1d44d460_ba91c5ff",
         "filename": "swarming/server/bq/export.go",
         "patchSetId": 3
