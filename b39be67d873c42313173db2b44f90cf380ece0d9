@@ -16,6 +16,23 @@
       "message": "PTAL. Will add unit test once we agree on the approach.",
       "revId": "b39be67d873c42313173db2b44f90cf380ece0d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d62dde1_d66bea7e",
+        "filename": "milo/ui/src/proto_utils/batched_builds_client.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-17T05:47:59Z",
+      "side": 1,
+      "message": "nit: add a comment of why we always expect to have at least 1 response.",
+      "revId": "b39be67d873c42313173db2b44f90cf380ece0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
