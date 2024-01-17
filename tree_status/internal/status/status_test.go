@@ -19,23 +19,21 @@ import (
 	"testing"
 
 	"cloud.google.com/go/spanner"
+	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/tree_status/internal/testutil"
 	pb "go.chromium.org/luci/tree_status/proto/v1"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestStatusTable(t *testing.T) {
 	Convey("Create", t, func() {
 		ctx := testutil.SpannerTestContext(t)
-		status := newStatusBuilder().Build()
+		status := NewStatusBuilder().Build()
 
-		ts, err := span.Apply(ctx, []*spanner.Mutation{
-			Create(ctx, status, status.CreateUser),
-		})
+		m, err := Create(ctx, status, status.CreateUser)
+		So(err, ShouldBeNil)
+		ts, err := span.Apply(ctx, []*spanner.Mutation{m})
 		status.CreateTime = ts.UTC()
 
 		So(err, ShouldBeNil)
@@ -47,7 +45,7 @@ func TestStatusTable(t *testing.T) {
 	Convey("Read", t, func() {
 		Convey("Single", func() {
 			ctx := testutil.SpannerTestContext(t)
-			status := newStatusBuilder().CreateInDB(ctx)
+			status := NewStatusBuilder().CreateInDB(ctx)
 
 			fetched, err := Read(span.Single(ctx), "chromium", status.StatusID)
 
@@ -57,7 +55,7 @@ func TestStatusTable(t *testing.T) {
 
 		Convey("NotPresent", func() {
 			ctx := testutil.SpannerTestContext(t)
-			_ = newStatusBuilder().CreateInDB(ctx)
+			_ = NewStatusBuilder().CreateInDB(ctx)
 
 			_, err := Read(span.Single(ctx), "chromium", "1234")
 
@@ -68,8 +66,8 @@ func TestStatusTable(t *testing.T) {
 	Convey("ReadLatest", t, func() {
 		Convey("Exists", func() {
 			ctx := testutil.SpannerTestContext(t)
-			_ = newStatusBuilder().WithMessage("older").CreateInDB(ctx)
-			expected := newStatusBuilder().WithMessage("newer").CreateInDB(ctx)
+			_ = NewStatusBuilder().WithMessage("older").CreateInDB(ctx)
+			expected := NewStatusBuilder().WithMessage("newer").CreateInDB(ctx)
 
 			fetched, err := ReadLatest(span.Single(ctx), "chromium")
 
@@ -99,8 +97,8 @@ func TestStatusTable(t *testing.T) {
 
 		Convey("Single page", func() {
 			ctx := testutil.SpannerTestContext(t)
-			older := newStatusBuilder().WithMessage("older").CreateInDB(ctx)
-			newer := newStatusBuilder().WithMessage("newer").CreateInDB(ctx)
+			older := NewStatusBuilder().WithMessage("older").CreateInDB(ctx)
+			newer := NewStatusBuilder().WithMessage("newer").CreateInDB(ctx)
 
 			actual, hasNextPage, err := List(span.Single(ctx), "chromium", nil)
 
@@ -112,8 +110,8 @@ func TestStatusTable(t *testing.T) {
 
 		Convey("Paginated", func() {
 			ctx := testutil.SpannerTestContext(t)
-			older := newStatusBuilder().WithMessage("older").CreateInDB(ctx)
-			newer := newStatusBuilder().WithMessage("newer").CreateInDB(ctx)
+			older := NewStatusBuilder().WithMessage("older").CreateInDB(ctx)
+			newer := NewStatusBuilder().WithMessage("newer").CreateInDB(ctx)
 
 			firstPage, hasSecondPage, err1 := List(span.Single(ctx), "chromium", &ListOptions{Offset: 0, Limit: 1})
 			secondPage, hasThirdPage, err2 := List(span.Single(ctx), "chromium", &ListOptions{Offset: 1, Limit: 1})
@@ -132,7 +130,7 @@ type StatusBuilder struct {
 	status Status
 }
 
-func newStatusBuilder() *StatusBuilder {
+func NewStatusBuilder() *StatusBuilder {
 	id, err := GenerateID()
 	So(err, ShouldBeNil)
 	return &StatusBuilder{status: Status{
@@ -156,11 +154,11 @@ func (b *StatusBuilder) Build() *Status {
 }
 
 func (b *StatusBuilder) CreateInDB(ctx context.Context) *Status {
-	status := b.Build()
-	ts, err := span.Apply(ctx, []*spanner.Mutation{
-		Create(ctx, status, status.CreateUser),
-	})
+	s := b.Build()
+	m, err := Create(ctx, s, s.CreateUser)
 	So(err, ShouldBeNil)
-	status.CreateTime = ts.UTC()
-	return status
+	ts, err := span.Apply(ctx, []*spanner.Mutation{m})
+	So(err, ShouldBeNil)
+	s.CreateTime = ts.UTC()
+	return s
 }

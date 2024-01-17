@@ -26,8 +26,8 @@ import (
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/span"
-
 	pb "go.chromium.org/luci/tree_status/proto/v1"
 )
 
@@ -58,8 +58,14 @@ type Status struct {
 // Must be called with an active RW transaction in the context.
 // CreateUser and CreateTime in the passed in status will be ignored
 // in favour of the commit time and the currentUser argument.
-func Create(ctx context.Context, status *Status, currentUser string) *spanner.Mutation {
-	// TODO: validate status before writing it.
+func Create(ctx context.Context, status *Status, currentUser string) (*spanner.Mutation, error) {
+	if status.GeneralStatus == pb.GeneralState_GENERAL_STATE_UNSPECIFIED {
+		return nil, invalidArgumentError(errors.New("general_status must be specified"))
+	}
+	if status.Message == "" {
+		return nil, invalidArgumentError(errors.New("message must be specified"))
+	}
+
 	row := map[string]any{
 		"TreeName":      status.TreeName,
 		"StatusId":      status.StatusID,
@@ -68,7 +74,7 @@ func Create(ctx context.Context, status *Status, currentUser string) *spanner.Mu
 		"CreateUser":    currentUser,
 		"CreateTime":    spanner.CommitTimestamp,
 	}
-	return spanner.InsertOrUpdateMap("Status", row)
+	return spanner.InsertOrUpdateMap("Status", row), nil
 }
 
 // Read retrieves a status update from the database given the exact time the status update was made.
@@ -196,4 +202,14 @@ func GenerateID() (string, error) {
 		return "", err
 	}
 	return hex.EncodeToString(randomBytes), nil
+}
+
+// invalidArgumentError annotates err as having an invalid argument.
+// The error message is shared with the requester as is.
+//
+// Note that this differs from FailedPrecondition. It indicates arguments
+// that are problematic regardless of the state of the system
+// (e.g., a malformed file name).
+func invalidArgumentError(err error) error {
+	return appstatus.Attachf(err, codes.InvalidArgument, "%s", err)
 }
