@@ -22,7 +22,7 @@ import "google/protobuf/timestamp.proto";
 option go_package = "go.chromium.org/luci/tree_status/proto/v1";
 
 service TreeStatus {
-  // List all status values for a tree in chronological order.
+  // List all status values for a tree in reverse chronological order.
   rpc ListStatus(ListStatusRequest) returns (ListStatusResponse) {};
 
   // Get a status for a tree.
