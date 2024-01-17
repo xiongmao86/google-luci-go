@@ -47,6 +47,30 @@
       },
       "revId": "50394e5671c81c1a4e6aa2fcbf7174661b4ef7b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee96cdc_df0bac8e",
+        "filename": "cv/internal/cvtesting/saferesemble_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-17T02:17:15Z",
+      "side": 1,
+      "message": "Dot imports should be in a separate last import section. See e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/analysis/app/buildbucket_test.go#17",
+      "parentUuid": "1e4011db_7e1d9b22",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "50394e5671c81c1a4e6aa2fcbf7174661b4ef7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
