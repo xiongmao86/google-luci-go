@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de98eb9_c976e9d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-17T22:25:18Z",
+      "side": 1,
+      "message": "I\u0027m partially giving up on the strategy of maintaining the pseudobranch. Instead, I\u0027m going to opportunistically land small bits of functionality needed to get rid of goconvey.",
+      "revId": "e3088ccf259ff709f70cfb5f3609975ccafa27fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
