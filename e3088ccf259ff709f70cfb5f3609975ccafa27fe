@@ -16,6 +16,29 @@
       "message": "I\u0027m partially giving up on the strategy of maintaining the pseudobranch. Instead, I\u0027m going to opportunistically land small bits of functionality needed to get rid of goconvey.",
       "revId": "e3088ccf259ff709f70cfb5f3609975ccafa27fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce01e488_7afb70fc",
+        "filename": "common/data/convert_to.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-17T22:48:44Z",
+      "side": 1,
+      "message": "Please remove https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/common/data/README.md then since it is duplication of the same information now.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "e3088ccf259ff709f70cfb5f3609975ccafa27fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
