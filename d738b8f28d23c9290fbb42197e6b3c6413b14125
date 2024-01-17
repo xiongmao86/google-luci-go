@@ -16,6 +16,24 @@
       "message": "from local testing, this also increase the cron job duration from ~15s to ~75s.",
       "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b51780f_24bd5167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-17T23:40:39Z",
+      "side": 1,
+      "message": "This means after a milestone is cut, postsubmit test failures from before the cut can\u0027t be attributed to filtering that happens after?\nThis doesn\u0027t make a whole lot of sense to me, is this how the filtering logic works?",
+      "parentUuid": "9fddf06f_1583aec1",
+      "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
