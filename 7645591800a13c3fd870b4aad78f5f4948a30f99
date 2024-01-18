@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6560bd_5effcd20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-18T03:09:20Z",
+      "side": 1,
+      "message": "Note that Auth Service v1 enqueues to the endpoints:\n* `\u0027/internal/taskqueue/replication/%d\u0027 % auth_db_rev`\n* `\u0027/internal/auth/taskqueue/process-change/%d\u0027 % auth_db_rev`\nso this should not intercept the Python tasks.",
+      "revId": "7645591800a13c3fd870b4aad78f5f4948a30f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
