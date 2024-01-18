@@ -16,3 +16,4 @@
 package v1
 
 //go:generate cproto
+//go:generate svcdec -type TreeStatusServer
