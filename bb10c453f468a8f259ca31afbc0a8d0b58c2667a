@@ -33,6 +33,24 @@
       "message": "Do not comment out?",
       "revId": "bb10c453f468a8f259ca31afbc0a8d0b58c2667a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6b3fa4_4d7b5dd2",
+        "filename": "resultdb/internal/services/resultdb/query_new_test_variants_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2024-01-18T22:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcdf4a7_94decebc",
+      "revId": "bb10c453f468a8f259ca31afbc0a8d0b58c2667a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
