@@ -16,6 +16,24 @@
       "message": "+meiring@, how long should I expect this to take to land to prod?",
       "revId": "e2b92ad1d6dd0363022b376d3e5aff9bddb2bc20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5edf70_87f24598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:43:37Z",
+      "side": 1,
+      "message": "To get it rolled out, we need to do a prod push.\nIf you ask us to, we can do one early next week, but reach out to mwarton@ as I will be OOO then.\n\nNote if you land this CL your changes may still be rolled to prod anytime from when the CL lands as we reserve the right to push at any time. Let me/mwarton@ know if this is an issue.",
+      "parentUuid": "94b3edd6_a30c125f",
+      "revId": "e2b92ad1d6dd0363022b376d3e5aff9bddb2bc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
