@@ -1,0 +1,271 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package rpc
+
+import (
+	"context"
+	"fmt"
+	"testing"
+	"time"
+
+	"cloud.google.com/go/bigquery"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/protobuf/types/known/timestamppb"
+
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
+
+	"go.chromium.org/luci/analysis/internal/changepoints"
+	pb "go.chromium.org/luci/analysis/proto/v1"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
+)
+
+func TestChangepointsServer(t *testing.T) {
+	Convey("TestChangepointsServer", t, func() {
+		ctx := context.Background()
+		ctx = auth.WithState(ctx, &authtest.FakeState{
+			Identity: "user:someone@example.com",
+		})
+		client := fakeChangepointClient{}
+		server := NewChangepointsServer(&client)
+		Convey("QueryChangepointGroupSummaries", func() {
+			Convey("unauthorised requests are rejected", func() {
+				req := &pb.QueryChangepointGroupSummariesRequest{
+					Project: "chromium",
+				}
+
+				res, err := server.QueryChangepointGroupSummaries(ctx, req)
+				So(err, ShouldErrLike, `not a member of googlers`)
+				So(err, ShouldHaveGRPCStatus, codes.PermissionDenied)
+				So(res, ShouldBeNil)
+			})
+			Convey("invalid requests are rejected", func() {
+				ctx = auth.WithState(ctx, &authtest.FakeState{
+					Identity:       "user:someone@google.com",
+					IdentityGroups: []string{"googlers"},
+				})
+				req := &pb.QueryChangepointGroupSummariesRequest{}
+
+				res, err := server.QueryChangepointGroupSummaries(ctx, req)
+				So(err, ShouldNotBeNil)
+				So(err, ShouldHaveGRPCStatus, codes.InvalidArgument)
+				So(res, ShouldBeNil)
+			})
+			Convey("e2e", func() {
+				ctx = auth.WithState(ctx, &authtest.FakeState{
+					Identity:       "user:someone@google.com",
+					IdentityGroups: []string{"googlers"},
+				})
+				// Group 1.
+				cp1 := makeChangepointRow(1, 2, 3)
+				cp2 := makeChangepointRow(2, 2, 3)
+				client.ReadChangepointsResult = []*changepoints.ChangepointRow{cp1, cp2}
+				stats := &pb.ChangepointGroupStatistics{
+					FailureRateBefore: &pb.ChangepointGroupStatistics_AggregatedFailureRate{
+						Buckets: &pb.ChangepointGroupStatistics_AggregatedFailureRate_RateBuckets{},
+					},
+					FailureRateAfter: &pb.ChangepointGroupStatistics_AggregatedFailureRate{
+						Buckets: &pb.ChangepointGroupStatistics_AggregatedFailureRate_RateBuckets{},
+					},
+					FailureRateCurrent: &pb.ChangepointGroupStatistics_AggregatedFailureRate{
+						Buckets: &pb.ChangepointGroupStatistics_AggregatedFailureRate_RateBuckets{},
+					},
+					FailureRateChange: &pb.ChangepointGroupStatistics_RateChangeBuckets{},
+				}
+				changepointGroupSummary := &pb.ChangepointGroupSummary{
+					CanonicalChangepoint: &pb.Changepoint{
+						Project:     "chromium",
+						TestId:      "test1",
+						VariantHash: "varianthash",
+						RefHash:     "refhash",
+						Ref: &pb.SourceRef{
+							System: &pb.SourceRef_Gitiles{
+								Gitiles: &pb.GitilesRef{
+									Host:    "host",
+									Project: "project",
+									Ref:     "ref",
+								},
+							},
+						},
+						StartHour:                    timestamppb.New(time.Unix(1000, 0)),
+						StartPositionLowerBound_99Th: cp1.LowerBound99th,
+						StartPositionUpperBound_99Th: cp1.UpperBound99th,
+						NominalStartPosition:         cp1.NonimalStartPosition,
+					},
+					Statistics: stats,
+				}
+				Convey("with no predicates", func() {
+					req := &pb.QueryChangepointGroupSummariesRequest{Project: "chromium"}
+
+					res, err := server.QueryChangepointGroupSummaries(ctx, req)
+					So(err, ShouldBeNil)
+					stats.Count = 2
+					stats.FailureRateBefore.Average = 0.3
+					stats.FailureRateBefore.Buckets.CountAbove_5LessThan_95Percent = 2
+					stats.FailureRateAfter.Average = 0.99
+					stats.FailureRateAfter.Buckets.CountAbove_95Percent = 2
+					stats.FailureRateCurrent.Average = 0
+					stats.FailureRateCurrent.Buckets.CountLess_5Percent = 2
+					stats.FailureRateChange.CountIncreased_50To_100Percent = 2
+					changepointGroupSummary.Statistics = stats
+					So(res, ShouldResembleProto, &pb.QueryChangepointGroupSummariesResponse{
+						GroupSummaries: []*pb.ChangepointGroupSummary{changepointGroupSummary},
+					})
+				})
+				Convey("with predicates", func() {
+					Convey("test id prefix predicate", func() {
+						req := &pb.QueryChangepointGroupSummariesRequest{
+							Project: "chromium",
+							Predicate: &pb.ChangepointPredicate{
+								TestIdPrefix: "test1",
+							}}
+
+						res, err := server.QueryChangepointGroupSummaries(ctx, req)
+						So(err, ShouldBeNil)
+						stats.Count = 1
+						stats.FailureRateBefore.Average = 0.3
+						stats.FailureRateBefore.Buckets.CountAbove_5LessThan_95Percent = 1
+						stats.FailureRateAfter.Average = 0.99
+						stats.FailureRateAfter.Buckets.CountAbove_95Percent = 1
+						stats.FailureRateCurrent.Average = 0
+						stats.FailureRateCurrent.Buckets.CountLess_5Percent = 1
+						stats.FailureRateChange.CountIncreased_50To_100Percent = 1
+						changepointGroupSummary.Statistics = stats
+						changepointGroupSummary.CanonicalChangepoint.TestId = "test2"
+						So(res, ShouldResembleProto, &pb.QueryChangepointGroupSummariesResponse{
+							GroupSummaries: []*pb.ChangepointGroupSummary{changepointGroupSummary},
+						})
+					})
+					Convey("failure rate change predicate ", func() {
+						req := &pb.QueryChangepointGroupSummariesRequest{
+							Project: "chromium",
+							Predicate: &pb.ChangepointPredicate{
+								TestIdPrefix: "test1",
+								FailureRateChangeRange: &pb.NumericRange{
+									LowerBound: 0.7,
+									UpperBound: 1,
+								},
+							}}
+
+						res, err := server.QueryChangepointGroupSummaries(ctx, req)
+						So(err, ShouldBeNil)
+						So(res, ShouldResembleProto, &pb.QueryChangepointGroupSummariesResponse{})
+					})
+				})
+			})
+		})
+	})
+}
+
+func TestGroupChangepoints(t *testing.T) {
+	t.Parallel()
+	Convey("TestGroupChangepoints", t, func() {
+		// Group 1 - test id num gap less than the TestIDGroupingThreshold in the same group.
+		cp1 := makeChangepointRow(4, 100, 200)
+		cp2 := makeChangepointRow(30, 160, 261) // 41 commits, 40.6% overlap with cp1
+		cp3 := makeChangepointRow(90, 100, 200)
+		cp4 := makeChangepointRow(1, 100, 300) // large regression range.
+		// Group 2 - same test id group, but different regression range with group 1.
+		cp5 := makeChangepointRow(2, 161, 263) // 40 commits. 39.6% overlap wtih cp 1.
+		cp6 := makeChangepointRow(3, 161, 264)
+		// Group 4 - different id group
+		cp7 := makeChangepointRow(1000, 100, 200)
+		cp8 := makeChangepointRow(1001, 100, 200)
+		// Group 5 - same test variant can't be in the same group more than once.
+		cp9 := makeChangepointRow(1001, 120, 230)
+
+		groups := groupChangepoints([]*changepoints.ChangepointRow{cp1, cp2, cp3, cp4, cp5, cp6, cp7, cp8, cp9})
+		So(groups, ShouldResemble, [][]*changepoints.ChangepointRow{
+			{cp1, cp3, cp2, cp4},
+			{cp5, cp6},
+			{cp7, cp8},
+			{cp9},
+		})
+	})
+}
+
+func TestValidateQueryChangepointGroupSummariesRequest(t *testing.T) {
+	t.Parallel()
+	Convey("validateQueryChangepointGroupSummariesRequest", t, func() {
+		req := &pb.QueryChangepointGroupSummariesRequest{
+			Project: "chromium",
+			Predicate: &pb.ChangepointPredicate{
+				TestIdPrefix: "test",
+				FailureRateChangeRange: &pb.NumericRange{
+					LowerBound: 0,
+					UpperBound: 1,
+				},
+			},
+		}
+		Convey("valid", func() {
+			err := validateQueryChangepointGroupSummariesRequest(req)
+			So(err, ShouldBeNil)
+		})
+		Convey("no project", func() {
+			req.Project = ""
+			err := validateQueryChangepointGroupSummariesRequest(req)
+			So(err, ShouldErrLike, "project: unspecified")
+		})
+		Convey("invalid test prefix", func() {
+			req.Predicate.TestIdPrefix = "\xFF"
+			err := validateQueryChangepointGroupSummariesRequest(req)
+			So(err, ShouldErrLike, "test_id_prefix: not a valid utf8 string")
+		})
+		Convey("invalid lower bound", func() {
+			req.Predicate.FailureRateChangeRange.LowerBound = 2
+			err := validateQueryChangepointGroupSummariesRequest(req)
+			So(err, ShouldErrLike, "failure_rate_change_range.lower_bound should between 0 and 1")
+		})
+		Convey("invalid upper bound", func() {
+			req.Predicate.FailureRateChangeRange.UpperBound = 2
+			err := validateQueryChangepointGroupSummariesRequest(req)
+			So(err, ShouldErrLike, "failure_rate_change_range.upper_bound should between 0 and 1")
+		})
+	})
+}
+
+func makeChangepointRow(TestIDNum, lowerBound, upperBound int64) *changepoints.ChangepointRow {
+	return &changepoints.ChangepointRow{
+		Project:     "chromium",
+		TestIDNum:   TestIDNum,
+		TestID:      fmt.Sprintf("test%d", TestIDNum),
+		VariantHash: "varianthash",
+		Ref: &changepoints.Ref{
+			Gitiles: &changepoints.Gitiles{
+				Host:    bigquery.NullString{Valid: true, StringVal: "host"},
+				Project: bigquery.NullString{Valid: true, StringVal: "project"},
+				Ref:     bigquery.NullString{Valid: true, StringVal: "ref"},
+			},
+		},
+		RefHash:                    "refhash",
+		VerdictsFailureRateCurrent: 0,
+		VerdictsFailureRateAfter:   0.99,
+		VerdictsFailureRateBefore:  0.3,
+		StartHour:                  time.Unix(1000, 0),
+		LowerBound99th:             lowerBound,
+		UpperBound99th:             upperBound,
+		NonimalStartPosition:       (lowerBound + upperBound) / 2,
+	}
+}
+
+type fakeChangepointClient struct {
+	ReadChangepointsResult []*changepoints.ChangepointRow
+}
+
+func (f *fakeChangepointClient) ReadChangepoints(ctx context.Context, project string) ([]*changepoints.ChangepointRow, error) {
+	return f.ReadChangepointsResult, nil
+}
