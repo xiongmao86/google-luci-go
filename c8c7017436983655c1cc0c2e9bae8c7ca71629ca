@@ -123,6 +123,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8c780c7_51d22a3e",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T04:42:35Z",
+      "side": 1,
+      "message": "handle NotExistsErr here and below and return appropriate appstatus code to avoid appstatus-less errors resolving to internal server error at gRPCifyAndLogPostlude.",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0da7f798_68201526",
         "filename": "tree_status/rpc/status.go",
         "patchSetId": 2
