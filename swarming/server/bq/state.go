@@ -85,9 +85,13 @@ type ExportState struct {
 	CreatedAt time.Time `gae:""`
 }
 
-// exportStateKey derives a key based a hash derived from the string of the task
-func exportStateKey(ctx context.Context, task *taskspb.CreateExportTask) *datastore.Key {
-	tableID := tableID(task.CloudProject, task.Dataset, task.TableName)
-	text := fmt.Sprintf("%s:%d:%d", tableID, task.Start.AsTime().Unix(), task.Duration.AsDuration())
+// exportStateKey derives a string key from CreateExportTask
+func exportStateKey(ctx context.Context, t *taskspb.CreateExportTask) *datastore.Key {
+	text := fmt.Sprintf("%s.%s.%s:%d:%d",
+		t.CloudProject,
+		t.Dataset,
+		t.TableName,
+		t.Start.AsTime().Unix(),
+		t.Duration.AsDuration())
 	return datastore.NewKey(ctx, exportStateKind, text, 0, nil)
 }
