@@ -34,6 +34,41 @@
       "parentUuid": "94b3edd6_a30c125f",
       "revId": "e2b92ad1d6dd0363022b376d3e5aff9bddb2bc20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce7f44b_03577d7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2024-01-18T22:52:18Z",
+      "side": 1,
+      "message": "Sending out now. Can expect skipped tests to be ejected 72 hours from time this change reaches prod.",
+      "revId": "e2b92ad1d6dd0363022b376d3e5aff9bddb2bc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5133b2_7b618261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2024-01-18T22:52:18Z",
+      "side": 1,
+      "message": "Thanks! And no problem if it pushes out earlier. If I could be notified (so I know when to expect the skipped tests to get ejected), that\u0027d be helpful.",
+      "parentUuid": "ac5edf70_87f24598",
+      "revId": "e2b92ad1d6dd0363022b376d3e5aff9bddb2bc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
