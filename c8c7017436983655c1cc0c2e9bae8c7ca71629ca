@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea3db88_6f48de4b",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "322918ee_73a1dead",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2df6bca_6fb10e5b",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-18T04:38:11Z",
       "side": 1,
       "message": "Neat 😊",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c283bb_ab69d276",
+        "filename": "tree_status/rpc/paginator/paginator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2df6bca_6fb10e5b",
       "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cf3a2d_cb342b28",
+        "filename": "tree_status/rpc/paginator/paginator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101030af_4d9e4e18",
+      "range": {
+        "startLine": 51,
+        "startChar": 54,
+        "endLine": 51,
+        "endChar": 55
+      },
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "895109c3_04b7009c",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd9f02f_4cf95b56",
+        "filename": "tree_status/rpc/paginator/paginator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "It is not a concern at the moment, but I will add it to the comments to warn others, thanks.",
+      "parentUuid": "895109c3_04b7009c",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "422c5845_218abb81",
@@ -88,6 +166,30 @@
       "writtenOn": "2024-01-18T04:38:11Z",
       "side": 1,
       "message": "Suggestion: wrap invalidArgumentError at the top-level here, rather than in parseStatusParent. I think annotations stop appstatus errors.\n\nAlso rename the annotation to just `parent` so that it aligns with our standard error format, `field_name: error message` (e.g. `parent: must be specified`).",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "219934b5_d56eac75",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "422c5845_218abb81",
       "range": {
         "startLine": 60,
         "startChar": 14,
@@ -121,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9a65c5_0c8b8f4a",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e797edb_304d9daf",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8c780c7_51d22a3e",
@@ -134,6 +260,24 @@
       "writtenOn": "2024-01-18T04:42:35Z",
       "side": 1,
       "message": "handle NotExistsErr here and below and return appropriate appstatus code to avoid appstatus-less errors resolving to internal server error at gRPCifyAndLogPostlude.",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c706742_e44234c1",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8c780c7_51d22a3e",
       "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +299,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "250772c4_3902693d",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0da7f798_68201526",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0c068fc_b2bafc87",
@@ -168,6 +330,24 @@
       "writtenOn": "2024-01-18T04:39:26Z",
       "side": 1,
       "message": "I suppose trees are not yet configured, but once they are, we should probably check the tree we are creating a status update for actually exists...",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bc5f9a_86e9f9a9",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a0c068fc_b2bafc87",
       "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +369,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "780150a6_e9ac52db",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95d9b32d_cf2eb876",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17a3ea6e_9d405e73",
@@ -202,6 +400,30 @@
       "writtenOn": "2024-01-18T04:38:11Z",
       "side": 1,
       "message": "limit tree ID length to 64 characters (AIP-122)?\n\n[a-z][0-9a-z\\-]{0,63}?",
+      "range": {
+        "startLine": 188,
+        "startChar": 64,
+        "endLine": 188,
+        "endChar": 65
+      },
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5e95d8_7188912b",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17a3ea6e_9d405e73",
       "range": {
         "startLine": 188,
         "startChar": 64,
@@ -258,6 +480,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63fed2ed_f4c3a079",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55c1aff3_784e5113",
+      "range": {
+        "startLine": 189,
+        "startChar": 62,
+        "endLine": 189,
+        "endChar": 63
+      },
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eae6b5b_28f84ed4",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f70488a_21713e9a",
+      "range": {
+        "startLine": 189,
+        "startChar": 73,
+        "endLine": 189,
+        "endChar": 82
+      },
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2fc9001_ad3629d6",
@@ -275,6 +545,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "823a72ae_892f6181",
+        "filename": "tree_status/rpc/status_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2fc9001_ad3629d6",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a3b3606_c51c105d",
@@ -288,6 +576,24 @@
       "writtenOn": "2024-01-18T04:38:11Z",
       "side": 1,
       "message": "Assert So(err, ShouldBeRPCInvalidArgument, ``) instead?",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e34500_42055c40",
+        "filename": "tree_status/rpc/status_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3b3606_c51c105d",
       "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -315,6 +621,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f911fc52_8715ed2a",
+        "filename": "tree_status/rpc/status_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c56379d_d692fb73",
+      "range": {
+        "startLine": 266,
+        "startChar": 12,
+        "endLine": 266,
+        "endChar": 25
+      },
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25a1c84c_8f04b900",
@@ -328,6 +658,24 @@
       "writtenOn": "2024-01-18T04:38:11Z",
       "side": 1,
       "message": "ditto",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6f1ea2_ffa68eb6",
+        "filename": "tree_status/rpc/status_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-18T06:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a1c84c_8f04b900",
       "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
