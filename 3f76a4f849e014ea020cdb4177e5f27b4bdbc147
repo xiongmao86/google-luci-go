@@ -22,6 +22,30 @@
       },
       "revId": "3f76a4f849e014ea020cdb4177e5f27b4bdbc147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56805df_f0912a52",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T23:43:20Z",
+      "side": 1,
+      "message": "This is because there is already a leading character and a trailing character captured by the regex.",
+      "parentUuid": "2a139bea_8c7c9616",
+      "range": {
+        "startLine": 41,
+        "startChar": 41,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "3f76a4f849e014ea020cdb4177e5f27b4bdbc147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
