@@ -164,6 +164,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dffbd81c_146011b2",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:37:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure about that one. durationpb.Duration is a `message`. For message-valued fields there\u0027s an observable difference between `nil` Duration and a non-nil Duration with 0 value inside.\n\nIn BQ exports in particular this will manifest as NULL vs 0 row value.",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 3
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7adf1f97_8ccd7b41",
         "filename": "swarming/server/bq/bqconverter.go",
         "patchSetId": 4
