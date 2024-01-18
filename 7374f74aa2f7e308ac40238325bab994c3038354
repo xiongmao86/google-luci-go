@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa58f7e_655d3430",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T20:00:31Z",
+      "side": 1,
+      "message": "Yeah, most of Swarming was written before TTL policies existed.",
+      "parentUuid": "167b6587_dddf9a1e",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa5f7b46_8d235c33",
@@ -189,6 +213,30 @@
       "writtenOn": "2024-01-18T19:45:06Z",
       "side": 1,
       "message": "Another self style-nit - are `log` messages considered full sentences? Should they start with capital letters?",
+      "range": {
+        "startLine": 144,
+        "startChar": 21,
+        "endLine": 144,
+        "endChar": 22
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02dccaf1_50424194",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T20:00:31Z",
+      "side": 1,
+      "message": "Yes, they should start with a capital letter, but do not usually end with \".\".",
+      "parentUuid": "fa5f7b46_8d235c33",
       "range": {
         "startLine": 144,
         "startChar": 21,
@@ -401,6 +449,30 @@
       "side": 1,
       "message": "I guess my question is more \"why should we wrap errors\"? Or perhaps more generally \"how do we make more friendly logs for ourselves in the future?\"\n\nIdea in this code was to log doing something before doing it and then just return the error itself - so:\n\n```\nlog(\"Doing a thing\")\nerr :\u003d doThing()\n// ...\nlog(\"Doing the next thing\")\nerr :\u003d doNextThing()\nif err !\u003d nil {\n   return err\n}\n```\n\nIMO since callers are not doing anything with the `error` (which IUUC, is the primary reason to wrap an error), we have enough context from the logs for us to debug so there is no need to annotate errors. \n\nAre there other reasons to `wrap` the errors which I have not considered?",
       "parentUuid": "6f7d4216_acf27215",
+      "range": {
+        "startLine": 222,
+        "startChar": 3,
+        "endLine": 222,
+        "endChar": 13
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35d237b6_918f8a84",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T20:00:31Z",
+      "side": 1,
+      "message": "Errors often are propagated up the stack until they are logged somewhere up top (in fact server/tq library logs errors). Without wrapping the logged error might be \"context deadline exceeded\". With wrapping it might be \"bq export: getting write stream: context deadline exceeded\" which is more informative.\n\nYou are correct that with more extensive debug/info logging this becomes redundant, but it is not always possible to assume this logging is happening since it may happen across function calls. Like in your code, \"getWriteStream\" needs to know that the caller already logged the call (to avoid logging it again, resulting in verbose redundant logs).\n\nThis also reminded me of a common advice to never log and return an error, but always just wrap and return it and let it be logged once up top, e.g. https://www.reddit.com/r/golang/comments/w1ej8h/comment/igk3hav/?utm_source\u003dshare\u0026utm_medium\u003dweb3x\u0026utm_name\u003dweb3xcss\u0026utm_term\u003d1\u0026utm_content\u003dshare_button",
+      "parentUuid": "d4b78dc3_b93a92c3",
       "range": {
         "startLine": 222,
         "startChar": 3,

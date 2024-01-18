@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "37a07c3e_004503c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T20:00:31Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t see this comment.\n\nI believe as long as a task hasn\u0027t completed yet (regardless if it is running right now or sits in Cloud Tasks queue waiting for its next scheduled attempt), its dedup key is assumed to be in use.\n\nAfter the task completes (or gets canceled), its dedup key becomes represented by a \"tombstone\", which is eventually removed after N amount of hours (I don\u0027t remember N but I believe it is more than 1), at which point the dedup key can be reused.",
+      "parentUuid": "5b72597e_9520b748",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "e1400eaeff94b2d0b08479479d10b5c4c32e296e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b7f47306_3d9f1b39",
         "filename": "swarming/server/bq/state.go",
         "patchSetId": 2
