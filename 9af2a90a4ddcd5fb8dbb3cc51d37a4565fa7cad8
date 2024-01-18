@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531634a8_96c5cba5",
+        "filename": "milo/ui/src/common/components/delayed_search_input/delayed_search_input.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-18T00:32:08Z",
+      "side": 1,
+      "message": "why -1px?",
+      "revId": "9af2a90a4ddcd5fb8dbb3cc51d37a4565fa7cad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
