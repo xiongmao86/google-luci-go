@@ -37,6 +37,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42a08548_67be97a6",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "tableIDFromTask",
+      "range": {
+        "startLine": 69,
+        "startChar": 64,
+        "endLine": 69,
+        "endChar": 79
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79ad5ae_c2cd085a",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "nit: if this used only once, I\u0027d remove it and just call tableInfo directly to avoid having too many tableXXX functions that do similar things",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0eeb05_9cebe8bd",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "I don\u0027t remember reviewing this... Is it just deleting all entities that are older than some threshold? If so, we should use https://cloud.google.com/datastore/docs/ttl instead of writing custom crons",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ffe8799_00b0dc36",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "nit: move it after `if es.WriteStreamName` check, so we can see age of the previous export task in logs.",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 30
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb04114_2d9045c3",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "`Warningf` for easier log filtering. This should be rare situation.",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 15
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2b6ca7_a41da071",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "nit: I believe it will be quite unreadable. Better to explicitly log WriteStreamName and time since es.CreatedAt.",
+      "range": {
+        "startLine": 219,
+        "startChar": 51,
+        "endLine": 219,
+        "endChar": 54
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "815548ff_d66b9c82",
         "filename": "swarming/server/bq/export.go",
         "patchSetId": 3
@@ -53,6 +191,145 @@
         "startChar": 3,
         "endLine": 222,
         "endChar": 13
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7d4216_acf27215",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "I don\u0027t think fmt.Errorf adds a stack trace to errors. Either way in Swarming code base we should be wrapping with `errors.Annotate(...).Err()`",
+      "parentUuid": "815548ff_d66b9c82",
+      "range": {
+        "startLine": 222,
+        "startChar": 3,
+        "endLine": 222,
+        "endChar": 13
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211e2305_6bf5fe00",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "nit: log how long ago it was committed",
+      "range": {
+        "startLine": 228,
+        "startChar": 35,
+        "endLine": 228,
+        "endChar": 44
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeab83bd_37d2905a",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "what makes it \"batch\"?\n\nSince we are wrapping BQ client anyway, might just as well use more sensible names",
+      "range": {
+        "startLine": 236,
+        "startChar": 16,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7262d4f8_028204b1",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "this should probably be part of the writeClient implementation, since exportToBigQuery doesn\u0027t do anything with it",
+      "range": {
+        "startLine": 240,
+        "startChar": 48,
+        "endLine": 240,
+        "endChar": 51
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f2cc0d_14bb7f6f",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "mutation of an externally passed argument is weird. Can bqWriter{...} be constructed here instead of being passed from outside?",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 244,
+        "endChar": 23
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dcf7d97_4562f765",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "What is it supposed to do in the final implementation? I can\u0027t tell right now.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 2
       },
       "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -76,6 +353,52 @@
         "startChar": 1,
         "endLine": 253,
         "endChar": 42
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa81f375_1b0dd8e6",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "Maybe log here at Warning verbosity how many rows we discarded by abandoning the write stream if possible.",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 12
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982aa360_578b472d",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T01:08:04Z",
+      "side": 1,
+      "message": "Don\u0027t see any hash",
+      "range": {
+        "startLine": 88,
+        "startChar": 40,
+        "endLine": 88,
+        "endChar": 44
       },
       "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
