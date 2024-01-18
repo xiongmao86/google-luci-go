@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "917cfc5d_52d69a15",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a08548_67be97a6",
+      "range": {
+        "startLine": 69,
+        "startChar": 64,
+        "endLine": 69,
+        "endChar": 79
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d79ad5ae_c2cd085a",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-01-18T01:08:04Z",
       "side": 1,
       "message": "nit: if this used only once, I\u0027d remove it and just call tableInfo directly to avoid having too many tableXXX functions that do similar things",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6aa8e8_921b40df",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79ad5ae_c2cd085a",
       "range": {
         "startLine": 75,
         "startChar": 5,
@@ -104,6 +152,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "167b6587_dddf9a1e",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Oh, I wrote this code while you were on vacation.\n\nI am embarrassed 😄 I was only vaguely aware of`ttl` policies - they must have not existed when old swarming code was written since there is a lot of \"delete this entity older than X time\" cron jobs - so I just assumed we\u0027d need one for `ExportState`.\n\nI will do some reading about `ttl` and then attempt to delete some / all this code. I have not actually switched on this cron yet so it may take less time to configure `ttl` instead of babysitting this cron.",
+      "parentUuid": "7c0eeb05_9cebe8bd",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5f7b46_8d235c33",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Another self style-nit - are `log` messages considered full sentences? Should they start with capital letters?",
+      "range": {
+        "startLine": 144,
+        "startChar": 21,
+        "endLine": 144,
+        "endChar": 22
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ffe8799_00b0dc36",
@@ -117,6 +212,30 @@
       "writtenOn": "2024-01-18T01:08:04Z",
       "side": 1,
       "message": "nit: move it after `if es.WriteStreamName` check, so we can see age of the previous export task in logs.",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 30
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb1ad88_4e200dc3",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ffe8799_00b0dc36",
       "range": {
         "startLine": 213,
         "startChar": 1,
@@ -163,6 +282,54 @@
       "writtenOn": "2024-01-18T01:08:04Z",
       "side": 1,
       "message": "nit: I believe it will be quite unreadable. Better to explicitly log WriteStreamName and time since es.CreatedAt.",
+      "range": {
+        "startLine": 219,
+        "startChar": 51,
+        "endLine": 219,
+        "endChar": 54
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b793a5b2_f3f2097e",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb04114_2d9045c3",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 15
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74787024_7fb79214",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c2b6ca7_a41da071",
       "range": {
         "startLine": 219,
         "startChar": 51,
@@ -222,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4b78dc3_b93a92c3",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "I guess my question is more \"why should we wrap errors\"? Or perhaps more generally \"how do we make more friendly logs for ourselves in the future?\"\n\nIdea in this code was to log doing something before doing it and then just return the error itself - so:\n\n```\nlog(\"Doing a thing\")\nerr :\u003d doThing()\n// ...\nlog(\"Doing the next thing\")\nerr :\u003d doNextThing()\nif err !\u003d nil {\n   return err\n}\n```\n\nIMO since callers are not doing anything with the `error` (which IUUC, is the primary reason to wrap an error), we have enough context from the logs for us to debug so there is no need to annotate errors. \n\nAre there other reasons to `wrap` the errors which I have not considered?",
+      "parentUuid": "6f7d4216_acf27215",
+      "range": {
+        "startLine": 222,
+        "startChar": 3,
+        "endLine": 222,
+        "endChar": 13
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "211e2305_6bf5fe00",
         "filename": "swarming/server/bq/export.go",
         "patchSetId": 3
@@ -233,6 +424,30 @@
       "writtenOn": "2024-01-18T01:08:04Z",
       "side": 1,
       "message": "nit: log how long ago it was committed",
+      "range": {
+        "startLine": 228,
+        "startChar": 35,
+        "endLine": 228,
+        "endChar": 44
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85faef79_532668eb",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "211e2305_6bf5fe00",
       "range": {
         "startLine": 228,
         "startChar": 35,
@@ -266,6 +481,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a44804_714187d2",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeab83bd_37d2905a",
+      "range": {
+        "startLine": 236,
+        "startChar": 16,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7262d4f8_028204b1",
@@ -279,6 +518,30 @@
       "writtenOn": "2024-01-18T01:08:04Z",
       "side": 1,
       "message": "this should probably be part of the writeClient implementation, since exportToBigQuery doesn\u0027t do anything with it",
+      "range": {
+        "startLine": 240,
+        "startChar": 48,
+        "endLine": 240,
+        "endChar": 51
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035f6bd0_42656f4e",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7262d4f8_028204b1",
       "range": {
         "startLine": 240,
         "startChar": 48,
@@ -312,6 +575,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80937586_0da9b336",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f2cc0d_14bb7f6f",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 244,
+        "endChar": 23
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dcf7d97_4562f765",
@@ -325,6 +612,30 @@
       "writtenOn": "2024-01-18T01:08:04Z",
       "side": 1,
       "message": "What is it supposed to do in the final implementation? I can\u0027t tell right now.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 2
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8f4b2a_976d1a81",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "The `query` function will call `datastore` and then convert the relevant entities to `[]proto.Message` in batches. We will then call `writer.writeProtos` on each batch. \n\nMy plan is to create a new `queryFn` for each type of `entity` being exported.\n\nHaving the `queryFn` is useful for unit testing, bc we can use it to explicitly set what items get passed to the `bqWriter`. \n\nNot very committed to this specific abstraction (I already changed this once before). If it\u0027s unclear what is happening, I may need to rework it a bit. But I don\u0027t think there is much value in changing this until I actually implement it. \n\nI hope this explanation is clear, if not feel free to lmk.",
+      "parentUuid": "9dcf7d97_4562f765",
       "range": {
         "startLine": 247,
         "startChar": 0,
@@ -381,6 +692,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8777ac47_32c6bf8e",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "I think it\u0027s possible but would prefer to implement in `concrete` implementation, so left a `todo`.",
+      "parentUuid": "aa81f375_1b0dd8e6",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 12
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "982aa360_578b472d",
@@ -394,6 +729,30 @@
       "writtenOn": "2024-01-18T01:08:04Z",
       "side": 1,
       "message": "Don\u0027t see any hash",
+      "range": {
+        "startLine": 88,
+        "startChar": 40,
+        "endLine": 88,
+        "endChar": 44
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89a231d_1adf7d35",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-18T19:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "982aa360_578b472d",
       "range": {
         "startLine": 88,
         "startChar": 40,
