@@ -140,6 +140,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0c068fc_b2bafc87",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T04:39:26Z",
+      "side": 1,
+      "message": "I suppose trees are not yet configured, but once they are, we should probably check the tree we are creating a status update for actually exists...",
+      "revId": "c8c7017436983655c1cc0c2e9bae8c7ca71629ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95d9b32d_cf2eb876",
         "filename": "tree_status/rpc/status.go",
         "patchSetId": 2
