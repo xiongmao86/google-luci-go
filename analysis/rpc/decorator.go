@@ -31,6 +31,8 @@ const luciAnalysisAccessGroup = "luci-analysis-access"
 // to see the details of the user who last created/modified entities.
 const auditUsersAccessGroup = "googlers"
 
+const googlerOnlyGroup = "googlers"
+
 const luciAnalysisAdminGroup = "service-luci-analysis-admins"
 
 // Checks if this call is allowed, returns an error if it is.
@@ -43,6 +45,13 @@ func checkAllowedPrelude(ctx context.Context, methodName string, req proto.Messa
 
 func checkAllowedAdminPrelude(ctx context.Context, methodName string, req proto.Message) (context.Context, error) {
 	if err := checkAllowed(ctx, luciAnalysisAdminGroup); err != nil {
+		return ctx, err
+	}
+	return ctx, nil
+}
+
+func checkAllowedGooglerOnlyPrelude(ctx context.Context, methodName string, req proto.Message) (context.Context, error) {
+	if err := checkAllowed(ctx, googlerOnlyGroup); err != nil {
 		return ctx, err
 	}
 	return ctx, nil

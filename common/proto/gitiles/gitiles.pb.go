@@ -128,7 +128,8 @@ type LogRequest struct {
 	//
 	// https://git-scm.com/docs/gitrevisions#gitrevisions-Theememtwo-dotRangeNotation
 	//
-	// For example, given this repo
+	// For example, given this repolen
+	
 	//
 	//	base -> A -> B -> C == refs/heads/main
 	//	   \
