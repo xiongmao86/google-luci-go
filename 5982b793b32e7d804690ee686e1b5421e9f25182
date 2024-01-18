@@ -1,0 +1,458 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d74dae_9c2b6141",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "It can be used now.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 97
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a31033_86774141",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "nit: this is always true, this can be simplifed to\n\n```\nout.Bot \u003d \u0026bqpb.Bot{\n  Info: \u0026bqpb.BotInfo{ ... }\n}\n```",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 19
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743839a4_d804cbef",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "I think this can potentially still be nil here of rc.BotIdleSince is unset. I don\u0027t know if it can be unset if rc.BotDimensions is set, but I think it would be better to assume it can.",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 11
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193069dc_c0b9cf6a",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "in Go it is preferred to use `switch` whenever possible since it is very expressive and usually more readable that a bunch of ifs\n\n```\nswitch k {\n  case \"id\":\n     ...\n  case \"pool\":\n     ...\n  default:\n     ...\n}\n```",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 19
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23cf09f1_a6be54a0",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "this should happen before the loop",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 3
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75be3f8_94107d1d",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "Considering TaskOverheadStats seems to be deprecated, better to return bqpb.CASOverhead here",
+      "range": {
+        "startLine": 249,
+        "startChar": 57,
+        "endLine": 249,
+        "endChar": 74
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b972fed_ef132f1e",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "this is weird, I think it is theoretically possible to have DurationSecs, but don\u0027t have ItemsCold or ItemsHot. Consider doing something like:\n\n```\nif len(stats.ItemsCold) \u003d\u003d 0 \u0026\u0026 len(stats.ItemsHot) \u003d\u003d 0 \u0026\u0026 stats.DurationSecs \u003d\u003d 0 {\n  return nil\n}\n\nout :\u003d \u0026bqpb.TaskOverheadStats{\n  Duration: seconds(...),\n}\n\nif len(status.ItemsCold) !\u003d 0 {\n ...\n}\n\nif len(status.ItemsHot) !\u003d 0 {\n ...\n}\n\nreturn out\n```",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 16
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7adf1f97_8ccd7b41",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "Is Python also populating both `setup_overhead` and `setup`? Leave a TODO to get rid of out.Setup.",
+      "range": {
+        "startLine": 327,
+        "startChar": 7,
+        "endLine": 327,
+        "endChar": 20
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62c1a3d_7ea9b6c8",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "no deprecation warning here? wth :-/",
+      "range": {
+        "startLine": 352,
+        "startChar": 6,
+        "endLine": 352,
+        "endChar": 14
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b77e20_10b8c471",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "Considering we do math.Round in some places that can round up, I think this can potentially end up being negative, blowing something up. Better to clamp it to be non-negative.",
+      "range": {
+        "startLine": 379,
+        "startChar": 1,
+        "endLine": 379,
+        "endChar": 63
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00dbb9db_f62fa593",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "nit: del",
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527b96ac_e71f9fc6",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "are we already using 0 exit code for tasks than didn\u0027t run at all in BQ exports (e.g. expired ones)?",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 41
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9078fc9f_632cab85",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "what the heck is that?..",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 29
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bd871a_8d8246a2",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "I don\u0027t understand this check, in particular why CostUsd is tied to it. Tasks have cost even if there\u0027s no overhead.",
+      "range": {
+        "startLine": 453,
+        "startChar": 16,
+        "endLine": 453,
+        "endChar": 43
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5034a17_2939cd43",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "in Go it is customary to declare variables close to where they are used, in particular `requests` here should be declared on line 499. Otherwise the reader has to backtrack pretty far to see what `requests` is.",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 466,
+        "endChar": 47
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010de00f_005a43ee",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "nit: leave a comment what this means",
+      "range": {
+        "startLine": 472,
+        "startChar": 3,
+        "endLine": 472,
+        "endChar": 28
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a44fde_68479692",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "Swarming codebase uses LUCI errors package where wrapping happens via\n\n```\nreturn errors.Annotate(err, \"could not parse deduped key %s from %s\", rs.DedupedFrom, k(rs)).Err()\n```",
+      "range": {
+        "startLine": 480,
+        "startChar": 16,
+        "endLine": 480,
+        "endChar": 100
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6b2037_5c16f1a6",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "are they all guaranteed to exist at this point?",
+      "range": {
+        "startLine": 493,
+        "startChar": 28,
+        "endLine": 493,
+        "endChar": 33
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0292386_34ee908d",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "requests",
+      "range": {
+        "startLine": 505,
+        "startChar": 33,
+        "endLine": 505,
+        "endChar": 40
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a197ef1d_8d9fd2b0",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T00:33:26Z",
+      "side": 1,
+      "message": "strictly speaking this can be all done via one multi-get. Its argument don\u0027t all have to be of the same type. But 2 calls is also fine if think makes code simpler, considering this is a background process.",
+      "range": {
+        "startLine": 514,
+        "startChar": 11,
+        "endLine": 514,
+        "endChar": 20
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
