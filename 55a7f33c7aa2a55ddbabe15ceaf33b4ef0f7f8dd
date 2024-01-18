@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce86578_09f54cfa",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T21:37:17Z",
+      "side": 1,
+      "message": "why is it here? Is it shared across multiple concurrent exportBigQuery calls? I thought exportToBigQuery is the entry point.",
+      "range": {
+        "startLine": 205,
+        "startChar": 1,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "55a7f33c7aa2a55ddbabe15ceaf33b4ef0f7f8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab958ba_616aa4c8",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T21:37:17Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 23
+      },
+      "revId": "55a7f33c7aa2a55ddbabe15ceaf33b4ef0f7f8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a123e17e_92182e1c",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-18T21:37:17Z",
+      "side": 1,
+      "message": "not useful, log entries already have timestamp attached to them",
+      "range": {
+        "startLine": 266,
+        "startChar": 69,
+        "endLine": 266,
+        "endChar": 71
+      },
+      "revId": "55a7f33c7aa2a55ddbabe15ceaf33b4ef0f7f8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
