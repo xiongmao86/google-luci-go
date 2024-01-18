@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4b02c9_67e0cf9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:34:44Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e890474_ee684aaf",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:34:44Z",
+      "side": 1,
+      "message": "There are a few different validations floating around -- this one limits to 63, in your RPC handler you allow 64 and 65. Spanner schema limits to 32 characters.\n\nSuggest keeping the acceptable pattern in one place by extracting it to string constant and exporting it. Then re-use it from your rpc/status.go when constructing your resource name regexp to ensure validation is consistent.\n\n```\n// TreeNameRePattern ...\nconst TreeNameRePattern \u003d \"[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?\"\n\nvar treeNameRe \u003d regexp.MustCompile(`^` + TreeNameRePattern + `$`)\n```\n\nover there:\n\n```\nvar statusParentRE \u003d regexp.MustCompile(`trees/(` + status.TreeNameRePattern + `)/status`)\nvar statusNameRE \u003d ...\n```\n\nin init_db.sql:\n\n```\n-- The name of the tree.\n  TreeName STRING(63) NOT NULL,\n```\n\n(currently, your limit in Spanner is 32 characters)",
+      "range": {
+        "startLine": 81,
+        "startChar": 38,
+        "endLine": 81,
+        "endChar": 71
+      },
+      "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be004a4_20eeb226",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:34:44Z",
+      "side": 1,
+      "message": "tiny nit: I believe it should be treeNameRE, not treeNameRe, due to go/go-style/decisions#initialisms",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc1d53b_1dbe3e82",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:34:44Z",
+      "side": 1,
+      "message": "FYI for next time, I think `errors.Reason(\"expected format: %s\", treeNameRe)` also works, avoids message getting out of sync with regexp.",
+      "range": {
+        "startLine": 88,
+        "startChar": 16,
+        "endLine": 88,
+        "endChar": 73
+      },
+      "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b0cc27_409b618d",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:34:44Z",
+      "side": 1,
+      "message": "Ditto here, suggest extracting to string",
+      "range": {
+        "startLine": 93,
+        "startChar": 38,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c33e2e_0997e978",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:34:44Z",
+      "side": 1,
+      "message": "I probably gave you the wrong regexp, best to make this consistent with the other one you have. See suggestion elsewhere about how to do that.",
+      "range": {
+        "startLine": 192,
+        "startChar": 48,
+        "endLine": 192,
+        "endChar": 71
+      },
+      "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79e55d7_7868e846",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:34:44Z",
+      "side": 1,
+      "message": "This one is also different from the one above for some reason",
+      "range": {
+        "startLine": 193,
+        "startChar": 63,
+        "endLine": 193,
+        "endChar": 67
+      },
+      "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac7c8af_af6f840a",
+        "filename": "tree_status/rpc/status_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:34:44Z",
+      "side": 1,
+      "message": "Could add a test of a read where the item does not exist to ensure the correct status code is returned.",
+      "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
