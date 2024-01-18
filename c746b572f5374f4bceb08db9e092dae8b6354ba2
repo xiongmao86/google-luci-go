@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef4ce15e_06c3a23c",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:36:07Z",
+      "side": 1,
+      "message": "Ooops, everywhere where I have \u0027Re\u0027 here it should be \u0027RE\u0027 due to the other comment.",
+      "parentUuid": "5e890474_ee684aaf",
+      "range": {
+        "startLine": 81,
+        "startChar": 38,
+        "endLine": 81,
+        "endChar": 71
+      },
+      "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cc1d53b_1dbe3e82",
         "filename": "tree_status/internal/status/status.go",
         "patchSetId": 4
@@ -128,6 +152,29 @@
         "startChar": 48,
         "endLine": 192,
         "endChar": 71
+      },
+      "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48d71b5_c100a5a0",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-18T22:36:07Z",
+      "side": 1,
+      "message": "tiny nit: RE",
+      "range": {
+        "startLine": 192,
+        "startChar": 16,
+        "endLine": 192,
+        "endChar": 18
       },
       "revId": "c746b572f5374f4bceb08db9e092dae8b6354ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
