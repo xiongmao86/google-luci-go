@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aef5778_3a5fe822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Main code change since previous iteration is explicitly handling missing performance stats instead of assuming that they are all there.",
+      "revId": "76301dc571e7a18b4f8e74ab5316d7cb03aa018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa8998d2_42c81458",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "It may be wise to actually ignore errors here. If a bunch of `DedupedFrom` become invalid for whatever reason, then this entire export would fail.\n\nWhat do reviewers think?",
+      "range": {
+        "startLine": 491,
+        "startChar": 3,
+        "endLine": 493,
+        "endChar": 4
+      },
+      "revId": "76301dc571e7a18b4f8e74ab5316d7cb03aa018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b67f5c9_59b42362",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "We could make this into an `interface` I suppose but don\u0027t think we really use these functions in tests so no need.\n\nAlso I believe this is following the practice of avoiding the creation of `performance_stats_key_to_task_result_summary_key`.\n\nThis converts to `TaskRequest` key from where it may be converted too other `taskid` variants. \n\nI kept this in this file to be with the others but we could move to the `taskid.go` file too...",
+      "range": {
+        "startLine": 359,
+        "startChar": 27,
+        "endLine": 359,
+        "endChar": 43
+      },
+      "revId": "76301dc571e7a18b4f8e74ab5316d7cb03aa018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

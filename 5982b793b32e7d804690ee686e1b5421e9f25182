@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0b83d4_f5c4fda5",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d74dae_9c2b6141",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 97
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23a31033_86774141",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-18T00:33:26Z",
       "side": 1,
       "message": "nit: this is always true, this can be simplifed to\n\n```\nout.Bot \u003d \u0026bqpb.Bot{\n  Info: \u0026bqpb.BotInfo{ ... }\n}\n```",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 19
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c73e50_bd275e73",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23a31033_86774141",
       "range": {
         "startLine": 210,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d73a359_a5150124",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "743839a4_d804cbef",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 11
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193069dc_c0b9cf6a",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-18T00:33:26Z",
       "side": 1,
       "message": "in Go it is preferred to use `switch` whenever possible since it is very expressive and usually more readable that a bunch of ifs\n\n```\nswitch k {\n  case \"id\":\n     ...\n  case \"pool\":\n     ...\n  default:\n     ...\n}\n```",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 19
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b197cafb_7253a7c2",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "193069dc_c0b9cf6a",
       "range": {
         "startLine": 229,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3308d9b9_f6f580b6",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23cf09f1_a6be54a0",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 3
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a75be3f8_94107d1d",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-01-18T00:33:26Z",
       "side": 1,
       "message": "Considering TaskOverheadStats seems to be deprecated, better to return bqpb.CASOverhead here",
+      "range": {
+        "startLine": 249,
+        "startChar": 57,
+        "endLine": 249,
+        "endChar": 74
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f45def5_b17862ba",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a75be3f8_94107d1d",
       "range": {
         "startLine": 249,
         "startChar": 57,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7267d3_6c5ed27e",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Yeah, I looked through bq again and wasn\u0027t able to find a case where `durationSecs` was ever `null` when either `itemsHot` or `itemsCold` was present. I guess if a zero gets written for duration that\u0027s not the end of the world...",
+      "parentUuid": "3b972fed_ef132f1e",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 16
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dffbd81c_146011b2",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-01-18T00:37:10Z",
       "side": 1,
       "message": "I\u0027m not sure about that one. durationpb.Duration is a `message`. For message-valued fields there\u0027s an observable difference between `nil` Duration and a non-nil Duration with 0 value inside.\n\nIn BQ exports in particular this will manifest as NULL vs 0 row value.",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 3
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65b7933_71afa24d",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "I double checked this and think it\u0027s a safe assumption to make bc:\n\n1. Old implementation will return `None` if `duration` is `falsey` https://crsrc.org/i/luci/appengine/swarming/server/task_result.py;l\u003d248-252\n2. I also did a spot check in `bq` tables and could not find a `duration \u003d 0` value after running:\n\n```\nSELECT COUNT(performance) FROM `chromium-swarm.swarming.task_results_summary` \nWHERE TIMESTAMP_TRUNC(end_time, DAY) \u003d TIMESTAMP(\"2024-01-19\") \nAND performance.teardown_overhead.named_cache.duration \u003d 0\nAND performance.teardown_overhead.cleanup.duration \u003d 0\nAND performance.setup_overhead.named_cache.duration \u003d 0\nAND performance.setup_overhead.cipd.duration \u003d 0\nAND performance.setup_overhead.cache_trim.duration \u003d 0\nLIMIT 100000\n```",
+      "parentUuid": "dffbd81c_146011b2",
       "range": {
         "startLine": 296,
         "startChar": 2,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd15fe28_1edd0248",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Unfortunately. Left TODO comment with the bug to address.",
+      "parentUuid": "7adf1f97_8ccd7b41",
+      "range": {
+        "startLine": 327,
+        "startChar": 7,
+        "endLine": 327,
+        "endChar": 20
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b62c1a3d_7ea9b6c8",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-01-18T00:33:26Z",
       "side": 1,
       "message": "no deprecation warning here? wth :-/",
+      "range": {
+        "startLine": 352,
+        "startChar": 6,
+        "endLine": 352,
+        "endChar": 14
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacbdabc_ccd3e882",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "I may have marked a few as `Not helpful` to see if they went away 😄",
+      "parentUuid": "b62c1a3d_7ea9b6c8",
       "range": {
         "startLine": 352,
         "startChar": 6,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2567076b_fedbb30d",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3b77e20_10b8c471",
+      "range": {
+        "startLine": 379,
+        "startChar": 1,
+        "endLine": 379,
+        "endChar": 63
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00dbb9db_f62fa593",
@@ -271,6 +535,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6624ee4c_1f517ceb",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "00dbb9db_f62fa593",
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "527b96ac_e71f9fc6",
@@ -284,6 +566,30 @@
       "writtenOn": "2024-01-18T00:33:26Z",
       "side": 1,
       "message": "are we already using 0 exit code for tasks than didn\u0027t run at all in BQ exports (e.g. expired ones)?",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 41
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ddb4e2_b47d1abf",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "It seems so. At least that is my interpretation of: https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_result.py;l\u003d840-841\n\nI also checked whether it was possible to ever send a `null` exit code and got zero results. \n\nWe send `exit_code\u003d-1` when there are internal failures of some kind.",
+      "parentUuid": "527b96ac_e71f9fc6",
       "range": {
         "startLine": 396,
         "startChar": 1,
@@ -317,6 +623,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e949074c_17406817",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "State categories! So much potential 😄 Also on the list of fields to remove.",
+      "parentUuid": "9078fc9f_632cab85",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 29
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39bd871a_8d8246a2",
@@ -330,6 +660,30 @@
       "writtenOn": "2024-01-18T00:33:26Z",
       "side": 1,
       "message": "I don\u0027t understand this check, in particular why CostUsd is tied to it. Tasks have cost even if there\u0027s no overhead.",
+      "range": {
+        "startLine": 453,
+        "startChar": 16,
+        "endLine": 453,
+        "endChar": 43
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf197e65_661091ae",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "I think `CostUSD` was supposed to be tied to \"cost on the bot\"? Or something. I think we should eventually remove `CostUSD` entirely once `luci-quota` becomes prominent. \n\nReread original implementation and correctly converted this check.",
+      "parentUuid": "39bd871a_8d8246a2",
       "range": {
         "startLine": 453,
         "startChar": 16,
@@ -363,6 +717,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e91e3a3_5724ae7c",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Good point! Done!",
+      "parentUuid": "d5034a17_2939cd43",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 466,
+        "endChar": 47
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "010de00f_005a43ee",
@@ -376,6 +754,30 @@
       "writtenOn": "2024-01-18T00:33:26Z",
       "side": 1,
       "message": "nit: leave a comment what this means",
+      "range": {
+        "startLine": 472,
+        "startChar": 3,
+        "endLine": 472,
+        "endChar": 28
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee27d957_a03358d2",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Added more detailed comments!",
+      "parentUuid": "010de00f_005a43ee",
       "range": {
         "startLine": 472,
         "startChar": 3,
@@ -409,6 +811,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a82bae_3de4df03",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67a44fde_68479692",
+      "range": {
+        "startLine": 480,
+        "startChar": 16,
+        "endLine": 480,
+        "endChar": 100
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe6b2037_5c16f1a6",
@@ -422,6 +848,30 @@
       "writtenOn": "2024-01-18T00:33:26Z",
       "side": 1,
       "message": "are they all guaranteed to exist at this point?",
+      "range": {
+        "startLine": 493,
+        "startChar": 28,
+        "endLine": 493,
+        "endChar": 33
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d573d33_0329324e",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Initially, I was more certain. But reread the original implementation and it appears to handle the case where `performanceStats` does not exist. \n\nTaking that into account, I rewrote this routine to handle those cases as well as logging to check how often this is the case.",
+      "parentUuid": "fe6b2037_5c16f1a6",
       "range": {
         "startLine": 493,
         "startChar": 28,
@@ -457,6 +907,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0d868bb7_a31bb916",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0292386_34ee908d",
+      "range": {
+        "startLine": 505,
+        "startChar": 33,
+        "endLine": 505,
+        "endChar": 40
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a197ef1d_8d9fd2b0",
         "filename": "swarming/server/bq/bqconverter.go",
         "patchSetId": 4
@@ -468,6 +942,30 @@
       "writtenOn": "2024-01-18T00:33:26Z",
       "side": 1,
       "message": "strictly speaking this can be all done via one multi-get. Its argument don\u0027t all have to be of the same type. But 2 calls is also fine if think makes code simpler, considering this is a background process.",
+      "range": {
+        "startLine": 514,
+        "startChar": 11,
+        "endLine": 514,
+        "endChar": 20
+      },
+      "revId": "5982b793b32e7d804690ee686e1b5421e9f25182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f3173b_bd35455d",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "Ah, I did not know that. IMO hard to say which is simpler - handling two calls does make the \"multierr\" handling a bit more clear since we only need to unpack a single layer of `MultiErrors` to handle the `datastore.EntityNotFoundErr`s.",
+      "parentUuid": "a197ef1d_8d9fd2b0",
       "range": {
         "startLine": 514,
         "startChar": 11,

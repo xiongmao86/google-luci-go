@@ -118,6 +118,30 @@
       },
       "revId": "b54fdaeb9f0e7dd8ddde418553b8e038c1b58c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7329f58b_84165230",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "It seems like the code annotations (`//nolint:staticcheck`) can only disable an entire `linter` and not a specific error message using a regexp. Which is only possible in the `golint.yaml`. At least according to https://golangci-lint.run/usage/false-positives/#nolint-directive\n\nMy hope is that `tricium` does some kind of baselining so we just won\u0027t see these errors unless we change the actual code.",
+      "parentUuid": "df7ab1d5_1d976158",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 0
+      },
+      "revId": "b54fdaeb9f0e7dd8ddde418553b8e038c1b58c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

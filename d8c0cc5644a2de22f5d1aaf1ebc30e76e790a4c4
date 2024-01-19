@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e6260c_f4e096ca",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "I worry about variable shadowing but it\u0027s usually fine for cases like this I hope 😊",
+      "range": {
+        "startLine": 509,
+        "startChar": 10,
+        "endLine": 509,
+        "endChar": 27
+      },
+      "revId": "d8c0cc5644a2de22f5d1aaf1ebc30e76e790a4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

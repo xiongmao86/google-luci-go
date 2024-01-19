@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d6376b_228f387b",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:54:05Z",
+      "side": 1,
+      "message": "I think returning `merr` is the right choice in this case because we don\u0027t want to loose context of the rest of the error if there are multiple failures...",
+      "range": {
+        "startLine": 522,
+        "startChar": 28,
+        "endLine": 522,
+        "endChar": 32
+      },
+      "revId": "ad5af3bf5b4cb6904fe58c0ed8923d75f2234150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
