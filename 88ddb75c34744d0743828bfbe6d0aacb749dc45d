@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76fc0bf_49649906",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-19T00:39:02Z",
+      "side": 1,
+      "message": "This is an overkill for GetBot, but I expect it will make a difference for ListBots and ListBotEvents, where one RPC calls dimensionsFlatToPb hundreds of times.\n\nI recently discovered that ListBots seems to be CPU-bottelnecked in the Python implementation. So this is an optimization to improve this in Go.",
+      "range": {
+        "startLine": 140,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 66
+      },
+      "revId": "88ddb75c34744d0743828bfbe6d0aacb749dc45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13224913_00771de7",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-19T00:39:02Z",
+      "side": 1,
+      "message": "this used to be something else based on maps and multiple sort.Slice(...) calls etc, but then I realized it is probably as fast just to sort the whole thing and call dimensionsFlatToPb again 😮",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 180,
+        "endChar": 38
+      },
+      "revId": "88ddb75c34744d0743828bfbe6d0aacb749dc45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
