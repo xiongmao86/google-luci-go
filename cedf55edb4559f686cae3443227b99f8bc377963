@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3790937c_4d0c30b2",
+        "filename": "cv/internal/aggrmetrics/builder_presence.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-01-19T23:28:11Z",
+      "side": 1,
+      "message": "This is duplicate of L91..L96 except builder id -\u003e extract it into function and pass b / eqb (or its name) as an argument.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 56
+      },
+      "revId": "cedf55edb4559f686cae3443227b99f8bc377963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
