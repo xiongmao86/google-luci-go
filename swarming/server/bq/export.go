@@ -16,7 +16,6 @@ package bq
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"time"
 
@@ -26,6 +25,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
@@ -48,6 +48,9 @@ const latestAge = 2 * time.Minute
 // collected.
 const maxExportStateAge = 24 * time.Hour
 
+// defaultMaxSize is the maxium number of bytes allowed for each appendRows call
+const defaultMaxSize = 10_000_000
+
 func RegisterTQTasks() {
 	tq.RegisterTaskClass(tq.TaskClass{
 		ID:        "bq-export-interval",
@@ -60,12 +63,26 @@ func RegisterTQTasks() {
 	})
 }
 
-func tableID(cloudProject, dataset, tableName string) string {
+// tableInfo is a string representation of a table for internal logging. This
+// method does NOT identify a table in a way that is relevant to bigquery.
+// It is to be used strictly for debugging purposes because the tableIDFromTask
+// function creates a string which is too long to easily see in logs.
+func tableInfo(cloudProject, dataset, tableName string) string {
 	return fmt.Sprintf("%s.%s.%s", cloudProject, dataset, tableName)
+}
+
+// tableIDFromTask generates a tableID which is used is used to identify a table
+// in the bigquery API.
+func tableIDFromTask(t *taskspb.CreateExportTask) string {
+	return fmt.Sprintf("projects/%s/datasets/%s/tables/%s",
+		t.CloudProject,
+		t.Dataset,
+		t.TableName)
 }
 
 // CleanupExportState deletes export states which are older than
 // maxExportStateAge.
+// TODO(jonahhooper) investigate whether this can be accomplished with just ttl
 func CleanupExportState(ctx context.Context) error {
 	// ScheduleExportTasks runs every 1m
 	// * schedules 4 exports per minute
@@ -119,8 +136,8 @@ func CleanupExportState(ctx context.Context) error {
 func ScheduleExportTasks(ctx context.Context, cloudProject, dataset, tableName string) error {
 	now := clock.Now(ctx).UTC()
 	cutoff := now.Add(-latestAge)
-	tableID := tableID(cloudProject, dataset, tableName)
-	logging.Infof(ctx, "Scheduling export tasks: %s - %s", tableID, cutoff)
+	ti := tableInfo(cloudProject, dataset, tableName)
+	logging.Infof(ctx, "Scheduling export tasks: %s - %s", ti, cutoff)
 	sch := ExportSchedule{Key: exportScheduleKey(ctx, tableName)}
 	err := datastore.Get(ctx, &sch)
 	if err != nil {
@@ -148,7 +165,12 @@ func ScheduleExportTasks(ctx context.Context, cloudProject, dataset, tableName s
 			TableName:    tableName,
 		}
 		ts := sch.NextExport.Unix()
-		dedupKey := fmt.Sprintf("%s:%d:%d", tableID, ts, exportDuration/time.Second)
+		dedupKey := fmt.Sprintf("%s.%s.%s:%d:%d",
+			cloudProject,
+			dataset,
+			tableName,
+			ts,
+			exportDuration/time.Second)
 		task := tq.Task{
 			Title:            dedupKey,
 			DeduplicationKey: dedupKey,
@@ -171,8 +193,81 @@ func ScheduleExportTasks(ctx context.Context, cloudProject, dataset, tableName s
 
 func exportTask(ctx context.Context, t *taskspb.CreateExportTask) error {
 	logging.Infof(ctx, "ExportTask started for %s:%s:%d",
-		tableID(t.CloudProject, t.Dataset, t.TableName),
+		tableInfo(t.CloudProject, t.Dataset, t.TableName),
 		t.Start.AsTime(),
 		t.Duration)
 	return nil
+}
+
+func exportToBigQuery(ctx context.Context,
+	t *taskspb.CreateExportTask,
+	maxSizePerWrite int,
+	query queryFn,
+	client writeClient,
+) error {
+	es := ExportState{Key: exportStateKey(ctx, t)}
+	err := datastore.Get(ctx, &es)
+	if err != nil && !errors.Is(err, datastore.ErrNoSuchEntity) {
+		return errors.Annotate(err, "Failed to retrieve exportstate %s", es.Key).Err()
+	}
+
+	id := tableIDFromTask(t)
+
+	// Handle the case where we encountered a previously written ExportTask
+	if es.WriteStreamName != "" {
+		logging.Warningf(ctx, "Old exportstate encountered: %s - %s", es.WriteStreamName, es.CreatedAt)
+		writeStream, err := client.getWriteStream(ctx, es.WriteStreamName)
+		if err != nil {
+			return errors.Annotate(err, "Failed to retrive information about old writestream %s", es.WriteStreamName).Err()
+		}
+
+		// In this case, WriteStream was already committed. Previous task must
+		// have failed after committing WriteStream. Exit.
+		if writeStream.CommitTime != nil {
+			logging.Warningf(ctx, "Encountered committed writestream - committed at %s", writeStream.CommitTime)
+			return nil
+		}
+
+		// We can commit the write stream in this case.
+		// If the ExportState was saved, then we know that it was finalized.
+		// So we can call batchCommitStream.
+		logging.Infof(ctx, "Committing writestream %s", es.WriteStreamName)
+		return client.commit(ctx, id, es.WriteStreamName)
+	}
+
+	logging.Infof(ctx, "Creating a new writestream for %s", id)
+	stream, err := client.newStreamClient(ctx, id)
+	if err != nil {
+		return err
+	}
+	eg := new(errgroup.Group)
+	eg.SetLimit(128)
+	writer := bqWriter{
+		stream:          stream,
+		results:         eg,
+		maxSizePerWrite: maxSizePerWrite,
+	}
+	es.WriteStreamName = stream.streamName()
+
+	logging.Infof(ctx, "Querying for writestream %s", es.WriteStreamName)
+	if err = query(ctx, &writer); err != nil {
+		return errors.Annotate(err, "Query results failed for writestream %s", es.WriteStreamName).Err()
+	}
+
+	logging.Infof(ctx, "Finalizing writes")
+	if err = writer.finalize(ctx); err != nil {
+		// TODO(jonahhooper) track how many rows finalize fails to append
+		return errors.Annotate(err, "Failed to finalize writestream %s", err).Err()
+	}
+
+	// We MUST store the ExportState with updated WriteStream before committing.
+	// Failure to do so could result in duplicates being written for this range.
+	es.CreatedAt = clock.Now(ctx)
+	logging.Infof(ctx, "WriteStream finalized, saving ExportState: %s", es.WriteStreamName)
+	if err = datastore.Put(ctx, &es); err != nil {
+		return errors.Annotate(err, "Failed to write ExportState for writestream %s", es.WriteStreamName).Err()
+	}
+
+	logging.Infof(ctx, "Committing writestream %s", es.WriteStreamName)
+	return client.commit(ctx, id, es.WriteStreamName)
 }

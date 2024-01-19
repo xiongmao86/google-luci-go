@@ -16,11 +16,16 @@ package bq
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"sort"
 	"testing"
 	"time"
 
+	"cloud.google.com/go/bigquery/storage/apiv1/storagepb"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protodesc"
+	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -30,6 +35,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 	"go.chromium.org/luci/server/tq/tqtesting"
 
+	bqpb "go.chromium.org/luci/swarming/proto/api"
 	"go.chromium.org/luci/swarming/server/bq/taskspb"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -38,6 +44,13 @@ import (
 
 func init() {
 	RegisterTQTasks()
+}
+
+func setupExportMocks() (context.Context, testclock.TestClock, *tqtesting.Scheduler) {
+	ctx, tc := testclock.UseTime(context.Background(), testclock.TestRecentTimeUTC)
+	ctx = memory.Use(ctx)
+	ctx, skdr := tq.TestingContext(ctx, nil)
+	return ctx, tc, skdr
 }
 
 func TestExportStateCleanup(t *testing.T) {
@@ -109,14 +122,8 @@ func TestCreateExportTask(t *testing.T) {
 	// a task.
 	// See: https://crrev.com/c/5054492/11..14/swarming/server/bq/export.go#b97
 	Convey("With mocks", t, func() {
-		setup := func() (context.Context, testclock.TestClock, *tqtesting.Scheduler) {
-			ctx, tc := testclock.UseTime(context.Background(), testclock.TestRecentTimeUTC)
-			ctx = memory.Use(ctx)
-			ctx, skdr := tq.TestingContext(ctx, nil)
-			return ctx, tc, skdr
-		}
 		Convey("Creates 4 ExportTasks", func() {
-			ctx, tc, skdr := setup()
+			ctx, tc, skdr := setupExportMocks()
 			cutoff := tc.Now().UTC().Add(-latestAge)
 			start := cutoff.Add(-time.Minute)
 			// It appears that datastore testing implementation strips away
@@ -177,7 +184,7 @@ func TestCreateExportTask(t *testing.T) {
 			So(state.NextExport, ShouldEqual, start.Add(4*exportDuration))
 		})
 		Convey("Creates 0 export tasks if ExportSchedule doesn't exist", func() {
-			ctx, tc, skdr := setup()
+			ctx, tc, skdr := setupExportMocks()
 			err := ScheduleExportTasks(ctx, "foo", "bar", TaskRequests)
 			So(err, ShouldBeNil)
 			So(skdr.Tasks(), ShouldBeEmpty)
@@ -187,7 +194,7 @@ func TestCreateExportTask(t *testing.T) {
 			So(state.NextExport, ShouldEqual, tc.Now().Truncate(time.Minute))
 		})
 		Convey("We cannot create more than 20 tasks at a time", func() {
-			ctx, tc, skdr := setup()
+			ctx, tc, skdr := setupExportMocks()
 			start := tc.Now().Add(-(2 + 10) * time.Minute).Truncate(time.Minute)
 			state := ExportSchedule{
 				Key:        exportScheduleKey(ctx, TaskRequests),
@@ -199,7 +206,7 @@ func TestCreateExportTask(t *testing.T) {
 			So(skdr.Tasks(), ShouldHaveLength, 20)
 		})
 		Convey("We cannot schedule an exportTask in the future", func() {
-			ctx, tc, skdr := setup()
+			ctx, tc, skdr := setupExportMocks()
 			start := tc.Now().Add(5 * time.Minute)
 			state := ExportSchedule{
 				Key:        exportScheduleKey(ctx, TaskRequests),
@@ -209,6 +216,193 @@ func TestCreateExportTask(t *testing.T) {
 			err := ScheduleExportTasks(ctx, "foo", "bar", TaskRequests)
 			So(err, ShouldBeNil)
 			So(skdr.Tasks(), ShouldHaveLength, 0)
+		})
+	})
+}
+
+func TestExportToBigQuery(t *testing.T) {
+	const wsn = "abc"
+	pdpb := protodesc.ToDescriptorProto((&bqpb.TaskRequest{}).ProtoReflect().Descriptor())
+
+	noopQueryFn := func(context.Context, *bqWriter) error {
+		return nil
+	}
+
+	Convey("With mocks", t, func() {
+		Convey(`Previously committed writeStream`, func() {
+			ctx, tc, _ := setupExportMocks()
+			const tn = "task_requests"
+			task := &taskspb.CreateExportTask{
+				TableName:    tn,
+				Dataset:      "foo",
+				CloudProject: "bar",
+				Start:        timestamppb.New(tc.Now()),
+				Duration:     durationpb.New(exportDuration),
+			}
+			es := ExportState{
+				Key:             exportStateKey(ctx, task),
+				WriteStreamName: wsn,
+			}
+			So(datastore.Put(ctx, &es), ShouldBeNil)
+			client := &mockWriteClient{
+				dscpb: pdpb,
+				getWriteStreamMock: func(ctx context.Context, name string) (*storagepb.WriteStream, error) {
+					So(name, ShouldEqual, wsn)
+					ws := &storagepb.WriteStream{
+						Name:       wsn,
+						CommitTime: timestamppb.New(tc.Now()),
+					}
+					return ws, nil
+				},
+			}
+			So(exportToBigQuery(ctx, task, defaultMaxSize, noopQueryFn, client), ShouldBeNil)
+			So(datastore.Get(ctx, &es), ShouldBeNil)
+			So(es.WriteStreamName, ShouldEqual, wsn)
+		})
+		Convey(`Empty initial export state`, func() {
+			results := []proto.Message{
+				&bqpb.TaskRequest{
+					Name: "task 1",
+				},
+				&bqpb.TaskRequest{
+					Name: "task 2",
+				},
+			}
+			expected := make([][]byte, 0, len(results))
+			for _, r := range results {
+				b, err := proto.Marshal(r)
+				So(err, ShouldBeNil)
+				expected = append(expected, b)
+			}
+			query := func(ctx context.Context, w *bqWriter) error {
+				for i := 0; i < len(results); i++ {
+					if err := w.writeProtos(ctx, results[i:i+1]); err != nil {
+						return err
+					}
+				}
+				return nil
+			}
+			actual := make([][]byte, len(results))
+			i := 0
+			sc := &mockStreamClient{
+				streamNameMock: wsn,
+				appendRowsMock: func(ctx context.Context, rows [][]byte) (resultWaiter, error) {
+					idx := i
+					i += 1
+					return func(ctx context.Context) error {
+						actual[idx] = rows[0]
+						return nil
+					}, nil
+				},
+				finalizeMock: func(ctx context.Context) error {
+					return nil
+				},
+			}
+			Convey(`Failure to batchCommit still saves exportState`, func() {
+				const errMsg = "batch commit failed.."
+				ctx, tc, _ := setupExportMocks()
+				task := &taskspb.CreateExportTask{
+					TableName:    "task_requests",
+					Dataset:      "foo",
+					CloudProject: "bar",
+					Start:        timestamppb.New(tc.Now()),
+					Duration:     durationpb.New(exportDuration),
+				}
+				client := &mockWriteClient{
+					getWriteStreamMock: func(ctx context.Context, name string) (*storagepb.WriteStream, error) {
+						return nil, nil
+					},
+					newStreamClientMock: func(ctx context.Context, tableID string, m *descriptorpb.DescriptorProto) (streamClient, error) {
+						So(tableID, ShouldEqual, tableIDFromTask(task))
+						return sc, nil
+					},
+					commitMock: func(ctx context.Context, tableID, writeStreamName string) error {
+						So(tableID, ShouldEqual, tableIDFromTask(task))
+						return errors.New(errMsg)
+					},
+				}
+				err := exportToBigQuery(ctx, task, defaultMaxSize, query, client)
+				So(err, ShouldNotBeNil)
+				So(err.Error(), ShouldEqual, errMsg)
+				So(client.batchCommitCalls, ShouldEqual, 1)
+				So(client.getCalls, ShouldEqual, 0)
+				So(client.newStreamCalls, ShouldEqual, 1)
+				es := ExportState{Key: exportStateKey(ctx, task)}
+				So(datastore.Get(ctx, &es), ShouldBeNil)
+				So(es.WriteStreamName, ShouldEqual, wsn)
+				So(es.CreatedAt, ShouldEqual, tc.Now().Truncate(time.Microsecond))
+			})
+			Convey(`Previously uncommitted writestream found`, func() {
+				ctx, tc, _ := setupExportMocks()
+				task := &taskspb.CreateExportTask{
+					TableName:    "task_requests",
+					Dataset:      "foo",
+					CloudProject: "bar",
+					Start:        timestamppb.New(tc.Now()),
+					Duration:     durationpb.New(exportDuration),
+				}
+				es := ExportState{
+					Key:             exportStateKey(ctx, task),
+					WriteStreamName: wsn,
+					CreatedAt:       tc.Now(),
+				}
+				So(datastore.Put(ctx, &es), ShouldBeNil)
+				client := &mockWriteClient{
+					dscpb: pdpb,
+					getWriteStreamMock: func(ctx context.Context, name string) (*storagepb.WriteStream, error) {
+						So(name, ShouldEqual, wsn)
+						ws := &storagepb.WriteStream{
+							Name: wsn,
+						}
+						return ws, nil
+					},
+					commitMock: func(ctx context.Context, tableID, writeStreamName string) error {
+						So(tableID, ShouldEqual, tableIDFromTask(task))
+						return nil
+					},
+				}
+				So(exportToBigQuery(ctx, task, defaultMaxSize, query, client), ShouldBeNil)
+				So(client.batchCommitCalls, ShouldEqual, 1)
+				So(client.getCalls, ShouldEqual, 1)
+				So(client.newStreamCalls, ShouldEqual, 0)
+				So(datastore.Get(ctx, &es), ShouldBeNil)
+				So(es.WriteStreamName, ShouldEqual, wsn)
+				So(es.CreatedAt, ShouldEqual, tc.Now().Truncate(time.Microsecond))
+			})
+			Convey(`Happy path`, func() {
+				ctx, tc, _ := setupExportMocks()
+				task := &taskspb.CreateExportTask{
+					TableName:    "task_requests",
+					Dataset:      "foo",
+					CloudProject: "bar",
+					Start:        timestamppb.New(tc.Now()),
+					Duration:     durationpb.New(exportDuration),
+				}
+				client := &mockWriteClient{
+					dscpb: pdpb,
+					getWriteStreamMock: func(ctx context.Context, name string) (*storagepb.WriteStream, error) {
+						return nil, nil
+					},
+					newStreamClientMock: func(ctx context.Context, tableID string, m *descriptorpb.DescriptorProto) (streamClient, error) {
+						So(tableID, ShouldEqual, tableIDFromTask(task))
+						return sc, nil
+					},
+					commitMock: func(ctx context.Context, tableID, writeStreamName string) error {
+						So(tableID, ShouldEqual, tableIDFromTask(task))
+						return nil
+					},
+				}
+				So(exportToBigQuery(ctx, task, defaultMaxSize, query, client), ShouldBeNil)
+				So(client.batchCommitCalls, ShouldEqual, 1)
+				So(client.getCalls, ShouldEqual, 0)
+				So(client.newStreamCalls, ShouldEqual, 1)
+				So(actual, ShouldContain, expected[0])
+				So(actual, ShouldContain, expected[1])
+				es := ExportState{Key: exportStateKey(ctx, task)}
+				So(datastore.Get(ctx, &es), ShouldBeNil)
+				So(es.WriteStreamName, ShouldEqual, wsn)
+				So(es.CreatedAt, ShouldEqual, tc.Now().Truncate(time.Microsecond))
+			})
 		})
 	})
 }
