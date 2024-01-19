@@ -336,6 +336,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6539c30d_02df13a4",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-19T03:45:19Z",
+      "side": 1,
+      "message": "lessTestVariantBranchChangepoint can\u0027t be used here because lessTestVariantBranchChangepoint compares `changepoint.ChangepointRow` and this compares the proto changepoint type. \n\nBut we can reuse lessTestVariantBranchChangepoint if we do this sort before converting into proto.",
+      "parentUuid": "cacd3053_3180f553",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 3
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f58a889b_19b6cc4a",
         "filename": "analysis/rpc/changepoints.go",
         "patchSetId": 9
