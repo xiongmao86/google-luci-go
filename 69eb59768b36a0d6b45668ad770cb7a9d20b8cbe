@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19de69ae_4ef43989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1582526
+      },
+      "writtenOn": "2024-01-19T05:01:50Z",
+      "side": 1,
+      "message": "LGTM, please wait for LGTM from Adam.",
+      "revId": "69eb59768b36a0d6b45668ad770cb7a9d20b8cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c98c85f6_7bdbd3ee",
