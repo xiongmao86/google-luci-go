@@ -1,0 +1,607 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b41f6c_dea508f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "Looks fantastic! Various nitpicks but this already at a very high quality level.",
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39753ad6_5003bc83",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "(optional/can do later)\nMight be nice to extract this SQL into a new view internal.test_variant_segments_unexpected_realtime, and redefine the per-project test_variant_segments_unexpected_realtime views in terms of this view.\n\nTo avoid the keeping multiple copies of this view around.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6971804e_92382782",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "nit: some inconsistent use of tabs/spaces to indent.\nPrefer to keep SELECT indented one level from the `segments_with_failure_rate AS (...`, and the selected columns indented one level from the `SELECT` (if they are on a new line).",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f02e4c_ccdb75c0",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "nit: unexpected_verdict_rate ?",
+      "range": {
+        "startLine": 110,
+        "startChar": 85,
+        "endLine": 110,
+        "endChar": 106
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395bd911_e8694547",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "latest_unexpected_verdict_rate",
+      "range": {
+        "startLine": 111,
+        "startChar": 107,
+        "endLine": 111,
+        "endChar": 135
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647aefc3_c0eacb49",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "(for later) this filter is a bit hacky, it does not come from the domain model.\nIt would be good to find a more elegant solution, maybe explicitly expressing this as a filter on the RPC. (\"Include only test variants with less than X transitions ...\")",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 76
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9fa98a_501798f6",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "We can remove this join entirely, by adding to `segments_with_failure_rate`:\n\n`SAFE_DIVIDE(tv.row.segments[idx+1].counts.unexpected_verdicts, tv.row.segments[idx+1].counts.total_verdicts) as previous_unexpected_verdict_rate,`\n\nWith a\n`WHERE idx + 1 \u003c ARRAY_LENGTH(row.segments)`.",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 45
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1add1113_1b08c7c3",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "Can we extract this view definition into a WITH clause for readability?",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 141,
+        "endChar": 24
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57455280_ba3ee59d",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "Can we do a find-replace here from `failure rate` to `unexpected verdict rate`?\n\nThis will make it consistent with go/resultdb-concepts / go/luci-analysis-concepts, which is the vocabulary our customers will be expecting us to use when they read these RPC definitions.",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44174bf8_e7bd46c2",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "As above, to be pedantic, this is not a failure rate, but an unexpected verdict rate.\n\nSuggest renaming these to:\n```\nunexpected_verdict_rate_before\nunexpected_verdict_rate_after\nunexpected_verdict_rate_current\n```\n\nand renaming AggregatedFailureRate to just `RateDistribution`. Then if we add failure rates at some point we can re-use the `RateDistribution` type.\n\nYou might have to update the docs for RateDistribution to delete the word `failure`, and the docs for these fields to refer to `unexpected verdict rate` instead of `failure rate`.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 116
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e17501_0cb9fbb1",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "optional: add nominal end position of previous segment (it\u0027s useful for deterministic test transitions, though not sure if we surface it on the UI that calls this RPC)",
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23b3c9f_836500fd",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "tiny nit: This allows all Googlers to access the API even if luciAnalysisAccessGroup is a smaller list.\n\nI\u0027d suggest keeping the same prelude but adding a new access control check in the RPC with a TODO.",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9441d6_3c4ef9a2",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "nit: FYI, this does more than help you find the canoncial changepoint, it has side-effects on the order of g, which you use below.\n\nI would almost suggest pushing the sort into filterTestVariantBranchWithPredicate and documenting that this method shall return groups in sorted order.\nThen you can treat the groups as immutable out in this method, and changing the order by which you convert a group into a proto won\u0027t make a difference to the result. Side-effects usually make code harder to reason about...",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6890a0_eb4d2683",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "can we extract this into a method, toChangepointGroupSummary()?",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 3
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cacd3053_3180f553",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "can we use lessTestVariantBranchChangepoint for this part?",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 3
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58a889b_19b6cc4a",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "`groupSummaries \u003d groupSummaries[:1000]`\nmay be simpler and you can just fall through to the return below.",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 95
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51d40e7_dfb5125e",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "This smells like business logic to me, can we move this grouping method and the helpers it calls to the changepoints package?",
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1971a7e_9e93974a",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "Rather than produce a side-effect, can we copy the slice? That will make the method a pure function, which is generally easier to reason about 😊",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 83
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca25452_1a529823",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "As above, can we copy the slice before sorting to remove this side-effect?",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 83
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4400bcaf_ab7f9251",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "can we update the parameters here to take just the two *ChangepointRows? This is slightly more generic, less parameters overall and a bit more standard?",
+      "range": {
+        "startLine": 282,
+        "startChar": 38,
+        "endLine": 282,
+        "endChar": 83
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c126169_4843e227",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "optional: maybe compareTestVariantBranchChangepoint (slightly more common name for this type of method)",
+      "range": {
+        "startLine": 282,
+        "startChar": 5,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "575cc58b_1ae10056",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "filterChangepointGroupsWithPredicate?",
+      "range": {
+        "startLine": 296,
+        "startChar": 11,
+        "endLine": 296,
+        "endChar": 28
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a8ce9e_923cc674",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "Using GetProject() makes me think the code things req may be nil.\nBut I\u0027m pretty sure that is not possible here.",
+      "range": {
+        "startLine": 323,
+        "startChar": 38,
+        "endLine": 323,
+        "endChar": 50
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7264f34_076611cd",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "Again, the code thinks predicate could be nil here, but below we access predicate.FailureRateChangeRate which will definitely explode if predicate is nil.\n\nI can see we check it is !\u003d nil (above), so we can probably use predicate.TestIdPrefix here directly.",
+      "range": {
+        "startLine": 335,
+        "startChar": 14,
+        "endLine": 335,
+        "endChar": 32
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e935d9b0_5813e96b",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "can we update this to:\n`failure_rate_change_range: lower_bound: should between 0 and 1`\n\nThis aligns with our standard error construction for validation errors: \n`path_part_1: path_part_2: \u003cerror message\u003e`\n\nditto below",
+      "range": {
+        "startLine": 343,
+        "startChar": 50,
+        "endLine": 343,
+        "endChar": 51
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5181cee7_c3e1649a",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "if you rename the field in the proto, this should also be renamed",
+      "range": {
+        "startLine": 343,
+        "startChar": 25,
+        "endLine": 343,
+        "endChar": 50
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5314d999_a8cfe5f6",
+        "filename": "analysis/rpc/changepoints_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-01-19T02:59:57Z",
+      "side": 1,
+      "message": "nit: delete extra space",
+      "range": {
+        "startLine": 155,
+        "startChar": 42,
+        "endLine": 155,
+        "endChar": 43
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
