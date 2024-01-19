@@ -71,20 +71,14 @@ func (t *builderPresenceAggregator) report(ctx context.Context, projects []strin
 func reportBuilders(ctx context.Context, env *common.Env, project string, cg *prjcfg.ConfigGroup) error {
 	cgName := cg.Content.GetName()
 	for _, b := range cg.Content.GetVerifiers().GetTryjob().GetBuilders() {
-		builderID, err := bbutil.ParseBuilderID(b.GetName())
-		if err != nil {
-			return err
-		}
-		// Synthesize definition.
 		def := &tryjob.Definition{
 			Backend: &tryjob.Definition_Buildbucket_{
 				Buildbucket: &tryjob.Definition_Buildbucket{
-					Host:    chromeinfra.BuildbucketHost,
-					Builder: builderID,
+					Host: chromeinfra.BuildbucketHost,
 				},
 			},
 		}
-		tryjob.RunWithBuilderMetricsTarget(ctx, env, def, func(ctx context.Context) {
+		cb := func(ctx context.Context) {
 			metrics.Public.TryjobBuilderPresence.Set(ctx, true,
 				project,
 				cgName,
@@ -92,7 +86,26 @@ func reportBuilders(ctx context.Context, env *common.Env, project string, cg *pr
 				len(b.GetLocationFilters()) > 0,
 				b.GetExperimentPercentage() > 0,
 			)
-		})
+		}
+
+		bid, err := bbutil.ParseBuilderID(b.GetName())
+		if err != nil {
+			return err
+		}
+		def.GetBuildbucket().Builder = bid
+		tryjob.RunWithBuilderMetricsTarget(ctx, env, def, cb)
+
+		// If the tryjob builder is configured with an equivalent builder,
+		// configure the equivalent builder with all the properties of
+		// the tryjob builder, including incluable_only, config_group, etc.
+		if eqb := b.GetEquivalentTo(); eqb != nil {
+			bid, err := bbutil.ParseBuilderID(eqb.GetName())
+			if err != nil {
+				return err
+			}
+			def.GetBuildbucket().Builder = bid
+			tryjob.RunWithBuilderMetricsTarget(ctx, env, def, cb)
+		}
 	}
 	return nil
 }
