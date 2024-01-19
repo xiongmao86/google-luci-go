@@ -21,6 +21,12 @@ const NEW_GROUP_PLACEHOLDER = "new!";
 ////////////////////////////////////////////////////////////////////////////////
 // Utility functions.
 
+// True if group name starts with '<something>/' prefix, where
+// <something> is a non-empty string.
+function isExternalGroupName(name) {
+  return name.indexOf('/') > 0;
+}
+
 // Trims group description to fit single line.
 const trimGroupDescription = (desc) => {
   'use strict';
@@ -145,6 +151,36 @@ const validators = {
 };
 
 ////////////////////////////////////////////////////////////////////////////////
+// ListGroupItem is a list item representing a single group. It is
+// intended to be used within a GroupChooser.
+class ListGroupItem {
+  constructor(group) {
+    this.isExternal = isExternalGroupName(group.name);
+
+    const template = document.querySelector('#group-scroller-row-template');
+
+    // Clone and grab elements to modify.
+    const clone = template.content.cloneNode(true);
+    const listEl = clone.querySelector('li');
+    const nameEl = clone.querySelector('p');
+    const descEl = clone.querySelector('small');
+
+    // Modify contents for the actual group name and description.
+    listEl.setAttribute('data-group-name', group.name);
+    nameEl.textContent = group.name;
+    descEl.textContent = trimGroupDescription(group.description);
+
+    this.element = listEl;
+  }
+
+  setExternalVisibility(showExternal) {
+    if (this.isExternal) {
+      this.element.style.display = showExternal ? 'block' : 'none';
+    }
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////
 // GroupChooser is a scrollable list containing the auth service groups.
 class GroupChooser {
 
@@ -155,11 +191,22 @@ class GroupChooser {
     // Button for triggering create group workflow.
     this.createGroupBtn = document.querySelector("#create-group-btn");
 
-    // Set of known groups, used for checking group presence.
-    this.groupSet = new Set()
+    // The name of the selected group.
+    this.selectedGroupName = "";
 
-    // Mapping of group name -> HTML element.
+    // Sets of known groups, used for checking group presence and
+    // selecting a default group.
+    this.groupSet = new Set();
+    this.groupSetWithoutExternal = new Set();
+
+    // Mapping of group name -> ListGroupItem.
     this.groupOptions = new Map();
+
+    // Checkbox for showing external groups.
+    this.showExternalCheckBox = document.querySelector("#external-check");
+    this.showExternalCheckBox.addEventListener("input", () => {
+      this.setExternalVisibility();
+    });
   }
 
   // Loads list of groups from a server.
@@ -184,37 +231,38 @@ class GroupChooser {
   setGroupList(groups) {
     // Adds list item to group-chooser.
     const addElement = (group) => {
-      const template = document.querySelector('#group-scroller-row-template');
+      const listItem = new ListGroupItem(group);
 
-      // Clone and grab elements to modify.
-      const clone = template.content.cloneNode(true);
-      const listEl = clone.querySelector('li');
-      const name = clone.querySelector('p');
-      const description = clone.querySelector('small');
+      // Add it to the group chooser.
+      this.element.appendChild(listItem.element);
 
-      // Modify contents and append to parent.
-      listEl.setAttribute('data-group-name', group.name);
-      name.textContent = group.name;
-      description.textContent = trimGroupDescription(group.description);
-      this.element.appendChild(clone);
-
-      // Keep a reference to the HTML element, so we can scroll to it later.
-      this.groupOptions.set(group.name, listEl);
-
-      listEl.addEventListener('click', () => {
+      // Add a listener for when a user chooses the group.
+      listItem.element.addEventListener('click', () => {
         this.setSelection(group.name);
       });
+
+      // Keep a reference to the ListGroupItem, so we can scroll to it
+      // later.
+      this.groupOptions.set(group.name, listItem);
+
+      // Maintain the group name sets, with and without external groups.
+      this.groupSet.add(group.name);
+      if (!listItem.isExternal) {
+        this.groupSetWithoutExternal.add(group.name);
+      }
     };
 
     groups.map((group) => {
       addElement(group);
-      this.groupSet.add(group.name);
     });
+
+    this.setExternalVisibility();
   }
 
   // Adds the active class to the selected element,
   // highlighting the group clicked in the scroller.
   setSelection(name) {
+    this.selectedGroupName = name;
     let selectionMade = false;
     const selectionChangedEvent = new CustomEvent('selectionChanged', {
       bubble: true,
@@ -239,11 +287,15 @@ class GroupChooser {
     }
   }
 
-  // Selects first group available.
+  // Selects first group visible.
   selectDefault() {
-    let elements = document.getElementsByClassName('list-group-item');
-    if (elements.length) {
-      this.setSelection(elements[0].dataset.groupName);
+    let groupSet = this.groupSet;
+    if (!this.showExternalCheckBox.checked) {
+      groupSet = this.groupSetWithoutExternal;
+    }
+
+    if (groupSet.size) {
+      this.setSelection(groupSet.values().next().value);
     }
   }
 
@@ -255,13 +307,28 @@ class GroupChooser {
     }
 
     let chooserRect = this.element.getBoundingClientRect();
-    let optionRect = groupOption.getBoundingClientRect();
+    let optionRect = groupOption.element.getBoundingClientRect();
 
     // Scroll to the selected group if it's not completely visible.
     if ((optionRect.top < chooserRect.top) || (optionRect.bottom > chooserRect.bottom)) {
       this.element.scrollTop += optionRect.top - chooserRect.top;
     }
   };
+
+  setExternalVisibility() {
+    this.groupOptions.forEach((listGroupItem, _) => {
+      listGroupItem.setExternalVisibility(this.showExternalCheckBox.checked);
+    });
+
+    // If the currently selected group is no longer visible, change the
+    // selected group.
+    if (this.selectedGroupName) {
+      if (!this.showExternalCheckBox.checked
+          && !this.groupSetWithoutExternal.has(this.selectedGroupName)) {
+        this.selectDefault();
+      }
+    }
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////
