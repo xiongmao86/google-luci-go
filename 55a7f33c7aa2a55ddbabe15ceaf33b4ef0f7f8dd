@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51223434_b28e8b9b",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:56:43Z",
+      "side": 1,
+      "message": "You are right! This is not needed since I moved `bqWriter` to be created within this function.",
+      "parentUuid": "dce86578_09f54cfa",
+      "range": {
+        "startLine": 205,
+        "startChar": 1,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "55a7f33c7aa2a55ddbabe15ceaf33b4ef0f7f8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ab958ba_616aa4c8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d7ff2c_4d87b561",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab958ba_616aa4c8",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 23
+      },
+      "revId": "55a7f33c7aa2a55ddbabe15ceaf33b4ef0f7f8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a123e17e_92182e1c",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-18T21:37:17Z",
       "side": 1,
       "message": "not useful, log entries already have timestamp attached to them",
+      "range": {
+        "startLine": 266,
+        "startChar": 69,
+        "endLine": 266,
+        "endChar": 71
+      },
+      "revId": "55a7f33c7aa2a55ddbabe15ceaf33b4ef0f7f8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9835c3_76c39489",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a123e17e_92182e1c",
       "range": {
         "startLine": 266,
         "startChar": 69,

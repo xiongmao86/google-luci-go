@@ -483,6 +483,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "025c60cf_a6fd5604",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:56:43Z",
+      "side": 1,
+      "message": "Ah thanks for explanation! In that case I\u0027m just going to `annotate` all errors from now on.",
+      "parentUuid": "35d237b6_918f8a84",
+      "range": {
+        "startLine": 222,
+        "startChar": 3,
+        "endLine": 222,
+        "endChar": 13
+      },
+      "revId": "7374f74aa2f7e308ac40238325bab994c3038354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "211e2305_6bf5fe00",

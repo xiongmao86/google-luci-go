@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d88e3f_cf0dc94f",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:56:43Z",
+      "side": 1,
+      "message": "I have no idea what a good default would be for this. So just set it too `128` bc I saw that somewhere else reading the `buildbucket` source.",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 244,
+        "endChar": 17
+      },
+      "revId": "cbc68a507f2e1dc97b17faa5d50cec4ffd319f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

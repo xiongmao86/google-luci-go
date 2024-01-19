@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1212bfe2_230eed66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-19T21:56:43Z",
+      "side": 1,
+      "message": "Thanks for response, just wanted to make sure that the assumptions I made with this are clear.",
+      "parentUuid": "37a07c3e_004503c5",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "e1400eaeff94b2d0b08479479d10b5c4c32e296e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b7f47306_3d9f1b39",
         "filename": "swarming/server/bq/state.go",
         "patchSetId": 2
