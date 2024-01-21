@@ -214,6 +214,10 @@ export const routes: RouteObject[] = [
         path: 'monitoring/:tree',
         lazy: () => import('@/monitoring/pages/monitoring_page'),
       },
+      {
+        path: 'tree-status/:tree',
+        lazy: () => import('@/tree_status/pages/list_page'),
+      },
     ],
   },
 ];

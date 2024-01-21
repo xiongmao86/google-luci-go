@@ -90,3 +90,35 @@ export function genPrpcQueryKey<S, MK, Req>(
     request,
   ] as const;
 }
+
+/**
+ * Generate a key to match a pRPC query call.
+ *
+ * Note that this function is not a hook and can be used in non-React
+ * environment.
+ */
+export function genPrpcMethodKey<S, MK, Req>(
+  identity: string,
+  opts: PrpcQueryBaseOptions<S, MK, Req>,
+) {
+  const { host, ClientImpl, method, request } = opts;
+
+  return [
+    // The query response is tied to the user identity (ACL). The user
+    // identity may change after a auth state refresh after user logs in/out
+    // in another browser tab.
+    identity,
+    // Some pRPC services may get hosted on multiple hosts (e.g. swarming).
+    // Ensure the query to one host is not reused by query to another host.
+    host,
+    // Ensure methods sharing the same name from different client
+    // implementations (which also includes service name) won't cause collision.
+    ClientImpl.DEFAULT_SERVICE,
+    // Obviously query to one method shall not be reused by query to another
+    // method.
+    method,
+    // Include the whole request so whenever the request is changed, a new
+    // RPC call is triggered.
+    request,
+  ] as const;
+}
