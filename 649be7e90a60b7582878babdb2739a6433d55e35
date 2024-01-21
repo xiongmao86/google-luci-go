@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e617f1_401fa3f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-21T23:50:03Z",
+      "side": 1,
+      "message": "This means nothing will be uploaded if any of the packages fail to build? That\u0027s a different behavior than the old recipe, and I\u0027m not sure it is what we want.",
+      "revId": "649be7e90a60b7582878babdb2739a6433d55e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
