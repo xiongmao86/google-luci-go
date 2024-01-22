@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b435dc06_cd0c5a98",
+        "filename": "milo/ui/src/build/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-22T03:30:28Z",
+      "side": 1,
+      "message": "nit: just to make it easier to read I would split the method call into variable assignment and spread the variable here instead of the method call.\n\nditto for others",
+      "revId": "d5442494ed148c8bdead5cd2e8ace6bee53e81eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
