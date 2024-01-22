@@ -31,13 +31,20 @@ const Row = styled.tr({
 });
 
 export interface BuilderRowProps {
-  readonly builder: BuilderID;
-  readonly numOfBuilds: number;
+  readonly 'data-index': number;
+  readonly item: BuilderID;
 }
 
-export function BuilderRow({ builder }: BuilderRowProps) {
+export function BuilderRow({
+  'data-index': index,
+  item: builder,
+}: BuilderRowProps) {
   return (
-    <Row>
+    <Row
+      css={{
+        background: index % 2 === 0 ? 'var(--block-background-color)' : '',
+      }}
+    >
       <td>
         <Link href={getBuilderURLPath(builder)}>
           {builder.project}/{builder.bucket}/{builder.builder}
