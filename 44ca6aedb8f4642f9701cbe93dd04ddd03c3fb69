@@ -34,6 +34,24 @@
       "parentUuid": "59149fc4_6d8d1bf5",
       "revId": "44ca6aedb8f4642f9701cbe93dd04ddd03c3fb69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e01905_b96d983a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-22T23:37:04Z",
+      "side": 1,
+      "message": "Thanks Yiwei!\n\nAravind, could you also update the following line to copy `r.BilledTo`?\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/state/state.go;l\u003d101\n\nAlso, it\u0027d be great if you can write a separate CL to update the RPC protos to include `BilledTo` in the response.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/rpc/v0/runs.go;l\u003d82",
+      "parentUuid": "6a8bb49b_1241b73d",
+      "revId": "44ca6aedb8f4642f9701cbe93dd04ddd03c3fb69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
