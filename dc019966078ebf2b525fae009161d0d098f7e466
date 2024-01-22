@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b8ca05_55b1b7b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-22T20:30:39Z",
+      "side": 1,
+      "message": "Just a few comments about sorting StringListPair...",
+      "revId": "dc019966078ebf2b525fae009161d0d098f7e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e391085_80b9c502",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-22T20:30:39Z",
+      "side": 1,
+      "message": "I think this optimization is a good idea but I just want to confirm that the sorting algorithm used in `golang` doesn\u0027t already have a `O(n)` best case if the list is already sorted.\n\nIf that is the case, then we may want to consider avoiding this optimization to save some code weight. \n\nI did a bit of research and discovered that `golang` uses `pbquicksort` which, if the list is already sorted has a very good `O(n)` best case time. \n\nThe C++ implementation at least has very good performance for already sorted lists. \n\nWdyt?\n\nSources:\nhttps://cs.opensource.google/go/go/+/master:src/slices/zsortanyfunc.go;l\u003d61?q\u003d%22pdqsortCmpFunc%22\u0026ss\u003dgo%2Fgo\nhttps://github.com/orlp/pdqsort?tab\u003dreadme-ov-file#the-best-case",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 35
+      },
+      "revId": "dc019966078ebf2b525fae009161d0d098f7e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454b0152_25529f24",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-22T20:30:39Z",
+      "side": 1,
+      "message": "If we only use this in `ToProto` conversion, do we care if the original list ends up sorted? Or can we skip this copy? \n\nI suppose it\u0027s a bit of a tradeoff bc the caller will not expect changes to be made by a ToProto call...",
+      "range": {
+        "startLine": 178,
+        "startChar": 15,
+        "endLine": 178,
+        "endChar": 60
+      },
+      "revId": "dc019966078ebf2b525fae009161d0d098f7e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce3b97f_084138ea",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-22T20:30:39Z",
+      "side": 1,
+      "message": "Should we be using `slice.Sort` here instead?",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 25
+      },
+      "revId": "dc019966078ebf2b525fae009161d0d098f7e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
