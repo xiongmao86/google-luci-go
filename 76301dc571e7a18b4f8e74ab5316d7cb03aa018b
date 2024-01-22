@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae92102e_21c8a57a",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-22T20:31:38Z",
+      "side": 1,
+      "message": "Thanks! Keeping this in mind. I wish there was a `generic` function like this in the golang stdlib but we likely just need to do this ourselves.",
+      "parentUuid": "28157cc2_f23943ab",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "76301dc571e7a18b4f8e74ab5316d7cb03aa018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9a62c3b_61455714",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-22T17:15:09Z",
       "side": 1,
       "message": "`model.TaskProperties.ToProto` returns a `api_v2.TaskProperties` (which seems like it won\u0027t play nicely with `bqpb.TaskProperties`?\n\nRegardless, it does lots of the heavy lifting that this function implements. \n\nBut also it seems like this is necessary due to protos from `bqpb` being their own types.\n\n(also same with TaskSlices)\n\nThoughts?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "76301dc571e7a18b4f8e74ab5316d7cb03aa018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8d3f8d_f2dff5d6",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2024-01-22T20:31:38Z",
+      "side": 1,
+      "message": "Unfortunately, the bigquery types are non-trivially different. I was planning on deleting them but they are widely used - so that plan will probably need to happen in the future :/ \n\nYou can find some more info on the specific fields which are different or are planned to be deprecated here: \n\nApproaches I could see to prevent us duplicating effort all seem to create more trouble than they are worth. \n\n1. we could use some kind of interface for proto conversions but the protos are different enough that they may not share much of interfaces. We\u0027d likely need to write a ton of \"Get/Set\" methods for each field which is boilerplate intensive.\nPlus we would be paying perf cost for interfaces and need to deal with the semantics of returning interfaces which are not great to do in golang IUUC.\n\n2. we could use a reflection I suppose to set all of the common values? But then we are going to maintain reflection logic for \"common\" fields as well as specific logic code for each type. Not sure if we get much benefit over just writing everything twice...\n\n3. We write conversion code to apipb-\u003ebqpb - this seems similar effort as model-\u003ebqpb but we\u0027re adding extra allocations etc to do these conversions.\n\n4. We replace some of the `bqpb` protos with `apipb` protos in the protos themselves? This actually might be something viable but only thought of it now. Don\u0027t know if it would do much since, like you said, the protos are subtly different in many ways. \n\nUnfortunately, the `bqpb` schema also does other weird stuff like combining \"taskrequest\" and \"taskresultsummary\" into one thing. It also does other weird stuff (which Im hoping I don\u0027t have to reimplement) like fetching a \"root\" task for a given tree of tasks. So I don\u0027t think it\u0027s as straightforward a conversion between all different types etc. \n\nIf you got other ideas would love to hear! Personally, I find this \"labour intensive\" code to write so always open to suggestions! 😎",
+      "parentUuid": "a9a62c3b_61455714",
       "range": {
         "startLine": 52,
         "startChar": 5,
