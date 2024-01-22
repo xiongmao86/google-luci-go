@@ -16,6 +16,24 @@
       "message": "I think we also need to change [this file](https://chromium.googlesource.com/infra/luci/luci-go/+/7d57e07dfbda3e29d614888b5f3e1be26c3e7a55/cv/internal/run/postaction/quota.go) as well.",
       "revId": "44ca6aedb8f4642f9701cbe93dd04ddd03c3fb69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8bb49b_1241b73d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-22T23:30:14Z",
+      "side": 1,
+      "message": "unresolving",
+      "parentUuid": "59149fc4_6d8d1bf5",
+      "revId": "44ca6aedb8f4642f9701cbe93dd04ddd03c3fb69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
