@@ -16,6 +16,24 @@
       "message": "nit: just to make it easier to read I would split the method call into variable assignment and spread the variable here instead of the method call.\n\nditto for others",
       "revId": "d5442494ed148c8bdead5cd2e8ace6bee53e81eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f6aa8a_3d94fc71",
+        "filename": "milo/ui/src/build/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:16:44Z",
+      "side": 1,
+      "message": "I think in-lining the call should be fine most of the time.\nThis pattern is taken from https://github.com/lukemorales/query-key-factory, which is referenced in the official React Query documentation.\n\nIn this particular case though, the request construction is very long, therefore making it hard to read. I extracted the request construction out instead.",
+      "parentUuid": "b435dc06_cd0c5a98",
+      "revId": "d5442494ed148c8bdead5cd2e8ace6bee53e81eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
