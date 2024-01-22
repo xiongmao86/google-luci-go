@@ -34,6 +34,24 @@
       "parentUuid": "19e617f1_401fa3f4",
       "revId": "649be7e90a60b7582878babdb2739a6433d55e35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbace46_ebff1edc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-22T00:03:40Z",
+      "side": 1,
+      "message": "Oh, I see \"generating\" the packages doesn\u0027t actually try to build anything.\n\nJust wondering what is the motivation for this CL?",
+      "parentUuid": "f661d0a4_cc7a3f1e",
+      "revId": "649be7e90a60b7582878babdb2739a6433d55e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
