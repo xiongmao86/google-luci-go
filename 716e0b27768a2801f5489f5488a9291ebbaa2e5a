@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3363ff74_3309a18f",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-22T22:44:48Z",
+      "side": 1,
+      "message": "\u003e comparing with \u003d\u003d will fail on wrapped errors. Use errors.Is to check for a specific error\n\nThis is actually valid, the current implementation of qm.runQuotaOp() doesn\u0027t annotate an error returned by the server/quota lib, but it still makes sense to unwrap the error at this point, as the details of error handling in qm.runQuotaOp() is not visible here. Maybe, you can include a fix for this line in this CL.",
+      "parentUuid": "306da36b_647ae1f9",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "716e0b27768a2801f5489f5488a9291ebbaa2e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
