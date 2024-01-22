@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98dbb360_76b699f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-22T04:59:43Z",
+      "side": 1,
+      "message": "that sounds good but I am not sure we should make our client\u0027s stateful. That would make it harder to reason about where the data state is coming from. I think the state should always be kept on the callers side or on the component\u0027s side.",
+      "parentUuid": "4c4ea78b_1c96c844",
+      "revId": "289b040e130a0c4ceb23f5c83a85601301e08db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80f593ff_659b0f8d",
         "filename": "milo/ui/src/common/constants/utils.ts",
         "patchSetId": 1
