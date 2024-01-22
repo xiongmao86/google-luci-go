@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd4e15c_d8d7f405",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_group_id_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:32:29Z",
+      "side": 1,
+      "message": "I think this is just copy pasted from the lit version of the components.\nThe same issue is present in a lot of places.\nLet me address them all in a follow up CL.\nFor now, let\u0027s leave it as it for consistency.",
+      "parentUuid": "7c61f38a_0597806e",
+      "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55c755d8_845610e3",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-22T03:49:26Z",
       "side": 1,
       "message": "nit: there is no need for the font-size prop here",
+      "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d888212b_3293674f",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_group_id_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:32:29Z",
+      "side": 1,
+      "message": "Likewise, will address in a follow up CL.",
+      "parentUuid": "55c755d8_845610e3",
       "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1218b13_ab6ff549",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_group_id_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:32:29Z",
+      "side": 1,
+      "message": "Likewise, will address in a follow up CL.",
+      "parentUuid": "d0fe1c7c_dc808377",
+      "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee27595c_6be5e757",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5a7d24_a96970b3",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_list_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:32:29Z",
+      "side": 1,
+      "message": "I prefer `getNumOfBuilds`. The caller does not need to know that the default value is applied.",
+      "parentUuid": "ee27595c_6be5e757",
+      "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "102b1c82_716a7222",
@@ -82,6 +154,24 @@
       "writtenOn": "2024-01-22T03:49:26Z",
       "side": 1,
       "message": "nit: shouldn\u0027t this have split into multiple lines?",
+      "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d7be7a_0aa36422",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_list_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:32:29Z",
+      "side": 1,
+      "message": "This is formatted by es-lint automatically.",
+      "parentUuid": "102b1c82_716a7222",
       "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ddd9710_d3af5505",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_list_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:32:29Z",
+      "side": 1,
+      "message": "We need to flatten the builders here into a single array. And don\u0027t want to re-compute this when the `numOfBuilds` are updated.\n\nNot quite sure how to achieve that without `useMemo`",
+      "parentUuid": "d48312c4_5d1d7948",
+      "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0248e0b7_83421052",
         "filename": "milo/ui/src/build/pages/builder_list_page/builder_list_page.tsx",
         "patchSetId": 2
@@ -116,6 +224,24 @@
       "writtenOn": "2024-01-22T03:49:26Z",
       "side": 1,
       "message": "nit: use margins or paddings instead of line breaks for display purposes.",
+      "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf87fa1_b3e88485",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_list_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0248e0b7_83421052",
       "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8865ba41_80eef6db",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_table/builder_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d808e12_4b5395fe",
+      "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84a43e30_3edb3f08",
@@ -150,6 +294,24 @@
       "writtenOn": "2024-01-22T03:49:26Z",
       "side": 1,
       "message": "is this to apply checkered style? can you write a comment to explain this selection?",
+      "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339188d8_ab0911fe",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_table/builder_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84a43e30_3edb3f08",
       "revId": "837b4a6287364eed0ef1d539f45e17e1704d0fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
