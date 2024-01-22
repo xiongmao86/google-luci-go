@@ -16,6 +16,52 @@
       "message": "Based on the latest go.mod fiasco, I think this is appropriate. If ok, I will add similar comments to the go.mod files of the other two repos listed. \n\nAlso please comment with repos I missed.",
       "revId": "1c986cb8834ecb2dd03f4ed78260142be163b793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc67fe6d_a0ca0bdf",
+        "filename": "go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-22T21:18:15Z",
+      "side": 1,
+      "message": "This is very hard (probably generally impossible) to do compared to running \"go mod tidy\" in infra.git after modifying go.mod here. This comment should just warn that a manual infra.git DEPS roll is likely necessary after modifying this file to make sure infra.git\u0027s go.mod is bumped.",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "1c986cb8834ecb2dd03f4ed78260142be163b793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ada22f_f0eb1264",
+        "filename": "go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-22T21:18:15Z",
+      "side": 1,
+      "message": "This needs to be updated after updating infra.git, since infra_internal depends on infra. It is \"luci-go \u003d\u003e infra \u003d\u003e infra_internal\". Doing it in any other order is not really possible.",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 92
+      },
+      "revId": "1c986cb8834ecb2dd03f4ed78260142be163b793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
