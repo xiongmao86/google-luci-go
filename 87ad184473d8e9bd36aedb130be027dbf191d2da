@@ -16,6 +16,24 @@
       "message": "Screenshot: https://screenshot.googleplex.com/6fqRjrTb6mkPidz",
       "revId": "87ad184473d8e9bd36aedb130be027dbf191d2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97c6bae_fd0f2033",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:49:28Z",
+      "side": 1,
+      "message": "Looks nice!",
+      "parentUuid": "4568f3e2_b2678517",
+      "revId": "87ad184473d8e9bd36aedb130be027dbf191d2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
