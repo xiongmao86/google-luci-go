@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d4a75f2_49aa2952",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_table/builder_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-22T03:57:11Z",
+      "side": 1,
+      "message": "nit: Virtualzed tables make the browser\u0027s find property useless, if users where dependent on in the past then I suggest a similar basic filtering feature, this is of course for a separate CL",
+      "revId": "139aa367677f7d55a2c537d0212fdedaadda8730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cd944a1_8a6818e7",
         "filename": "milo/ui/src/build/pages/builder_list_page/builder_table/context.tsx",
         "patchSetId": 1
