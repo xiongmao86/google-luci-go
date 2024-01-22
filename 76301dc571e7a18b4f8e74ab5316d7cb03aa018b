@@ -18,6 +18,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28157cc2_f23943ab",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-22T17:15:09Z",
+      "side": 1,
+      "message": "I believe that this will be useful down the line in other areas, so maybe it should be in a util file somewhere. I can refactor that since there is only one use-case right now, but just a heads up.",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "76301dc571e7a18b4f8e74ab5316d7cb03aa018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a62c3b_61455714",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-22T17:15:09Z",
+      "side": 1,
+      "message": "`model.TaskProperties.ToProto` returns a `api_v2.TaskProperties` (which seems like it won\u0027t play nicely with `bqpb.TaskProperties`?\n\nRegardless, it does lots of the heavy lifting that this function implements. \n\nBut also it seems like this is necessary due to protos from `bqpb` being their own types.\n\n(also same with TaskSlices)\n\nThoughts?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "76301dc571e7a18b4f8e74ab5316d7cb03aa018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa8998d2_42c81458",
