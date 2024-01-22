@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b372d9_e708d3cd",
+        "filename": "buildbucket/appengine/internal/redirect/redirect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-22T14:21:58Z",
+      "side": 1,
+      "message": "can we add an else statement that logs the build id as well as some details about the build/task. Something like:\n\n\"build %s had GetRedirectToTaskPage set to true but no task link was found\"\n\nIt would be nice to know if the backend has `GetRedirectToTaskPage` set as true, but the task itself had an empty Link field.\n```suggestion\n\t\t\t\t\tif bInfra.Proto.Backend.GetTask().GetLink() !\u003d \"\" {\n\t\t\t\t\t\treturn bInfra.Proto.Backend.Task.Link, nil\n\t\t\t\t\t}\n\t\t\t\t\tlogging.Errorf(ctx, \"build %d had GetRedirectToTaskPage set to true but no task link was found\", bld.ID)\n```",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 6
+      },
+      "revId": "84dc2b9ab6048440ec284a31ea7b38ac1e59f951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
