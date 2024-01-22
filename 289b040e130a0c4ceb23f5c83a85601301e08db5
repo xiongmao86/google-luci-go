@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8c7757d_60301255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T05:13:56Z",
+      "side": 1,
+      "message": "In general, I agree that we should not make the client stateful. However, it this case, the state is not an application state but merely a temporary stash to track all the outgoing requests so we have a chance to batch those requests together.\n\nI think this is kind of unavoidable, unless we want to expose the caller/components with the batching logic. The official example from react-router also keep the state in the client. In their case, the state is kept in an object stored in a global variable (`users`).\n\nhttps://tanstack.com/query/v4/docs/react/community/batching-requests-using-bathshit",
+      "parentUuid": "98dbb360_76b699f6",
+      "revId": "289b040e130a0c4ceb23f5c83a85601301e08db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80f593ff_659b0f8d",
         "filename": "milo/ui/src/common/constants/utils.ts",
         "patchSetId": 1
