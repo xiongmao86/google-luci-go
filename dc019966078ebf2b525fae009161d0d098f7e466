@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1596d600_0f772c0e",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-22T22:11:52Z",
+      "side": 1,
+      "message": "It is not as simple as calling slices.Sort. We need to sort keys, and for every key also sort values. Also, ideally, remove duplicates.\n\nI benchmarked my implementation against this (which doesn\u0027t remove duplications, but does sorting):\n\n```\nfunc usingSort(flat []string) []*apipb.StringListPair {\n\tperKey :\u003d map[string][]string{}\n\tfor _, kv :\u003d range flat {\n\t\tk, v, _ :\u003d strings.Cut(kv, \":\")\n\t\tperKey[k] \u003d append(perKey[k], v)\n\t}\n\tout :\u003d make([]*apipb.StringListPair, 0, len(perKey))\n\tfor k, v :\u003d range perKey {\n\t\tsort.Strings(v)\n\t\tout \u003d append(out, \u0026apipb.StringListPair{\n\t\t\tKey:   k,\n\t\t\tValue: v,\n\t\t})\n\t}\n\tsort.Slice(out, func(i, j int) bool {\n\t\treturn out[i].Key \u003c out[j].Key\n\t})\n\treturn out\n}\n\n```\n\nUsing following \"typical\" bot dimensions set:\n\n```\n\tflat :\u003d []string{\n\t\t\"bot_config:bot_config.py\",\n\t\t\"cipd_platform:linux-amd64\",\n\t\t\"cores:8\",\n\t\t\"cpu:x86\",\n\t\t\"cpu:x86-64\",\n\t\t\"cpu:x86-64-Broadwell_GCE\",\n\t\t\"cpu:x86-64-avx2\",\n\t\t\"gce:1\",\n\t\t\"gcp:google.com:chromecompute\",\n\t\t\"gpu:none\",\n\t\t\"id:dev-chrome-bionic-medium-0-qwkn\",\n\t\t\"image:chrome-bionic-23082900-e1bff6df85a\",\n\t\t\"inside_docker:0\",\n\t\t\"kernel:5.4.0-150-generic\",\n\t\t\"kvm:1\",\n\t\t\"locale:en_US.UTF-8\",\n\t\t\"machine_type:e2-standard-8\",\n\t\t\"os:Linux\",\n\t\t\"os:Ubuntu\",\n\t\t\"os:Ubuntu-18\",\n\t\t\"os:Ubuntu-18.04\",\n\t\t\"os:Ubuntu-18.04.6\",\n\t\t\"pool:chromium.tests\",\n\t\t\"python:3\",\n\t\t\"python:3.8\",\n\t\t\"python:3.8.10+chromium.23\",\n\t\t\"server_version:7513-69cecc7\",\n\t\t\"ssd:0\",\n\t\t\"zone:us\",\n\t\t\"zone:us-central\",\n\t\t\"zone:us-central1\",\n\t\t\"zone:us-central1-c\",\n\t}\n```\n\nMy implementation is ~2.4x faster.\n\nThe implementation that uses sort can probably be more optimized, but it will look more complex that mine implementation.",
+      "parentUuid": "8e391085_80b9c502",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 35
+      },
+      "revId": "dc019966078ebf2b525fae009161d0d098f7e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "454b0152_25529f24",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be639ca8_3aeed532",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-22T22:11:52Z",
+      "side": 1,
+      "message": "Yeah, sneakily mutating things in functions that look like read-only getters (ToProto) is bad code smell. Considering this is a fallback path, this copy is not a big deal.",
+      "parentUuid": "454b0152_25529f24",
+      "range": {
+        "startLine": 178,
+        "startChar": 15,
+        "endLine": 178,
+        "endChar": 60
+      },
+      "revId": "dc019966078ebf2b525fae009161d0d098f7e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ce3b97f_084138ea",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-01-22T20:30:39Z",
       "side": 1,
       "message": "Should we be using `slice.Sort` here instead?",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 25
+      },
+      "revId": "dc019966078ebf2b525fae009161d0d098f7e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93da8af1_818b7f0d",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-22T22:11:52Z",
+      "side": 1,
+      "message": "I dunno, most Go code in existence uses sort.Strings to sort strings (because it significantly predates slice.Sort). I see no reason to use slice.Sort here.",
+      "parentUuid": "2ce3b97f_084138ea",
       "range": {
         "startLine": 179,
         "startChar": 1,
