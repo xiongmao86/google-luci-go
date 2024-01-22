@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966281ad_c74d98dd",
+        "filename": "milo/proto/config/settings.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "`LuciTreeStatus`\n\nAlso, usually I will release the config change first before depend on it.\nOtherwise, any page accessing this property will be broken until the config is updated, synced by the milo cron job, then fetched by the clients.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacada02_3f7c32ae",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "nit: sort this?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 65
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2922a9_b1e3e878",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "I think\n```\nexport function TreeStatusRow(...) {\n  ...\n}\n```\nis the new standard we follow.\ncc: mdraz@google.com",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c343987_2a15538f",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "maybe add a comment to explain why the link is only shown when the user is an internal user.",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdf8e46_c2302cb0",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "maybe just turn this into 3 maps\n```\nconst STATE_LABEL_MAP \u003d ...\nconst STATE_ICON_MAP \u003d ...\nconst STATE_COLOR_MAP \u003d ...\n```\nThen you can just use those maps instead of declaring a separate component.\nAnd those maps can be exported should other components need them.",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e986b9_c3d5b68d",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_table.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "I believe the convention is to always have a describe wrapping the tests.\nI don\u0027t remember the exact reason for this however.\ncc: mdraz@google.com",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec306aa_063bd50f",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_table.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "nit: maybe move this to the top? It\u0027s a bit weird to see this at the bottom.",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c6d482_5746354c",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "`statuses`?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392b7585_0647cad1",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "should this be `!status.length`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20634e7b_560e8959",
+        "filename": "milo/ui/src/tree_status/components/tree_status_updater/tree_status_updater.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "You can get it type checked.\n```\nconst client \u003d new TreeStatusClientImpl(\n  new PrpcClient({\n   host: SETTINGS.treeStatus.host,\n   getAuthToken,\n  }),\n);\nreturn client.CreateStatus(request);\n```\nAlso feel free to leave it as is. There will be some changes on how we call the clients. I can make some adjustment afterwards.\n\nAlso `request` is not the canonical JSON representation.\nIn the previous version, you need to call `CreateStatusRequest.toJSON(request)` to convert it to the canonical JSON. We don\u0027t need this when `TreeStatusClientImpl` is used. But be aware in the future that the message objects are not in the canonical form.",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917e87fa_83127a2b",
+        "filename": "milo/ui/src/tree_status/pages/list_page/list_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T02:45:16Z",
+      "side": 1,
+      "message": "nit: `\u003d\u003d\u003d`",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 35
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
