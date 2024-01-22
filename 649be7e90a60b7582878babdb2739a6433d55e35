@@ -16,6 +16,24 @@
       "message": "This means nothing will be uploaded if any of the packages fail to build? That\u0027s a different behavior than the old recipe, and I\u0027m not sure it is what we want.",
       "revId": "649be7e90a60b7582878babdb2739a6433d55e35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f661d0a4_cc7a3f1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-22T00:00:50Z",
+      "side": 1,
+      "message": "The bahaviour of `BuildAll` should be same. We added 2 new function to seperate `BuildAll`. Updated the commit message to make it clear.",
+      "parentUuid": "19e617f1_401fa3f4",
+      "revId": "649be7e90a60b7582878babdb2739a6433d55e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
