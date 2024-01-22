@@ -16,6 +16,24 @@
       "message": "As long as you\u0027re updating this -- update the platform tags up in this section?",
       "revId": "ad3a6c8c9a60b0ea3b880db66e2ae2de3ef8fc73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50287b12_a2e2b366",
+        "filename": "vpython/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-22T22:53:01Z",
+      "side": 1,
+      "message": "hmm...Maybe this section is irrelevant now? All of our tags on win/mac/linux are cp311 anyway. Removed or if you have other idea what information we should fill in here.",
+      "parentUuid": "cfb3a787_06f08ca6",
+      "revId": "ad3a6c8c9a60b0ea3b880db66e2ae2de3ef8fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

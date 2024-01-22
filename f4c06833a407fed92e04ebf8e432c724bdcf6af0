@@ -16,6 +16,24 @@
       "message": "Why are you removing OWNERS? I\u0027d suggest instead to keep it, but remove orodley@ and add yourself.",
       "revId": "f4c06833a407fed92e04ebf8e432c724bdcf6af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1ddf46_8239f96a",
+        "filename": "vpython/OWNERS",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-22T22:53:01Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d10dd185_f9f4ef34",
+      "revId": "f4c06833a407fed92e04ebf8e432c724bdcf6af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
