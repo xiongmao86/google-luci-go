@@ -1,3 +1,12 @@
+// ****WARNING****
+// Before modifying this file, ensure that the package/version you are
+// adding/updating is in sync (or will be via a CL) with the following downstream
+// repos:
+//     - https://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/
+//     - https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/
+// This is not an list of all downstream repos, it is merely the ones
+// the LUCI team is aware of and can make updates to.
+
 module go.chromium.org/luci
 
 go 1.21
