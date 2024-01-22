@@ -12,6 +12,4 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export * from './use_prpc_query';
-export * from './use_prpc_queries';
-export * from './use_infinite_prpc_query';
+export * from './use_prpc_service_client';
