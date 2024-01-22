@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e9b8c7_5fe2898e",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:39:54Z",
+      "side": 1,
+      "message": "hmm. It appears that the import plugin do not care about the order of the imported symbols.",
+      "parentUuid": "c892b6bf_2bbf1628",
+      "revId": "139aa367677f7d55a2c537d0212fdedaadda8730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d4a75f2_49aa2952",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5520b23c_65263788",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_table/builder_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:39:54Z",
+      "side": 1,
+      "message": "Absolutely. I already have a WIP CL for this.",
+      "parentUuid": "5d4a75f2_49aa2952",
+      "revId": "139aa367677f7d55a2c537d0212fdedaadda8730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cd944a1_8a6818e7",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-01-22T03:56:08Z",
       "side": 1,
       "message": "what is number of builds used for? I see it being passed around but not really used anywhere",
+      "revId": "139aa367677f7d55a2c537d0212fdedaadda8730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d642a1_6e1277ef",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_table/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-22T04:39:54Z",
+      "side": 1,
+      "message": "It\u0027s used in the next CL.\nWe need to render a list of recent builds. And the number of builds we render can be configured via this.",
+      "parentUuid": "7cd944a1_8a6818e7",
       "revId": "139aa367677f7d55a2c537d0212fdedaadda8730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
