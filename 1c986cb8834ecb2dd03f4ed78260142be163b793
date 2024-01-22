@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d1f254_da8e68f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-22T16:51:49Z",
+      "side": 1,
+      "message": "Based on the latest go.mod fiasco, I think this is appropriate. If ok, I will add similar comments to the go.mod files of the other two repos listed. \n\nAlso please comment with repos I missed.",
+      "revId": "1c986cb8834ecb2dd03f4ed78260142be163b793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
