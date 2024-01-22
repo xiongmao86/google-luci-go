@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4829140_a1572571",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-22T21:59:29Z",
+      "side": 1,
+      "message": "`logging.Debugf(ctx, \"RunTaskResponse from skia: %v\", taskResp)`?\n\nthat way you don\u0027t need to import `gProto \"github.com/golang/protobuf/proto\"`",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 90
+      },
+      "revId": "1049418dc4583efb792756cd34ffcf6de58ade30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
