@@ -52,6 +52,24 @@
       "parentUuid": "f661d0a4_cc7a3f1e",
       "revId": "649be7e90a60b7582878babdb2739a6433d55e35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b89230_a7eaf4fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-22T00:12:31Z",
+      "side": 1,
+      "message": "We need to generate the packgage first to get the derivation id. Then use the ID to determine whether this package has been built. Seperating the step allowing us filter those packages.\n\nAlso sorry I misread the message. Yes in current implementation if one package fail to build it will stop and return. While built packages will still be uploaded, the behaviour is different from the old recipe. This will be fixed in future CL.",
+      "parentUuid": "f661d0a4_cc7a3f1e",
+      "revId": "649be7e90a60b7582878babdb2739a6433d55e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
