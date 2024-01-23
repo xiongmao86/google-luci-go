@@ -16,6 +16,191 @@
       "message": "PTAL",
       "revId": "bc68c17b1154150abeb1df53c84045608402f0bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ca1650_f4f9bb9b",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-23T02:53:31Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cv/internal/retention` to fix this.\n\nPlease fix.",
+      "parentUuid": "fd5dfcfe_2c3fb123",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "bc68c17b1154150abeb1df53c84045608402f0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641fcde6_d72ef70a",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-23T02:53:31Z",
+      "side": 1,
+      "message": "I think it\u0027d enough to just say \"~\u003d 1.5years\"?\n```suggestion\nvar retentionPeriod \u003d 540 * 24 * time.Hour // ~\u003d 1.5 years\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 43,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "bc68c17b1154150abeb1df53c84045608402f0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af39c59_9c3962b6",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-23T02:53:31Z",
+      "side": 1,
+      "message": "(or `the run`)\n\n```suggestion\n// wipeoutRun wipes out the given run if it is no longer in retention period.\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 41,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "bc68c17b1154150abeb1df53c84045608402f0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70cf011_22330285",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-23T02:53:31Z",
+      "side": 1,
+      "message": "```suggestion\n// No-op if it doesn\u0027t exist or is still in the retention period.\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "bc68c17b1154150abeb1df53c84045608402f0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2a6af4_1a77fc93",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-23T02:53:31Z",
+      "side": 1,
+      "message": "Just to kill the lint warning\n\n```suggestion\n\tswitch err :\u003d errors.Unwrap(datastore.Get(ctx, r)); {\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "bc68c17b1154150abeb1df53c84045608402f0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba97eef_511f1101",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-23T02:53:31Z",
+      "side": 1,
+      "message": "nit; the function description states that this is noop if the Run is still within the retention period. Thus, this is an intended feature, and may not have to be called \"double check\".\n\n```suggestion\n\t\t// skip if it is still in the retention period.\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 48
+      },
+      "revId": "bc68c17b1154150abeb1df53c84045608402f0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b9778cb_61df60cb",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-23T02:53:31Z",
+      "side": 1,
+      "message": "Unlike errors, which could have a stack of annotations, I found that it\u0027s helpful to add a prefix to indicate where the logs were written.\n\ne.g.,\n```\nlogging.Warningf(ctx, \"WipeoutRun: ...\")\n```\n\nAlso, retentionPerioid is not a timestamp. Therefore, other than \"created before %s\", I\u0027d write the message differently.\ne.g.,\n\n```suggestion\n\t\tlogging.Warningf(ctx, \"WipeoutRun: too young to wipe out: %s \u003c %s\",\n\t\t\tnow - r.CreateTime, retentionPeriod)\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 101
+      },
+      "revId": "bc68c17b1154150abeb1df53c84045608402f0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91762bd7_76959128",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-23T02:53:31Z",
+      "side": 1,
+      "message": "CV creates runs \u003c 7k each day, which is small enough to delete one by one. However, I\u0027m afraid that it may take too long to remove all the existing entries. what do you think? Can you consider rewriting this as a batch operation?\ne.g., delete 20 by 20 with 2 concurrent transactions.",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "bc68c17b1154150abeb1df53c84045608402f0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
