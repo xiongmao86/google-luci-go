@@ -88,6 +88,24 @@
       "parentUuid": "afdd5e73_b74cdf12",
       "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bba252e_f37960c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-01-23T20:06:46Z",
+      "side": 1,
+      "message": "Filtering works this model (currently; subject to change):\n\nGet Samples from current milestone in N days\nIf not enough samples --\u003e Look back 1 milestone\n\nThis is how we handle branch cuts",
+      "parentUuid": "253ac780_b6d84a4f",
+      "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
