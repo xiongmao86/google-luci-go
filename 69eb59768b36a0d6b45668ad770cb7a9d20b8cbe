@@ -63,6 +63,30 @@
       },
       "revId": "69eb59768b36a0d6b45668ad770cb7a9d20b8cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69a80b7_7de0dbbe",
+        "filename": "provenance/slsa/buildType/v1/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2024-01-23T22:14:29Z",
+      "side": 1,
+      "message": "Chatted offline, we need the source repo type for verification.",
+      "parentUuid": "30c44f31_d1b1d4e6",
+      "range": {
+        "startLine": 46,
+        "startChar": 142,
+        "endLine": 46,
+        "endChar": 147
+      },
+      "revId": "69eb59768b36a0d6b45668ad770cb7a9d20b8cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
