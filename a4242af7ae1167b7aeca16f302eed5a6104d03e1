@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e227413_b929e443",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc6168ac_070c0435",
+      "range": {
+        "startLine": 150,
+        "startChar": 41,
+        "endLine": 150,
+        "endChar": 43
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d46316_f122d88c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-23T03:20:56Z",
       "side": 1,
       "message": "does this mean we only get one day worth of segments on Monday?",
+      "range": {
+        "startLine": 151,
+        "startChar": 36,
+        "endLine": 151,
+        "endChar": 86
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab27a09_0d1e5bd7",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Yes, we only get regressions start from Sunday that week. \nAfter I add pagination to this RPC, we will be able to query for more regressions in the past. This pagination is not implemented immediately, because it will be easier to do once we switch to the full-cached backend (cache the group results).",
+      "parentUuid": "87d46316_f122d88c",
       "range": {
         "startLine": 151,
         "startChar": 36,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d4a51d_904a8c1a",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d2ff5b9_7b0956b5",
+      "range": {
+        "startLine": 22,
+        "startChar": 78,
+        "endLine": 22,
+        "endChar": 80
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84e16b3_0b0c5312",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-23T03:20:56Z",
       "side": 1,
       "message": "nit: represents",
+      "range": {
+        "startLine": 32,
+        "startChar": 55,
+        "endLine": 32,
+        "endChar": 64
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1728f7ee_59b6b6c6",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c84e16b3_0b0c5312",
       "range": {
         "startLine": 32,
         "startChar": 55,
@@ -116,6 +212,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc848115_9036edf5",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a312485_79292fd9",
+      "range": {
+        "startLine": 58,
+        "startChar": 43,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86237547_2758d8f1",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a312485_79292fd9",
+      "range": {
+        "startLine": 58,
+        "startChar": 43,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b306f02d_c4e5768c",
@@ -129,6 +273,30 @@
       "writtenOn": "2024-01-23T03:20:56Z",
       "side": 1,
       "message": "It does not make sense to compare commit positions from different branches.\nwe should group by ref first before grouping by regression ranges.",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4f0703_94fd5378",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Update the grouping condition to check refHash in line 126",
+      "parentUuid": "b306f02d_c4e5768c",
       "range": {
         "startLine": 71,
         "startChar": 5,
@@ -162,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "061cfb7a_c0f2279b",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "911c364a_39c73e90",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "927c8460_118004bd",
@@ -175,6 +367,30 @@
       "writtenOn": "2024-01-23T03:20:56Z",
       "side": 1,
       "message": "note that the canonical changepoint here is different from the canonical changepoint returned from the RPC.\nThe later is the merely the first changepoint after the changepoints is the same group is filtered and sorted.\nMaybe we need a different term.\nOr at least make it clear in the comment",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 49
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "477e871b_5be47c57",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "I agree, I renamed this to `base changepoint`.",
+      "parentUuid": "927c8460_118004bd",
       "range": {
         "startLine": 94,
         "startChar": 28,
@@ -208,6 +424,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1bac681_cb35f986",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "4682ce9f_996a49d3",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 41
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ad0e013_5b7937f1",
@@ -221,6 +461,30 @@
       "writtenOn": "2024-01-23T03:20:56Z",
       "side": 1,
       "message": "This is used in a number of places. Maybe extract it to a function `regressionRangeWidth`?",
+      "range": {
+        "startLine": 125,
+        "startChar": 50,
+        "endLine": 125,
+        "endChar": 102
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63bec379_c2f427e1",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad0e013_5b7937f1",
       "range": {
         "startLine": 125,
         "startChar": 50,
@@ -256,6 +520,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f751b13_ffedc0af",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "IMO, this describe the service. This description applies to both QueryChangepointGroupSummaries and QueryChangepoints (the RPC I will add later)",
+      "parentUuid": "7774f730_bb2e811f",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 116
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13c1bc59_167df3ea",
         "filename": "analysis/proto/v1/changepoints.proto",
         "patchSetId": 14
@@ -279,6 +567,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "994bcfd4_a2b2bf3d",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "I think `A filter to be applied to each changepoint in the groups` already implies that this filter acts on the grouping results.",
+      "parentUuid": "13c1bc59_167df3ea",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "494c71ec_90ac670b",
         "filename": "analysis/rpc/changepoints.go",
         "patchSetId": 14
@@ -290,6 +602,30 @@
       "writtenOn": "2024-01-23T03:20:56Z",
       "side": 1,
       "message": "typo? it\u0027s `\u003c` here but `\u003e` in `CompareTestVariantBranchChangepoint`?\n\nAlso if we sort the groups before converting them to `ChangepointGroupSummary` then we can reuse `CompareTestVariantBranchChangepoint` in the compare function, and ensure that the two implementations are the same.\nThat said, the sorting order of the final result will be less obvious. Your call.",
+      "range": {
+        "startLine": 84,
+        "startChar": 34,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddbf4b67_630808f1",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "\u003e Sorting order of the final result will be less obvious\n\nThis is exactly what I was thinking when putting the sort here. I think making the sort order obvious is more important than saving a couple line of code. \n\nAbout the sorting order, order by nominal start position here as in `CompareTestVariantBranchChangepoint` is purely to make the sort deterministic when we see two same test variant branch. Whether use `\u003e` or `\u003c` doesn\u0027t matter too much. I use `\u003e` here to put the one with larger nominal start position at the front.",
+      "parentUuid": "494c71ec_90ac670b",
       "range": {
         "startLine": 84,
         "startChar": 34,

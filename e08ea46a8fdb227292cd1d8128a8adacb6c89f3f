@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c947bf1_0152c73f",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "There is already package doc in the `analyze_changepoints.go` file.",
+      "parentUuid": "49052bc6_89714e86",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cb00d64_bff1360a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-23T03:20:56Z",
       "side": 1,
       "message": "nit: ID",
+      "range": {
+        "startLine": 51,
+        "startChar": 54,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d105e152_53b947be",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cb00d64_bff1360a",
       "range": {
         "startLine": 51,
         "startChar": 54,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb71083f_d4ab124c",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9f1837_280f5c66",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eeb5c7b_f8cb5ca2",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-23T03:20:56Z",
       "side": 1,
       "message": "nit: make this a tab (instead of two spaces).",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe269dd7_c45b105d",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eeb5c7b_f8cb5ca2",
       "range": {
         "startLine": 84,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f10fd46_a17d2399",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35552cf4_260a0729",
+      "range": {
+        "startLine": 85,
+        "startChar": 20,
+        "endLine": 85,
+        "endChar": 22
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b40ef2_144a828c",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-01-23T03:20:56Z",
       "side": 1,
       "message": "nit: space after",
+      "range": {
+        "startLine": 94,
+        "startChar": 23,
+        "endLine": 94,
+        "endChar": 25
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dddf5d7f_12201c66",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T06:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b40ef2_144a828c",
       "range": {
         "startLine": 94,
         "startChar": 23,
