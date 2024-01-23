@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e672fbee_1dc47f69",
+        "filename": "luci_notify/api/config/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-23T01:01:12Z",
+      "side": 1,
+      "message": "Nits: Is it the new tree status app? Perhaps put an example here?",
+      "revId": "7172eed13dc68ff8f973c5b5d2f5fa508fd90585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24ac1f1_7cfee339",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-23T01:01:12Z",
+      "side": 1,
+      "message": "Nits: add a TODO to remove the HTTP endpoint?",
+      "revId": "7172eed13dc68ff8f973c5b5d2f5fa508fd90585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fc9e48_bae5dfed",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-23T01:01:12Z",
+      "side": 1,
+      "message": "Do we care about other statuses (e.g. maintainance, throttle)?",
+      "revId": "7172eed13dc68ff8f973c5b5d2f5fa508fd90585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
