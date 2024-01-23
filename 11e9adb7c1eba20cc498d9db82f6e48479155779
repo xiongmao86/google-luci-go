@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c59d3ab_1bd49991",
+        "filename": "common/testing/assert/results/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T20:32:37Z",
+      "side": 1,
+      "message": "I didn\u0027t understand this, it seems there\u0027s a typo there somewhere maybe.\n\nAlso this paragraph should probably come in the end, after Values are introduced.",
+      "range": {
+        "startLine": 79,
+        "startChar": 45,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "11e9adb7c1eba20cc498d9db82f6e48479155779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
