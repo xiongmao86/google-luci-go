@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131c4795_31864644",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_table/recent_builds.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-23T06:31:08Z",
+      "side": 1,
+      "message": "nit: move this progress to inside the container.",
+      "revId": "f7c0c8a5095736f87333f052d899c9eb3680f3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
