@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d3108f_90eae974",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T22:35:43Z",
+      "side": 1,
+      "message": "Acknowledged. This should be good enough for now.",
+      "parentUuid": "dab27a09_0d1e5bd7",
+      "range": {
+        "startLine": 151,
+        "startChar": 36,
+        "endLine": 151,
+        "endChar": 86
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d2ff5b9_7b0956b5",
@@ -542,6 +566,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d851ee06_27f2eaa1",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T22:35:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5f751b13_ffedc0af",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 116
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13c1bc59_167df3ea",
@@ -589,6 +637,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6606c34_c20d6c80",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T22:35:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "994bcfd4_a2b2bf3d",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "494c71ec_90ac670b",
@@ -626,6 +698,30 @@
       "side": 1,
       "message": "\u003e Sorting order of the final result will be less obvious\n\nThis is exactly what I was thinking when putting the sort here. I think making the sort order obvious is more important than saving a couple line of code. \n\nAbout the sorting order, order by nominal start position here as in `CompareTestVariantBranchChangepoint` is purely to make the sort deterministic when we see two same test variant branch. Whether use `\u003e` or `\u003c` doesn\u0027t matter too much. I use `\u003e` here to put the one with larger nominal start position at the front.",
       "parentUuid": "494c71ec_90ac670b",
+      "range": {
+        "startLine": 84,
+        "startChar": 34,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3998248c_648ddd65",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T22:35:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ddbf4b67_630808f1",
       "range": {
         "startLine": 84,
         "startChar": 34,

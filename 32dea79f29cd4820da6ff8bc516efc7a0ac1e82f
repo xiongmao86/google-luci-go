@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bdf67be_cb5b9cfd",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T22:35:43Z",
+      "side": 1,
+      "message": "given that all regressions in the same group need to have the same ref, this can just be `seenTestVariant` instead.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "revId": "32dea79f29cd4820da6ff8bc516efc7a0ac1e82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21ecc8e_7e8d1d40",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T22:35:43Z",
+      "side": 1,
+      "message": "this check can be lifted to L125.\nThere\u0027s no need to calculate the overlap if the refs don\u0027t match.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 36
+      },
+      "revId": "32dea79f29cd4820da6ff8bc516efc7a0ac1e82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc6648e_60e84ec5",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T22:35:43Z",
+      "side": 1,
+      "message": "likewise, can this take two `ChangepointRow` instead of 4 integers?",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 26
+      },
+      "revId": "32dea79f29cd4820da6ff8bc516efc7a0ac1e82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a391ea_5180851e",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T22:35:43Z",
+      "side": 1,
+      "message": "can this function take a `ChangepointRow` instead?\nThis should make calling the function much shorter and less prone to typos.",
+      "range": {
+        "startLine": 145,
+        "startChar": 5,
+        "endLine": 145,
+        "endChar": 25
+      },
+      "revId": "32dea79f29cd4820da6ff8bc516efc7a0ac1e82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
