@@ -16,6 +16,24 @@
       "message": "nit: move this progress to inside the container.",
       "revId": "f7c0c8a5095736f87333f052d899c9eb3680f3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0626f4_45a97dfb",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_table/recent_builds.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T22:40:32Z",
+      "side": 1,
+      "message": "The container is a grid for the builds though.\nI don\u0027t think we should put the progress there.",
+      "parentUuid": "131c4795_31864644",
+      "revId": "f7c0c8a5095736f87333f052d899c9eb3680f3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
