@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118b6c63_51e6c3e1",
+        "filename": "common/testing/assert/results/result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T20:48:00Z",
+      "side": 1,
+      "message": "I have a feeling we will benefit long term if we use some more structures representation for a diff right away. I\u0027m thinking about optional color-coded diff output in terminal. It may be harder to add it later after we write all comparisons.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "4977d9791fb2a82cc9922a99d213a3a905311ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17f0bd6_5da30427",
+        "filename": "common/testing/assert/results/result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T20:48:00Z",
+      "side": 1,
+      "message": "I wonder if https://pkg.go.dev/reflect@master#TypeFor will be helpful here. It will be released very soon.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "4977d9791fb2a82cc9922a99d213a3a905311ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aeac0e6_c1f4c2a5",
+        "filename": "common/testing/assert/results/result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T20:48:00Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix common/testing/assert/results` to fix this.\n\nPlease fix (just need a new line between third party imports and LUCI ones)",
+      "parentUuid": "cdbbd25f_cb903d7c",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "4977d9791fb2a82cc9922a99d213a3a905311ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a14b41_040b9238",
+        "filename": "common/testing/assert/results/result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T20:48:00Z",
+      "side": 1,
+      "message": "nit: I think it will be slightly prettier with spaces after commas, just like gofmt formats lists `comparison[int, int, int]`",
+      "range": {
+        "startLine": 64,
+        "startChar": 41,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "4977d9791fb2a82cc9922a99d213a3a905311ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
