@@ -29,7 +29,7 @@ import (
 )
 
 // multiCursorVersion stores the proto version for mc.Cursors
-const multiCursorVersion = 0
+const multiCursorVersion = 1
 
 const multiCursorMagic = 0xA455
 
