@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1bbc26_9a2150be",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T04:21:23Z",
+      "side": 1,
+      "message": "function names are slightly weird, because there are already existing cmpX functions in this package, except they do slightly different things and can\u0027t be reused, e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/gae/service/datastore/index.go#214 So I had to come up with alternative names...",
+      "range": {
+        "startLine": 849,
+        "startChar": 5,
+        "endLine": 849,
+        "endChar": 15
+      },
+      "revId": "f99b2bc05189701f6a8fb7b0a4160ea0c9bdb064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbec374_148db217",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T04:21:23Z",
+      "side": 1,
+      "message": "not sure why it matters, this is what the original code did and there\u0027s even a test for this specific behavior",
+      "range": {
+        "startLine": 866,
+        "startChar": 0,
+        "endLine": 867,
+        "endChar": 22
+      },
+      "revId": "f99b2bc05189701f6a8fb7b0a4160ea0c9bdb064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01bf010_29524470",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T04:21:23Z",
+      "side": 1,
+      "message": "Also not sure why it matters, but Robbie asked for this order in the original CL that added this function.",
+      "range": {
+        "startLine": 1020,
+        "startChar": 4,
+        "endLine": 1021,
+        "endChar": 32
+      },
+      "revId": "f99b2bc05189701f6a8fb7b0a4160ea0c9bdb064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
