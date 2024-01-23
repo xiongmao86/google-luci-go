@@ -49,6 +49,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d69bfb23_04fbb2db",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-23T18:13:26Z",
+      "side": 1,
+      "message": "This is just an arbitrary order criteria that I came up with. It doesn\u0027t really matter. It just needs to be deterministic so that the order is always maintained",
+      "parentUuid": "fbbec374_148db217",
+      "range": {
+        "startLine": 866,
+        "startChar": 0,
+        "endLine": 867,
+        "endChar": 22
+      },
+      "revId": "f99b2bc05189701f6a8fb7b0a4160ea0c9bdb064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e01bf010_29524470",
         "filename": "gae/service/datastore/query.go",
         "patchSetId": 2
