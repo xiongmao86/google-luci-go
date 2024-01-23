@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7efe6fb_0d7decc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T00:13:45Z",
+      "side": 1,
+      "message": "This implementation is ~8x faster than the Python one (when running on the real appengine, listing 1000 events) 😄\n\nhttps://default-go-dot-chromium-swarm-dev.appspot.com/rpcexplorer/services/swarming.v2.Bots/ListBotEvents?request\u003d%7B%22botId%22%3A%22build119-m9%22%2C%22limit%22%3A1000%7D\n\nvs\n\nhttps://chromium-swarm-dev.appspot.com/rpcexplorer/services/swarming.v2.Bots/ListBotEvents?request\u003d%7B%22botId%22%3A%22build119-m9%22%2C%22limit%22%3A1000%7D",
+      "revId": "09ed0cfdc6c484a71be28f038c2d7563af1e33de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
