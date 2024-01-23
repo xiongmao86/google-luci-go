@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eac6cd9_28e9fed5",
+        "filename": "milo/ui/src/common/tools/utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-23T06:33:02Z",
+      "side": 1,
+      "message": "are we allowed to put the full component structure here?",
+      "revId": "fc6e1496fe178b90d5135c2353b8cc7ce2f521a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
