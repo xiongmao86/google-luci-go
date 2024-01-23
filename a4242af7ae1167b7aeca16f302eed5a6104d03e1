@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6168ac_070c0435",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 150,
+        "startChar": 41,
+        "endLine": 150,
+        "endChar": 43
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d46316_f122d88c",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "does this mean we only get one day worth of segments on Monday?",
+      "range": {
+        "startLine": 151,
+        "startChar": 36,
+        "endLine": 151,
+        "endChar": 86
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2ff5b9_7b0956b5",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: ID",
+      "range": {
+        "startLine": 22,
+        "startChar": 78,
+        "endLine": 22,
+        "endChar": 80
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84e16b3_0b0c5312",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: represents",
+      "range": {
+        "startLine": 32,
+        "startChar": 55,
+        "endLine": 32,
+        "endChar": 64
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a312485_79292fd9",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: is greater than",
+      "range": {
+        "startLine": 58,
+        "startChar": 43,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b306f02d_c4e5768c",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "It does not make sense to compare commit positions from different branches.\nwe should group by ref first before grouping by regression ranges.",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911c364a_39c73e90",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: might be easier to read if you move this to top level. They seems quite generic too.",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927c8460_118004bd",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "note that the canonical changepoint here is different from the canonical changepoint returned from the RPC.\nThe later is the merely the first changepoint after the changepoints is the same group is filtered and sorted.\nMaybe we need a different term.\nOr at least make it clear in the comment",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 49
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4682ce9f_996a49d3",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "is it to avoid multiple changepoints from the same test variant branch being grouped into the same group?\nAdd a line to explain this.\n\nAnd maybe renamed the variable to something like `seenBranch`.\nto me, `seen` suggested that its checking whether there were duplicated rows.",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 41
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad0e013_5b7937f1",
+        "filename": "analysis/internal/changepoints/grouping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "This is used in a number of places. Maybe extract it to a function `regressionRangeWidth`?",
+      "range": {
+        "startLine": 125,
+        "startChar": 50,
+        "endLine": 125,
+        "endChar": 102
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7774f730_bb2e811f",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: this seems to describe the rpc rather than the service itself? Might be better to move it to the RPC documentation? not a big deal either way though.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 116
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c1bc59_167df3ea",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "probably worth mentioning that the predicate is applied after grouping",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494c71ec_90ac670b",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "typo? it\u0027s `\u003c` here but `\u003e` in `CompareTestVariantBranchChangepoint`?\n\nAlso if we sort the groups before converting them to `ChangepointGroupSummary` then we can reuse `CompareTestVariantBranchChangepoint` in the compare function, and ensure that the two implementations are the same.\nThat said, the sorting order of the final result will be less obvious. Your call.",
+      "range": {
+        "startLine": 84,
+        "startChar": 34,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "a4242af7ae1167b7aeca16f302eed5a6104d03e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

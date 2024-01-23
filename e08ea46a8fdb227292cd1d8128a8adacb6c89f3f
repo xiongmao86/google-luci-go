@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49052bc6_89714e86",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: does your IDE not complain that there\u0027s no doc? maybe add a `doc.go` with a short description.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb00d64_bff1360a",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: ID",
+      "range": {
+        "startLine": 51,
+        "startChar": 54,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9f1837_280f5c66",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "tiny nit: sort this.\nBefore -\u003e After -\u003e Current",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eeb5c7b_f8cb5ca2",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: make this a tab (instead of two spaces).",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35552cf4_260a0729",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: space after",
+      "range": {
+        "startLine": 85,
+        "startChar": 20,
+        "endLine": 85,
+        "endChar": 22
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b40ef2_144a828c",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T03:20:56Z",
+      "side": 1,
+      "message": "nit: space after",
+      "range": {
+        "startLine": 94,
+        "startChar": 23,
+        "endLine": 94,
+        "endChar": 25
+      },
+      "revId": "e08ea46a8fdb227292cd1d8128a8adacb6c89f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
