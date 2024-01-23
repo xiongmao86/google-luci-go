@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093ef78e_1e2d757e",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_table/builder_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-23T06:14:28Z",
+      "side": 1,
+      "message": "`data-index` is not correct if there are group headers.\nIn this case `data-index` is the same as `data-item-index` since there\u0027s no group headers. But it\u0027s better to use the correct one.",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "ef1e500a927a8fe0043a06778485e8f1b8ce1bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
