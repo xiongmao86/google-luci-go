@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9c571a_99e30817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "ilure",
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39753ad6_5003bc83",
@@ -87,6 +104,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28c8108_13895351",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30f02e4c_ccdb75c0",
+      "range": {
+        "startLine": 110,
+        "startChar": 85,
+        "endLine": 110,
+        "endChar": 106
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "395bd911_e8694547",
@@ -100,6 +141,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "latest_unexpected_verdict_rate",
+      "range": {
+        "startLine": 111,
+        "startChar": 107,
+        "endLine": 111,
+        "endChar": 135
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e18df75_bca32cd4",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "395bd911_e8694547",
       "range": {
         "startLine": 111,
         "startChar": 107,
@@ -156,6 +221,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae92edad_1e345f28",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f9fa98a_501798f6",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 45
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1add1113_1b08c7c3",
@@ -169,6 +258,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "Can we extract this view definition into a WITH clause for readability?",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 141,
+        "endChar": 24
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd461f2_e836653f",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1add1113_1b08c7c3",
       "range": {
         "startLine": 138,
         "startChar": 13,
@@ -202,6 +315,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d7a591_2be3b686",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3798015b_f448439a",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57455280_ba3ee59d",
@@ -215,6 +352,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "Can we do a find-replace here from `failure rate` to `unexpected verdict rate`?\n\nThis will make it consistent with go/resultdb-concepts / go/luci-analysis-concepts, which is the vocabulary our customers will be expecting us to use when they read these RPC definitions.",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43abc14b_4eb160e6",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done. 100%. Failure rate always sound a bit vague to me. unexpected verdict rate is much clear.",
+      "parentUuid": "57455280_ba3ee59d",
       "range": {
         "startLine": 55,
         "startChar": 26,
@@ -248,6 +409,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7ac2c0_74b474f1",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6755e1b_30303c0d",
+      "range": {
+        "startLine": 57,
+        "startChar": 101,
+        "endLine": 57,
+        "endChar": 129
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18b26f0a_2a0d7889",
@@ -261,6 +446,30 @@
       "writtenOn": "2024-01-22T22:58:10Z",
       "side": 1,
       "message": "nit: space after this.",
+      "range": {
+        "startLine": 69,
+        "startChar": 114,
+        "endLine": 69,
+        "endChar": 115
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a32314_5d527df7",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b26f0a_2a0d7889",
       "range": {
         "startLine": 69,
         "startChar": 114,
@@ -294,6 +503,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47654877_9c3f2a42",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44174bf8_e7bd46c2",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 116
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad486a89_fe0b8b80",
@@ -307,6 +540,30 @@
       "writtenOn": "2024-01-22T22:58:10Z",
       "side": 1,
       "message": "might be cleaner to use the math bound notation. e.g. `[0%, 20%)`",
+      "range": {
+        "startLine": 105,
+        "startChar": 91,
+        "endLine": 105,
+        "endChar": 133
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b97499_ba5ab5f7",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "I think the current literature representation should be fine.",
+      "parentUuid": "ad486a89_fe0b8b80",
       "range": {
         "startLine": 105,
         "startChar": 91,
@@ -334,6 +591,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3460aa6_7e10d894",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e17501_0cb9fbb1",
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c23b3c9f_836500fd",
@@ -347,6 +622,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "tiny nit: This allows all Googlers to access the API even if luciAnalysisAccessGroup is a smaller list.\n\nI\u0027d suggest keeping the same prelude but adding a new access control check in the RPC with a TODO.",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2d2251_7cfa4aad",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c23b3c9f_836500fd",
       "range": {
         "startLine": 51,
         "startChar": 12,
@@ -380,6 +679,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3cdd93f_f554fe04",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f9441d6_3c4ef9a2",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f6890a0_eb4d2683",
@@ -393,6 +716,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "can we extract this into a method, toChangepointGroupSummary()?",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 3
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111bac0d_a766a0cc",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f6890a0_eb4d2683",
       "range": {
         "startLine": 81,
         "startChar": 13,
@@ -497,6 +844,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f38221_247b7018",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f58a889b_19b6cc4a",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 95
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c51d40e7_dfb5125e",
@@ -510,6 +881,24 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "This smells like business logic to me, can we move this grouping method and the helpers it calls to the changepoints package?",
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46e13fa_efd04c3a",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c51d40e7_dfb5125e",
       "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -537,6 +926,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b49ba48_0983a63d",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1971a7e_9e93974a",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 83
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bca25452_1a529823",
@@ -550,6 +963,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "As above, can we copy the slice before sorting to remove this side-effect?",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 83
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e996bcf_c5af8dcc",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bca25452_1a529823",
       "range": {
         "startLine": 212,
         "startChar": 0,
@@ -606,6 +1043,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d65f40d_eb74834c",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4400bcaf_ab7f9251",
+      "range": {
+        "startLine": 282,
+        "startChar": 38,
+        "endLine": 282,
+        "endChar": 83
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7524f0e8_d517446d",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c126169_4843e227",
+      "range": {
+        "startLine": 282,
+        "startChar": 5,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "575cc58b_1ae10056",
@@ -619,6 +1104,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "filterChangepointGroupsWithPredicate?",
+      "range": {
+        "startLine": 296,
+        "startChar": 11,
+        "endLine": 296,
+        "endChar": 28
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac9293f_368ff334",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "575cc58b_1ae10056",
       "range": {
         "startLine": 296,
         "startChar": 11,
@@ -652,6 +1161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dfc4a8_a1d785a6",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a8ce9e_923cc674",
+      "range": {
+        "startLine": 323,
+        "startChar": 38,
+        "endLine": 323,
+        "endChar": 50
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7264f34_076611cd",
@@ -665,6 +1198,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "Again, the code thinks predicate could be nil here, but below we access predicate.FailureRateChangeRate which will definitely explode if predicate is nil.\n\nI can see we check it is !\u003d nil (above), so we can probably use predicate.TestIdPrefix here directly.",
+      "range": {
+        "startLine": 335,
+        "startChar": 14,
+        "endLine": 335,
+        "endChar": 32
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46eeec9_2beddac0",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7264f34_076611cd",
       "range": {
         "startLine": 335,
         "startChar": 14,
@@ -721,6 +1278,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b44bb01f_d0bef698",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e935d9b0_5813e96b",
+      "range": {
+        "startLine": 343,
+        "startChar": 50,
+        "endLine": 343,
+        "endChar": 51
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bba5fd4_5d3e6ded",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5181cee7_c3e1649a",
+      "range": {
+        "startLine": 343,
+        "startChar": 25,
+        "endLine": 343,
+        "endChar": 50
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5314d999_a8cfe5f6",
@@ -734,6 +1339,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "nit: delete extra space",
+      "range": {
+        "startLine": 155,
+        "startChar": 42,
+        "endLine": 155,
+        "endChar": 43
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c5edbd_e45b2e57",
+        "filename": "analysis/rpc/changepoints_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5314d999_a8cfe5f6",
       "range": {
         "startLine": 155,
         "startChar": 42,
