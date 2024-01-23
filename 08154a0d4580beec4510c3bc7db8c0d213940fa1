@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6be741_fe28f787",
+        "filename": "common/testing/assert/results/value.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T20:40:04Z",
+      "side": 1,
+      "message": "what should happen if this ends up rendered with \\n inside (is it possible?..)? Should this be converted to a list of lines? I feel like it will be more consistent do something like:\n\n```\nval :\u003d \"\"\nif verbatim, ok :\u003d v.value.(verbatimString); ok {\n  val \u003d verbatim.String()\n} else {\n  val \u003d fmt.Sprintf(\"%#v\", v.value)\n}\nreturn blockLines(\"  \", v.name, strings.Split(val, \"\\n\"))\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 51,
+        "endLine": 40,
+        "endChar": 58
+      },
+      "revId": "08154a0d4580beec4510c3bc7db8c0d213940fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96193a6e_9a5643a0",
+        "filename": "common/testing/assert/results/value_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-23T20:40:04Z",
+      "side": 1,
+      "message": "This likely does more harm than good in terms of performance considering triviality of the function under test (i.e. the performance will be dominated by the synchronization overhead). But whatever.",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 15
+      },
+      "revId": "08154a0d4580beec4510c3bc7db8c0d213940fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
