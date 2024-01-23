@@ -39,6 +39,30 @@
       },
       "revId": "69eb59768b36a0d6b45668ad770cb7a9d20b8cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c44f31_d1b1d4e6",
+        "filename": "provenance/slsa/buildType/v1/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2024-01-23T22:01:31Z",
+      "side": 1,
+      "message": "I\u0027d prefer either using the SPDX spec entirely (the previous version) or this one with proper URL and separate ref, as shown in the SLSA example, as `git+https` isn\u0027t a formally recognized URI schema.",
+      "parentUuid": "c98c85f6_7bdbd3ee",
+      "range": {
+        "startLine": 46,
+        "startChar": 142,
+        "endLine": 46,
+        "endChar": 147
+      },
+      "revId": "69eb59768b36a0d6b45668ad770cb7a9d20b8cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
