@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b881dd60_34c5b3c9",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:29:36Z",
+      "side": 1,
+      "message": "Done. added a todo",
+      "parentUuid": "39753ad6_5003bc83",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6971804e_92382782",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "nit: some inconsistent use of tabs/spaces to indent.\nPrefer to keep SELECT indented one level from the `segments_with_failure_rate AS (...`, and the selected columns indented one level from the `SELECT` (if they are on a new line).",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb8a31d_2f9eca47",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6971804e_92382782",
       "range": {
         "startLine": 101,
         "startChar": 1,
@@ -188,6 +236,30 @@
       "writtenOn": "2024-01-19T02:59:57Z",
       "side": 1,
       "message": "(for later) this filter is a bit hacky, it does not come from the domain model.\nIt would be good to find a more elegant solution, maybe explicitly expressing this as a filter on the RPC. (\"Include only test variants with less than X transitions ...\")",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 76
+      },
+      "revId": "f51b7e26e21ce0b22f5a6cea83b914ebf84cf4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aab2e14_7b226e18",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-23T01:29:36Z",
+      "side": 1,
+      "message": "Done. Added a todo.",
+      "parentUuid": "647aefc3_c0eacb49",
       "range": {
         "startLine": 113,
         "startChar": 40,
