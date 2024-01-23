@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "018a68fd_91d5ca55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-23T03:22:52Z",
+      "side": 1,
+      "message": "Discussed IRL, this works as expected.",
+      "parentUuid": "e8c7757d_60301255",
+      "revId": "289b040e130a0c4ceb23f5c83a85601301e08db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80f593ff_659b0f8d",
