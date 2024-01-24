@@ -44,6 +44,7 @@ import (
 
 	// Ensure registration of validation rules before registering cfgcache.
 	_ "go.chromium.org/luci/cv/internal/configs/validation"
+	"go.chromium.org/luci/cv/internal/retention"
 
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/buildbucket"
@@ -166,6 +167,7 @@ func main() {
 		cron.RegisterHandler("kick-bb-pubsub-listeners", func(ctx context.Context) error {
 			return kickNewListenersFn(ctx)
 		})
+		retention.RegisterCron(&tq.Default)
 
 		// The service has no general-use UI, so just redirect to the RPC Explorer.
 		srv.Routes.GET("/", nil, func(c *router.Context) {
