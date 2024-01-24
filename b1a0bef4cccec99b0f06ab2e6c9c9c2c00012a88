@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b046aa3_7169062f",
+        "filename": "milo/ui/src/common/components/search_input/search_input.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-24T04:35:37Z",
+      "side": 1,
+      "message": "nit: maybe focusShortcutKey?",
+      "revId": "b1a0bef4cccec99b0f06ab2e6c9c9c2c00012a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
