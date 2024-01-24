@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed3703b_21d89e18",
+        "filename": "luci_notify/api/config/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-24T03:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e672fbee_1dc47f69",
+      "revId": "7172eed13dc68ff8f973c5b5d2f5fa508fd90585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b24ac1f1_7cfee339",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8524118_b40ad443",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-24T03:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b24ac1f1_7cfee339",
+      "revId": "7172eed13dc68ff8f973c5b5d2f5fa508fd90585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85fc9e48_bae5dfed",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-01-23T01:01:12Z",
       "side": 1,
       "message": "Do we care about other statuses (e.g. maintainance, throttle)?",
+      "revId": "7172eed13dc68ff8f973c5b5d2f5fa508fd90585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44099fa7_efd48247",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-24T03:39:26Z",
+      "side": 1,
+      "message": "LUCI Notify doesn\u0027t know about the other states, it only internally has representations for open and closed.",
+      "parentUuid": "85fc9e48_bae5dfed",
       "revId": "7172eed13dc68ff8f973c5b5d2f5fa508fd90585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
