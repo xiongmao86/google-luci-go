@@ -34,6 +34,24 @@
       "parentUuid": "cfb3a787_06f08ca6",
       "revId": "ad3a6c8c9a60b0ea3b880db66e2ae2de3ef8fc73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "078c8acc_12b511de",
+        "filename": "vpython/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-24T03:20:43Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d say the section is irrelevant. All of the wheels are programmatically named anyway, there is no need to provide human instructions for naming.",
+      "parentUuid": "50287b12_a2e2b366",
+      "revId": "ad3a6c8c9a60b0ea3b880db66e2ae2de3ef8fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
