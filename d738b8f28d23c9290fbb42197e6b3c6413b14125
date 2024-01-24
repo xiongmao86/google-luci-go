@@ -106,6 +106,24 @@
       "parentUuid": "253ac780_b6d84a4f",
       "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0927c7ca_50aa74d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-24T05:22:12Z",
+      "side": 1,
+      "message": "\u003e ToT is where most test results are collected (and most/all CQ runs are) so it doesn\u0027t make sense to me for filtering to stop every six weeks just because a branch has been cut. And if this is indeed what is happening, then maybe it should be changed?\n\nIf not enough samples are collected, the test filtering policy looks at the previous milestone. So filtering will not stop when branch is cut.\n\nGiven that CQ runs on ToT, therefore the latest milestone, failures from the matching milestone are the failures close to ToT, which is what we want.\n\nIdeally, we should attribute the skipped test results to failures that caused them. But given that luci-analysis does not know whether the testing filtering was activated from failures from the current milestone or the previous milestone, it\u0027s hard to write a query that can attribute this correctly.\nWe can\n1. attribute to failures in the same milestone, and accept that when the milestone is just cut, we are not able to attribute correctly; or\n2. attribute to failures in any milestone in the past 2 week, and accept that the skipped results might be attributed incorrectly if the test is also failing for a in a previous milestone; or\n3. make the skipped test results report which milestone it is triggered by in a tag, and attribute according to that.\n\nI think 2) is the better option. Attributing the skipped test to failures in another milestone is only a problem when\n1. the test is failing in a previous milestone for a different root cause, and\n2. the failures in the other milestone did not trigger test filtering themselves (therefore already marked as \"triggered test filtering\")\n\nThis is likely very rare and we can roll with 2) first and see how it goes.\nWDYT? @mwarton@google.com",
+      "parentUuid": "5bba252e_f37960c1",
+      "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
