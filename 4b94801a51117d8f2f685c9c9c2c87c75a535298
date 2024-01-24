@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b29418_b2ff9f5f",
+        "filename": "gae/impl/memory/datastore_query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-24T23:22:44Z",
+      "side": 1,
+      "message": "this will be hard to implement\n\nI read through `executeQuery` implementation and understood maybe 5% of it. I believe Robbie wrote most of it. I\u0027m considering waiting until he comes back from OOO and asking his advice before touching anything here.",
+      "range": {
+        "startLine": 183,
+        "startChar": 26,
+        "endLine": 183,
+        "endChar": 60
+      },
+      "revId": "4b94801a51117d8f2f685c9c9c2c87c75a535298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
