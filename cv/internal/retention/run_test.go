@@ -15,18 +15,89 @@
 package retention
 
 import (
+	"sort"
 	"testing"
 	"time"
 
 	"go.chromium.org/luci/gae/service/datastore"
 
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/run"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
+
+func TestFindRunsToWipeout(t *testing.T) {
+	t.Parallel()
+
+	Convey("Find Runs to Wipeout", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp(t)
+		defer cancel()
+
+		// Test Scenario: Create a few runs under 3 LUCI Projects (1 disabled),
+		// and make sure findRunsToWipeout returns only runs that are out of
+		// retention period.
+
+		cfg := &cfgpb.Config{
+			ConfigGroups: []*cfgpb.ConfigGroup{{
+				Name: "main",
+			}},
+		}
+		const projFoo = "foo"
+		const projBar = "bar"
+		const projDisabled = "disabled"
+		prjcfgtest.Create(ctx, projFoo, cfg)
+		prjcfgtest.Create(ctx, projBar, cfg)
+		prjcfgtest.Create(ctx, projDisabled, cfg)
+		prjcfgtest.Disable(ctx, projDisabled)
+
+		makeRun := func(proj string, createTime time.Time) *run.Run {
+			r := &run.Run{
+				ID:         common.MakeRunID(proj, createTime, 1, []byte("deadbeef")),
+				CreateTime: createTime,
+			}
+			So(datastore.Put(ctx, r), ShouldBeNil)
+			return r
+		}
+
+		now := ct.Clock.Now().UTC()
+		var expectedRuns common.RunIDs
+		for proj, createTimes := range map[string][]time.Time{
+			projFoo: {
+				now.Add(-2 * retentionPeriod),
+				now.Add(-retentionPeriod).Add(-time.Hour),
+				now.Add(-retentionPeriod), // should not be wiped out
+				now.Add(-retentionPeriod).Add(time.Hour),
+				now.Add(-retentionPeriod).Add(2 * time.Hour),
+			},
+			projBar: {
+				// nothing to be wiped out for project bar
+				now.Add(-retentionPeriod).Add(time.Hour),
+				now,
+			},
+			projDisabled: {
+				now.Add(-retentionPeriod).Add(-time.Hour),
+				now,
+			},
+		} {
+			for _, createTime := range createTimes {
+				r := makeRun(proj, createTime)
+				if r.CreateTime.Before(now.Add(-retentionPeriod)) {
+					expectedRuns.InsertSorted(r.ID)
+				}
+			}
+		}
+		runs, err := findRunsToWipeout(ctx)
+		So(err, ShouldBeNil)
+		sort.Sort(runs)
+		So(runs, ShouldResemble, expectedRuns)
+	})
+}
 
 func TestWipeoutRun(t *testing.T) {
 	t.Parallel()
