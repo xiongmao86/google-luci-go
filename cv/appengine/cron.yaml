@@ -3,6 +3,10 @@ cron:
   target: default
   url: /internal/cron/refresh-config
   schedule: every 1 minutes
+- description: Data retention job to comply with wipeout policy
+  target: default
+  url: /internal/cron/data-retention
+  schedule: every day 16:00
 - description: Sweep transactionally created TQ tasks which would otherwise might be forgotten.
   target: default
   url: /internal/tasks/c/sweep
