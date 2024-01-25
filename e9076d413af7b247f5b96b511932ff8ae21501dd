@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbd1731_67b91cd6",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-25T14:28:37Z",
+      "side": 1,
+      "message": "why put unused consts instead of not having them and then just writing a comment?",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "e9076d413af7b247f5b96b511932ff8ae21501dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
