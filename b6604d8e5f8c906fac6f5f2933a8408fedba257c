@@ -16,6 +16,24 @@
       "message": "I should have asked if these can be covered by tests ?",
       "revId": "b6604d8e5f8c906fac6f5f2933a8408fedba257c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3351e23f_5bfe0e22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-25T00:48:08Z",
+      "side": 1,
+      "message": "Fair. Raised https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5232845",
+      "parentUuid": "e17dc9dc_cb464028",
+      "revId": "b6604d8e5f8c906fac6f5f2933a8408fedba257c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
