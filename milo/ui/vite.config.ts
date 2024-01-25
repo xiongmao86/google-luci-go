@@ -192,36 +192,6 @@ export default defineConfig(({ mode }) => {
         }),
       },
       {
-        name: 'inject-prefetches-in-html',
-        transformIndexHtml: (html, ctx) => {
-          const jsChunks = Object.keys(ctx.bundle || {})
-            // Prefetch all JS files so users are less likely to run into errors
-            // when navigating between views after a new LUCI UI version is
-            // deployed.
-            .filter((name) => name.match(/^immutable\/.+\.js$/))
-            // Don't need to prefetch the entry file since it's loaded as a
-            // script tag already.
-            .filter((name) => name !== ctx.chunk?.fileName);
-
-          // Sort the chunks to ensure the generated prefetch tags are
-          // deterministic.
-          jsChunks.sort();
-
-          return {
-            html,
-            tags: jsChunks.map((chunkName) => ({
-              tag: 'link',
-              attrs: {
-                rel: 'prefetch',
-                href: `/ui/${chunkName}`,
-                as: 'script',
-              },
-              injectTo: 'head',
-            })),
-          };
-        },
-      },
-      {
         name: 'dev-server',
         configureServer: (server) => {
           // Serve `/root_sw.js`
