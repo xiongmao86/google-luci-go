@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4da15bee_43cfcffd",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-25T04:12:48Z",
+      "side": 1,
+      "message": "Oh, the comment was about the response (L120, `return \u0026pb.QueryChangepointsInGroupResponse{Changepoints: nil}, nil`), not the return value of `changepointGroupWithGroupKey`.\nSorry for the confusion.\nI think `changepointGroupWithGroupKey` should be kept as is (return a group and a bool).\nAnd the RPC should return not found instead of empty response when `changepointGroupWithGroupKey` returns `nil, false`.",
+      "parentUuid": "d5e3c40c_587140a2",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "8188afae951049858a00239cdeaf4b3d94d32306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b7dbab5_5ec8ffd6",
         "filename": "analysis/rpc/changepoints.go",
         "patchSetId": 4
