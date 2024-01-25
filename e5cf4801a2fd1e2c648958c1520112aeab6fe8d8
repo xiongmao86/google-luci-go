@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbe6a7f_f7c1ad9c",
+        "filename": "auth_service/impl/model/cutover.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-25T05:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e0daf06_d64f1dc2",
+      "revId": "e5cf4801a2fd1e2c648958c1520112aeab6fe8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82b89493_9cedb76b",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-01-25T03:39:02Z",
       "side": 1,
       "message": "```suggestion\n\t// The When field is not expected to be identical, as changelog\n```",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 7
+      },
+      "revId": "e5cf4801a2fd1e2c648958c1520112aeab6fe8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0098a641_55462b9c",
+        "filename": "auth_service/impl/model/cutover.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-25T05:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82b89493_9cedb76b",
       "range": {
         "startLine": 148,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981d3b39_288cfe0d",
+        "filename": "auth_service/impl/model/cutover.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-25T05:46:13Z",
+      "side": 1,
+      "message": "The total change count difference is recorded. But it would be good to see what changes were missing, so I can fix it up if necessary. Added more entries for missing changes.",
+      "parentUuid": "ce240aeb_73893262",
+      "range": {
+        "startLine": 160,
+        "startChar": 17,
+        "endLine": 160,
+        "endChar": 49
+      },
+      "revId": "e5cf4801a2fd1e2c648958c1520112aeab6fe8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f748620_2ddce0cd",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-01-25T03:39:02Z",
       "side": 1,
       "message": "same as above",
+      "range": {
+        "startLine": 329,
+        "startChar": 17,
+        "endLine": 329,
+        "endChar": 47
+      },
+      "revId": "e5cf4801a2fd1e2c648958c1520112aeab6fe8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32816f1_7280aea2",
+        "filename": "auth_service/impl/model/cutover.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-25T05:46:13Z",
+      "side": 1,
+      "message": "Similar change as above; added records for missing groups, but limited this to group names for readability (some of the groups are huge!).",
+      "parentUuid": "0f748620_2ddce0cd",
       "range": {
         "startLine": 329,
         "startChar": 17,
