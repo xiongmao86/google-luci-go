@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e546c0_503b1af9",
+        "filename": "common/testing/assert/results/result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-25T23:50:04Z",
+      "side": 1,
+      "message": "We shouldn\u0027t unconditionally colorize output, but it is nice to have an option to do so (in particular gated behind IsTerminal check, so it is colorized when using in interactive terminals, but not when the output is streamed to a file, e.g. \"git diff\" works that way).",
+      "parentUuid": "bf09c000_c01549a0",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "4977d9791fb2a82cc9922a99d213a3a905311ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d17f0bd6_5da30427",
