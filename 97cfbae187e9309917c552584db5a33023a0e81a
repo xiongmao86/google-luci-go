@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de308f0_a6105cb3",
+        "filename": "milo/proto/config/settings.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "Thanks.\n\nRegarding the roll out, no-one is using this page and it doesn\u0027t block any of the other pages, so I\u0027m ok with releasing in one go and updating the service config afterwards.",
+      "parentUuid": "966281ad_c74d98dd",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aacada02_3f7c32ae",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-22T02:45:16Z",
       "side": 1,
       "message": "nit: sort this?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 65
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a58cf6f_3e839420",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aacada02_3f7c32ae",
       "range": {
         "startLine": 46,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c08781_229d70ae",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e2922a9_b1e3e878",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c343987_2a15538f",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-22T02:45:16Z",
       "side": 1,
       "message": "maybe add a comment to explain why the link is only shown when the user is an internal user.",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996ae079_bf821bb1",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c343987_2a15538f",
       "range": {
         "startLine": 40,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1910d97_0f2e0387",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "GeneralState.OPEN is a number, so it doesn\u0027t lead to nice syntax.\n\nI think I will probably use this component elsewhere anyway (e.g. monitoring page), so I\u0027ll just leave it as a component for now.",
+      "parentUuid": "dcdf8e46_c2302cb0",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c35f7383_f1acefb6",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-01-22T02:49:28Z",
       "side": 1,
       "message": "didn\u0027t know this icon existed.\nwould\u0027ve been a great icon for flaky tests.",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 16
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32d2bc5_0f679ae9",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c35f7383_f1acefb6",
       "range": {
         "startLine": 82,
         "startChar": 7,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b36b82_8e2d75a4",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_table.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "I left it like this in the monitoring page tests (which Mostafa reviewed).  I prefer the less boilerplate if it isn\u0027t actually adding anything to readability.",
+      "parentUuid": "51e986b9_c3d5b68d",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ec306aa_063bd50f",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-01-22T02:45:16Z",
       "side": 1,
       "message": "nit: maybe move this to the top? It\u0027s a bit weird to see this at the bottom.",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdec73ac_fcecd80a",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_table.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "I prefer to start with the most important thing (the test), but happy to be consistent.",
+      "parentUuid": "0ec306aa_063bd50f",
       "range": {
         "startLine": 35,
         "startChar": 6,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e149e1a9_a0e15527",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "yeah... Apparently statuses is only used in academic contexts, and all to the tree status code now uses this form for plural too.  Leaving it this way for consistency.",
+      "parentUuid": "97c6d482_5746354c",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "392b7585_0647cad1",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-01-22T02:45:16Z",
       "side": 1,
       "message": "should this be `!status.length`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebeb0add_ab412a02",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "392b7585_0647cad1",
       "range": {
         "startLine": 33,
         "startChar": 7,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4850d390_dfa0afe1",
+        "filename": "milo/ui/src/tree_status/components/tree_status_updater/tree_status_updater.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20634e7b_560e8959",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "917e87fa_83127a2b",
@@ -267,6 +531,30 @@
       "writtenOn": "2024-01-22T02:45:16Z",
       "side": 1,
       "message": "nit: `\u003d\u003d\u003d`",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 35
+      },
+      "revId": "97cfbae187e9309917c552584db5a33023a0e81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e16da2_666d67e9",
+        "filename": "milo/ui/src/tree_status/pages/list_page/list_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "917e87fa_83127a2b",
       "range": {
         "startLine": 81,
         "startChar": 33,
