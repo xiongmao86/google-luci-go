@@ -175,6 +175,30 @@
       },
       "revId": "f5462c508da2ebc770ddd10dab210674a996eed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7660c6fe_f642c523",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:54:09Z",
+      "side": 1,
+      "message": "I don\u0027t think getting customers to fully annotate all the data is realistic, we might need to take a different approach, eg. there are some listed at: https://stackoverflow.com/questions/567757/how-do-i-distinguish-between-binary-and-text-files",
+      "parentUuid": "e9a3c969_7e37c744",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 81
+      },
+      "revId": "f5462c508da2ebc770ddd10dab210674a996eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
