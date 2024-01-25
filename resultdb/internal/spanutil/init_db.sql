@@ -128,9 +128,10 @@ CREATE TABLE Invocations (
 ) PRIMARY KEY (InvocationId),
 -- Add TTL of 1.5 years to Invocations table. The row deletion policy
 -- configured in the parent table will also take effect on the interleaved child
--- tables (Artifacts, IncludedInvocations, TestExonerations, TestResults,
--- TestResultCounts).  Leave 30 days for Spanner to actually delete the data from
--- storage after the row is deleted.
+-- tables (Artifacts, IncludedInvocations, InvocationExtendedProperties,
+-- TestExonerations, TestResults, TestResultCounts).
+-- Leave 30 days for Spanner to actually delete the data from storage after
+-- the row is deleted.
   ROW DELETION POLICY (OLDER_THAN(CreateTime, INTERVAL 510 DAY));
 
 -- Index of invocations by expiration time.
@@ -163,6 +164,20 @@ CREATE TABLE IncludedInvocations (
 -- Used to find invocations including a given one.
 CREATE INDEX ReversedIncludedInvocations
   ON IncludedInvocations (IncludedInvocationId, InvocationId);
+
+-- Stores the extended properties of Invocations.
+-- Interleaved in Invocations table.
+CREATE TABLE InvocationExtendedProperties (
+  -- ID of the associated invocation
+  InvocationId STRING(MAX) NOT NULL,
+
+  -- Name of the extended property
+  ExtendedPropertyName STRING(63) NOT NULL,
+
+  -- Value of the extended property
+  ExtendedPropertyValue BYTES(MAX)
+) PRIMARY KEY (IncludedInvocationId, ExtendedPropertyName),
+  INTERLEAVE IN PARENT Invocations ON DELETE CASCADE;
 
 -- Stores test results. Interleaved in Invocations.
 CREATE TABLE TestResults (
