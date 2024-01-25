@@ -64,3 +64,4 @@ message TestVerdictPredicate {
   // LUCI Bisection results are excluded by default.
   bool include_bisection_results = 5;
 }
+
