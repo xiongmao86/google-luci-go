@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5e3c40c_587140a2",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-25T04:09:27Z",
+      "side": 1,
+      "message": "Let\u0027s return not found here.\nOtherwise it\u0027s a bit difficult to tell whether the response is empty due to the filter not matching any changepoint, or due to the group not existing.\nI think this is somewhat important for the UI.\nThe former means that we should display an error. The group key might be outdated. Or maybe its incorrectly constructed by the UI.\nThe later means that we should just display an empty graph and ask users the relax the filter.\n\nOnce we have the cached version, the group key will firmly behave like a key rather than a filter trying to match a group.",
+      "parentUuid": "d8dd332e_5d7d5060",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "8188afae951049858a00239cdeaf4b3d94d32306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b7dbab5_5ec8ffd6",
         "filename": "analysis/rpc/changepoints.go",
         "patchSetId": 4
