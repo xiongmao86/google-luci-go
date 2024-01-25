@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e135f70_9406406b",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-25T04:33:40Z",
+      "side": 1,
+      "message": "I commented out the logging for now.",
+      "parentUuid": "4fd45823_f2e51a1b",
+      "revId": "f5462c508da2ebc770ddd10dab210674a996eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45e84e20_a8c2336c",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-01-25T03:41:03Z",
       "side": 1,
       "message": "I think it will be better to hash the test + artifact id so we get a full set of logs for some artifacts rather than partial logs spread over all of the artifacts. WDYT?",
+      "range": {
+        "startLine": 494,
+        "startChar": 12,
+        "endLine": 494,
+        "endChar": 20
+      },
+      "revId": "f5462c508da2ebc770ddd10dab210674a996eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba40844a_ccee203a",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-25T04:33:40Z",
+      "side": 1,
+      "message": "Agreed. Changed to hash of test + artifactID",
+      "parentUuid": "45e84e20_a8c2336c",
       "range": {
         "startLine": 494,
         "startChar": 12,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2443b7_2aeafc3c",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-25T04:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4cc720d_8419dc99",
+      "range": {
+        "startLine": 512,
+        "startChar": 8,
+        "endLine": 512,
+        "endChar": 11
+      },
+      "revId": "f5462c508da2ebc770ddd10dab210674a996eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84d4caab_7f24c13d",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-01-25T03:41:03Z",
       "side": 1,
       "message": "I think this is actually the common case unfortunately.  However it is ok to defer it for now.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 81
+      },
+      "revId": "f5462c508da2ebc770ddd10dab210674a996eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a3c969_7e37c744",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-25T04:33:40Z",
+      "side": 1,
+      "message": "Yes, I noticed that too. I think later we may need to asks the customer of resultdb to set the correct content type for their artifacts if they want to use the new feature.",
+      "parentUuid": "84d4caab_7f24c13d",
       "range": {
         "startLine": 127,
         "startChar": 0,
