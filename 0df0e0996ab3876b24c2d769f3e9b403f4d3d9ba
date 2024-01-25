@@ -46,6 +46,30 @@
       },
       "revId": "0df0e0996ab3876b24c2d769f3e9b403f4d3d9ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091fe9b2_977411e1",
+        "filename": "common/testing/assert/results/value.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-25T23:42:11Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t notice that blockLines(...) still in the end is getting \"lines\", not \"out\". I see in the unit test now what this was supposed to do. I think it is sufficient to just do:\n\n```\nif strings.TrimSpace(val) \u003d\u003d \"\" {\n  return []string{fmt.Sprintf(\"%s%s: \u003cempty\u003e\", \"  \", v.name)}\n}\n```",
+      "parentUuid": "34966931_ecb19f04",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "0df0e0996ab3876b24c2d769f3e9b403f4d3d9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
