@@ -16,6 +16,93 @@
       "message": "I didn\u0027t follow this design doc for this RPC definition. In the design this RPC is call `QueryChangepoints` and the changepoint to identify a group in part of the predicate. This makes it difficult to reuse the predicate, and having a simple function to support this predicate. \n\nTherefore I made this RPC only for getting changepoints in a group.",
       "revId": "8188afae951049858a00239cdeaf4b3d94d32306",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bf59e9_ad1349f9",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-25T03:07:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "836ecce9_05816dbd",
+      "revId": "8188afae951049858a00239cdeaf4b3d94d32306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdad6004_2f59ee9b",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-25T03:07:22Z",
+      "side": 1,
+      "message": "nit: should start at `1` in this message. And update the following fields accordingly.",
+      "range": {
+        "startLine": 123,
+        "startChar": 21,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "8188afae951049858a00239cdeaf4b3d94d32306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1d6c19_310ff1a4",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-25T03:07:22Z",
+      "side": 1,
+      "message": "would it be more appropriate to return not found in this case?\nThe group key is not an ordinary filter, but a key intended to identity a group.\nIf we don\u0027t find the matching group, then I think we should return not found.",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "8188afae951049858a00239cdeaf4b3d94d32306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7dbab5_5ec8ffd6",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-25T03:07:22Z",
+      "side": 1,
+      "message": "nit: maybe `changepointGroupWithGroupKey`?\nThe name seems to suggest we are finding a list of changepoints in a collection of changepoints.\nBut it actually finds a group in a list of groups.",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 28
+      },
+      "revId": "8188afae951049858a00239cdeaf4b3d94d32306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
