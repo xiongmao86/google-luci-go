@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0daf06_d64f1dc2",
+        "filename": "auth_service/impl/model/cutover.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-01-25T03:39:02Z",
+      "side": 1,
+      "message": "Comment for exported func",
+      "revId": "e5cf4801a2fd1e2c648958c1520112aeab6fe8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b89493_9cedb76b",
+        "filename": "auth_service/impl/model/cutover.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-01-25T03:39:02Z",
+      "side": 1,
+      "message": "```suggestion\n\t// The When field is not expected to be identical, as changelog\n```",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 7
+      },
+      "revId": "e5cf4801a2fd1e2c648958c1520112aeab6fe8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce240aeb_73893262",
+        "filename": "auth_service/impl/model/cutover.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-01-25T03:39:02Z",
+      "side": 1,
+      "message": "are we certainn the diff we\u0027re ignoring here is OK to ignore based on the slice order ? Since we\u0027re only appending min(countA,countB)",
+      "range": {
+        "startLine": 160,
+        "startChar": 17,
+        "endLine": 160,
+        "endChar": 49
+      },
+      "revId": "e5cf4801a2fd1e2c648958c1520112aeab6fe8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f748620_2ddce0cd",
+        "filename": "auth_service/impl/model/cutover.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-01-25T03:39:02Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 329,
+        "startChar": 17,
+        "endLine": 329,
+        "endChar": 47
+      },
+      "revId": "e5cf4801a2fd1e2c648958c1520112aeab6fe8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
