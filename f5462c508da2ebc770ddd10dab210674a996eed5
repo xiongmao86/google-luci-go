@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd45823_f2e51a1b",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T03:41:03Z",
+      "side": 1,
+      "message": "This is going to create a lot of logging?  Is it useful?",
+      "revId": "f5462c508da2ebc770ddd10dab210674a996eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e84e20_a8c2336c",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T03:41:03Z",
+      "side": 1,
+      "message": "I think it will be better to hash the test + artifact id so we get a full set of logs for some artifacts rather than partial logs spread over all of the artifacts. WDYT?",
+      "range": {
+        "startLine": 494,
+        "startChar": 12,
+        "endLine": 494,
+        "endChar": 20
+      },
+      "revId": "f5462c508da2ebc770ddd10dab210674a996eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4cc720d_8419dc99",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T03:41:03Z",
+      "side": 1,
+      "message": "nit: maybe set to 1 for safety in case we forget to change it later?",
+      "range": {
+        "startLine": 512,
+        "startChar": 8,
+        "endLine": 512,
+        "endChar": 11
+      },
+      "revId": "f5462c508da2ebc770ddd10dab210674a996eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d4caab_7f24c13d",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T03:41:03Z",
+      "side": 1,
+      "message": "I think this is actually the common case unfortunately.  However it is ok to defer it for now.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 81
+      },
+      "revId": "f5462c508da2ebc770ddd10dab210674a996eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
