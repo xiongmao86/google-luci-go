@@ -22,6 +22,30 @@
       },
       "revId": "e9076d413af7b247f5b96b511932ff8ae21501dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c285dbb_6100b902",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-25T19:08:20Z",
+      "side": 1,
+      "message": "To avoid confusing gaps in the sequence of integers in \"1 \u003c\u003c xxx\". \"UnusedXXX\" or \"ReservedXXX\" is a common convention for this situation when using bit flags.",
+      "parentUuid": "2bbd1731_67b91cd6",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "e9076d413af7b247f5b96b511932ff8ae21501dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
