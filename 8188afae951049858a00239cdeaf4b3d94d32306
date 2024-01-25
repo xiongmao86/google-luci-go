@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85adbdd9_72dcf6eb",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-25T03:45:11Z",
+      "side": 1,
+      "message": "Done, thanks for spotting this!",
+      "parentUuid": "fdad6004_2f59ee9b",
+      "range": {
+        "startLine": 123,
+        "startChar": 21,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "8188afae951049858a00239cdeaf4b3d94d32306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c1d6c19_310ff1a4",
@@ -84,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8dd332e_5d7d5060",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-25T03:45:11Z",
+      "side": 1,
+      "message": "I don\u0027t feel strong either way. Or maybe not return this bool indicator, just check whether `group \u003d\u003d nil` instead. I updated this way.",
+      "parentUuid": "3c1d6c19_310ff1a4",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "8188afae951049858a00239cdeaf4b3d94d32306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b7dbab5_5ec8ffd6",
         "filename": "analysis/rpc/changepoints.go",
         "patchSetId": 4
@@ -95,6 +143,30 @@
       "writtenOn": "2024-01-25T03:07:22Z",
       "side": 1,
       "message": "nit: maybe `changepointGroupWithGroupKey`?\nThe name seems to suggest we are finding a list of changepoints in a collection of changepoints.\nBut it actually finds a group in a list of groups.",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 28
+      },
+      "revId": "8188afae951049858a00239cdeaf4b3d94d32306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04dfed9_1c1acfe6",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-25T03:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b7dbab5_5ec8ffd6",
       "range": {
         "startLine": 208,
         "startChar": 5,
