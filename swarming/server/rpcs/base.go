@@ -120,6 +120,20 @@ func State(ctx context.Context) *RequestState {
 	return state
 }
 
+// ValidateLimit validates a page size limit in listing queries.
+func ValidateLimit(val, def, max int32) (int32, error) {
+	if val == 0 {
+		val = def
+	}
+	switch {
+	case val < 0:
+		return val, errors.Reason("must be positive, got %d", val).Err()
+	case val > max:
+		return val, errors.Reason("must be less or equal to %d, got %d", max, val).Err()
+	}
+	return val, nil
+}
+
 // FetchTaskRequest fetches a task request given its ID.
 //
 // Returns gRPC status errors, logs internal errors. Does not check ACLs yet.
