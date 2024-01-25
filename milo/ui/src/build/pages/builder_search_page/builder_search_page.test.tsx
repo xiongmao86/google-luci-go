@@ -28,9 +28,9 @@ import {
 } from '@/proto/go.chromium.org/luci/milo/proto/v1/rpc.pb';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
-import { BuilderSearch } from './builder_search_page';
+import { BuilderSearchPage } from './builder_search_page';
 
-describe('BuilderSearch', () => {
+describe('<BuilderSearchPage />', () => {
   beforeEach(() => {
     jest.useFakeTimers();
   });
@@ -93,7 +93,7 @@ describe('BuilderSearch', () => {
           selectedPage: UiPage.Builders,
         }}
       >
-        <BuilderSearch />
+        <BuilderSearchPage />
       </FakeContextProvider>,
     );
 
