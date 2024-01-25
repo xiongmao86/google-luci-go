@@ -124,6 +124,24 @@
       "parentUuid": "5bba252e_f37960c1",
       "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4a843a_aeb2aea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-25T04:31:52Z",
+      "side": 1,
+      "message": "I think 2 is fine.\n\nYou might be able to enhance it by ignoring builds where the second version number is not zero.  This will filter out all results after the milestone has been branched from ToT.\n\nAlso, I think (no sure though) that CQ does run on branches, just infrequently.  Are these tests filtered as well?",
+      "parentUuid": "0927c7ca_50aa74d3",
+      "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
