@@ -22,6 +22,30 @@
       },
       "revId": "0df0e0996ab3876b24c2d769f3e9b403f4d3d9ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34966931_ecb19f04",
+        "filename": "common/testing/assert/results/value.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-25T23:36:56Z",
+      "side": 1,
+      "message": "I took it out.",
+      "parentUuid": "d1101913_e6c6bb14",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "0df0e0996ab3876b24c2d769f3e9b403f4d3d9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
