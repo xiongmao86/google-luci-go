@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "775c1e6d_5db4f1c4",
+        "filename": "common/testing/assert/results/value.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-25T23:21:44Z",
+      "side": 1,
+      "message": "Yes. It\u0027s certainly possible inside a verbatim string. I updated the code.",
+      "parentUuid": "4a6be741_fe28f787",
+      "range": {
+        "startLine": 40,
+        "startChar": 51,
+        "endLine": 40,
+        "endChar": 58
+      },
+      "revId": "08154a0d4580beec4510c3bc7db8c0d213940fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "96193a6e_9a5643a0",
         "filename": "common/testing/assert/results/value_test.go",
         "patchSetId": 4
