@@ -16,6 +16,24 @@
       "message": "Is it possible to separate the lint changes with the test changes ?",
       "revId": "5e592da3159e65d02d59fecf218dec3345a2a603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77db27a3_550a3928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-25T00:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "873c288d_561e6e5e",
+      "revId": "5e592da3159e65d02d59fecf218dec3345a2a603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
