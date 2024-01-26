@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "517c65fa_7e357044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-26T21:10:46Z",
+      "side": 1,
+      "message": "I\u0027ve changed the code according to our discussion this morning to getting prepared for the first time execution which will delete ~1m runs. Most noticiablely\n\n\n1. cron will start 2AM UTC (\u003d\u003d 6PM MTV time) which is off peak hour.\n2. the cron job will distribute the tasks evenly for the next 16 hours which means ~1000 tasks(runs) per minute.\n3. refactor a the code and test a bit.",
+      "revId": "6c1cd4e07409ba055b2fccd5c4edad21b2b12067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
