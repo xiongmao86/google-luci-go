@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48307311_9dea10fe",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-26T23:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c33ef3_4af48cd0",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "6c1cd4e07409ba055b2fccd5c4edad21b2b12067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e18507f4_a5a07c84",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-26T22:27:48Z",
       "side": 1,
       "message": "I\u0027d prefer to find the Runs inside the task generator to avoid unnecessary lock and append() between L91 and L93. It is less aggressive than the current implementation  and may take longer to schedule tasks though.\n\n```suggestion\n\tcutoff :\u003d clock.Now(ctx).Add(-retentionPeriod).UTC()\n\tgen :\u003d func(workch chan\u003c- func() error) {\n\t\tfor _, proj :\u003d range projects {\n\t\t\tproj :\u003d proj\n\t\t\tworkCh \u003c- func() error {\n\t\t\t\truns, err :\u003d findRunsToWipeoutForProject(ctx, proj, cutoff)\n\t\t\t\tif err !\u003d nil {\n\t\t\t\t\treturn err\n\t\t\t\t}\n\t\t\t\tfor _, r :\u003d runs {\n\t\t\t\t\treturn tqd.AddTask(...)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\treturn parallel.WorkPool(min(8, len(runs)), gen)\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 3
+      },
+      "revId": "6c1cd4e07409ba055b2fccd5c4edad21b2b12067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f76fc4_1647f03a",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-26T23:21:51Z",
+      "side": 1,
+      "message": "I still think it might get too slow to serially enqueue a lot of tasks. Therefore, I enqueue the task asynchronously inside the task generator. PTAL.",
+      "parentUuid": "e18507f4_a5a07c84",
       "range": {
         "startLine": 55,
         "startChar": 1,
