@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef6d435_fb70f59d",
+        "filename": "swarming/server/rpcs/bots_list_bot_events.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-26T13:46:28Z",
+      "side": 1,
+      "message": "Will this default and max be the same in other RPCs? If so it might be worth it to create a const.",
+      "range": {
+        "startLine": 40,
+        "startChar": 46,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "12665f992fc4017dfb2619ebd35a5c96eb451774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
