@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618690fb_5299a4db",
+        "filename": "common/testing/assert/results/diff.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-26T22:48:53Z",
+      "side": 1,
+      "message": "This looks like an incorrect abstraction to me. A diff is just some structured data. Colorized vs not-colored is how this data is presented, but the data is the same. (In model-view-controller pattern, diff is a model, and there are two view implementations: colorized or not). The diff itself should not be an interface with many implementation, it is a quite concrete thing.\n\nHow are we going to calculate the diff? Diff libraries usually return it in a structured form already (e.g. https://pkg.go.dev/github.com/sergi/go-diff/diffmatchpatch represents it as a list of (Operation, Text) tuples). If we are going to use some library, might just as well use this library\u0027s representation.\n\nIf uncertainty causes complications, I guess this can all be added later in a separate pass.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "49ab04191ce4ea0bf0b7feb622b334d1031c5d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
