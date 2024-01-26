@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c169d3f_fa87de17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-26T21:33:07Z",
+      "side": 1,
+      "message": "Thanks for this patch! LGTM % some minor comments.",
+      "revId": "d98b06d5826465980b5f6c4ffef9727a611ef21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32297345_6d85f5f4",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-26T21:33:07Z",
+      "side": 1,
+      "message": "```suggestion\n    // Optional, but strongly recommended. List of chrome-infra-auth groups,\n    // whose members are authorized to trigger CQ dry run on Gerrit CLs.\n    //\n    // By default, they are allowed to trigger CQ dry runs on their own\n    // CLs only, but this can be relaxed, if `allow_non_owner_dry_runner`\n    // is set.\n```",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 71
+      },
+      "revId": "d98b06d5826465980b5f6c4ffef9727a611ef21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e12bcf_b72ebff7",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-26T21:33:07Z",
+      "side": 1,
+      "message": "This CL adds a separate switch{} block above. Hence, this particular comment no longer makes sense, as the first block is handled before this comment. How about the following flow?\n\n\n```\n\nfunc (ck runCreateChecker) canCreateDryRun(ctx context.Context) (evalResult, error) {\n\tisCommitter, err :\u003d ck.isCommitter(ctx, ck.triggerer)\n\t...\n\tswitch {\n\t   ...\n\t}\n\t\n\t// A non-committer can trigger a dry-run if they are a dry-runner.\n\tisDryRunner, err :\u003d ck.isDryRunner(...)\n\t...\n\tswitch {\n\t   case isDryRunner \u0026\u0026 ck.triggerer \u003d\u003d ck.owner:\n\t\t// A dry-runner can ....\n\t\t...\n\t   case isDryRunner \u0026\u0026 ck.allowNonOwnerDryRunner:\n\t\t// A dry-runner can ...\n\t\t...\n\t}\n\t\n\t// One can trigger a dry-run without being a dry-runner or a committer,\n\t// if all the following conditions are met\n\t// 1) cg.AllowOwnerIfSubmittable in [COMMIT, DRY_RUN]\n\t// 2) The CL is submittable.\n\t// 3) all the deps are trusted\n\tswitch ck.allowOwnerIfSubmittable {\n\t...\n\t}\n\treturn noWithReason(...), nil\n}\n```",
+      "range": {
+        "startLine": 269,
+        "startChar": 1,
+        "endLine": 269,
+        "endChar": 19
+      },
+      "revId": "d98b06d5826465980b5f6c4ffef9727a611ef21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd35fd34_27f20f03",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-26T21:33:07Z",
+      "side": 1,
+      "message": "I\u0027d post the same Gerrit message, whether `allowNonOwnerDryRunner` is set or not.\ni.e., `notOwnerNotCommitter` or `notOwnerNotCommitterNotDryRunner`.\n\nThis message is mostly for external committers, and I don\u0027t think the posted message should be different by this option.",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 44
+      },
+      "revId": "d98b06d5826465980b5f6c4ffef9727a611ef21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
