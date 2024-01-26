@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff1f239_348eab02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-26T19:57:18Z",
+      "side": 1,
+      "message": "I\u0027ll land this on Monday since it has potential to blow up once deployed to -dev due to newly picked up bugs.",
+      "revId": "ad48e313cd646c0a5dd87a7f80ea39812ba9d5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aae3b0e1_1aab5c0d",
@@ -14,6 +31,24 @@
       "writtenOn": "2024-01-26T13:43:56Z",
       "side": 1,
       "message": "Can we add a comment here or something in the README that tells people to use bump_go_mod.sh instead of just running go mod tidy directly?",
+      "revId": "ad48e313cd646c0a5dd87a7f80ea39812ba9d5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e60720_6f718b2b",
+        "filename": "go.mod",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-26T19:57:18Z",
+      "side": 1,
+      "message": "Added a note.\n\n\"go mod tidy\" and bump_go_mod.sh do different things. \"go mod tidy\" looks at the current set of modules used (either in go.mod or as import lines in *.go code) and normalizes go.mod and go.sum to have all necessary (and no unused) entries, updating their versions to be compatible with all dependencies (i.e. if module A depends on module X at ver \u003e\u003d1.2, and another module B depends on X at ver \u003e\u003d1.5, then go.mod will have X at 1.5 as indirect dependency).\n\nbump_go_mod.sh essentially repeatedly calls \"go get \u003cmodule\u003e@latest\" which looks up the latest version of the module and adds it to dependencies (updating transitive dependencies accordingly).",
+      "parentUuid": "aae3b0e1_1aab5c0d",
       "revId": "ad48e313cd646c0a5dd87a7f80ea39812ba9d5ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
