@@ -22,6 +22,30 @@
       },
       "revId": "12665f992fc4017dfb2619ebd35a5c96eb451774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cdfedc_7ca49e27",
+        "filename": "swarming/server/rpcs/bots_list_bot_events.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-26T20:27:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure yet. They are the same so far. Hardcoded values into the function for now, will unhardcode later if necessary.",
+      "parentUuid": "bef6d435_fb70f59d",
+      "range": {
+        "startLine": 40,
+        "startChar": 46,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "12665f992fc4017dfb2619ebd35a5c96eb451774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
