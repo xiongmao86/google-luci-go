@@ -77,7 +77,7 @@ deps=(
   golang.org/x/time@latest
   golang.org/x/tools@latest
   google.golang.org/api@latest
-  google.golang.org/appengine@504804fb50  # "@latest" picks up quite old v1.6.7
+  google.golang.org/appengine@latest
   google.golang.org/genproto@latest
   google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
   google.golang.org/grpc@latest
