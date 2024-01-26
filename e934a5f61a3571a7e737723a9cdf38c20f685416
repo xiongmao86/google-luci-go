@@ -16,6 +16,52 @@
       "message": "Should I bump the version in version.go? I didn\u0027t in CL 4879642, but now I\u0027m thinking that I should have?",
       "revId": "e934a5f61a3571a7e737723a9cdf38c20f685416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4834f44f_1bece62a",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-26T21:51:00Z",
+      "side": 1,
+      "message": "This flag relaxes the requirement of `cl.owner \u003d\u003d triggerer`. Hence, I think it\u0027s ok to mention what it changes. Restrictions on being able to trigger dry-runs on own approved CLs remains the same, regardless of this param. Also, this param is named with `non_owner`.\n\nAlso, I don\u0027t think `as usual` gives additional clarification. I\u0027d remove it. How about the following?\n \n```suggestion\n      allow_non_owner_dry_runner: allow members of the `acl.CQ_DRY_RUNNER` role\n        to trigger DRY_RUN CQ on CLs that are owned by someone else,\n        if all the CL dependencies are trusted.\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 74
+      },
+      "revId": "e934a5f61a3571a7e737723a9cdf38c20f685416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6af1990_aac86739",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-26T21:51:00Z",
+      "side": 1,
+      "message": "```suggestion\n        validate.bool(\n            \"allow_non_owner_dry_runner\",\n            allow_non_owner_dry_runner,\n            required \u003d False,\n        ),\n)\n```",
+      "range": {
+        "startLine": 212,
+        "startChar": 38,
+        "endLine": 212,
+        "endChar": 64
+      },
+      "revId": "e934a5f61a3571a7e737723a9cdf38c20f685416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
