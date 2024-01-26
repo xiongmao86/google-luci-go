@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7233794_860edb62",
+        "filename": "common/testing/assert/results/result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-26T22:09:13Z",
+      "side": 1,
+      "message": "Got it. I\u0027m going to introduce an interface here that will hold the diff object.\n\nThe diff object will support both colorized and non-colorized output.\n\nI\u0027m not sure exactly what API is best for this, but I think we can keep the details inside the package and evolve them as needed.\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5215109/10/common/testing/assert/results/diff.go",
+      "parentUuid": "f7e546c0_503b1af9",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "4977d9791fb2a82cc9922a99d213a3a905311ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d17f0bd6_5da30427",
