@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c955048d_ede5a666",
+        "filename": "cv/internal/retention/cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-27T04:12:09Z",
+      "side": 1,
+      "message": "would you be able to get an estimate of of the existing, old rows to wipe?\n\n- https://cloud.google.com/tasks/pricing\nFor up to 5 billion tasks, the public pricing is $0.4 per task enqueued.\n\nTo remove the existing Run entities, we will pay $400k. Maybe to remove this, we will pay $100k? I\u0027m not sure if $$ saving matters, but I guess PMs or kerz will be happier.\n\nEven going forwards, the operational costs will be increased by the number of runs and CLs to be retained * $0.4. IIRC, you mentioned that the intent is to distribute the load to other tasks.\n\nwell, if the intent is to prevent the Appengine instances that are handling PM and RM traffic from being hammered each time the cron runs in an extreme case, I\u0027d consider creating a separate Appengine microservice, like monitor and listener, to isolate the load into dedicated instances.\n\nTo be honest, I think even a single VM is enough. It can just create n go-routines to iterate and remove old entities w/o going through the TQ process. Then, it will save the operational costs around $5k each day\n- each day, assuming 7k runs and 5k CLs are created.\n- 12k TQ tasks * 0.4 costs about $5k.\n\n\n(I think the Appengine instance cost will be much lower)",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 4
+      },
+      "revId": "1b22a2bd6c28aec97d5aea4dd332b6f90bff9557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
