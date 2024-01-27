@@ -25,3 +25,10 @@ option go_package = "go.chromium.org/luci/cv/internal/retention;retention";
 message WipeoutRunTask {
   string id = 1;
 }
+
+// WipeoutCLTask wipes out a given CL that are out of the retention policy.
+//
+// Queue: "data-retention".
+message WipeoutCLTask {
+  int64 id = 1;
+}
