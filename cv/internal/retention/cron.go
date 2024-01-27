@@ -27,7 +27,11 @@ var retentionPeriod = 540 * 24 * time.Hour // ~= 1.5 years
 // RegisterCrons registers cron jobs for data retention.
 func RegisterCrons(tqd *tq.Dispatcher) {
 	registerWipeoutRunTask(tqd)
+	registerWipeoutCLTask(tqd)
 	cron.RegisterHandler("data-retention-runs", func(ctx context.Context) error {
 		return scheduleWipeoutRuns(ctx, tqd)
+	})
+	cron.RegisterHandler("data-retention-cls", func(ctx context.Context) error {
+		return scheduleWipeoutCLTasks(ctx, tqd)
 	})
 }
