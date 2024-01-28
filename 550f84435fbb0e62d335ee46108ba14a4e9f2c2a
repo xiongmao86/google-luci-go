@@ -16,6 +16,40 @@
       "message": "Demo at https://aredulla-dev-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups",
       "revId": "550f84435fbb0e62d335ee46108ba14a4e9f2c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd39b97b_de21181c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-01-28T23:32:23Z",
+      "side": 1,
+      "message": "Is there a demo I can view? (Do we even have a way of sharing a demo? If not, we should probably set one up.)",
+      "revId": "550f84435fbb0e62d335ee46108ba14a4e9f2c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a9edad_8ed77c69",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-01-28T23:32:23Z",
+      "side": 1,
+      "message": "We should also pass the flag when requesting the list of groups, since it\u0027s much slower to fetch if external groups are enabled. (unless that\u0027s already handled somewhere?)",
+      "revId": "550f84435fbb0e62d335ee46108ba14a4e9f2c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
