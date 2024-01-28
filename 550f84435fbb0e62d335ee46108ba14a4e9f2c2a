@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11a7bfcf_a8ef7673",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-28T23:49:25Z",
+      "side": 1,
+      "message": "There was, but I think I\u0027ve since uploaded to that version since. Will link again once I\u0027ve put the backend changes in.",
+      "parentUuid": "cd39b97b_de21181c",
+      "revId": "550f84435fbb0e62d335ee46108ba14a4e9f2c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03a9edad_8ed77c69",
         "filename": "auth_service/services/frontend/static/js/groups.js",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2024-01-28T23:32:23Z",
       "side": 1,
       "message": "We should also pass the flag when requesting the list of groups, since it\u0027s much slower to fetch if external groups are enabled. (unless that\u0027s already handled somewhere?)",
+      "revId": "550f84435fbb0e62d335ee46108ba14a4e9f2c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdec206e_527cb6e9",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-28T23:49:25Z",
+      "side": 1,
+      "message": "I\u0027ll update the backend to have and handle this flag.",
+      "parentUuid": "03a9edad_8ed77c69",
       "revId": "550f84435fbb0e62d335ee46108ba14a4e9f2c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
