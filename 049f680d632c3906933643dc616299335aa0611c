@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b545bca8_a9ab8c1c",
+        "filename": "vpython/api/vpython/spec.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-28T22:43:32Z",
+      "side": 0,
+      "message": "I\u0027d highly recommend adding a \"reserved\" statement for tag number 3, just in case anyone has serialized a spec somewhere and we reuse this tag in the future.",
+      "revId": "049f680d632c3906933643dc616299335aa0611c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
