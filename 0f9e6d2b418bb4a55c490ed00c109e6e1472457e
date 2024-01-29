@@ -46,6 +46,30 @@
       },
       "revId": "0f9e6d2b418bb4a55c490ed00c109e6e1472457e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ddfe547_108a4271",
+        "filename": "common/testing/assert/results/result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-29T21:21:34Z",
+      "side": 1,
+      "message": "Why are the other two changes not merged? Could you add some context to this change in the commit message.",
+      "parentUuid": "ac332d76_9ad8d88c",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "0f9e6d2b418bb4a55c490ed00c109e6e1472457e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
