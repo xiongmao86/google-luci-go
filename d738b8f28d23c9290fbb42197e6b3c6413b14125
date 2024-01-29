@@ -142,6 +142,24 @@
       "parentUuid": "0927c7ca_50aa74d3",
       "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988aa916_fb806b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-29T02:37:47Z",
+      "side": 1,
+      "message": "\u003e You might be able to enhance it by ignoring builds where the second version number is not zero. This will filter out all results after the milestone has been branched from ToT.\n\nCould you elaborate a bit further? What\u0027s the second version number?\n\n\u003e Also, I think (no sure though) that CQ does run on branches, just infrequently. Are these tests filtered as well?\n\nAll the recorded CQ filtering events have ref equals to `refs/heads/snapshot` or `refs/heads/staging-snapshot`, or `null`. There are some CQ tests running on branches. But there are no recorded filtering event for them.",
+      "parentUuid": "3d4a843a_aeb2aea3",
+      "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
