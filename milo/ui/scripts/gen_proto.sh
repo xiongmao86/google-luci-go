@@ -44,3 +44,4 @@ protoc \
   ./go.chromium.org/luci/swarming/proto/api_v2/swarming.proto \
   ./go.chromium.org/luci/tree_status/proto/v1/tree_status.proto \
   ./infra/appengine/sheriff-o-matic/proto/v1/alerts.proto \
+  ./infra/unifiedfleet/api/v1/rpc/fleet.proto \
