@@ -22,6 +22,14 @@ type Comparison[T any] func(T) *Result
 // It represents a successful or failed comparison.
 type Result struct {
 	failed bool
+	// The header is a structural representation of the name of the test.
+	//
+	// For example equal[int, int] is a test name, consisting of "equal" and
+	// two "int" type parameters.
+	header struct {
+		comparison string
+		types      []string
+	}
 }
 
 // Ok returns whether a Result represents success or failure.

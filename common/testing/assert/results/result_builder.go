@@ -28,3 +28,12 @@ func NewResultBuilder() ResultBuilder {
 func (builder ResultBuilder) Result() *Result {
 	return builder.result
 }
+
+func (builder ResultBuilder) SetName(comparison string, types ...reflect.Type) ResultBuilder {
+	var typeNames []string
+	for _, typ := range types {
+		typeNames = append(typeNames, typ.String())
+	}
+	builder.result.comparison = comparison
+	builder.result.types = typeNames
+}

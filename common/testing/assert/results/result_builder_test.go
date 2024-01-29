@@ -29,3 +29,19 @@ func NewResultBuilder_SmokeTest(t *testing.T) {
 		t.Errorf("unexpected diff (-want +got): %s", diff)
 	}
 }
+
+func TestNewResultBuilder(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name     string
+		expected *Result
+		actual   *Result
+	}{
+		{
+			name:     "empty",
+			expected: nil,
+			actual:   nil,
+		},
+	}
+}
