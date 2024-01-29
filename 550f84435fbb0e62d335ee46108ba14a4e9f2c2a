@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "293f8af0_d727c182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-29T06:33:23Z",
+      "side": 1,
+      "message": "Demo link: https://aredulla-demo-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups",
+      "parentUuid": "11a7bfcf_a8ef7673",
+      "revId": "550f84435fbb0e62d335ee46108ba14a4e9f2c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03a9edad_8ed77c69",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I\u0027ll update the backend to have and handle this flag.",
       "parentUuid": "03a9edad_8ed77c69",
+      "revId": "550f84435fbb0e62d335ee46108ba14a4e9f2c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12d3396_a88f2379",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-01-29T06:33:23Z",
+      "side": 1,
+      "message": "As discussed, will leave this as UI filtering. We can add a flag to the backend later on if the delay from external groups is too annoying.",
+      "parentUuid": "fdec206e_527cb6e9",
       "revId": "550f84435fbb0e62d335ee46108ba14a4e9f2c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
