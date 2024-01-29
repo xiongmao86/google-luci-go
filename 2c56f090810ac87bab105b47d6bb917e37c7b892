@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901ab659_18bd737e",
+        "filename": "common/testing/assert/results/result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-29T22:33:33Z",
+      "side": 1,
+      "message": "Change to \n```\n\tif !r.Ok() \u0026\u0026 !s.Ok() {\n\t\treturn reflect.DeepEqual(r.header, s.header)\n\t}\n\treturn r.Ok() \u0026\u0026 s.Ok()\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "2c56f090810ac87bab105b47d6bb917e37c7b892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
