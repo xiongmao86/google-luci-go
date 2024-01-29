@@ -17,13 +17,12 @@ import TableBody from '@mui/material/TableBody';
 import { render, screen } from '@testing-library/react';
 
 import { createMockHeuristicSuspect } from '@/bisection/testing_tools/mocks/heuristic_suspect_mock';
-import { HeuristicSuspect } from '@/common/services/luci_bisection';
 
 import { HeuristicAnalysisTableRow } from './heuristic_analysis_table_row';
 
-describe('Test HeuristicAnalysisTableRow component', () => {
+describe('<HeuristicAnalysisTableRow />', () => {
   test('if the details for a heuristic suspect are displayed', async () => {
-    const mockSuspect: HeuristicSuspect = createMockHeuristicSuspect('ac52e3');
+    const mockSuspect = createMockHeuristicSuspect('ac52e3');
 
     render(
       <Table>

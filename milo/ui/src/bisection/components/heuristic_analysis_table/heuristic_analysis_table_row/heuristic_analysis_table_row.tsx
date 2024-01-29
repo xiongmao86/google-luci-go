@@ -20,13 +20,15 @@ import TableRow from '@mui/material/TableRow';
 import { nanoid } from 'nanoid';
 
 import { getCommitShortHash } from '@/bisection/tools/commit_formatters';
-import { HeuristicSuspect } from '@/common/services/luci_bisection';
+import { HeuristicSuspect } from '@/proto/go.chromium.org/luci/bisection/proto/v1/heuristic.pb';
 
-interface Props {
-  suspect: HeuristicSuspect;
+export interface HeuristicAnalysisTableRowProps {
+  readonly suspect: HeuristicSuspect;
 }
 
-export function HeuristicAnalysisTableRow({ suspect }: Props) {
+export function HeuristicAnalysisTableRow({
+  suspect,
+}: HeuristicAnalysisTableRowProps) {
   const {
     gitilesCommit,
     reviewUrl,
@@ -39,7 +41,7 @@ export function HeuristicAnalysisTableRow({ suspect }: Props) {
   const reasons = justification.split('\n');
   const reasonCount = reasons.length;
 
-  let suspectDescription = getCommitShortHash(gitilesCommit.id);
+  let suspectDescription = getCommitShortHash(gitilesCommit!.id);
   if (reviewTitle) {
     suspectDescription += `: ${reviewTitle}`;
   }

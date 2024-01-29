@@ -22,15 +22,16 @@ import {
   getFormattedDuration,
   getFormattedTimestamp,
 } from '@/bisection/tools/timestamp_formatters';
-import { Analysis } from '@/common/services/luci_bisection';
+import { GenericCulprit } from '@/bisection/types';
+import { Analysis } from '@/proto/go.chromium.org/luci/bisection/proto/v1/analyses.pb';
 
 import { CulpritsTableCell } from './culprit_table_cell';
 
-interface AnalysisTableProps {
-  analysis: Analysis;
+export interface AnalysisTableRowProps {
+  readonly analysis: Analysis;
 }
 
-export function AnalysisTableRow({ analysis }: AnalysisTableProps) {
+export function AnalysisTableRow({ analysis }: AnalysisTableRowProps) {
   const builderLink = analysis.builder ? linkToBuilder(analysis.builder) : null;
 
   return (
@@ -67,7 +68,7 @@ export function AnalysisTableRow({ analysis }: AnalysisTableProps) {
         )}
       </TableCell>
       <CulpritsTableCell
-        culprits={analysis.culprits}
+        culprits={analysis.culprits.map(GenericCulprit.from)}
         status={analysis.status}
       />
     </TableRow>
