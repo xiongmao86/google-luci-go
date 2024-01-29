@@ -196,6 +196,24 @@
       "parentUuid": "c43ec293_f64a3078",
       "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d7991e_76968649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-29T03:05:10Z",
+      "side": 1,
+      "message": "If you take only builds with second digit 0, you are getting only tip of tree builds.  I don\u0027t know enough of the details of the filtering to know if (last n of ToT) \u003d\u003d\u003d (look at last milestone if not enough samples).\n\nI think either is probably fine for attribution purposes.",
+      "parentUuid": "b291f8fc_092ac746",
+      "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
