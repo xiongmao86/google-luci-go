@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81b5740_dcb196f3",
+        "filename": "common/testing/assert/results/result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-29T21:02:44Z",
+      "side": 1,
+      "message": "Can this be a bool instead of struct?\n```suggestion\ntype Result bool\n\n// Ok returns whether a Result represents success or failure.\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "0f9e6d2b418bb4a55c490ed00c109e6e1472457e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
