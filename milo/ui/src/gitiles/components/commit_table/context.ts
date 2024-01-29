@@ -14,7 +14,7 @@
 
 import { Dispatch, SetStateAction, createContext, useContext } from 'react';
 
-import { GitCommit } from '@/common/services/milo_internal';
+import { Commit } from '@/proto/go.chromium.org/luci/common/proto/git/commit.pb';
 
 const RepoContext = createContext<string | null>(null);
 
@@ -47,7 +47,7 @@ export function useDefaultExpandedState() {
   return ctx;
 }
 
-const CommitContext = createContext<GitCommit | null>(null);
+const CommitContext = createContext<DeepNonNullable<Commit> | null>(null);
 
 export const CommitProvider = CommitContext.Provider;
 

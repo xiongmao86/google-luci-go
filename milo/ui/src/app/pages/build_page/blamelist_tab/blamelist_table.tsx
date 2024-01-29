@@ -15,7 +15,6 @@
 import { memo } from 'react';
 import { useLocalStorage } from 'react-use';
 
-import { QueryBlamelistResponse } from '@/common/services/milo_internal';
 import {
   AuthorContentCell,
   AuthorHeadCell,
@@ -32,12 +31,13 @@ import {
   TitleHeadCell,
 } from '@/gitiles/components/commit_table';
 import { CommitTableBody } from '@/gitiles/components/commit_table/commit_table_body';
+import { QueryBlamelistResponse } from '@/proto/go.chromium.org/luci/milo/proto/v1/rpc.pb';
 
 const BLAMELIST_TABLE_DEFAULT_EXPANDED_KEY = 'blamelist-table-default-expanded';
 
 interface CommitTablePageProps {
   readonly prevCommitCount: number;
-  readonly page: QueryBlamelistResponse;
+  readonly page: DeepNonNullableProps<QueryBlamelistResponse, 'commits'>;
 }
 
 // The table body can be large and expensive to render.
@@ -67,7 +67,9 @@ const CommitTablePage = memo(function CommitTablePage({
 
 export interface BlamelistTableProps {
   readonly repoUrl: string;
-  readonly pages: readonly QueryBlamelistResponse[];
+  readonly pages: ReadonlyArray<
+    DeepNonNullableProps<QueryBlamelistResponse, 'commits'>
+  >;
 }
 
 export function BlamelistTable({ repoUrl, pages }: BlamelistTableProps) {
