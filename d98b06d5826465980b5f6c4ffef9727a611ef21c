@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebcb2f32_3620d2db",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2024-01-29T19:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32297345_6d85f5f4",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 71
+      },
+      "revId": "d98b06d5826465980b5f6c4ffef9727a611ef21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e12bcf_b72ebff7",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59aff268_a2e8f529",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2024-01-29T19:40:22Z",
+      "side": 1,
+      "message": "PTAL, I had to rework a bit from your suggestion because dry-runner was still partially handled below the comment (for `!ck.allowNonOwnerDryRunner`). But I think the result is a good improvement, as the committer and dry-runner cases are now handled exhaustively in their own blocks, and the bottom is purely unprivileged users.",
+      "parentUuid": "29e12bcf_b72ebff7",
+      "range": {
+        "startLine": 269,
+        "startChar": 1,
+        "endLine": 269,
+        "endChar": 19
+      },
+      "revId": "d98b06d5826465980b5f6c4ffef9727a611ef21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd35fd34_27f20f03",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-01-26T21:33:07Z",
       "side": 1,
       "message": "I\u0027d post the same Gerrit message, whether `allowNonOwnerDryRunner` is set or not.\ni.e., `notOwnerNotCommitter` or `notOwnerNotCommitterNotDryRunner`.\n\nThis message is mostly for external committers, and I don\u0027t think the posted message should be different by this option.",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 44
+      },
+      "revId": "d98b06d5826465980b5f6c4ffef9727a611ef21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757309aa_0e7a1e19",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2024-01-29T19:40:22Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand your suggestion, could you be more specific?\n\nThe reason I made this conditional on the option is for projects that don\u0027t set this option. Consider the Chrome Gerrit (doesn\u0027t set this option). If an unpivileged user votes CQ+1 on a CL they don\u0027t own, it seems wrong to say `CV cannot start a Run for ... because the user is neither the CL owner nor a committer nor a dry-runner.` because they even if they were a dry-runner they still could not trigger.",
+      "parentUuid": "cd35fd34_27f20f03",
       "range": {
         "startLine": 290,
         "startChar": 0,
