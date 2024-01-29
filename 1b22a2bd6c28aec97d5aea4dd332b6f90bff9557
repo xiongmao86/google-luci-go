@@ -22,6 +22,30 @@
       },
       "revId": "1b22a2bd6c28aec97d5aea4dd332b6f90bff9557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f357e165_218960f3",
+        "filename": "cv/internal/retention/cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-29T19:28:06Z",
+      "side": 1,
+      "message": "\u003e would you be able to get an estimate of of the existing, old rows to wipe?\n\nWe have ~4 million CL entities. I don\u0027t recall the exact date when the first CL entity is written. Let\u0027s assume Jan 2021 in the worst case. Then it means we need to remove half of the CL entities assuming uniform distribution (Jan 2021 - Jun 2022). Using the public pricing and assume we are out of free-tier. than means an additional 800k for the initial cost which is probably too high from cost PoV. I think what I can do is instead of making it 1 run/CL/tryjob per task, I can make it a batch operation. i.e. in the deleting 200 runs per task for initial and later change it to 20 runs per tasks WDYT?\n\n\n\u003e well, if the intent is to prevent the Appengine instances that are handling PM and RM traffic from being hammered each time the cron runs in an extreme case, I\u0027d consider creating a separate Appengine microservice, like monitor and listener, to isolate the load into dedicated instances.\n\nIt\u0027s not preventing hammering. The intention is to smooth out traffic. If all tasks happen at once, the AppEngine would need to scale up aggressively to handle the traffic. However, the traffic is uniformly distributed across a long time span, then LUCI CV may be able to handle the traffic with the existing resources without any scaling (or adding very few instances during the cleanup time).\n\n\u003e To be honest, I think even a single VM is enough.\n\nYes. I agree. But the visibility sucks and if we have multiple instances, they may be contending with each other to clean up runs unless we build specific mechanisms.",
+      "parentUuid": "c955048d_ede5a666",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 4
+      },
+      "revId": "1b22a2bd6c28aec97d5aea4dd332b6f90bff9557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
