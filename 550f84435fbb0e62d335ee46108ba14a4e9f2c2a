@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c9264cf_54aab8ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-01-29T21:42:33Z",
+      "side": 1,
+      "message": "Thanks! I noticed one bug in the demo: if you type \"mdb/\" in the searchbox while \"Show external groups\" is unchecked, it will show an mdb group on the right panel but you can\u0027t see the group selected on the left. The searchbox filtering should also take the checkbox value into account.",
+      "parentUuid": "293f8af0_d727c182",
+      "revId": "550f84435fbb0e62d335ee46108ba14a4e9f2c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03a9edad_8ed77c69",
         "filename": "auth_service/services/frontend/static/js/groups.js",
         "patchSetId": 1
