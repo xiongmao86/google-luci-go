@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e807d5_8970c1c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-29T19:30:30Z",
+      "side": 1,
+      "message": "I will commit this first and then follow up on [this comment](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5241812/comment/c955048d_ede5a666/) to make it batch operation later.",
+      "revId": "3b615b3a3ac891dab835d829718f3308a7d03d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
