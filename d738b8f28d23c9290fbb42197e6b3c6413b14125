@@ -178,6 +178,24 @@
       "parentUuid": "988aa916_fb806b01",
       "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b291f8fc_092ac746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-29T03:01:28Z",
+      "side": 1,
+      "message": "Why would ignoring those builds improve the attribution?",
+      "parentUuid": "c43ec293_f64a3078",
+      "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
