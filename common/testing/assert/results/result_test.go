@@ -80,6 +80,22 @@ func TestResultEquals(t *testing.T) {
 			rhs:   &Result{},
 			equal: true,
 		},
+		{
+			name:  "different headers",
+			lhs:   &Result{
+				failed: true,
+				header: resultHeader{
+					comparison: "a",
+				},
+			},
+			rhs:   &Result{
+				failed: true,
+				header: resultHeader{
+					comparison: "b",
+				},
+			},
+			equal: false,
+		},
 	}
 
 	for _, tt := range cases {
