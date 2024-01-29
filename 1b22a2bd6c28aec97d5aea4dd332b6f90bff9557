@@ -46,6 +46,30 @@
       },
       "revId": "1b22a2bd6c28aec97d5aea4dd332b6f90bff9557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1010682_eb1386d9",
+        "filename": "cv/internal/retention/cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-29T20:06:46Z",
+      "side": 1,
+      "message": "deleting 200 runs per task sounds good.\nIf it turns out that CV has no performance issues with tasks that delete 200 run entities, maybe, we may keep it with 200-runs / task.\n\nAs of today, CV creates around 7k runs per day, and it\u0027s comparison of ongoing costs from retention ops\n- (7k*$0.4/20)/d ~\u003d $51k /y\n- (7k*$0.4/100)/d ~\u003d $5k\n\nAlthough $46 / year is quite low, I guess it\u0027s pure $ savings. (Also, who knows if CV will grow bigger and create 50k runs per day in the future 😊) Let\u0027s see how CV handles the tasks. Maybe, 100runs/task.",
+      "parentUuid": "f357e165_218960f3",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 4
+      },
+      "revId": "1b22a2bd6c28aec97d5aea4dd332b6f90bff9557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
