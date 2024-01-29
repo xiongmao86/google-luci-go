@@ -33,6 +33,7 @@ export enum UiPage {
   ReleaseNotes = 'release-notes',
   TestVerdict = 'test-verdict',
   TreeStatus = 'tree-status',
+  UFSChromePlatforms = 'ufs-chrome-platforms',
 }
 
 export enum CommonColors {

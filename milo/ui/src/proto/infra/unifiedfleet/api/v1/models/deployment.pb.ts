@@ -1,0 +1,167 @@
+/* eslint-disable */
+import _m0 from "protobufjs/minimal";
+
+export const protobufPackage = "unifiedfleet.api.v1.models";
+
+/** Next tag: 3 */
+export enum PushConfigType {
+  UNSPECIFIED = 0,
+  MOBILECONFIG = 1,
+  PACKAGE = 2,
+}
+
+export function pushConfigTypeFromJSON(object: any): PushConfigType {
+  switch (object) {
+    case 0:
+    case "PUSH_CONFIG_TYPE_UNSPECIFIED":
+      return PushConfigType.UNSPECIFIED;
+    case 1:
+    case "PUSH_CONFIG_TYPE_MOBILECONFIG":
+      return PushConfigType.MOBILECONFIG;
+    case 2:
+    case "PUSH_CONFIG_TYPE_PACKAGE":
+      return PushConfigType.PACKAGE;
+    default:
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum PushConfigType");
+  }
+}
+
+export function pushConfigTypeToJSON(object: PushConfigType): string {
+  switch (object) {
+    case PushConfigType.UNSPECIFIED:
+      return "PUSH_CONFIG_TYPE_UNSPECIFIED";
+    case PushConfigType.MOBILECONFIG:
+      return "PUSH_CONFIG_TYPE_MOBILECONFIG";
+    case PushConfigType.PACKAGE:
+      return "PUSH_CONFIG_TYPE_PACKAGE";
+    default:
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum PushConfigType");
+  }
+}
+
+/**
+ * Payload describes the payload needed in deployment.
+ *
+ * Next tag: 3
+ */
+export interface Payload {
+  /**
+   * It refers to the unique payload name,
+   * e.g. energy_saver, disable_gatekeeper, puppet3_package, ..., etc.
+   */
+  readonly name: string;
+  /** e.g. PUSH_CONFIG_TYPE_MOBILECONFIG */
+  readonly config: PushConfigType;
+  /**
+   * It refers to a g3 path for a profile, e.g.
+   *      //depot/google3/ops/macops/mdm/mega/chrome/profiles/energy_saver.mobileconfig
+   * or refers to a server link for a package, e.g.
+   *      https://macos-server-1.golo.chromium.org/manifests/clpuppet3.plist
+   */
+  readonly path: string;
+}
+
+function createBasePayload(): Payload {
+  return { name: "", config: 0, path: "" };
+}
+
+export const Payload = {
+  encode(message: Payload, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.name !== "") {
+      writer.uint32(10).string(message.name);
+    }
+    if (message.config !== 0) {
+      writer.uint32(16).int32(message.config);
+    }
+    if (message.path !== "") {
+      writer.uint32(26).string(message.path);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): Payload {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePayload() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.name = reader.string();
+          continue;
+        case 2:
+          if (tag !== 16) {
+            break;
+          }
+
+          message.config = reader.int32() as any;
+          continue;
+        case 3:
+          if (tag !== 26) {
+            break;
+          }
+
+          message.path = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): Payload {
+    return {
+      name: isSet(object.name) ? globalThis.String(object.name) : "",
+      config: isSet(object.config) ? pushConfigTypeFromJSON(object.config) : 0,
+      path: isSet(object.path) ? globalThis.String(object.path) : "",
+    };
+  },
+
+  toJSON(message: Payload): unknown {
+    const obj: any = {};
+    if (message.name !== "") {
+      obj.name = message.name;
+    }
+    if (message.config !== 0) {
+      obj.config = pushConfigTypeToJSON(message.config);
+    }
+    if (message.path !== "") {
+      obj.path = message.path;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<Payload>, I>>(base?: I): Payload {
+    return Payload.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<Payload>, I>>(object: I): Payload {
+    const message = createBasePayload() as any;
+    message.name = object.name ?? "";
+    message.config = object.config ?? 0;
+    message.path = object.path ?? "";
+    return message;
+  },
+};
+
+type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+
+export type DeepPartial<T> = T extends Builtin ? T
+  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
+  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
+  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
+  : Partial<T>;
+
+type KeysOfUnion<T> = T extends T ? keyof T : never;
+export type Exact<P, I extends P> = P extends Builtin ? P
+  : P & { [K in keyof P]: Exact<P[K], I[K]> } & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
+
+function isSet(value: any): boolean {
+  return value !== null && value !== undefined;
+}
