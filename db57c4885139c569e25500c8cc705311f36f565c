@@ -16,6 +16,24 @@
       "message": "What\u0027s the plan for back fill?",
       "revId": "db57c4885139c569e25500c8cc705311f36f565c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a9674c_312f2fb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-29T19:29:48Z",
+      "side": 1,
+      "message": "Sadly, a map reduce job to resave the entity :(",
+      "parentUuid": "06dbabdc_a628679d",
+      "revId": "db57c4885139c569e25500c8cc705311f36f565c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
