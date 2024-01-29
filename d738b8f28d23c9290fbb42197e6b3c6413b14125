@@ -214,6 +214,24 @@
       "parentUuid": "b291f8fc_092ac746",
       "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b638a5fb_8aeecedd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-29T03:14:29Z",
+      "side": 1,
+      "message": "go/cros-test-filtering does not state that it excludes failures from builds on branches. \"look at last milestone if not enough samples\" does not confine the samples to ToT builds. It merely uses the test results from the previous milestones.",
+      "parentUuid": "10d7991e_76968649",
+      "revId": "d738b8f28d23c9290fbb42197e6b3c6413b14125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
