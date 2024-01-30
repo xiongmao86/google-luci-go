@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf87c338_c7969cf3",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T01:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25f8901c_1a3c28d6",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "264a0b48ab85a4adafda25396a2dbd37b3566804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00d63e5c_df6c5e1c",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-01-29T00:04:16Z",
       "side": 1,
       "message": "```suggestion\n  // The percent of artifacts that should be exported to BigQuery.\n```",
+      "revId": "264a0b48ab85a4adafda25396a2dbd37b3566804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b05fd1_2be1a81f",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T01:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d63e5c_df6c5e1c",
       "revId": "264a0b48ab85a4adafda25396a2dbd37b3566804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbb927e_d1f95a4a",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T01:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b17a36_ef2f2cd2",
+      "revId": "264a0b48ab85a4adafda25396a2dbd37b3566804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0237fad5_0dbe352b",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-01-29T03:54:16Z",
       "side": 1,
       "message": "export_percent\n```suggestion\n  int64 export_percent \u003d 2;\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "264a0b48ab85a4adafda25396a2dbd37b3566804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a7210b_cf138fb9",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T01:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0237fad5_0dbe352b",
       "range": {
         "startLine": 34,
         "startChar": 8,
