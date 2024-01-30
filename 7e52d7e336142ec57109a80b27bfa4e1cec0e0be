@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "755cfc0f_ea6d8d63",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T05:59:49Z",
+      "side": 1,
+      "message": "\u003e This makes me think whether we should return commit positions in string.\n\n`int64` is actually encoded as a string automatically in JS (with our current setup) so we don\u0027t need to worry about that. We won\u0027t lose any precision if we do not attempt to convert a string represented `int64` to a number. Given that\n1. it\u0027s unlikely that we will need to convert the commit position, and\n2. commit position usually is pretty small to trigger the precision issue,\nI don\u0027t think we need to return commit position as a string.\n\nBut it is a bit inconvenient that some of the RPCs return commit position as int32 (buildbucket) while others return the commit position as int64 (everything else).\n\n\u003e For the counts of changepoints in a group,we can use int32 if we really want to save some space.\n\nIt\u0027s not about saving space. I don\u0027t think the extra space will matter. It\u0027s the fact that in JS, we need to treat `int64` differently. It\u0027s a bit annoying that we need to convert string `int64` to numbers when we want to compare them.\nThat said, we don\u0027t want the language of the RPC caller dictate the data type we use in our proto files. But if it make sense to use int32 for those fields, we can get a nice bonus that those fields can just be treated like regular numbers in JS.",
+      "parentUuid": "86224ce8_3b5eac2c",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 9
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb56c319_118a4d7c",
         "filename": "analysis/rpc/test_variant_branches.go",
         "patchSetId": 3
