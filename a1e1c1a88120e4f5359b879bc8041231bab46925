@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9f13e4_09c92c5d",
+        "filename": "milo/ui/src/app/pages/build_page/blamelist_tab/blamelist_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-30T02:55:14Z",
+      "side": 1,
+      "message": "nit: Should this be extracted to a type?",
+      "revId": "a1e1c1a88120e4f5359b879bc8041231bab46925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
