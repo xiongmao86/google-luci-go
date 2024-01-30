@@ -488,7 +488,7 @@ func generateChanges(ctx context.Context, authDBRev int64, dryRun bool) ([]*Auth
 				Kind:       entityKind("AuthDBChange", dryRun),
 				Parent:     constructLogRevisionKey(ctx, authDBRev, dryRun),
 				AuthDBRev:  getInt64Prop(pm, "auth_db_rev"),
-				Who:        getStringProp(pm, "modified_by"),
+				Who:        getIdentityProp(pm, "modified_by"),
 				When:       getTimeProp(pm, "modified_ts"),
 				Comment:    getStringProp(pm, "auth_db_change_comment"),
 				AppVersion: getStringProp(pm, "auth_db_app_version"),
@@ -869,6 +869,18 @@ func getDatastoreKey(pm datastore.PropertyMap) *datastore.Key {
 
 func getBoolProp(pm datastore.PropertyMap, key string) bool {
 	return getProp(pm, key).(bool)
+}
+
+func getIdentityProp(pm datastore.PropertyMap, key string) string {
+	raw := getProp(pm, key)
+	switch raw.(type) {
+	case string:
+		return raw.(string)
+	case []byte:
+		return string(raw.([]byte))
+	default:
+		return ""
+	}
 }
 
 func getStringSliceProp(pm datastore.PropertyMap, key string) []string {
