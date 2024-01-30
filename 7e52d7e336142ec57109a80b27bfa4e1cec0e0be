@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6ece81_72316f22",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T05:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab4bf687_ee47cb4a",
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a88b79b3_40afc59f",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-30T00:44:39Z",
       "side": 1,
       "message": "Nits: test_variant_branches",
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d300c14_5f66c681",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T05:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a88b79b3_40afc59f",
       "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86224ce8_3b5eac2c",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T05:45:35Z",
+      "side": 1,
+      "message": "This count this `int64` because this is this count is processed and saved in the backend. \nThis count is different from the count of number of changepoints and doesn\u0027t involves grouping. \n\nFor the counts of changepoints in a group,we can use int32 if we really want to save some space. \n\nAbout the JS precision problem . How big the integer need to be to have this problem? This makes me think whether we should return commit positions in string.",
+      "parentUuid": "4195c0e0_0e174322",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 9
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb56c319_118a4d7c",
         "filename": "analysis/rpc/test_variant_branches.go",
         "patchSetId": 3
@@ -71,6 +131,24 @@
       "writtenOn": "2024-01-30T00:44:39Z",
       "side": 1,
       "message": "May be `defer cancel()` in line 115? If there is an error in line 117 then cancel() will not be called.",
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef5d77d_4e7f0647",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T05:45:35Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "fb56c319_118a4d7c",
       "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cd26e8_1f373a24",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T05:45:35Z",
+      "side": 1,
+      "message": "yes, the finalized and finalizing segments are added with the function `toSegmentsProto` below. I copied the logic from the source code you linked above.",
+      "parentUuid": "93c3b175_f2f2d9d6",
+      "range": {
+        "startLine": 127,
+        "startChar": 19,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03475bf2_671b5961",
@@ -111,6 +213,30 @@
       "writtenOn": "2024-01-30T00:44:39Z",
       "side": 1,
       "message": "Possibly we want to log the name instead of the index for debugging purpose?",
+      "range": {
+        "startLine": 352,
+        "startChar": 32,
+        "endLine": 352,
+        "endChar": 41
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed8e3a9_ec126998",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T05:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03475bf2_671b5961",
       "range": {
         "startLine": 352,
         "startChar": 32,
