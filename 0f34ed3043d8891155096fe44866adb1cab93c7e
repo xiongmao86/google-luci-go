@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "872e0284_d45553ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-30T01:59:03Z",
+      "side": 1,
+      "message": "jfyi, the cron will start at 6pm in PT",
+      "parentUuid": "478e683a_693f55a5",
+      "revId": "0f34ed3043d8891155096fe44866adb1cab93c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac5e7506_3533a292",
         "filename": "cv/internal/retention/run.go",
         "patchSetId": 3
