@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acfc6b9_99a68497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-01-30T03:10:53Z",
+      "side": 1,
+      "message": "It might make sense to make the pager component more generic, but I just kept it in the tree status section for now.",
+      "revId": "24de4b3011bbf67a91e343412a5403db567c3abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
