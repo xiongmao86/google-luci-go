@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fd1cbe_fc474863",
+        "filename": "milo/ui/src/common/components/params_pager/params_pager.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T05:47:18Z",
+      "side": 1,
+      "message": "nit: nextPageToken cannot be null.",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 45
+      },
+      "revId": "510dc61636e8f29433ffa5a54cd44b45dde75c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8ba2f3_8308fc26",
+        "filename": "milo/ui/src/common/components/params_pager/params_pager.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T05:47:18Z",
+      "side": 1,
+      "message": "nit: not needed.",
+      "range": {
+        "startLine": 88,
+        "startChar": 48,
+        "endLine": 88,
+        "endChar": 54
+      },
+      "revId": "510dc61636e8f29433ffa5a54cd44b45dde75c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
