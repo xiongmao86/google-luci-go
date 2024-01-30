@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0ea08a_58e6ec54",
+        "filename": "milo/ui/src/app/pages/build_page/custom_bug_link/custom_bug_link.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T02:55:07Z",
+      "side": 1,
+      "message": "Just exporting this as a convention. Some times its useful when the component is not simply declared in the HTML template.\nIn practice, whether we export it or not, the parent the component must be aware of prop type anyway. Exporting it does not break encapsulation.",
+      "parentUuid": "6e918090_6b46e190",
+      "revId": "ee81e410154e9e51fab1e381a8ae1f49bf82c340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba6822e7_20e0557e",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-30T02:45:03Z",
       "side": 1,
       "message": "nit: should `insecure` have a default value of `location.protocol \u003d\u003d\u003d \u0027http:\u0027` and then we can make it optional?",
+      "revId": "ee81e410154e9e51fab1e381a8ae1f49bf82c340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac4bef3_f50b8264",
+        "filename": "milo/ui/src/common/hooks/prpc_clients.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T02:55:07Z",
+      "side": 1,
+      "message": "That doesn\u0027t work when the host is not self (or `\"\"`).\ni.e. insecure should always be true when we are pointing to a resultdb, buildbucket, etc.\n`insecure: location.protocol \u003d\u003d\u003d \u0027http:\u0027` really is just an exception to accommodate local development.\n\nWe might be able to get rid of this if we allow the config to specify the whole URL instead of just the host. But I\u0027m not sure if we want to do that. It takes some effort for not much gain, and may add an additional point for attack",
+      "parentUuid": "ba6822e7_20e0557e",
       "revId": "ee81e410154e9e51fab1e381a8ae1f49bf82c340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
