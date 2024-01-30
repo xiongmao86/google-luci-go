@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9c5a13_34b5ca4c",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T04:33:12Z",
+      "side": 1,
+      "message": "Do you mean `GeneralState \u003d OPEN`?\n\nAlso perhaps we should mention about the name returned will be `trees/%s/status/fallback`?",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "d1d2a0592cb32d75efa02b5292bffa87b3a46ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
