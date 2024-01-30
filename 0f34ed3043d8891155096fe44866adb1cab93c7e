@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "478e683a_693f55a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-30T01:58:19Z",
+      "side": 1,
+      "message": "LGTM-ing and landing, hoping that a new binary will be built and deployed to dev in a few mins.",
+      "revId": "0f34ed3043d8891155096fe44866adb1cab93c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac5e7506_3533a292",
         "filename": "cv/internal/retention/run.go",
         "patchSetId": 3
