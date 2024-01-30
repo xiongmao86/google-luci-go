@@ -16,6 +16,24 @@
       "message": "I\u0027d highly recommend adding a \"reserved\" statement for tag number 3, just in case anyone has serialized a spec somewhere and we reuse this tag in the future.",
       "revId": "049f680d632c3906933643dc616299335aa0611c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4427e48b_7c302977",
+        "filename": "vpython/api/vpython/spec.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-30T06:12:14Z",
+      "side": 0,
+      "message": "I thought because we only use text proto we don\u0027t need te reserve number 3 since it\u0027s not part of the text spec. But TIL that we can also reserve field name. Done.",
+      "parentUuid": "b545bca8_a9ab8c1c",
+      "revId": "049f680d632c3906933643dc616299335aa0611c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
