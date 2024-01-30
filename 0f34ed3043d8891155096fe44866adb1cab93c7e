@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "385eed44_7a5bf262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-30T02:10:07Z",
+      "side": 1,
+      "message": "I\u0027m sorry. I made a bad decision. I should have just keep this as it is. A new binary is rejecting the TQ tasks with 404. I will revert this CL.",
+      "parentUuid": "872e0284_d45553ea",
+      "revId": "0f34ed3043d8891155096fe44866adb1cab93c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac5e7506_3533a292",
         "filename": "cv/internal/retention/run.go",
         "patchSetId": 3
