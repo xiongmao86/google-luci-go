@@ -16,6 +16,24 @@
       "message": "Sorry I can\u0027t make the CL smaller.\nThings to look for:\n1. enums are now typescript enums (encoded as numbers at runtime) instead of strings. If we use enums as strings (e.g. render direclty into HTML) in the past, we now need to convert it to a string first. I tried my best to find most cases, but I might\u0027ve missed some.\n2. empty arrays are now `[]` instead of `undefined`. So the way we check empty arrays also need to change.\n3. All message type fields are now \"nullable\" in the type interface. We need to cast them at some point. I\u0027m not sure if all the castings are valid. PTAL at `@/bisection/types`.\n4. The way we share the implementation of components between analysis and test analysis is changed. Due to the new enum representation, we now need to convert Analysis/TestAnalysis into GenericAnalysis before passing them to the shared components. Otherwise we will need to hard code a lot of logic to deal with the difference between types. I think this is a better approach anyway.",
       "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89194494_55bf6731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T00:10:33Z",
+      "side": 1,
+      "message": "Also made some code style update to make some code adhere to the new standard patterns. (e.g. `describe(\u0027\u003cAComponent /\u003e\u0027)` instead of `describe(\u0027Test AComponent component\u0027)`. cc:mdraz@google.com",
+      "parentUuid": "95fa8835_67f19f03",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
