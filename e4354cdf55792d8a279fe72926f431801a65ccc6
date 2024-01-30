@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3e71a2_407b3589",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T06:11:50Z",
+      "side": 1,
+      "message": "GeneralState?",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "e4354cdf55792d8a279fe72926f431801a65ccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5662212_27c1a8b0",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T06:11:50Z",
+      "side": 1,
+      "message": "Nits: extra space",
+      "range": {
+        "startLine": 45,
+        "startChar": 59,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "e4354cdf55792d8a279fe72926f431801a65ccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
