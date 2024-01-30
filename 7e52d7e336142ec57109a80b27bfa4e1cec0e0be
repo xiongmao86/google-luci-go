@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b02970c_86e97b1a",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T06:10:27Z",
+      "side": 1,
+      "message": "I see. WDYT about moving the `analysis.Run(tvb)` into `toSegmentsProto` to simplyfy the signature?\n\nSo we will have\n\n```\nfunc toSegmentsProto(tvb *testvariantbranch.Entry) []*pb.Segment {\n  inputBufferSegments :\u003d analysis.Run(tvb)\n  // Remaining of the code\n}\n```\n\nThe reason is that the input segments can be calculated using tvb, so we do not need to pass both as function argument.",
+      "parentUuid": "34cd26e8_1f373a24",
+      "range": {
+        "startLine": 127,
+        "startChar": 19,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03475bf2_671b5961",
         "filename": "analysis/rpc/test_variant_branches.go",
         "patchSetId": 3
