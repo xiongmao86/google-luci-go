@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4bf687_ee47cb4a",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T00:44:39Z",
+      "side": 1,
+      "message": "Can we state what will happen if more than 100 are requested?",
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88b79b3_40afc59f",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T00:44:39Z",
+      "side": 1,
+      "message": "Nits: test_variant_branches",
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb56c319_118a4d7c",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T00:44:39Z",
+      "side": 1,
+      "message": "May be `defer cancel()` in line 115? If there is an error in line 117 then cancel() will not be called.",
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c3b175_f2f2d9d6",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T00:44:39Z",
+      "side": 1,
+      "message": "I think this only handles the input buffer segment. We still need to add the finalizing and finalized segments.\n\nHave a look at [1], [2] where the segments are being joined together for the BQ Exporter.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/changepoints/bqexporter/bqexporter.go;l\u003d99?q\u003dToPartialBigQueryRow\n\n[2] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/changepoints/bqexporter/bqexporter.go;l\u003d142",
+      "range": {
+        "startLine": 127,
+        "startChar": 19,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03475bf2_671b5961",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-30T00:44:39Z",
+      "side": 1,
+      "message": "Possibly we want to log the name instead of the index for debugging purpose?",
+      "range": {
+        "startLine": 352,
+        "startChar": 32,
+        "endLine": 352,
+        "endChar": 41
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
