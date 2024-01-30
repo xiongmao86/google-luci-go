@@ -34,6 +34,126 @@
       "parentUuid": "95fa8835_67f19f03",
       "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598d32d4_1895b444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T04:43:39Z",
+      "side": 1,
+      "message": "1. I found some other cases where enum are used. I think the best week to find all of them is to check the UI.  \n3. The ListTestAnalyses and GetTestAnalysis RPCs implements field mask which means any field can be null if the caller specific a field mask to not include these fields. Should we make every field optional then in `types.ts` then? \n4. Thanks! This is every elegant. \n\nIt looks good to me overall. Thanks for your effort to improve the bisection UI!.",
+      "parentUuid": "89194494_55bf6731",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d14698_31ea7512",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T04:43:39Z",
+      "side": 1,
+      "message": "I think the path should be snake_case here.",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb63a670_43ee292a",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/table_row/analysis_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T04:43:39Z",
+      "side": 1,
+      "message": "enum, need to convert to string.",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39012704_781c0b5d",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/table_row/test_analysis_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T04:43:39Z",
+      "side": 1,
+      "message": "enum, need to convert to string",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4f8458_a35c3543",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T04:43:39Z",
+      "side": 1,
+      "message": "`analysis.buildFailureType` is a enum, we need to convert it into a string: `buildFailureTypeToJSON(analysis.buildFailureType)`\n\nSame update need to be made to `analysis_table_row.tsx`",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055debd0_e3610bb8",
+        "filename": "milo/ui/src/bisection/components/heuristic_analysis_table/heuristic_analysis_table_row/heuristic_analysis_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T04:43:39Z",
+      "side": 1,
+      "message": "confidenceLevel is an enum, we need to convert to string",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16e9852_0a8cae01",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T04:43:39Z",
+      "side": 1,
+      "message": "Just curious, why sometimes we use `!` and sometimes use `assertNonNullable(..)` ?",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
