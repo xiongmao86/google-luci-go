@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4195c0e0_0e174322",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T04:04:49Z",
+      "side": 1,
+      "message": "I noticed that we use a lot of `int64` for the count fields. This is intentional? This causes the number to be represented as string in the frontend since JS have precision problem when using `number` to encode large integers.\n\nTheoretically, it\u0027s possible for the some counts to exceed the upper limit of int32 (e.g. when all the results are grouped together in the same regression group, etc). In practice, I don\u0027t think this will ever happen. If it does, I suspect we will run into query performance problem first given the insane amount of rows the query need to fetch.",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 9
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb56c319_118a4d7c",
         "filename": "analysis/rpc/test_variant_branches.go",
         "patchSetId": 3
