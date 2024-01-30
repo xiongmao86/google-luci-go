@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "189dc148_77a5d746",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/recent_regression_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T03:03:18Z",
+      "side": 1,
+      "message": "I think it\u0027s somewhat important to convey that this is an average of average.\nAnd given that this is a tooltip, we can afford to be a bit more wordy here.",
+      "parentUuid": "2c6ed1c9_e766f425",
+      "revId": "061782d949869d95766686e66c84db3648781d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3017f279_ab956758",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11228cb6_59cce0bb",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/recent_regression_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T03:03:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3017f279_ab956758",
+      "revId": "061782d949869d95766686e66c84db3648781d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a992592_5ed95987",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-01-30T02:34:00Z",
       "side": 1,
       "message": "This \n``` \nDeepNonNullableProps\u003c\n      ChangepointGroupSummary,\n      \u0027canonicalChangepoint\u0027 | \u0027statistics\u0027\n    \u003e\n```\nis also defined in regression_row.tsx line 45. Can we extract the definition and reuse it?",
+      "revId": "061782d949869d95766686e66c84db3648781d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f24addf_f291594a",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/recent_regression_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T03:03:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a992592_5ed95987",
       "revId": "061782d949869d95766686e66c84db3648781d1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -34,6 +34,24 @@
       "parentUuid": "5d818d40_dfea582e",
       "revId": "eceaa202284f418608e73c0651812d17ecef7113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e35ad20_cd9cbd3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T03:03:18Z",
+      "side": 1,
+      "message": "that\u0027s a very good point. However, linking the blamelist to the regresion details page does not seem right either. We might need to tweak presentation a bit to make that behavior obvious.\nI\u0027ll explore some options and let\u0027s address the presentation in a follow up CL.\nFor now, I renamed \"history\" to \"details\".",
+      "parentUuid": "7f8fe301_07d90793",
+      "revId": "eceaa202284f418608e73c0651812d17ecef7113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
