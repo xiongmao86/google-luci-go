@@ -16,6 +16,24 @@
       "message": "Demo: https://14957-133f6bd-weiweili-recent-regression-page-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/recent-regressions\n\nUnit tests are not added yet. This page so far is mostly a simple data-to-html mapping. And I plan to change the structure of the HTML/components a bit in later CLs. Will add unit tests later.",
       "revId": "eceaa202284f418608e73c0651812d17ecef7113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8fe301_07d90793",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-30T02:34:00Z",
+      "side": 1,
+      "message": "Can we get rid of the history column and set the link to the segment view in the blamelist column? \nBecause I think the word `history` makes think of looking at the test history of the canonical test. \nAnd it\u0027s not easy to get the blamelist via commit position for projects other than chromium.",
+      "parentUuid": "5d818d40_dfea582e",
+      "revId": "eceaa202284f418608e73c0651812d17ecef7113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
