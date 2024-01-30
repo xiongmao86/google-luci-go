@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b9ab28_11fc59e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-30T23:20:04Z",
+      "side": 1,
+      "message": "LGTM + nits\n\nI don\u0027t fully grasp the design choices. From what I can tell, it seems okay",
+      "revId": "79d967a88dfe947071a8957817c9e6b825416c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

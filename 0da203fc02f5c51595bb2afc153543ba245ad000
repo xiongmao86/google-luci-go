@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439409b6_0ab1d2f6",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-30T23:20:04Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 145,
+        "startChar": 50,
+        "endLine": 145,
+        "endChar": 52
+      },
+      "revId": "0da203fc02f5c51595bb2afc153543ba245ad000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa26616d_780281cc",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-30T23:20:04Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 164,
+        "startChar": 50,
+        "endLine": 164,
+        "endChar": 52
+      },
+      "revId": "0da203fc02f5c51595bb2afc153543ba245ad000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811a39a1_28cadd01",
+        "filename": "common/testing/assert/assert_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-30T23:20:04Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "0da203fc02f5c51595bb2afc153543ba245ad000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
