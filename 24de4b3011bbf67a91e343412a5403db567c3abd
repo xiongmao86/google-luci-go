@@ -16,6 +16,93 @@
       "message": "It might make sense to make the pager component more generic, but I just kept it in the tree status section for now.",
       "revId": "24de4b3011bbf67a91e343412a5403db567c3abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8af1fe_0d70e930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T03:34:03Z",
+      "side": 1,
+      "message": "Ack. But I think it\u0027s already generic enough. And moving it to `@/common` can promote the usage of this component and therefore making it more generic overtime.",
+      "parentUuid": "7acfc6b9_99a68497",
+      "revId": "24de4b3011bbf67a91e343412a5403db567c3abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9fcd90_6344a9b2",
+        "filename": "milo/ui/src/tree_status/components/params_pager/params_pager.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T03:34:03Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird to import from builder page here. The default page size is specific to builder page as well.\n\nMaybe move those symbols to `@/common/tools/paging_param_utils`.\n\nEven better, we can move this component to `@/common/params_pager`. I think its generic enough. And if not, moving it to `@/common/params_pager` can promote its usage and help us make it more generic as it\u0027s get used by other pages.",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 75
+      },
+      "revId": "24de4b3011bbf67a91e343412a5403db567c3abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68d8646_422ecd09",
+        "filename": "milo/ui/src/tree_status/components/params_pager/params_pager.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T03:34:03Z",
+      "side": 1,
+      "message": "this contains non-trivial logic. Maybe add a unit test?",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "24de4b3011bbf67a91e343412a5403db567c3abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278645ce_f6522d4e",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-30T03:34:03Z",
+      "side": 1,
+      "message": "Q: why do we need this?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "24de4b3011bbf67a91e343412a5403db567c3abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
