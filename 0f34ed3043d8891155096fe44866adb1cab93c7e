@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5e7506_3533a292",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-30T01:55:16Z",
+      "side": 1,
+      "message": "Q1. Is Sort() necessary? Wouldn\u0027t the keys be sorted already in ascending order? If Sort() is necessary, can it be sorted inside the processor, not in scheduler?\nQ2. Can the loop in L116 create a slice of strings?\n\nIf Sort() is removed and findRunsToWipeoutForProject() returns a slice of strings, then this function doesn\u0027t have to recreate the same size of slices as input.",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "0f34ed3043d8891155096fe44866adb1cab93c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
