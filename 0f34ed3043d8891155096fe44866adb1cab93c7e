@@ -75,6 +75,30 @@
       },
       "revId": "0f34ed3043d8891155096fe44866adb1cab93c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c45b95_3464a413",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-30T17:30:44Z",
+      "side": 1,
+      "message": "I agree this is likely repetitive work. This is mostly for ensuring `common.DistributeOffset` computes a deterministic result. All these are moot now after [this new change](https://crrev.com/c/5250712) I\u0027ve created that utilize dispatcher.Channel to further optimize task scheduling where sort is definitely needed because input order is no longer guaranteed.",
+      "parentUuid": "ac5e7506_3533a292",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "0f34ed3043d8891155096fe44866adb1cab93c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
