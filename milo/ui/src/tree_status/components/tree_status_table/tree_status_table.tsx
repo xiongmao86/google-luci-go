@@ -36,20 +36,22 @@ export function TreeStatusTable({ status }: TreeStatusTableProps) {
 
   const fit = { width: '1px', whiteSpace: 'nowrap' };
   return (
-    <Table size="small">
-      <TableHead>
-        <TableRow>
-          <TableCell sx={fit}>Tree Status</TableCell>
-          <TableCell>Message</TableCell>
-          <TableCell sx={fit}>When</TableCell>
-          <TableCell sx={fit}>Who</TableCell>
-        </TableRow>
-      </TableHead>
-      <TableBody>
-        {status.map((status) => {
-          return <TreeStatusRow key={status.name} status={status} />;
-        })}
-      </TableBody>
-    </Table>
+    <>
+      <Table size="small">
+        <TableHead>
+          <TableRow>
+            <TableCell sx={fit}>Tree Status</TableCell>
+            <TableCell>Message</TableCell>
+            <TableCell sx={fit}>When</TableCell>
+            <TableCell sx={fit}>Who</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {status.map((status) => {
+            return <TreeStatusRow key={status.name} status={status} />;
+          })}
+        </TableBody>
+      </Table>
+    </>
   );
 }
