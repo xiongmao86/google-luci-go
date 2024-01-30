@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069762e4_d5074f8d",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-01-30T05:11:00Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 578,
+        "startChar": 68,
+        "endLine": 578,
+        "endChar": 74
+      },
+      "revId": "ef398fa3eb1b52c48a6914c83f412bada91955b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
