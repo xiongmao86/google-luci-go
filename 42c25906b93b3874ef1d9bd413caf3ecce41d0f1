@@ -63,6 +63,30 @@
       },
       "revId": "42c25906b93b3874ef1d9bd413caf3ecce41d0f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c71c6e0_e759fddb",
+        "filename": "cv/internal/retention/cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-31T22:40:53Z",
+      "side": 1,
+      "message": "I slightly more prefer to set 2 days delay in the retention period for cls and tryjobs, because it\u0027s large enough to cover most DistributeOffset() that we\u0027d probably set. I know you are planning to set it to an hour, though.\n\nThat said, both sound like good solutions. Please make your own choice and update the CL. thanks",
+      "parentUuid": "0c103866_3f035acc",
+      "range": {
+        "startLine": 46,
+        "startChar": 72,
+        "endLine": 46,
+        "endChar": 88
+      },
+      "revId": "42c25906b93b3874ef1d9bd413caf3ecce41d0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
