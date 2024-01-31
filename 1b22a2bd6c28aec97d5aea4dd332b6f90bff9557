@@ -70,6 +70,30 @@
       },
       "revId": "1b22a2bd6c28aec97d5aea4dd332b6f90bff9557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d182bf6_7f817aae",
+        "filename": "cv/internal/retention/cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-31T20:19:21Z",
+      "side": 1,
+      "message": "changed to wipeout 200 CLs per task as discussed similar to how runs are wiped out. Sorry for the giant CL. As a lot of code is repetitive to wipe out run implemention, I can break it down if you think it will make your review easier.",
+      "parentUuid": "c1010682_eb1386d9",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 4
+      },
+      "revId": "1b22a2bd6c28aec97d5aea4dd332b6f90bff9557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
