@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5df98b_27c3da2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-31T22:01:36Z",
+      "side": 1,
+      "message": "lgtm, but a suggestion",
+      "revId": "42c25906b93b3874ef1d9bd413caf3ecce41d0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95792d6c_b5aaa706",
+        "filename": "cv/internal/retention/cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-31T22:01:36Z",
+      "side": 1,
+      "message": "Can you add a few days of delay here?\n\n1. In most cases, the last updated time stamp of CL snapshots is the time that the last CV run finishes and CV posts a comment (or unvote)\n2. Therefore, in most cases, the last updated time of the CL snapshots are close to the endtime of the last CQ run.\n3. wipeoutRun() removes Run entities, based on the creation time.\n4. It\u0027s quite possible that CLs are still referenced by the old CQ runs unless the corresponding wipeoutRuns() tasks are executed earlier.\n\nWDYT of adding 2 days delay into this cutoff time just to avoid unnecessary DS lookup?",
+      "range": {
+        "startLine": 46,
+        "startChar": 72,
+        "endLine": 46,
+        "endChar": 88
+      },
+      "revId": "42c25906b93b3874ef1d9bd413caf3ecce41d0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
