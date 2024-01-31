@@ -99,3 +99,50 @@ func TestProjectConfigValidator(t *testing.T) {
 		})
 	})
 }
+
+func TestServiceConfigValidator(t *testing.T) {
+	t.Parallel()
+
+	validate := func(cfg *configpb.Config) error {
+		c := validation.Context{Context: context.Background()}
+		validateServiceConfig(&c, cfg)
+		return c.Finalize()
+	}
+
+	Convey("config template is valid", t, func() {
+		content, err := os.ReadFile(
+			"../../configs/service/template.cfg",
+		)
+		So(err, ShouldBeNil)
+		cfg := &configpb.Config{}
+		So(prototext.Unmarshal(content, cfg), ShouldBeNil)
+		So(validate(cfg), ShouldBeNil)
+	})
+
+	Convey("valid config is valid", t, func() {
+		cfg := CreatePlaceHolderServiceConfig()
+		So(validate(cfg), ShouldBeNil)
+	})
+
+	Convey("bq artifact export config", t, func() {
+		cfg := CreatePlaceHolderServiceConfig()
+		Convey("is nil", func() {
+			cfg.BqArtifactExportConfig = nil
+			So(validate(cfg), ShouldNotBeNil)
+		})
+
+		Convey("percentage smaller than 0", func() {
+			cfg.BqArtifactExportConfig = &configpb.BqArtifactExportConfig{
+				ExportPercent: -1,
+			}
+			So(validate(cfg), ShouldNotBeNil)
+		})
+
+		Convey("percentage bigger than 100", func() {
+			cfg.BqArtifactExportConfig = &configpb.BqArtifactExportConfig{
+				ExportPercent: 101,
+			}
+			So(validate(cfg), ShouldNotBeNil)
+		})
+	})
+}
