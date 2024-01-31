@@ -17,10 +17,16 @@ package model
 import (
 	"context"
 	"fmt"
+	"reflect"
 	"time"
 
+	"google.golang.org/protobuf/types/known/timestamppb"
+
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+
+	"go.chromium.org/luci/swarming/server/acls"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 )
@@ -147,6 +153,17 @@ type ResultDBInfo struct {
 	Invocation string `gae:"invocation"`
 }
 
+// ToProto converts ResultDBInfo to an apipb.ResultDBInfo.
+func (p *ResultDBInfo) ToProto() *apipb.ResultDBInfo {
+	if p.Hostname == "" && p.Invocation == "" {
+		return nil
+	}
+	return &apipb.ResultDBInfo{
+		Hostname:   p.Hostname,
+		Invocation: p.Invocation,
+	}
+}
+
 // TaskResultSummary represents the overall result of a task.
 //
 // Parent is a TaskRequest. Key id is always 1.
@@ -257,13 +274,130 @@ type TaskResultSummary struct {
 	ExpirationDelay datastore.Optional[float64, datastore.Unindexed] `gae:"expiration_delay"`
 }
 
+// AbandonedTSToProto returns a timestamppb.Timestamp of the abandoned time in TaskResultSummary.
+func (p *TaskResultSummary) AbandonedTSToProto() *timestamppb.Timestamp {
+	if !p.Abandoned.IsSet() {
+		return nil
+	}
+	return timestamppb.New(p.Abandoned.Get())
+}
+
+// CIPDPinsToProto converts CIPDPins in TaskResultSummary to apipb.CipdPins.
+func (p *TaskResultSummary) CIPDPinsToProto() *apipb.CipdPins {
+	if p.CIPDPins.ToProto() == nil {
+		return nil
+	}
+	return &apipb.CipdPins{
+		ClientPackage: p.CIPDPins.ClientPackage.ToProto(),
+		Packages:      p.CIPDPins.ToProto().GetPackages(),
+	}
+}
+
+// CompletedTSToProto returns a timestamppb.Timestamp of the completed time in TaskResultSummary.
+func (p *TaskResultSummary) CompletedTSToProto() *timestamppb.Timestamp {
+	if !p.Completed.IsSet() {
+		return nil
+	}
+	return timestamppb.New(p.Completed.Get())
+}
+
+// CostsUSD converts the costUSD in TaskResultSummary to a []float32 containting that costUSD.
+func (p *TaskResultSummary) CostsUSD() []float32 {
+	if p.CostUSD == 0 {
+		return nil
+	}
+	return []float32{float32(p.CostUSD)}
+}
+
+// CreatedTSToProto returns a timestamppb.Timestamp of the created time in TaskResultSummary.
+func (p *TaskResultSummary) CreatedTSToProto() *timestamppb.Timestamp {
+	if p.Created.IsZero() {
+		return nil
+	}
+	return timestamppb.New(p.Created)
+}
+
+// MissingCASToProto converts the MissingCAS field to a []*apipb.CASReference.
+func (p *TaskResultSummary) MissingCASToProto() []*apipb.CASReference {
+	if len(p.MissingCAS) == 0 {
+		return nil
+	}
+	resp := make([]*apipb.CASReference, 0, len(p.MissingCAS))
+	for _, cas := range p.MissingCAS {
+		resp = append(resp, cas.ToProto())
+	}
+	return resp
+}
+
+// MissingCIPDToProto converts the MissingCIPD field to a []*apipb.CipdPackage.
+func (p *TaskResultSummary) MissingCIPDToProto() []*apipb.CipdPackage {
+	if len(p.MissingCIPD) == 0 {
+		return nil
+	}
+	resp := make([]*apipb.CipdPackage, 0, len(p.MissingCIPD))
+	for _, pkg := range p.MissingCIPD {
+		resp = append(resp, pkg.ToProto())
+	}
+	return resp
+}
+
+// ModifiedTSToProto returns a timestamppb.Timestamp of the modified time in TaskResultSummary.
+func (p *TaskResultSummary) ModifiedTSToProto() *timestamppb.Timestamp {
+	if p.Modified.IsZero() {
+		return nil
+	}
+	return timestamppb.New(p.Modified)
+}
+
+// StartedTSToProto returns a timestamppb.Timestamp of the started time in TaskResultSummary.
+func (p *TaskResultSummary) StartedTSToProto() *timestamppb.Timestamp {
+	if !p.Started.IsSet() {
+		return nil
+	}
+	return timestamppb.New(p.Started.Get())
+}
+
+// PerformanceStats fetches the performance stats from datsatore.
+// To preserve the same behavior as the python implementation,
+// if there is an error, it will get logged and nil will be returned.
+func (p *TaskResultSummary) PerformanceStats(ctx context.Context) *PerformanceStats {
+	ps := &PerformanceStats{Key: PerformanceStatsKey(ctx, p.TaskRequestKey())}
+	err := datastore.Get(ctx, ps)
+	if err != nil {
+		// TODO(randymaldonado): return a proper error here once the swarming-py -> swarming-go migration is complete.
+		logging.Errorf(ctx, "Error fetching PerformanceStats for task %s: %s", RequestKeyToTaskID(p.TaskRequestKey(), AsRequest), err)
+		return nil
+	}
+	return ps
+}
+
+// TaskAuthInfo is information about the task for ACL checks.
+func (p *TaskResultSummary) TaskAuthInfo() acls.TaskAuthInfo {
+	return acls.TaskAuthInfo{
+		TaskID:    RequestKeyToTaskID(p.TaskRequestKey(), AsRequest),
+		Realm:     p.RequestRealm,
+		Pool:      p.RequestPool,
+		BotID:     p.RequestBotID,
+		Submitter: p.RequestAuthenticated,
+	}
+}
+
 // TaskRequestKey returns the parent task request key or panics if it is unset.
-func (e *TaskResultSummary) TaskRequestKey() *datastore.Key {
-	key := e.Key.Parent()
+func (p *TaskResultSummary) TaskRequestKey() *datastore.Key {
+	key := p.Key.Parent()
 	if key == nil || key.Kind() != "TaskRequest" {
-		panic(fmt.Sprintf("invalid TaskResultSummary key %q", e.Key))
+		panic(fmt.Sprintf("invalid TaskResultSummary key %q", p.Key))
 	}
 	return key
+}
+
+// TaskRunID returns the packed RunResult key for a swarming task.
+func (p *TaskResultSummary) TaskRunID() string {
+	// Returning nil if there was no attempt made.
+	if !p.TryNumber.IsSet() {
+		return ""
+	}
+	return RequestKeyToTaskID(p.TaskRequestKey(), AsRunResult)
 }
 
 // TaskResultSummaryKey construct a summary key given a task request key.
@@ -355,12 +489,42 @@ type PerformanceStats struct {
 	Cleanup OperationStats `gae:"cleanup,lsp,noindex"`
 }
 
+// ToProto converts the PerformanceStats struct to apipb.PerformanceStats.
+func (p *PerformanceStats) ToProto(ctx context.Context) *apipb.PerformanceStats {
+	// TaskResultSummary.PerformanceStats guarantees that there will be a Key
+	// in PerformanceStats, so we perform a DeepEqual with a fresh PerformanceStats
+	// entity with only a key to act as the nil value.
+	if reflect.DeepEqual(*p, PerformanceStats{Key: p.Key}) {
+		return nil
+	}
+	return &apipb.PerformanceStats{
+		BotOverhead:          float32(p.BotOverheadSecs),
+		CacheTrim:            p.CacheTrim.ToProto(),
+		Cleanup:              p.Cleanup.ToProto(),
+		IsolatedDownload:     p.IsolatedDownload.ToProto(ctx),
+		IsolatedUpload:       p.IsolatedUpload.ToProto(ctx),
+		NamedCachesInstall:   p.NamedCachesInstall.ToProto(),
+		NamedCachesUninstall: p.NamedCachesUninstall.ToProto(),
+		PackageInstallation:  p.PackageInstallation.ToProto(),
+	}
+}
+
 // OperationStats is performance stats of a particular operation.
 //
 // Stored as a unindexed subentity of PerformanceStats entity.
 type OperationStats struct {
 	// DurationSecs is how long the operation ran.
 	DurationSecs float64 `gae:"duration"`
+}
+
+// ToProto converts the OperationStats struct to apipb.OperationStats.
+func (p *OperationStats) ToProto() *apipb.OperationStats {
+	if p.DurationSecs == 0 {
+		return nil
+	}
+	return &apipb.OperationStats{
+		Duration: float32(p.DurationSecs),
+	}
 }
 
 // CASOperationStats is performance stats of a CAS operation.
@@ -385,6 +549,45 @@ type CASOperationStats struct {
 	//
 	// It is encoded in a special way, see packedintset.Unpack.
 	ItemsHot []byte `gae:"items_hot"`
+}
+
+// ToProto converts the CASOperationStats struct to apipb.CASOperationStats.
+func (p *CASOperationStats) ToProto(ctx context.Context) *apipb.CASOperationStats {
+	if reflect.DeepEqual(*p, CASOperationStats{}) {
+		return nil
+	}
+	resp := &apipb.CASOperationStats{
+		Duration:           float32(p.DurationSecs),
+		InitialNumberItems: int32(p.InitialItems),
+		InitialSize:        p.InitialSize,
+	}
+	if p.ItemsCold != nil {
+		resp.ItemsCold = p.ItemsCold
+		itemsCold, err := Unpack(p.ItemsCold)
+		if err != nil {
+			logging.Errorf(ctx, err.Error())
+		}
+		resp.NumItemsCold = int64(len(itemsCold))
+		sum := 0
+		for _, val := range itemsCold {
+			sum += val
+		}
+		resp.TotalBytesItemsCold = int64(sum)
+	}
+	if p.ItemsHot != nil {
+		resp.ItemsHot = p.ItemsHot
+		itemsHot, err := Unpack(p.ItemsHot)
+		if err != nil {
+			logging.Errorf(ctx, err.Error())
+		}
+		resp.NumItemsHot = int64(len(itemsHot))
+		sum := 0
+		for _, val := range itemsHot {
+			sum += val
+		}
+		resp.TotalBytesItemsHot = int64(sum)
+	}
+	return resp
 }
 
 // PerformanceStatsKey builds a PerformanceStats key given a task request key.
