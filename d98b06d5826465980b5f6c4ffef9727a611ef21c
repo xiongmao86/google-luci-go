@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c32cae_3677f5a1",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-31T00:38:02Z",
+      "side": 1,
+      "message": "lgtm; thanks for the rework!",
+      "parentUuid": "59aff268_a2e8f529",
+      "range": {
+        "startLine": 269,
+        "startChar": 1,
+        "endLine": 269,
+        "endChar": 19
+      },
+      "revId": "d98b06d5826465980b5f6c4ffef9727a611ef21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd35fd34_27f20f03",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "I don\u0027t quite understand your suggestion, could you be more specific?\n\nThe reason I made this conditional on the option is for projects that don\u0027t set this option. Consider the Chrome Gerrit (doesn\u0027t set this option). If an unpivileged user votes CQ+1 on a CL they don\u0027t own, it seems wrong to say `CV cannot start a Run for ... because the user is neither the CL owner nor a committer nor a dry-runner.` because they even if they were a dry-runner they still could not trigger.",
       "parentUuid": "cd35fd34_27f20f03",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 44
+      },
+      "revId": "d98b06d5826465980b5f6c4ffef9727a611ef21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "918a2092_4f6744a5",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-01-31T00:38:02Z",
+      "side": 1,
+      "message": "ah I see. never mind. it sgtm, then 😊",
+      "parentUuid": "757309aa_0e7a1e19",
       "range": {
         "startLine": 290,
         "startChar": 0,
