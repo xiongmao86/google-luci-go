@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d674ef6_1c0a73a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-01-31T03:48:12Z",
+      "side": 1,
+      "message": "Hi Vadim, would you mind helping me reviewing this CL to setup service-level config for ResultDB. As ResultDB is on GKE, I am not sure if there is any extra step I need to take. Thank you.",
+      "revId": "1f5aad321c37a697f3d5998c2c0013d7b2e1d252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
