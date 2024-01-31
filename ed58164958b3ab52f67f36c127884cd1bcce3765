@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a471a9df_312ed7cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-31T07:45:29Z",
+      "side": 1,
+      "message": "Thanks. Tested and it works fine with the exception of the field mask.\nSent a CL to fix the filed mask here: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5252617\n\n\u003e Should the verificationDetails field be optional?\n\nNo. If you want to use `\u003cCulpritsTableCell /\u003e` in a place where `verificationDetails` is not available. You can make `\u003cCulpritTableRow /\u003e` take `GenericCulprit` from props and make `\u003cCulpritsTableCell /\u003e` take `Omit\u003cGenericCulprit, \u0027verificationDetails\u0027\u003e` (or an equivalent type) from props. \n\nSimply marking `verificationDetails` is not helpful because type casting still need to happen somewhere when a component expect `verificationDetails` to be defined. At the end of the day, there are two types, some components expect an object with a defined `verificationDetails`, the others do not.\n\nIf we want to achieve maximum reusability on all components, we will be using `Pick\u003cPrpcMessageType, \u0027requiredFieldA\u0027 | \u0027requiredFieldB\u0027\u003e` all over the places. But that is very verbose. We can simply stick to some common cases.",
+      "parentUuid": "aeb651e7_8821b6bd",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4d14698_31ea7512",
         "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
         "patchSetId": 1
