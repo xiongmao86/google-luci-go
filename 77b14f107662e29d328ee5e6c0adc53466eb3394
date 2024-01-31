@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b83c2b9_90871123",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-31T01:58:01Z",
+      "side": 1,
+      "message": "\u003e \"extraced\" is a possible misspelling of \"extracted\".\n\nPlease fix.",
+      "parentUuid": "53ac1267_3a096370",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "77b14f107662e29d328ee5e6c0adc53466eb3394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
