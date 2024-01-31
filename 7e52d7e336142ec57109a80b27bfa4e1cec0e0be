@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84be92ca_77fde2d8",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-31T04:06:33Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "ab7584c6_a6c3f57f",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 9
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb56c319_118a4d7c",
