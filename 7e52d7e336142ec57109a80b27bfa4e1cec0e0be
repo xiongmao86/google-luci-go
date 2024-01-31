@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab7584c6_a6c3f57f",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-31T03:16:42Z",
+      "side": 1,
+      "message": "Since we already done it here, shall we update the counts in the other changepoint RPCs to `int32` as well?\n\n\u003e For commit positions, I think it\u0027s unlikely we need to do math on them, I will keep them int64\n\nSGTM. It cannot be addressed here anyway. We need to update (buildbucket + services that imports `GitilesCommit` from BB) or (luci analysis + RDB).",
+      "parentUuid": "b3d82ece_6becd2e1",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 9
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb56c319_118a4d7c",
         "filename": "analysis/rpc/test_variant_branches.go",
         "patchSetId": 3
