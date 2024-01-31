@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aeb651e7_8821b6bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-31T06:49:01Z",
+      "side": 1,
+      "message": "URLs: `/ui/p/chromium/bisection/compile-analysis`\n`/ui/p/chromium/bisection/test-analysis`\n\nI don\u0027t think I get the second part.\nFor example both \u003cCulpritTableRow /\u003e and \u003cCulpritsTableCell /\u003e use the type `GenericCulprit` in their props. \u003cCulpritTableRow /\u003e needs the `verificationDetails` field but \u003cCulpritsTableCell /\u003e doesn\u0027t. The parent to \u003cCulpritsTableCell /\u003e use field mask which exclude this field. Should the `verificationDetails` field be optional?",
+      "parentUuid": "e2ed9749_e0c7f94e",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4d14698_31ea7512",
         "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
         "patchSetId": 1
