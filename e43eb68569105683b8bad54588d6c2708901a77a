@@ -16,6 +16,259 @@
       "message": "PTAL",
       "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0839e754_ef8d33a1",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "This is repeated 3 times (AbandonedTSToProto, CompletedTSToProto, StartedTSToProto) and it is also rather trivial. \n\nBetter to have a tiny helper function inside ToProto implementation. No one else needs these things in public interface.",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 1
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6051a0_39645c8d",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "No one needs these small XXXToProto getters, it should all be part of ToProto implementation for TaskResultSummary. Only TaskResultSummary.ToProto is actually used.",
+      "range": {
+        "startLine": 285,
+        "startChar": 28,
+        "endLine": 285,
+        "endChar": 43
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd3c01b_930603ec",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "This is unnecessary, this field is always set (if it weren\u0027t, it would have been Nullable or Optional). Same for p.Modified.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 2
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d15266_57692004",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "We don\u0027t need to preserve bad code practices from Python implementation. This method should return error instead of logging and ignoring it. This would make this function in isolation look normal. It we still want to ignore bad performance stats, it should be done by the caller. That way bad code practices are localized to where the function is called (one call may ignore the error, but another may not), instead of applied to ALL calls.",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 69
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071e55d1_132a5c74",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "This is unnecessary. If we got a non-nil PerformanceStats from the datastore, it means it is populated already (even if with zeros).",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 2
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4e8c10_b262c147",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "This is odd...",
+      "range": {
+        "startLine": 554,
+        "startChar": 36,
+        "endLine": 554,
+        "endChar": 55
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1184ec1e_667b6772",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "I think it would be better to return this error. We should not have broken entries in datastore. If they happen it is fine to abort the RPC that touches them.",
+      "range": {
+        "startLine": 567,
+        "startChar": 3,
+        "endLine": 567,
+        "endChar": 35
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af2ca11_d5954f7f",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "This is unnecessary, maps are already pointers.",
+      "range": {
+        "startLine": 185,
+        "startChar": 27,
+        "endLine": 185,
+        "endChar": 28
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985d1f54_f2ea8652",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "This already exists: \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/data/packedintset/set.go;l\u003d33\n\nSame for Unpack.",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 9
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24782e71_98cb7e96",
+        "filename": "swarming/server/rpcs/tasks_get_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "I think this should be TaskResultSummary.ToProto(). All these small field \u003d\u003e proto converters should be done inside ToProto and not exposed publicly (no one needs them publicly, they bloat the public interface unnecessarily).\n\nToProto doc should mention that it doesn\u0027t touch PerformanceStats.\n\nFetching entities inside ToProto implementation is:\n1. Somewhat odd, making it fallible.\n2. Forces one to fetch PerformanceStats one by one. For listing APIs (and BQ exports) we\u0027d want to fetch PerformanceStats in parallel using batch calls.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d6f147_202316d0",
+        "filename": "swarming/server/rpcs/tasks_get_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 1,
+      "message": "Use https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/rpcs/base_test.go#148 it will be more concise. I need to migrate other couple of tests to use it as well.\n\nIt would also allow to have a unit test for the ACL check.\n\nIt would be something like:\n\n```\nstate :\u003d NewMockedRequestState()\nstate.MockPerm(\"project:visible-realm\", acls.PermTasksGet)\nctx :\u003d MockRequestState(ctx, state)\n\n...\n// Should pass.\ntrs :\u003d \u0026model.TaskResultSummary{\n   ...\n   RequestRealm: \"project:visible-realm\",\n}\n\n// Should fail with permission error.\ntrs :\u003d \u0026model.TaskResultSummary{\n   ...\n   RequestRealm: \"project:hidden-realm\",\n}\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 4
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

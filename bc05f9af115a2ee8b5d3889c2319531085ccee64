@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42dedef_669ef72b",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-31T20:35:42Z",
+      "side": 0,
+      "message": "please bring it back, it was used intentionally\nit is generally faster that stdlib zlib",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 37
+      },
+      "revId": "bc05f9af115a2ee8b5d3889c2319531085ccee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
