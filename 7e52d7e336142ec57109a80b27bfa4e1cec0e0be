@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3d82ece_6becd2e1",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-31T02:49:26Z",
+      "side": 1,
+      "message": "I update the counts to use `int32`. For commit positions, I think it\u0027s unlikely we need to do math on them, I will keep them `int64`\n\n\n\n\n\n\n\n\n\n\n.",
+      "parentUuid": "755cfc0f_ea6d8d63",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 9
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb56c319_118a4d7c",
         "filename": "analysis/rpc/test_variant_branches.go",
         "patchSetId": 3
@@ -238,6 +262,30 @@
       "side": 1,
       "message": "I see. WDYT about moving the `analysis.Run(tvb)` into `toSegmentsProto` to simplyfy the signature?\n\nSo we will have\n\n```\nfunc toSegmentsProto(tvb *testvariantbranch.Entry) []*pb.Segment {\n  inputBufferSegments :\u003d analysis.Run(tvb)\n  // Remaining of the code\n}\n```\n\nThe reason is that the input segments can be calculated using tvb, so we do not need to pass both as function argument.",
       "parentUuid": "34cd26e8_1f373a24",
+      "range": {
+        "startLine": 127,
+        "startChar": 19,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "7e52d7e336142ec57109a80b27bfa4e1cec0e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836f86e6_1dc023eb",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-01-31T02:49:26Z",
+      "side": 1,
+      "message": "Updated. I also passed in the `changepoints.Analyzer` object to this function to share the mergebuffer",
+      "parentUuid": "4b02970c_86e97b1a",
       "range": {
         "startLine": 127,
         "startChar": 19,
