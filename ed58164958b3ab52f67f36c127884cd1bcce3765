@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2ed9749_e0c7f94e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-31T02:39:35Z",
+      "side": 1,
+      "message": "\u003e I think the best week to find all of them is to check the UI.\n\nCould you give me a few URLs where I can check the UI?\n\n\u003e Should we make every field optional then in types.ts then?\n\nNo. The non-optional fields are required for the components that rely on them to work properly. The parent component needs to ensure that the message queried from the RPCs have those fields defined. Otherwise they should not use any component/function relying on those types.",
+      "parentUuid": "598d32d4_1895b444",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4d14698_31ea7512",
         "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "writtenOn": "2024-01-30T04:43:39Z",
       "side": 1,
       "message": "I think the path should be snake_case here.",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c27904_945ec9a1",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/list_test_analyses_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-31T02:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d14698_31ea7512",
       "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "276bc86b_a2daa4ca",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/table_row/analysis_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-31T02:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb63a670_43ee292a",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39012704_781c0b5d",
@@ -101,6 +155,24 @@
       "writtenOn": "2024-01-30T04:43:39Z",
       "side": 1,
       "message": "enum, need to convert to string",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "173a2973_b6f8bd72",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/table_row/test_analysis_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-31T02:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39012704_781c0b5d",
       "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b68ecd_1f7b1b1b",
+        "filename": "milo/ui/src/bisection/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-31T02:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4f8458_a35c3543",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "055debd0_e3610bb8",
@@ -139,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ffd0b5_8ed5f11a",
+        "filename": "milo/ui/src/bisection/components/heuristic_analysis_table/heuristic_analysis_table_row/heuristic_analysis_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-31T02:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "055debd0_e3610bb8",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a16e9852_0a8cae01",
@@ -152,6 +260,24 @@
       "writtenOn": "2024-01-30T04:43:39Z",
       "side": 1,
       "message": "Just curious, why sometimes we use `!` and sometimes use `assertNonNullable(..)` ?",
+      "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c655df_840d3192",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-31T02:39:35Z",
+      "side": 1,
+      "message": "I don\u0027t have a strict rule. But generally speaking, it depends on where you want the error be thrown.\n\n`object!` is very concise. But it may cause the error to be thrown deep in a child component/function call where we try to access a property of `object`. To debug it, we need to trace where the object came from, which can be a pain.\n`assertNonNullable(object)` on the other hand is very verbose, but it fails at the spot we made the assumption. Making the code easier to debug.\n\nAdded more comments on `assertNonNullable`.",
+      "parentUuid": "a16e9852_0a8cae01",
       "revId": "ed58164958b3ab52f67f36c127884cd1bcce3765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
