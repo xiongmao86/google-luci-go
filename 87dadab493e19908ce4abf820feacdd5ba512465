@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded84494_cacd78db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-01T23:38:35Z",
+      "side": 1,
+      "message": "Looks like it breaks \"make release\" https://ci.chromium.org/ui/p/infra-internal/builders/prod/luci-go-gae-tarballs-continuous/4232/overview",
+      "revId": "87dadab493e19908ce4abf820feacdd5ba512465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
