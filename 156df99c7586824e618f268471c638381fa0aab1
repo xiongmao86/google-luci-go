@@ -16,6 +16,40 @@
       "message": "friendly ping.",
       "revId": "156df99c7586824e618f268471c638381fa0aab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0deaf176_fcb11d80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-01T01:07:06Z",
+      "side": 1,
+      "message": "LGTM otherwise.",
+      "revId": "156df99c7586824e618f268471c638381fa0aab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0138cfc9_ce1c43be",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-01T01:07:06Z",
+      "side": 1,
+      "message": "If the tags an account can have is limited, is there a reason to prefer string over enum?",
+      "revId": "156df99c7586824e618f268471c638381fa0aab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
