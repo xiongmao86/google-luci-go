@@ -50,6 +50,24 @@
       "message": "If the tags an account can have is limited, is there a reason to prefer string over enum?",
       "revId": "156df99c7586824e618f268471c638381fa0aab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb9880d_39204946",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-01T01:19:21Z",
+      "side": 1,
+      "message": "I think in general tags are free-formatted string. Therefore, most of the tags are modeled as string over enum to avoid unknown tag breaking deserialization. Although it\u0027s unlikely to happen here, I\u0027d just follow the convention.",
+      "parentUuid": "0138cfc9_ce1c43be",
+      "revId": "156df99c7586824e618f268471c638381fa0aab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
