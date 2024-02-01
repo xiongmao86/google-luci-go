@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502aafcb_354ea84a",
+        "filename": "milo/ui/src/proto/go.chromium.org/luci/tree_status/proto/v1/tree_status.pb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-01T04:44:50Z",
+      "side": 1,
+      "message": "This does not seem to belong to this CL?",
+      "revId": "e56fc0b2de4c79c0164a11bb4a3e0cade90fde4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
