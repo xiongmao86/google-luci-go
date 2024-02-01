@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "361dcb469fdbf29be0f57208198b1028aea57cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ec8b51_8bca23c2",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-01T22:36:20Z",
+      "side": 1,
+      "message": "could you add an error log here?\nThis can only happen by a bug. Emitting an error log may help us find and diagnose future occurrences.",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 29
+      },
+      "revId": "361dcb469fdbf29be0f57208198b1028aea57cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
