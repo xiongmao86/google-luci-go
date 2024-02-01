@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48d2828_dd4800cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-01T23:02:38Z",
+      "side": 1,
+      "message": "demo: https://15022-937fa9b-weiweilin-regressions-filter-dot-luci-milo-dev.appspot.com",
+      "revId": "3b65aaebebd2980a4b48a60b5fca7aea11a96b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
