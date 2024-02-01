@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fb8c76_ce4d7721",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-01T06:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed6dada_199c301d",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 57
+      },
+      "revId": "972f07b94f73552a4fa5ca326192c01bd9cbc93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0968b03b_7240a02f",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-02-01T05:11:57Z",
       "side": 1,
       "message": "`core`?",
+      "range": {
+        "startLine": 148,
+        "startChar": 26,
+        "endLine": 148,
+        "endChar": 29
+      },
+      "revId": "972f07b94f73552a4fa5ca326192c01bd9cbc93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db089ed_6ff26d30",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-01T06:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0968b03b_7240a02f",
       "range": {
         "startLine": 148,
         "startChar": 26,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f708fcd0_4b6ea5a2",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-01T06:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf5da44f_44fea07e",
+      "range": {
+        "startLine": 240,
+        "startChar": 33,
+        "endLine": 240,
+        "endChar": 36
+      },
+      "revId": "972f07b94f73552a4fa5ca326192c01bd9cbc93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "544470b6_d4fbc74c",
@@ -106,6 +178,30 @@
       "writtenOn": "2024-02-01T05:11:57Z",
       "side": 1,
       "message": "`core`?",
+      "range": {
+        "startLine": 333,
+        "startChar": 31,
+        "endLine": 333,
+        "endChar": 34
+      },
+      "revId": "972f07b94f73552a4fa5ca326192c01bd9cbc93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f17edf1_2a5d0464",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-01T06:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "544470b6_d4fbc74c",
       "range": {
         "startLine": 333,
         "startChar": 31,
