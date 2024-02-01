@@ -126,11 +126,24 @@ func (u *Updater) Update(ctx context.Context, eid tryjob.ExternalID, data any) e
 	case tj.Result.GetUpdateTime() != nil && result.GetUpdateTime() != nil && tj.Result.GetUpdateTime().AsTime().After(result.GetUpdateTime().AsTime()):
 		// Tryjob data in CV is newer
 		return nil
-	case status == tj.Status && proto.Equal(tj.Result, result):
+	case status == tj.Status && resultSemanticallyEqual(tj.Result, result):
 		return nil
 	default:
 		return u.conditionallyUpdate(ctx, tj.ID, status, result, tj.EVersion)
 	}
+}
+
+// semantically equal means result are the same and only update time might be
+// different.
+func resultSemanticallyEqual(left, right *tryjob.Result) bool {
+	if left == nil || right == nil {
+		return left == nil && right == nil
+	}
+	leftUpdateTime, rightUpdateTime := left.GetUpdateTime(), right.GetUpdateTime()
+	left.UpdateTime, right.UpdateTime = nil, nil
+	result := proto.Equal(left, right)
+	left.UpdateTime, right.UpdateTime = leftUpdateTime, rightUpdateTime
+	return result
 }
 
 // handleTask handles an UpdateTryjobTask.
