@@ -138,9 +138,11 @@ func registerWipeoutRunsTask(tqd *tq.Dispatcher) {
 		Quiet:        true,
 		QuietOnError: true,
 		Handler: func(ctx context.Context, payload proto.Message) error {
-			task := payload.(*WipeoutRunsTask)
-			err := wipeoutRuns(ctx, common.MakeRunIDs(task.GetIds()...))
-			return common.TQifyError(ctx, err)
+			// TODO(o/248732419) - re-enable
+			return nil
+			// task := payload.(*WipeoutRunsTask)
+			// err := wipeoutRuns(ctx, common.MakeRunIDs(task.GetIds()...))
+			// return common.TQifyError(ctx, err)
 		},
 	})
 }

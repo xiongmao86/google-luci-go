@@ -25,6 +25,8 @@ import (
 func RegisterCrons(tqd *tq.Dispatcher) {
 	registerWipeoutRunsTask(tqd)
 	cron.RegisterHandler("data-retention-runs", func(ctx context.Context) error {
-		return scheduleWipeoutRuns(ctx, tqd)
+		// TODO(o/248732419) - re-enable
+		return nil
+		// return scheduleWipeoutRuns(ctx, tqd)
 	})
 }
