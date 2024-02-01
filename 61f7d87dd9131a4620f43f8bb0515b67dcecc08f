@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46688fa9_7855ba45",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-01T23:29:08Z",
+      "side": 1,
+      "message": "How can we do this?  We are exporting regardless of configuration, and each invocation can be included in multiple parents.  Unless you have other ideas, I think this need to be deleted.",
+      "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06768c5_8b9e1cc8",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-01T23:29:08Z",
+      "side": 1,
+      "message": "I\u0027m not sure this makes sense to denormalize here.  I think we might be better to just write the id and then export another invocations table if necessary.  WDYT?\n\n(also need the realm)",
+      "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b773448_04b6105e",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-01T23:29:08Z",
+      "side": 1,
+      "message": "this has to be invocation_id.  As above, we don\u0027t necessarily have an \"exported\" id.",
+      "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2bff0d0_3e15dd33",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-01T23:29:08Z",
+      "side": 1,
+      "message": "You probably want to add this to the clustering key so that the shards are colocated and in-order in storage.",
+      "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af64a8b1_a6844f10",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-01T23:29:08Z",
+      "side": 1,
+      "message": "of this shard or all shards?",
+      "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
