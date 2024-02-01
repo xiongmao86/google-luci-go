@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a04ba7d3_66d949ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-01T02:14:49Z",
+      "side": 1,
+      "message": "Looks like it is used in infra.git. This requires non-trivial DEPS roll, see https://chromium-review.googlesource.com/c/infra/infra/+/5255004?tab\u003dchecks",
+      "revId": "47bee0125c710a0765f995cb7830bb422a49a7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
