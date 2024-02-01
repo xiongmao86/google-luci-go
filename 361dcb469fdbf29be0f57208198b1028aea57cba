@@ -39,6 +39,30 @@
       },
       "revId": "361dcb469fdbf29be0f57208198b1028aea57cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9aa0543_6941d949",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-01T23:08:36Z",
+      "side": 1,
+      "message": "Good point. added a log.",
+      "parentUuid": "c5ec8b51_8bca23c2",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 29
+      },
+      "revId": "361dcb469fdbf29be0f57208198b1028aea57cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
