@@ -68,6 +68,24 @@
       "parentUuid": "0138cfc9_ce1c43be",
       "revId": "156df99c7586824e618f268471c638381fa0aab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8cb0a97_2d1de6a3",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-01T01:37:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0eb9880d_39204946",
+      "revId": "156df99c7586824e618f268471c638381fa0aab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
