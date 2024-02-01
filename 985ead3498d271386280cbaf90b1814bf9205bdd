@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cd5532_d026772e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-01T06:11:04Z",
+      "side": 1,
+      "message": "As per the Python version: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/components/components/auth/change_log.py;l\u003d338",
+      "revId": "985ead3498d271386280cbaf90b1814bf9205bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
