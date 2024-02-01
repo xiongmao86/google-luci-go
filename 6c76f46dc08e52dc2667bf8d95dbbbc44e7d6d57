@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b711ee2e_45945af0",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-01T22:38:16Z",
+      "side": 1,
+      "message": "```suggestion\n// The tasks will be uniformly distributed over the next 1 hour.\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 59,
+        "endLine": 49,
+        "endChar": 64
+      },
+      "revId": "6c76f46dc08e52dc2667bf8d95dbbbc44e7d6d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
