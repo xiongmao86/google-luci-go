@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8596f0_58449c7f",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0839e754_ef8d33a1",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 1
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f6051a0_39645c8d",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-31T20:35:42Z",
       "side": 1,
       "message": "No one needs these small XXXToProto getters, it should all be part of ToProto implementation for TaskResultSummary. Only TaskResultSummary.ToProto is actually used.",
+      "range": {
+        "startLine": 285,
+        "startChar": 28,
+        "endLine": 285,
+        "endChar": 43
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcea9b27_21edb5e6",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "SGTM. I added them to make constructing `apipb.TaskResultResponse` easier in the RPC and for reusability, but if `TaskResultSummary.ToProto` returns `apipb.TaskResultResponse`, then yes there is no need.",
+      "parentUuid": "3f6051a0_39645c8d",
       "range": {
         "startLine": 285,
         "startChar": 28,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "420d9a54_37d9fb3f",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd3c01b_930603ec",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 2
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7d15266_57692004",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-01-31T20:35:42Z",
       "side": 1,
       "message": "We don\u0027t need to preserve bad code practices from Python implementation. This method should return error instead of logging and ignoring it. This would make this function in isolation look normal. It we still want to ignore bad performance stats, it should be done by the caller. That way bad code practices are localized to where the function is called (one call may ignore the error, but another may not), instead of applied to ALL calls.",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 69
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98ccf13_eb0aa4f1",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "Understood! I\u0027m returning error here and logging/ignoring it in the actual RPC.",
+      "parentUuid": "d7d15266_57692004",
       "range": {
         "startLine": 360,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59bb24cb_1a1ba6b7",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "understood. Removed.",
+      "parentUuid": "071e55d1_132a5c74",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 2
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce4e8c10_b262c147",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-01-31T20:35:42Z",
       "side": 1,
       "message": "This is odd...",
+      "range": {
+        "startLine": 554,
+        "startChar": 36,
+        "endLine": 554,
+        "endChar": 55
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e98c2e_19a33122",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "was just for logging, but removed it to return error instead of logging.",
+      "parentUuid": "ce4e8c10_b262c147",
       "range": {
         "startLine": 554,
         "startChar": 36,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d3c614_858391f2",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1184ec1e_667b6772",
+      "range": {
+        "startLine": 567,
+        "startChar": 3,
+        "endLine": 567,
+        "endChar": 35
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3af2ca11_d5954f7f",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-01-31T20:35:42Z",
       "side": 1,
       "message": "This is unnecessary, maps are already pointers.",
+      "range": {
+        "startLine": 185,
+        "startChar": 27,
+        "endLine": 185,
+        "endChar": 28
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d465bc_00da964e",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "I did this because I wanted to make use of this function in taskrequest `EnvPrefixes.ToProto`. \n\nSince `type EnvPrefixes map[string][]string`, when I pass `EnvPrefixes` to `MapToStringListPair`, I thought I need to cast it as a `map[string][]string` using `(*map[string][]string)(p)`.\n\nI could use `(map[string][]string)(p)` because I get a compiler error `cannot convert p (variable of type *EnvPrefixes) to type map[string][]string`.\n\nBut I just realized that if I didn\u0027t use a pointer and just a value receiver, `func (p EnvPrefixes) ToProto()`, it worked 😊\n\ntldr; theres a lot to know in go, but thanks for pointing this out, it is fixed.",
+      "parentUuid": "3af2ca11_d5954f7f",
       "range": {
         "startLine": 185,
         "startChar": 27,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7929b5_c7536ee5",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "removed!",
+      "parentUuid": "985d1f54_f2ea8652",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 9
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24782e71_98cb7e96",
@@ -248,6 +464,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf95f2b6_99c35c4f",
+        "filename": "swarming/server/rpcs/tasks_get_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "This sounds good to me. Done.",
+      "parentUuid": "24782e71_98cb7e96",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5d6f147_202316d0",
@@ -261,6 +501,30 @@
       "writtenOn": "2024-01-31T20:35:42Z",
       "side": 1,
       "message": "Use https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/rpcs/base_test.go#148 it will be more concise. I need to migrate other couple of tests to use it as well.\n\nIt would also allow to have a unit test for the ACL check.\n\nIt would be something like:\n\n```\nstate :\u003d NewMockedRequestState()\nstate.MockPerm(\"project:visible-realm\", acls.PermTasksGet)\nctx :\u003d MockRequestState(ctx, state)\n\n...\n// Should pass.\ntrs :\u003d \u0026model.TaskResultSummary{\n   ...\n   RequestRealm: \"project:visible-realm\",\n}\n\n// Should fail with permission error.\ntrs :\u003d \u0026model.TaskResultSummary{\n   ...\n   RequestRealm: \"project:hidden-realm\",\n}\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 4
+      },
+      "revId": "e43eb68569105683b8bad54588d6c2708901a77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c30684_5d130c8f",
+        "filename": "swarming/server/rpcs/tasks_get_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-01T19:30:29Z",
+      "side": 1,
+      "message": "Thank you for this! I updated and added an ACL test too.",
+      "parentUuid": "b5d6f147_202316d0",
       "range": {
         "startLine": 42,
         "startChar": 2,
