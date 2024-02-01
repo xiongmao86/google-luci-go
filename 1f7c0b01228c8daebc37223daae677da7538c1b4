@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e29de8d_bf0bb47f",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-01T22:42:46Z",
+      "side": 1,
+      "message": "Doesn\u0027t `datastore.Delete()` return `datastore.ErrNoSuchEntity`?\n\ne.g.,\n```\n   err :\u003d datastore.RunInTransaction(..., {\n       switch derr :\u003d datastore.Deleta(ctx, toDelete); {\n       case nil:\n       case errors.Is(dee, datastore.ErrNoSuchIentity):\n       case default:\n           return err\n       }\n       return nil\n   })\n```",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 40
+      },
+      "revId": "1f7c0b01228c8daebc37223daae677da7538c1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
