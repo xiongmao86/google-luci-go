@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f470ad4e_704d9710",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T21:56:23Z",
+      "side": 1,
+      "message": "no need to call it twice\n\n```\nif pinsPb :\u003d p.CIPDPins.ToProto(); pinsPb !\u003d nil {\n  cipdPins \u003d \u0026...{\n    ...\n    Packages: pinsPb.GetPackages(),\n  }\n}\n```",
+      "range": {
+        "startLine": 292,
+        "startChar": 18,
+        "endLine": 292,
+        "endChar": 38
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c1cf58_34925fa9",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T21:56:23Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 352,
+        "startChar": 55,
+        "endLine": 352,
+        "endChar": 64
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc4afdf_e5de66f5",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T21:56:23Z",
+      "side": 1,
+      "message": "Better to annotate the error with context of where it happened\n\n```\nreturn errors.Annotate(err, \"unpacking cold items\").Err()\n```\n\n(same for hot)\n\nThis is particularly important here because two places (cold vs hot) can return the exact same sort of error.",
+      "range": {
+        "startLine": 558,
+        "startChar": 15,
+        "endLine": 558,
+        "endChar": 18
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb4c605_74b2e275",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T21:56:23Z",
+      "side": 1,
+      "message": "We really should be storing this... Recalculating this sum on every access is not very smart (considering there can be thousands of entries). This is complaint about the original Python code. We can change this later.",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 565,
+        "endChar": 39
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c975abe_fdfce8e6",
+        "filename": "swarming/server/rpcs/tasks_get_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T21:56:23Z",
+      "side": 1,
+      "message": "is this a stale comment?\n\nwe should not be returning no response whatsoever, we should just omit performance stats",
+      "range": {
+        "startLine": 59,
+        "startChar": 51,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81992ee2_605b0522",
+        "filename": "swarming/server/rpcs/tasks_get_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T21:56:23Z",
+      "side": 1,
+      "message": "There are two issues with this line:\n\n1. All errors.Annotate(...) etc business is an overkill, since we just immediately strip all this extra structure to get a string. This can just be \n\n```\nlogging.Errorf(ctx, \"Error fetching PerformanceStats for task %s: %s\", req.TaskId, err)\n```\n\n2. Functions that take a format string (usually ending with `...f`) **must** take the format string, not just some random string we want to print. i.e. in this case it should have been `logging.Errorf(ctx, \"%s\", \u003cexisting string to log\u003e)`. The reason is that if the string we want to log contain e.g. `%s` itself, this will result in garbled logging (in Go... or much more horrible things in unsafe languages).",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 117
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09a6061_2fdd60e1",
+        "filename": "swarming/server/rpcs/tasks_get_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T21:56:23Z",
+      "side": 1,
+      "message": "del, we should just log and ignore the error",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2919072_a7842cae",
+        "filename": "swarming/server/rpcs/tasks_get_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T21:56:23Z",
+      "side": 1,
+      "message": "It would be cleaner to use a more structured check: something from https://pkg.go.dev/go.chromium.org/luci/common/testing/assertions\n\nI personally prefer just two separate assertions\n\n```\nSo(err, ShouldHaveGRPCStatus, codes.InvalidArgument)\nSo(err, ShouldErrLike, \"task_id is required\")\n```",
+      "range": {
+        "startLine": 312,
+        "startChar": 3,
+        "endLine": 312,
+        "endChar": 89
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
