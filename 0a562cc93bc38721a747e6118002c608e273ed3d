@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5c4475_69deb62e",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_table/regression_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-02T04:28:14Z",
+      "side": 1,
+      "message": "It prevents the table from growing too wide. We can add a copy button in the next CL. But I\u0027d love to migrate that component to React first.",
+      "parentUuid": "3abcfd90_6666c24e",
+      "revId": "0a562cc93bc38721a747e6118002c608e273ed3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b0a1a85_49de6b67",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-02T00:55:10Z",
       "side": 1,
       "message": "This makes columns squeeze together, and text overlaps.  https://screenshot.googleplex.com/4FLnaphCmhuANxp",
+      "revId": "0a562cc93bc38721a747e6118002c608e273ed3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a114fb8c_5a514014",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_table/regression_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-02T04:28:14Z",
+      "side": 1,
+      "message": "That\u0027s odd. I wonder why it looks different on my machine. Hmm. Let me check if there are relative sizes.",
+      "parentUuid": "0b0a1a85_49de6b67",
       "revId": "0a562cc93bc38721a747e6118002c608e273ed3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
