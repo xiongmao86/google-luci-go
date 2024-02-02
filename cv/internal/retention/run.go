@@ -38,6 +38,7 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/runquery"
+	"go.chromium.org/luci/cv/internal/tracing"
 )
 
 // runsPerTask controls how many runs to wipeout per TQ task.
@@ -48,6 +49,7 @@ const runsPerTask = 200
 //
 // The tasks will be uniformly distributed over the next 1 hour.
 func scheduleWipeoutRuns(ctx context.Context, tqd *tq.Dispatcher) error {
+	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/retention/run/scheduleWipeoutRuns")
 	// data retention should work for disabled projects as well
 	projects, err := prjcfg.GetAllProjectIDs(ctx, false)
 	if err != nil {
@@ -147,6 +149,9 @@ func registerWipeoutRunsTask(tqd *tq.Dispatcher, rm rm) {
 //
 // skip runs that do not exist or are still in retention period.
 func wipeoutRuns(ctx context.Context, runIDs common.RunIDs, rm rm) error {
+	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/retention/run/wipeoutRuns")
+	defer func() { tracing.End(span, err) }()
+
 	runs, err := run.LoadRunsFromIDs(runIDs...).DoIgnoreNotFound(ctx)
 	switch {
 	case err != nil:
@@ -169,6 +174,8 @@ func wipeoutRuns(ctx context.Context, runIDs common.RunIDs, rm rm) error {
 //
 // No-op if the run is still in the retention period.
 func wipeoutRun(ctx context.Context, r *run.Run, rm rm) error {
+	ctx, span := tracing.Start(ctx, "go.chromium.org/luci/cv/internal/retention/run/wipeoutRun")
+	defer func() { tracing.End(span, err) }()
 	ctx = logging.SetField(ctx, "run", string(r.ID))
 	switch {
 	case !r.CreateTime.Before(clock.Now(ctx).Add(-retentionPeriod)):
