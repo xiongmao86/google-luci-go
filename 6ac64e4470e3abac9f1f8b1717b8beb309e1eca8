@@ -16,6 +16,52 @@
       "message": "Adding security reviewers as well to check my XSS protection is adequate.",
       "revId": "6ac64e4470e3abac9f1f8b1717b8beb309e1eca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14be588b_97d029bc",
+        "filename": "milo/ui/src/common/components/linkified_text/linkified_text.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-02T04:32:53Z",
+      "side": 1,
+      "message": "is this possible when no `dangrouslySetInnerHTML` is used?\nShouldn\u0027t everything be sanitized by React itself before they got rendered to DOM?",
+      "range": {
+        "startLine": 40,
+        "startChar": 43,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "6ac64e4470e3abac9f1f8b1717b8beb309e1eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e432df69_8087d218",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-02T04:32:53Z",
+      "side": 1,
+      "message": "LGTM. But how about just add markdown support?\nWe already have a number of markdown plugins that can linkify various patterns.",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "6ac64e4470e3abac9f1f8b1717b8beb309e1eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
