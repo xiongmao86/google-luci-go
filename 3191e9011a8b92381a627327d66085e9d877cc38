@@ -87,6 +87,30 @@
       },
       "revId": "3191e9011a8b92381a627327d66085e9d877cc38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd2ce2c6_378312b4",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-02T01:01:56Z",
+      "side": 1,
+      "message": "I was worrying about the case\n- new-patchset was hanging for 10 days\n- but the full-run ended already\n- and the CL was landed",
+      "parentUuid": "833f38bd_0a3f7296",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 81
+      },
+      "revId": "3191e9011a8b92381a627327d66085e9d877cc38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
