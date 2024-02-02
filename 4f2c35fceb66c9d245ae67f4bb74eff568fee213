@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2042ff07_9aa6327a",
+        "filename": "go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T03:44:11Z",
+      "side": 1,
+      "message": "This version is not compatible with the way GAE deployments work currently. I CCed you on a LUCI Dev relevant chat. I\u0027m working on changing how GAE deployments work to workaround, but it will take few more days.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 35
+      },
+      "revId": "4f2c35fceb66c9d245ae67f4bb74eff568fee213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
