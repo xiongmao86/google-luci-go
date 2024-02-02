@@ -46,6 +46,30 @@
       },
       "revId": "1f7c0b01228c8daebc37223daae677da7538c1b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2a9a09_d513bb68",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-02T00:34:38Z",
+      "side": 1,
+      "message": "It was just my guess. nvm, then.",
+      "parentUuid": "df16f893_dd910b80",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 40
+      },
+      "revId": "1f7c0b01228c8daebc37223daae677da7538c1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
