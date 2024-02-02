@@ -63,6 +63,30 @@
       },
       "revId": "3191e9011a8b92381a627327d66085e9d877cc38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad1f75b_52488bb0",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-02T01:01:28Z",
+      "side": 1,
+      "message": "I\u0027m submitting as this is gonna help with the data retention task. We can follow up on this comment.",
+      "parentUuid": "833f38bd_0a3f7296",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 81
+      },
+      "revId": "3191e9011a8b92381a627327d66085e9d877cc38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
