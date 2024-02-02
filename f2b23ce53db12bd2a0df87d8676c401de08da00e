@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f2b23ce53db12bd2a0df87d8676c401de08da00e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e1b1dbb_9b3d42ca",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-02T21:33:04Z",
+      "side": 1,
+      "message": "could this remove the RunLog entities first, and then remove the rest?\nI think it\u0027s ok to give a special treatment to RunLog. Even if it\u0027s not important from PII aspects, I\u0027d still attempt to remove. By removing them we lose opportunities to dig and remove the orphan log entities.\n\nhow about this\n\n```\nfunc wipeoutRun(...) error {\n    runKey :\u003d datastore.KeyForObj(ctx, r)\n    ...\n    \n    // A Run may have a ton of RunLogs, and it will likely cause timeouts\n    // to remove them all at once.\n    // Hence, delete them chunk by chunk first.\n    if err :\u003d removeRunLogs(ctx, runKey); err !\u003d nil {\n        return err\n    }\n    \n    // delete the rest\n    var toDelete []*datastore.Key\n    q :\u003d datastore.NewQuery(\"\").Ancestor(runKey).KeysOnly(true)\n    if err :\u003d datastore.GetAll(ctx, q, \u0026toDelete); err !\u003d nil {\n        ...\n    }\n    ...\n}\n\nfunc removeRunLogs(..) error {\n    // remove the run Logs chunk by chunk.\n    // maybe, 400.\n    // it\u0027s ok if this task gets timed out before it finishes the chunk\n    // iteration. this will remove logs as many as possible, and\n    // the next retry will continue deleting the rest.\n    ...\n    // simple for { } or dispatch{}.\n}\n```",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "f2b23ce53db12bd2a0df87d8676c401de08da00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
