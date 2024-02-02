@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b928db_b0bfc671",
+        "filename": "bisection/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-02T04:13:07Z",
+      "side": 0,
+      "message": "this is needed to make the pRPC service accept fieldmask in canonical JSON encoding.\nCan we instead update the caller to use canonical JSON encoding instead of reverting this CL?",
+      "range": {
+        "startLine": 154,
+        "startChar": 3,
+        "endLine": 154,
+        "endChar": 36
+      },
+      "revId": "2029510741032fc341286c57c7bbd2b3cd1d9570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
