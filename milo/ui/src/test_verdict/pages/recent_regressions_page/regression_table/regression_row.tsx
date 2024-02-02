@@ -23,20 +23,17 @@ import { OutputChangepointGroupSummary } from '@/test_verdict/types';
 import { FailureRatePieChart } from './failure_rate_pie_chart';
 
 const TextCell = styled(TableCell)({
-  width: '1px',
   whiteSpace: 'nowrap',
   padding: '0 10px',
 });
 
 const NumberCell = styled(TableCell)({
-  width: '1px',
   fontWeight: 'bold',
   textAlign: 'center',
   padding: 0,
 });
 
 const ChartCell = styled(TableCell)({
-  width: '1px',
   textAlign: 'center',
   padding: 0,
 });
@@ -121,7 +118,15 @@ export function RegressionRow({ regression }: RegressionRowProps) {
 
       {/* TODO(b/321110247): link to the regression details page. */}
       <TextCell>details</TextCell>
-      <TextCell>{canonicalChangepoint.testId}</TextCell>
+      <TextCell
+        title={canonicalChangepoint.testId}
+        sx={{
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        }}
+      >
+        {canonicalChangepoint.testId}
+      </TextCell>
     </TableRow>
   );
 }
