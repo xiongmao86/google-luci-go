@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ad52f5_3784fd3e",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-02T00:52:38Z",
+      "side": 1,
+      "message": "You need to specify the format, because typical format is \u0027project:subrealm\u0027 which would be redundant here.",
+      "revId": "2e6b7b4227f76855ef2e5649b16617b1b0f7149a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0efd0334_c2c2ccda",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-02T00:52:38Z",
+      "side": 1,
+      "message": "worth mentioning this will be less than 10MB because of the other data in the row?",
+      "range": {
+        "startLine": 51,
+        "startChar": 23,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "2e6b7b4227f76855ef2e5649b16617b1b0f7149a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f0e726_4c1fe1c2",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-02T00:52:38Z",
+      "side": 1,
+      "message": "What if there is a single line greater than the limit?",
+      "revId": "2e6b7b4227f76855ef2e5649b16617b1b0f7149a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
