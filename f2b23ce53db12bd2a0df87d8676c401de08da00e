@@ -39,6 +39,30 @@
       },
       "revId": "f2b23ce53db12bd2a0df87d8676c401de08da00e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39404ae3_814d70f8",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-02T22:59:45Z",
+      "side": 1,
+      "message": "Note that it is not deletion which times out. It is the transaction that is timing out since there are too many to delete (See [doc](https://screenshot.googleplex.com/WVjoJSynXw3dMym)). I believe it\u0027s not an issue if deletion happens outside of a transaction. Just gonna taking longer. But I agree we can be explicit about deleting log entities first (not only run log, but also tryjob execution log) so I\u0027ve made a change. PTAL.",
+      "parentUuid": "7e1b1dbb_9b3d42ca",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "f2b23ce53db12bd2a0df87d8676c401de08da00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
