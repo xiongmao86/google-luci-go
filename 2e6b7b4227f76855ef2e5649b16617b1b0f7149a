@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7152fb0b_506b50ef",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-02T01:27:55Z",
+      "side": 1,
+      "message": "Thanks. Added.",
+      "parentUuid": "0efd0334_c2c2ccda",
+      "range": {
+        "startLine": 51,
+        "startChar": 23,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "2e6b7b4227f76855ef2e5649b16617b1b0f7149a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13f0e726_4c1fe1c2",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-02-02T00:52:38Z",
       "side": 1,
       "message": "What if there is a single line greater than the limit?",
+      "revId": "2e6b7b4227f76855ef2e5649b16617b1b0f7149a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f11054_284ec675",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-02T01:27:55Z",
+      "side": 1,
+      "message": "Added clarification.",
+      "parentUuid": "13f0e726_4c1fe1c2",
       "revId": "2e6b7b4227f76855ef2e5649b16617b1b0f7149a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
