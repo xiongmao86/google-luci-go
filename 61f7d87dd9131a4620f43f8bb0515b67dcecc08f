@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2114f532_4857673a",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-02T00:46:57Z",
+      "side": 1,
+      "message": "You are correct. Removed this.",
+      "parentUuid": "46688fa9_7855ba45",
+      "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b06768c5_8b9e1cc8",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-01T23:29:08Z",
       "side": 1,
       "message": "I\u0027m not sure this makes sense to denormalize here.  I think we might be better to just write the id and then export another invocations table if necessary.  WDYT?\n\n(also need the realm)",
+      "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d7c167_5a45a0c5",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-02T00:46:57Z",
+      "side": 1,
+      "message": "Removed this, and added the realm field.",
+      "parentUuid": "b06768c5_8b9e1cc8",
       "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9b2b18_da361dea",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-02T00:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b773448_04b6105e",
+      "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2bff0d0_3e15dd33",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0284c73_3624fa1d",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-02T00:46:57Z",
+      "side": 1,
+      "message": "Thanks. Done",
+      "parentUuid": "c2bff0d0_3e15dd33",
+      "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af64a8b1_a6844f10",
@@ -82,6 +154,24 @@
       "writtenOn": "2024-02-01T23:29:08Z",
       "side": 1,
       "message": "of this shard or all shards?",
+      "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2aec403_36f4208f",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-02T00:46:57Z",
+      "side": 1,
+      "message": "I think we can have both. Added another field.",
+      "parentUuid": "af64a8b1_a6844f10",
       "revId": "61f7d87dd9131a4620f43f8bb0515b67dcecc08f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
