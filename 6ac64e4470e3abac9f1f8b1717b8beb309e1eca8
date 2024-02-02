@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3feb3c50_d226403e",
+        "filename": "milo/ui/src/common/components/linkified_text/linkified_text.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-02T06:38:39Z",
+      "side": 1,
+      "message": "Honestly I can\u0027t tell where the React team landed on this issue.\n\nIn general though, in most frameworks putting user supplied data in any element attribute is an XSS vulnerability.\n\nIt is also possible this is caught by the trusted types mitigation, but again, defense in depth is a good thing.",
+      "parentUuid": "14be588b_97d029bc",
+      "range": {
+        "startLine": 40,
+        "startChar": 43,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "6ac64e4470e3abac9f1f8b1717b8beb309e1eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e432df69_8087d218",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-02T04:32:53Z",
       "side": 1,
       "message": "LGTM. But how about just add markdown support?\nWe already have a number of markdown plugins that can linkify various patterns.",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "6ac64e4470e3abac9f1f8b1717b8beb309e1eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef0c3d8_862658d4",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-02T06:38:39Z",
+      "side": 1,
+      "message": "I\u0027m not sure on markdown - it is a significant addition of functionality, and we would have to support the exact same syntax in the Gerrit plugin which may be challenging: https://chromium.googlesource.com/infra/gerrit-plugins/chumpdetector/\n\nDo you think it can be done?",
+      "parentUuid": "e432df69_8087d218",
       "range": {
         "startLine": 50,
         "startChar": 9,
