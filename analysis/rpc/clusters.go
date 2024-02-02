@@ -18,15 +18,10 @@ import (
 	"context"
 	"encoding/hex"
 	"fmt"
+	"strings"
 	"time"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
-
-	"go.chromium.org/luci/common/data/stringset"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/resultdb/rdbperms"
 
 	"go.chromium.org/luci/analysis/internal/aip"
 	"go.chromium.org/luci/analysis/internal/analysis"
@@ -40,6 +35,11 @@ import (
 	"go.chromium.org/luci/analysis/internal/perms"
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/resultdb/rdbperms"
 )
 
 // MaxClusterRequestSize is the maximum number of test results to cluster in
@@ -57,6 +57,7 @@ type AnalysisClient interface {
 	ReadClusterExoneratedTestVariantBranches(ctx context.Context, options analysis.ReadClusterExoneratedTestVariantBranchesOptions) (tvbs []*analysis.ExoneratedTestVariantBranch, err error)
 	ReadClusterHistory(ctx context.Context, options analysis.ReadClusterHistoryOptions) (ret []*analysis.ReadClusterHistoryDay, err error)
 	QueryClusterSummaries(ctx context.Context, luciProject string, options *analysis.QueryClusterSummariesOptions) ([]*analysis.ClusterSummary, error)
+	QueryBugCoverage(ctx context.Context, options analysis.QueryBugCoverageOptions) (ret []*pb.TestBugCoverage, err error)
 }
 
 type clustersServer struct {
@@ -69,6 +70,64 @@ func NewClustersServer(analysisClient AnalysisClient) *pb.DecoratedClusters {
 		Service:  &clustersServer{analysisClient: analysisClient},
 		Postlude: gRPCifyAndLogPostlude,
 	}
+}
+
+// QueryBugCoverage gives data on how tests are covered by reason and bug clusters.
+func (c *clustersServer) QueryBugCoverage(ctx context.Context, req *pb.QueryBugCoverageRequest) (*pb.QueryBugCoverageResponse, error) {
+	if err := pbutil.ValidateProject(req.Project); err != nil {
+		return nil, invalidArgumentError(errors.Annotate(err, "project").Err())
+	}
+
+	if err := perms.VerifyProjectPermissions(ctx, req.Project, perms.PermExpensiveClusterQueries, perms.PermGetConfig); err != nil {
+		return nil, err
+	}
+
+	opts := analysis.QueryBugCoverageOptions{
+		Project: req.Project,
+		Days:    req.Days,
+	}
+
+	realms, err := perms.QueryRealmsNonEmpty(ctx, req.Project, nil, perms.ListTestResultsAndExonerations...)
+	if err != nil {
+		// If the user has permission in no realms, QueryRealmsNonEmpty
+		// will return an appstatus error PERMISSION_DENIED.
+		// Otherwise, e.g. in case AuthDB was unavailable, the error will
+		// not be an appstatus error and the client will get an internal
+		// server error.
+		return nil, err
+	}
+	opts.Realms = realms
+
+	opts.FailureFilter, err = aip.ParseFilter(req.FailureFilter)
+	if err != nil {
+		return nil, invalidArgumentError(errors.Annotate(err, "failure_filter").Err())
+	}
+
+	// Fetch a recent ruleset.
+	ruleset, err := reclustering.Ruleset(ctx, req.Project, cache.StrongRead)
+	if err != nil {
+		return nil, err
+	}
+
+	tests, err := c.analysisClient.QueryBugCoverage(ctx, opts)
+	if err != nil {
+		return nil, errors.Annotate(err, "bug coverage").Err()
+	}
+
+	response := &pb.QueryBugCoverageResponse{Tests: tests}
+	for _, test := range response.Tests {
+		for _, cluster := range test.Clusters {
+			if strings.HasPrefix(cluster.ClusterAlgorithm, "rules-") {
+				// For bug clusters, the ID of the cluster is also the ID of
+				// the rule that defines it. Use this property to lookup the
+				// associated rule.
+				rule := ruleset.ActiveRulesByID[cluster.ClusterId]
+				cluster.BugSystem = rule.Rule.BugID.System
+				cluster.BugId = rule.Rule.BugID.ID
+			}
+		}
+	}
+	return response, nil
 }
 
 // Cluster clusters a list of test failures. See proto definition for more.

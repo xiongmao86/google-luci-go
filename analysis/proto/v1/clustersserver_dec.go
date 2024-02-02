@@ -158,3 +158,20 @@ func (s *DecoratedClusters) QueryHistory(ctx context.Context, req *QueryClusterH
 	}
 	return
 }
+
+func (s *DecoratedClusters) QueryBugCoverage(ctx context.Context, req *QueryBugCoverageRequest) (rsp *QueryBugCoverageResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "QueryBugCoverage", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.QueryBugCoverage(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "QueryBugCoverage", rsp, err)
+	}
+	return
+}

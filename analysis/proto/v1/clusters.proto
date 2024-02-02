@@ -157,6 +157,38 @@ service Clusters {
     // such, is not cost-optimised if many queries are to be made.
     rpc QueryHistory(QueryClusterHistoryRequest)
         returns (QueryClusterHistoryResponse) {};
+
+    rpc QueryBugCoverage(QueryBugCoverageRequest) returns (QueryBugCoverageResponse) {};
+}
+
+message QueryBugCoverageRequest {
+    string project = 1;
+    int32 days = 2;
+    string failure_filter = 3;
+}
+
+message QueryBugCoverageResponse {
+    repeated TestBugCoverage tests = 1;
+}
+
+message TestBugCoverage {
+    string test_id = 1;
+    int64 total_failures = 2;
+    int64 presubmit_failures = 3;
+    int64 unassociated_failures = 4;
+    string bug_tracking_system = 5;
+    string bug_component = 6;
+    repeated TestBugCoverageCluster clusters = 7;
+}
+
+message TestBugCoverageCluster {
+    string cluster_algorithm = 1;
+    string cluster_id = 2;
+    string example_failure_reason = 3;
+    int64 total_failures = 4;
+    int64 presubmit_failures = 5;
+    string bug_system = 6;
+    string bug_id = 7;
 }
 
 message ClusterRequest {

@@ -70,6 +70,36 @@ export function clusterSummaryViewToJSON(object: ClusterSummaryView): string {
   }
 }
 
+export interface QueryBugCoverageRequest {
+  readonly project: string;
+  readonly days: number;
+  readonly failureFilter: string;
+}
+
+export interface QueryBugCoverageResponse {
+  readonly tests: readonly TestBugCoverage[];
+}
+
+export interface TestBugCoverage {
+  readonly testId: string;
+  readonly totalFailures: string;
+  readonly presubmitFailures: string;
+  readonly unassociatedFailures: string;
+  readonly bugTrackingSystem: string;
+  readonly bugComponent: string;
+  readonly clusters: readonly TestBugCoverageCluster[];
+}
+
+export interface TestBugCoverageCluster {
+  readonly clusterAlgorithm: string;
+  readonly clusterId: string;
+  readonly exampleFailureReason: string;
+  readonly totalFailures: string;
+  readonly presubmitFailures: string;
+  readonly bugSystem: string;
+  readonly bugId: string;
+}
+
 export interface ClusterRequest {
   /** The LUCI Project for which the test result should be clustered. */
   readonly project: string;
@@ -732,6 +762,470 @@ export interface ClusterHistoryDay_MetricsEntry {
   readonly key: string;
   readonly value: number;
 }
+
+function createBaseQueryBugCoverageRequest(): QueryBugCoverageRequest {
+  return { project: "", days: 0, failureFilter: "" };
+}
+
+export const QueryBugCoverageRequest = {
+  encode(message: QueryBugCoverageRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.project !== "") {
+      writer.uint32(10).string(message.project);
+    }
+    if (message.days !== 0) {
+      writer.uint32(16).int32(message.days);
+    }
+    if (message.failureFilter !== "") {
+      writer.uint32(26).string(message.failureFilter);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryBugCoverageRequest {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryBugCoverageRequest() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.project = reader.string();
+          continue;
+        case 2:
+          if (tag !== 16) {
+            break;
+          }
+
+          message.days = reader.int32();
+          continue;
+        case 3:
+          if (tag !== 26) {
+            break;
+          }
+
+          message.failureFilter = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): QueryBugCoverageRequest {
+    return {
+      project: isSet(object.project) ? globalThis.String(object.project) : "",
+      days: isSet(object.days) ? globalThis.Number(object.days) : 0,
+      failureFilter: isSet(object.failureFilter) ? globalThis.String(object.failureFilter) : "",
+    };
+  },
+
+  toJSON(message: QueryBugCoverageRequest): unknown {
+    const obj: any = {};
+    if (message.project !== "") {
+      obj.project = message.project;
+    }
+    if (message.days !== 0) {
+      obj.days = Math.round(message.days);
+    }
+    if (message.failureFilter !== "") {
+      obj.failureFilter = message.failureFilter;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<QueryBugCoverageRequest>, I>>(base?: I): QueryBugCoverageRequest {
+    return QueryBugCoverageRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<QueryBugCoverageRequest>, I>>(object: I): QueryBugCoverageRequest {
+    const message = createBaseQueryBugCoverageRequest() as any;
+    message.project = object.project ?? "";
+    message.days = object.days ?? 0;
+    message.failureFilter = object.failureFilter ?? "";
+    return message;
+  },
+};
+
+function createBaseQueryBugCoverageResponse(): QueryBugCoverageResponse {
+  return { tests: [] };
+}
+
+export const QueryBugCoverageResponse = {
+  encode(message: QueryBugCoverageResponse, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    for (const v of message.tests) {
+      TestBugCoverage.encode(v!, writer.uint32(10).fork()).ldelim();
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryBugCoverageResponse {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryBugCoverageResponse() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.tests.push(TestBugCoverage.decode(reader, reader.uint32()));
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): QueryBugCoverageResponse {
+    return {
+      tests: globalThis.Array.isArray(object?.tests) ? object.tests.map((e: any) => TestBugCoverage.fromJSON(e)) : [],
+    };
+  },
+
+  toJSON(message: QueryBugCoverageResponse): unknown {
+    const obj: any = {};
+    if (message.tests?.length) {
+      obj.tests = message.tests.map((e) => TestBugCoverage.toJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<QueryBugCoverageResponse>, I>>(base?: I): QueryBugCoverageResponse {
+    return QueryBugCoverageResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<QueryBugCoverageResponse>, I>>(object: I): QueryBugCoverageResponse {
+    const message = createBaseQueryBugCoverageResponse() as any;
+    message.tests = object.tests?.map((e) => TestBugCoverage.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseTestBugCoverage(): TestBugCoverage {
+  return {
+    testId: "",
+    totalFailures: "0",
+    presubmitFailures: "0",
+    unassociatedFailures: "0",
+    bugTrackingSystem: "",
+    bugComponent: "",
+    clusters: [],
+  };
+}
+
+export const TestBugCoverage = {
+  encode(message: TestBugCoverage, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.testId !== "") {
+      writer.uint32(10).string(message.testId);
+    }
+    if (message.totalFailures !== "0") {
+      writer.uint32(16).int64(message.totalFailures);
+    }
+    if (message.presubmitFailures !== "0") {
+      writer.uint32(24).int64(message.presubmitFailures);
+    }
+    if (message.unassociatedFailures !== "0") {
+      writer.uint32(32).int64(message.unassociatedFailures);
+    }
+    if (message.bugTrackingSystem !== "") {
+      writer.uint32(42).string(message.bugTrackingSystem);
+    }
+    if (message.bugComponent !== "") {
+      writer.uint32(50).string(message.bugComponent);
+    }
+    for (const v of message.clusters) {
+      TestBugCoverageCluster.encode(v!, writer.uint32(58).fork()).ldelim();
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestBugCoverage {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTestBugCoverage() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.testId = reader.string();
+          continue;
+        case 2:
+          if (tag !== 16) {
+            break;
+          }
+
+          message.totalFailures = longToString(reader.int64() as Long);
+          continue;
+        case 3:
+          if (tag !== 24) {
+            break;
+          }
+
+          message.presubmitFailures = longToString(reader.int64() as Long);
+          continue;
+        case 4:
+          if (tag !== 32) {
+            break;
+          }
+
+          message.unassociatedFailures = longToString(reader.int64() as Long);
+          continue;
+        case 5:
+          if (tag !== 42) {
+            break;
+          }
+
+          message.bugTrackingSystem = reader.string();
+          continue;
+        case 6:
+          if (tag !== 50) {
+            break;
+          }
+
+          message.bugComponent = reader.string();
+          continue;
+        case 7:
+          if (tag !== 58) {
+            break;
+          }
+
+          message.clusters.push(TestBugCoverageCluster.decode(reader, reader.uint32()));
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): TestBugCoverage {
+    return {
+      testId: isSet(object.testId) ? globalThis.String(object.testId) : "",
+      totalFailures: isSet(object.totalFailures) ? globalThis.String(object.totalFailures) : "0",
+      presubmitFailures: isSet(object.presubmitFailures) ? globalThis.String(object.presubmitFailures) : "0",
+      unassociatedFailures: isSet(object.unassociatedFailures) ? globalThis.String(object.unassociatedFailures) : "0",
+      bugTrackingSystem: isSet(object.bugTrackingSystem) ? globalThis.String(object.bugTrackingSystem) : "",
+      bugComponent: isSet(object.bugComponent) ? globalThis.String(object.bugComponent) : "",
+      clusters: globalThis.Array.isArray(object?.clusters)
+        ? object.clusters.map((e: any) => TestBugCoverageCluster.fromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: TestBugCoverage): unknown {
+    const obj: any = {};
+    if (message.testId !== "") {
+      obj.testId = message.testId;
+    }
+    if (message.totalFailures !== "0") {
+      obj.totalFailures = message.totalFailures;
+    }
+    if (message.presubmitFailures !== "0") {
+      obj.presubmitFailures = message.presubmitFailures;
+    }
+    if (message.unassociatedFailures !== "0") {
+      obj.unassociatedFailures = message.unassociatedFailures;
+    }
+    if (message.bugTrackingSystem !== "") {
+      obj.bugTrackingSystem = message.bugTrackingSystem;
+    }
+    if (message.bugComponent !== "") {
+      obj.bugComponent = message.bugComponent;
+    }
+    if (message.clusters?.length) {
+      obj.clusters = message.clusters.map((e) => TestBugCoverageCluster.toJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<TestBugCoverage>, I>>(base?: I): TestBugCoverage {
+    return TestBugCoverage.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TestBugCoverage>, I>>(object: I): TestBugCoverage {
+    const message = createBaseTestBugCoverage() as any;
+    message.testId = object.testId ?? "";
+    message.totalFailures = object.totalFailures ?? "0";
+    message.presubmitFailures = object.presubmitFailures ?? "0";
+    message.unassociatedFailures = object.unassociatedFailures ?? "0";
+    message.bugTrackingSystem = object.bugTrackingSystem ?? "";
+    message.bugComponent = object.bugComponent ?? "";
+    message.clusters = object.clusters?.map((e) => TestBugCoverageCluster.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseTestBugCoverageCluster(): TestBugCoverageCluster {
+  return {
+    clusterAlgorithm: "",
+    clusterId: "",
+    exampleFailureReason: "",
+    totalFailures: "0",
+    presubmitFailures: "0",
+    bugSystem: "",
+    bugId: "",
+  };
+}
+
+export const TestBugCoverageCluster = {
+  encode(message: TestBugCoverageCluster, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.clusterAlgorithm !== "") {
+      writer.uint32(10).string(message.clusterAlgorithm);
+    }
+    if (message.clusterId !== "") {
+      writer.uint32(18).string(message.clusterId);
+    }
+    if (message.exampleFailureReason !== "") {
+      writer.uint32(26).string(message.exampleFailureReason);
+    }
+    if (message.totalFailures !== "0") {
+      writer.uint32(32).int64(message.totalFailures);
+    }
+    if (message.presubmitFailures !== "0") {
+      writer.uint32(40).int64(message.presubmitFailures);
+    }
+    if (message.bugSystem !== "") {
+      writer.uint32(50).string(message.bugSystem);
+    }
+    if (message.bugId !== "") {
+      writer.uint32(58).string(message.bugId);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): TestBugCoverageCluster {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTestBugCoverageCluster() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.clusterAlgorithm = reader.string();
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.clusterId = reader.string();
+          continue;
+        case 3:
+          if (tag !== 26) {
+            break;
+          }
+
+          message.exampleFailureReason = reader.string();
+          continue;
+        case 4:
+          if (tag !== 32) {
+            break;
+          }
+
+          message.totalFailures = longToString(reader.int64() as Long);
+          continue;
+        case 5:
+          if (tag !== 40) {
+            break;
+          }
+
+          message.presubmitFailures = longToString(reader.int64() as Long);
+          continue;
+        case 6:
+          if (tag !== 50) {
+            break;
+          }
+
+          message.bugSystem = reader.string();
+          continue;
+        case 7:
+          if (tag !== 58) {
+            break;
+          }
+
+          message.bugId = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): TestBugCoverageCluster {
+    return {
+      clusterAlgorithm: isSet(object.clusterAlgorithm) ? globalThis.String(object.clusterAlgorithm) : "",
+      clusterId: isSet(object.clusterId) ? globalThis.String(object.clusterId) : "",
+      exampleFailureReason: isSet(object.exampleFailureReason) ? globalThis.String(object.exampleFailureReason) : "",
+      totalFailures: isSet(object.totalFailures) ? globalThis.String(object.totalFailures) : "0",
+      presubmitFailures: isSet(object.presubmitFailures) ? globalThis.String(object.presubmitFailures) : "0",
+      bugSystem: isSet(object.bugSystem) ? globalThis.String(object.bugSystem) : "",
+      bugId: isSet(object.bugId) ? globalThis.String(object.bugId) : "",
+    };
+  },
+
+  toJSON(message: TestBugCoverageCluster): unknown {
+    const obj: any = {};
+    if (message.clusterAlgorithm !== "") {
+      obj.clusterAlgorithm = message.clusterAlgorithm;
+    }
+    if (message.clusterId !== "") {
+      obj.clusterId = message.clusterId;
+    }
+    if (message.exampleFailureReason !== "") {
+      obj.exampleFailureReason = message.exampleFailureReason;
+    }
+    if (message.totalFailures !== "0") {
+      obj.totalFailures = message.totalFailures;
+    }
+    if (message.presubmitFailures !== "0") {
+      obj.presubmitFailures = message.presubmitFailures;
+    }
+    if (message.bugSystem !== "") {
+      obj.bugSystem = message.bugSystem;
+    }
+    if (message.bugId !== "") {
+      obj.bugId = message.bugId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<TestBugCoverageCluster>, I>>(base?: I): TestBugCoverageCluster {
+    return TestBugCoverageCluster.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TestBugCoverageCluster>, I>>(object: I): TestBugCoverageCluster {
+    const message = createBaseTestBugCoverageCluster() as any;
+    message.clusterAlgorithm = object.clusterAlgorithm ?? "";
+    message.clusterId = object.clusterId ?? "";
+    message.exampleFailureReason = object.exampleFailureReason ?? "";
+    message.totalFailures = object.totalFailures ?? "0";
+    message.presubmitFailures = object.presubmitFailures ?? "0";
+    message.bugSystem = object.bugSystem ?? "";
+    message.bugId = object.bugId ?? "";
+    return message;
+  },
+};
 
 function createBaseClusterRequest(): ClusterRequest {
   return { project: "", testResults: [] };
@@ -3852,6 +4346,7 @@ export interface Clusters {
    * such, is not cost-optimised if many queries are to be made.
    */
   QueryHistory(request: QueryClusterHistoryRequest): Promise<QueryClusterHistoryResponse>;
+  QueryBugCoverage(request: QueryBugCoverageRequest): Promise<QueryBugCoverageResponse>;
 }
 
 export const ClustersServiceName = "luci.analysis.v1.Clusters";
@@ -3870,6 +4365,7 @@ export class ClustersClientImpl implements Clusters {
     this.QueryExoneratedTestVariants = this.QueryExoneratedTestVariants.bind(this);
     this.QueryExoneratedTestVariantBranches = this.QueryExoneratedTestVariantBranches.bind(this);
     this.QueryHistory = this.QueryHistory.bind(this);
+    this.QueryBugCoverage = this.QueryBugCoverage.bind(this);
   }
   Cluster(request: ClusterRequest): Promise<ClusterResponse> {
     const data = ClusterRequest.toJSON(request);
@@ -3921,6 +4417,12 @@ export class ClustersClientImpl implements Clusters {
     const data = QueryClusterHistoryRequest.toJSON(request);
     const promise = this.rpc.request(this.service, "QueryHistory", data);
     return promise.then((data) => QueryClusterHistoryResponse.fromJSON(data));
+  }
+
+  QueryBugCoverage(request: QueryBugCoverageRequest): Promise<QueryBugCoverageResponse> {
+    const data = QueryBugCoverageRequest.toJSON(request);
+    const promise = this.rpc.request(this.service, "QueryBugCoverage", data);
+    return promise.then((data) => QueryBugCoverageResponse.fromJSON(data));
   }
 }
 
