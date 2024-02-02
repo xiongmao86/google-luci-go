@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5a0a4b_c4f6be0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-02T01:45:17Z",
+      "side": 1,
+      "message": "Yes. I added a comment. There is the BQ Exporter in LUCI Bisection as well.\n\nI think perhaps we can put it in go.chromium.org/luci/common package.",
+      "parentUuid": "0549a73e_2874d188",
+      "revId": "2360f785d2a7e45dca54b70098f096ff168ede82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bb19d94_4a44fed5",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-02-02T00:07:42Z",
       "side": 1,
       "message": "ResultDB",
+      "range": {
+        "startLine": 79,
+        "startChar": 64,
+        "endLine": 79,
+        "endChar": 72
+      },
+      "revId": "2360f785d2a7e45dca54b70098f096ff168ede82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b2e877_c15adf1e",
+        "filename": "resultdb/internal/services/artifactexporter/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-02T01:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb19d94_4a44fed5",
       "range": {
         "startLine": 79,
         "startChar": 64,
