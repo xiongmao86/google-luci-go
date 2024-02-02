@@ -200,6 +200,28 @@ func wipeoutRun(ctx context.Context, r *run.Run, rm rm) error {
 	}
 	toDelete = append(toDelete, runKey)
 
+	// datastore transaction may get timed out or exceed the max size limit if
+	// this run has too many auxillary entities. Therefore, if there are more
+	// entities to delete, only delete run and runCLs entity inside transaction
+	// and rest outside of transaction as run and runCLs are most important
+	// entities.
+	if len(toDelete) > 400 {
+		logging.Warningf(ctx, "run has %d entities to delete. Delete non-Run and non-RunCLs entities first outside of the transaction.")
+		var runAndRunCLKeys []*datastore.Key
+		var otherKeys []*datastore.Key
+		for _, key := range toDelete {
+			if kind := key.Kind(); kind == common.RunKind || kind == run.RunCLKind {
+				runAndRunCLKeys = append(runAndRunCLKeys, key)
+			} else {
+				otherKeys = append(otherKeys, key)
+			}
+		}
+		if err := datastore.Delete(ctx, otherKeys); err != nil {
+			return errors.Annotate(err, "failed to delete auxillary entities of run").Tag(transient.Tag).Err()
+		}
+		toDelete = runAndRunCLKeys
+	}
+
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		switch err := datastore.Get(ctx, &run.Run{ID: r.ID}); {
 		case errors.Is(err, datastore.ErrNoSuchEntity):
