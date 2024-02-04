@@ -110,6 +110,30 @@
       },
       "revId": "6ac64e4470e3abac9f1f8b1717b8beb309e1eca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6a1fca_cad405d0",
+        "filename": "milo/ui/src/tree_status/components/tree_status_table/tree_status_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-04T23:27:59Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with gerrit plugin development.\nLet\u0027s leave it as is. We can revisit later if needed.",
+      "parentUuid": "7ef0c3d8_862658d4",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "6ac64e4470e3abac9f1f8b1717b8beb309e1eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
