@@ -16,6 +16,24 @@
       "message": "Any demo or screenshots?",
       "revId": "28fef5bfd1dc53daf5b9fa936ed0b1d95140a83e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd248b9a_c3594c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-05T05:31:17Z",
+      "side": 1,
+      "message": "here is a deployment https://15041-5b7224c-mdraz-minor-luci-ui-fxies-dot-luci-milo-dev.appspot.com",
+      "parentUuid": "2b37e176_6d5585e3",
+      "revId": "28fef5bfd1dc53daf5b9fa936ed0b1d95140a83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
