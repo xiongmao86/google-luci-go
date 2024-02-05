@@ -87,6 +87,24 @@
       "parentUuid": "a114fb8c_5a514014",
       "revId": "0a562cc93bc38721a747e6118002c608e273ed3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "821104fd_71c0b2d1",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_table/regression_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-05T04:56:00Z",
+      "side": 1,
+      "message": "looking good now",
+      "parentUuid": "99d57931_5a9ee6d0",
+      "revId": "0a562cc93bc38721a747e6118002c608e273ed3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
