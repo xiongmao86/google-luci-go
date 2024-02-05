@@ -16,6 +16,23 @@
       "message": "In the lastest patchset, I update the cron job to run at 9 am MTV time and distribute the task over the next 8 hours learning from the outage last Thursday. That way, we will have full trooper coverage through out the deletion cycle and trooper will be able to handle the incident if any.",
       "revId": "2662bca22dbf4bf3f5e292526ba1fa017a6cfb5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d5137f_5186a147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-05T23:38:20Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "2662bca22dbf4bf3f5e292526ba1fa017a6cfb5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
