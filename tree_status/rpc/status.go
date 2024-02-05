@@ -178,7 +178,7 @@ func (*treeStatusServer) CreateStatus(ctx context.Context, request *pb.CreateSta
 		Message:       request.Status.Message,
 	}
 	user := auth.CurrentIdentity(ctx).Value()
-	m, err := status.Create(s, user)
+	m, err := status.Create(s, user, spanner.CommitTimestamp)
 	if err != nil {
 		return nil, invalidArgumentError(errors.Annotate(err, "create status").Err())
 	}

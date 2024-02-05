@@ -144,7 +144,7 @@ func validateMessage(message string) error {
 // Must be called with an active RW transaction in the context.
 // CreateUser and CreateTime in the passed in status will be ignored
 // in favour of the commit time and the currentUser argument.
-func Create(status *Status, currentUser string) (*spanner.Mutation, error) {
+func Create(status *Status, currentUser string, createTime time.Time) (*spanner.Mutation, error) {
 	if err := Validate(status); err != nil {
 		return nil, err
 	}
@@ -155,7 +155,7 @@ func Create(status *Status, currentUser string) (*spanner.Mutation, error) {
 		"GeneralStatus": int64(status.GeneralStatus),
 		"Message":       status.Message,
 		"CreateUser":    currentUser,
-		"CreateTime":    spanner.CommitTimestamp,
+		"CreateTime":    createTime,
 	}
 	return spanner.InsertOrUpdateMap("Status", row), nil
 }

@@ -505,10 +505,12 @@ func (b *StatusBuilder) Build() *status.Status {
 
 func (b *StatusBuilder) CreateInDB(ctx context.Context) *status.Status {
 	s := b.Build()
-	m, err := status.Create(s, s.CreateUser)
+	m, err := status.Create(s, s.CreateUser, s.CreateTime)
 	So(err, ShouldBeNil)
 	ts, err := span.Apply(ctx, []*spanner.Mutation{m})
 	So(err, ShouldBeNil)
-	s.CreateTime = ts.UTC()
+	if s.CreateTime == spanner.CommitTimestamp {
+		s.CreateTime = ts.UTC()
+	}
 	return s
 }
