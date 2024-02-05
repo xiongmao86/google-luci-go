@@ -16,6 +16,24 @@
       "message": "hmmm..I got the wrong impressiong from the comment \"Delete this once we\u0027re satisfied that PYTHONPATH exports are under control\" that always clear PYTHONPATH is the ideal behavior. Seeams like it has the opposite meaning.\n\nLooks like not much code is still relying on VPYTHON_CLEAR_PYTHONPATH: https://source.chromium.org/search?q\u003dVPYTHON_CLEAR_PYTHONPATH (Most are cleaning VPYTHON_CLEAR_PYTHONPATH). I think we can try always keep PYTHONPATH first.",
       "revId": "89be9c45e5c8722eccc299dc341518cdf89817ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc0e72a_bc23f18c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-05T00:12:48Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t see any callers setting VPYTHON_CLEAR_PYTHONPATH to a non-empty value.",
+      "parentUuid": "264ae4fa_577b3374",
+      "revId": "89be9c45e5c8722eccc299dc341518cdf89817ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
