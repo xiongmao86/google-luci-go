@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7463b61d_86cc16dd",
+        "filename": "milo/ui/src/generic_libs/components/copy_to_clipboard/copy_to_clipboard.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-05T23:29:44Z",
+      "side": 1,
+      "message": "tiny nit: move this to a function defined in the component to improve readability",
+      "revId": "133850ed842f531b74ae498b4d254d1eec21a20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
