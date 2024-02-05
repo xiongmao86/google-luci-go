@@ -69,6 +69,24 @@
       "parentUuid": "0b0a1a85_49de6b67",
       "revId": "0a562cc93bc38721a747e6118002c608e273ed3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d57931_5a9ee6d0",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_table/regression_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-05T04:34:45Z",
+      "side": 1,
+      "message": "Fixed the font size.\n\nNew demo: https://15041-5b7224c-weiweilin-regressions-filter-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/recent-regressions\n\nYou will need to wait for the new SW version to activate, then refresh the page to see the effect of the updated CSS.",
+      "parentUuid": "a114fb8c_5a514014",
+      "revId": "0a562cc93bc38721a747e6118002c608e273ed3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
