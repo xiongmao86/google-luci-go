@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1f4dcb_f3ad35f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-05T20:23:01Z",
+      "side": 1,
+      "message": "I suspect there may be more instances of this problem. Also `int` overflowing.\n\nWe used to have active 32-bit Linux ports (with testers in CI etc that were actually catching errors) several years ago, but then Chrome dropped 32-bit support and all our 32-bit builders eventually died out too...",
+      "revId": "2c2934d027ce00712bec92f3e481993ab8d2ebe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
