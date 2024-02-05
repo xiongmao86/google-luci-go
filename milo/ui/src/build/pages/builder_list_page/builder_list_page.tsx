@@ -78,7 +78,7 @@ export function BuilderListPage() {
         variant={isLoading ? 'indeterminate' : 'determinate'}
         color="primary"
       />
-      <FilterableBuilderTable builders={builders} />
+      <FilterableBuilderTable builders={builders} maxBatchSize={9} />
     </>
   );
 }
