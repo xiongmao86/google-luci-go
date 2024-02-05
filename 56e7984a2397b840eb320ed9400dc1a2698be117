@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3361aee6_c5ec72b3",
+        "filename": "milo/ui/src/build/pages/builder_list_page/builder_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-05T23:26:35Z",
+      "side": 1,
+      "message": "I think we need to explain this number with a little comment, perhaps mentioning the average tested performance of batches of this size",
+      "revId": "56e7984a2397b840eb320ed9400dc1a2698be117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
