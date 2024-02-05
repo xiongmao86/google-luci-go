@@ -16,6 +16,24 @@
       "message": "I suspect there may be more instances of this problem. Also `int` overflowing.\n\nWe used to have active 32-bit Linux ports (with testers in CI etc that were actually catching errors) several years ago, but then Chrome dropped 32-bit support and all our 32-bit builders eventually died out too...",
       "revId": "2c2934d027ce00712bec92f3e481993ab8d2ebe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276e6827_2d2be3a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-05T20:30:41Z",
+      "side": 1,
+      "message": "Thanks for additional context. I wanted to find out ahead of time if there\u0027d be more problems being masked by this so I tested our builds with it tentatively applied. This fix seems to be enough and I\u0027m able to get working builds with it (e.g., [here](https://chromium-swarm.appspot.com/task?id\u003d67937ab0ddd08c10)).\n\nOur linux-arm builder will report if there are new problems, and if it happens to regress a bit too frequently, we can follow up and either avoid using 32-bit arch as a host, or try to add coverage for it.",
+      "parentUuid": "ab1f4dcb_f3ad35f2",
+      "revId": "2c2934d027ce00712bec92f3e481993ab8d2ebe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
