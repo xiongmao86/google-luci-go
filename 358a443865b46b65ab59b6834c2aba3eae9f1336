@@ -52,6 +52,23 @@
       "parentUuid": "43afeba0_512affa5",
       "revId": "358a443865b46b65ab59b6834c2aba3eae9f1336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46fcd559_9fccca8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-05T21:40:32Z",
+      "side": 1,
+      "message": "go.mod lgtm, haven\u0027t looked at the rest.\n\nI\u0027m surprised there\u0027s no \"go.sum\" changes. You may need to run \"go mod tidy\" if presubmit bots complain.\n\nAlso see the comment at the top of the go.mod file. This may require non-trivial roll into infra.git (if https://autoroll.skia.org/r/luci-go-infra-autoroll gets stuck with red builds).",
+      "revId": "358a443865b46b65ab59b6834c2aba3eae9f1336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
