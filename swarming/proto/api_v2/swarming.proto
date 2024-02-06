@@ -1124,7 +1124,9 @@ message TaskIdRequest {
 
 message TaskIdWithOffsetRequest {
   string task_id = 1;
+  // The offset in the stream for which to start returning the data.
   int64 offset = 2;
+  // The chunk size to return. If 0, a default value of 16 * 1000 * 1024 will be used.
   int64 length = 3;
 }
 
