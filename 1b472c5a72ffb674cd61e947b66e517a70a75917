@@ -164,6 +164,30 @@
       },
       "revId": "1b472c5a72ffb674cd61e947b66e517a70a75917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33672430_924cf3ac",
+        "filename": "tree_status/rpc/status_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-06T05:07:02Z",
+      "side": 1,
+      "message": "I\u0027m not worried about the binary size, I\u0027m more worried about:\n1. Test only classes being part of the public interface of the package\n2. Transitively importing all of the testing packages (e.g. goconvey) into the production binary and executing whatever code they have placed in init functions in production.\n\nI think I would prefer just to have two copies for now, it doesn\u0027t seem like that big a problem.",
+      "parentUuid": "bd7129e2_d0c0d7ef",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 18
+      },
+      "revId": "1b472c5a72ffb674cd61e947b66e517a70a75917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
