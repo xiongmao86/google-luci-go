@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "905b1766_9c3ad742",
+        "filename": "analysis/bigquery/test_variant_changepoints.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-06T06:37:04Z",
+      "side": 1,
+      "message": "nit: can we reformat this to put one item per line and closing brace on another?\n\n```\nOPTIONS (\n  one_item_per_line \u003d value,\n  one_item_per_line \u003d value,\n  one_item_per_line \u003d value,\n)\n```\n```suggestion\n\tenable_refresh \u003d true,\n\trefresh_interval_minutes \u003d 5,\n\tmax_staleness \u003d INTERVAL \"0:30:0\" HOUR TO SECOND,\n)\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "73cdb556b17130803a877d80463c9d79e427713a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93abf7ab_e3d84a88",
+        "filename": "analysis/bigquery/test_variant_changepoints.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-06T06:37:04Z",
+      "side": 1,
+      "message": "I believe we now have a view for this, should we use that?",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "73cdb556b17130803a877d80463c9d79e427713a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d502afa_526f4cb0",
+        "filename": "analysis/bigquery/test_variant_changepoints.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-06T06:37:04Z",
+      "side": 1,
+      "message": "nit: can we drop the indentation from lines 25 to 66 by one level?\n\n```\nWITH segments_with_failure_rate AS (\n\tSELECT\n\t\tproject,\n\t...\n), test_id_ranking AS (\n  \tSELECT\n  \t\tproject,\n  \t...\n)\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 2
+      },
+      "revId": "73cdb556b17130803a877d80463c9d79e427713a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
