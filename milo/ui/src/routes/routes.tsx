@@ -230,6 +230,10 @@ export const routes: RouteObject[] = [
         path: 'p/:project/recent-regressions',
         lazy: () => import('@/test_verdict/pages/recent_regressions_page'),
       },
+      {
+        path: 'p/:project/regression-details',
+        lazy: () => import('@/test_verdict/pages/regression_details_page'),
+      },
     ],
   },
 ];

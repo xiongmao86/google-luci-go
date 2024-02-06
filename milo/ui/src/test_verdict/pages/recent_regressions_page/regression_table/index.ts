@@ -13,3 +13,4 @@
 // limitations under the License.
 
 export * from './regression_table';
+export * from './types';
