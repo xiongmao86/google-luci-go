@@ -68,6 +68,24 @@
       "message": "Nit: Can we also add a `False` case test? Hypothetically if I break the fn to always return true, no test would fail.",
       "revId": "60efb2fc9edb772a2fd69c810e34e8a9e8c71c00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23392285_92cf9605",
+        "filename": "cv/internal/run/bq/bq_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-06T22:13:15Z",
+      "side": 1,
+      "message": "It was implicitly testing in the test case above because the empty value for this field is false. I explicitly set it to false to make it more obvious",
+      "parentUuid": "e5f5152e_57c6abbe",
+      "revId": "60efb2fc9edb772a2fd69c810e34e8a9e8c71c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
