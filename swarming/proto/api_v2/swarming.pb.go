@@ -5149,8 +5149,10 @@ type TaskIdWithOffsetRequest struct {
 	unknownFields protoimpl.UnknownFields
 
 	TaskId string `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
-	Offset int64  `protobuf:"varint,2,opt,name=offset,proto3" json:"offset,omitempty"`
-	Length int64  `protobuf:"varint,3,opt,name=length,proto3" json:"length,omitempty"`
+	// The offset in the stream for which to start returning the data.
+	Offset int64 `protobuf:"varint,2,opt,name=offset,proto3" json:"offset,omitempty"`
+	// The chunk size to return. If 0, a default value of 16 * 1000 * 1024 will be used.
+	Length int64 `protobuf:"varint,3,opt,name=length,proto3" json:"length,omitempty"`
 }
 
 func (x *TaskIdWithOffsetRequest) Reset() {
