@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e82c4f_d6552487",
+        "filename": "milo/ui/src/proto_utils/batched_test_variant_branches_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-06T02:41:31Z",
+      "side": 1,
+      "message": "I wonder why do we need this? \n\nFor the segment page, we first make a call to query the test variant branches in this group, and then use batchGet to get segments for each test variant branch. \n\nThe`BatchedTestVariantBranchesClientImpl` combines multiple calls together, are you planning to  call `BatchedTestVariantBranchesClientImpl.BatchGet` once for each test variant branch?",
+      "revId": "648336c6ace94377abc32ce8bf48821368e74891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551af322_8ddc28f5",
+        "filename": "milo/ui/src/proto_utils/batched_test_variant_branches_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-06T02:41:31Z",
+      "side": 1,
+      "message": "Maximum number of names?",
+      "revId": "648336c6ace94377abc32ce8bf48821368e74891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
