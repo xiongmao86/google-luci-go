@@ -14,6 +14,7 @@
 
 import { CircularProgress, Link } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
+import { Link as RouterLink } from 'react-router-dom';
 
 import { useMiloInternalClient } from '@/common/hooks/prpc_clients';
 import { extractProject } from '@/common/tools/utils';
@@ -57,7 +58,12 @@ export function ViewsSection({ builderId }: ViewsSectionProps) {
                 project === builderId.project ? c.id : `${project}/${c.id}`;
               return (
                 <li key={consoleLabel}>
-                  <Link href={`/p/${project}/g/${c.id}`}>{consoleLabel}</Link>
+                  <Link
+                    component={RouterLink}
+                    to={`/ui/p/${project}/g/${c.id}`}
+                  >
+                    {consoleLabel}
+                  </Link>
                 </li>
               );
             })}
