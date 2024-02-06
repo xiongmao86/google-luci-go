@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec24134_90a72d1a",
+        "filename": "tree_status/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-06T01:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b72132f_82a1a012",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "1b472c5a72ffb674cd61e947b66e517a70a75917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d12ece8_6a067b40",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d39c94_ae9fe0f4",
+        "filename": "tree_status/internal/status/status_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-06T01:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d12ece8_6a067b40",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 48
+      },
+      "revId": "1b472c5a72ffb674cd61e947b66e517a70a75917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1f82065_b79b837d",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-05T06:44:55Z",
       "side": 1,
       "message": "Maybe export the status builder from the other package rather than keep a copy the code?\n\nTo export it, you\u0027ll need to move it out a `_test.go` file.",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 18
+      },
+      "revId": "1b472c5a72ffb674cd61e947b66e517a70a75917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fdceab_3d93870b",
+        "filename": "tree_status/rpc/status_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-06T01:51:14Z",
+      "side": 1,
+      "message": "I can\u0027t put it in another package because I get a circular dependency, and if I put it in a non _test.go file here it appears to be part of the actual app.\n\nAm I missing something?",
+      "parentUuid": "b1f82065_b79b837d",
       "range": {
         "startLine": 479,
         "startChar": 5,
