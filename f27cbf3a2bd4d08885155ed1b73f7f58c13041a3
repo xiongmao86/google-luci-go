@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3f58f7_f83a2b77",
+        "filename": "milo/ui/src/build/pages/builder_page/views_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-06T06:09:02Z",
+      "side": 1,
+      "message": "this may go to the go-template console.",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "f27cbf3a2bd4d08885155ed1b73f7f58c13041a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
