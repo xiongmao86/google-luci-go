@@ -16,6 +16,24 @@
       "message": "what about having the regression details page nested inside `p/:project/recent-regression`, such that `p/:project/recent-regression/detail` ?",
       "revId": "ad02017a74494e51697d5619e551ff94ab15aadd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5773a6e_b3339f5b",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-06T23:52:06Z",
+      "side": 1,
+      "message": "changed to `p/:project/regressions` and ` p/:project/regressions/details`.\nOnce we have a stable regression group ID, the later will be changed to.\n` p/:project/regressions/:regressionId`",
+      "parentUuid": "614fd36b_d2a31538",
+      "revId": "ad02017a74494e51697d5619e551ff94ab15aadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
