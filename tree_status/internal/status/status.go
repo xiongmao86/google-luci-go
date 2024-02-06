@@ -32,7 +32,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/span"
-
 	pb "go.chromium.org/luci/tree_status/proto/v1"
 )
 

@@ -22,21 +22,19 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/secrets/testsecrets"
 	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/tree_status/internal/status"
 	"go.chromium.org/luci/tree_status/internal/testutil"
 	pb "go.chromium.org/luci/tree_status/proto/v1"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestStatus(t *testing.T) {
@@ -505,10 +503,19 @@ func (b *StatusBuilder) Build() *status.Status {
 
 func (b *StatusBuilder) CreateInDB(ctx context.Context) *status.Status {
 	s := b.Build()
-	m, err := status.Create(s, s.CreateUser)
-	So(err, ShouldBeNil)
+	row := map[string]any{
+		"TreeName":      s.TreeName,
+		"StatusId":      s.StatusID,
+		"GeneralStatus": int64(s.GeneralStatus),
+		"Message":       s.Message,
+		"CreateUser":    s.CreateUser,
+		"CreateTime":    s.CreateTime,
+	}
+	m := spanner.InsertOrUpdateMap("Status", row)
 	ts, err := span.Apply(ctx, []*spanner.Mutation{m})
 	So(err, ShouldBeNil)
-	s.CreateTime = ts.UTC()
+	if s.CreateTime == spanner.CommitTimestamp {
+		s.CreateTime = ts.UTC()
+	}
 	return s
 }
