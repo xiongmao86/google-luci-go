@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbd2cc37_99135556",
+        "filename": "milo/ui/src/proto_utils/batched_test_variant_branches_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-06T03:16:44Z",
+      "side": 1,
+      "message": "It is by no means required. It just makes the implementation easier especially when we want to implement virtual windowing, etc, later on.\n\n\u003e For the segment page, we first make a call to query the test variant branches in this group, and then use batchGet to get segments for each test variant branch.\n\nThis approach works. But it also requires the parent component to coordinate this. There might be more than 100 test variant branches (TVB). What if we only want to query for TVBs that are currently on the screen? How do we display data as them come in instead of having to waiting all requests to be resolved?\nIf we can let the child components send the query, it might lead to a simpler and more flexible implementation. The same pattern is already used in the builder list page. And I think it\u0027s quite clean.\n\n\u003e are you planning to call BatchedTestVariantBranchesClientImpl.BatchGet once for each test variant branch\n\nYes. At least for now. It might turns out that letting the parent coordinate the queries is a better solution. But at least this gives us the flexibility. And it doesn\u0027t come with a large performance or complexity cost.",
+      "parentUuid": "10e82c4f_d6552487",
+      "revId": "648336c6ace94377abc32ce8bf48821368e74891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "551af322_8ddc28f5",
         "filename": "milo/ui/src/proto_utils/batched_test_variant_branches_client.ts",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-06T02:41:31Z",
       "side": 1,
       "message": "Maximum number of names?",
+      "revId": "648336c6ace94377abc32ce8bf48821368e74891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cdacbbe_c5d421ed",
+        "filename": "milo/ui/src/proto_utils/batched_test_variant_branches_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-06T03:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "551af322_8ddc28f5",
       "revId": "648336c6ace94377abc32ce8bf48821368e74891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
