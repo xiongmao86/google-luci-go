@@ -22,6 +22,30 @@
       },
       "revId": "37283672512af3de13f61b04a94bcd1f281e89bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0f3678_98dc321f",
+        "filename": "cv/internal/retention/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-06T19:29:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5cd0ce40_5953fff7",
+      "range": {
+        "startLine": 230,
+        "startChar": 69,
+        "endLine": 230,
+        "endChar": 87
+      },
+      "revId": "37283672512af3de13f61b04a94bcd1f281e89bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
