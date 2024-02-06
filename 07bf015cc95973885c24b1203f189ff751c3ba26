@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfb56da_7ea1e0be",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-06T14:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f470ad4e_704d9710",
+      "range": {
+        "startLine": 292,
+        "startChar": 18,
+        "endLine": 292,
+        "endChar": 38
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6c1cf58_34925fa9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87dd9e9b_ff8cef72",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-06T14:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c1cf58_34925fa9",
+      "range": {
+        "startLine": 352,
+        "startChar": 55,
+        "endLine": 352,
+        "endChar": 64
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afc4afdf_e5de66f5",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-02T21:56:23Z",
       "side": 1,
       "message": "Better to annotate the error with context of where it happened\n\n```\nreturn errors.Annotate(err, \"unpacking cold items\").Err()\n```\n\n(same for hot)\n\nThis is particularly important here because two places (cold vs hot) can return the exact same sort of error.",
+      "range": {
+        "startLine": 558,
+        "startChar": 15,
+        "endLine": 558,
+        "endChar": 18
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab43fce_c5e07d10",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-06T14:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afc4afdf_e5de66f5",
       "range": {
         "startLine": 558,
         "startChar": 15,
@@ -116,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3ccc72_537ea8e0",
+        "filename": "swarming/server/rpcs/tasks_get_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-06T14:19:01Z",
+      "side": 1,
+      "message": "Fixed!",
+      "parentUuid": "4c975abe_fdfce8e6",
+      "range": {
+        "startLine": 59,
+        "startChar": 51,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81992ee2_605b0522",
@@ -129,6 +225,30 @@
       "writtenOn": "2024-02-02T21:56:23Z",
       "side": 1,
       "message": "There are two issues with this line:\n\n1. All errors.Annotate(...) etc business is an overkill, since we just immediately strip all this extra structure to get a string. This can just be \n\n```\nlogging.Errorf(ctx, \"Error fetching PerformanceStats for task %s: %s\", req.TaskId, err)\n```\n\n2. Functions that take a format string (usually ending with `...f`) **must** take the format string, not just some random string we want to print. i.e. in this case it should have been `logging.Errorf(ctx, \"%s\", \u003cexisting string to log\u003e)`. The reason is that if the string we want to log contain e.g. `%s` itself, this will result in garbled logging (in Go... or much more horrible things in unsafe languages).",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 117
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea14fd36_883d1ca4",
+        "filename": "swarming/server/rpcs/tasks_get_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-06T14:19:01Z",
+      "side": 1,
+      "message": "Understood. thanks for the explanation and I fixed this!",
+      "parentUuid": "81992ee2_605b0522",
       "range": {
         "startLine": 60,
         "startChar": 3,
@@ -162,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b196f03b_c3f73c00",
+        "filename": "swarming/server/rpcs/tasks_get_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-06T14:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09a6061_2fdd60e1",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2919072_a7842cae",
@@ -175,6 +319,30 @@
       "writtenOn": "2024-02-02T21:56:23Z",
       "side": 1,
       "message": "It would be cleaner to use a more structured check: something from https://pkg.go.dev/go.chromium.org/luci/common/testing/assertions\n\nI personally prefer just two separate assertions\n\n```\nSo(err, ShouldHaveGRPCStatus, codes.InvalidArgument)\nSo(err, ShouldErrLike, \"task_id is required\")\n```",
+      "range": {
+        "startLine": 312,
+        "startChar": 3,
+        "endLine": 312,
+        "endChar": 89
+      },
+      "revId": "07bf015cc95973885c24b1203f189ff751c3ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "263453ac_0816906d",
+        "filename": "swarming/server/rpcs/tasks_get_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-06T14:19:01Z",
+      "side": 1,
+      "message": "SGTM. I changed all the RPC tests to do this",
+      "parentUuid": "c2919072_a7842cae",
       "range": {
         "startLine": 312,
         "startChar": 3,
