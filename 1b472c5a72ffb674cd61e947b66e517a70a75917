@@ -140,6 +140,30 @@
       },
       "revId": "1b472c5a72ffb674cd61e947b66e517a70a75917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7129e2_d0c0d7ef",
+        "filename": "tree_status/rpc/status_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-06T03:01:21Z",
+      "side": 1,
+      "message": "In other cases I think we\u0027ve just named it something like `test_utils.go`.\n\nIt may well get built into the real app (depending on how good golang\u0027s tree shaking is) but the impact on the built binary size doesn\u0027t worry me?",
+      "parentUuid": "18fdceab_3d93870b",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 18
+      },
+      "revId": "1b472c5a72ffb674cd61e947b66e517a70a75917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
