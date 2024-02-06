@@ -16,6 +16,24 @@
       "message": "Being an Auth Service noob, Does this RPC also have some kind of authentication or is the AuthDB exposed while we have this route?",
       "revId": "22ad314b9db0d34fbf030261aa659ce362127313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43bc4c6_4b7eb4e2",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-06T23:51:47Z",
+      "side": 1,
+      "message": "[1] applies `AuthorizeRPCAccess` to all RPC APIs, and in `main.go line 172` the endpoint serving the V2AuthDB has the API middleware chain applied, which uses `authorizeAPIAccess`.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/auth_service/services/frontend/main.go;l\u003d102",
+      "parentUuid": "8f468e2d_465087f2",
+      "revId": "22ad314b9db0d34fbf030261aa659ce362127313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
