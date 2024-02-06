@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import { GrpcError } from '@chopsui/prpc-client';
-import { ThemeProvider } from '@emotion/react';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterLuxon } from '@mui/x-date-pickers/AdapterLuxon';
 import {
@@ -39,7 +38,6 @@ import { PageMetaProvider } from '@/common/components/page_meta/page_meta_provid
 import { NON_TRANSIENT_ERROR_CODES } from '@/common/constants/rpc';
 import { BaseLayout } from '@/common/layouts/base_layout';
 import { Store, StoreProvider } from '@/common/store';
-import { theme } from '@/common/themes/base';
 import { ReleaseNotesProvider } from '@/core/components/release_notes';
 import { SyncedSearchParamsProvider } from '@/generic_libs/hooks/synced_search_params';
 import { createStaticTrustedURL } from '@/generic_libs/tools/utils';
@@ -48,6 +46,7 @@ import { routes } from '@/routes';
 import '@/common/styles/common_style.css';
 import '@/common/styles/color_classes.css';
 import '@/common/components/tooltip';
+import { LuciThemeProvider } from './common/themes/context';
 import { parseReleaseNotes } from './core/components/release_notes/common';
 
 const isNonTransientError = (error: unknown) =>
@@ -183,7 +182,7 @@ export function App({ initOpts }: AppProps) {
   // providers).
   return (
     <LocalizationProvider dateAdapter={AdapterLuxon}>
-      <ThemeProvider theme={theme}>
+      <LuciThemeProvider defaultMode="light">
         <QueryClientProvider client={queryClient}>
           <StoreProvider value={store}>
             <LitEnvProvider>
@@ -200,7 +199,7 @@ export function App({ initOpts }: AppProps) {
             </LitEnvProvider>
           </StoreProvider>
         </QueryClientProvider>
-      </ThemeProvider>
+      </LuciThemeProvider>
     </LocalizationProvider>
   );
 }

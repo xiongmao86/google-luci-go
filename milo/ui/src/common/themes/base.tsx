@@ -12,33 +12,43 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { createTheme } from '@mui/material';
+import { PaletteMode, createTheme } from '@mui/material';
 
-export const theme = createTheme({
-  palette: {
-    scheduled: {
-      main: '#73808c',
+export const createLuciTheme = (mode: PaletteMode) =>
+  createTheme({
+    palette: {
+      mode,
+      ...(mode === 'dark'
+        ? {
+            background: {
+              default: 'rgb(18, 18, 18)',
+              paper: 'rgb(18, 18, 18)',
+            },
+          }
+        : {}),
+      scheduled: {
+        main: '#73808c',
+      },
+      started: {
+        main: '#ff8000',
+      },
+      success: {
+        main: '#169c16',
+      },
+      error: {
+        main: '#d23a2d',
+      },
+      criticalFailure: {
+        main: '#6c40bf',
+      },
+      canceled: {
+        main: '#0084ff',
+      },
+      dividerLine: {
+        main: '#e0e0e0',
+      },
     },
-    started: {
-      main: '#ff8000',
-    },
-    success: {
-      main: '#169c16',
-    },
-    error: {
-      main: '#d23a2d',
-    },
-    criticalFailure: {
-      main: '#6c40bf',
-    },
-    canceled: {
-      main: '#0084ff',
-    },
-    dividerLine: {
-      main: '#e0e0e0',
-    },
-  },
-});
+  });
 
 declare module '@mui/material/styles' {
   interface Palette {

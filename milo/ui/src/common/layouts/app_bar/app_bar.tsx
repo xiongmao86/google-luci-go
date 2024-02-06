@@ -17,7 +17,7 @@ import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 
 import { useAuthState } from '@/common/components/auth_state_provider';
-import { LoginStatus } from '@/common/components/user';
+import { LoginStatus } from '@/common/components/login_status';
 
 import { AppDetails } from './app_details';
 import { AppMenu } from './app_menu';

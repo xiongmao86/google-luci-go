@@ -12,15 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { useTheme } from '@mui/material/styles';
+
 export interface ProjectIdBarProps {
   readonly project: string;
 }
 
 export function ProjectIdBar({ project }: ProjectIdBarProps) {
+  const theme = useTheme();
   return (
     <div
       css={{
-        backgroundColor: 'var(--block-background-color)',
+        backgroundColor: theme.palette.action.hover,
         padding: '6px 16px',
         display: 'flex',
       }}

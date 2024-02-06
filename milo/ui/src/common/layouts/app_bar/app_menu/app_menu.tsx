@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Brightness4Icon from '@mui/icons-material/Brightness4';
+import Brightness7Icon from '@mui/icons-material/Brightness7';
 import DescriptionIcon from '@mui/icons-material/Description';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import SettingsIcon from '@mui/icons-material/Settings';
@@ -20,14 +22,19 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import { useTheme } from '@mui/material/styles';
 import { useState, MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useSetShowPageConfig } from '@/common/components/page_config_state_provider';
+import { useLuciThemeMode, useSetLuciThemeMode } from '@/common/themes/context';
 import { ReleaseNotesTooltip } from '@/core/components/release_notes';
 
 export function AppMenu() {
   const setShowPageConfig = useSetShowPageConfig();
+  const theme = useTheme();
+  const mode = useLuciThemeMode();
+  const setMode = useSetLuciThemeMode();
 
   const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
   const handleOpenMenu = (event: MouseEvent<HTMLElement>) => {
@@ -37,8 +44,19 @@ export function AppMenu() {
     setMenuAnchorEl(null);
   };
 
+  function onToggleModeClicked() {
+    setMode(mode === 'light' ? 'dark' : 'light');
+  }
   return (
     <>
+      {theme.palette.mode} mode
+      <IconButton sx={{ ml: 1 }} onClick={onToggleModeClicked} color="inherit">
+        {theme.palette.mode === 'dark' ? (
+          <Brightness7Icon />
+        ) : (
+          <Brightness4Icon />
+        )}
+      </IconButton>
       <ReleaseNotesTooltip>
         <IconButton
           onClick={handleOpenMenu}

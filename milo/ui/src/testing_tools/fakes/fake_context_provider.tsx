@@ -22,7 +22,7 @@ import { Outlet, RouterProvider, createMemoryRouter } from 'react-router-dom';
 import { PageConfigStateProvider } from '@/common/components/page_config_state_provider';
 import { PageMetaProvider } from '@/common/components/page_meta/page_meta_provider';
 import { UiPage } from '@/common/constants/view';
-import { theme } from '@/common/themes/base';
+import { createLuciTheme } from '@/common/themes/base';
 import { ReleaseNotesProvider } from '@/core/components/release_notes';
 import { SyncedSearchParamsProvider } from '@/generic_libs/hooks/synced_search_params';
 
@@ -98,7 +98,7 @@ export function FakeContextProvider({
   );
 
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={createLuciTheme}>
       <LocalizationProvider dateAdapter={AdapterLuxon}>
         <FakeAuthStateProvider>
           <QueryClientProvider client={client}>
