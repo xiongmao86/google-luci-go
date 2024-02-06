@@ -86,6 +86,24 @@
       "parentUuid": "e5f5152e_57c6abbe",
       "revId": "60efb2fc9edb772a2fd69c810e34e8a9e8c71c00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a405c501_918412ea",
+        "filename": "cv/internal/run/bq/bq_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-06T22:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23392285_92cf9605",
+      "revId": "60efb2fc9edb772a2fd69c810e34e8a9e8c71c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
