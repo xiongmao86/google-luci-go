@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f468e2d_465087f2",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-02-06T22:27:04Z",
+      "side": 1,
+      "message": "Being an Auth Service noob, Does this RPC also have some kind of authentication or is the AuthDB exposed while we have this route?",
+      "revId": "22ad314b9db0d34fbf030261aa659ce362127313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
