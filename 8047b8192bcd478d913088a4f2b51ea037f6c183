@@ -16,6 +16,92 @@
       "message": "Friendly ping 😊",
       "revId": "8047b8192bcd478d913088a4f2b51ea037f6c183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d658d8_7ecbd876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-06T23:30:54Z",
+      "side": 1,
+      "message": "This should be fine. My concern was that cfgcache is using datastore and ResultDB is on Spanner, but I noticed existing project configs are in the datastore already anyway, so datastore things are already setup and and cfgcache should work.",
+      "revId": "8047b8192bcd478d913088a4f2b51ea037f6c183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f177ecfa_f4e68cbf",
+        "filename": "resultdb/internal/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-06T23:30:54Z",
+      "side": 1,
+      "message": "This and `validation.Rules.Add(\"services/${appid}\", serviceConfigFilename, validateServiceConfigRaw)` in `services_rules.go` are the same thing. Leave only one of them, otherwise all validation error messages will be duplicated.\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/8cb45801e069/config/server/cfgcache/cache.go#110",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "8047b8192bcd478d913088a4f2b51ea037f6c183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc95e97_fa693ac1",
+        "filename": "resultdb/internal/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-06T23:30:54Z",
+      "side": 1,
+      "message": "typos",
+      "range": {
+        "startLine": 42,
+        "startChar": 74,
+        "endLine": 43,
+        "endChar": 22
+      },
+      "revId": "8047b8192bcd478d913088a4f2b51ea037f6c183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36192195_5d20d247",
+        "filename": "resultdb/internal/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-06T23:30:54Z",
+      "side": 1,
+      "message": "`logging.Errorf(ctx, \"%s\", err.Error())`\n\nif err.Error() happens to have \"%s\" in it, this will log some nonsense.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "8047b8192bcd478d913088a4f2b51ea037f6c183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
