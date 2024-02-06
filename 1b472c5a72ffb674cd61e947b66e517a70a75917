@@ -188,6 +188,30 @@
       },
       "revId": "1b472c5a72ffb674cd61e947b66e517a70a75917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "248fffe1_31587a2b",
+        "filename": "tree_status/rpc/status_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-06T05:22:35Z",
+      "side": 1,
+      "message": "Regarding (2): StatusBuilder does not depend on goconvey, so this would not be a dependency added to the production implementation.",
+      "parentUuid": "33672430_924cf3ac",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 18
+      },
+      "revId": "1b472c5a72ffb674cd61e947b66e517a70a75917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
