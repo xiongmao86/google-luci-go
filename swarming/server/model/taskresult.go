@@ -15,11 +15,15 @@
 package model
 
 import (
+	"bytes"
 	"context"
 	"fmt"
+	"io"
+	"math"
 	"reflect"
 	"time"
 
+	"github.com/klauspost/compress/zlib"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
@@ -348,6 +352,75 @@ func (p *TaskResultSummary) CostsUSD() []float32 {
 		return nil
 	}
 	return []float32{float32(p.CostUSD)}
+}
+
+// GetOutput returns the stdout content for the task.
+func (p *TaskResultSummary) GetOutput(ctx context.Context, length, offset int64) ([]byte, error) {
+	if p.StdoutChunks == 0 {
+		return nil, errors.Reason("the task was not reaped or no output was streamed yet").Err()
+	}
+	if length == 0 {
+		// Fetch the whole content
+		length = p.StdoutChunks*ChunkSize - offset
+	}
+	firstChunk := offset / ChunkSize
+	end := offset + length
+	lastChunk := int64(math.Min(float64((end+ChunkSize-1)/ChunkSize), float64(p.StdoutChunks)))
+	toGet := make([]*TaskOutputChunk, lastChunk-firstChunk)
+	for i := firstChunk; i < lastChunk; i++ {
+		toGet[i-firstChunk] = &TaskOutputChunk{Key: TaskOutputChunkKey(ctx, p.TaskRequestKey(), i)}
+	}
+	handleChunk := func(chunk []byte, e error) ([]byte, error) {
+		if e != nil {
+			return nil, e
+		}
+		r, err := zlib.NewReader(bytes.NewReader(chunk))
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to get zlib reader").Err()
+		}
+		decompressed, err := io.ReadAll(r)
+		if err != nil {
+			_ = r.Close()
+			return nil, errors.Annotate(err, "failed to read chunk").Err()
+		}
+		if err := r.Close(); err != nil {
+			return nil, errors.Annotate(err, "failed to close zlib reader").Err()
+		}
+		return decompressed, nil
+	}
+	var chunks [][]byte
+	err := datastore.Get(ctx, toGet)
+	if lastChunk == 1 || err == nil {
+		for i := 0; i < len(toGet); i++ {
+			decmpChunk, err := handleChunk(toGet[i].Chunk, err)
+			if err != nil {
+				return nil, errors.Annotate(err, "failed to handle chunk").Err()
+			}
+			chunks = append(chunks, decmpChunk)
+		}
+	} else {
+		merr, ok := err.(errors.MultiError)
+		if !ok {
+			return nil, errors.Annotate(err, "failed to fetch TaskOutputChunks").Err()
+		}
+		for i := firstChunk; i < lastChunk; i++ {
+			decmpChunk, err := handleChunk(toGet[i-firstChunk].Chunk, merr[i-firstChunk])
+			if err != nil {
+				return nil, errors.Annotate(err, "failed to handle chunk").Err()
+			}
+			chunks = append(chunks, decmpChunk)
+		}
+	}
+	min := func(x, y int) int {
+		if x < y {
+			return x
+		}
+		return y
+	}
+	toReturn := bytes.Join(chunks, []byte(""))
+	startOffset := offset % ChunkSize
+	endOffset := min(int(end-(firstChunk*ChunkSize)), len(toReturn))
+	return toReturn[startOffset:endOffset], nil
 }
 
 // PerformanceStats fetches the performance stats from datastore and returns it in proto form.
