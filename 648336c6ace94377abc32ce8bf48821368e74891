@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45eb1016_ae2af35c",
+        "filename": "milo/ui/src/proto_utils/batched_test_variant_branches_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-06T03:19:29Z",
+      "side": 1,
+      "message": "Thanks for explaining it! I don\u0027t have much experience with virtual window but it SGTM.",
+      "parentUuid": "cbd2cc37_99135556",
+      "revId": "648336c6ace94377abc32ce8bf48821368e74891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "551af322_8ddc28f5",
