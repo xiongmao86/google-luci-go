@@ -16,6 +16,24 @@
       "message": "demo: https://15022-937fa9b-weiweilin-regressions-filter-dot-luci-milo-dev.appspot.com",
       "revId": "3b65aaebebd2980a4b48a60b5fca7aea11a96b98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5645eead_24856b61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-06T00:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c48d2828_dd4800cf",
+      "revId": "3b65aaebebd2980a4b48a60b5fca7aea11a96b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
