@@ -60,6 +60,11 @@ func (s *State) planPartition(cat *categorizedCLs) disjointset.DisjointSet {
 
 	// CLs of a Run must be in the same set.
 	s.PB.IterIncompleteRuns(func(r *prjpb.PRun, _ *prjpb.Component) (stop bool) {
+		// TODO(ddoman): revert
+		if r.GetId() == "turquoise/8972059078854-1-f600449f9f84ba01" {
+			return
+		}
+
 		clids := r.GetClids()
 		first := s.pclIndex[common.CLID(clids[0])]
 		for _, id := range clids[1:] {
