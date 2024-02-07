@@ -90,3 +90,20 @@ func (s *DecoratedTestHistory) QueryTests(ctx context.Context, req *QueryTestsRe
 	}
 	return
 }
+
+func (s *DecoratedTestHistory) QueryCommitsWithVerdicts(ctx context.Context, req *QueryCommitsWithVerdictsRequest) (rsp *QueryCommitsWithVerdictsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "QueryCommitsWithVerdicts", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.QueryCommitsWithVerdicts(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "QueryCommitsWithVerdicts", rsp, err)
+	}
+	return
+}
