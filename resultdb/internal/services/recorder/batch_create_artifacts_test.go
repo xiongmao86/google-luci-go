@@ -24,22 +24,26 @@ import (
 	"time"
 
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
-	. "github.com/smartystreets/goconvey/convey"
 	spb "google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
-	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/common/tsmon"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
+
 	"go.chromium.org/luci/resultdb/internal/artifacts"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
+	bqpb "go.chromium.org/luci/resultdb/proto/bq"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/auth/authtest"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 // fakeRBEClient mocks BatchUpdateBlobs.
@@ -588,6 +592,113 @@ func TestFilterAndThrottle(t *testing.T) {
 			{
 				testID:     "test",
 				artifactID: "artifact341", // Hash value 91
+			},
+		})
+	})
+}
+
+func TestChunkContent(t *testing.T) {
+	Convey("chunk content", t, func() {
+		Convey("empty string, 0 chunk", func() {
+			content := []byte("")
+			chunks := chunkContent(content, 10)
+			So(len(chunks), ShouldEqual, 0)
+		})
+		Convey("1 character, 1 chunk", func() {
+			content := []byte("a")
+			chunks := chunkContent(content, 10)
+			So(chunks, ShouldResemble, []string{"a"})
+		})
+		Convey("maxSize character, 1 chunk", func() {
+			content := []byte("0123456789")
+			chunks := chunkContent(content, 10)
+			So(chunks, ShouldResemble, []string{"0123456789"})
+		})
+		Convey("No delimiter", func() {
+			content := []byte("0123456789abcdefghij")
+			chunks := chunkContent(content, 10)
+			So(chunks, ShouldResemble, []string{"0123456789", "abcdefghij"})
+		})
+		Convey("No delimiter 1", func() {
+			content := []byte("0123456789abcdefghij0")
+			chunks := chunkContent(content, 10)
+			So(chunks, ShouldResemble, []string{"0123456789", "abcdefghij", "0"})
+		})
+		Convey("No delimiter 2", func() {
+			content := []byte("0123456789abcdefghij0123456789a")
+			chunks := chunkContent(content, 10)
+			So(chunks, ShouldResemble, []string{"0123456789", "abcdefghij", "0123456789", "a"})
+		})
+		Convey("Delimiter \r\n", func() {
+			content := []byte("012\n34\r\n789a bcd\r\n")
+			chunks := chunkContent(content, 10)
+			So(chunks, ShouldResemble, []string{"012\n34\r\n", "789a bcd\r\n"})
+		})
+		Convey("Delimiter \n", func() {
+			content := []byte("012 345\n6 789 ab\n\ncdef")
+			chunks := chunkContent(content, 10)
+			So(chunks, ShouldResemble, []string{"012 345\n", "6 789 ab\n\n", "cdef"})
+		})
+		Convey("Delimiter \r", func() {
+			content := []byte("012\r 345\r6789 ab \rcdef")
+			chunks := chunkContent(content, 10)
+			So(chunks, ShouldResemble, []string{"012\r 345\r", "6789 ab \r", "cdef"})
+		})
+		Convey("Whitespace", func() {
+			content := []byte("012 345\t6789a\tbc dfe gh ij 01234\t56 789acbdefghij")
+			chunks := chunkContent(content, 10)
+			So(chunks, ShouldResemble, []string{"012 345\t", "6789a\tbc ", "dfe gh ij ", "01234\t56 ", "789acbdefg", "hij"})
+		})
+	})
+}
+
+func TestReqToProto(t *testing.T) {
+	Convey("Artifact request to proto", t, func() {
+		ctx := context.Background()
+		req := &artifactCreationRequest{
+			testID:      "testid",
+			resultID:    "resultid",
+			artifactID:  "artifactid",
+			contentType: "text/plain",
+			size:        20,
+			data:        []byte("0123456789abcdefghij"),
+		}
+		invInfo := &invocationInfo{
+			id:         "invid",
+			realm:      "chromium:ci",
+			createTime: time.Unix(1000, 0),
+		}
+		results := reqToProtos(ctx, req, invInfo, 10)
+		So(results, ShouldResembleProto, []*bqpb.TextArtifactRow{
+			{
+				Project:             "chromium",
+				Realm:               "ci",
+				InvocationId:        "invid",
+				TestId:              "testid",
+				ResultId:            "resultid",
+				ArtifactId:          "artifactid",
+				ContentType:         "text/plain",
+				NumShards:           2,
+				ShardId:             0,
+				Content:             "0123456789",
+				ShardContentSize:    10,
+				ArtifactContentSize: 20,
+				PartitionTime:       timestamppb.New(time.Unix(1000, 0)),
+			},
+			{
+				Project:             "chromium",
+				Realm:               "ci",
+				InvocationId:        "invid",
+				TestId:              "testid",
+				ResultId:            "resultid",
+				ArtifactId:          "artifactid",
+				ContentType:         "text/plain",
+				NumShards:           2,
+				ShardId:             1,
+				Content:             "abcdefghij",
+				ShardContentSize:    10,
+				ArtifactContentSize: 20,
+				PartitionTime:       timestamppb.New(time.Unix(1000, 0)),
 			},
 		})
 	})
