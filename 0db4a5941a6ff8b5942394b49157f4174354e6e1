@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11ed812_8e40445d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-07T05:30:15Z",
+      "side": 1,
+      "message": "Demo at: https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups\n\nAnnoyingly I\u0027m in the admin group in dev and don\u0027t really want to leave it. Can you check if the `Create` button *doesn\u0027t* show for you anymore, and that *non-external* groups that you aren\u0027t an owner of no longer have the update/delete buttons?",
+      "revId": "0db4a5941a6ff8b5942394b49157f4174354e6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
