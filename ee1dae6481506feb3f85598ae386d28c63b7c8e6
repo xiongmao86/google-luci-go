@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344b6811_9982fc09",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-07T23:15:43Z",
+      "side": 1,
+      "message": "I guess md5 should be good enough, any concerns?",
+      "revId": "ee1dae6481506feb3f85598ae386d28c63b7c8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
