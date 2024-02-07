@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "a8b54fda034d8b68a97b2030d550005abae4ced0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50bcf46_c1e1ebdd",
+        "filename": "swarming/server/rpcs/bots_count_bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-07T15:15:01Z",
+      "side": 1,
+      "message": "nit: for readability can this be called `queries` since `FilterByDimensions` returns `[]*datastore.Query`. `q` makes me think it is only one query (which it could be, but it would still live in an slice).",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "a8b54fda034d8b68a97b2030d550005abae4ced0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc192216_398aaacc",
+        "filename": "swarming/server/rpcs/bots_count_bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-07T15:15:01Z",
+      "side": 1,
+      "message": "nit: same here for `queries`",
+      "range": {
+        "startLine": 149,
+        "startChar": 43,
+        "endLine": 149,
+        "endChar": 44
+      },
+      "revId": "a8b54fda034d8b68a97b2030d550005abae4ced0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03433eaf_b0f4b85f",
+        "filename": "swarming/server/rpcs/bots_count_bots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-07T15:15:01Z",
+      "side": 1,
+      "message": "Can we use `FirestoreMode` for all queries?",
+      "range": {
+        "startLine": 159,
+        "startChar": 44,
+        "endLine": 159,
+        "endChar": 63
+      },
+      "revId": "a8b54fda034d8b68a97b2030d550005abae4ced0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
