@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f818e395_6aeeb7f6",
+        "filename": "resultdb/internal/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-07T04:24:43Z",
+      "side": 1,
+      "message": "Thank you. Done.",
+      "parentUuid": "f177ecfa_f4e68cbf",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "8047b8192bcd478d913088a4f2b51ea037f6c183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fc95e97_fa693ac1",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ee9797_a430d2e7",
+        "filename": "resultdb/internal/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-07T04:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fc95e97_fa693ac1",
+      "range": {
+        "startLine": 42,
+        "startChar": 74,
+        "endLine": 43,
+        "endChar": 22
+      },
+      "revId": "8047b8192bcd478d913088a4f2b51ea037f6c183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36192195_5d20d247",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-02-06T23:30:54Z",
       "side": 1,
       "message": "`logging.Errorf(ctx, \"%s\", err.Error())`\n\nif err.Error() happens to have \"%s\" in it, this will log some nonsense.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "8047b8192bcd478d913088a4f2b51ea037f6c183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7e7e45_e64b2821",
+        "filename": "resultdb/internal/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-07T04:24:43Z",
+      "side": 1,
+      "message": "Thank you. Done.",
+      "parentUuid": "36192195_5d20d247",
       "range": {
         "startLine": 73,
         "startChar": 2,
