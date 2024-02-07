@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ee4dd98d_14b5f8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-07T23:23:57Z",
+      "side": 1,
+      "message": "Given quota is currently only used within pigweed and infra, I\u0027m not much concerned about performing any migrations. The users would have new accountId created and the old accounts should be evicted as they stay unused. Wdyt?",
+      "revId": "ee1dae6481506feb3f85598ae386d28c63b7c8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "344b6811_9982fc09",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 2
