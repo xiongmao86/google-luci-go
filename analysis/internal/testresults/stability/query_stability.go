@@ -270,7 +270,8 @@ func truncateSourceVerdict(verdict *sourceVerdict, maxRuns int) *sourceVerdict {
 	excessRuns := (vc.ExpectedRuns + vc.UnexpectedRuns) - int64(maxRuns)
 	if excessRuns > 0 {
 		// Fairly share the runs to be removed between expected
-		// and unexpected runs.
+		// and unexpected runs. Round towards removing more
+		// expected runs than unexpected runs.
 		unexpectedRunsToRemove := excessRuns * vc.UnexpectedRuns / (vc.ExpectedRuns + vc.UnexpectedRuns)
 		expectedRunsToRemove := excessRuns - unexpectedRunsToRemove
 
@@ -377,6 +378,30 @@ func splitOn(verdicts []*sourceVerdict, sourcePosition int64) (on, other []*sour
 	return on, other
 }
 
+// filterSourceVerdicts filters source verdicts so that at most one
+// test run is consumed for each verdict obtained in presubmit.
+func filterSourceVerdicts(svs []*sourceVerdict) []*sourceVerdict {
+	result := make([]*sourceVerdict, 0, len(svs))
+	for _, sv := range svs {
+		item := &sourceVerdict{}
+		*item = *sv
+
+		if item.ChangelistChange.Valid && (item.UnexpectedRuns+item.ExpectedRuns) > 1 {
+			// For presubmit data, keep only one run, preferentially the unexpected run.
+			if item.UnexpectedRuns >= 1 {
+				item.UnexpectedRuns = 1
+				item.ExpectedRuns = 0
+			} else {
+				item.UnexpectedRuns = 0
+				item.ExpectedRuns = 1
+			}
+		}
+
+		result = append(result, item)
+	}
+	return result
+}
+
 // applyFailureRateCriteria applies the failure rate criteria to a test variant
 // at a given source position.
 //
@@ -391,6 +416,10 @@ func splitOn(verdicts []*sourceVerdict, sourcePosition int64) (on, other []*sour
 //
 // criteria defines the failure rate thresholds to apply.
 func applyFailureRateCriteria(beforeExamples, onOrAfterExamples []*sourceVerdict, sourcePosition int64, criteria *pb.TestStabilityCriteria_FailureRateCriteria) *pb.TestVariantStabilityAnalysis_FailureRate {
+	// Limit examples to at most 1 run per source verdict for presubmit data.
+	beforeExamples = filterSourceVerdicts(beforeExamples)
+	onOrAfterExamples = filterSourceVerdicts(onOrAfterExamples)
+
 	onExamples, afterExamples := splitOn(onOrAfterExamples, sourcePosition)
 
 	onExamples = truncateSourceVerdicts(onExamples, 10)
