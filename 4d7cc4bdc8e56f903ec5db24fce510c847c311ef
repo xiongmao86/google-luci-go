@@ -22,6 +22,30 @@
       },
       "revId": "4d7cc4bdc8e56f903ec5db24fce510c847c311ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37db0bd_a8295594",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-07T04:45:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c769cd3_270971e3",
+      "range": {
+        "startLine": 293,
+        "startChar": 5,
+        "endLine": 293,
+        "endChar": 16
+      },
+      "revId": "4d7cc4bdc8e56f903ec5db24fce510c847c311ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
