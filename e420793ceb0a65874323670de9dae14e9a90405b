@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afb8ada_42b55c0f",
+        "filename": "analysis/internal/testresults/stability/query_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-07T05:59:57Z",
+      "side": 1,
+      "message": "Is it guaranteed that all verdicts for a variant in a CL will end up in a single source verdict?  What if there are multiple presubmit runs at different source positions?",
+      "range": {
+        "startLine": 389,
+        "startChar": 5,
+        "endLine": 389,
+        "endChar": 9
+      },
+      "revId": "e420793ceb0a65874323670de9dae14e9a90405b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
