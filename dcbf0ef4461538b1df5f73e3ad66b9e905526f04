@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926cf867_4e458efb",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-07T06:16:25Z",
+      "side": 1,
+      "message": "You might be splitting in the middle of a UTF-8 multi byte character here.\n\nMaybe either do it on a byte-wise basis only (no string conversion), or convert to string before the split.",
+      "range": {
+        "startLine": 605,
+        "startChar": 19,
+        "endLine": 605,
+        "endChar": 59
+      },
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbcbb72_53a050aa",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-07T06:16:25Z",
+      "side": 1,
+      "message": "Converting to string is a very expensive operation for a MB long array.  Did you consider other approaches? (This may be necessary to not truncate in a multibyte character, but just want to be sure you have thought this through).",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c89bc1_c2357f6d",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-07T06:16:25Z",
+      "side": 1,
+      "message": "If there is no delimiter, this could scan the entire string...  Maybe you only want to check in the last KB or so?",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b44132f_b5401ecc",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-07T06:16:25Z",
+      "side": 1,
+      "message": "similar, maybe only scan the last KB or so?",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3dea5c8_d0e986b1",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-07T06:16:25Z",
+      "side": 1,
+      "message": "You definitely need some unicode test cases here if you are doing conversion into string.  esp. one with a multibyte char spanning the chunking boundary.",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
