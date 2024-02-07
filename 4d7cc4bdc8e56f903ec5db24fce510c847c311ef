@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c769cd3_270971e3",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-07T04:00:16Z",
+      "side": 1,
+      "message": "nit: rename this to `VariantFromJSON` move this to `analysis/pubutils/common.go` next to `VariantToJSON`?",
+      "range": {
+        "startLine": 293,
+        "startChar": 5,
+        "endLine": 293,
+        "endChar": 16
+      },
+      "revId": "4d7cc4bdc8e56f903ec5db24fce510c847c311ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
