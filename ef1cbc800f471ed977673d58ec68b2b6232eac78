@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61b26d7_c0e82ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-08T05:10:28Z",
+      "side": 1,
+      "message": "Looks good, but will defer to Mostafa for the review.",
+      "revId": "ef1cbc800f471ed977673d58ec68b2b6232eac78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5777ed_c18a448c",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/verdict_count_indicator/verdict_count_indicator.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-08T05:10:28Z",
+      "side": 1,
+      "message": "does queryPaged ensure this is cached properly (so QueryTestVariants request is shared between the indicator and the list)?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "ef1cbc800f471ed977673d58ec68b2b6232eac78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
