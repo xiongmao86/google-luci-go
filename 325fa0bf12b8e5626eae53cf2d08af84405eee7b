@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "576a6fdb_21a9cbe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-08T07:45:22Z",
+      "side": 1,
+      "message": "Looks good, although wait for ok from Stephanie",
+      "revId": "325fa0bf12b8e5626eae53cf2d08af84405eee7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
