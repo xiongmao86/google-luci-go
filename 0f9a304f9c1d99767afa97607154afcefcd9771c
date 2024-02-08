@@ -16,6 +16,69 @@
       "message": "mdraz@ for UI code review,\nmwarton@ for reviewing design and text strings.",
       "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1475be94_19419d6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-08T20:14:44Z",
+      "side": 1,
+      "message": "Wording of text LGTM",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58c3971_d20c7e9e",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/cluster_analysis_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-08T20:14:44Z",
+      "side": 1,
+      "message": "nit: Sometimes this \u0027condition \u0026\u0026 value\u0027 style leads to the string \u0027false\u0027 appearing in the document when the condition is false.  I generally prefer \u0027condition ? value : null\u0027 for these.",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 38
+      },
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f30b96_7dbf97b8",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exoneration_explanation_section/exoneration_explanation_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-08T20:14:44Z",
+      "side": 1,
+      "message": "If you use \n\nexpanded ? \u0027\u0027 : \u0027flaky\u0027\n\nyou don\u0027t need the arguments?\n\nAlso, for something this simple I would usually just inline it in the onChange attribute.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
