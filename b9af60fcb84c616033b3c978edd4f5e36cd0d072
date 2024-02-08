@@ -22,6 +22,30 @@
       },
       "revId": "b9af60fcb84c616033b3c978edd4f5e36cd0d072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7dc2d0a_947ee942",
+        "filename": "common/testing/assert/structuraldiff/structural_diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-08T00:26:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "fd88f546_1b69f016",
+      "range": {
+        "startLine": 55,
+        "startChar": 50,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "b9af60fcb84c616033b3c978edd4f5e36cd0d072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
