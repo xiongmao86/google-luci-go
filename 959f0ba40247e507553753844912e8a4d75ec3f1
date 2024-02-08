@@ -16,6 +16,24 @@
       "message": "Demo (also include changes from later CLs): https://15085-6457c95-weiweil-prpc-invocation-details-dot-luci-milo-dev.appspot.com",
       "revId": "959f0ba40247e507553753844912e8a4d75ec3f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5d4452_4a8ca1e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-08T03:31:53Z",
+      "side": 1,
+      "message": "new demo: https://15085-6457c95-weiweil-prpc-invocation-details-dot-luci-milo-dev.appspot.com/ui/labs/inv/build-8756859077905265505",
+      "parentUuid": "6437adc6_ef667580",
+      "revId": "959f0ba40247e507553753844912e8a4d75ec3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
