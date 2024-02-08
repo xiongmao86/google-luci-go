@@ -39,6 +39,30 @@
       },
       "revId": "ef1cbc800f471ed977673d58ec68b2b6232eac78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05707668_926b90fc",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/verdict_count_indicator/verdict_count_indicator.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-08T22:22:01Z",
+      "side": 1,
+      "message": "yes. As long as the request matches, the query cache is shared.",
+      "parentUuid": "cf5777ed_c18a448c",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "ef1cbc800f471ed977673d58ec68b2b6232eac78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
