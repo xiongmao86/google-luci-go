@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca54636_ca682301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-08T05:52:23Z",
+      "side": 1,
+      "message": "mdraz@ for UI code review,\nmwarton@ for reviewing design and text strings.",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
