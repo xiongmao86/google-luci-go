@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd88f546_1b69f016",
+        "filename": "common/testing/assert/structuraldiff/structural_diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-02-08T00:23:07Z",
+      "side": 1,
+      "message": "Can you put comment on why you want no coloration?",
+      "range": {
+        "startLine": 55,
+        "startChar": 50,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "b9af60fcb84c616033b3c978edd4f5e36cd0d072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
