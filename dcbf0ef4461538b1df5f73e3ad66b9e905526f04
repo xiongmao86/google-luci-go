@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a46f323_4cbf980b",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-08T05:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bee2dd76_cd006757",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46926f49_83be6f04",
@@ -52,6 +70,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e20941_cfddf510",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-08T05:24:11Z",
+      "side": 1,
+      "message": "I updated the comment to make it easier to understand.",
+      "parentUuid": "ec0dee32_9e2a6c55",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90e4e09_aab60c25",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-08T05:24:11Z",
+      "side": 1,
+      "message": "I updated the comments.",
+      "parentUuid": "46926f49_83be6f04",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec6b4654_ed0dbae7",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-02-08T00:33:21Z",
       "side": 1,
       "message": "if the log is a single line and you have a lot of white spaces wouldn\u0027t that generate too many shards? should it be the nearest whitespace after a certain number of characters?",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdea4fa5_51e46d16",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-08T05:24:11Z",
+      "side": 1,
+      "message": "I updated the implementation. We now have a lookback window to search for white space. It will split at the last whitespace found.",
+      "parentUuid": "ec6b4654_ed0dbae7",
       "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +181,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91088afb_16ba138d",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-08T05:24:11Z",
+      "side": 1,
+      "message": "I think with the input as []byte, and the expected output to BQ as string, we will need to do the conversion at least 1 time. But I updated the implementation to process in byte, and only do the conversion when neccessary.",
+      "parentUuid": "5bbcbb72_53a050aa",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc398853_c6b1eeb4",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-08T05:24:11Z",
+      "side": 1,
+      "message": "Yes, you are correct. Changed the implementation to consider not splitting in between of a Unicode character.",
+      "parentUuid": "926cf867_4e458efb",
+      "range": {
+        "startLine": 605,
+        "startChar": 19,
+        "endLine": 605,
+        "endChar": 59
+      },
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51c89bc1_c2357f6d",
@@ -122,6 +236,24 @@
       "writtenOn": "2024-02-07T06:16:25Z",
       "side": 1,
       "message": "If there is no delimiter, this could scan the entire string...  Maybe you only want to check in the last KB or so?",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ded150_41bc0ed8",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-08T05:24:11Z",
+      "side": 1,
+      "message": "Updated the implementation to consider a lookback window for whitespaces.",
+      "parentUuid": "51c89bc1_c2357f6d",
       "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +275,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80498263_96707511",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-08T05:24:11Z",
+      "side": 1,
+      "message": "I updated the implementation",
+      "parentUuid": "087d13ce_453a6127",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b44132f_b5401ecc",
@@ -160,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af1207d_75e6cab3",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-08T05:24:11Z",
+      "side": 1,
+      "message": "Updated the implementation to consider a lookback window for whitespaces.",
+      "parentUuid": "5b44132f_b5401ecc",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3dea5c8_d0e986b1",
@@ -173,6 +341,24 @@
       "writtenOn": "2024-02-07T06:16:25Z",
       "side": 1,
       "message": "You definitely need some unicode test cases here if you are doing conversion into string.  esp. one with a multibyte char spanning the chunking boundary.",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea721a2a_5bdd9295",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-08T05:24:11Z",
+      "side": 1,
+      "message": "Added some test cases for UTF-8 characters.",
+      "parentUuid": "e3dea5c8_d0e986b1",
       "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
