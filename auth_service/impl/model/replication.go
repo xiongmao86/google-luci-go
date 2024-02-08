@@ -81,7 +81,9 @@ func replicate(ctx context.Context, authDBRev int64, dryRun bool) error {
 
 	// Pack the entire AuthDB into a blob to be stored in the datastore,
 	// Google Storage and directly pushed to Replicas.
-	replicationState, authDBBlob, err := packAuthDB(ctx)
+	// And if in dry run mode, use the permissions stored by the Python
+	// version of Auth Service.
+	replicationState, authDBBlob, err := packAuthDB(ctx, dryRun)
 	if err != nil {
 		return errors.Annotate(err, "failed to pack AuthDB").Err()
 	}
@@ -108,7 +110,7 @@ func replicate(ctx context.Context, authDBRev int64, dryRun bool) error {
 //     returned authDBBlob.
 //   - authDBBlob: serialized protocol.ReplicationPushRequest message
 //     (has AuthDB inside).
-func packAuthDB(ctx context.Context) (*AuthReplicationState, []byte, error) {
+func packAuthDB(ctx context.Context, useV1Perms bool) (*AuthReplicationState, []byte, error) {
 	// Get the replication state.
 	replicationState, err := GetReplicationState(ctx)
 	if err != nil {
@@ -121,7 +123,7 @@ func packAuthDB(ctx context.Context) (*AuthReplicationState, []byte, error) {
 		return nil, nil, err
 	}
 
-	authDBProto, err := snapshot.ToAuthDBProto()
+	authDBProto, err := snapshot.ToAuthDBProto(useV1Perms)
 	if err != nil {
 		return nil, nil, err
 	}

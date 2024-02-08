@@ -95,7 +95,8 @@ func (a *AuthDBProvider) GetAuthDB(ctx context.Context) (db authdb.DB, err error
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to make AuthDB snapshot").Err()
 	}
-	snapDB, err := snap.ToAuthDB()
+	useV1Perms := false
+	snapDB, err := snap.ToAuthDB(useV1Perms)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to process AuthDB snapshot").Err()
 	}
