@@ -17,15 +17,14 @@ package tryjob
 import (
 	"context"
 	"fmt"
-	"slices"
-	"sync"
+	"sort"
+	sync "sync"
 	"time"
-
-	"golang.org/x/sync/errgroup"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
+	"golang.org/x/sync/errgroup"
 
 	"go.chromium.org/luci/cv/internal/common"
 )
@@ -178,7 +177,7 @@ func notifyRuns(ctx context.Context, tryjobs []*Tryjob, notifyFn NotifyTryjobsUp
 	}
 	for runID, tjIDs := range notifyTargets {
 		events := &TryjobUpdatedEvents{
-			Events: make([]*TryjobUpdatedEvent, len(tjIDs)),
+			Events: make([]*TryjobUpdatedEvent, tjIDs.Len()),
 		}
 		for i, tjID := range tjIDs {
 			events.Events[i] = &TryjobUpdatedEvent{
@@ -237,6 +236,6 @@ func QueryTryjobIDsUpdatedBefore(ctx context.Context, before time.Time) (common.
 	if err := eg.Wait(); err != nil {
 		return nil, err
 	}
-	slices.Sort(ret)
+	sort.Sort(ret)
 	return ret, nil
 }
