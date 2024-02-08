@@ -3,6 +3,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bee2dd76_cd006757",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-08T00:33:21Z",
+      "side": 1,
+      "message": "nit: into\n```suggestion\n// chunkContent splits the contents into chunks, each chunk does not exceed\n```",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46926f49_83be6f04",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-08T00:33:21Z",
+      "side": 1,
+      "message": "nit: (\"\\r\\n\" otherwise \"\\r\" or \"\\n\")\n```suggestion\n// The data will be sharded at the nearest previous line break (\"\\r\\n\" otherwise\n// \"\\r\" or \"\\n\").\n```",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0dee32_9e2a6c55",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-08T00:33:21Z",
+      "side": 1,
+      "message": "what does \"the nearest previous line break\" mean in this context?",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6b4654_ed0dbae7",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-08T00:33:21Z",
+      "side": 1,
+      "message": "if the log is a single line and you have a lot of white spaces wouldn\u0027t that generate too many shards? should it be the nearest whitespace after a certain number of characters?",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "926cf867_4e458efb",
         "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
         "patchSetId": 2
@@ -54,6 +122,23 @@
       "writtenOn": "2024-02-07T06:16:25Z",
       "side": 1,
       "message": "If there is no delimiter, this could scan the entire string...  Maybe you only want to check in the last KB or so?",
+      "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087d13ce_453a6127",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-08T00:33:21Z",
+      "side": 1,
+      "message": "nit: New line delimiter not found, chunk by white space instead.\n```suggestion\n\t\t// New line delimiter not found, chunk by whitespace instead.\n```",
       "revId": "dcbf0ef4461538b1df5f73e3ad66b9e905526f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
