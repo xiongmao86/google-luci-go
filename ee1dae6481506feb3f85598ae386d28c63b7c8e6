@@ -33,6 +33,24 @@
       "message": "I guess md5 should be good enough, any concerns?",
       "revId": "ee1dae6481506feb3f85598ae386d28c63b7c8e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440137ed_ef32845b",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-08T17:43:57Z",
+      "side": 1,
+      "message": "No. I think it is good enough",
+      "parentUuid": "344b6811_9982fc09",
+      "revId": "ee1dae6481506feb3f85598ae386d28c63b7c8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
