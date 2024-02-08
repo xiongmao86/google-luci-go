@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7e5c7f_91bbbcac",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-02-08T18:52:04Z",
+      "side": 1,
+      "message": "I don\u0027t want it to be easy to change. If someone modifies this value to \u003e 3. I suspect a lot of these jobs would fail",
+      "parentUuid": "5bd43fc6_541fb5b9",
+      "revId": "f9677ef12fe8d3e7c8b46a6cdf3a0a1dc07869b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaa6c566_90a7c67b",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-02-08T01:49:58Z",
       "side": 1,
       "message": "nit: probably just set a nil if need to be sure that is not used later.\n```suggestion\n\t\tbatchPayload \u003d nil\n```",
+      "range": {
+        "startLine": 318,
+        "startChar": 17,
+        "endLine": 318,
+        "endChar": 49
+      },
+      "revId": "f9677ef12fe8d3e7c8b46a6cdf3a0a1dc07869b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c846a6d_4b0c205f",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-02-08T18:52:04Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "aaa6c566_90a7c67b",
       "range": {
         "startLine": 318,
         "startChar": 17,
