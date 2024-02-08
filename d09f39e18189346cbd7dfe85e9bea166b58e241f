@@ -16,6 +16,24 @@
       "message": "It\u0027s almost impossible to test it because I won\u0027t be able to create a Tryjob in datastore without RetentionKey populated. Given this simple logic (load the entity and resave), I\u0027ll bypass the test this time.",
       "revId": "d09f39e18189346cbd7dfe85e9bea166b58e241f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87089ceb_3c31339f",
+        "filename": "cv/internal/rpc/admin/backfill_retention_key_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-08T00:05:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ade6fc6b_3e9ddfb4",
+      "revId": "d09f39e18189346cbd7dfe85e9bea166b58e241f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
