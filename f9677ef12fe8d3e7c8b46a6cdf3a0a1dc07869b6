@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "098ff100_4212fd30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-08T01:49:58Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "f9677ef12fe8d3e7c8b46a6cdf3a0a1dc07869b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd43fc6_541fb5b9",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-08T01:49:58Z",
+      "side": 1,
+      "message": "Maybe put the value to the config so it will be easy to change at any time without code-change?",
+      "revId": "f9677ef12fe8d3e7c8b46a6cdf3a0a1dc07869b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa6c566_90a7c67b",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-08T01:49:58Z",
+      "side": 1,
+      "message": "nit: probably just set a nil if need to be sure that is not used later.\n```suggestion\n\t\tbatchPayload \u003d nil\n```",
+      "range": {
+        "startLine": 318,
+        "startChar": 17,
+        "endLine": 318,
+        "endChar": 49
+      },
+      "revId": "f9677ef12fe8d3e7c8b46a6cdf3a0a1dc07869b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
