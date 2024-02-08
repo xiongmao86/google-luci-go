@@ -18,7 +18,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"slices"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -329,10 +329,10 @@ func makeTags(r *run.Run, cls []*run.RunCL) (nonOpt, opt []*bbpb.StringPair, err
 }
 
 func sortTags(tags []*bbpb.StringPair) {
-	slices.SortFunc(tags, func(a, b *bbpb.StringPair) int {
-		if res := strings.Compare(a.GetKey(), b.GetKey()); res != 0 {
-			return res
+	sort.Slice(tags, func(i, j int) bool {
+		if res := strings.Compare(tags[i].GetKey(), tags[j].GetKey()); res != 0 {
+			return res < 0
 		}
-		return strings.Compare(a.GetValue(), b.GetValue())
+		return strings.Compare(tags[i].GetValue(), tags[j].GetValue()) < 0
 	})
 }
