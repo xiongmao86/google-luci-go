@@ -17,6 +17,9 @@ package model
 import (
 	"context"
 	"testing"
+	"time"
+
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -62,6 +65,28 @@ func TestTaskID(t *testing.T) {
 		Convey("Overflow", func() {
 			_, err := TaskIDToRequestKey(ctx, "ff60b2ed0a4302311f")
 			So(err, ShouldErrLike, "value out of range")
+		})
+	})
+}
+
+func TestTimestampToRequestKey(t *testing.T) {
+	t.Parallel()
+
+	Convey("TestTimestampToRequestKey", t, func() {
+		ctx := memory.Use(context.Background())
+
+		Convey("ok", func() {
+			in := time.Date(2024, 2, 9, 0, 0, 0, 0, time.UTC)
+			resp, err := TimestampToRequestKey(ctx, in, 0)
+			So(err, ShouldBeNil)
+			So(resp.IntID(), ShouldEqual, 8756616465961975806)
+		})
+
+		Convey("ok; use timestamppb", func() {
+			in := timestamppb.New(time.Date(2024, 2, 9, 0, 0, 0, 0, time.UTC))
+			resp, err := TimestampToRequestKey(ctx, in.AsTime(), 0)
+			So(err, ShouldBeNil)
+			So(resp.IntID(), ShouldEqual, 8756616465961975806)
 		})
 	})
 }
