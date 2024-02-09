@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be00daf_d3899fd0",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/doc.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-09T19:01:04Z",
+      "side": 1,
+      "message": "This line is magical comment that Go build system understands. I don\u0027t know why it didn\u0027t break tests, but it broke GAE deployment: https://logs.chromium.org/logs/infradata-gae/buildbucket/cr-buildbucket/8756546723726325361/+/u/actuating_luci-analysis-dev/deploying/stdout\n\n\u003e /layers/google.go.appengine-gopath/gopath/src/go.chromium.org/luci/analysis/internal/bugs/buganizer/client.go:29:2: code in directory /layers/google.go.appengine-gopath/gopath/src/go.chromium.org/luci/third_party/google.golang.org/google/devtools/issuetracker/v1 expects import \"google.golang.org/google/devtools/issuetracker/v1\"",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 82
+      },
+      "revId": "3a47c802b0efc56bb099e5eb368c50cb52c41c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
