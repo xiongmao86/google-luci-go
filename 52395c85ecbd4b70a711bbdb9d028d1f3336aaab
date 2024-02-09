@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b88c270_4dfbcbbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-09T00:45:25Z",
+      "side": 1,
+      "message": "lgtm w/ a comment",
+      "revId": "52395c85ecbd4b70a711bbdb9d028d1f3336aaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d462f58f_0fbbb16d",
+        "filename": "buildbucket/appengine/internal/redirect/redirect_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-09T00:45:25Z",
+      "side": 1,
+      "message": "also add a test case for the requested log not found?\n\n```suggestion\n\t\tConvey(\"the requested log not found\", func() {\n\t\t\trctx.Request \u003d (\u0026http.Request{}).WithContext(ctx)\n\t\t\trctx.Request.URL \u003d \u0026url.URL{}\n\t\t\trctx.Params \u003d httprouter.Params{\n\t\t\t\t{Key: \"BuildID\", Value: \"123\"},\n\t\t\t\t{Key: \"StepName\", Value: \"first\"},\n\t\t\t\t{Key: \"LogName\", Value: \"stderr\"},\n\t\t\t}\n\n\t\t\thandleViewLog(rctx)\n\t\t\tSo(rsp.Code, ShouldEqual, http.StatusNotFound)\n\t\t\tSo(rsp.Body.String(), ShouldContainSubstring, `view url for log \"stderr\" in step \"first\" in build 123 not found`)\n\t\t})\n\n```",
+      "revId": "52395c85ecbd4b70a711bbdb9d028d1f3336aaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
