@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
@@ -38,24 +39,33 @@ func (w *worker) findReuseInCV(ctx context.Context, definitions []*tryjob.Defini
 		return nil, nil
 	}
 
-	tryjobs := make([]*tryjob.Tryjob, 0, len(candidates))
-	for _, tj := range candidates {
-		tryjobs = append(tryjobs, tj)
+	defs := make([]*tryjob.Definition, 0, len(candidates))
+	tryjobIDs := make(common.TryjobIDs, 0, len(candidates))
+	for def, tj := range candidates {
+		defs = append(defs, def)
+		tryjobIDs = append(tryjobIDs, tj.ID)
 	}
 	var innerErr error
 	err = datastore.RunInTransaction(ctx, func(ctx context.Context) (err error) {
 		defer func() { innerErr = err }()
+		tryjobs := make([]*tryjob.Tryjob, len(tryjobIDs))
+		for i, tjID := range tryjobIDs {
+			tryjobs[i] = &tryjob.Tryjob{
+				ID: tjID,
+			}
+			candidates[defs[i]] = tryjobs[i]
+		}
 		if err := datastore.Get(ctx, tryjobs); err != nil {
 			return errors.Annotate(err, "failed to load Tryjob entities").Tag(transient.Tag).Err()
 		}
-		toSave := tryjobs[:0]
+		var toSave []*tryjob.Tryjob
 		for _, tj := range tryjobs {
 			// Be defensive. Tryjob may already include this Run if previous request
 			// failed in the middle.
 			if tj.ReusedBy.Index(w.run.ID) < 0 {
 				tj.ReusedBy = append(tj.ReusedBy, w.run.ID)
 				tj.EVersion++
-				tj.EntityUpdateTime = clock.Now(ctx).UTC()
+				tj.EntityUpdateTime = datastore.RoundTime(clock.Now(ctx).UTC())
 				toSave = append(toSave, tj)
 			}
 		}
