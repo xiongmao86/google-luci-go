@@ -606,3 +606,62 @@ func TestCASOperationStats(t *testing.T) {
 		})
 	})
 }
+
+func TestGetTaskResultSummaryQueries(t *testing.T) {
+	t.Parallel()
+	ctx := memory.Use(context.Background())
+	testTime := time.Date(2023, 1, 1, 2, 3, 4, 0, time.UTC)
+
+	Convey("ok; no tags", t, func() {
+		filters := TaskResultSummaryQueryFilters{
+			Start: timestamppb.New(testTime),
+			End:   timestamppb.New(testTime.Add(1 * time.Hour)),
+			State: apipb.StateQuery_QUERY_CANCELED,
+			Limit: 10,
+		}
+		query, err := GetTaskResultSummaryQuery(ctx, &filters)
+		So(err, ShouldBeNil)
+		q, err := query.Finalize()
+		So(err, ShouldBeNil)
+		So(q.GQL(), ShouldEqual,
+			"SELECT * FROM `TaskResultSummary` "+
+				"WHERE "+
+				"`state` = 96 AND "+
+				"`__key__` >= KEY(DATASET(\"dev~app\"), \"TaskRequest\", 8793209897702391806, \"TaskResultSummary\", 1) AND "+
+				"`__key__` < KEY(DATASET(\"dev~app\"), \"TaskRequest\", 8793209897702391806, \"TaskResultSummary\", 1, \"TaskRunResult\", 1) "+
+				"ORDER BY `__key__` "+
+				"LIMIT 10")
+
+	})
+
+	Convey("ok; with tags", t, func() {
+		tags := []string{
+			"pool:chromium.tests",
+			"buildbucket_id:1",
+			"os:ubuntu1|ubuntu2",
+		}
+		filters := TaskResultSummaryQueryFilters{
+			Start: timestamppb.New(testTime),
+			End:   timestamppb.New(testTime.Add(1 * time.Hour)),
+			State: apipb.StateQuery_QUERY_CANCELED,
+			Sort:  apipb.SortQuery_QUERY_CREATED_TS,
+			Tags:  tags,
+			Limit: 10,
+		}
+		query, err := GetTaskResultSummaryQuery(ctx, &filters)
+		So(err, ShouldBeNil)
+		q, err := query.Finalize()
+		So(err, ShouldBeNil)
+		So(q.GQL(), ShouldEqual,
+			"SELECT * FROM `TaskResultSummary` "+
+				"WHERE "+
+				"`state` = 96 AND "+
+				"`tags` = \"buildbucket_id:1\" AND "+
+				"`tags` = \"os:ubuntu1|ubuntu2\" AND "+
+				"`tags` = \"pool:chromium.tests\" AND "+
+				"`__key__` >= KEY(DATASET(\"dev~app\"), \"TaskRequest\", 8793209897702391806, \"TaskResultSummary\", 1) AND "+
+				"`__key__` < KEY(DATASET(\"dev~app\"), \"TaskRequest\", 8793209897702391806, \"TaskResultSummary\", 1, \"TaskRunResult\", 1) "+
+				"ORDER BY `__key__` "+
+				"LIMIT 10")
+	})
+}
