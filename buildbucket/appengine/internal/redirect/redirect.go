@@ -43,7 +43,7 @@ import (
 func InstallHandlers(r *router.Router) {
 	r.GET("/build/*BuildID", nil, handleViewBuild)
 	r.GET("/builds/*BuildID", nil, handleViewBuild)
-	r.GET("/log/*BuildID/*StepName", nil, handleViewBuild)
+	r.GET("/log/:BuildID/*StepName", nil, handleViewBuild)
 }
 
 func handleViewLog(c *router.Context) {
