@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9e5e52_10bf1a72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-09T21:32:08Z",
+      "side": 1,
+      "message": "PTAL. It does not pass tests now so I need a second set of eyes on it.",
+      "revId": "8a31b76ff2138f90d5998e9db1368fdfb9a79268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969a5443_905be60d",
+        "filename": "swarming/server/rpcs/tasks_count_tasks_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-09T21:32:08Z",
+      "side": 1,
+      "message": "This test case fails. I think there is an error with the start/end filters and the whole key from timestamp business. \n\nI think that request keys are the intended \"filter by\" objects, but they are not accessible via the TaskResultSummary struct.",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "8a31b76ff2138f90d5998e9db1368fdfb9a79268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
