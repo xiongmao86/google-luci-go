@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51da5e5_a16e9e02",
+        "filename": "swarming/proto/api_v2/swarming.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-12T23:27:34Z",
+      "side": 1,
+      "message": "This proto is a copy.\n\nThis needs to be changed in [luci-py](https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/proto/api_v2/) first and then imported here via [update.sh](https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/proto/update.sh)\n\nProductivity!",
+      "range": {
+        "startLine": 1125,
+        "startChar": 0,
+        "endLine": 1131,
+        "endChar": 1
+      },
+      "revId": "436de13f52462927dcfa29280576b395d3588569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
