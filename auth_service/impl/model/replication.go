@@ -15,7 +15,9 @@
 package model
 
 import (
+	// "encoding/base64"
 	"context"
+	"crypto/sha512"
 	"fmt"
 
 	"google.golang.org/protobuf/proto"
@@ -24,10 +26,12 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/info"
+	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/service/protocol"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/auth_service/api/taskspb"
+	"go.chromium.org/luci/auth_service/impl/util/gs"
 )
 
 // EnqueueReplicationTask adds a ReplicationTask task to the cloud task
@@ -93,9 +97,26 @@ func replicate(ctx context.Context, authDBRev int64, dryRun, useV1Perms bool) er
 		return errors.Annotate(err, "failed to store AuthDBSnapshot to datastore").Err()
 	}
 
+	// Sign the blob, so even if it travels through an unprotected
+	// channel, consimers can still verify that it was produced by us.
+	signer := auth.GetSigner(ctx)
+	blobChecksum := sha512.Sum512(authDBBlob)
+	blobDigest := blobChecksum[:]
+	keyName, sig, err := signer.SignBytes(ctx, blobDigest)
+	if err != nil {
+		return errors.Annotate(err, "error signing AuthDB").Err()
+	}
+	// encodedSig := base64.StdEncoding.EncodeToString(sig)
+
+	// Put the blob into Google Storage, if this feature is enabled.
+	// if // configured to upload
+	if err := uploadToGS(ctx, replicationState, authDBBlob, sig, keyName, dryRun); err != nil {
+		logging.Errorf(ctx, "failed to upload AuthDB Rev %d to GS")
+		return err
+	}
+
 	// TODO(aredulla): implement remaining client types, i.e.
 	// * "direct push" replication
-	// * Cloud Storage replication
 	// * PubSub replication
 
 	return nil
@@ -142,4 +163,24 @@ func packAuthDB(ctx context.Context, useV1Perms bool) (*AuthReplicationState, []
 	}
 
 	return replicationState, blob, nil
+}
+
+func uploadToGS(ctx context.Context, replicationState *AuthReplicationState, authDBBlob, sig []byte, keyName string, dryRun bool) error {
+	serviceAccount, err := info.ServiceAccount(ctx)
+	if err != nil {
+		return err
+	}
+
+	signedAuthDB := &protocol.SignedAuthDB{
+		AuthDbBlob: authDBBlob,
+		SignerId: serviceAccount,
+		SigningKeyId: keyName,
+		Signature: sig,
+	}
+	authDBRevision := &protocol.AuthDBRevision{
+		PrimaryId: info.AppID(ctx),
+		AuthDbRev: replicationState.AuthDBRev,
+		ModifiedTs: replicationState.ModifiedTS.UnixMicro(),
+	}
+	return gs.UploadAuthDB(ctx, signedAuthDB, authDBRevision, dryRun)
 }
