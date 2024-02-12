@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1073fd96_642e35c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-12T23:18:58Z",
+      "side": 1,
+      "message": "I thought we agreed we need to implement \"|\" tag filters. This will require doing what ListBots and CountBots do. I\u0027ll refactor their existing implementation to be more reusable here.\n\nAlso I\u0027m not sure we should be adding caching now:\n1. It was a workaround for super-slow counting in Python. There\u0027s a chance it won\u0027t be so slow in Go (if implemented using aggregation queries). We should try without it first.\n1. There\u0027s no global cache support in swarming-go right now at all. We\u0027ll need to setup an instance of Redis or something.",
+      "revId": "f46072af311fb5f6f0d865231529d50ea553c3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
