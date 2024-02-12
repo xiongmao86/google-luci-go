@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2f4216_88743e7a",
+        "filename": "cipkg/base/actions/reexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-12T02:22:48Z",
+      "side": 1,
+      "message": "It looks like previously we didn\u0027t hash the version, and now we do? Can you help me understand the motivation for the change?",
+      "revId": "22d00c70cb885b7e0194290b407fa55331217bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
