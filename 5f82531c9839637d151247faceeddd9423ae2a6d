@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d664c8a5_287ca5bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T22:20:39Z",
+      "side": 1,
+      "message": "SGTM. I am keeping the void chunks in and updated the code and commit message.",
+      "parentUuid": "bd5e42d0_fd3a11be",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2f7f802_7f12a849",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f4dc60_3e3c7d8e",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T22:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2f7f802_7f12a849",
+      "range": {
+        "startLine": 360,
+        "startChar": 14,
+        "endLine": 360,
+        "endChar": 90
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfb00ca1_2d1437c3",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-13T21:49:20Z",
       "side": 1,
       "message": "no need to involve floats into this\n\n```\nlastChunk :\u003d (end+ChunkSize-1) / ChunkSize\nif lastChunk \u003e p.StdoutChunks {\n  lastChunk \u003d p.StdoutChunks\n}\n```",
+      "range": {
+        "startLine": 368,
+        "startChar": 14,
+        "endLine": 368,
+        "endChar": 92
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddcf5376_89a1db6b",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T22:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb00ca1_2d1437c3",
       "range": {
         "startLine": 368,
         "startChar": 14,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddfcb48a_0e0d46c8",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T22:20:39Z",
+      "side": 1,
+      "message": "The issue is maybeSingleError. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/interface.go;l\u003d739\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/interface.go;l\u003d888\n\ndatastore.Get() returns a single error for a single entity to query (even if a slice of entities was provided but only contained one entity)\n\nin the statement `if merr, ok :\u003d err.(errors.MultiError); ok {}`, the `ok` would always be false in this single entity event, hence the special case for handling it.\n\nChanging `maybeSingleError` would break lots of things. We could provide a \"always give me multi error flag\" but this seems too niche of a problem.",
+      "parentUuid": "3267c2dc_3ce158e5",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 393,
+        "endChar": 18
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fa99340_82522269",
         "filename": "swarming/server/rpcs/tasks_get_stdout.go",
         "patchSetId": 11
@@ -106,6 +202,30 @@
       "writtenOn": "2024-02-13T21:49:20Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f1fa41_feece765",
+        "filename": "swarming/server/rpcs/tasks_get_stdout.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T22:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fa99340_82522269",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3976b869_f7e10afc",
+        "filename": "swarming/server/rpcs/tasks_get_stdout.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T22:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "031cbd03_0c62e183",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1769e4a1_6828a9b5",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-02-13T21:49:20Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd15044_26525074",
+        "filename": "swarming/server/rpcs/tasks_get_stdout_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T22:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1769e4a1_6828a9b5",
       "range": {
         "startLine": 1,
         "startChar": 13,
