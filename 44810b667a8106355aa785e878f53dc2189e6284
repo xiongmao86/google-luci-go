@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87eab281_d7c341b1",
+        "filename": "swarming/server/model/taskid.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T16:59:37Z",
+      "side": 1,
+      "message": "Also I added a test which does fail:\n\n```\nConvey(\"two timestamps to keys maintain order\", func() {\n    ts1 :\u003d time.Date(2023, 2, 9, 0, 0, 0, 0, time.UTC)\n    ts2 :\u003d time.Date(2024, 2, 9, 0, 0, 0, 0, time.UTC)\n    key1, err :\u003d TimestampToRequestKey(ctx, ts1, 0)\n    So(err, ShouldBeNil)\n    key2, err :\u003d TimestampToRequestKey(ctx, ts2, 0)\n    So(err, ShouldBeNil)\n    So(key1.IntID(), ShouldBeLessThan, key2.IntID())\n})\n```",
+      "parentUuid": "a0e78ce5_c46d5513",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 1
+      },
+      "revId": "44810b667a8106355aa785e878f53dc2189e6284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "215738e3_c8e21b22",
         "filename": "swarming/server/model/taskresult.go",
         "patchSetId": 11
