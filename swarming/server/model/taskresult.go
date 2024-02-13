@@ -21,6 +21,7 @@ import (
 	"io"
 	"math"
 	"reflect"
+	"strings"
 	"time"
 
 	"github.com/klauspost/compress/zlib"
@@ -28,6 +29,7 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/data/packedintset"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 
@@ -690,7 +692,132 @@ func TaskOutputChunkKey(ctx context.Context, taskReq *datastore.Key, idx int64) 
 		datastore.NewKey(ctx, "TaskOutput", "", 1, TaskRunResultKey(ctx, taskReq)))
 }
 
+// TaskResultSummaryQueryFilters are filters
+// TODO add support for IncludePerformanceStats boolean flag.
+type TaskResultSummaryQueryFilters struct {
+	Start  *timestamppb.Timestamp
+	End    *timestamppb.Timestamp
+	State  apipb.StateQuery
+	Sort   apipb.SortQuery
+	Tags   []string
+	Limit  int32
+	Cursor string
+}
+
 // TaskResultSummaryQuery prepares a query that fetches TaskResultSummary entities.
 func TaskResultSummaryQuery() *datastore.Query {
 	return datastore.NewQuery("TaskResultSummary")
+}
+
+// GetTaskResultSummaryQuery generates a datastore query based on the provided filters.
+//
+// For Start and End, the query transforms the provided timestamp filters into
+// datastore.Key objects to compare entities.
+//
+// Tags are filtered using an IN filter.
+// If a tag "k:v1|v2" is provided, the tag will transform into the statement:
+//
+//	"WHERE `tags` IN ('k:v1', 'k:v2', 'k:v1|v2')
+//
+// Similarly, for a tag without the "|" (OR) sepearator, "k:v1", it will give:
+//
+//	"WHERE `tags` IN ('k:v1')
+//
+// NOTE: This implementation is ported over from the python code and WILL be
+// refactored once OR query support is included in the LUCI datastore library.
+func GetTaskResultSummaryQuery(ctx context.Context, filters *TaskResultSummaryQueryFilters) (*datastore.Query, error) {
+	if (filters.Start != nil || filters.End != nil) && filters.Sort != apipb.SortQuery_QUERY_CREATED_TS {
+		return nil, errors.Reason("Cannot both sort and use timestamp filtering").Err()
+	}
+	q := TaskResultSummaryQuery()
+	if filters.Limit != 0 {
+		q = q.Limit(filters.Limit)
+	}
+	if filters.Cursor != "" {
+		cursor, err := datastore.DecodeCursor(ctx, filters.Cursor)
+		if err != nil {
+			return nil, errors.Annotate(err, "invalid cursor").Err()
+		}
+		q.Start(cursor)
+	}
+	if filters.Start != nil {
+		startReqKey, err := TimestampToRequestKey(ctx, filters.Start.AsTime(), 0)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to create key from start time").Err()
+		}
+		startKey := TaskResultSummaryKey(ctx, startReqKey)
+		q = q.Gte("__key__", startKey)
+	}
+	if filters.End != nil {
+		endReqKey, err := TimestampToRequestKey(ctx, filters.Start.AsTime(), 0)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to create key from end time").Err()
+		}
+		endKey := TaskRunResultKey(ctx, endReqKey)
+		q = q.Lt("__key__", endKey)
+	}
+	q = FilterByStateQuery(q, filters.State)
+	// Use a set to ensure duplicate tags are not added to the query filter.
+	seenTags := stringset.New(len(filters.Tags))
+	if filters.Tags != nil {
+		for _, tag := range filters.Tags {
+			// If we have already seen this tag, no need to re-process.
+			if seenTags.Has(tag) {
+				continue
+			}
+			tagsToFilter := []any{tag} // Has type []any to match the Query.In `values` arg type. Cannot explicitly use []string here.
+			seenTags.Add(tag)
+			parts := strings.SplitN(tag, ":", 2)
+			values := strings.Split(parts[1], "|")
+			for _, v := range values {
+				tagToAdd := fmt.Sprintf("%s:%s", parts[0], v)
+				if !seenTags.Has(tagToAdd) {
+					tagsToFilter = append(tagsToFilter, tagToAdd)
+				}
+			}
+			q = q.In("tags", tagsToFilter...)
+		}
+	}
+	if filters.Sort != apipb.SortQuery_QUERY_CREATED_TS {
+		return nil, errors.Reason("Add needed indexes for sort:%v and tags if desired", filters.Sort).Err()
+	}
+
+	return q, nil
+}
+
+// FilterByStateQuery modifies the datastore query depending on the state filter.
+func FilterByStateQuery(q *datastore.Query, state apipb.StateQuery) *datastore.Query {
+	switch state {
+	case apipb.StateQuery_QUERY_PENDING:
+		q = q.Eq("state", apipb.TaskState_PENDING)
+	case apipb.StateQuery_QUERY_RUNNING:
+		q = q.Eq("state", apipb.TaskState_RUNNING)
+	case apipb.StateQuery_QUERY_PENDING_RUNNING:
+		q = q.In("state", apipb.TaskState_PENDING, apipb.TaskState_RUNNING)
+	case apipb.StateQuery_QUERY_COMPLETED:
+		q = q.Eq("state", apipb.TaskState_COMPLETED)
+	case apipb.StateQuery_QUERY_COMPLETED_SUCCESS:
+		q = q.Eq("state", apipb.TaskState_COMPLETED).Eq("failure", false)
+	case apipb.StateQuery_QUERY_COMPLETED_FAILURE:
+		q = q.Eq("state", apipb.TaskState_COMPLETED).Eq("failure", true)
+	case apipb.StateQuery_QUERY_EXPIRED:
+		q = q.Eq("state", apipb.TaskState_EXPIRED)
+	case apipb.StateQuery_QUERY_TIMED_OUT:
+		q = q.Eq("state", apipb.TaskState_TIMED_OUT)
+	case apipb.StateQuery_QUERY_BOT_DIED:
+		q = q.Eq("state", apipb.TaskState_BOT_DIED)
+	case apipb.StateQuery_QUERY_CANCELED:
+		q = q.Eq("state", apipb.TaskState_CANCELED)
+	case apipb.StateQuery_QUERY_DEDUPED:
+		q = q.Eq("state", apipb.TaskState_COMPLETED).Eq("try_number", 0)
+	case apipb.StateQuery_QUERY_KILLED:
+		q = q.Eq("state", apipb.TaskState_KILLED)
+	case apipb.StateQuery_QUERY_NO_RESOURCE:
+		q = q.Eq("state", apipb.TaskState_NO_RESOURCE)
+	case apipb.StateQuery_QUERY_CLIENT_ERROR:
+		q = q.Eq("state", apipb.TaskState_CLIENT_ERROR)
+	default:
+		// default case is apipb.StateQuery_QUERY_ALL, where the query is unchanged.
+	}
+	return q
 }
