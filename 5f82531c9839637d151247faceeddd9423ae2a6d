@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ef34fe_ab3bf3de",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T22:56:08Z",
+      "side": 1,
+      "message": "Ah I see. It will just cast `err.(errors.MultiError)` for every iteration, but I guess that is ok! Ok changed the code.",
+      "parentUuid": "441f42bd_c8d9f18a",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 393,
+        "endChar": 18
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fa99340_82522269",
