@@ -404,23 +404,15 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 	c, cancel := context.WithCancel(c)
 	defer cancel()
 
-	kinds := stringset.New(len(queries))
-	// TODO(yuanjunh): validate queries.
-	// validate that they are all same type
-	for _, query := range queries {
-		kinds.Add(query.kind)
-	}
-	if kinds.Len() > 1 {
-		return fmt.Errorf("RunMulti doesn't support more than one kind. %v", kinds.ToSlice())
-	}
 	rcb, isKey, mat, hasCursorCB := parseRunCallback(cb)
 
-	cursorMap := make(map[*FinalizedQuery]CursorCB)
-
-	iHeap := &iteratorHeap{}
-
-	// Add all queries into heap.
-	for _, q := range queries {
+	// Finalize queries and do some basic validation. At very least queries must
+	// use the same kind and ordering, otherwise putting their results in a single
+	// sorted heap makes no sense.
+	finalized := make([]*FinalizedQuery, len(queries))
+	overallKind := ""
+	overallOrder := ""
+	for i, q := range queries {
 		if isKey {
 			q = q.KeysOnly(true)
 		}
@@ -428,6 +420,33 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 		if err != nil {
 			return err
 		}
+		finalized[i] = fq
+		// Build a string identifying ordering of this query, e.g.
+		// "-field1,field2,__key__".
+		order := ""
+		for j, col := range fq.orders {
+			if j != 0 {
+				order += ","
+			}
+			order += col.String()
+		}
+		switch {
+		case i == 0:
+			overallKind = fq.kind
+			overallOrder = order
+		case fq.kind != overallKind:
+			return fmt.Errorf("all RunMulti queries should query the same kind, but got %q and %q", fq.kind, overallKind)
+		case order != overallOrder:
+			return fmt.Errorf("all RunMulti queries should use the same order, but got %q and %q", order, overallOrder)
+		}
+	}
+
+	cursorMap := make(map[*FinalizedQuery]CursorCB)
+	iHeap := &iteratorHeap{}
+
+	// Add all queries into the heap. That starts fetching the first page of the
+	// results in background goroutines.
+	for _, fq := range finalized {
 		if err := iHeap.addQuery(c, fq); err != nil {
 			return err
 		}
@@ -439,11 +458,12 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 			}
 		}
 	}
+
 	var ccb CursorCB
 	if hasCursorCB {
-		// ccb is the cursor callback for RunMulti. This grabs all the cursors for the
-		// queries involved and returns a single cursor. It is only executed if the
-		// user callback invokes it.
+		// ccb is the cursor callback for RunMulti. This grabs all the cursors for
+		// the queries involved and returns a single cursor. It is only executed if
+		// the user callback invokes it.
 		ccb = func() (Cursor, error) {
 			// Create a list of queries
 			var fqList []*FinalizedQuery
@@ -478,8 +498,37 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 		}
 	}
 
+	// If queries are ordered only by key, all duplicates will be returned from
+	// the heap one after another and we can use a simple check to skip them. This
+	// is important for CountMulti(...) that can be visiting tens of thousands
+	// of entities: storing them all in a hash map for deduplication is a waste of
+	// memory.
+	//
+	// TODO(vadimsh): This is probably true for any ordering, since __key__ is
+	// always implicitly appended in the end, but I'm not sure. In particular,
+	// there may be weird results if this is running non-transactionally and
+	// two different subqueries see two different versions of the same entity
+	// (with different values of fields affecting the order). Such entity will
+	// appear twice in the output, with some other entities in between these
+	// appearances.
+	var seenKey func(keyStr string) bool
+	if order := finalized[0].orders; len(order) == 1 && order[0].Property == "__key__" {
+		lastSeen := ""
+		seenKey = func(keyStr string) bool {
+			if lastSeen == keyStr {
+				return true
+			}
+			lastSeen = keyStr
+			return false
+		}
+	} else {
+		seenKeys := stringset.New(128)
+		seenKey = func(keyStr string) bool {
+			return !seenKeys.Add(keyStr)
+		}
+	}
+
 	// Merge query results.
-	seenKeys := stringset.New(128)
 	for iHeap.Len() > 0 {
 		pm, key, keyStr, fq, cursorCB, err := iHeap.nextData()
 		if err != nil {
@@ -488,7 +537,7 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 		if hasCursorCB {
 			cursorMap[fq] = cursorCB
 		}
-		if added := seenKeys.Add(keyStr); !added {
+		if seenKey(keyStr) {
 			continue
 		}
 		switch {
@@ -536,6 +585,44 @@ func Count(c context.Context, q *Query) (int64, error) {
 	}
 	v, err := Raw(c).Count(fq)
 	return v, filterStop(err)
+}
+
+// CountMulti runs multiple queries in parallel and counts the total number of
+// unique entities produced by them.
+//
+// Unlike Count, this method doesn't support server-side aggregation. It always
+// does full keys-only queries. To avoid RPC timeouts, it fetches results in
+// batches of `batchSize`, the same way CountBatch does.
+//
+// If called from a transaction, the result is "strongly consistent", i.e.
+// all queries are executed over a single consistent snapshot of the datastore.
+// This requires running on top of the Cloud Datastore in Firestore mode.
+//
+// If you have only one query and don't care about strong consistency, use
+// `Count(c, q.EventualConsistency(true))`: it will use server-side aggregation
+// which is orders of magnitude faster than the local counting.
+func CountMulti(c context.Context, batchSize int32, queries []*Query) (int64, error) {
+	txn := Raw(c).CurrentTransaction() != nil
+	qs := make([]*Query, len(queries))
+	for i, q := range queries {
+		if txn {
+			qs[i] = q.FirestoreMode(true).EventualConsistency(false)
+		} else {
+			qs[i] = q
+		}
+	}
+	var count int64
+	err := RunMulti(withQueryBatching(c, batchSize), qs,
+		func(_ *Key) error {
+			// RunMulti already does deduplication, we just need to count unique hits.
+			count++
+			return nil
+		},
+	)
+	if err != nil {
+		return 0, err
+	}
+	return count, nil
 }
 
 // DecodeCursor converts a string returned by a Cursor into a Cursor instance.

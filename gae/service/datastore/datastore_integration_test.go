@@ -254,7 +254,7 @@ func TestRunMulti(t *testing.T) {
 				err := datastore.RunMulti(ctx, queries, func(foo *Foo, c datastore.CursorCB) error {
 					return nil
 				})
-				So(err, ShouldErrLike, "RunMulti doesn't support more than one kind")
+				So(err, ShouldErrLike, "should query the same kind")
 			})
 		})
 	})
