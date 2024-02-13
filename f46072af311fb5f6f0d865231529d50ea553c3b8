@@ -16,6 +16,24 @@
       "message": "I thought we agreed we need to implement \"|\" tag filters. This will require doing what ListBots and CountBots do. I\u0027ll refactor their existing implementation to be more reusable here.\n\nAlso I\u0027m not sure we should be adding caching now:\n1. It was a workaround for super-slow counting in Python. There\u0027s a chance it won\u0027t be so slow in Go (if implemented using aggregation queries). We should try without it first.\n1. There\u0027s no global cache support in swarming-go right now at all. We\u0027ll need to setup an instance of Redis or something.",
       "revId": "f46072af311fb5f6f0d865231529d50ea553c3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ce4e84_89d04f07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T15:08:10Z",
+      "side": 1,
+      "message": "We agreed to \"ignore all that for now and instead keep porting the existing logic\", where \"that\" was the ` \"|\" tag filters` stuff.\n\nYou also said the refactor would be `a new feature to fix the meaning of \"a similar task\"`.\n\nI did update the code to match the python implementation. I also removed all the caching.",
+      "parentUuid": "1073fd96_642e35c4",
+      "revId": "f46072af311fb5f6f0d865231529d50ea553c3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
