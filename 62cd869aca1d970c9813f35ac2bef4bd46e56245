@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c9f076_4e53110a",
+        "filename": "common/testing/assert/results/add_value.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-02-13T21:28:16Z",
+      "side": 1,
+      "message": "\u003e S1023: redundant `return` statement\n\nPlease fix.",
+      "parentUuid": "fc2ddd43_c9921d92",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "62cd869aca1d970c9813f35ac2bef4bd46e56245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49538925_07cc334d",
+        "filename": "common/testing/assert/results/add_value.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-02-13T21:28:16Z",
+      "side": 1,
+      "message": "\u003e S1023: redundant `return` statement\n\nPlease fix.",
+      "parentUuid": "6f2a7fa1_5b89bb3d",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "62cd869aca1d970c9813f35ac2bef4bd46e56245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
