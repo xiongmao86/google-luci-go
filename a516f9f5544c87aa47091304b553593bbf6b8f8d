@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490927fa_54a2cfcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-13T19:36:45Z",
+      "side": 1,
+      "message": "PTAL\n\nPatrick, there were some API changes in github.com/alecthomas/participle/v2 and I adjusted LUCI Analysis code accordingly. I assume its (passing) unit tests cover usage of github.com/alecthomas/participle/v2.",
+      "revId": "a516f9f5544c87aa47091304b553593bbf6b8f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
