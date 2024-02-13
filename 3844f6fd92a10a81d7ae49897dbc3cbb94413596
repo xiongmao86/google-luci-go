@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdf92f5_a44c8658",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-13T23:08:45Z",
+      "side": 1,
+      "message": "`nil`, it is the same thing as an empty byte slice",
+      "range": {
+        "startLine": 417,
+        "startChar": 32,
+        "endLine": 417,
+        "endChar": 42
+      },
+      "revId": "3844f6fd92a10a81d7ae49897dbc3cbb94413596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
