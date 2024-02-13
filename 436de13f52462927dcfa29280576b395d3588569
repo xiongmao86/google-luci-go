@@ -22,6 +22,30 @@
       },
       "revId": "436de13f52462927dcfa29280576b395d3588569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ebc425_024ae495",
+        "filename": "swarming/proto/api_v2/swarming.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T14:01:12Z",
+      "side": 1,
+      "message": "😃\n\nremoved from this CL. will make one in luci-py and then make an update CL in luci-go later. no need to block this CL.",
+      "parentUuid": "f51da5e5_a16e9e02",
+      "range": {
+        "startLine": 1125,
+        "startChar": 0,
+        "endLine": 1131,
+        "endChar": 1
+      },
+      "revId": "436de13f52462927dcfa29280576b395d3588569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
