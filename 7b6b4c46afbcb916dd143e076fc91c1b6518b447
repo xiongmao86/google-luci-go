@@ -39,6 +39,30 @@
       },
       "revId": "7b6b4c46afbcb916dd143e076fc91c1b6518b447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec06ac2_91a5b5a4",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-13T02:26:52Z",
+      "side": 1,
+      "message": "I think `len(allowlistGroups) \u003d\u003d 0` means project owners always allow to trigger the builder regardlessly. I\u0027m afraid changing this behavior would gives us unexpected outcome because we are effectively restricting who can trigger the builder through the footer.",
+      "parentUuid": "a0b60bf5_88c7ce5b",
+      "range": {
+        "startLine": 435,
+        "startChar": 1,
+        "endLine": 435,
+        "endChar": 27
+      },
+      "revId": "7b6b4c46afbcb916dd143e076fc91c1b6518b447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
