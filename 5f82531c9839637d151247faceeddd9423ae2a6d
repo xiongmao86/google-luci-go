@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5e42d0_fd3a11be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-13T21:49:20Z",
+      "side": 1,
+      "message": "This was intentional. API to write stdout allows writing it out-of-order (it is `Write(offset, size, data)`). Unfilled gaps are represented by zeros.\n\nEven if we start treating ErrNoSuchEntity as an error, zeros will still show in the output, since if some *single* chunk is written out of order, the writer fills the gap with zeros: https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_result.py;l\u003d1409?q\u003d%22%23%20Insert%20blank%20data%20automatically.%22\u0026ss\u003dchromium\n\nTo \"fix\" this behavior, we\u0027ll need to change the write API to require sequential writing. I don\u0027t think we should be touching it for now. Thus we need to do in Go what Python does and treat missing chunks as chunks full of zeros.",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f7f802_7f12a849",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-13T21:49:20Z",
+      "side": 1,
+      "message": "this not not an error, it means the task has no stdout and the function should just return `nil, nil`. Python code is retuning empty response as well.",
+      "range": {
+        "startLine": 360,
+        "startChar": 14,
+        "endLine": 360,
+        "endChar": 90
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb00ca1_2d1437c3",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-13T21:49:20Z",
+      "side": 1,
+      "message": "no need to involve floats into this\n\n```\nlastChunk :\u003d (end+ChunkSize-1) / ChunkSize\nif lastChunk \u003e p.StdoutChunks {\n  lastChunk \u003d p.StdoutChunks\n}\n```",
+      "range": {
+        "startLine": 368,
+        "startChar": 14,
+        "endLine": 368,
+        "endChar": 92
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3267c2dc_3ce158e5",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-13T21:49:20Z",
+      "side": 1,
+      "message": "why this special handling? If this is for dealing with MutliError, I think it will be cleaner to have a helper function instead:\n\n```\nchunkErr :\u003d func(i int) error {\n  if merr, ok :\u003d err.(errors.MultiError); ok {\n    return merr[i]\n  }\n  return err\n}\n```",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 393,
+        "endChar": 18
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa99340_82522269",
+        "filename": "swarming/server/rpcs/tasks_get_stdout.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-13T21:49:20Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031cbd03_0c62e183",
+        "filename": "swarming/server/rpcs/tasks_get_stdout.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-13T21:49:20Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1769e4a1_6828a9b5",
+        "filename": "swarming/server/rpcs/tasks_get_stdout_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-13T21:49:20Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "5f82531c9839637d151247faceeddd9423ae2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
