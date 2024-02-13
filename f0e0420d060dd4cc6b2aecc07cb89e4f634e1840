@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c216716_6187e03d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-13T20:45:08Z",
+      "side": 1,
+      "message": "Downgrading otelhttp since the most recent version has a bug and its fix hasn\u0027t been released yet: https://github.com/open-telemetry/opentelemetry-go-contrib/issues/4895",
+      "revId": "f0e0420d060dd4cc6b2aecc07cb89e4f634e1840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
