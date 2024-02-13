@@ -16,6 +16,24 @@
       "message": "Can we update https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/artifact.proto;l\u003d47?q\u003dartifact.proto\u0026type\u003dcs ?",
       "revId": "2ca18e2e36801c0e7cb135424e2fab710bf005c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eadaed3_4e5a9982",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-13T06:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ffd050_3fe6eb2a",
+      "revId": "2ca18e2e36801c0e7cb135424e2fab710bf005c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
