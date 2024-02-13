@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0e78ce5_c46d5513",
+        "filename": "swarming/server/model/taskid.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-13T16:58:30Z",
+      "side": 1,
+      "message": "@vadimsh@chromium.org This is where the error lies. Here is an output of the function ran for two different timestamp input args. All of the variables make sense until the key is created. It seems that `reqID^taskRequestIDMask` is not working as intended?\n\n```\ntimestamp input arg: 2023-02-09 00:00:00 +0000 UTC\nunixts: 1675900800\ndelta: 413596800\nbase: 433687678156800000\nreqID: 433687678156800001\nkey: dev~app::/TaskRequest,8789684358697975806\n----\n\n.timestamp input arg: 2024-02-09 00:00:00 +0000 UTC\nunixts: 1707436800\ndelta: 445132800\nbase: 466755570892800000\nreqID: 466755570892800001\nkey: dev~app::/TaskRequest,8756616465961975806\n----\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 1
+      },
+      "revId": "44810b667a8106355aa785e878f53dc2189e6284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "215738e3_c8e21b22",
         "filename": "swarming/server/model/taskresult.go",
         "patchSetId": 11
