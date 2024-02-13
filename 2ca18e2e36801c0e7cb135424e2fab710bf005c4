@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ffd050_3fe6eb2a",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T04:58:51Z",
+      "side": 1,
+      "message": "Can we update https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/artifact.proto;l\u003d47?q\u003dartifact.proto\u0026type\u003dcs ?",
+      "revId": "2ca18e2e36801c0e7cb135424e2fab710bf005c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
