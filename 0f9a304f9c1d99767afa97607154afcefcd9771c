@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2234ccf9_6fa6f779",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/cluster_analysis_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T05:02:52Z",
+      "side": 1,
+      "message": "Ack. Could it be the condition actually was a string with value \"false\"?\n\nOtherwise, I wonder why this doesn\u0027t happen consistently?",
+      "parentUuid": "a58c3971_d20c7e9e",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 38
+      },
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f30b96_7dbf97b8",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-02-08T20:14:44Z",
       "side": 1,
       "message": "If you use \n\nexpanded ? \u0027\u0027 : \u0027flaky\u0027\n\nyou don\u0027t need the arguments?\n\nAlso, for something this simple I would usually just inline it in the onChange attribute.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b349421e_63cab7ad",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exoneration_explanation_section/exoneration_explanation_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T05:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f30b96_7dbf97b8",
       "range": {
         "startLine": 56,
         "startChar": 16,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678f551d_68e3fb45",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exoneration_explanation_section/exoneration_explanation_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T05:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee38c52_0cdc38ec",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "882ff339_2c0c27b3",
@@ -111,6 +177,24 @@
       "writtenOn": "2024-02-13T03:26:15Z",
       "side": 1,
       "message": "q: does the verdict not have an id or a hash? using the `i` is not recommended.",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e9665d_355040f4",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exoneration_explanation_section/failure_criteria_section/failure_criteria_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T05:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882ff339_2c0c27b3",
       "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "914ea871_bef6dce8",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exoneration_explanation_section/flaky_criteria_section/flaky_criteria_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T05:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b34c83b6_92478e6c",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72c82e9_28e85494",
@@ -145,6 +247,24 @@
       "writtenOn": "2024-02-13T03:26:15Z",
       "side": 1,
       "message": "nit: the invocation id is probably a better key here",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a528bd8a_d92a3091",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exoneration_explanation_section/invocations_list/invocations_list.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T05:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72c82e9_28e85494",
       "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +286,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cddd6b22_77243390",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exonerations_table_row/exonerations_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T05:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839c3031_e6efb4a9",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b64ec4d2_6be1b89c",
@@ -179,6 +317,24 @@
       "writtenOn": "2024-02-13T03:26:15Z",
       "side": 1,
       "message": "similar to other key nits, is there a better key here?",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e90e89_040bd21c",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exonerations_v2_tab.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T05:02:52Z",
+      "side": 1,
+      "message": "Ack. The test variant branch is unique but defining a function to squash a test + variant + sourceRef object with 4 properties into a key feels a bit overkill to improve the re-sorting performance here...?",
+      "parentUuid": "b64ec4d2_6be1b89c",
       "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
