@@ -77,7 +77,7 @@ const ExonerationsTab = ({
           parent: `projects/${project}/clusters/${clusterAlgorithm}/${clusterId}/exoneratedTestVariants`,
         });
         const clusterExoneratedTestVariants = clusterResponse.testVariants;
-        if (!clusterExoneratedTestVariants) {
+        if (clusterExoneratedTestVariants.length === 0) {
           return [];
         }
         const tvRequest: QueryTestVariantFailureRateRequest = {
