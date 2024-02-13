@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7944ef08_4c9b679c",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/verdict_count_indicator/verdict_count_indicator.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-13T05:11:00Z",
+      "side": 1,
+      "message": "nit: this method would be useful to be extracted to the string util file.",
+      "revId": "37fdcfbabddb58e4a6ddf5f6aea63f29f31409ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3eb1fac_4d4a0fd8",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/verdict_count_indicator/verdict_count_indicator.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-13T05:11:00Z",
+      "side": 1,
+      "message": "nit, would it have been simpler to just have conditionals in one container?",
+      "revId": "37fdcfbabddb58e4a6ddf5f6aea63f29f31409ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
