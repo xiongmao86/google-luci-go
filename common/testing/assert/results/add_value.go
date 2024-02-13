@@ -21,7 +21,6 @@ func addValue(result *Result, name string, val interface{}) {
 		name:  name,
 		value: val,
 	})
-	return
 }
 
 func addValuef(result *Result, name string, format string, args ...interface{}) {
@@ -30,5 +29,4 @@ func addValuef(result *Result, name string, format string, args ...interface{}) 
 	} else {
 		result.values = append(result.values, value{name, verbatimString(fmt.Sprintf(format, args...))})
 	}
-	return
 }
