@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3b2b00_4203f7c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-13T00:50:50Z",
+      "side": 1,
+      "message": "If this is the case where the tryjob entities are updated with a newer EVersion after queryForCandidates(), then can you update this? I\u0027d call this as a race condition.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "2225caa67a183baf6bafb23eec5711da64b0f3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c922ff06_e1bcacbe",
