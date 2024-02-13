@@ -79,6 +79,108 @@
       },
       "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee38c52_0cdc38ec",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exoneration_explanation_section/exoneration_explanation_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-13T03:26:15Z",
+      "side": 1,
+      "message": "these functions do not depend on the state and should be moved outside of the component to prevent unnecessary rerenders",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882ff339_2c0c27b3",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exoneration_explanation_section/failure_criteria_section/failure_criteria_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-13T03:26:15Z",
+      "side": 1,
+      "message": "q: does the verdict not have an id or a hash? using the `i` is not recommended.",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34c83b6_92478e6c",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exoneration_explanation_section/flaky_criteria_section/flaky_criteria_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-13T03:26:15Z",
+      "side": 1,
+      "message": "nit: if there is no flakeRate then probably it\u0027s better to hide the entire table",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72c82e9_28e85494",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exoneration_explanation_section/invocations_list/invocations_list.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-13T03:26:15Z",
+      "side": 1,
+      "message": "nit: the invocation id is probably a better key here",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839c3031_e6efb4a9",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exonerations_table_row/exonerations_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-13T03:26:15Z",
+      "side": 1,
+      "message": "nit: all these method can be extracted to prevent unnecessary rerenders",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64ec4d2_6be1b89c",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_v2_tab/exonerations_v2_tab.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-02-13T03:26:15Z",
+      "side": 1,
+      "message": "similar to other key nits, is there a better key here?",
+      "revId": "0f9a304f9c1d99767afa97607154afcefcd9771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
