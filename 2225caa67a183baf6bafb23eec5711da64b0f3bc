@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "2225caa67a183baf6bafb23eec5711da64b0f3bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67005ef_2beaa642",
+        "filename": "cv/internal/tryjob/execute/reuse_internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-13T00:49:35Z",
+      "side": 1,
+      "message": "Can you explain the purpose of the following changes?\n- L42 to L46\n- L51 to L57\n\ndefs[i] and tryjobIDs[i] are from the original `candidates`. Thus, what theses changes actually do is to empty the Tryjob objects, set as the value in `candidates`, but keep the Tryjob ID.\n\nIs this to cover the case, where the Tryjob entities returned by queryForCandidates() might have been changed after L34 but before L49? In such a case, this is to override the tryjob entities even if the EVersion is no longer the same. If so, could you add an inline-comment with the intent? Or, even better, wouldn\u0027t it be better to update `queryForCandidates()` to return such Tryjob entities instead?\n\n```\nfunc (w *worker) queryForCandidates(ctx context.Context, definitions []*tryjob.Definition) (map[*tryjob.Definition]*tryjob.Tryjob, error) {\n\t...\n\terr :\u003d datastore.Run(ctx, q, func(tj *tryjob.Tryjob) error {\n\t\tswitch def :\u003d matchDefinitions(tj, definitions); {\n\t\t...\n\t\tdefault:\n\t\t\tif existing, ok :\u003d candidates[def]; !ok ... {\n\t\t\t\t// Pick the latest one.\n\t\t\t\t//\n\t\t\t\t// Sets the Tryjob ID only because\n\t\t\t\t// ....\n\t\t\t\tcandidates[def] \u003d \u0026tryjob.Tryjob{\n\t\t\t\tID: tj.ID,\n\t\t\t}\n\t\t}\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "2225caa67a183baf6bafb23eec5711da64b0f3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
