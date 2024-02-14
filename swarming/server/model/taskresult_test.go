@@ -614,3 +614,112 @@ func TestCASOperationStats(t *testing.T) {
 		})
 	})
 }
+
+func TestGetTaskResultSummaryQueries(t *testing.T) {
+	t.Parallel()
+	ctx := memory.Use(context.Background())
+	testTime := time.Date(2023, 1, 1, 2, 3, 4, 0, time.UTC)
+
+	Convey("ok; no tags", t, func() {
+		filters := TaskResultSummaryQueryFilters{
+			Start: timestamppb.New(testTime),
+			End:   timestamppb.New(testTime.Add(1 * time.Hour)),
+			State: apipb.StateQuery_QUERY_CANCELED,
+			Limit: 10,
+		}
+		query, err := GetTaskResultSummaryQuery(ctx, &filters)
+		So(err, ShouldBeNil)
+		q, err := query.Finalize()
+		So(err, ShouldBeNil)
+		So(q.GQL(), ShouldEqual,
+			"SELECT * FROM `TaskResultSummary` "+
+				"WHERE "+
+				"`state` = 96 AND "+
+				"`__key__` >= KEY(DATASET(\"dev~app\"), \"TaskRequest\", 8793206122828791806, \"TaskResultSummary\", 1) AND "+
+				"`__key__` <= KEY(DATASET(\"dev~app\"), \"TaskRequest\", 8793209897702391806, \"TaskResultSummary\", 1) "+
+				"ORDER BY `__key__` "+
+				"LIMIT 10")
+
+	})
+
+	Convey("ok; with tags", t, func() {
+		tags := []string{
+			"pool:chromium.tests",
+			"buildbucket_id:1",
+			"os:ubuntu1|ubuntu2",
+		}
+		filters := TaskResultSummaryQueryFilters{
+			Start: timestamppb.New(testTime),
+			End:   timestamppb.New(testTime.Add(1 * time.Hour)),
+			State: apipb.StateQuery_QUERY_CANCELED,
+			Sort:  apipb.SortQuery_QUERY_CREATED_TS,
+			Tags:  tags,
+			Limit: 10,
+		}
+		query, err := GetTaskResultSummaryQuery(ctx, &filters)
+		So(err, ShouldBeNil)
+		q, err := query.Finalize()
+		So(err, ShouldBeNil)
+		So(q.GQL(), ShouldEqual,
+			"SELECT * FROM `TaskResultSummary` "+
+				"WHERE "+
+				"`state` = 96 AND "+
+				"`tags` IN ARRAY(\"buildbucket_id:1\") AND "+
+				"`tags` IN ARRAY(\"os:ubuntu1\") AND "+
+				"`tags` IN ARRAY(\"os:ubuntu1|ubuntu2\") AND "+
+				"`tags` IN ARRAY(\"os:ubuntu2\") AND "+
+				"`tags` IN ARRAY(\"pool:chromium.tests\") AND "+
+				"`__key__` >= KEY(DATASET(\"dev~app\"), \"TaskRequest\", 8793206122828791806, \"TaskResultSummary\", 1) AND "+
+				"`__key__` <= KEY(DATASET(\"dev~app\"), \"TaskRequest\", 8793209897702391806, \"TaskResultSummary\", 1) "+
+				"ORDER BY `__key__` "+
+				"LIMIT 10")
+	})
+
+	Convey("not ok; bad start time", t, func() {
+		filters := TaskResultSummaryQueryFilters{
+			Start: timestamppb.New(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		}
+		query, err := GetTaskResultSummaryQuery(ctx, &filters)
+		So(query, ShouldBeNil)
+		So(err, ShouldErrLike, "failed to create key from start time")
+	})
+
+	Convey("not ok; bad end time", t, func() {
+		filters := TaskResultSummaryQueryFilters{
+			End:   timestamppb.New(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		}
+		query, err := GetTaskResultSummaryQuery(ctx, &filters)
+		So(query, ShouldBeNil)
+		So(err, ShouldErrLike, "failed to create key from end time")
+	})
+
+	Convey("not ok; bad cursor", t, func() {
+		filters := TaskResultSummaryQueryFilters{
+			Cursor: "invalid",
+		}
+		query, err := GetTaskResultSummaryQuery(ctx, &filters)
+		So(query, ShouldBeNil)
+		So(err, ShouldErrLike, "invalid cursor")
+	})
+
+	Convey("not ok; bad sort", t, func() {
+		filters := TaskResultSummaryQueryFilters{
+			Start: timestamppb.New(time.Date(2023, 1, 1, 0, 0, 0, 0, time.UTC)),
+			End:   timestamppb.New(testTime.Add(1 * time.Hour)),
+			Sort:  apipb.SortQuery_QUERY_ABANDONED_TS,
+		}
+		query, err := GetTaskResultSummaryQuery(ctx, &filters)
+		So(query, ShouldBeNil)
+		So(err, ShouldErrLike, "Cannot both sort and use timestamp filtering")
+	})
+
+	Convey("not ok; bad sor with tags", t, func() {
+		filters := TaskResultSummaryQueryFilters{
+			Sort: apipb.SortQuery_QUERY_ABANDONED_TS,
+			Tags: []string{"pool:chromium.tests"},
+		}
+		query, err := GetTaskResultSummaryQuery(ctx, &filters)
+		So(query, ShouldBeNil)
+		So(err, ShouldErrLike, "Add needed indexes for sort:QUERY_ABANDONED_TS and tags if desired")
+	})
+}
