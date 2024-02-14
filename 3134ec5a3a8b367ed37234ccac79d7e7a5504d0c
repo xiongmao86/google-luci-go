@@ -39,6 +39,23 @@
       "message": "PTAL. I started using RunMulti in Swarming and discovered some issues.\n\nYiwei, CV is using RunMulti as well. It might have been subjected to this bug. Not sure it matters there.\n\nI think this started in https://chromium.googlesource.com/infra/luci/luci-go/+/e999dcd2e970301f9c1daf72714b346768d7831c (but not sure). Buildbucket has been running this for years. It means some clients of SearchBuilds might have been missing builds if they ran slow queries with small enough deadlines.",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4deb60b_8ffefa4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-14T03:44:39Z",
+      "side": 1,
+      "message": "Ugh, I think cursors also have bugs (race conditions that can lead to skipping results). A cursor callback passed to Run(...) can\u0027t just be called at any later time. It must be called within the Run(...) callback. \n\nFor Cloud Datastore the cursor callback is just a pointer to the datastore result iterator object [1]. When it is called at a later time, it returns the *current* position of this iterator, not a snapshot of at the time the callback was captured. The way this code currently captures cursor callbacks as if they are complete \"snapshots\" is very fragile and assumes things.\n\nHandling cursors correctly might require refactoring this even more invasively...",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
