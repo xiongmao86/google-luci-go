@@ -118,6 +118,30 @@
       },
       "revId": "888d62bd5bfa5cd1051d4b8ca82e5c4283f116d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f98cef6_ce06eea5",
+        "filename": "resultdb/sink/proto/v1/location_tag.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-14T05:20:01Z",
+      "side": 1,
+      "message": "I don\u0027t really know on how teams are using those 2 components, so if ResultDB could support both, that would also be fine. And IIUC the plan is to make this field repeated to contain both private and public components without distinction, is that right?",
+      "parentUuid": "f9020436_8f84aee6",
+      "range": {
+        "startLine": 90,
+        "startChar": 34,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "888d62bd5bfa5cd1051d4b8ca82e5c4283f116d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
