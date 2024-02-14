@@ -24,6 +24,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/sync/dispatcher"
@@ -95,9 +96,10 @@ func (c *testResultChannel) schedule(trs ...*sinkpb.TestResult) {
 	}
 }
 
-// setTestTags sets the test tags in tr by looking for the directory of
-// tr.TestMetadata.Location.FileName in the location tags file.
-func (c *testResultChannel) setTestTags(tr *sinkpb.TestResult) {
+// setLocationSpecificFields sets the test tags and bug component in tr
+// by looking for the directory of tr.TestMetadata.Location.FileName
+// in the location tags file.
+func (c *testResultChannel) setLocationSpecificFields(tr *sinkpb.TestResult) {
 	if c.cfg.LocationTags == nil || tr.TestMetadata.GetLocation().GetFileName() == "" {
 		return
 	}
@@ -123,6 +125,10 @@ func (c *testResultChannel) setTestTags(tr *sinkpb.TestResult) {
 		for _, ft := range f.Tags {
 			tagKeySet.Add(ft.Key)
 		}
+
+		if tr.TestMetadata.BugComponent == nil && f.BugComponent != nil {
+			tr.TestMetadata.BugComponent = proto.Clone(f.BugComponent).(*pb.BugComponent)
+		}
 	}
 
 	dir := path.Dir(filePath)
@@ -140,6 +146,10 @@ func (c *testResultChannel) setTestTags(tr *sinkpb.TestResult) {
 			for _, t := range d.Tags {
 				tagKeySet.Add(t.Key)
 			}
+
+			if tr.TestMetadata.BugComponent == nil && d.BugComponent != nil {
+				tr.TestMetadata.BugComponent = proto.Clone(d.BugComponent).(*pb.BugComponent)
+			}
 		}
 		if dir == "." {
 			// Have reached the root.
@@ -155,7 +165,7 @@ func (c *testResultChannel) report(ctx context.Context, b *buffer.Batch) error {
 		reqs := make([]*pb.CreateTestResultRequest, len(b.Data))
 		for i, d := range b.Data {
 			tr := d.Item.(*sinkpb.TestResult)
-			c.setTestTags(tr)
+			c.setLocationSpecificFields(tr)
 			tags := append(tr.GetTags(), c.cfg.BaseTags...)
 
 			// The test result variant will overwrite the value for the
