@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	"golang.org/x/sync/errgroup"
 
 	multicursor "go.chromium.org/luci/gae/service/datastore/internal/protos/multicursor"
 )
@@ -401,26 +402,15 @@ func Run(c context.Context, q *Query, cb any) error {
 // on the current run. It is possible to get the same entity twice over two
 // calls to RunMulti with different cursors.
 func RunMulti(c context.Context, queries []*Query, cb any) error {
-	c, cancel := context.WithCancel(c)
-	defer cancel()
-
-	kinds := stringset.New(len(queries))
-	// TODO(yuanjunh): validate queries.
-	// validate that they are all same type
-	for _, query := range queries {
-		kinds.Add(query.kind)
-	}
-	if kinds.Len() > 1 {
-		return fmt.Errorf("RunMulti doesn't support more than one kind. %v", kinds.ToSlice())
-	}
 	rcb, isKey, mat, hasCursorCB := parseRunCallback(cb)
 
-	cursorMap := make(map[*FinalizedQuery]CursorCB)
-
-	iHeap := &iteratorHeap{}
-
-	// Add all queries into heap.
-	for _, q := range queries {
+	// Finalize queries and do some basic validation. At very least queries must
+	// use the same kind and ordering, otherwise putting their results in a single
+	// sorted heap makes no sense.
+	finalized := make([]*FinalizedQuery, len(queries))
+	overallKind := ""
+	overallOrder := ""
+	for i, q := range queries {
 		if isKey {
 			q = q.KeysOnly(true)
 		}
@@ -428,9 +418,45 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 		if err != nil {
 			return err
 		}
-		if err := iHeap.addQuery(c, fq); err != nil {
-			return err
+		finalized[i] = fq
+		// Build a string identifying ordering of this query, e.g.
+		// "-field1,field2,__key__".
+		order := ""
+		for j, col := range fq.orders {
+			if j != 0 {
+				order += ","
+			}
+			order += col.String()
 		}
+		switch {
+		case i == 0:
+			overallKind = fq.kind
+			overallOrder = order
+		case fq.kind != overallKind:
+			return fmt.Errorf("all RunMulti queries should query the same kind, but got %q and %q", fq.kind, overallKind)
+		case order != overallOrder:
+			return fmt.Errorf("all RunMulti queries should use the same order, but got %q and %q", order, overallOrder)
+		}
+	}
+
+	iHeap := make(iteratorHeap, 0, len(finalized))
+	cursorMap := make(map[*FinalizedQuery]CursorCB, len(finalized))
+
+	c, cancel := context.WithCancel(c)
+	eg, ectx := errgroup.WithContext(c)
+
+	// Make sure all spawned goroutines have fully stopped before returning.
+	defer func() {
+		cancel()
+		iHeap.drain()
+		_ = eg.Wait()
+	}()
+
+	// Launch all queries in parallel. Do it before ordering them as a heap, since
+	// to build a heap we need to have the first result from each query. We want
+	// all such first results to be fetched *in parallel*.
+	for _, fq := range finalized {
+		iHeap = append(iHeap, startQueryIterator(ectx, eg, fq))
 		if hasCursorCB {
 			// Assign a call back that returns the start cursor of the query
 			cursorMap[fq] = func() (Cursor, error) {
@@ -439,11 +465,36 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 			}
 		}
 	}
+
+	// Wait for first items from all iterators. Replace already finished iterators
+	// (for queries that produced 0 results) with nils to throw them away later.
+	for i, iter := range iHeap {
+		switch done, err := iter.Next(); {
+		case err != nil:
+			return err // the defer will clean up everything
+		case done:
+			iHeap[i] = nil
+		}
+	}
+
+	// Throw away already finished iterators.
+	filtered := iHeap[:0]
+	for _, iter := range iHeap {
+		if iter != nil {
+			filtered = append(filtered, iter)
+		}
+	}
+	iHeap = filtered
+
+	// Impose heap ordering now that we fetched the first result from each
+	// iterator and can compare them.
+	heap.Init(&iHeap)
+
+	// ccb is the cursor callback for RunMulti. This grabs all the cursors for the
+	// queries involved and returns a single cursor. It is only executed if the
+	// user callback invokes it.
 	var ccb CursorCB
 	if hasCursorCB {
-		// ccb is the cursor callback for RunMulti. This grabs all the cursors for the
-		// queries involved and returns a single cursor. It is only executed if the
-		// user callback invokes it.
 		ccb = func() (Cursor, error) {
 			// Create a list of queries
 			var fqList []*FinalizedQuery
@@ -903,6 +954,8 @@ func filterStop(err error) error {
 }
 
 // a min heap for a slice of queryIterator.
+//
+// All iterators are in "not done" state.
 type iteratorHeap []*queryIterator
 
 var _ heap.Interface = &iteratorHeap{}
@@ -925,30 +978,48 @@ func (h *iteratorHeap) Pop() any {
 	return item
 }
 
-// nextData returns data of the peak queryIterator, advances the queryIterator and puts it back
+// nextData returns data of the peak queryIterator, advances the queryIterator
+// and either removes it from the heap (if it has no results left) or adjusts
+// its position in the heap.
+//
+// Must be called only with a non-empty heap.
 func (h *iteratorHeap) nextData() (pm PropertyMap, key *Key, keyStr string, query *FinalizedQuery, cursorCB CursorCB, err error) {
-	if h.Len() == 0 {
-		return
+	if len(*h) == 0 {
+		panic("the heap is empty")
 	}
-	qi := heap.Pop(h).(*queryIterator)
+
+	qi := (*h)[0]
 	key, pm, cursorCB = qi.CurrentItem()
 	keyStr = qi.CurrentItemKey()
 	query = qi.FinalizedQuery()
 
-	if err = qi.Next(); err != nil {
-		err = filterStop(err)
-		return
+	var done bool
+	done, err = qi.Next()
+	if !done {
+		heap.Fix(h, 0)
+	} else {
+		heap.Remove(h, 0)
 	}
-	heap.Push(h, qi)
+
 	return
 }
 
-// addQuery runs the query and puts its queryIterator into the heap.
-func (h *iteratorHeap) addQuery(ctx context.Context, fq *FinalizedQuery) error {
-	qi := startQueryIterator(ctx, fq)
-	if err := qi.Next(); err != nil {
-		return filterStop(err)
+// drain discards items until all iterators are done.
+//
+// Doesn't care nor preserves heap invariants. Skips nil iterators.
+//
+// Supposed to be called after the root context is already canceled. The primary
+// purpose is to make sure internal goroutines are not getting stuck trying to
+// write to a channel that nothing is reading from (this blocks forever).
+func (h *iteratorHeap) drain() {
+	for _, iter := range *h {
+		if iter != nil {
+			for {
+				if done, _ := iter.Next(); done {
+					break
+				}
+			}
+		}
 	}
-	heap.Push(h, qi)
-	return nil
+	*h = nil
 }
