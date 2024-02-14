@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc62523b_a886c19f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-14T22:04:52Z",
+      "side": 1,
+      "message": "Is the TestListBots test broken by this change?",
+      "parentUuid": "85de3272_7c7eb6d8",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ff1989bb_7bc0288c",
@@ -90,6 +114,24 @@
       "side": 1,
       "message": "Thank you for the fix\n\n\u003e Yiwei, CV is using RunMulti as well. It might have been subjected to this bug. Not sure it matters there.\n\nIt didn\u0027t matter too much as it is only serving the UI in a special case (get all runs with various ended status) where incomplete data may be just fine.",
       "parentUuid": "ff1989bb_7bc0288c",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4608cb_4ec5a59e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-14T22:04:52Z",
+      "side": 1,
+      "message": "Do you plan to apply a new patchset in the CL for the cursor fix? Or in a follow-up CL?",
+      "parentUuid": "59027ea4_c56c449e",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
