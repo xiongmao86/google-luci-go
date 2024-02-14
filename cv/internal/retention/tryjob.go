@@ -36,7 +36,7 @@ import (
 )
 
 // tryjobsPerTask controls how many tryjobs to wipeout per TQ task.
-const tryjobsPerTask = 1000
+const tryjobsPerTask = 800
 
 // scheduleWipeoutTryjobsTasks schedules tasks to wipe out old tryjobs that are
 // out of the retention period.
@@ -62,7 +62,7 @@ func scheduleWipeoutTryjobsTasks(ctx context.Context, tqd *tq.Dispatcher) error 
 			}
 			task := &tq.Task{
 				Payload: &WipeoutTryjobsTask{
-					Ids: tryjobs.ToInt64(),
+					Ids: common.TryjobIDs(chunk).ToInt64(),
 				},
 				Delay: common.DistributeOffset(8*time.Hour, tryjobIDStrs...),
 			}
