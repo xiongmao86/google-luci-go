@@ -142,6 +142,30 @@
       },
       "revId": "888d62bd5bfa5cd1051d4b8ca82e5c4283f116d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be097f9c_347b4e05",
+        "filename": "resultdb/sink/proto/v1/location_tag.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-14T05:29:57Z",
+      "side": 1,
+      "message": "The proposal is to keep the proto as is, and set either the private or public component here depending on what is set upstream. If both are set, prefer the public component.\n\nIf downstream components need to know which tracker the component ID is from (and they can\u0027t query that from Buganizer), we can add a field to BugComponent_IssueTracker message to specify the name of the public tracker.",
+      "parentUuid": "0f98cef6_ce06eea5",
+      "range": {
+        "startLine": 90,
+        "startChar": 34,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "888d62bd5bfa5cd1051d4b8ca82e5c4283f116d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
