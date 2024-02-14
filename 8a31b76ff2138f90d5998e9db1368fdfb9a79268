@@ -39,6 +39,30 @@
       },
       "revId": "8a31b76ff2138f90d5998e9db1368fdfb9a79268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d8e1b2_a174e030",
+        "filename": "swarming/server/rpcs/tasks_count_tasks_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-14T17:20:01Z",
+      "side": 1,
+      "message": "I fixed this! I just needed to add `datastore.GetTestable(ctx).Consistent(true)` to my test context.",
+      "parentUuid": "969a5443_905be60d",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "8a31b76ff2138f90d5998e9db1368fdfb9a79268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
