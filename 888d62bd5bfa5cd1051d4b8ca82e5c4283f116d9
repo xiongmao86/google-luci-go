@@ -94,6 +94,30 @@
       },
       "revId": "888d62bd5bfa5cd1051d4b8ca82e5c4283f116d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9020436_8f84aee6",
+        "filename": "resultdb/sink/proto/v1/location_tag.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-14T05:07:46Z",
+      "side": 1,
+      "message": "Semantically, the existing ResultDB field is for *any* Buganizer bug component (there is no requirement for it to be public). Based on this, my preference would be to coalesce the two together for now and if someone needs to know which tracker it is on, we can introduce the distinction in the data model later.\n\nThe component IDs themselves are from the same namespace, so the tracker information is not technically necessary to file the bug. Only that some tools which can only file to public components may want to know it is a public component to avoid bug filing errors (which they will need to deal with anyway, as component IDs can be wrong or inaccessible for multitude of reasons).",
+      "parentUuid": "e34dd1f8_0668028d",
+      "range": {
+        "startLine": 90,
+        "startChar": 34,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "888d62bd5bfa5cd1051d4b8ca82e5c4283f116d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
