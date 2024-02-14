@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b1506f_90565fc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-14T23:20:59Z",
+      "side": 1,
+      "message": "It looks great. I couldn\u0027t review in details about the SVG creation (as I don\u0027t have experience working with it), but overall LGTM.\n\nI have a few comments (https://screenshot.googleplex.com/7h8Fubh8nwJoYSN)\n1. There seems to be empty space, is it because the child invocations started too long after the parent invocation started? (If the difference was too big, will the users only see blank space unless they scroll)?\n2. The create time and finalized time are repeated\n3. Should we use 24-hour format to make it consistent?\n\n(Those comments do not need to be resolved in this CL)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "e73e4e614ae0170f93c7753db83b7ab56a7053e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cc7776_dbcc642c",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/included_invocations_timeline/included_invocations_timeline.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-14T23:20:59Z",
+      "side": 1,
+      "message": "I think this should be \"Finalized time\"",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 24
+      },
+      "revId": "e73e4e614ae0170f93c7753db83b7ab56a7053e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
