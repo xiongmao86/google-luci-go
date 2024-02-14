@@ -46,6 +46,30 @@
       },
       "revId": "888d62bd5bfa5cd1051d4b8ca82e5c4283f116d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ebb0ac0_bea81494",
+        "filename": "resultdb/sink/proto/v1/location_tag.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-14T04:52:18Z",
+      "side": 1,
+      "message": "\u003e I wasn\u0027t aware we had both. What\u0027s the difference in the fields?\n\nInitially we had the private buganizer component and monorail. But with the monorail -\u003e buganizer migration, some teams start to have 2 components: their existing private one and the new public chromium tracker one. So in dirmd we added both.\n\n\u003e Can they both be set at the same time? If so, what does that mean?\nI think they could. Although location_tags only have a \"public_buganizer_component\" tag for now, as that\u0027s what being requested.\n\nSo now I think it may be fine to only use the public component here. And add another field for the private one in the future when needed.\n\n\u003e \n\u003e Does buganizer public really mean buganizer public, or the chromium tracker in specific?\n\nI think it should be the chromium tracker in most of the cases.",
+      "parentUuid": "17fb2c7e_73cfd3e5",
+      "range": {
+        "startLine": 90,
+        "startChar": 34,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "888d62bd5bfa5cd1051d4b8ca82e5c4283f116d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
