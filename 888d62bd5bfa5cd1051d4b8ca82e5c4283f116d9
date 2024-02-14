@@ -22,6 +22,30 @@
       },
       "revId": "888d62bd5bfa5cd1051d4b8ca82e5c4283f116d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fb2c7e_73cfd3e5",
+        "filename": "resultdb/sink/proto/v1/location_tag.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-14T04:41:33Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware we had both. What\u0027s the difference in the fields?\nCan they both be set at the same time? If so, what does that mean?\n\nDoes buganizer public really mean buganizer public, or the chromium tracker in specific?",
+      "parentUuid": "50d7bca4_1d329ba8",
+      "range": {
+        "startLine": 90,
+        "startChar": 34,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "888d62bd5bfa5cd1051d4b8ca82e5c4283f116d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
