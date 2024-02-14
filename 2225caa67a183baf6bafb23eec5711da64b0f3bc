@@ -110,6 +110,30 @@
       },
       "revId": "2225caa67a183baf6bafb23eec5711da64b0f3bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf623c0d_99721b38",
+        "filename": "cv/internal/tryjob/execute/reuse_internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-14T18:40:29Z",
+      "side": 1,
+      "message": "I see. It looks good with the separate function. thanks",
+      "parentUuid": "7ece278e_c8833c22",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "2225caa67a183baf6bafb23eec5711da64b0f3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
