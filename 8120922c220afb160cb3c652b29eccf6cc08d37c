@@ -16,6 +16,24 @@
       "message": "Demo: https://15095-54a9d0f-weiwei-prpc-invocation-timeline-dot-luci-milo-dev.appspot.com/ui/labs/inv/build-8756859077905265505/details\n\nThe CL is very large because I was experimenting with different approaches to implement certain features (e.g. virtual windowing, scrolling) and I could only see whether the approaches work when most of the stuff are implemented.\n\nSplitting the CL into smaller ones can take a lot of effort. I can walk you through the code if you find it too large to review.\n\nGiven that the react structure is still subject to change. And this is in lab so regression here is not as critical. I will add unit tests in later CLs.\n\nMost of the components generates SVG. I don\u0027t know how to write effective unit tests against them. I plan to only test whether certain SVG component received the correct input. The output (generated SVG snippets) will be treated as a black box. Let me know if you have a better idea.",
       "revId": "8120922c220afb160cb3c652b29eccf6cc08d37c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8103dc4b_4acac09c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-14T04:34:08Z",
+      "side": 1,
+      "message": "New demo: https://15131-fd8182b-weiwei-prpc-invocation-timeline-dot-luci-milo-dev.appspot.com/ui/labs/inv/build-8756859077905265505/details\n\nExisting version for comparison:\nhttps://15131-fd8182b-weiwei-prpc-invocation-timeline-dot-luci-milo-dev.appspot.com/ui/inv/build-8756859077905265505/invocation-details",
+      "parentUuid": "10f0967b_22a16d54",
+      "revId": "8120922c220afb160cb3c652b29eccf6cc08d37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
