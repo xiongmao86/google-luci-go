@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a18b3e_ea973640",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-14T19:07:40Z",
+      "side": 1,
+      "message": "this is a new logic, we should not do it yet\nbesides, nothing is writing tags like that currently",
+      "range": {
+        "startLine": 718,
+        "startChar": 35,
+        "endLine": 718,
+        "endChar": 46
+      },
+      "revId": "a0b07efdbd8df8b10a8f0ca2ebec2dba3e052fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e84eda_f2c379b3",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-14T19:07:40Z",
+      "side": 1,
+      "message": "nit: public function comments are for how functions are supposed to be used (their interface), not details of how they work inside. This has a lot of unnecessary information (like why the caller cares that inequalities are inverted?). Parts of this doc should be comments inside the function implementation instead.\n\nI guess details are OK to mention to explain why a function has some weird unexpected limitation or accepts a particular format of arguments.",
+      "range": {
+        "startLine": 711,
+        "startChar": 3,
+        "endLine": 718,
+        "endChar": 47
+      },
+      "revId": "a0b07efdbd8df8b10a8f0ca2ebec2dba3e052fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092e3133_5d7ba8c9",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-14T19:07:40Z",
+      "side": 1,
+      "message": "I do not plan to include it there. It is too complicated a feature in general (and generally unnecessary: Cloud Datastore supports \"In\" queries natively, given correct indices. The problem is that Swarming datastore model is so \"unique\" that we can\u0027t create correct indices, datastore blows up, we can\u0027t change Swarming datastore model without changing its public API). \n\nI\u0027ll have limited implementation for tags-based queries only in Swarming code base.",
+      "range": {
+        "startLine": 725,
+        "startChar": 19,
+        "endLine": 725,
+        "endChar": 78
+      },
+      "revId": "a0b07efdbd8df8b10a8f0ca2ebec2dba3e052fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a6bb80_4fe1432c",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-14T19:07:40Z",
+      "side": 1,
+      "message": "I\u0027m surprised both of them are 0, I\u0027d expect one of them to be 0xffff (but I haven\u0027t spend too much time thinking). Also I\u0027d expect one of the inequalities to be strict (\u003c, not \u003c\u003d). Otherwise paginating through timestamps can produce duplicates in theory (though very unlikely in practice). Please double check the bounds.",
+      "range": {
+        "startLine": 749,
+        "startChar": 70,
+        "endLine": 749,
+        "endChar": 71
+      },
+      "revId": "a0b07efdbd8df8b10a8f0ca2ebec2dba3e052fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

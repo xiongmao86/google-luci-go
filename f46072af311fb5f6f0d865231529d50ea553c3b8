@@ -34,6 +34,24 @@
       "parentUuid": "1073fd96_642e35c4",
       "revId": "f46072af311fb5f6f0d865231529d50ea553c3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916d3f2e_8a30dfa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-14T19:07:40Z",
+      "side": 1,
+      "message": "I\u0027m sorry I should have been more clear.\n\n\"All that\" we are ignoring now is improving meaning of \"a similar task\" (like supporting literal \"v1|v1\" tag matches). Instead we should keep porting the existing logic as is. The existing logic is queries that allow \"|\" in them, like this one https://chromium-swarm-dev.appspot.com/rpcexplorer/services/swarming.v2.Tasks/CountTasks?request\u003d%7B%22tags%22%3A%5B%22os%3ALinux%7CWindows%22%2C%22pool%3Ainfra.tests%7Cchromium.ci%22%5D%2C%22start%22%3A%222024-02-14T10%3A31%3A05.703079Z%22%2C%22end%22%3A%222024-02-14T18%3A31%3A05.703079Z%22%2C%22state%22%3A%22QUERY_ALL%22%7D\n\n(Notice **two** appearances of \"|\").\n\nI strongly suspect this requires splitting a single query into multiple parallel queries and joining the results locally, the exact same way BotInfo queries work. Because TaskResultSummary \"tags\" index has the exact same Cloud Datastore indexing problem as \"dimensions_flat\" index in BotInfo (see comment here https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/model/filters.go#143). Running multiple parallel queries is also what Python implementation does under the hood: https://screenshot.googleplex.com/6U5SvZKiHng5hdT\n\nYou can check if your code works with real datastore by running the server locally, pointing it to chromium-swarm-dev (https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/README.md):\n```\ncd server/cmd\ngo run main.go \\\n  -cloud-project chromium-swarm-dev \\\n  -shared-hmac-secret devsecret://aaaa \\\n  -expose-integration-mocks\n```\n\nThen using RPC Explorer:  \nhttp://127.0.0.1:8800/rpcexplorer/services/swarming.v2.Tasks/CountTasks?request\u003d%7B%22tags%22%3A%5B%22os%3ALinux%7CWindows%22%2C%22pool%3Ainfra.tests%7Cchromium.ci%22%5D%2C%22start%22%3A%222024-02-14T10%3A31%3A05.703079Z%22%2C%22end%22%3A%222024-02-14T18%3A31%3A05.703079Z%22%2C%22state%22%3A%22QUERY_ALL%22%7D\n\nThis should produce the exact same results as chromium-swarm-dev.appspot.com. I expect it will fail with a cryptic datastore index errors.\n\nTo do splitting and running queries in parallel without copy-pasting code we need to refactor ListBot/CountBots implementation (e.g. rename DimensionsFilter to TagsFilter, extract query splitting code out of BotInfo, etc). I started doing that and discovered datastore.RunMulti(...) used by this code (to run queries in parallel with result merging) has critical bugs that I don\u0027t want to bring into Swarming API (I dread debugging questions from clients like \"why my task is not in the listing\"): \nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5294186\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5294526\n\nSo I\u0027ll be fixing them first. Then refactor ListBots/CountBots to be more reusable, and then this CL can reuse query splitting logic from them.\n\nIf you insist, we can land this CL first (it won\u0027t work for queries with more than one \"|\") and refactor it later as a separate CL.",
+      "parentUuid": "65ce4e84_89d04f07",
+      "revId": "f46072af311fb5f6f0d865231529d50ea553c3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
