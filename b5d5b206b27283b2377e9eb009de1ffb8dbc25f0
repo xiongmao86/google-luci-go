@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b7fd6c_6c1c3a11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-14T19:18:18Z",
+      "side": 1,
+      "message": "+1\u0027ing so it removes from my gerrit homepage",
+      "revId": "b5d5b206b27283b2377e9eb009de1ffb8dbc25f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
