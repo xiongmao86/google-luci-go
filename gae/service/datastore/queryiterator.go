@@ -19,8 +19,9 @@ import (
 	"context"
 	"sort"
 
+	"golang.org/x/sync/errgroup"
+
 	"go.chromium.org/luci/common/data/cmpbin"
-	"go.chromium.org/luci/common/errors"
 )
 
 // queryIterator is an iterator for datastore query results.
@@ -28,24 +29,36 @@ type queryIterator struct {
 	order                 []IndexColumn
 	currentQueryResult    *rawQueryResult
 	itemCh                chan *rawQueryResult
+	done                  bool
 	currentItemOrderCache string          // lazy loading (loaded when `CurrentItemOrder()` is call).
 	finalizedQuery        *FinalizedQuery // For use in determining which cursor callback is being called
 }
 
-// startQueryIterator starts to run the given query and return the iterator for query results.
-func startQueryIterator(ctx context.Context, fq *FinalizedQuery) *queryIterator {
+// startQueryIterator starts to run the given query and return the iterator for
+// query results.
+func startQueryIterator(ctx context.Context, eg *errgroup.Group, fq *FinalizedQuery) *queryIterator {
 	qi := &queryIterator{
 		order:          fq.Orders(),
 		itemCh:         make(chan *rawQueryResult),
 		finalizedQuery: fq, // Save query for later
 	}
 
-	go func() {
-		defer close(qi.itemCh)
-		err := Raw(ctx).Run(fq, func(k *Key, pm PropertyMap, cursorCB CursorCB) error {
+	eg.Go(func() (err error) {
+		defer func() { qi.itemCh <- &rawQueryResult{err: err} }()
+		return Raw(ctx).Run(fq, func(k *Key, pm PropertyMap, cursorCB CursorCB) error {
+			if k == nil { // we use `key == nil` as an indicator of the last message
+				panic("impossible per Run contract")
+			}
+			// Do not even attempt to write to `qi.itemCh` if the context is already
+			// done. Note that if multiple cases of select {...} are ready at the same
+			// time, Go chooses one randomly to proceed. We don't want that if the
+			// context is already done.
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
 			select {
 			case <-ctx.Done():
-				return Stop
+				return ctx.Err()
 			case qi.itemCh <- &rawQueryResult{
 				key:      k,
 				data:     pm,
@@ -54,18 +67,14 @@ func startQueryIterator(ctx context.Context, fq *FinalizedQuery) *queryIterator 
 				return nil
 			}
 		})
-		if err == nil || err == Stop || errors.Contains(err, context.Canceled) || errors.Contains(err, context.DeadlineExceeded) {
-			return
-		}
-		qi.itemCh <- &rawQueryResult{
-			err: err,
-		}
-	}()
+	})
 
 	return qi
 }
 
 // CurrentItem returns the current query result.
+//
+// Returns nils if the iterator has reached its end.
 func (qi *queryIterator) CurrentItem() (*Key, PropertyMap, CursorCB) {
 	if qi.currentQueryResult == nil {
 		return nil, PropertyMap{}, nil
@@ -74,6 +83,8 @@ func (qi *queryIterator) CurrentItem() (*Key, PropertyMap, CursorCB) {
 }
 
 // CurrentItemKey returns a serialized current item key.
+//
+// Returns "" if the iterator has reached its end.
 func (qi *queryIterator) CurrentItemKey() string {
 	if qi.currentQueryResult == nil || qi.currentQueryResult.key == nil {
 		return ""
@@ -86,7 +97,10 @@ func (qi *queryIterator) FinalizedQuery() *FinalizedQuery {
 	return qi.finalizedQuery
 }
 
-// CurrentItemOrder returns serialized propertied which fields are used in sorting orders.
+// CurrentItemOrder returns a serialized representation of properties used for
+// ordering the results.
+//
+// Such strings are directly comparable to one another.
 func (qi *queryIterator) CurrentItemOrder() string {
 	if qi.currentItemOrderCache != "" {
 		return qi.currentItemOrderCache
@@ -115,19 +129,24 @@ func (qi *queryIterator) CurrentItemOrder() string {
 	return qi.currentItemOrderCache
 }
 
-// Next iterate the next item and put it into currentQueryResult.
-// Note: call Next() before calling to any CurrentItemXXX functions to get the right results.
-func (qi *queryIterator) Next() error {
+// Next iterates to the next item and puts it into currentQueryResult.
+//
+// Note: call Next() before calling any CurrentItemXXX functions to get the
+// right results.
+//
+// If the iterator has finished running returns done == true and an error
+// (if the iterator finished due to an error). The error may be a context error
+// if the root context was canceled or has expired.
+func (qi *queryIterator) Next() (done bool, err error) {
 	if qi.itemCh == nil {
 		panic("item channel for queryIterator is not properly initiated")
 	}
-	var ok bool
-	qi.currentQueryResult, ok = <-qi.itemCh
-	qi.currentItemOrderCache = ""
-	if !ok {
-		return Stop
+	if !qi.done {
+		qi.currentQueryResult = <-qi.itemCh
+		qi.currentItemOrderCache = ""
+		qi.done = qi.currentQueryResult.key == nil
 	}
-	return qi.currentQueryResult.err
+	return qi.done, qi.currentQueryResult.err
 }
 
 // rawQueryResult captures the result from raw datastore query snapshot.
