@@ -56,6 +56,24 @@
       "message": "Ugh, I think cursors also have bugs (race conditions that can lead to skipping results). A cursor callback passed to Run(...) can\u0027t just be called at any later time. It must be called within the Run(...) callback. \n\nFor Cloud Datastore the cursor callback is just a pointer to the datastore result iterator object [1]. When it is called at a later time, it returns the *current* position of this iterator, not a snapshot of at the time the callback was captured. The way this code currently captures cursor callbacks as if they are complete \"snapshots\" is very fragile and assumes things.\n\nHandling cursors correctly might require refactoring this even more invasively...",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59027ea4_c56c449e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-14T04:53:37Z",
+      "side": 1,
+      "message": "Yes, cursors are broken, but looks like only when using impl/cloud i.e. \"production datastore\" https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5294186 (otherwise we\u0027d noticed sooner in unit tests).\n\nI\u0027ll try to fix this. I can\u0027t force myself to 🙈",
+      "parentUuid": "c4deb60b_8ffefa4e",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
