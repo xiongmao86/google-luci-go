@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ceba3b1_4cc31245",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-14T22:09:50Z",
+      "side": 1,
+      "message": "Yeah, I forgot to update `cursorMap` properly which broke pagination as tested by TestListBots. When I started looking how it worked before, I realized it is buggy and ever worked only for \"impl/memory\" backend.",
+      "parentUuid": "fc62523b_a886c19f",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ff1989bb_7bc0288c",
@@ -132,6 +156,24 @@
       "side": 1,
       "message": "Do you plan to apply a new patchset in the CL for the cursor fix? Or in a follow-up CL?",
       "parentUuid": "59027ea4_c56c449e",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49fc153e_f089f86b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-14T22:09:50Z",
+      "side": 1,
+      "message": "It looks to be a non-trivial fix (if done without performance affecting hacks). It will be a separate chain of CLs. I think I\u0027ll need to introduce \"polling\" iterators into go.chromium.org/luci/gae/datastore \"raw\" API, implement them for all 3 backends we are using (Cloud, GAEv1 and \"memory\") and then use them from RunMulti.\n\nI\u0027ll rebase this CL on top of new polling iterators at the end. You can ignore it for now.",
+      "parentUuid": "6d4608cb_4ec5a59e",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
