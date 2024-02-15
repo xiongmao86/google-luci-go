@@ -16,6 +16,23 @@
       "message": "Thanks for addressing this!",
       "revId": "6823b4268b5ef7d59647ebbba021853db4f8bc5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3463674b_82f265e4",
+        "filename": "led/job/edit_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-15T21:49:24Z",
+      "side": 1,
+      "message": "what is the purpose of tracking the removed properties? to display to the user? or to just track it with the build proto?",
+      "revId": "6823b4268b5ef7d59647ebbba021853db4f8bc5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
