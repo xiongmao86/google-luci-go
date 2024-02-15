@@ -17,12 +17,19 @@
 package bq
 
 import (
-	// TODO(jonahhooper) use the `slices` module for sorting when it can be used on appengine again.
-	"sort"
+	"context"
+	"math"
+	"slices"
 	"time"
 
+	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
+
+	"go.chromium.org/luci/common/data/packedintset"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	bqpb "go.chromium.org/luci/swarming/proto/api"
 	"go.chromium.org/luci/swarming/proto/api_v2"
@@ -33,7 +40,16 @@ func seconds(secs int64) *durationpb.Duration {
 	return durationpb.New(time.Duration(secs) * time.Second)
 }
 
-func taskPropertiesToBQProto(tp *model.TaskProperties) *bqpb.TaskProperties {
+func sortedDimensionKeys[K ~string, V any](dims map[K]V) []string {
+	keys := make([]string, 0, len(dims))
+	for k := range dims {
+		keys = append(keys, string(k))
+	}
+	slices.Sort(keys)
+	return keys
+}
+
+func taskProperties(tp *model.TaskProperties) *bqpb.TaskProperties {
 	inputPackages := make([]*bqpb.CIPDPackage, len(tp.CIPDInput.Packages))
 	for i, pack := range tp.CIPDInput.Packages {
 		inputPackages[i] = &bqpb.CIPDPackage{
@@ -52,15 +68,11 @@ func taskPropertiesToBQProto(tp *model.TaskProperties) *bqpb.TaskProperties {
 	}
 
 	dimensions := make([]*bqpb.StringListPair, len(tp.Dimensions))
-	dimKeys := make([]string, 0, len(tp.Dimensions))
-	for key := range tp.Dimensions {
-		dimKeys = append(dimKeys, key)
-	}
-	sort.Strings(dimKeys)
+	dimKeys := sortedDimensionKeys(tp.Dimensions)
 	for i, key := range dimKeys {
 		values := tp.Dimensions[key]
 		sorted := append(make([]string, 0, len(values)), values...)
-		sort.Strings(sorted)
+		slices.Sort(sorted)
 		dimensions[i] = &bqpb.StringListPair{
 			Key:    key,
 			Values: values,
@@ -68,11 +80,7 @@ func taskPropertiesToBQProto(tp *model.TaskProperties) *bqpb.TaskProperties {
 	}
 
 	env := make([]*bqpb.StringPair, len(tp.Env))
-	envKeys := make([]string, 0, len(tp.Env))
-	for key := range tp.Env {
-		envKeys = append(envKeys, key)
-	}
-	sort.Strings(envKeys)
+	envKeys := sortedDimensionKeys(tp.Env)
 	for i, key := range envKeys {
 		env[i] = &bqpb.StringPair{
 			Key:   key,
@@ -81,11 +89,7 @@ func taskPropertiesToBQProto(tp *model.TaskProperties) *bqpb.TaskProperties {
 	}
 
 	envPaths := make([]*bqpb.StringListPair, len(tp.EnvPrefixes))
-	envPathsKeys := make([]string, 0, len(tp.EnvPrefixes))
-	for key := range tp.EnvPrefixes {
-		envPathsKeys = append(envPathsKeys, key)
-	}
-	sort.Strings(envPathsKeys)
+	envPathsKeys := sortedDimensionKeys(tp.EnvPrefixes)
 	for i, key := range envPathsKeys {
 		values := tp.EnvPrefixes[key]
 		envPaths[i] = &bqpb.StringListPair{
@@ -131,23 +135,23 @@ func taskPropertiesToBQProto(tp *model.TaskProperties) *bqpb.TaskProperties {
 	}
 }
 
-func taskSliceToBQ(ts *model.TaskSlice) *bqpb.TaskSlice {
+func taskSlice(ts *model.TaskSlice) *bqpb.TaskSlice {
 	// TODO(jonahhooper) implement the property hash calculation
 	return &bqpb.TaskSlice{
-		Properties:      taskPropertiesToBQProto(&ts.Properties),
+		Properties:      taskProperties(&ts.Properties),
 		Expiration:      seconds(ts.ExpirationSecs),
 		WaitForCapacity: ts.WaitForCapacity,
 	}
 }
 
-func taskRequestToBQ(tr *model.TaskRequest) *bqpb.TaskRequest {
+func taskRequest(tr *model.TaskRequest) *bqpb.TaskRequest {
 	// TODO(jonahhooper) Investigate whether to export root_task_id
 	// There is a weird functionality to find root_task_id and root_run_id.
 	// It will make our BQ execution quite slow see: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5027979/7/swarming/server/model/bqconverter.go#174
 	// We should conclusively establish whether we need to do that.
 	slices := make([]*bqpb.TaskSlice, len(tr.TaskSlices))
 	for i, slice := range tr.TaskSlices {
-		slices[i] = taskSliceToBQ(&slice)
+		slices[i] = taskSlice(&slice)
 	}
 	out := bqpb.TaskRequest{
 		TaskSlices:     slices,
@@ -171,4 +175,388 @@ func taskRequestToBQ(tr *model.TaskRequest) *bqpb.TaskRequest {
 	}
 
 	return &out
+}
+
+var taskStateMapping = map[apipb.TaskState]bqpb.TaskState{
+	apipb.TaskState_PENDING:      bqpb.TaskState_PENDING,
+	apipb.TaskState_RUNNING:      bqpb.TaskState_RUNNING,
+	apipb.TaskState_COMPLETED:    bqpb.TaskState_COMPLETED,
+	apipb.TaskState_TIMED_OUT:    bqpb.TaskState_TIMED_OUT,
+	apipb.TaskState_KILLED:       bqpb.TaskState_KILLED,
+	apipb.TaskState_EXPIRED:      bqpb.TaskState_EXPIRED,
+	apipb.TaskState_CANCELED:     bqpb.TaskState_CANCELED,
+	apipb.TaskState_NO_RESOURCE:  bqpb.TaskState_NO_RESOURCE,
+	apipb.TaskState_CLIENT_ERROR: bqpb.TaskState_CLIENT_ERROR,
+}
+
+func taskResultCommon(rc *model.TaskResultCommon) *bqpb.TaskResult {
+	out := &bqpb.TaskResult{}
+	out.ServerVersions = rc.ServerVersions
+
+	if rc.Started.IsSet() {
+		out.StartTime = timestamppb.New(rc.Started.Get())
+	}
+	if rc.Completed.IsSet() {
+		out.EndTime = timestamppb.New(rc.Completed.Get())
+	}
+	if rc.Abandoned.IsSet() {
+		out.AbandonTime = timestamppb.New(rc.Abandoned.Get())
+	}
+	if rc.DurationSecs.IsSet() {
+		out.Duration = seconds(int64(math.Round(rc.DurationSecs.Get())))
+	}
+	if rc.BotIdleSince.IsSet() {
+		out.Bot = &bqpb.Bot{
+			Info: &bqpb.BotInfo{
+				IdleSinceTs: timestamppb.New(rc.BotIdleSince.Get()),
+			},
+		}
+	}
+
+	if len(rc.BotDimensions) != 0 {
+		dimKeys := sortedDimensionKeys(rc.BotDimensions)
+		// We will always avoid including the botId dimension
+		// so we can safely allocate less than 1 to the array.
+		botDims := make([]*bqpb.StringListPair, 0, len(rc.BotDimensions)-1)
+
+		if out.Bot == nil {
+			out.Bot = &bqpb.Bot{}
+		}
+		for _, k := range dimKeys {
+			v := rc.BotDimensions[k]
+			slices.Sort(v)
+			switch k {
+			case "id":
+				out.Bot.BotId = v[0]
+			case "pool":
+				out.Bot.Pools = append(out.Bot.Pools, v...)
+			default:
+				botDims = append(botDims, &bqpb.StringListPair{
+					Key:    k,
+					Values: v,
+				})
+			}
+		}
+		out.Bot.Dimensions = botDims
+	}
+	return out
+}
+
+func overheadStats(stats *model.CASOperationStats) *bqpb.CASOverhead {
+	if stats.DurationSecs == 0 && len(stats.ItemsCold) == 0 && len(stats.ItemsCold) == 0 {
+		return nil
+	}
+
+	sum := func(ns []int64) int64 {
+		t := int64(0)
+		for _, n := range ns {
+			t += n
+		}
+		return t
+	}
+
+	out := &bqpb.CASOverhead{
+		Duration: seconds(int64(stats.DurationSecs)),
+	}
+
+	if len(stats.ItemsCold) != 0 {
+		ns, _ := packedintset.Unpack(stats.ItemsCold)
+		out.Cold = &bqpb.CASEntriesStats{
+			NumItems:        int64(len(ns)),
+			TotalBytesItems: sum(ns),
+		}
+	}
+
+	if len(stats.ItemsHot) != 0 {
+		ns, _ := packedintset.Unpack(stats.ItemsHot)
+		out.Hot = &bqpb.CASEntriesStats{
+			NumItems:        int64(len(ns)),
+			TotalBytesItems: sum(ns),
+		}
+	}
+	return out
+}
+
+func performanceStats(perf *model.PerformanceStats, costUSD float32) *bqpb.TaskPerformance {
+	out := &bqpb.TaskPerformance{
+		CostUsd: costUSD,
+	}
+	if perf == nil {
+		if costUSD <= 0 {
+			return nil
+		}
+		return out
+	}
+	if perf.BotOverheadSecs <= 0 {
+		return out
+	}
+
+	d := func(x float64) *durationpb.Duration {
+		return seconds(int64(math.Round(x)))
+	}
+
+	setup := 0.
+	addSetup := func(x float64) *durationpb.Duration {
+		if x <= 0 {
+			return nil
+		}
+		if out.SetupOverhead == nil {
+			out.SetupOverhead = &bqpb.TaskSetupOverhead{}
+		}
+		setup += x
+		return d(x)
+	}
+
+	if s := addSetup(perf.CacheTrim.DurationSecs); s != nil {
+		out.SetupOverhead.CacheTrim = &bqpb.CacheTrimOverhead{
+			Duration: s,
+		}
+	}
+
+	if s := addSetup(perf.PackageInstallation.DurationSecs); s != nil {
+		out.SetupOverhead.Cipd = &bqpb.CIPDOverhead{
+			Duration: s,
+		}
+	}
+
+	if s := addSetup(perf.NamedCachesInstall.DurationSecs); s != nil {
+		out.SetupOverhead.NamedCache = &bqpb.NamedCacheOverhead{
+			Duration: s,
+		}
+	}
+
+	if s := addSetup(perf.IsolatedDownload.DurationSecs); s != nil {
+		cas := overheadStats(&perf.IsolatedUpload)
+		if cas != nil {
+			out.SetupOverhead.Cas = cas
+			// TODO(https://crbug.com/1510462) remove deprecated Setup field
+			out.Setup = &bqpb.TaskOverheadStats{
+				Hot:      cas.Hot,
+				Cold:     cas.Cold,
+				Duration: cas.Duration,
+			}
+		}
+	}
+
+	if setup > 0 {
+		out.SetupOverhead.Duration = d(setup)
+	}
+
+	teardown := 0.
+	addTeardown := func(x float64) *durationpb.Duration {
+		if x <= 0. {
+			return nil
+		}
+		if out.TeardownOverhead == nil {
+			out.TeardownOverhead = &bqpb.TaskTeardownOverhead{}
+		}
+		teardown += x
+		return d(x)
+	}
+
+	if t := addTeardown(perf.IsolatedUpload.DurationSecs); t != nil {
+		cas := overheadStats(&perf.IsolatedUpload)
+		if cas != nil {
+			out.TeardownOverhead.Cas = cas
+			// TODO(https://crbug.com/1510462) remove deprecated Teardown field
+			out.Teardown = &bqpb.TaskOverheadStats{
+				Hot:      cas.Hot,
+				Cold:     cas.Cold,
+				Duration: cas.Duration,
+			}
+		}
+	}
+
+	if t := addTeardown(perf.NamedCachesUninstall.DurationSecs); t != nil {
+		out.TeardownOverhead.NamedCache = &bqpb.NamedCacheOverhead{
+			Duration: t,
+		}
+	}
+
+	if t := addTeardown(perf.Cleanup.DurationSecs); t != nil {
+		out.TeardownOverhead.Cleanup = &bqpb.CleanupOverhead{
+			Duration: t,
+		}
+	}
+
+	if teardown > 0. {
+		out.TeardownOverhead.Duration = d(teardown)
+	}
+
+	out.TotalOverhead = d(perf.BotOverheadSecs)
+	out.OtherOverhead = d(math.Max(perf.BotOverheadSecs-setup-teardown, 0.))
+	return out
+}
+
+func taskResultSummary(res *model.TaskResultSummary, req *model.TaskRequest, perf *model.PerformanceStats) *bqpb.TaskResult {
+	out := taskResultCommon(&res.TaskResultCommon)
+	out.CreateTime = timestamppb.New(res.Created)
+	out.TaskId = model.RequestKeyToTaskID(res.TaskRequestKey(), model.AsRequest)
+
+	if res.TryNumber.IsSet() {
+		out.TryNumber = int32(res.TryNumber.Get())
+		out.RunId = model.RequestKeyToTaskID(res.TaskRequestKey(), model.AsRunResult)
+		if res.DedupedFrom != "" {
+			out.RunId = res.DedupedFrom
+		}
+	}
+	out.ExitCode = int64(res.ExitCode.Get())
+	out.DedupedFrom = res.DedupedFrom
+	out.Request = taskRequest(req)
+
+	out.State = bqpb.TaskState_TASK_STATE_INVALID
+	if res.DedupedFrom != "" {
+		out.State = bqpb.TaskState_DEDUPED
+	} else if res.InternalFailure {
+		out.State = bqpb.TaskState_RAN_INTERNAL_FAILURE
+	} else if state, ok := taskStateMapping[res.State]; ok {
+		out.State = state
+	}
+	// TODO(https://crbug.com/1510462) remove state category as part of this bug
+	category := out.State & 0xF0
+	out.StateCategory = bqpb.TaskStateCategory(category)
+
+	if res.CIPDPins.Server != "" {
+		out.CipdPins = &bqpb.CIPDPins{}
+		out.CipdPins.Server = res.CIPDPins.Server
+		clPkg := &res.CIPDPins.ClientPackage
+		if clPkg.PackageName != "" {
+			out.CipdPins.ClientPackage = &bqpb.CIPDPackage{
+				PackageName: clPkg.PackageName,
+				DestPath:    clPkg.Path,
+				Version:     clPkg.Version,
+			}
+			for _, p := range res.CIPDPins.Packages {
+				if p.PackageName == "" {
+					continue
+				}
+				out.CipdPins.Packages = append(out.CipdPins.Packages, &bqpb.CIPDPackage{
+					PackageName: p.PackageName,
+					DestPath:    p.Path,
+					Version:     p.Version,
+				})
+			}
+		}
+	}
+
+	if res.ResultDBInfo.Hostname != "" {
+		out.ResultdbInfo = &bqpb.ResultDBInfo{
+			Hostname:   res.ResultDBInfo.Hostname,
+			Invocation: res.ResultDBInfo.Invocation,
+		}
+	}
+
+	if res.CASOutputRoot.CASInstance != "" {
+		out.CasOutputRoot = &bqpb.CASReference{
+			CasInstance: res.CASOutputRoot.CASInstance,
+			Digest: &bqpb.Digest{
+				Hash:      res.CASOutputRoot.Digest.Hash,
+				SizeBytes: res.CASOutputRoot.Digest.SizeBytes,
+			},
+		}
+	}
+
+	out.Performance = performanceStats(perf, float32(res.CostUSD))
+	return out
+}
+
+func taskResults(ctx context.Context, results []*model.TaskResultSummary) ([]*bqpb.TaskResult, error) {
+	eg, ctx := errgroup.WithContext(ctx)
+	eg.SetLimit(2)
+
+	stats := make([]*model.PerformanceStats, 0, len(results))
+	statsIdx := make(map[string]int, len(results))
+	k := func(rs *model.TaskResultSummary) string {
+		return model.RequestKeyToTaskID(rs.TaskRequestKey(), model.AsRequest)
+	}
+	for _, rs := range results {
+		// TryNumber will only be set under two cases:
+		// 1. Task was deduped. Tasks will only have PerformanceStats if they
+		// were run to completion. TryNumber = 0 in this case.
+		// 2. Task was scheduled to run on a bot. TryNumber = 1 in this case.
+		// In case (1), use performance stats from the task which rs was
+		// deduped from. So we derive PerformanceStatsKey from `DedupedFrom`
+		// field.
+		// In case (2),  derive PerformanceStatsKey from request
+		// associated with rs.
+		// If TryNumber is unset, then there is no way that this bot has
+		// performance stats associated with it as it was unscheduled.
+		if !rs.TryNumber.IsSet() {
+			continue
+		}
+		reqKey := rs.TaskRequestKey()
+		var err error
+		if rs.DedupedFrom != "" {
+			reqKey, err = model.TaskIDToRequestKey(ctx, rs.DedupedFrom)
+			if err != nil {
+				return nil, errors.Annotate(err, "Could not parse deduped key %s from %s", rs.DedupedFrom, k(rs)).Err()
+			}
+		}
+		// map taskId string to index of the PerformanceStats entity
+		// we will be fetching which is associated with that task.
+		statsIdx[k(rs)] = len(stats)
+		// Use reqKey here because that will refer to dedupedKey of task
+		stats = append(stats, &model.PerformanceStats{
+			Key: model.PerformanceStatsKey(ctx, reqKey),
+		})
+	}
+	logging.Infof(ctx, "Fetching %d performance stats", len(stats))
+	eg.Go(func() error {
+		err := datastore.Get(ctx, stats)
+		if err == nil {
+			return nil
+		}
+
+		// Supplying slice stats to datastore.Get will error if any of the
+		// supplied performance stats are not found.
+		// If that happens, error will be errors.MultiError where the ith
+		// error will be the problem getting the ith element.
+		var merr errors.MultiError
+		if ok := errors.As(err, &merr); ok {
+			for i, err := range merr {
+				if err == nil {
+					continue
+				}
+				taskID := model.RequestKeyToTaskID(stats[i].TaskRequestKey(), model.AsRunResult)
+				if !errors.Is(err, datastore.ErrNoSuchEntity) {
+					return errors.Annotate(merr, "Failed fetch entity %d with key %s", i, taskID).Err()
+				}
+				logging.Warningf(ctx, "Expected performance stats to exist for task %s", taskID)
+				// setting pointer to nil we ensure that taskResultSummary
+				// function will ignore this performance stats object.
+				stats[i] = nil
+			}
+			return nil
+		}
+		return errors.Annotate(err, "Failed to fetch %d perf stats", len(stats)).Err()
+	})
+
+	requests := make([]*model.TaskRequest, 0, len(results))
+	for _, rs := range results {
+		requests = append(requests, &model.TaskRequest{
+			Key: rs.TaskRequestKey(),
+		})
+	}
+	logging.Infof(ctx, "Fetching %d requests", len(requests))
+	eg.Go(func() error {
+		err := datastore.Get(ctx, requests)
+		if err != nil {
+			return errors.Annotate(err, "Failed to fetch %d requests", len(requests)).Err()
+		}
+		return nil
+	})
+
+	if err := eg.Wait(); err != nil {
+		return nil, err
+	}
+
+	bqr := make([]*bqpb.TaskResult, 0, len(results))
+	for i, rs := range results {
+		var perf *model.PerformanceStats
+		if perfIdx, ok := statsIdx[k(rs)]; ok {
+			perf = stats[perfIdx]
+		}
+		bqr = append(bqr, taskResultSummary(rs, requests[i], perf))
+	}
+	return bqr, nil
 }
