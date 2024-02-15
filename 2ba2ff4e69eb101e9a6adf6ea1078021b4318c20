@@ -16,6 +16,41 @@
       "message": "I\u0027ve tested the change using bellow test case:\n\n* raw led task before: https://paste.googleplex.com/6387970758672384\n* raw led task after: https://paste.googleplex.com/5230373858967552\n\n* led real build before: https://paste.googleplex.com/6514233133498368\n* led real build after: https://paste.googleplex.com/6321144959860736\n\nNote that the properties removed by `led edit` are not recorded in `Build.Infra.Led.RequestedProperties`.",
       "revId": "2ba2ff4e69eb101e9a6adf6ea1078021b4318c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae86e4c_15096d5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-02-15T20:54:59Z",
+      "side": 1,
+      "message": "Is the added vpython directory supposed to be part of this?",
+      "revId": "2ba2ff4e69eb101e9a6adf6ea1078021b4318c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1f14da_60ef0915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-02-15T20:54:59Z",
+      "side": 1,
+      "message": "I didn\u0027t even think about removed properties. With the bootstrapper, removing properties wouldn\u0027t work because it would just get added back in when the bootstrapper loads the json file. Is there some way we can record that a property was removed?",
+      "parentUuid": "1f4dfcf8_48962a67",
+      "revId": "2ba2ff4e69eb101e9a6adf6ea1078021b4318c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
