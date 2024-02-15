@@ -22,6 +22,30 @@
       },
       "revId": "7c7148f32a3da368fb8aea4c1c39279907a48935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd22bc31_f13aee65",
+        "filename": "gae/impl/cloud/datastore_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-15T22:02:05Z",
+      "side": 1,
+      "message": "Yeah, it is a flake. But this test is not being run on CI, since it requires Cloud Datastore Emulator. See line 226. So no one will notice...\n\nI\u0027ll land it later anyway after fixing the issues (it can take a while). I uploaded it only to demonstrate there\u0027s a bug.",
+      "parentUuid": "e0227c41_bcbb9504",
+      "range": {
+        "startLine": 621,
+        "startChar": 5,
+        "endLine": 622,
+        "endChar": 35
+      },
+      "revId": "7c7148f32a3da368fb8aea4c1c39279907a48935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
