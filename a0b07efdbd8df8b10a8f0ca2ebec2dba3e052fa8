@@ -91,6 +91,30 @@
       },
       "revId": "a0b07efdbd8df8b10a8f0ca2ebec2dba3e052fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfcdc2b1_3cc5fa50",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-15T16:26:54Z",
+      "side": 1,
+      "message": "For the suffix, In python we are not providing suffix when calling `convert_to_request_key` https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_result.py;l\u003d1469\n\nand the default is 0 https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_request.py;l\u003d1666\n\n\nAs for the inequalities, they both use weak inequalities https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_result.py;l\u003d1481\n\nIf either of these are bugs I can fix now though 😊",
+      "parentUuid": "d0a6bb80_4fe1432c",
+      "range": {
+        "startLine": 749,
+        "startChar": 70,
+        "endLine": 749,
+        "endChar": 71
+      },
+      "revId": "a0b07efdbd8df8b10a8f0ca2ebec2dba3e052fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
