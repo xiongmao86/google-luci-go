@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d0a9dc_8f71f5f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-02-15T00:05:48Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "193012ada1af4e6ab7c247e10b921bc256f2d871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b962e8_82a71c37",
+        "filename": "auth_service/impl/model/readers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-02-15T00:05:48Z",
+      "side": 1,
+      "message": "```suggestion\n\t// They all belong to the `auth-trusted-services` group.\n```",
+      "revId": "193012ada1af4e6ab7c247e10b921bc256f2d871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f55934_454a07ff",
+        "filename": "auth_service/impl/model/readers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-02-15T00:05:48Z",
+      "side": 1,
+      "message": "```suggestion\n\t// `auth-trusted-services` since we can\u0027t enumerate them\n```",
+      "revId": "193012ada1af4e6ab7c247e10b921bc256f2d871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f2197e_dfda06c5",
+        "filename": "auth_service/impl/model/readers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-02-15T00:05:48Z",
+      "side": 1,
+      "message": "Just curious, where does this limit come from?",
+      "revId": "193012ada1af4e6ab7c247e10b921bc256f2d871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
