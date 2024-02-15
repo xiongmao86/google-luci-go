@@ -809,6 +809,9 @@ message BuildInfra {
   message Led {
     // The original bucket this led build is shadowing.
     string shadowed_bucket = 1;
+
+    // Properties that were specified by `led edit -p` or `led edit -pa`.
+    google.protobuf.Struct requested_properties = 2;
   }
 
   // BBAgent-specific information.
