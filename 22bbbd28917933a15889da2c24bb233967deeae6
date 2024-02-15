@@ -16,6 +16,24 @@
       "message": "I added another field RemovedPropertyKeys per https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5299450/comments/1f4dfcf8_48962a67.\n\nPlease take another look, thanks!",
       "revId": "22bbbd28917933a15889da2c24bb233967deeae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb601752_10d26853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-15T21:57:33Z",
+      "side": 1,
+      "message": "LGTM.",
+      "parentUuid": "0fea3478_45a9ded5",
+      "revId": "22bbbd28917933a15889da2c24bb233967deeae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
