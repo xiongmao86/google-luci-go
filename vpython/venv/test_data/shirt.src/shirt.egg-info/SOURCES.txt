@@ -1,0 +1,8 @@
+setup.cfg
+setup.py
+shirt/__init__.py
+shirt/pants.py
+shirt.egg-info/PKG-INFO
+shirt.egg-info/SOURCES.txt
+shirt.egg-info/dependency_links.txt
+shirt.egg-info/top_level.txt

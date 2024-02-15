@@ -1,0 +1,8 @@
+setup.cfg
+setup.py
+pants/__init__.py
+pants/pants.py
+pants.egg-info/PKG-INFO
+pants.egg-info/SOURCES.txt
+pants.egg-info/dependency_links.txt
+pants.egg-info/top_level.txt

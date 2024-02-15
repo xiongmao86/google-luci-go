@@ -50,11 +50,13 @@ func TestWriteProperties(t *testing.T) {
 		jd.GetBuildbucket().WriteProperties(map[string]any{
 			"hello": "world",
 		})
-		So(jd.GetBuildbucket().GetBbagentArgs().GetBuild().GetInput().GetProperties(), ShouldResembleProto, &structpb.Struct{
+		expectedProperties := &structpb.Struct{
 			Fields: map[string]*structpb.Value{
 				"hello": {Kind: &structpb.Value_StringValue{StringValue: "world"}},
 			},
-		})
+		}
+		So(jd.GetBuildbucket().GetBbagentArgs().GetBuild().GetInput().GetProperties(), ShouldResembleProto, expectedProperties)
+		So(jd.GetBuildbucket().GetBbagentArgs().GetBuild().GetInfra().GetLed().GetRequestedProperties(), ShouldResembleProto, expectedProperties)
 	})
 }
 
