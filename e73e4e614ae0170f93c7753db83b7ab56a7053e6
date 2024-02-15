@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2e7f2d_62770035",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-15T22:27:02Z",
+      "side": 1,
+      "message": "Ack. Let\u0027s address this in a follow up CL.",
+      "parentUuid": "58b1506f_90565fc0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "e73e4e614ae0170f93c7753db83b7ab56a7053e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93cc7776_dbcc642c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-14T23:20:59Z",
       "side": 1,
       "message": "I think this should be \"Finalized time\"",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 24
+      },
+      "revId": "e73e4e614ae0170f93c7753db83b7ab56a7053e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fdbae0_c34fe4f2",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/included_invocations_timeline/included_invocations_timeline.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-15T22:27:02Z",
+      "side": 1,
+      "message": "This is also used in other places. Let\u0027s address this in a follow up CL.",
+      "parentUuid": "93cc7776_dbcc642c",
       "range": {
         "startLine": 75,
         "startChar": 16,
