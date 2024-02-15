@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2114e48_a7e6ac7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-02-15T21:58:38Z",
+      "side": 1,
+      "message": "I just had a thought about how this could be done in a way that doesn\u0027t require updating the proto and including this information for builders that don\u0027t need it.\n\nled already recognizes the `led_builder_is_bootstrapped` property in the edit-recipe-bundle command, which changes it\u0027s behavior to set the `led_cas_recipe_bundle` property with the CAS digest instead of updating the build\u0027s executable. Then a bootstrapper program can read the `led_cas_recipe_bundle` property to modify it\u0027s behavior. Something similar could be done here where if led edit sees that the `led_builder_is_bootstrapped` property is set, it could instead set something like `led_edited_properties` and/ `led_removed_properties` properties.\n\nIt\u0027s fine if you want to stick with this though.",
+      "revId": "6823b4268b5ef7d59647ebbba021853db4f8bc5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3463674b_82f265e4",
         "filename": "led/job/edit_buildbucket.go",
         "patchSetId": 2
