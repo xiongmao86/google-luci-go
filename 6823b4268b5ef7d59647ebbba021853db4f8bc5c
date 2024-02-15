@@ -33,6 +33,24 @@
       "message": "what is the purpose of tracking the removed properties? to display to the user? or to just track it with the build proto?",
       "revId": "6823b4268b5ef7d59647ebbba021853db4f8bc5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4cb5f1f_55eb6590",
+        "filename": "led/job/edit_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-02-15T21:51:59Z",
+      "side": 1,
+      "message": "For builders using the chromium bootstrapper, attempting to remove it with led wouldn\u0027t work because the majority of the properties aren\u0027t set on the build\u0027s input, the bootstrapper loads them from a file and modifies the build proto that the recipe receives. Recording that an led call was made to remove the property will allow the bootstrapper to actually remove the property.",
+      "parentUuid": "3463674b_82f265e4",
+      "revId": "6823b4268b5ef7d59647ebbba021853db4f8bc5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
