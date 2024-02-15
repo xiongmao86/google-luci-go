@@ -22,6 +22,30 @@
       },
       "revId": "a2ec883b130f6d19438892480caecfbb60021ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fcca84e_0afd584d",
+        "filename": "cv/internal/tryjob/execute/reuse_internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-15T00:11:45Z",
+      "side": 1,
+      "message": "oh shoot. how could I miss this!!! here, it should be ranging over `defs` instead of `definitions` where it is guaranteed len(defs) \u003d\u003d len(tryjobs) because they are all derived from the `candidates`.",
+      "parentUuid": "3b0c08d2_7e40dcc8",
+      "range": {
+        "startLine": 54,
+        "startChar": 13,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "a2ec883b130f6d19438892480caecfbb60021ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
