@@ -391,10 +391,12 @@ func (bbe *buildbucketEditor) Properties(props map[string]string, auto bool) {
 	}
 	bbe.tweak(func() error {
 		toWrite := map[string]any{}
+		removed := make([]string, 0, len(props))
 
 		for k, v := range props {
 			if v == "" {
 				toWrite[k] = nil
+				removed = append(removed, k)
 			} else {
 				var obj any
 				if err := json.Unmarshal([]byte(v), &obj); err != nil {
@@ -406,8 +408,7 @@ func (bbe *buildbucketEditor) Properties(props map[string]string, auto bool) {
 				toWrite[k] = obj
 			}
 		}
-
-		bbe.bb.WriteProperties(toWrite)
+		bbe.bb.WriteProperties(toWrite, removed)
 		return nil
 	})
 }

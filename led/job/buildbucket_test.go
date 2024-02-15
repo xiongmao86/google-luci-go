@@ -49,12 +49,15 @@ func TestWriteProperties(t *testing.T) {
 
 		jd.GetBuildbucket().WriteProperties(map[string]any{
 			"hello": "world",
-		})
-		So(jd.GetBuildbucket().GetBbagentArgs().GetBuild().GetInput().GetProperties(), ShouldResembleProto, &structpb.Struct{
+		}, []string{"removed"})
+		expectedProperties := &structpb.Struct{
 			Fields: map[string]*structpb.Value{
 				"hello": {Kind: &structpb.Value_StringValue{StringValue: "world"}},
 			},
-		})
+		}
+		So(jd.GetBuildbucket().GetBbagentArgs().GetBuild().GetInput().GetProperties(), ShouldResembleProto, expectedProperties)
+		So(jd.GetBuildbucket().GetBbagentArgs().GetBuild().GetInfra().GetLed().GetRequestedProperties(), ShouldResembleProto, expectedProperties)
+		So(jd.GetBuildbucket().GetBbagentArgs().GetBuild().GetInfra().GetLed().GetRemovedPropertyKeys(), ShouldResemble, []string{"removed"})
 	})
 }
 
@@ -139,7 +142,7 @@ func TestUpdateLedProperties(t *testing.T) {
 				"$recipe_engine/led": &ledProperties{
 					ShadowedBucket: "bucket",
 				},
-			})
+			}, nil)
 
 			err := bb.UpdateLedProperties()
 			So(err, ShouldBeNil)

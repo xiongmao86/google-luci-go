@@ -27,12 +27,21 @@ import (
 	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
-// WriteProperties writes an input property on this Buildbucket message.
-func (b *Buildbucket) WriteProperties(inputs map[string]any) {
+// WriteProperties writes an input property and led's requested properties on
+// this Buildbucket message.
+func (b *Buildbucket) WriteProperties(inputs map[string]any, removed []string) {
 	b.EnsureBasics()
 
 	if err := exe.WriteProperties(b.BbagentArgs.Build.Input.Properties, inputs); err != nil {
 		panic(errors.Annotate(err, "impossible").Err())
+	}
+
+	if err := exe.WriteProperties(b.BbagentArgs.Build.Infra.Led.RequestedProperties, inputs); err != nil {
+		panic(errors.Annotate(err, "impossible").Err())
+	}
+
+	if len(removed) > 0 {
+		b.BbagentArgs.Build.Infra.Led.RemovedPropertyKeys = removed
 	}
 }
 
@@ -43,6 +52,8 @@ func (b *Buildbucket) WriteProperties(inputs map[string]any) {
 //	b.BbagentArgs.Build.Exe
 //	b.BbagentArgs.Build.Infra
 //	b.BbagentArgs.Build.Infra.Buildbucket
+//	b.BbagentArgs.Build.Infra.Led
+//	b.BbagentArgs.Build.Infra.Led.RequestedProperties
 //	b.BbagentArgs.Build.Infra.Logdog
 //	b.BbagentArgs.Build.Input
 //	b.BbagentArgs.Build.Input.Properties
@@ -57,7 +68,10 @@ func (b *Buildbucket) EnsureBasics() {
 		},
 		Infra: &bbpb.BuildInfra{
 			Buildbucket: &bbpb.BuildInfra_Buildbucket{},
-			Logdog:      &bbpb.BuildInfra_LogDog{},
+			Led: &bbpb.BuildInfra_Led{
+				RequestedProperties: &structpb.Struct{},
+			},
+			Logdog: &bbpb.BuildInfra_LogDog{},
 		},
 	}}})
 
@@ -171,9 +185,9 @@ func (b *Buildbucket) UpdateLedProperties() error {
 
 	b.WriteProperties(map[string]any{
 		"$recipe_engine/led": nil,
-	})
+	}, nil)
 	b.WriteProperties(map[string]any{
 		"$recipe_engine/led": props,
-	})
+	}, nil)
 	return nil
 }
