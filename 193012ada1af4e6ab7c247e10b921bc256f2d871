@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b355c87f_fb843647",
+        "filename": "auth_service/impl/model/readers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-15T00:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59b962e8_82a71c37",
+      "revId": "193012ada1af4e6ab7c247e10b921bc256f2d871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9f55934_454a07ff",
@@ -54,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ad04280a_18624433",
+        "filename": "auth_service/impl/model/readers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-15T00:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f55934_454a07ff",
+      "revId": "193012ada1af4e6ab7c247e10b921bc256f2d871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "16f2197e_dfda06c5",
         "filename": "auth_service/impl/model/readers.go",
         "patchSetId": 4
@@ -65,6 +101,24 @@
       "writtenOn": "2024-02-15T00:05:48Z",
       "side": 1,
       "message": "Just curious, where does this limit come from?",
+      "revId": "193012ada1af4e6ab7c247e10b921bc256f2d871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ca41b2_73b77117",
+        "filename": "auth_service/impl/model/readers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-15T00:53:02Z",
+      "side": 1,
+      "message": "I had just copied it from the Python version, but there was no justification for it. I had a look at the docs for `Datastore` and have now set a limit based on that (couldn\u0027t find anything in the GCS docs on limits for ACL entity IDs).",
+      "parentUuid": "16f2197e_dfda06c5",
       "revId": "193012ada1af4e6ab7c247e10b921bc256f2d871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
