@@ -51,6 +51,42 @@
       "parentUuid": "1f4dfcf8_48962a67",
       "revId": "2ba2ff4e69eb101e9a6adf6ea1078021b4318c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e086636_f15a5640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-15T21:43:16Z",
+      "side": 1,
+      "message": "Added another field `RemovedPropertyKeys` for that.",
+      "parentUuid": "6b1f14da_60ef0915",
+      "revId": "2ba2ff4e69eb101e9a6adf6ea1078021b4318c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3e335c_df612963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-15T21:43:16Z",
+      "side": 1,
+      "message": "They shouldn\u0027t. Let me clean them up",
+      "parentUuid": "9ae86e4c_15096d5e",
+      "revId": "2ba2ff4e69eb101e9a6adf6ea1078021b4318c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
