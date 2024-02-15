@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0c08d2_7e40dcc8",
+        "filename": "cv/internal/tryjob/execute/reuse_internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-15T00:09:21Z",
+      "side": 1,
+      "message": "This is where the panic occurred due to i \u003e len(tjs)\n\n#1. len(tjs) \u003d\u003d len(tryjobIDs), assured by addCurrentRunToReuse().\n#2. len(tryjobIDs) \u003d\u003d len(candidates), assured by the loop between L44-L46.\n#3. i is range(0, len(definitions))\n\nSo, to have this panic happen, len(definition) \u003e len(candidates).\nIf I look at queryForCandidates(), it doesn\u0027t guarantee that len(candidates) \u003d\u003d len(definition).\n- L68, L69, L70, L77, and also more than one defs can be dedup to the same candidates at L81.\n\nIf this sounds correct, then a different patch should be applied?",
+      "range": {
+        "startLine": 54,
+        "startChar": 13,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "a2ec883b130f6d19438892480caecfbb60021ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
