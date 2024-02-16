@@ -194,6 +194,24 @@
       "parentUuid": "49fc153e_f089f86b",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a89b3c2_d353a57a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-16T05:06:38Z",
+      "side": 1,
+      "message": "Hm, I guess one solution is to put keys of \"current\" entities right into the serialized cursor. That way when restoring from a cursor, we\u0027ll fetch all \"current\" entities to repopulate the heap, and use subquery cursors as usual to resume fetching subsequent entities.\n\nIt will double the cursor size and may have security implications though. This will likely require changing multi-cursors API to use encryption and authentication.\n\nAnother heavy alternative is to ditch https://pkg.go.dev/cloud.google.com/go/datastore and use raw gRPC API (at least for querying). Then we can carefully manage cursors the way we need, not afraid of cloud people changing implementation deatils.",
+      "parentUuid": "2042ed2f_c82768bc",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
