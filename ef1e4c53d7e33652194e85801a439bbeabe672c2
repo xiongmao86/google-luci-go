@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4f442f_bae21baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-16T22:03:18Z",
+      "side": 1,
+      "message": "PTAL\n\nI\u0027m temporary giving up on fixing RunMulti to unblock other Swarming work (even if it is on top of buggy foundation).",
+      "revId": "ef1e4c53d7e33652194e85801a439bbeabe672c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
