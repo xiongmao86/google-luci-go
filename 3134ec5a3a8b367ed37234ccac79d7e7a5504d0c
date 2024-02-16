@@ -266,6 +266,24 @@
       "parentUuid": "11182b35_1caa090d",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194de066_bdb2e6b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-16T19:37:36Z",
+      "side": 1,
+      "message": "The current RunMulti code significantly relies on an buggy behavior and it obscures this problem. Everything seems to work in unit tests, but not in production implementations. The cursor updating race I mentioned only a part of the problem.\n\nAs a quick reminder, this is how cursorCB was designed to be used for paginations:\n\n```\ncursor \u003d \"\"\ndatastore.Run(q, func(entity ..., cursorCB CursorCB) ... {\n  entities \u003d append(entities, entity)\n  if len(entities) \u003e\u003d pageSize {\n    cursor, ... \u003d cursorCB()\n    return datastore.Stop\n  }\n  return nil\n})\nnextPage \u003d cursor\n```\n\nAnd to resume:\n\n```\nq \u003d datastore.NewQuery(...).Start(nextPage)\ndatastore.Run(q, ...)\n```\n\nLet\u0027s call the callback passed to datastore.Run the \"query callback\".\n\nWhen visiting entity X (i.e. when the query callback is invoked with entity\u003dX), the cursor callback, when called **from inside** the query callback, produces a \"pointer\" to entity X+1 (so that when resuming the query, the next fetched entity is X+1, and not already seen X).\n\nCalling the cursor callback from any other code path is \"undefined behavior\" (there\u0027s no documentation anywhere how it is supposed to work). \n\nRunMulti currently makes incorrect assumptions about how this works. It sends pairs `(entity, cursorCB)` through a channel and puts them into a heap. When popping item `(X, cursorCB_X)` from this heap in some \"random\" goroutine, it calls `cursorCB_X` and expects it to return cursor pointing to `X+1`. And, unfortunately, our in-memory datastore fake indeed returns cursor for `X+1`. (It was an accident, it was not an implementation choice).\n\nIn other words, the current implementation assumes \"cursorCB\", that travels through the channel together with entity \"X\", essentially carries a copy of cursor pointing to \"X+1\".\n\nSo only well-defined place where a cursor callback can be called is from inside the query callback. To replicate the property the current RunMulti implementation relies on, without hitting undefined behaviors, we\u0027d need to do this:\n\n```\ndatastore.Run(q, func(entityX ..., cursorCB ...) ... {\n  cursorXNext, ... \u003d cursorCB()  // now this is 100% cursor for \"X+1\"\n  channel \u003c- {entityX, cursorXNext}\n})\n```\n\nIn order words, we\u0027d need to make thousands of Cursor calls.\n\n-----------------\n\n\nI noticed all that after implementing polling iterators. They work like this:\n\n```\nfor {\n\tkey, pmap, err :\u003d it.Next()\n\tswitch {\n\tcase err \u003d\u003d ds.Stop:\n\t\treturn nil\n\tcase err !\u003d nil:\n\t\treturn err\n\t}\n\n        handleEntity(key, pmap)\n        if reachedEndOfThePage {\n          nextCursor, _ \u003d it.Cursor()\n          break\n        }\n}\n```\n\n(This is the same API Cloud Datastore library exposes https://pkg.go.dev/cloud.google.com/go/datastore#Iterator)\n\nThey make the problem more manifest, since there\u0027s no callback hell to worry about. What the current RunMulti does, essentially, is sending `it` itself through the channel and then calling `it.Cursor()` as some later time (when the iterator has moved already, this is also racy, causing flaky test failures). Here\u0027s how cursor callback is implement in the current impl/cloud implementation (https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/gae/impl/cloud/datastore.go#102): \n\n```\n\tcursorFn :\u003d func() (ds.Cursor, error) {\n\t\treturn it.Cursor()\n\t}\n```\n\ni.e. it is just a pointer to the iterator object, not a snapshot of the current iteration state.",
+      "parentUuid": "bbd9fda7_bb2cfde7",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
