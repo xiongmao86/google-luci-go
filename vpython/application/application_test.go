@@ -76,6 +76,13 @@ func TestParseArguments(t *testing.T) {
 			So(err, ShouldBeNil)
 		})
 
+		Convey("Test no vpython root", func() {
+			// After parse args, we should always have a valid vpython root set.
+			err := app.ParseArgs(ctx)
+			So(err, ShouldBeNil)
+			So(app.VpythonRoot, ShouldNotBeEmpty)
+		})
+
 		Convey("Test cipd cache dir", func() {
 			err := parseArgs("-vpython-root", "root", "vpython-test")
 			So(err, ShouldBeNil)
