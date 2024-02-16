@@ -284,6 +284,24 @@
       "parentUuid": "bbd9fda7_bb2cfde7",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79469d07_5b20e05e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-16T20:40:51Z",
+      "side": 1,
+      "message": "Why do we need to make Cursor calls every time getting the next item?\n\nI think we could wait until returning a page, and just iterate through the cursorMap to make Cursor calls by then?\n\nOr without advancing the cursors there, we could also change our RunMulti to first make Corsor calls when starting the next page?\n\n(I\u0027m not familiar with our datastore code base, so I just throw ideas out...)",
+      "parentUuid": "194de066_bdb2e6b2",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
