@@ -230,6 +230,24 @@
       "parentUuid": "3a89b3c2_d353a57a",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11182b35_1caa090d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-16T17:49:29Z",
+      "side": 1,
+      "message": "We already use cloud.google.com/go/datastore as part of \"impl/cloud\". \n\nThe problem is that \"In\" support in Cloud Datastore is different from how \"In\" worked in Python ndb. This is important for Swarming. Using \"In\" in Cloud Datastore for Swarming requires composite indexes that are **impossible** to create. We\u0027d have to change how Swarming listing API works to be able to create indexes Cloud Datastore requires (basically instead of allowing filtering by any k:v tag, we\u0027d have to limit filtering only to a predefined set of keys).\n\nSwitching to using cloud.google.com/go/datastore directly won\u0027t change that.\n\nPython \"works\" because it emulates \"In\" in the library code (by launching multiple queries and merging results locally). This is what RunMulti is trying to do too, but with bugs.",
+      "parentUuid": "20b6212a_a5b44acd",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
