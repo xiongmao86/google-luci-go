@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47bbae54_541fd3e1",
+        "filename": "milo/internal/buildsource/buildbucket/build_sync.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-16T04:14:42Z",
+      "side": 1,
+      "message": "Is it safe to call this method twice for the same build?",
+      "revId": "66670d7255ab9d5c582f1a46492416d5c65fd863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
