@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd5965d8_a4335567",
+        "filename": "auth_service/impl/model/replication.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-16T04:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e09ca1c1_e740c22d",
+      "revId": "70cd7dce9ac36dda705d5dce3e119cdcbacc5885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8ed08c4_4c283080",
         "filename": "auth_service/impl/util/gs/client.go",
         "patchSetId": 4
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6edca69e_9ee54c31",
+        "filename": "auth_service/impl/util/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-16T04:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f024cf4_44a9adc4",
+      "revId": "70cd7dce9ac36dda705d5dce3e119cdcbacc5885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0670e8f_c56798aa",
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af8c055_68d1b424",
+        "filename": "auth_service/impl/util/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-16T04:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0670e8f_c56798aa",
+      "revId": "70cd7dce9ac36dda705d5dce3e119cdcbacc5885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b74dce_9926467f",
@@ -99,6 +153,24 @@
       "writtenOn": "2024-02-16T01:18:31Z",
       "side": 1,
       "message": "```suggestion\n\t\t\t// Was not configured in settings.cfg; skip upload.\n```",
+      "revId": "70cd7dce9ac36dda705d5dce3e119cdcbacc5885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f22c95_a915005e",
+        "filename": "auth_service/impl/util/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-16T04:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b74dce_9926467f",
       "revId": "70cd7dce9ac36dda705d5dce3e119cdcbacc5885",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75962bc4_7abdb90a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-16T04:44:29Z",
+      "side": 1,
+      "message": "I manually uploaded a revision with these changes in dev, and had to tweak getting the service account (got a `not implemented` error otherwise; I faced this before with LUCI BIsection and did a similar fix in [1]).\n\n[1] https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4583911",
+      "revId": "04e1639068e5fe1c310b22f084ebb31c199498a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
