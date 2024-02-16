@@ -16,6 +16,24 @@
       "message": "Is it safe to call this method twice for the same build?",
       "revId": "66670d7255ab9d5c582f1a46492416d5c65fd863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d665ac6c_37d0fa05",
+        "filename": "milo/internal/buildsource/buildbucket/build_sync.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-16T04:39:51Z",
+      "side": 1,
+      "message": "yes. It will check the version number (derived from the update time) of the build and ignore if the version is not greater than the existing one.",
+      "parentUuid": "47bbae54_541fd3e1",
+      "revId": "66670d7255ab9d5c582f1a46492416d5c65fd863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
