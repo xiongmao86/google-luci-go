@@ -248,6 +248,24 @@
       "parentUuid": "20b6212a_a5b44acd",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd9fda7_bb2cfde7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-16T18:49:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the cursor pointing to next issue...\n\nFrom https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5294526/5/gae/service/datastore/interface.go#993, cursorCB is part of returned value of qi.CurrentItem(), so it should point to \"Current\"?",
+      "parentUuid": "11182b35_1caa090d",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
