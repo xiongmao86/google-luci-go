@@ -212,6 +212,24 @@
       "parentUuid": "2042ed2f_c82768bc",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b6212a_a5b44acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-16T16:26:24Z",
+      "side": 1,
+      "message": "Any thoughts about moving to cloud datastore lib for queries? \n\nI see skia using it and using the emulator for testing.\n\nrandom Skia RPC Test (https://github.com/rmistry/skia-buildbot/blob/bad9355a5a4326bee1ff6e50186b791dd2815fd3/am/go/incident/incident_test.go#L18)\n\nstarting emulator (https://github.com/google/skia-buildbot/blob/961888f0d7b855f12de5b7519e0b3f27ee4b5c1a/go/emulators/gcp_emulator/gcp_emulator.go#L63)\n\nThe emulator currently does not support IN queries or Count, https://screenshot.googleplex.com/5aFwr6yRyKiFow9\n\nHowever, it looks like there is a new release of the emulator coming next week that adds this support.\n\nb/issues/280653126/dependencies",
+      "parentUuid": "3a89b3c2_d353a57a",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
