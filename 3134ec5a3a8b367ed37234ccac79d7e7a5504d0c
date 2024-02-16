@@ -176,6 +176,24 @@
       "parentUuid": "6d4608cb_4ec5a59e",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2042ed2f_c82768bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-16T04:34:18Z",
+      "side": 1,
+      "message": "After implementing pulling iterators I realized there\u0027s another issue here that they won\u0027t be able to solve: what we really need is a \"peeking\" iterator. An iterator that can return the next value, but don\u0027t advance the cursor yet. \n\nThis is because when we put current results of all subqueries into a heap for sorting, we do not really consume them yet. We consume item only after we pop the top of the heap. It means to resume iteration from a cursor, we need to **refetch** last \"peeked\" values. But all existing cursor implementations return the cursor pointing to the **next** value, not the current one. So when resuming from a \"multi-cursor\", we skip a whole bunch of values that haven\u0027t really been consume yet (because they were sitting in the heap waiting to be popped).\n\nOne \"obvious\" solution is to get the cursor every time before advancing to the next value. Strictly speaking this is abuse of the API (it is not how it was designed to be used). For example, in GAEv1 implementation getting a cursor is actually an RPC to the backend (not sure why). It means when listing stuff (and especially counting) we\u0027ll be making thousands of RPCs which is unacceptable.\n\nIn Cloud Datastore library getting the cursor is mostly cheap (it does RPC only in some special rare circumstances). But it still records a tracing span, so we end up with traces with thousands of \"Cursor()\" calls in them. This is a sign that Cursor() is not supposed to be called in a loop. I\u0027m afraid it we rely on the current implementation, and it then changes for some reason, we\u0027ll be in trouble.\n\nI\u0027m not sure what to do.",
+      "parentUuid": "49fc153e_f089f86b",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
