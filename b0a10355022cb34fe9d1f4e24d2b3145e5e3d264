@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee254a88_31714da7",
+        "filename": "vpython/application/application_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-18T23:36:05Z",
+      "side": 1,
+      "message": "Would it be worth adding a specific test for no user cache directory?",
+      "revId": "b0a10355022cb34fe9d1f4e24d2b3145e5e3d264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
