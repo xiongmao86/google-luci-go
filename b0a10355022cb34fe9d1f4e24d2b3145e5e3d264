@@ -16,6 +16,24 @@
       "message": "Would it be worth adding a specific test for no user cache directory?",
       "revId": "b0a10355022cb34fe9d1f4e24d2b3145e5e3d264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3eff78e_ec0e20d0",
+        "filename": "vpython/application/application_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-19T00:14:38Z",
+      "side": 1,
+      "message": "I can\u0027t find a clean way to test the behaviour other than unset all envs. Though I think ensure vpython isn\u0027t unexpectedly requiring any environment variable to functioning is a  proper test goal. Updated.",
+      "parentUuid": "ee254a88_31714da7",
+      "revId": "b0a10355022cb34fe9d1f4e24d2b3145e5e3d264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
