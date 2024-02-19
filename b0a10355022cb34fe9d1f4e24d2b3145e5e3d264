@@ -34,6 +34,24 @@
       "parentUuid": "ee254a88_31714da7",
       "revId": "b0a10355022cb34fe9d1f4e24d2b3145e5e3d264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f055f6ed_aa0b70ce",
+        "filename": "vpython/application/application_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-19T01:23:36Z",
+      "side": 1,
+      "message": "This seems fine, but is it not also possible to mock os.UserCacheDir()?",
+      "parentUuid": "e3eff78e_ec0e20d0",
+      "revId": "b0a10355022cb34fe9d1f4e24d2b3145e5e3d264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
