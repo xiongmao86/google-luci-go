@@ -169,9 +169,10 @@ func (a *Application) ParseEnvs(ctx context.Context) (err error) {
 	} else {
 		cdir, err := os.UserCacheDir()
 		if err != nil {
-			return errors.Annotate(err, "failed to get user home directory").Err()
+			logging.Infof(ctx, "failed to get user cache dir: %s", err)
+		} else {
+			a.VpythonRoot = filepath.Join(cdir, ".vpython-root")
 		}
-		a.VpythonRoot = filepath.Join(cdir, ".vpython-root")
 	}
 
 	// Get default spec path
@@ -227,6 +228,15 @@ func (a *Application) ParseArgs(ctx context.Context) (err error) {
 		return errors.Annotate(err, "failed to parse flags").Err()
 	}
 
+	if a.VpythonRoot == "" {
+		// Using temporary directory is only for a last resort and shouldn't be
+		// considered as part of the normal workflow.
+		// We won't be able to cleanup this temporary directory after execve.
+		logging.Warningf(ctx, "fallback to temporary directory for vpython root")
+		if a.VpythonRoot, err = os.MkdirTemp("", "vpython"); err != nil {
+			return errors.Annotate(err, "failed to create temporary vpython root").Err()
+		}
+	}
 	if a.VpythonRoot, err = filepath.Abs(a.VpythonRoot); err != nil {
 		return errors.Annotate(err, "failed to get absolute vpython root path").Err()
 	}
@@ -316,16 +326,7 @@ func (a *Application) LoadSpec(ctx context.Context) error {
 // BuildVENV builds the derivation for the venv and updates applications'
 // PythonExecutable to the python binary in the venv.
 func (a *Application) BuildVENV(ctx context.Context, ap *actions.ActionProcessor, venv generators.Generator) error {
-	root := a.VpythonRoot
-	if root == "" {
-		tmp, err := os.MkdirTemp("", "vpython")
-		if err != nil {
-			return errors.Annotate(err, "failed to create temporary vpython root").Err()
-		}
-		root = tmp
-	}
-
-	pm, err := workflow.NewLocalPackageManager(filepath.Join(root, "store"))
+	pm, err := workflow.NewLocalPackageManager(filepath.Join(a.VpythonRoot, "store"))
 	if err != nil {
 		return errors.Annotate(err, "failed to load storage").Err()
 	}
