@@ -52,6 +52,24 @@
       "parentUuid": "e3eff78e_ec0e20d0",
       "revId": "b0a10355022cb34fe9d1f4e24d2b3145e5e3d264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba39fe0_682444f0",
+        "filename": "vpython/application/application_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-19T01:39:17Z",
+      "side": 1,
+      "message": "hmm....we can do that by adding an UserCacheDir to app. I added a test for it (also seems like Clearenv won\u0027t actually remove all envs on windows).",
+      "parentUuid": "f055f6ed_aa0b70ce",
+      "revId": "b0a10355022cb34fe9d1f4e24d2b3145e5e3d264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
