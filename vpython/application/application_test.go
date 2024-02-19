@@ -19,6 +19,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -74,6 +75,32 @@ func TestParseArguments(t *testing.T) {
 			// Stop parsing arguments when seen --
 			err = parseArgs("--", "-vpython-test")
 			So(err, ShouldBeNil)
+		})
+
+		// Test vpython isn't requiring any environment variable to functioning.
+		Convey("Test no env", func() {
+			envsBackup := os.Environ()
+			os.Clearenv()
+			defer func() {
+				for _, e := range envsBackup {
+					ss := strings.SplitN(e, "=", 2)
+					os.Setenv(ss[0], ss[1])
+				}
+				// Verify we recovered all envs
+				So(os.Environ(), ShouldResemble, envsBackup)
+			}()
+
+			err := app.ParseEnvs(ctx)
+			So(err, ShouldBeNil)
+			err = app.ParseArgs(ctx)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("Test no vpython root", func() {
+			// After parse args, we should always have a valid vpython root set.
+			err := app.ParseArgs(ctx)
+			So(err, ShouldBeNil)
+			So(app.VpythonRoot, ShouldNotBeEmpty)
 		})
 
 		Convey("Test cipd cache dir", func() {
