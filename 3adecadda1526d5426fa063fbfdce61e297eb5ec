@@ -16,6 +16,24 @@
       "message": "With the multi error, do we lose context over which of these files we may have failed to handle and is this valuable to have?",
       "revId": "3adecadda1526d5426fa063fbfdce61e297eb5ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270b0817_fd27df5a",
+        "filename": "auth_service/impl/util/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-19T00:23:12Z",
+      "side": 1,
+      "message": "Good point. Looks like `MultiError.Error()` returns only the first error message, then `(and n-1 other errors)`.\n\nI\u0027ve added logging here so we will be able to see which file failed.",
+      "parentUuid": "0fc315f9_1df72d5b",
+      "revId": "3adecadda1526d5426fa063fbfdce61e297eb5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
