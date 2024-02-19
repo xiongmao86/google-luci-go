@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d226fc_02b45df5",
+        "filename": "logdog/appengine/coordinator/flex/logs/http.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-19T07:06:46Z",
+      "side": 0,
+      "message": "This path was never reachable due to line 360.",
+      "range": {
+        "startLine": 371,
+        "startChar": 3,
+        "endLine": 371,
+        "endChar": 18
+      },
+      "revId": "60d9f9c1ea26414eedf451e4fccbefe677e7796c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
