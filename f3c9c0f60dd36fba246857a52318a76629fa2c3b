@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00659205_db044212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-02-20T04:05:13Z",
+      "side": 1,
+      "message": "LGTM, but this bug or CL description don\u0027t have much info about what this is in enablement of, like why we\u0027re adding v1 endpoints. Would be helpful to have some more context for things like that.",
+      "revId": "f3c9c0f60dd36fba246857a52318a76629fa2c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
