@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b49c6f_9b96b0fb",
+        "filename": "milo/ui/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-20T04:48:59Z",
+      "side": 1,
+      "message": "hmm. Why does this lead to such a large change in package-lock.json. was it outdated?",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "e760d34be9cafd0bc3fb464e0dc3592d9d75adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6539747_154a4015",
+        "filename": "milo/ui/src/common/hooks/gapi_query/corp_issuetracker/corp_issuetracker.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-20T04:48:59Z",
+      "side": 1,
+      "message": "convert this, and other docs to use JSDoc syntax so it can be picked up by IDE.\n\n```suggestion\n/**\n * Note that many of the types in this file can be auto-generated, but are not.\n * This is because this is a private API and we only define what we need for our code.\n * ....\n */\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 66
+      },
+      "revId": "e760d34be9cafd0bc3fb464e0dc3592d9d75adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db361b13_b2a313d7",
+        "filename": "milo/ui/src/common/hooks/gapi_query/gapi_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-20T04:48:59Z",
+      "side": 1,
+      "message": "optional: instead of calling the `useQuery` in the function body, you can make this function return the query option, and let the caller pass that option to `useQuery` themselves.\nThe advantage are:\n1. it\u0027s very obvious that the type narrowing works exactly like react query, since react query is directly called.\n2. more importantly, the query option can also be used with `useInfiniteQuery`, `useQueries`, etc if needed.",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "e760d34be9cafd0bc3fb464e0dc3592d9d75adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
