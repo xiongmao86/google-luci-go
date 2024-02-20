@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32bc299_03196d60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-20T22:05:30Z",
+      "side": 1,
+      "message": "PTAL. \n\nI refactored the CL to supposedly better expose and document (wrong) assumptions about how cursor work. \n\nLogically it does the exact same things to cursors as the existing code. I just put cursors directly into the queryIterator instead of keeping them in a standalone map.\n\nAs far as I can tell, RunMulti cursors are currently used only in UFS. They have been buggy from the start. Looks like no one noticed in 10 months? So maybe no one actually uses them or it is OK to skip results.\n\nI don\u0027t see a clean simple fix for generic cursors given how datastore query APIs work currently (see comments for queryIterator). The only generic solution I\u0027ll be OK with involve using datastore gRPC API directly (to reimplement queries and pagination in a way that exposes the current cursor).\n\nInstead for Swarming I plan to do what Buildbucket does, which is \"semi-manual\" pagination based on Gt(...) filters. For example, ListBots always sorts bots by ID, and bot IDs are unique. So to resume a query (even if it is a super complex multi query) we just need to know the last seen bot ID and use it in `Gt(\"__key__\", botID)` filter. For ListTasks (that supports ordering by various timestamps) this will be more complicated, but still simpler that figuring out generic cursors.",
+      "revId": "649af5a94c36b01989ea167d3ec0a4a96f50dd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
