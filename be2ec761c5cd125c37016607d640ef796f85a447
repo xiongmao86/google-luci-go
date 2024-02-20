@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae13206d_1c1c1e6a",
+        "filename": "swarming/server/model/filters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-20T20:16:16Z",
+      "side": 1,
+      "message": "missed this, but `In` is not supported for this usecase, correct?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/impl/memory/datastore_query.go;l\u003d198?q\u003d%22non-trivial%20IN%20filters%20are%20not%20implemented%20yet%22\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 41
+      },
+      "revId": "be2ec761c5cd125c37016607d640ef796f85a447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
