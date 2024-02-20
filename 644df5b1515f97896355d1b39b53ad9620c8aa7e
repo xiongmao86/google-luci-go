@@ -34,6 +34,24 @@
       "parentUuid": "def4e041_d04a40d3",
       "revId": "644df5b1515f97896355d1b39b53ad9620c8aa7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87da39bc_a487121c",
+        "filename": "buildbucket/proto/backend.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-20T13:55:47Z",
+      "side": 1,
+      "message": "1.32.0 is the current protobuf version in luci-go. Not sure why protoc got downgraded though...\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/go.mod;l\u003d101",
+      "parentUuid": "820e272a_07fe0898",
+      "revId": "644df5b1515f97896355d1b39b53ad9620c8aa7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
