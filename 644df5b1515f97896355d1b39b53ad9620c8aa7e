@@ -52,6 +52,24 @@
       "parentUuid": "820e272a_07fe0898",
       "revId": "644df5b1515f97896355d1b39b53ad9620c8aa7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ee318a_5691c45e",
+        "filename": "buildbucket/proto/backend.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-20T19:35:59Z",
+      "side": 1,
+      "message": "I think there\u0027s something wrong with my old checkout, so switching to a new one.",
+      "parentUuid": "87da39bc_a487121c",
+      "revId": "644df5b1515f97896355d1b39b53ad9620c8aa7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
