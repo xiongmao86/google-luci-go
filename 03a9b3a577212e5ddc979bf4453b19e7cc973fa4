@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee25fe45_1129ace2",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-20T18:19:21Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be \"redirect_to_task_page\"?",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "03a9b3a577212e5ddc979bf4453b19e7cc973fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
