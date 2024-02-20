@@ -79,11 +79,11 @@ func ingestCVRun(ctx context.Context, buildIDs []int64) error {
 		tryjobs = append(tryjobs, tryjob(id))
 	}
 	run := &cvv0.Run{
-		Id:         "projects/cvproject/runs/123e4567-e89b-12d3-a456-426614174000",
-		Mode:       "FULL_RUN",
-		Status:     cvv0.Run_FAILED,
-		Owner:      "chromium-autoroll@skia-public.iam.gserviceaccount.com",
-		CreateTime: timestamppb.New(cvCreateTime),
+		Id:                "projects/cvproject/runs/123e4567-e89b-12d3-a456-426614174000",
+		Mode:              "FULL_RUN",
+		Status:            cvv0.Run_FAILED,
+		Owner:             "chromium-autoroll@skia-public.iam.gserviceaccount.com",
+		CreateTime:        timestamppb.New(cvCreateTime),
 		TryjobInvocations: tryjobs,
 		Cls: []*cvv0.GerritChange{
 			{
@@ -260,19 +260,10 @@ func (b *buildBuilder) GerritProtosByHost() map[string][]*gerritpb.ChangeInfo {
 
 func (b *buildBuilder) ExpectedResult() *controlpb.BuildResult {
 	var rdbHost string
+	var changelists []*pb.Changelist
 	if b.hasInvocation {
 		rdbHost = "rdb.test.instance"
-	}
-
-	return &controlpb.BuildResult{
-		Host:         bbHost,
-		Id:           b.buildID,
-		CreationTime: timestamppb.New(b.createTime),
-		Project:      "buildproject",
-		Bucket:       "bucket",
-		Builder:      "builder",
-		Status:       pb.BuildStatus_BUILD_STATUS_SUCCESS,
-		Changelists: []*pb.Changelist{
+		changelists = []*pb.Changelist{
 			{
 				Host:      "do.not.query.untrusted.gerrit.instance",
 				Change:    92929292,
@@ -291,7 +282,18 @@ func (b *buildBuilder) ExpectedResult() *controlpb.BuildResult {
 				Patchset:  1212,
 				OwnerKind: pb.ChangelistOwnerKind_HUMAN,
 			},
-		},
+		}
+	}
+
+	return &controlpb.BuildResult{
+		Host:         bbHost,
+		Id:           b.buildID,
+		CreationTime: timestamppb.New(b.createTime),
+		Project:      "buildproject",
+		Bucket:       "bucket",
+		Builder:      "builder",
+		Status:       pb.BuildStatus_BUILD_STATUS_SUCCESS,
+		Changelists:  changelists,
 		Commit: &bbpb.GitilesCommit{
 			Host:     "coolproject-review.googlesource.com",
 			Project:  "coolproject/src",

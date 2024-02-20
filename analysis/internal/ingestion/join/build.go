@@ -149,11 +149,18 @@ func JoinBuild(ctx context.Context, bbHost, project string, buildID int64) (proc
 		return false, fmt.Errorf("build has unknown status: %v", build.Status)
 	}
 
-	gerritChanges := build.GetInput().GetGerritChanges()
-
-	changelists, err := prepareChangelists(ctx, project, gerritChanges)
-	if err != nil {
-		return false, errors.Annotate(err, "prepare changelists").Err()
+	var changelists []*pb.Changelist
+	if hasInvocation {
+		// Only fetch changelist information if there is a chance
+		// the build will be joined with a ResultDB invocation.
+		//
+		// TODO(meiring): This path can be removed when ResultDB source
+		// position data is the source of truth for all test results.
+		gerritChanges := build.GetInput().GetGerritChanges()
+		changelists, err = prepareChangelists(ctx, project, gerritChanges)
+		if err != nil {
+			return false, errors.Annotate(err, "prepare changelists").Err()
+		}
 	}
 
 	commit := build.Output.GetGitilesCommit()
