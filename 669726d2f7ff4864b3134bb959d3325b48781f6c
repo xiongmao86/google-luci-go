@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2cd219_846a8dc3",
+        "filename": "swarming/server/rpcs/bots_count_bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-20T17:55:08Z",
+      "side": 1,
+      "message": "can we just get rid of `countBotsLocally` since it doesn\u0027t do as much heavy lifting anymore?\n\nAlso can we modify `queries` in place or do we have to create a new `[]*datastore.Query`?\n\n```\nelse {\n    for i, q :\u003d range queries {\n        queries[i] \u003d model.FilterByState(q, filter).EventualConsistency(false).FirestoreMode(true)\n    }\n    count, err :\u003d datastore.CountMulti(ctx, queries)\n    if err !\u003d nil {\n        if !errors.Is(err, context.Canceled) {\n            logging.Errorf(ctx, \"Error in BotInfo query with filter %v: %s\", filter, err)\n        }\n        return err\n    }\n    *res \u003d int32(count)\n    return nil\n}\n```",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 5
+      },
+      "revId": "669726d2f7ff4864b3134bb959d3325b48781f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
