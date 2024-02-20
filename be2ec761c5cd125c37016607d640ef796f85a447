@@ -22,6 +22,30 @@
       },
       "revId": "be2ec761c5cd125c37016607d640ef796f85a447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0bb465_7a1fd4e0",
+        "filename": "swarming/server/model/filters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-20T20:26:41Z",
+      "side": 1,
+      "message": "There are 3 different backends for go.chromium.org/luci/gae/services/datastore:\n\n1. \"impl/cloud\": the current production backend that uses real Cloud Datastore via cloud.google.com/go/datastore library. It supports In(...) queries to the extent they are supported by https://pkg.go.dev/cloud.google.com/go/datastore#Query.FilterField (i.e. multiple entries are allowed).\n2. \"impl/prod\": the old production backend used on legacy first-gen GAE apps (we still have a few). It doesn\u0027t support In queries at all: https://pkg.go.dev/google.golang.org/appengine/datastore#Query.Filter\n3. \"impl/memory\": a fake in-memory implementation of Cloud Datastore semantics for unit tests. It supports only trivial In(...) filters right now, since implementing full support is complicated and I didn\u0027t want to spend time on it right now. I\u0027m waiting until Robbie returns to consult with him, since he wrote most of impl/memory.\n\nSo `In(a, b, c)` queries work for real in prod, but not in unit tests.\n\nIn Swarming unit tests, use SplitCompletely splitting mode to hit all necessary code paths, but avoid hitting impl/memory limitations https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/rpcs/bots_list_bots_test.go#142",
+      "parentUuid": "ae13206d_1c1c1e6a",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 41
+      },
+      "revId": "be2ec761c5cd125c37016607d640ef796f85a447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
