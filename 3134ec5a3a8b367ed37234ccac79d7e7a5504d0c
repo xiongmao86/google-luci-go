@@ -302,6 +302,24 @@
       "parentUuid": "194de066_bdb2e6b2",
       "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60119464_772f8c9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-20T22:18:57Z",
+      "side": 1,
+      "message": "See comments in the most recent patchset. I tried to explain it there.\n\nThe core conflict is that when we fetch results from individual subqueries, we do not immediately \"consume\" them (do not send them to the user callback). Instead we put them in a heap for sorting. An item is \"consumed\" only when we pop it from the heap.\n\nIt means if we want to \"freeze\" the iteration state as a multi-cursor and then resume iteration, we need to repopulate the heap. i.e. if we had an item X in the heap, then when resuming from a cursor we need to fetch this exact X again. To do that, we need a cursor pointing to X. But Cloud Datastore APIs don\u0027t have this logic. In Cloud Datastore API (https://pkg.go.dev/cloud.google.com/go/datastore#Iterator), if Next() returns item X, then Cursor() will return a cursor pointing to **the next item**, not X. This is to make regular queries look naturally:\n\n```\nit :\u003d client.Run(ctx, datastore.NewQuery(\"Post\"))\nfor {\n  key, err :\u003d it.Next(\u0026p)\n  if err \u003d\u003d iterator.Done {\n    break\n  }\n  // Handle `key`.\n  ...\n  if needToStop(...) {\n    cursor, ... :\u003d it.Cursor()\n    return cursor // when resumed, visits **the next** entity, not `key` again\n  }\n}\n```\n\nNo amounts of callback or channel gymnastics can workaround that. We\u0027ll either need to call Cursor() on every iteration (in pseudocode):\n\n```\nnextCursor :\u003d iter.Cursor() // can be expensive!\nnextItem :\u003d iter.Next()\n// Now `nextCursor` actually points to `nextItem`.\n```\n\nOr reimplement `iter` to expose `CurrentCursor()`. Or figure out how to travel back in time to call \"Cursor()\" when we are **popping** an item from the heap, not putting it there.",
+      "parentUuid": "79469d07_5b20e05e",
+      "revId": "3134ec5a3a8b367ed37234ccac79d7e7a5504d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
