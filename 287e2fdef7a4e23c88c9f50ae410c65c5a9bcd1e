@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6403a686_55be0a64",
+        "filename": "milo/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-20T01:51:54Z",
+      "side": 1,
+      "message": "This should be made required once we are ready to launch, but no need to get everyone to re-login yet.",
+      "revId": "287e2fdef7a4e23c88c9f50ae410c65c5a9bcd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
