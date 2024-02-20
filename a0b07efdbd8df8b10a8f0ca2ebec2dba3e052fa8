@@ -49,6 +49,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0e331063_097f8d3c",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-20T21:19:08Z",
+      "side": 1,
+      "message": "I removed the tag stuff since were allowing the Filter to apply the IN or EQ filters.\n\nMoved the TS related comment to inside the function.",
+      "parentUuid": "e5e84eda_f2c379b3",
+      "range": {
+        "startLine": 711,
+        "startChar": 3,
+        "endLine": 718,
+        "endChar": 47
+      },
+      "revId": "a0b07efdbd8df8b10a8f0ca2ebec2dba3e052fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "248f5399_d5d59299",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-20T21:19:08Z",
+      "side": 1,
+      "message": "removed!",
+      "parentUuid": "a0a18b3e_ea973640",
+      "range": {
+        "startLine": 718,
+        "startChar": 35,
+        "endLine": 718,
+        "endChar": 46
+      },
+      "revId": "a0b07efdbd8df8b10a8f0ca2ebec2dba3e052fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "092e3133_5d7ba8c9",
         "filename": "swarming/server/model/taskresult.go",
         "patchSetId": 16
