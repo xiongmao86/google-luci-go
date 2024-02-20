@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55124294_e63a4581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-20T19:50:49Z",
+      "side": 1,
+      "message": "oops, should be snake_case. thanks for fixing.",
+      "revId": "36923a6c5babfbcbdd28113a5eae0f726116c353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
