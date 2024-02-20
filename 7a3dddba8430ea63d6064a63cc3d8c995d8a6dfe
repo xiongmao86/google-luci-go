@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530bae52_0ebd0c07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-20T23:25:27Z",
+      "side": 1,
+      "message": "Because the number of bisection run on dev is limited, I can\u0027t find a real example here to show this works. But I tested by removing the condition of rendering the link and it works fine.",
+      "revId": "7a3dddba8430ea63d6064a63cc3d8c995d8a6dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
