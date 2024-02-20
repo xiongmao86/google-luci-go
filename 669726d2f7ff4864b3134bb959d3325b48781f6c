@@ -22,6 +22,30 @@
       },
       "revId": "669726d2f7ff4864b3134bb959d3325b48781f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9095b484_e3563a41",
+        "filename": "swarming/server/rpcs/bots_count_bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-20T18:03:23Z",
+      "side": 1,
+      "message": "Inlined `countBotsLocally`.\n\nWe can\u0027t modify `queries` in place, since it is used by multiple goroutines concurrently.",
+      "parentUuid": "cc2cd219_846a8dc3",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 5
+      },
+      "revId": "669726d2f7ff4864b3134bb959d3325b48781f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
