@@ -873,4 +873,8 @@ message UserLimit {
     Run run = 5;
     // Tryjob limits. Required
     Tryjob tryjob = 6;
+
+    // Optional custom message appended to the end of the quota exhaustion
+    // message posted to gerrit.
+    string quota_exhaustion_msg = 7;
 }

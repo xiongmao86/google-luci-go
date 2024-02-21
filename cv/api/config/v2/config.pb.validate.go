@@ -1354,6 +1354,8 @@ func (m *UserLimit) validate(all bool) error {
 		}
 	}
 
+	// no validation rules for QuotaExhaustionMsg
+
 	if len(errors) > 0 {
 		return UserLimitMultiError(errors)
 	}
