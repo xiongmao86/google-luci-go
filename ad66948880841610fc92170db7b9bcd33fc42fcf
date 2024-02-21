@@ -16,6 +16,29 @@
       "message": "Document https://docs.google.com/document/d/1lxgQvcCl-xGbQJHy-EGuseN5k7G7mxRmAhG7yI3KTcQ/edit?tab\u003dt.0#heading\u003dh.j1ht7wdl4zhd",
       "revId": "ad66948880841610fc92170db7b9bcd33fc42fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0758a5f_47186122",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-21T07:04:39Z",
+      "side": 1,
+      "message": "This seems odd to mention BQ in a Spanner table Schema?\n\nSpanner also has a 10MB per cell limit as well: https://cloud.google.com/spanner/quotas#tables",
+      "range": {
+        "startLine": 485,
+        "startChar": 56,
+        "endLine": 485,
+        "endChar": 69
+      },
+      "revId": "ad66948880841610fc92170db7b9bcd33fc42fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
