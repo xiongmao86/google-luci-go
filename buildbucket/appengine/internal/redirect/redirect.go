@@ -41,10 +41,10 @@ import (
 )
 
 // InstallHandlers adds routes handlers which need redirections.
-func InstallHandlers(r *router.Router) {
-	r.GET("/build/*BuildID", nil, handleViewBuild)
-	r.GET("/builds/*BuildID", nil, handleViewBuild)
-	r.GET("/log/:BuildID/*StepName", nil, handleViewBuild)
+func InstallHandlers(r *router.Router, mw router.MiddlewareChain) {
+	r.GET("/build/*BuildID", mw, handleViewBuild)
+	r.GET("/builds/*BuildID", mw, handleViewBuild)
+	r.GET("/log/:BuildID/*StepName", mw, handleViewBuild)
 }
 
 func handleViewLog(c *router.Context) {
