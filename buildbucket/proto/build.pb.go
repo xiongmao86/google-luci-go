@@ -214,6 +214,9 @@ type Build struct {
 	// Verified LUCI identity that created this build.
 	CreatedBy string `protobuf:"bytes,4,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
 	// Redirect url for the build.
+	//
+	// Note: Buildbucket will unconditionally redirect to this URL. Please make
+	// sure the sevice which hosts this URL has handled the permission checking.
 	ViewUrl string `protobuf:"bytes,5,opt,name=view_url,json=viewUrl,proto3" json:"view_url,omitempty"`
 	// Verified LUCI identity that canceled this build.
 	//

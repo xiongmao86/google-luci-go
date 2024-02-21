@@ -798,6 +798,9 @@ type BackendSetting_FullMode struct {
 	// If set to true, visiting "cr-buildbucket.appspot.com/build/<build_id>"
 	// will be redirected to the corresponding task page instead of the Milo
 	// build page.
+	//
+	// Note: Buildbucket will unconditionally redirect to it. Please make sure
+	// the sevice which hosts this task URL can handle the permission checking.
 	RedirectToTaskPage bool `protobuf:"varint,3,opt,name=redirect_to_task_page,json=redirectToTaskPage,proto3" json:"redirect_to_task_page,omitempty"`
 }
 

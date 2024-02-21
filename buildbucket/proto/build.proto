@@ -180,6 +180,9 @@ message Build {
   string created_by = 4 [ (google.api.field_behavior) = OUTPUT_ONLY ];
 
   // Redirect url for the build.
+  //
+  // Note: Buildbucket will unconditionally redirect to this URL. Please make
+  // sure the sevice which hosts this URL has handled the permission checking.
   string view_url = 5;
 
   // Verified LUCI identity that canceled this build.
