@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e10627d_1290cbba",
+        "filename": "buildbucket/appengine/internal/redirect/redirect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-21T23:36:31Z",
+      "side": 1,
+      "message": "There was a reason I was asking how exactly redirect is happening... I assumed you read this code (because I didn\u0027t at the time, I\u0027m reading it now).\n\nLooks like there is 4 cases:\n1. \"Legacy v1\" case. \n2. V2 builds with view_url.\n3. Builds using task backends.\n4. Generic Milo fallback.\n\nOnly the generic Milo fallback is safe to do without authorization. In all other cases `bld.URL`, `Proto.ViewUrl` and `Backend.GetTask().GetLink()` can theoretically contain \"secret\" information.\n\nI think the most correct approach would be to\n1. **always** redirect to `https://\u003cmilo\u003e/b/\u003cbuildID\u003e`. \n2. Expose custom view URL as a Build proto field.\n3. Make Milo do authorization check and fetch the build (it does so right now anyway).\n4. If it discovers a custom view URL in the build response, redirect to it.\n\nActually, what happens now if I take a build that uses any of these 3 custom view URLs and pass it to https://ci.chromium.org/b/... ? Will it just give up? Redirect back to Buildbucket?\n\nThe same sort of questions for log step redirection. We can\u0027t expose contents of `\u0026model.BuildSteps{...}` for unauthorized callers.\n\nBasically buildbucket redirection handlers *should not fetch any entities* from the datastore (if they touch datastore, we need to do authorization to avoid leaks). I\u0027m asking to consider redesigning these handlers to avoid touching datastore (offload it all to Milo or Logdog, if possible).",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
