@@ -39,6 +39,30 @@
       },
       "revId": "ad66948880841610fc92170db7b9bcd33fc42fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "149e2f98_5c9fb0bd",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-21T07:18:35Z",
+      "side": 1,
+      "message": "Yes, rows inserted to Spanner should be smaller than 10MB, so we should be safe.\n\nI removed the \"BigQuery\" part to avoid confusion.",
+      "parentUuid": "e0758a5f_47186122",
+      "range": {
+        "startLine": 485,
+        "startChar": 56,
+        "endLine": 485,
+        "endChar": 69
+      },
+      "revId": "ad66948880841610fc92170db7b9bcd33fc42fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
