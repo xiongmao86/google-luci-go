@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b902f487_f53970b4",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-21T00:32:32Z",
+      "side": 1,
+      "message": "No, iter.CurrentCursor relies on the buggy behavior to implement itself (it calls a previously stored callback, which is buggy), i.e. it is bugged itself. As I said, I didn\u0027t fix anything, just refactored the code to expose the desired property of the iterator (\u003d\u003d returning **current** cursor, not the next one) and tried to explain why it is implemented incorrectly.",
+      "parentUuid": "b0ebeb55_641552b2",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 38
+      },
+      "revId": "649af5a94c36b01989ea167d3ec0a4a96f50dd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "852db5a4_a84fd2b0",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "000d2d80_56dcfc85",
+        "filename": "gae/service/datastore/queryiterator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-21T00:32:32Z",
+      "side": 1,
+      "message": "No, this behavior is intentional as the comment tries to explain. If we return nil, we\u0027ll be incorrectly restarting the subquery from scratch when resuming from a multi-cursor.\n\nConsider a multi-query that runs two subqueries: \n1. Q1 returning [1, 2, 3, ...].\n2. Q2 returning [4, 5, 6, ...].\n\nImagine we have entities `[1, 2, 4, 5]` in the datastore. The joined query should return all of them `[1, 2, 4, 5]`.\n\nImagine we want to get a multi-cursor after we saw item 2. This situation matches the following state of individual cursors:\n\n```\nQ1: 1, 2, EOF\n           ^\n           |\n           \nQ2: 4, 5\n    ^\n    |\n```\n\ni.e. when resuming, we should reposition Q1 back to its EOF position. We should not restart Q1 from scratch, since it will return already seen 1, 2 again.\n\nThis EOF cursor is just a normal datastore cursor that points to a position after the last seen one. We could try to represent it by a bool flag \"the subquery has reached its end\", but it will break an aspect of how datastore cursors are supposed to work. Imagine that after we\u0027ve got the cursor, en entity with ID 3 was inserted. The next call should return it (since we haven\u0027t seen it yet). In this situation the exact same cursor that was EOF before, now actually points to this new entity:\n\n```\nQ1: 1, 2, 3\n          ^\n          |\n           \nQ2: 4, 5\n    ^\n    |\n```\n\n(this is part of datastore cursors semantics)\n\nFor that reason we store complete cursors of exhausted queries, not just \"the query is done\" flag.",
+      "parentUuid": "852db5a4_a84fd2b0",
+      "range": {
+        "startLine": 144,
+        "startChar": 33,
+        "endLine": 144,
+        "endChar": 66
+      },
+      "revId": "649af5a94c36b01989ea167d3ec0a4a96f50dd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3816c27f_371ae4f8",
@@ -77,6 +125,24 @@
       "writtenOn": "2024-02-20T23:58:36Z",
       "side": 1,
       "message": "Can we check qi.done here and reset qi.cursorCB if qi.done is now true?",
+      "revId": "649af5a94c36b01989ea167d3ec0a4a96f50dd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75794a15_70181b62",
+        "filename": "gae/service/datastore/queryiterator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-21T00:32:32Z",
+      "side": 1,
+      "message": "See above, this is intentional.",
+      "parentUuid": "3816c27f_371ae4f8",
       "revId": "649af5a94c36b01989ea167d3ec0a4a96f50dd20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
