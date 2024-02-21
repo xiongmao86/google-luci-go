@@ -71,6 +71,13 @@ func TestHandleViewBuild(t *testing.T) {
 		bucket := &model.Bucket{ID: "bucket", Parent: model.ProjectKey(ctx, "project")}
 		So(datastore.Put(ctx, build, bucket), ShouldBeNil)
 
+		settingsCfg := &pb.SettingsCfg{
+			Swarming: &pb.SwarmingSettings{
+				MiloHostname: "milo.com",
+			},
+		}
+		So(config.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
+
 		Convey("invalid build id", func() {
 			rctx.Request = (&http.Request{}).WithContext(ctx)
 			rctx.Params = httprouter.Params{
@@ -89,8 +96,9 @@ func TestHandleViewBuild(t *testing.T) {
 			}
 
 			handleViewBuild(rctx)
-			So(rsp.Code, ShouldEqual, http.StatusNotFound)
-			So(rsp.Body.String(), ShouldContainSubstring, `resource not found or "user:user@example.com" does not have permission to view it`)
+			So(rsp.Code, ShouldEqual, http.StatusFound)
+			// Should proceed and let the downstream service to handle it.
+			So(rsp.Header().Get("Location"), ShouldEqual, "https://milo.com/b/123")
 		})
 
 		Convey("build not exist", func() {
@@ -118,7 +126,8 @@ func TestHandleViewBuild(t *testing.T) {
 
 			handleViewBuild(rctx)
 			So(rsp.Code, ShouldEqual, http.StatusFound)
-			So(rsp.Header().Get("Location"), ShouldEqual, "http://fake.example.com/login?dest=%2Fbuild%2F123")
+			// Should proceed and let the downstream service to handle it.
+			So(rsp.Header().Get("Location"), ShouldEqual, "https://milo.com/b/123")
 		})
 
 		Convey("ok", func() {
@@ -128,14 +137,6 @@ func TestHandleViewBuild(t *testing.T) {
 					authtest.MockPermission(userID, "project:bucket", bbperms.BuildsGet),
 				),
 			})
-
-			settingsCfg := &pb.SettingsCfg{
-				Swarming: &pb.SwarmingSettings{
-					MiloHostname: "milo.com",
-				},
-			}
-			So(config.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
-
 			rctx.Request = (&http.Request{}).WithContext(ctx)
 			rctx.Params = httprouter.Params{
 				{Key: "BuildID", Value: "123"},
@@ -319,14 +320,16 @@ func TestHandleViewLog(t *testing.T) {
 			})
 
 			rctx.Request = (&http.Request{}).WithContext(ctx)
+			rctx.Request.URL = &url.URL{}
 			rctx.Params = httprouter.Params{
 				{Key: "BuildID", Value: "123"},
 				{Key: "StepName", Value: "first"},
 			}
 
 			handleViewLog(rctx)
-			So(rsp.Code, ShouldEqual, http.StatusNotFound)
-			So(rsp.Body.String(), ShouldContainSubstring, `resource not found or "user:random@example.com" does not have permission to view it`)
+			So(rsp.Code, ShouldEqual, http.StatusFound)
+			// Should proceed and let the downstream service to handle it.
+			So(rsp.Header().Get("Location"), ShouldEqual, "https://log.com/123/first")
 		})
 
 		Convey("build not found", func() {
