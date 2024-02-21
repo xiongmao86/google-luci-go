@@ -16,6 +16,24 @@
       "message": "Because the number of bisection run on dev is limited, I can\u0027t find a real example here to show this works. But I tested by removing the condition of rendering the link and it works fine.",
       "revId": "7a3dddba8430ea63d6064a63cc3d8c995d8a6dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68efcfc_74475688",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-21T02:30:32Z",
+      "side": 1,
+      "message": "You could login to your local instance with prod credentials and take a screenshot.\n\nNevertheless, this is fine to go in.  Thanks!",
+      "parentUuid": "530bae52_0ebd0c07",
+      "revId": "7a3dddba8430ea63d6064a63cc3d8c995d8a6dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
