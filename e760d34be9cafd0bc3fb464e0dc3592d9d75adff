@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24cef256_05ae031e",
+        "filename": "milo/ui/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-21T07:44:25Z",
+      "side": 1,
+      "message": "It looks like most of the changes are related to the removal of react devtools in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5256379\n\nNot sure why the package-lock was not updated for the change there.",
+      "parentUuid": "50b49c6f_9b96b0fb",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "e760d34be9cafd0bc3fb464e0dc3592d9d75adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6539747_154a4015",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e314d6da_56f590c3",
+        "filename": "milo/ui/src/common/hooks/gapi_query/corp_issuetracker/corp_issuetracker.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-21T07:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6539747_154a4015",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 66
+      },
+      "revId": "e760d34be9cafd0bc3fb464e0dc3592d9d75adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db361b13_b2a313d7",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-20T04:48:59Z",
       "side": 1,
       "message": "optional: instead of calling the `useQuery` in the function body, you can make this function return the query option, and let the caller pass that option to `useQuery` themselves.\nThe advantage are:\n1. it\u0027s very obvious that the type narrowing works exactly like react query, since react query is directly called.\n2. more importantly, the query option can also be used with `useInfiniteQuery`, `useQueries`, etc if needed.",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "e760d34be9cafd0bc3fb464e0dc3592d9d75adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9aab4e_971610ef",
+        "filename": "milo/ui/src/common/hooks/gapi_query/gapi_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-21T07:44:25Z",
+      "side": 1,
+      "message": "Given the need to use \u0027useGetAccessToken\u0027, I don\u0027t see how this can work?\n\nLeaving as is for now, feel free to update it later.",
+      "parentUuid": "db361b13_b2a313d7",
       "range": {
         "startLine": 23,
         "startChar": 13,
