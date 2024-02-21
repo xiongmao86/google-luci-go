@@ -24,19 +24,15 @@ import (
 
 	"google.golang.org/grpc/status"
 
-	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
-	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 
 	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
-	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
-	"go.chromium.org/luci/buildbucket/bbperms"
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
@@ -124,9 +120,9 @@ func handleViewBuild(c *router.Context) {
 	http.Redirect(c.Writer, c.Request, buildURL, http.StatusFound)
 }
 
-// getBuild will return a build.
-// For the unfounded build or a build that user has no access, it will directly reply http error.
-// For anonymous user, it will redirect to the login page.
+// getBuild will return a build. It won't do any permission check and delegate
+// to the downstream service (i.e. Milo) to deal with it.
+// When failing to fetch a build, it will directly reply http error.
 func getBuild(c *router.Context, bID int) *model.Build {
 	ctx := c.Request.Context()
 	bld, err := common.GetBuild(ctx, int64(bID))
@@ -136,26 +132,6 @@ func getBuild(c *router.Context, bID int) *model.Build {
 			return nil
 		}
 		replyError(c, err, "failed to get the build", http.StatusInternalServerError)
-		return nil
-	}
-
-	if _, err := perm.GetFirstAvailablePerm(ctx, bld.Proto.Builder, bbperms.BuildsGet, bbperms.BuildsGetLimited); err != nil {
-		// For anonymous users, redirect to the login page
-		if caller := auth.CurrentIdentity(ctx); caller == identity.AnonymousIdentity {
-			loginURL, err := auth.LoginURL(ctx, c.Request.URL.RequestURI())
-			if err != nil {
-				replyError(c, err, "failed to generate the login url", http.StatusInternalServerError)
-				return nil
-			}
-			http.Redirect(c.Writer, c.Request, loginURL, http.StatusFound)
-			return nil
-		}
-
-		if s := status.Convert(err); s != nil {
-			replyError(c, err, s.Message(), grpcutil.CodeStatus(s.Code()))
-			return nil
-		}
-		replyError(c, err, "failed to check perm", http.StatusInternalServerError)
 		return nil
 	}
 	return bld
