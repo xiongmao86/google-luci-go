@@ -52,6 +52,24 @@
       "parentUuid": "e113bcec_dabc5080",
       "revId": "fac0d0f44b12d336c56313a4797bc17e115c1867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05487269_ad736dd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-21T22:26:16Z",
+      "side": 1,
+      "message": "This flow is for a private build, e.g. http://cr-buildbucket.appspot.com/build/8755445624339752353 will ask for login.\n\nBut you\u0027re right, we can delegate Milo to do the permission to avoid bringing the extra complexity to BB. I\u0027m not sure if anyone still use the log redirection. I ported it just in case. It redirects to `logs.chromium.org` which also has a permission check. So it should be fine for BB to do the unconditionally redirect.",
+      "parentUuid": "61e4fd74_14aa8828",
+      "revId": "fac0d0f44b12d336c56313a4797bc17e115c1867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
