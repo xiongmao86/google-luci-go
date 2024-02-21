@@ -16,6 +16,24 @@
       "message": "Is this additional configuration complexity justified? What purpose did the logic check served in the original implementation? What information was it \"protecting\"?",
       "revId": "fac0d0f44b12d336c56313a4797bc17e115c1867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e113bcec_dabc5080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-21T21:35:57Z",
+      "side": 1,
+      "message": "Context is that:\n\nIf a user visit `http://cr-buildbucket.appspot.com/build/{build_id}`, BB should check if the user has the `Read` permission for that build before redirecting to the correct build page. But if the user is anonymous, BB should redirect it to a Login page. After logging it, BB will check the Build Read permission again. This is current behavior in Py version. But in Go, it wasn\u0027t injected the proper auth middleware in the handler. So It throws nil pointer errors during the `auth.Login`. That\u0027s why I have this CL.",
+      "parentUuid": "227d646e_d33030b2",
+      "revId": "fac0d0f44b12d336c56313a4797bc17e115c1867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
