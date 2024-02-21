@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227d646e_d33030b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-21T21:28:22Z",
+      "side": 1,
+      "message": "Is this additional configuration complexity justified? What purpose did the logic check served in the original implementation? What information was it \"protecting\"?",
+      "revId": "fac0d0f44b12d336c56313a4797bc17e115c1867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
