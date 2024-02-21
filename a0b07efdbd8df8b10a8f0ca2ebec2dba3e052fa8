@@ -163,6 +163,30 @@
       },
       "revId": "a0b07efdbd8df8b10a8f0ca2ebec2dba3e052fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9901e583_255ec1a3",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-21T23:17:38Z",
+      "side": 1,
+      "message": "Marking this resolved. LMK if you think I need to do anything in this CL.",
+      "parentUuid": "bfcdc2b1_3cc5fa50",
+      "range": {
+        "startLine": 749,
+        "startChar": 70,
+        "endLine": 749,
+        "endChar": 71
+      },
+      "revId": "a0b07efdbd8df8b10a8f0ca2ebec2dba3e052fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
