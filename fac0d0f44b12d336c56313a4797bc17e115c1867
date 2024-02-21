@@ -34,6 +34,24 @@
       "parentUuid": "227d646e_d33030b2",
       "revId": "fac0d0f44b12d336c56313a4797bc17e115c1867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e4fd74_14aa8828",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-21T21:44:52Z",
+      "side": 1,
+      "message": "Where is it redirecting exactly? Looks like e.g. https://cr-buildbucket.appspot.com/build/8755459460432480273 redirects to https://ci.chromium.org/b/8755459460432480273\n\nThis can be done unconditionally for any build number. There\u0027s no need to touch datastore, or do authentication or do any permission checks. Let Milo deal with all that (since it already does that).\n\nFor log view handler (as implemented right now) it is a different matter. But I suspect Milo might have a handler for logs already? If not, it should probably be added there. Users are already signed in into Milo. Does anyone use BB log redirects at all? Maybe it can just be removed.\n\nI propose this for two reasons:\n1. Authentication based on cookies adds non-trivial configuration and runtime complexity. Buildbucket doesn\u0027t have a web UI where it is needed (we have Milo for that). Adding it just for redirects is not justified IMO. It was \"easy\" in old Python appengine, so it was added there. It is not easy anymore.\n2. Imagine a new user clicking on \"/build/...\" link. They will need to sign in twice: once in Buildbucket, another in Milo. This is not very good UX.",
+      "parentUuid": "e113bcec_dabc5080",
+      "revId": "fac0d0f44b12d336c56313a4797bc17e115c1867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
