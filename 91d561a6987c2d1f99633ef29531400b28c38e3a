@@ -22,6 +22,30 @@
       },
       "revId": "91d561a6987c2d1f99633ef29531400b28c38e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe8842d_0d1acccb",
+        "filename": "swarming/server/pubsub/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-21T17:41:57Z",
+      "side": 1,
+      "message": "`ctx.Request.Body` is io.Reader, logging it will be useless. Either way, IO error when reading is unlikely to be related to what data is being read. It is more about network state.",
+      "parentUuid": "b223144c_e549a453",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 62
+      },
+      "revId": "91d561a6987c2d1f99633ef29531400b28c38e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
