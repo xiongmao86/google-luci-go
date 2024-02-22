@@ -70,6 +70,30 @@
       },
       "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e72467_a32fc272",
+        "filename": "buildbucket/appengine/internal/redirect/redirect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-22T01:09:59Z",
+      "side": 1,
+      "message": "If we need to make code changes in both Builbucket and Milo, I\u0027d prefer bring my abandoned CL(crrev.com/c/5313753) back. Instead of spending time on reading adn changing Milo code, and do the Milo release, I\u0027d prefer to only change on BB side. It\u0027s harm to add an extra auth check. There is no regression since Py BB also needs users to login twice to access a private build.",
+      "parentUuid": "ade2dbfa_e238d885",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
