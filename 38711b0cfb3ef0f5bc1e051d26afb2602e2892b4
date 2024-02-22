@@ -22,6 +22,30 @@
       },
       "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3b9084c_3091e8d1",
+        "filename": "buildbucket/appengine/internal/redirect/redirect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-22T00:11:18Z",
+      "side": 1,
+      "message": "I uploaded a new patchset to explicity ask the services which host the URL to have the perm checks. In general, it\u0027s more like their responsibility to properly do the checking. Because what if a user directly hit their server with something like `https://\u003ctheir_host\u003e/xxx/\u003cbuildID_or_whateverID\u003e`, they should handle it properly. I think BB can offload to them anyway. \n\n------------------\n\u003eActually, what happens now if I take a build that uses any of these 3 custom view URLs and pass it to https://ci.chromium.org/b/... ? Will it just give up? Redirect back to Buildbucket?\n\nFor example, skia has a redirection URL like this https://task-scheduler-staging.skia.org/job/x9mVVerYABulAearH9VH. Appending to `https://ci.chromium.org/b/` will lead to errors. It also seems not proper to let milo handle the redirection (Milo has no idea when it should read from `build.ViewUrl` or `build.xxx.backend.task.link`).\n\n------------------\n\n\u003eBasically buildbucket redirection handlers should not fetch any entities from the datastore (if they touch datastore, we need to do authorization to avoid leaks).\n\nFor `/log`, if it doesn\u0027t fetch view_url from `BuildSteps`, it has no idea which url it should redirect to.\n\nI still don\u0027t understand what authorization leaks it may have if all the downstream services can properly handle the perm checks.",
+      "parentUuid": "8e10627d_1290cbba",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
