@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa901b60_7dcb6bf7",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-22T09:42:32Z",
+      "side": 1,
+      "message": "The current implementation assumes `userLimit.Name` as optional for default_user_limit even though the configuration \"requires\" it [1]. Added this override to not change the implementation with the refactor.\n\nMaybe overriding is a bad design, I will consider removing this in a follow-up CL since this might change redis policyIDs.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/config.proto;l\u003d832-833;drc\u003d0567a0d3fc8aec235d160a324219471069208310",
+      "revId": "a6a0a3ea656b805eff4d52c5316a900ad834f3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
