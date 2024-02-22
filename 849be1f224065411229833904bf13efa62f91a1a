@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a522e057_1f69e12c",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-22T07:50:37Z",
+      "side": 1,
+      "message": "Keeping this as `findRunLimit` instead of `findUserLimit` since it is still designed to take a run as parameter and returns default limit only when run is configured in it (this check can be moved out though). Maybe will consider refactoring it to `findUserLimit` when tryjob quota is implemented.",
+      "revId": "849be1f224065411229833904bf13efa62f91a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
