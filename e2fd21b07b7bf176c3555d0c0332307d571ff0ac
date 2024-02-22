@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61298dfd_7b432bb5",
+        "filename": "swarming/server/model/taskid.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "nit: \n```\nerrors.Reason(\"time %s is set to before %d\", timestamp, BeginningOfTheWorld).Err()\n```\n\n1. Error message should start with lowercase in Go.\n2. \"%s\" already implies .String().",
+      "range": {
+        "startLine": 106,
+        "startChar": 14,
+        "endLine": 106,
+        "endChar": 105
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4175a787_5c5b13c6",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "nit: complete the sentence",
+      "range": {
+        "startLine": 690,
+        "startChar": 32,
+        "endLine": 690,
+        "endChar": 44
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13783d29_8be64242",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "This is not a filter.",
+      "range": {
+        "startLine": 696,
+        "startChar": 0,
+        "endLine": 696,
+        "endChar": 27
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec873b8_dd062574",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "These aren\u0027t filters either.\n\nThis is important because filters are commutative, but non-filters are generally not.\n\nMore concretely, for this multi-query crap, it is OK to add a filter before splitting the query into multiple, or after the splitting. The result is the same.\n\nBut applying other query options depends on when this happens. For example, q.Start(...) in GetTaskResultSummaryQueries is incorrect. The cursor should be applied to individual subqueries (see ListBots implementation).",
+      "range": {
+        "startLine": 698,
+        "startChar": 0,
+        "endLine": 699,
+        "endChar": 18
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37dd632_61f61aad",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "this is not correct in case the splitting happens\n\nis there unit test for a query that uses \"|\" in filters?\n\nedit: looks like this is all unused now. Better to remove it from this CL then.",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 2
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67612984_c27cb068",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "well, crap\n\nthis may result in queries that datastore can\u0027t fulfill (queries like `.In(\"state\", PENDING, RUNNINIG).In(\"tags\", \"Linux\", \"Windows\")`). \n\nWill need to verify this case works for real and do something if not.",
+      "range": {
+        "startLine": 758,
+        "startChar": 6,
+        "endLine": 758,
+        "endChar": 69
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500cb72e_57210698",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "728df573_a1b3967d",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "start",
+      "range": {
+        "startLine": 40,
+        "startChar": 52,
+        "endLine": 40,
+        "endChar": 57
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d19eac7_affa4bdc",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "this is super odd, probably an artifact of caching scheme (IIRC, it use a minute granularity)\nlet\u0027s just use clock.Now()",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 68
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c99c49_d08180e4",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "`status.Errorf(codes.InvalidArgument, \"invalid tags: %s\", err)`",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61eb4493_1b273041",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "without comments, similar to what CountBots has, this looks mysterious\nwhy are we special-casing `len(queries) \u003d\u003d 1` case? Why do we do FirestoreMode?",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9439cf_755028cb",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "this does ~\u003d nothing when not using a transaction",
+      "range": {
+        "startLine": 93,
+        "startChar": 11,
+        "endLine": 93,
+        "endChar": 59
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1f9a57_f1440604",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T00:51:04Z",
+      "side": 1,
+      "message": "nit:\n\n```\nreturn \u0026apipb.TasksCount{\n  ...\n}, nil\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
