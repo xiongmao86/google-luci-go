@@ -118,6 +118,30 @@
       },
       "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a687258_1499ed35",
+        "filename": "buildbucket/appengine/internal/redirect/redirect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T22:56:42Z",
+      "side": 1,
+      "message": "Adding more runtime configuration and complexity (that will perpetually be a source of danger) instead of writing potentially more code, but only **once** is what technical debt is: solving the immediate problem right now, by increasing support burden forever.\n\nencryptedcookies stuff is not trivial. It may break due to changes in Cloud APIs it depends, it may be misconfigured, it may be deprecated at some point, etc. It will forever be a source of uncertainty (like any other runtime dependency). Buildbucket doesn\u0027t have a UI, it doesn\u0027t essentially need cookie-based authentication. This risk is not justified here IMO.\n\n\u003e There is no regression since Py BB also needs users to login twice to access a private build.\n\nWe should strive to improve UX of our systems when possible, not merely \"not regress\" them.\n\n---\n\nBut do as you prefer, I will not be blocking you. I thought it will be easy to move this all to Milo, but looks like it is more complicated than expected.",
+      "parentUuid": "047dd8c2_3398f3bd",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
