@@ -46,6 +46,30 @@
       },
       "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade2dbfa_e238d885",
+        "filename": "buildbucket/appengine/internal/redirect/redirect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-22T00:46:02Z",
+      "side": 1,
+      "message": "\u003eActually, what happens now if I take a build that uses any of these 3 custom view URLs and pass it to https://ci.chromium.org/b/... ? Will it just give up? Redirect back to Buildbucket?\n\nhttps://ci.chromium.org/b/8779566500532357137 shows the LUCI page instead of the skia page.",
+      "parentUuid": "b3b9084c_3091e8d1",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
