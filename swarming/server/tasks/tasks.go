@@ -36,7 +36,8 @@ func init() {
 		Prototype: (*taskdefs.PubSubNofityTask)(nil),
 		Queue:     "pubsub-go", // to replace "pubsub" taskqueue in Py.
 		Handler: func(ctx context.Context, payload proto.Message) error {
-			return errors.Reason("the handler for pubsub-v2 hasn't been implemented").Err()
+			t := payload.(*taskdefs.PubSubNofityTask)
+			return SendPubSubMsg(ctx, t)
 		},
 	})
 
