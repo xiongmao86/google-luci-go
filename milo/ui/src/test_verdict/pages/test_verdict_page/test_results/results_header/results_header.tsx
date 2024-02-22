@@ -96,7 +96,7 @@ export function ResultsHeader() {
     >
       <Tabs
         value={selectedResultIndex || 0}
-        aria-label="Test verdict runs"
+        aria-label="Test verdict results"
         sx={{
           minHeight: '30px',
         }}
@@ -111,7 +111,7 @@ export function ResultsHeader() {
             icon={getRunStatusIcon(result.result.status)}
             iconPosition="end"
             title={getTitle(result.result)}
-            label={`Run ${i + 1}`}
+            label={`Result ${i + 1}`}
           />
         ))}
       </Tabs>
