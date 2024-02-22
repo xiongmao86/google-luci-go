@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bcf81e_029bf4e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-22T22:37:12Z",
+      "side": 1,
+      "message": "PTAL\n\nThis caused the revert of the Swarming CLI \u003d\u003e pRPC switch https://g-issues.chromium.org/issues/40276579#comment21\n\nWe still need to do that to switch to pRPC everywhere.",
+      "revId": "598a076860f0553e7ed0742cf2ac5ccba81bb91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
