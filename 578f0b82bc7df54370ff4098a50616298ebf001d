@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d534acd_80df11a8",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-22T23:35:16Z",
+      "side": 1,
+      "message": "I feel like this could get repetitive in the configuration if multiple user limits are defined. Are we expecting different user_limit would have different exhaustion message?",
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
