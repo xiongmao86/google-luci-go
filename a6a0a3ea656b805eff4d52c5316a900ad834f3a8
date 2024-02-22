@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a093fa5f_9a5f08b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-22T23:44:27Z",
+      "side": 1,
+      "message": "lgtm, will stamp once https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5314296/comment/2d534acd_80df11a8/ is resolved.",
+      "revId": "a6a0a3ea656b805eff4d52c5316a900ad834f3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa901b60_7dcb6bf7",
         "filename": "cv/internal/quota/manager.go",
         "patchSetId": 4
