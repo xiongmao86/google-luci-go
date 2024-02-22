@@ -94,6 +94,30 @@
       },
       "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047dd8c2_3398f3bd",
+        "filename": "buildbucket/appengine/internal/redirect/redirect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-22T01:13:30Z",
+      "side": 1,
+      "message": "\u003e It\u0027s harm to add an extra auth check.\n\nuh, typo in my last reply. I mean \"It\u0027s no harm to add an extra auth check.\"",
+      "parentUuid": "a0e72467_a32fc272",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
