@@ -142,6 +142,30 @@
       },
       "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a47aca8_86903914",
+        "filename": "buildbucket/appengine/internal/redirect/redirect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-23T01:00:02Z",
+      "side": 1,
+      "message": "Did some research, \"/log\" are still used by some customers (e.g. ninja), although it\u0027s not too often. And for \"/log\" redirection, it\u0027s a bit tricky if we don\u0027t access \"BuildStep\" datastore entities. \n\nAll in all, we still need to do permission checking right now (at least for /log).  I revived https://crrev.com/c/5313753. But I filed a bug b/326502532 to record this future imporovement.",
+      "parentUuid": "2a687258_1499ed35",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "38711b0cfb3ef0f5bc1e051d26afb2602e2892b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
