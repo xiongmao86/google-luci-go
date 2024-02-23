@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6d52a0_5522592f",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "tiny nit: no need to spread it if we don\u0027t need to specify additional options",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 7
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393689cf_90397bf3",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "isn\u0027t this always true?",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f07e5c_74569dcf",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edb9348_b3a6839c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "useCombinedArtifacts",
+      "range": {
+        "startLine": 122,
+        "startChar": 21,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e127290e_c3601820",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "useArtifactsLoading",
+      "range": {
+        "startLine": 132,
+        "startChar": 21,
+        "endLine": 132,
+        "endChar": 36
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d49a803_30144b6b",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/link_file.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "given that this is very specialized.\nmaybe add a short comment documenting what the component does.\nAince the component itself does not enforce the artifact to be a link artifact, add that constraint to the component doc too.\n\nOptional: maybe rename this to `\u003cArtifactContentLink /\u003e`? because this is a link, with the href defined in the artifact content.",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273afb78_cf1cde83",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/link_file.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "missing `queryKey`",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2461b85b_bc521d35",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/link_file.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "maybe fallback to the raw artifact URL?\n\u003cLinkFile /\u003e is also used the display the regular artifact link list.\nIf we trigger this path, any artifact with content type `text/x-uri` but does not satisfy the content URL check will be hidden from the users.",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926fed23_780c96ba",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/link_file.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "`rel\u003d\"noopenner\"`",
+      "range": {
+        "startLine": 68,
+        "startChar": 14,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdb94b8b_fd936f69",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/text_diff.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "is there a demo with text diff?",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed524d7_209eaf1a",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/text_diff.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "use `\u003cSanitizedHtml /\u003e` so we have 2 layers of defense.",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4efbf1_69d257b2",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "Q: why does this need to be a layout effect?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2209fdca_ec64de3a",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "dispatching on window is quite fragile.\nIt could affect artifact tags from other test results if there are multiple of them. Can we change it to only work on the descendants?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048f17ee_1f1522eb",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "it\u0027s a bit odd that we show nothing when the artifacts are not loaded.\nI think the best approach would be rendering the artifact tags as loading spinners. And render the rest of the summary html as is.",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d839ecd1_5996be1d",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "use \u003cSanitizedHtml /\u003e so we have two layers of defense.",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5360d755_d3f2cd6a",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/text_artifact.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "there can not be multiple `text-artifact` declarations.\nUsers will run into errors if they manages to import both of the modules (e.g. by visiting a page with the existing \u003cmilo-result-entry /\u003e, then navigate to the new verdicts page without a hard refresh).\nI think we have to converge on one.",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f465918_cf5b4374",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/text_artifact.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-23T06:17:45Z",
+      "side": 1,
+      "message": "raw artifact URL is already implemented.\nYou can use `/raw-artifact/${artifact.name}` instead.\nUnlike `artifact.fetchUrl`, it will never expire (before the underlying artifact expires).",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
