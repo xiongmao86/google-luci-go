@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f728d9f3_10606c90",
+        "filename": "cv/api/bigquery/v1/attempt.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-23T01:29:04Z",
+      "side": 1,
+      "message": "\u003e deprecating this table and move to a new table that is run-centric.\n\nThat sounds like a great idea; resolving",
+      "parentUuid": "5c1c5dfc_5973cfbb",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "ad16391aad83e016ec7bc5b7fe2a31f65daa4512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbb00159_1bbcf9fe",
@@ -78,6 +102,30 @@
       "writtenOn": "2024-02-23T00:33:09Z",
       "side": 1,
       "message": "`create_time`, if my above comment is accepted.",
+      "range": {
+        "startLine": 60,
+        "startChar": 50,
+        "endLine": 60,
+        "endChar": 60
+      },
+      "revId": "ad16391aad83e016ec7bc5b7fe2a31f65daa4512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5c3e51_ca34f085",
+        "filename": "cv/api/bigquery/v1/attempt.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-23T01:29:04Z",
+      "side": 1,
+      "message": "n/a",
+      "parentUuid": "bbb00159_1bbcf9fe",
       "range": {
         "startLine": 60,
         "startChar": 50,
