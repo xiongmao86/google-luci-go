@@ -16,6 +16,24 @@
       "message": "I feel like this could get repetitive in the configuration if multiple user limits are defined. Are we expecting different user_limit would have different exhaustion message?",
       "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "338525ae_42ed8eb4",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-23T02:41:58Z",
+      "side": 1,
+      "message": "Have the same feeling. How about we add `ConfigGroup.UserLimitQuotaExhuastionMessage` first, and then add `UserLimit.QuotaExhuastionMessage` if there are needs for overriding the message for specific UserLimit{} configs.",
+      "parentUuid": "2d534acd_80df11a8",
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
