@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab714d8b_2992819c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-23T00:18:03Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I forgot about this CL.",
+      "revId": "058fd269229754f700339291210d4138989c9651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c7173cc_0f97d244",
+        "filename": "swarming/server/tasks/defs/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-23T00:18:03Z",
+      "side": 1,
+      "message": "nit: taskdefspb\n\npb suffix is customary to indicate this package contains generated protobuf code",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "058fd269229754f700339291210d4138989c9651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea834c1c_9bb48022",
+        "filename": "swarming/server/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-23T00:18:03Z",
+      "side": 1,
+      "message": "`swarming.taskdefs`\n\nProto package names are all living in a shared global namespace and collision there are forbidden (the binary will panic when starting). It is preferable to always use service-specific prefixes to avoid accidental collisions.\n\n(we had to deal with some pain when we needed to use multiple config protos for different services in a single binary (lucicfg), and a bunch of them were using `package config` and they were colliding with one another)",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "058fd269229754f700339291210d4138989c9651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9651aa81_4f642211",
+        "filename": "swarming/server/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-23T00:18:03Z",
+      "side": 1,
+      "message": "was enqueued",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "058fd269229754f700339291210d4138989c9651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01187a36_9dbdb849",
+        "filename": "swarming/server/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-23T00:18:03Z",
+      "side": 1,
+      "message": "Lets add it later when it is actually needed. It requires more setup (https://pkg.go.dev/go.chromium.org/luci/server/tq#hdr-Enabling_the_sweeper_on_Appengine). This is unnecessary for now.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "058fd269229754f700339291210d4138989c9651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
