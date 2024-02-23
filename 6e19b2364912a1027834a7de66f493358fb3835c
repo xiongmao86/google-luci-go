@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f617e0c_08bd8e60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-23T00:48:28Z",
+      "side": 1,
+      "message": "There are two ways to use Cloud PubSub:\n\n1. Call https://cloud.google.com/pubsub/docs/reference/rest/v1/projects.topics/publish REST API via HTTP request (either directly or via a low level API bindings library). This is relatively cheap, since Go internally contains HTTP connection pool and connections will be reused. There\u0027s no persistent state to manage. This is how we deal with PubSub in Python.\n\n2. Use high-level cloud.google.com/go/pubsub. This library is a beast. It is optimized for sending tons of messages at high throughput. It does automatic batching, maintains multiple parallel upload sessions, etc. To implement all that, it needs to maintain internal state (open gRPC connections, launch goroutines, etc). This is expensive to setup and teardown. \n\nWe should either use simple REST API, just like we did in Python, or, if we want to use cloud.google.com/go/pubsub, we should create the client and the topic **once** and then reuse them. This is how it was designed to be used. It is slow and expensive to start, but once it starts it is super fast.\n\nI propose to organize the code as \n\n```\n\ntype PubSubNotifier struct {\n  // We can share one client across all project by using\n  // client.TopicInProject(...) to create topics.\n  //\n  // This can also be replaced with a mocked client in tests.\n  // No need to abuse context when we have dedicated structs.\n  client *pubsub.Client\n  \n  // We still need to keep a cache of topics though.\n  lock sync.RWMutex\n  topics map[string]*pubsub.Topic\n  \n  ...\n}\n\n\nfunc NewPubSubNotifier(ctx context.Context, project string) (*PubSubNotifier, error) {\n  // Create the client here.\n}\n\nfunc (ps *PubSubNotifier) Stop(ctx context.Context) {\n  // Shut everything down.\n}\n\nfunc (ps *PubSubNotifier) RegisterTQTasks() {\n  tq.RegisterTaskClass(tq.TaskClass{\n    ID:        \"pubsub-go\",\n    Kind:      tq.Transactional,\n    Prototype: (*taskdefs.PubSubNofityTask)(nil),\n    Queue:     \"pubsub-go\", // to replace \"pubsub\" taskqueue in Py.\n    Handler: func(ctx context.Context, payload proto.Message) error {\n      return ps.handlePubSubNotifyTask(ctx, payload.(*taskdefs.PubSubNofityTask))\n    },\n  })\n  ...\n}\n\nfunc (ps *PubSubNotifier) handlePubSubNotifyTask(...) ... {\n  // Use ps.client, ps.topics here.\n}\n\n\n// In main.go\n\nfunc main() {\n  ...\n  server.Main(nil, modules, func(srv *server.Server) error {\n     ...\n     \n     pubSub, err :\u003d pubsub.NewPubSubNotifier(srv.Context, srv.Options.CloudProject)\n     ...\n     \n     pubSub.RegisterTQTasks()\n     srv.RegisterCleanup(pubSub.Stop)\n     \n     ...\n  }\n}\n\n```",
+      "revId": "6e19b2364912a1027834a7de66f493358fb3835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca4e5dc_2f4cd94d",
+        "filename": "swarming/server/tasks/notifications.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-23T00:48:28Z",
+      "side": 1,
+      "message": "This is slow and expensive. It will open a gRPC connection each time (just to use it once and close it).",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "6e19b2364912a1027834a7de66f493358fb3835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae0ca49_7c1ddc3c",
+        "filename": "swarming/server/tasks/notifications.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-23T00:48:28Z",
+      "side": 1,
+      "message": "This is also slow and expensive. It launches some batching machinery in background, sends only one message through it, and then closes it. This is a ton of overhead.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "6e19b2364912a1027834a7de66f493358fb3835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7beeea12_66b01cd1",
+        "filename": "swarming/server/tasks/notifications.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-23T00:48:28Z",
+      "side": 1,
+      "message": "As written, this will wait extra 10ms for now good reason (see \"DefaultPublishSettings\" in https://pkg.go.dev/cloud.google.com/go/pubsub).",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "6e19b2364912a1027834a7de66f493358fb3835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
