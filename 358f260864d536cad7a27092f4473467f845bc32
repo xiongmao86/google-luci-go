@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b302ef_4101b02e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2024-02-23T13:10:35Z",
+      "side": 1,
+      "message": "This is sort of a nitpick, but I think 400 Bad Request is a slightly better fit for this error, since we are in fact authenticated but the request is using the wrong (but still valid) token.  Either way, switching from 5xx to 4xx will disable the retry-with-exponential-backoff logic on our end, which will vastly improve the situation if this happens again (it shouldn\u0027t, because I\u0027ve landed a fix but who knows).",
+      "revId": "358f260864d536cad7a27092f4473467f845bc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0ca2939_f0496b7b",
