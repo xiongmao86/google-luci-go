@@ -28,6 +28,8 @@ export interface BackendRowsProps {
 export function BackendRows({ backend }: BackendRowsProps) {
   const task = backend.task;
   const config = backend.config;
+  const details = task.details;
+  // const bot_dimensions = details['bot_dimensions'];
 
   return (
     <>
@@ -57,6 +59,12 @@ export function BackendRows({ backend }: BackendRowsProps) {
           )}
         </td>
       </tr>
+      {typeof details['bot_dimensions'] === 'object' && typeof details['bot_dimensions']['id'] === 'string[]' && (
+        <tr>
+          <td>Bot:</td>
+          <td>{bot_dimensions['id']}</td>
+        </tr>
+      )}
       {typeof config['service_account'] === 'string' && (
         <tr>
           <td>Service Account:</td>
@@ -65,4 +73,17 @@ export function BackendRows({ backend }: BackendRowsProps) {
       )}
     </>
   );
+}
+
+function bot_id(details: {[key: string]: unknown}) {
+  if (details === undefined ) {
+    return ''
+  }
+
+  const bot_dimensions = details['bot_dimensions']
+  if (!bot_dimensions) {
+    return ''
+  }
+
+  
 }
