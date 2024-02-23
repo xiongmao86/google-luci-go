@@ -749,7 +749,7 @@ func TestHandleArchive(t *testing.T) {
 
 			Convey(`w/ CommonLabels`, func() {
 				var opts []cl.LoggerOption
-				ar.CLClientFactory = func(ctx context.Context, lp, cp string) (CLClient, error) {
+				ar.CLClientFactory = func(ctx context.Context, lp, cp string, onError func(err error)) (CLClient, error) {
 					clc, err := clcFactory(c, lp, cp)
 					clc.(*testCLClient).loggerFn = func(n string, los ...cl.LoggerOption) *cl.Logger {
 						opts = los
@@ -818,7 +818,7 @@ func TestHandleArchive(t *testing.T) {
 		})
 
 		Convey("Will ping", func() {
-			ar.CLClientFactory = func(ctx context.Context, lp, cp string) (CLClient, error) {
+			ar.CLClientFactory = func(ctx context.Context, lp, cp string, onError func(err error)) (CLClient, error) {
 				clc, err := clcFactory(c, lp, cp)
 				clc.(*testCLClient).pingFn = func(context.Context) error {
 					return errors.New("Permission Denied")
@@ -832,7 +832,7 @@ func TestHandleArchive(t *testing.T) {
 			// override the loggerFn to hook the params for the logger constructor.
 			var logID string
 			var opts []cl.LoggerOption
-			ar.CLClientFactory = func(ctx context.Context, lp, cp string) (CLClient, error) {
+			ar.CLClientFactory = func(ctx context.Context, lp, cp string, onError func(err error)) (CLClient, error) {
 				clc, err := clcFactory(c, lp, cp)
 				clc.(*testCLClient).loggerFn = func(l string, os ...cl.LoggerOption) *cl.Logger {
 					logID, opts = l, os
