@@ -34,6 +34,24 @@
       "parentUuid": "2d534acd_80df11a8",
       "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d99bb3_3aa5d82c",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-23T05:36:10Z",
+      "side": 1,
+      "message": "Should we just move all user limits related fields to a new message like\n\n```\nmessage UserLimitConfig {\n  repeated UserLimit user_limits \u003d 1;\n  UserLimit default_limit \u003d 2;\n  string run_reach_limit_message \u003d 3;\n}\n```\n\nWe can create the message and move the user_limits and default_limit into it later.\n\n\u003e then add UserLimit.QuotaExhuastionMessage if there are needs for overriding the message for specific UserLimit{} configs.\n\nthis sgtm",
+      "parentUuid": "338525ae_42ed8eb4",
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
