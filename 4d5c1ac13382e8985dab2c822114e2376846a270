@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd3fbd5_a672ee7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-25T23:19:01Z",
+      "side": 1,
+      "message": "This should fix the log streaming that is currently broken in logdog-dev.",
+      "revId": "4d5c1ac13382e8985dab2c822114e2376846a270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
