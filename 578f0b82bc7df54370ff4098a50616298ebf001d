@@ -159,6 +159,29 @@
       "parentUuid": "37170c71_97c73d8c",
       "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa648180_2be0a7d6",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-26T20:58:14Z",
+      "side": 1,
+      "message": "I think this embed an assumption that the exhaustion message for run limit and tryjob limit would be the same. I\u0027m wondering would they? Should we put this field as part of Run limit?",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 36
+      },
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
