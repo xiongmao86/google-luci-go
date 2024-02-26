@@ -280,7 +280,13 @@ func executeQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head
 		}
 	}
 
-	return multiIterate(idxs, func(suffix []byte) error {
+	iter := newMultiIterator(idxs)
+	for {
+		suffix, done := iter.next()
+		if done {
+			return nil
+		}
+
 		rawData, decodedProps := parseSuffix(kc.AppID, kc.Namespace, rq.suffixFormat, suffix, -1)
 
 		keyProp := decodedProps[len(decodedProps)-1]
@@ -293,23 +299,24 @@ func executeQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head
 			// These are internal entities and so shouldn't count to user-observable
 			// offset/limit. Real datastore doesn't include these in query output
 			// (they are 'synthetic' entities), but we store them in the main table.
-			return nil
+			continue
 		}
 
 		if offset > 0 {
 			offset--
-			return nil
+			continue
 		}
 		if hasLimit {
 			if limit <= 0 {
-				return nil
+				continue
 			}
 			limit--
 		}
 
 		if ok, pmap := strategy.handle(rawData, decodedProps); ok {
-			return cb(key, pmap, getCursorFn(suffix))
+			if err := cb(key, pmap, getCursorFn(suffix)); err != nil {
+				return err
+			}
 		}
-		return nil
-	})
+	}
 }

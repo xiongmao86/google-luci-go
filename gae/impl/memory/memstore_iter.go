@@ -45,43 +45,53 @@ type iterDefinition struct {
 	end []byte
 }
 
-func multiIterate(defs []*iterDefinition, cb func(suffix []byte) error) error {
+type multiIterator struct {
+	ts         []*iterator
+	prefixLens []int
+}
+
+func newMultiIterator(defs []*iterDefinition) *multiIterator {
 	if len(defs) == 0 {
-		return nil
+		panic("constructing empty multiIterator")
 	}
 
 	ts := make([]*iterator, len(defs))
 	prefixLens := make([]int, len(defs))
 	for i, def := range defs {
-		// bind i so that the defer below doesn't get goofed by the loop variable
-		i := i
 		ts[i] = def.mkIter()
 		prefixLens[i] = def.prefixLen
 	}
 
+	return &multiIterator{
+		ts:         ts,
+		prefixLens: prefixLens,
+	}
+}
+
+func (mi *multiIterator) next() (sfx []byte, done bool) {
 	suffix := []byte(nil)
 	skip := -1
 
 MainLoop:
 	for {
-		for idx, it := range ts {
+		for idx, it := range mi.ts {
 			if skip >= 0 && skip == idx {
 				continue
 			}
 
-			pfxLen := prefixLens[idx]
+			pfxLen := mi.prefixLens[idx]
 			it.skip(cmpbin.ConcatBytes(it.def.prefix[:pfxLen], suffix))
 			ent := it.next()
 			if ent == nil {
 				// we hit the end of an iterator, we're now done with the whole
 				// query.
-				return nil
+				return nil, true
 			}
 			sfxRO := ent.key[pfxLen:]
 
 			if bytes.Compare(sfxRO, suffix) > 0 {
 				// this row has a higher suffix than anything we've seen before. Set
-				// ourself to be the skip, and resart this loop from the top.
+				// ourself to be the skip, and restart this loop from the top.
 				suffix = append(suffix[:0], sfxRO...)
 				skip = idx
 				if idx != 0 {
@@ -91,11 +101,7 @@ MainLoop:
 			}
 		}
 
-		if err := cb(suffix); err != nil {
-			return err
-		}
-		suffix = nil
-		skip = -1
+		return suffix, false
 	}
 }
 

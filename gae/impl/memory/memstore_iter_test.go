@@ -49,6 +49,19 @@ func countItems(mc memCollection) int {
 	return count
 }
 
+func multiIterate(defs []*iterDefinition, cb func(suffix []byte) error) error {
+	iter := newMultiIterator(defs)
+	for {
+		suffix, done := iter.next()
+		if done {
+			return nil
+		}
+		if err := cb(suffix); err != nil {
+			return err
+		}
+	}
+}
+
 func TestIterator(t *testing.T) {
 	t.Parallel()
 
