@@ -390,6 +390,30 @@
       },
       "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f60c26a_c538b37a",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/text_artifact.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-26T00:31:44Z",
+      "side": 1,
+      "message": "NVM. I thought I discarded this comment. But I didn\u0027t.\nRaw artifact URL does not support length limit yet.",
+      "parentUuid": "8f465918_cf5b4374",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
