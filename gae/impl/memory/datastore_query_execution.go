@@ -25,6 +25,18 @@ import (
 	ds "go.chromium.org/luci/gae/service/datastore"
 )
 
+// noResultsIterator is ds.RawIterator representing empty list of results.
+type noResultsIterator struct{}
+
+func (noResultsIterator) Next() (*ds.Key, ds.PropertyMap, error) { return nil, nil, ds.Stop }
+func (noResultsIterator) Cursor() (ds.Cursor, error)             { return nil, nil }
+
+// erroringIterator is ds.RawIterator returning the given error.
+type erroringIterator struct{ err error }
+
+func (it erroringIterator) Next() (*ds.Key, ds.PropertyMap, error) { return nil, nil, it.err }
+func (it erroringIterator) Cursor() (ds.Cursor, error)             { return nil, it.err }
+
 type queryStrategy interface {
 	// handle decides what to do with a fetched entity before passing it to the
 	// user callback.
@@ -180,53 +192,88 @@ func countQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head m
 	return
 }
 
-func executeNamespaceQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, head memStore, cb ds.RawRunCB) error {
+func exhaustIterator(it ds.RawIterator, cb ds.RawRunCB) error {
+	for {
+		key, pmap, err := it.Next()
+		switch {
+		case err == ds.Stop:
+			return nil
+		case err != nil:
+			return err
+		}
+		if err = cb(key, pmap, it.Cursor); err != nil {
+			return err
+		}
+	}
+}
+
+var errNoNamespaceCursors = errors.New("cursors not supported for __namespace__ query")
+
+type namespaceIterator struct {
+	namespaces []string
+	idx        int
+	hasLimit   bool
+	limit      int32
+	kc         ds.KeyContext
+}
+
+func (it *namespaceIterator) Next() (*ds.Key, ds.PropertyMap, error) {
+	if it.idx >= len(it.namespaces) {
+		return nil, nil, ds.Stop
+	}
+
+	if it.hasLimit {
+		if it.limit <= 0 {
+			return nil, nil, ds.Stop
+		}
+		it.limit--
+	}
+
+	var key *ds.Key
+	if ns := it.namespaces[it.idx]; ns != "" {
+		key = it.kc.MakeKey("__namespace__", ns)
+	} else {
+		// Datastore uses an id of 1 to indicate the default namespace in its
+		// metadata API.
+		key = it.kc.MakeKey("__namespace__", 1)
+	}
+
+	it.idx++
+	return key, nil, nil
+}
+
+func (it *namespaceIterator) Cursor() (ds.Cursor, error) {
+	return nil, errNoNamespaceCursors
+}
+
+func namespaceQueryIterator(fq *ds.FinalizedQuery, kc ds.KeyContext, head memStore) ds.RawIterator {
 	// these objects have no properties, so any filters on properties cause an
 	// empty result.
 	if len(fq.EqFilters()) > 0 ||
 		len(fq.InFilters()) > 0 ||
 		len(fq.Project()) > 0 ||
 		len(fq.Orders()) > 1 {
-		return nil
+		return noResultsIterator{}
 	}
 	if !(fq.IneqFilterProp() == "" || fq.IneqFilterProp() == "__key__") {
-		return nil
+		return noResultsIterator{}
 	}
-	limit, hasLimit := fq.Limit()
-	offset, hasOffset := fq.Offset()
-	start, end := fq.Bounds()
 
-	cursErr := errors.New("cursors not supported for __namespace__ query")
-	cursFn := func() (ds.Cursor, error) { return nil, cursErr }
-	if !(start == nil && end == nil) {
-		return cursErr
+	if start, end := fq.Bounds(); !(start == nil && end == nil) {
+		return erroringIterator{err: errNoNamespaceCursors}
 	}
+
+	offset, _ := fq.Offset()
+	limit, hasLimit := fq.Limit()
 
 	kc.Namespace = ""
-	for _, ns := range namespaces(head) {
-		if hasOffset && offset > 0 {
-			offset--
-			continue
-		}
-		if hasLimit {
-			if limit <= 0 {
-				return nil
-			}
-			limit--
-		}
-		k := (*ds.Key)(nil)
-		if ns == "" {
-			// Datastore uses an id of 1 to indicate the default namespace in its
-			// metadata API.
-			k = kc.MakeKey("__namespace__", 1)
-		} else {
-			k = kc.MakeKey("__namespace__", ns)
-		}
-		if err := cb(k, nil, cursFn); err != nil {
-			return err
-		}
+	return &namespaceIterator{
+		namespaces: namespaces(head),
+		idx:        int(offset),
+		hasLimit:   hasLimit,
+		limit:      limit,
+		kc:         kc,
 	}
-	return nil
 }
 
 func executeQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head memStore, cb ds.RawRunCB) error {
@@ -239,7 +286,7 @@ func executeQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head
 	}
 
 	if rq.kind == "__namespace__" {
-		return executeNamespaceQuery(fq, kc, head, cb)
+		return exhaustIterator(namespaceQueryIterator(fq, kc, head), cb)
 	}
 
 	idxs, err := getIndexes(rq, idx)
