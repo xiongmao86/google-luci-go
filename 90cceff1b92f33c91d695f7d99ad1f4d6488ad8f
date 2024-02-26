@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3013f6_64478d1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T21:48:19Z",
+      "side": 1,
+      "message": "yep, this is what I suspected when you said that there was an issue with channels.",
+      "revId": "90cceff1b92f33c91d695f7d99ad1f4d6488ad8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209b2615_daf6acc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T21:48:19Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "90cceff1b92f33c91d695f7d99ad1f4d6488ad8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207eefb2_e7a5a356",
+        "filename": "gae/impl/memory/datastore_query_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T21:48:19Z",
+      "side": 1,
+      "message": "maybe queryStrategy should just be a function type instead...\n\n```\ntype rawEntityMatcher(rawData [][]byte, decodedProps []ds.Property) (matches bool, decoded ds.PropertyMap)\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "90cceff1b92f33c91d695f7d99ad1f4d6488ad8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
