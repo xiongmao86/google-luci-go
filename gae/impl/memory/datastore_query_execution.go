@@ -201,7 +201,15 @@ func exhaustIterator(it ds.RawIterator, cb ds.RawRunCB) error {
 		case err != nil:
 			return err
 		}
-		if err = cb(key, pmap, it.Cursor); err != nil {
+
+		// TODO(vadimsh): This closure exists exclusively to reproduce the behavior
+		// of the cursor callback that the existing RunMulti implementation
+		// incorrectly depends on. Without this closure, tests fail the same way
+		// they fail when using production datastore backend.
+		cursor, err := it.Cursor()
+		cursorCB := func() (ds.Cursor, error) { return cursor, err }
+
+		if err = cb(key, pmap, cursorCB); err != nil {
 			return err
 		}
 	}
@@ -276,65 +284,39 @@ func namespaceQueryIterator(fq *ds.FinalizedQuery, kc ds.KeyContext, head memSto
 	}
 }
 
-func executeQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head memStore, cb ds.RawRunCB) error {
-	rq, err := reduce(fq, kc, isTxn)
-	if err == ds.ErrNullQuery {
-		return nil
-	}
-	if err != nil {
-		return err
-	}
+type entityQueryIterator struct {
+	miter        *multiIterator
+	rq           *reducedQuery
+	strategy     queryStrategy
+	kc           ds.KeyContext
+	offset       int32
+	limit        int32
+	hasLimit     bool
+	cursorPrefix []byte
+	suffix       []byte
+	done         bool
+}
 
-	if rq.kind == "__namespace__" {
-		return exhaustIterator(namespaceQueryIterator(fq, kc, head), cb)
-	}
-
-	idxs, err := getIndexes(rq, idx)
-	if err == ds.ErrNullQuery {
-		return nil
-	}
-	if err != nil {
-		return err
-	}
-
-	strategy := pickQueryStrategy(fq, rq, head)
-	if strategy == nil {
-		// e.g. the normalStrategy found that there were NO entities in the current
-		// namespace.
-		return nil
-	}
-
-	offset, _ := fq.Offset()
-	limit, hasLimit := fq.Limit()
-
-	cursorPrefix := []byte(nil)
-	getCursorFn := func(suffix []byte) func() (ds.Cursor, error) {
-		return func() (ds.Cursor, error) {
-			if cursorPrefix == nil {
-				buf := &bytes.Buffer{}
-				_, err := cmpbin.WriteUint(buf, uint64(len(rq.suffixFormat)))
-				memoryCorruption(err)
-
-				for _, col := range rq.suffixFormat {
-					err := ds.Serialize.IndexColumn(buf, col)
-					memoryCorruption(err)
-				}
-				cursorPrefix = buf.Bytes()
-			}
-			// TODO(riannucci): Do we need to decrement suffix instead of increment
-			// if we're sorting by __key__ DESCENDING?
-			return queryCursor(cmpbin.ConcatBytes(cursorPrefix, increment(suffix))), nil
-		}
-	}
-
-	iter := newMultiIterator(idxs)
+func (it *entityQueryIterator) Next() (*ds.Key, ds.PropertyMap, error) {
 	for {
-		suffix, done := iter.next()
-		if done {
-			return nil
+		if it.done {
+			return nil, nil, ds.Stop
 		}
 
-		rawData, decodedProps := parseSuffix(kc.AppID, kc.Namespace, rq.suffixFormat, suffix, -1)
+		suffix, done := it.miter.next()
+		if done {
+			it.done = true
+			return nil, nil, ds.Stop
+		}
+		it.suffix = suffix
+
+		rawData, decodedProps := parseSuffix(
+			it.kc.AppID,
+			it.kc.Namespace,
+			it.rq.suffixFormat,
+			it.suffix,
+			-1,
+		)
 
 		keyProp := decodedProps[len(decodedProps)-1]
 		if keyProp.Type() != ds.PTKey {
@@ -349,21 +331,87 @@ func executeQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head
 			continue
 		}
 
-		if offset > 0 {
-			offset--
+		if it.offset > 0 {
+			it.offset--
 			continue
 		}
-		if hasLimit {
-			if limit <= 0 {
+
+		if it.hasLimit {
+			if it.limit <= 0 {
 				continue
 			}
-			limit--
+			it.limit--
 		}
 
-		if ok, pmap := strategy.handle(rawData, decodedProps); ok {
-			if err := cb(key, pmap, getCursorFn(suffix)); err != nil {
-				return err
-			}
+		if ok, pmap := it.strategy.handle(rawData, decodedProps); ok {
+			return key, pmap, nil
 		}
 	}
+}
+
+func (it *entityQueryIterator) Cursor() (ds.Cursor, error) {
+	if it.cursorPrefix == nil {
+		buf := &bytes.Buffer{}
+		_, err := cmpbin.WriteUint(buf, uint64(len(it.rq.suffixFormat)))
+		memoryCorruption(err)
+
+		for _, col := range it.rq.suffixFormat {
+			err := ds.Serialize.IndexColumn(buf, col)
+			memoryCorruption(err)
+		}
+		it.cursorPrefix = buf.Bytes()
+	}
+	// TODO(riannucci): Do we need to decrement suffix instead of increment
+	// if we're sorting by __key__ DESCENDING?
+	return queryCursor(cmpbin.ConcatBytes(it.cursorPrefix, increment(it.suffix))), nil
+}
+
+func queryIterator(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head memStore) (ds.RawIterator, error) {
+	rq, err := reduce(fq, kc, isTxn)
+	if err == ds.ErrNullQuery {
+		return noResultsIterator{}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	if rq.kind == "__namespace__" {
+		return namespaceQueryIterator(fq, kc, head), nil
+	}
+
+	idxs, err := getIndexes(rq, idx)
+	if err == ds.ErrNullQuery {
+		return noResultsIterator{}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	strategy := pickQueryStrategy(fq, rq, head)
+	if strategy == nil {
+		// e.g. the normalStrategy found that there were NO entities in the current
+		// namespace.
+		return noResultsIterator{}, nil
+	}
+
+	offset, _ := fq.Offset()
+	limit, hasLimit := fq.Limit()
+
+	return &entityQueryIterator{
+		miter:    newMultiIterator(idxs),
+		rq:       rq,
+		strategy: strategy,
+		kc:       kc,
+		offset:   offset,
+		limit:    limit,
+		hasLimit: hasLimit,
+	}, nil
+}
+
+func executeQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head memStore, cb ds.RawRunCB) error {
+	iter, err := queryIterator(fq, kc, isTxn, idx, head)
+	if err != nil {
+		return err
+	}
+	return exhaustIterator(iter, cb)
 }
