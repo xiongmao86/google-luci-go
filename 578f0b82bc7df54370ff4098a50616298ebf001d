@@ -70,6 +70,24 @@
       "parentUuid": "09d99bb3_3aa5d82c",
       "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc0afe7_1a6f5d6b",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-26T18:08:00Z",
+      "side": 1,
+      "message": "yep, I\u0027m okay with keeping the existing lucicfg api unless the quota related fields grow out of control.",
+      "parentUuid": "06eb699a_b408f89f",
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
