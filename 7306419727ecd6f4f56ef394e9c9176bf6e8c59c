@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd07986_45a08aa6",
+        "filename": "gae/filter/txnBuf/ds_txn.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T21:27:55Z",
+      "side": 1,
+      "message": "what code actually still uses txnbuf?",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 119,
+        "endChar": 17
+      },
+      "revId": "7306419727ecd6f4f56ef394e9c9176bf6e8c59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2bcda71_d3438e11",
+        "filename": "gae/service/datastore/raw_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T21:27:55Z",
+      "side": 1,
+      "message": "nit: I think this is redundant\n```suggestion\n// It is not safe for concurrent use.\n```",
+      "range": {
+        "startLine": 86,
+        "startChar": 36,
+        "endLine": 86,
+        "endChar": 69
+      },
+      "revId": "7306419727ecd6f4f56ef394e9c9176bf6e8c59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea9f90a_d75b8df4",
+        "filename": "gae/service/datastore/raw_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T21:27:55Z",
+      "side": 1,
+      "message": "can you clarify that \"Stop\" will always be returned once the iterator runs out? Or is it possible for an iterator to return Stop, and then later return additional results?",
+      "range": {
+        "startLine": 90,
+        "startChar": 37,
+        "endLine": 90,
+        "endChar": 65
+      },
+      "revId": "7306419727ecd6f4f56ef394e9c9176bf6e8c59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee89ed21_ef78f3b0",
+        "filename": "gae/service/datastore/raw_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T21:27:55Z",
+      "side": 1,
+      "message": "can we make sure that it becomes \"stuck\" in this same error state?",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "7306419727ecd6f4f56ef394e9c9176bf6e8c59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c89278_cd4476e2",
+        "filename": "gae/service/datastore/raw_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T21:27:55Z",
+      "side": 1,
+      "message": "I _think_ it points to the \u0027space\u0027 after the previously returned entity, e.g. if we had entities:\n\n```\n1 2 3 4 5 6 8 9\n```\n\nand returned the cursor from \u0027after\u0027 6, and then, before using the cursor, entity 7 was added, a query using that cursor would see 7 and then 8.",
+      "range": {
+        "startLine": 100,
+        "startChar": 72,
+        "endLine": 100,
+        "endChar": 78
+      },
+      "revId": "7306419727ecd6f4f56ef394e9c9176bf6e8c59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ec9e5e_394b9f11",
+        "filename": "gae/service/datastore/raw_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T21:27:55Z",
+      "side": 1,
+      "message": "but this will shortly change to replace Run on RawInterface entirely, right?",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 27
+      },
+      "revId": "7306419727ecd6f4f56ef394e9c9176bf6e8c59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
