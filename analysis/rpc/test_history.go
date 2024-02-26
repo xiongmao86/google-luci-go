@@ -17,20 +17,27 @@ package rpc
 import (
 	"context"
 	"fmt"
+	"strconv"
+	"time"
 	"unicode"
 	"unicode/utf8"
 
 	"golang.org/x/text/unicode/norm"
+	"google.golang.org/protobuf/types/known/durationpb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
+	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
 	"go.chromium.org/luci/resultdb/rdbperms"
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/span"
 
+	"go.chromium.org/luci/analysis/internal/gitiles"
 	"go.chromium.org/luci/analysis/internal/pagination"
 	"go.chromium.org/luci/analysis/internal/perms"
 	"go.chromium.org/luci/analysis/internal/testresults"
+	"go.chromium.org/luci/analysis/internal/testverdicts"
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
 )
@@ -40,6 +47,10 @@ func init() {
 	rdbperms.PermListTestExonerations.AddFlags(realms.UsedInQueryRealms)
 }
 
+type TestVerdictClient interface {
+	ReadTestVerdictsPerCommitPosition(ctx context.Context, options testverdicts.ReadTestVerdictsPerCommitPositionOptions) ([]*testverdicts.CommitWithVerdicts, error)
+}
+
 var pageSizeLimiter = pagination.PageSizeLimiter{
 	Default: 100,
 	Max:     1000,
@@ -47,12 +58,13 @@ var pageSizeLimiter = pagination.PageSizeLimiter{
 
 // testHistoryServer implements pb.TestHistoryServer.
 type testHistoryServer struct {
+	testVerdictClient TestVerdictClient
 }
 
 // NewTestHistoryServer returns a new pb.TestHistoryServer.
-func NewTestHistoryServer() pb.TestHistoryServer {
+func NewTestHistoryServer(tvc TestVerdictClient) pb.TestHistoryServer {
 	return &pb.DecoratedTestHistory{
-		Service:  &testHistoryServer{},
+		Service:  &testHistoryServer{testVerdictClient: tvc},
 		Postlude: gRPCifyAndLogPostlude,
 	}
 }
@@ -291,6 +303,190 @@ func validateTestIDPart(testIDPart string) error {
 		if !unicode.IsPrint(rune) {
 			return fmt.Errorf("non-printable rune %+q at byte index %d", rune, i)
 		}
+	}
+	return nil
+}
+
+// QueryCommitsWithVerdicts returns commits starting from a commit position and the test verdicts at these commits.
+func (s *testHistoryServer) QueryCommitsWithVerdicts(ctx context.Context, req *pb.QueryCommitsWithVerdictsRequest) (*pb.QueryCommitsWithVerdictsResponse, error) {
+	allowedRealms, err := perms.QueryRealmsNonEmpty(ctx, req.Project, nil, perms.ListTestResultsAndExonerations...)
+	if err != nil {
+		return nil, err
+	}
+	if err := validateQueryCommitsWithVerdictsRequest(req); err != nil {
+		return nil, invalidArgumentError(err)
+	}
+	pageSize := int64(pageSizeLimiter.Adjust(req.PageSize))
+	startPosition := req.StartCommitPosition
+	if req.PageToken != "" {
+		startPosition, err = parseQueryCommitsWithVerdictsPageToken(req.PageToken)
+		if err != nil {
+			return nil, err
+		}
+	}
+	options := testverdicts.ReadTestVerdictsPerCommitPositionOptions{
+		Project:       req.Project,
+		TestID:        req.TestId,
+		VariantHash:   req.VariantHash,
+		RefHash:       req.RefHash,
+		AllowedRealms: allowedRealms,
+		// This query aggregate over commit position so that there is at most one row per commit position.
+		// With the following setting of PositionMustGreater and NumCommits, the largest commit position in the query result must
+		// greater than startPosition unless no such commit exists.
+		PositionMustGreater: startPosition - pageSize,
+		NumCommits:          pageSize,
+	}
+	commitsWithVerdicts, err := s.testVerdictClient.ReadTestVerdictsPerCommitPosition(ctx, options)
+	if err != nil {
+		return nil, errors.Annotate(err, "read test verdicts from BigQuery").Err()
+	}
+	// Gitiles log require a commit hash to log commits from.
+	// Ideally, if we know the commit hash of the requested start_commit_position, we can just
+	// call gitiles with that.
+	// However, we don't know that and not all commit position has test verdicts.
+	// Therefore, we need to find the commit which is the closest to the start_commit_position
+	// and after start_commit_position, then calling gitiles with that commit hash.
+	// Commits starts from start_commit_position will be at offset (closest_after_commit_position - start_commit_position)
+	// in the gitiles response.
+	closestAfterCommitHash, offset, exist := closestAfterCommit(startPosition, commitsWithVerdicts)
+	if !exist {
+		return nil, errors.Reason("can't find a commit at or after start_commit_position").Err()
+	}
+
+	// We want to get (pagesize + offset) commits start from the closest_after_commit.
+	// One gitiles log call returns at most 10000 commits.
+	// It is unlikely that (pagesize + offset) will be greater than 10000, we just throw an error here if that happens.
+	requiredNumCommits := pageSize + offset
+	if requiredNumCommits > 10000 {
+		return nil, errors.Reason("not able to obtain commits").Err()
+	}
+	ref := commitsWithVerdicts[0].Ref
+	gitilesClient, err := gitiles.NewClient(ctx, ref.Gitiles.Host.String())
+	if err != nil {
+		return nil, errors.Annotate(err, "create gitiles client").Err()
+	}
+	logReq := &gitilespb.LogRequest{
+		Project:    ref.Gitiles.Project.String(),
+		Committish: closestAfterCommitHash,
+		PageSize:   int32(requiredNumCommits),
+		TreeDiff:   true,
+	}
+	logRes, err := gitilesClient.Log(ctx, logReq)
+	if err != nil {
+		return nil, errors.Annotate(err, "gitiles log").Err()
+	}
+	// The response from gitiles contains commits from closest_after_commit.
+	// Commit at the requested start position is at offset.
+	logs := logRes.Log[offset:]
+	res := []*pb.CommitWithVerdict{}
+	for i, commit := range logs {
+		pos := startPosition - int64(i)
+		commitWithVerdicts := commitWithVerdictsAtCommitPosition(commitsWithVerdicts, pos)
+		tvspb := []*pb.TestVerdict{}
+		if commitWithVerdicts != nil {
+			tvspb = toVerdictsProto(commitWithVerdicts.TestVerdicts)
+		}
+		cwv := &pb.CommitWithVerdict{
+			Commit:   commit,
+			Position: pos,
+			Verdicts: tvspb,
+		}
+		res = append(res, cwv)
+	}
+	// Page token contains the commit position where next page should start from.
+	nextPageToken := pagination.Token(fmt.Sprintf("%d", startPosition-pageSize))
+	return &pb.QueryCommitsWithVerdictsResponse{
+		CommitsWithVerdicts: res,
+		NextPageToken:       nextPageToken,
+	}, nil
+}
+
+func toVerdictsProto(bqVerdicts []*testverdicts.TestVerdict) []*pb.TestVerdict {
+	res := make([]*pb.TestVerdict, 0, len(bqVerdicts))
+	for _, tv := range bqVerdicts {
+		if !tv.HasAccess {
+			// The caller doesn't have access to this test verdict.
+			continue
+		}
+		tvpb := &pb.TestVerdict{
+			TestId:        tv.TestID,
+			VariantHash:   tv.VariantHash,
+			InvocationId:  tv.InvocationID,
+			Status:        pb.TestVerdictStatus(pb.TestVerdictStatus_value[tv.Status]),
+			PartitionTime: timestamppb.New(tv.PartitionTime),
+			Changelists:   []*pb.Changelist{},
+		}
+		if tv.PassedAvgDurationUsec.Valid {
+			tvpb.PassedAvgDuration = durationpb.New(time.Duration(int(tv.PassedAvgDurationUsec.Float64*1000)) * time.Millisecond)
+		}
+		for _, cl := range tv.Changelists {
+			tvpb.Changelists = append(tvpb.Changelists, &pb.Changelist{
+				Host:      cl.Host.String(),
+				Change:    cl.Change.Int64,
+				Patchset:  int32(cl.Patchset.Int64),
+				OwnerKind: pb.ChangelistOwnerKind(pb.ChangelistOwnerKind_value[cl.OwnerKind.String()]),
+			})
+		}
+		res = append(res, tvpb)
+	}
+	return res
+}
+
+// commitWithVerdictsAtCommitPosition find the testverdicts.CommitWithVerdicts at a certain commit position.
+// It returns nil if not found.
+func commitWithVerdictsAtCommitPosition(commits []*testverdicts.CommitWithVerdicts, commitPosition int64) *testverdicts.CommitWithVerdicts {
+	for _, commit := range commits {
+		if commitPosition == commit.Position {
+			return commit
+		}
+	}
+	return nil
+}
+
+// closestAfterCommit returns the commit hash belongs to the commit in rows which is closest (or equal) to commit at pos and after pos.
+// This function assumes rows are sorted by commit position ASC.
+func closestAfterCommit(pos int64, rows []*testverdicts.CommitWithVerdicts) (commitHash string, offset int64, exist bool) {
+	for _, r := range rows {
+		if r.Position >= pos {
+			return r.CommitHash, r.Position - pos, true
+		}
+	}
+	return "", 0, false
+}
+
+func parseQueryCommitsWithVerdictsPageToken(pageToken string) (int64, error) {
+	tokens, err := pagination.ParseToken(pageToken)
+	if err != nil {
+		return 0, invalidArgumentError(err)
+	}
+	if len(tokens) != 1 {
+		return 0, invalidArgumentError(err)
+	}
+	pos, err := strconv.Atoi(tokens[0])
+	if err != nil {
+		return 0, invalidArgumentError(err)
+	}
+	return int64(pos), nil
+}
+
+func validateQueryCommitsWithVerdictsRequest(req *pb.QueryCommitsWithVerdictsRequest) error {
+	if err := pbutil.ValidateProject(req.Project); err != nil {
+		return errors.Annotate(err, "project").Err()
+	}
+	if err := rdbpbutil.ValidateTestID(req.TestId); err != nil {
+		return errors.Annotate(err, "test_id").Err()
+	}
+	if err := ValidateVariantHash(req.VariantHash); err != nil {
+		return errors.Annotate(err, "variant_hash").Err()
+	}
+	if err := ValidateRefHash(req.RefHash); err != nil {
+		return errors.Annotate(err, "ref_hash").Err()
+	}
+	if err := pagination.ValidatePageSize(req.GetPageSize()); err != nil {
+		return errors.Annotate(err, "page_size").Err()
+	}
+	if req.StartCommitPosition <= 0 {
+		return errors.Reason("start_commit_position: must be a positive number").Err()
 	}
 	return nil
 }
