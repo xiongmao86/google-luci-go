@@ -25,6 +25,7 @@ var DatastoreFeatures = []string{
 	"AllocateIDs",
 	"DecodeCursor",
 	"Run",
+	"Iterate",
 	"Count",
 	"BeginTransaction",
 	"CommitTransaction",
@@ -39,6 +40,11 @@ type dsState struct {
 	c   context.Context
 	rds ds.RawInterface
 }
+
+type brokenRawIterator struct{ err error }
+
+func (it brokenRawIterator) Next() (*ds.Key, ds.PropertyMap, error) { return nil, nil, it.err }
+func (it brokenRawIterator) Cursor() (ds.Cursor, error)             { return nil, it.err }
 
 func (r *dsState) AllocateIDs(keys []*ds.Key, cb ds.NewKeyCB) error {
 	if len(keys) == 0 {
@@ -62,6 +68,18 @@ func (r *dsState) Run(q *ds.FinalizedQuery, cb ds.RawRunCB) error {
 	return r.run(r.c, func() error {
 		return r.rds.Run(q, cb)
 	})
+}
+
+func (r *dsState) Iterate(q *ds.FinalizedQuery) ds.RawIterator {
+	var iter ds.RawIterator
+	err := r.run(r.c, func() error {
+		iter = r.rds.Iterate(q)
+		return nil
+	})
+	if err != nil {
+		return brokenRawIterator{err}
+	}
+	return iter
 }
 
 func (r *dsState) Count(q *ds.FinalizedQuery) (int64, error) {

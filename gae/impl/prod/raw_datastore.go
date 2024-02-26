@@ -287,6 +287,10 @@ func (d *rdsImpl) Run(fq *ds.FinalizedQuery, cb ds.RawRunCB) error {
 	}
 }
 
+func (d *rdsImpl) Iterate(fq *ds.FinalizedQuery) ds.RawIterator {
+	panic("not implemented yet")
+}
+
 func (d *rdsImpl) Count(fq *ds.FinalizedQuery) (int64, error) {
 	q, err := d.fixQuery(fq)
 	if err != nil {

@@ -116,6 +116,10 @@ func (d *dsTxnBuf) Run(fq *ds.FinalizedQuery, cb ds.RawRunCB) error {
 	})
 }
 
+func (d *dsTxnBuf) Iterate(fq *ds.FinalizedQuery) ds.RawIterator {
+	panic("not implemented yet") // and likely will never be
+}
+
 func (d *dsTxnBuf) RunInTransaction(cb func(context.Context) error, opts *ds.TransactionOptions) error {
 	if !d.haveLock {
 		d.state.Lock()

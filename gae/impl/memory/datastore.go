@@ -110,6 +110,10 @@ func (d *dsImpl) Run(fq *ds.FinalizedQuery, cb ds.RawRunCB) error {
 	return err
 }
 
+func (d *dsImpl) Iterate(fq *ds.FinalizedQuery) ds.RawIterator {
+	panic("not implemented yet")
+}
+
 func (d *dsImpl) Count(fq *ds.FinalizedQuery) (ret int64, err error) {
 	idx, head := d.data.getQuerySnaps(!fq.EventuallyConsistent())
 	ret, err = countQuery(fq, d.kc, false, idx, head)
@@ -233,6 +237,10 @@ func (d *txnDsImpl) Run(q *ds.FinalizedQuery, cb ds.RawRunCB) error {
 	// add the index up front.
 	cb = d.data.parent.stripSpecialPropsRunCB(cb)
 	return executeQuery(q, d.kc, true, d.data.snap, d.data.snap, cb)
+}
+
+func (d *txnDsImpl) Iterate(fq *ds.FinalizedQuery) ds.RawIterator {
+	panic("not implemented yet")
 }
 
 func (d *txnDsImpl) Count(fq *ds.FinalizedQuery) (ret int64, err error) {

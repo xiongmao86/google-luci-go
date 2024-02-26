@@ -129,6 +129,10 @@ func (bds *boundDatastore) Run(q *ds.FinalizedQuery, cb ds.RawRunCB) error {
 	}
 }
 
+func (bds *boundDatastore) Iterate(fq *ds.FinalizedQuery) ds.RawIterator {
+	panic("not implemented yet")
+}
+
 func (bds *boundDatastore) Count(q *ds.FinalizedQuery) (int64, error) {
 	// If the query is eventually consistent, use faster server-side aggregation.
 	// For strongly-consistent queries we'll have to do local counting.

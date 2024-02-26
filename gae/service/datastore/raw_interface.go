@@ -81,6 +81,31 @@ type NewKeyCB func(idx int, key *Key, err error)
 // invoked for each supplied element.
 type DeleteMultiCB func(idx int, err error)
 
+// RawIterator can iterate over results of some query.
+//
+// It is not safe for concurrent use without external synchronization.
+type RawIterator interface {
+	// Next returns the next result and advances the cursor.
+	//
+	// When there are no more results, Stop is returned as the error. Other errors
+	// are possible if the query is incorrect, the request times out, etc. The
+	// iterator is no longer usable after such errors.
+	//
+	// If the query is keys only, the property map will be nil.
+	Next() (key *Key, val PropertyMap, err error)
+
+	// Cursor returns a cursor that can be used to resume the iteration.
+	//
+	// Such cursor can be passed to a new query via `query.Start(...)` to resume
+	// fetching the results. Note that this cursor logically points to the entity
+	// that comes **after** the entity returned by the last `Next()` call (since
+	// when resuming a query we don't want to revisit the already seen entity).
+	//
+	// If the iterator has reached its end, some cursor is still returned, since
+	// it is possible new results will appear the next time the query is resumed.
+	Cursor() (c Cursor, err error)
+}
+
 // Constraints represent implementation constraints.
 //
 // A zero-value Constraints is valid, and indicates that no constraints are
@@ -167,6 +192,16 @@ type RawInterface interface {
 	//   - query is not nil
 	//   - cb is not nil
 	Run(q *FinalizedQuery, cb RawRunCB) error
+
+	// Iterate returns an iterator over the query results.
+	//
+	// This is an alternative to Run in cases where a pull iterator is preferred
+	// over a push one. In particular such iterators are useful when joining
+	// results of multiple queries, as done by RunMulti.
+	//
+	// If there's issue with the query, the iterator will return an error on its
+	// very first Next() call.
+	Iterate(q *FinalizedQuery) RawIterator
 
 	// Count executes the given query and returns the number of entries which
 	// match it.

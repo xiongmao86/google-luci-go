@@ -26,6 +26,7 @@ type DSCounter struct {
 	DecodeCursor     Entry
 	RunInTransaction Entry
 	Run              Entry
+	Iterate          Entry
 	Count            Entry
 	DeleteMulti      Entry
 	GetMulti         Entry
@@ -51,6 +52,11 @@ func (r *dsCounter) DecodeCursor(s string) (ds.Cursor, error) {
 
 func (r *dsCounter) Run(q *ds.FinalizedQuery, cb ds.RawRunCB) error {
 	return r.c.Run.upFilterStop(r.ds.Run(q, cb))
+}
+
+func (r *dsCounter) Iterate(q *ds.FinalizedQuery) ds.RawIterator {
+	r.c.Iterate.up()
+	return r.ds.Iterate(q)
 }
 
 func (r *dsCounter) Count(q *ds.FinalizedQuery) (int64, error) {
