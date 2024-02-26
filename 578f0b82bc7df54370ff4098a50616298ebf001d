@@ -88,6 +88,24 @@
       "parentUuid": "06eb699a_b408f89f",
       "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce38219_ed47a926",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-26T18:22:42Z",
+      "side": 1,
+      "message": "\u003e this could get repetitive in the configuration if multiple user limits are defined.\n\nYes, we currently don\u0027t have a use case where the admin team might want to append different msg for different user_limit (but could, such as, have different doc for glass break and normal group or googler and non-googler, etc). So I agree this might get repetitive.\n\nMy initial idea was to handle this repetition within starlark code as mentioned in the description.\n\n\u003e How about we add ConfigGroup.UserLimitQuotaExhuastionMessage first, and then add UserLimit.QuotaExhuastionMessage if there are needs for overriding the message for specific UserLimit{} configs\n\nI felt grouping the exhaustion message together with the user_limit is more intuitive and the repetitions can be handled by adding starlark fns. Wdyt? I can update this to `UserLimitQuotaExhuastionMessage` if handling repetitions in starlark is not ideal.",
+      "parentUuid": "dfc0afe7_1a6f5d6b",
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
