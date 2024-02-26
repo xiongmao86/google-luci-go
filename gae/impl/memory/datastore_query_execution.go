@@ -185,11 +185,22 @@ func countQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head m
 			return
 		}
 	}
-	err = executeQuery(fq, kc, isTxn, idx, head, func(_ *ds.Key, _ ds.PropertyMap, _ ds.CursorCB) error {
-		ret++
-		return nil
-	})
-	return
+
+	iter, err := queryIterator(fq, kc, isTxn, idx, head)
+	if err != nil {
+		return 0, err
+	}
+
+	for {
+		switch _, _, err = iter.Next(); {
+		case err == ds.Stop:
+			return ret, nil
+		case err != nil:
+			return ret, err
+		default:
+			ret++
+		}
+	}
 }
 
 func exhaustIterator(it ds.RawIterator, cb ds.RawRunCB) error {
@@ -205,7 +216,8 @@ func exhaustIterator(it ds.RawIterator, cb ds.RawRunCB) error {
 		// TODO(vadimsh): This closure exists exclusively to reproduce the behavior
 		// of the cursor callback that the existing RunMulti implementation
 		// incorrectly depends on. Without this closure, tests fail the same way
-		// they fail when using production datastore backend.
+		// they fail when using production datastore backend. This is a bug in
+		// RunMulti.
 		cursor, err := it.Cursor()
 		cursorCB := func() (ds.Cursor, error) { return cursor, err }
 
@@ -406,12 +418,4 @@ func queryIterator(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, hea
 		limit:    limit,
 		hasLimit: hasLimit,
 	}, nil
-}
-
-func executeQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head memStore, cb ds.RawRunCB) error {
-	iter, err := queryIterator(fq, kc, isTxn, idx, head)
-	if err != nil {
-		return err
-	}
-	return exhaustIterator(iter, cb)
 }

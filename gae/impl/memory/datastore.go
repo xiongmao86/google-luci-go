@@ -100,18 +100,20 @@ func (d *dsImpl) DecodeCursor(s string) (ds.Cursor, error) {
 }
 
 func (d *dsImpl) Run(fq *ds.FinalizedQuery, cb ds.RawRunCB) error {
-	cb = d.data.stripSpecialPropsRunCB(cb)
-	idx, head := d.data.getQuerySnaps(!fq.EventuallyConsistent())
-	err := executeQuery(fq, d.kc, false, idx, head, cb)
-	if d.data.maybeAutoIndex(err) {
-		idx, head = d.data.getQuerySnaps(!fq.EventuallyConsistent())
-		err = executeQuery(fq, d.kc, false, idx, head, cb)
-	}
-	return err
+	return exhaustIterator(d.Iterate(fq), d.data.stripSpecialPropsRunCB(cb))
 }
 
 func (d *dsImpl) Iterate(fq *ds.FinalizedQuery) ds.RawIterator {
-	panic("not implemented yet")
+	idx, head := d.data.getQuerySnaps(!fq.EventuallyConsistent())
+	iter, err := queryIterator(fq, d.kc, false, idx, head)
+	if d.data.maybeAutoIndex(err) {
+		idx, head = d.data.getQuerySnaps(!fq.EventuallyConsistent())
+		iter, err = queryIterator(fq, d.kc, false, idx, head)
+	}
+	if err != nil {
+		return erroringIterator{err}
+	}
+	return iter
 }
 
 func (d *dsImpl) Count(fq *ds.FinalizedQuery) (ret int64, err error) {
@@ -225,7 +227,7 @@ func (d *txnDsImpl) DeleteMulti(keys []*ds.Key, cb ds.DeleteMultiCB) error {
 
 func (d *txnDsImpl) DecodeCursor(s string) (ds.Cursor, error) { return newCursor(s) }
 
-func (d *txnDsImpl) Run(q *ds.FinalizedQuery, cb ds.RawRunCB) error {
+func (d *txnDsImpl) Run(fq *ds.FinalizedQuery, cb ds.RawRunCB) error {
 	// note that autoIndex has no effect inside transactions. This is because
 	// the transaction guarantees a consistent view of head at the time that the
 	// transaction opens. At best, we could add the index on head, but then return
@@ -235,12 +237,15 @@ func (d *txnDsImpl) Run(q *ds.FinalizedQuery, cb ds.RawRunCB) error {
 	// It's possible that if you have full-consistency and also auto index enabled
 	// that this would make sense... but at that point you should probably just
 	// add the index up front.
-	cb = d.data.parent.stripSpecialPropsRunCB(cb)
-	return executeQuery(q, d.kc, true, d.data.snap, d.data.snap, cb)
+	return exhaustIterator(d.Iterate(fq), d.data.parent.stripSpecialPropsRunCB(cb))
 }
 
 func (d *txnDsImpl) Iterate(fq *ds.FinalizedQuery) ds.RawIterator {
-	panic("not implemented yet")
+	iter, err := queryIterator(fq, d.kc, true, d.data.snap, d.data.snap)
+	if err != nil {
+		return erroringIterator{err}
+	}
+	return iter
 }
 
 func (d *txnDsImpl) Count(fq *ds.FinalizedQuery) (ret int64, err error) {
