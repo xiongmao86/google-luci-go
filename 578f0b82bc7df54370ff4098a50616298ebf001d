@@ -224,6 +224,48 @@
       },
       "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35a2d71_081fe045",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-26T23:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf924d0e_74e9dbcf",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 36
+      },
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e0a937_b77f4411",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-26T23:21:19Z",
+      "side": 1,
+      "message": "\u003e you don\u0027t need all the changes to make quota packages return userLimit instead of policy because all you need to do is to load the config group to get the message\n\nI feel like `findRunPolicy` was a bad design from the first place given it does too many things (finds user_limit to use, creates policy_id, and returns if the user_limit is unlimited or not). So I think the update to the fn to only find the user_limit is good anyway. Especially given we don\u0027t have to make findRunPolicy return unlimited bool anymore.\n\n\u003e I think I\u0027m fine with proceeding with the current approach\n\nThanks for the approval!",
+      "parentUuid": "2221637b_d1d8030b",
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
