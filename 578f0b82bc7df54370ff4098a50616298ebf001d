@@ -200,6 +200,30 @@
       "parentUuid": "0e7391bc_ac23bab6",
       "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf924d0e_74e9dbcf",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-26T22:57:38Z",
+      "side": 1,
+      "message": "Good point, more than them being just different, the way we design notification for tryjob quota might be very different than run quota (or not). I will move this into run_limit.",
+      "parentUuid": "fa648180_2be0a7d6",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 36
+      },
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
