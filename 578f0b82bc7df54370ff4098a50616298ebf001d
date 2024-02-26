@@ -52,6 +52,24 @@
       "parentUuid": "338525ae_42ed8eb4",
       "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06eb699a_b408f89f",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-26T16:36:08Z",
+      "side": 1,
+      "message": "`user_limit_default` is a param defined in lucicfg only. I wanted to make the generated user limit config as intuitive as possible, so that the ascii proto would contain a simple list of UserLimit{}s in order.\n\nUserLimitConfig{} sounds good, but I would keep default_limit as a param in the starlark functions only.",
+      "parentUuid": "09d99bb3_3aa5d82c",
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
