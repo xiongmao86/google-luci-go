@@ -19,6 +19,7 @@ package luci.analysis.v1;
 import "google/api/field_behavior.proto";
 import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/common/proto/git/commit.proto";
 import "go.chromium.org/luci/analysis/proto/v1/common.proto";
 import "go.chromium.org/luci/analysis/proto/v1/predicate.proto";
 import "go.chromium.org/luci/analysis/proto/v1/test_verdict.proto";
@@ -46,6 +47,9 @@ service TestHistory {
   // Finds test IDs that contain the given substring in a given project that
   // were recorded in the past 90 days.
   rpc QueryTests(QueryTestsRequest) returns (QueryTestsResponse) {};
+
+  // Lists commits and the test verdicts at these commits, starting from a commit position.
+  rpc QueryCommitsWithVerdicts(QueryCommitsWithVerdictsRequest) returns (QueryCommitsWithVerdictsResponse) {};
 }
 
 // A request message for `TestHistory.Query` RPC.
@@ -261,3 +265,42 @@ message QueryTestsResponse {
   // request.
   string next_page_token = 2;
 }
+
+message QueryCommitsWithVerdictsRequest {
+  // The LUCI project.
+  string project = 1;
+  // The identifier of a test.
+  string test_id = 2;
+  // The hash of the variant.
+  string variant_hash = 3;
+  // Hash of the source branch, as 16 lowercase hexadecimal characters.
+  string ref_hash = 4;
+  // The commit position where to start listing from, inclusive.
+  int64 start_commit_position = 5;
+  // Value of next_page_token in the QueryCommitsWithVerdictsResponse to continue.
+  string page_token = 7;
+  // The number of commits to retrieve. Must be >0.
+  int32 page_size = 8;
+}
+
+message QueryCommitsWithVerdictsResponse {
+  // Commits in commit position descending order, start from the commit at start_commit_position.
+  repeated CommitWithVerdict commits_with_verdicts = 1;
+  // A page token for next QueryCommitsWithVerdictsRequest to fetch the next page of commits.
+  string next_page_token = 2;
+}
+
+message CommitWithVerdict {
+  // The git commit.
+  git.Commit commit = 1;
+  // Source position of this commit.
+  int64 position = 2;
+  // Test verdicts at this commit position.
+  // Test verdicts will be ordered by `partition_time` DESC.
+  // At most 20 verdicts will be returned here.
+  // Most of time, a test variant at the same commit position has less than 20 verdicts.
+  repeated luci.analysis.v1.TestVerdict verdicts = 3;
+}
+
+
+

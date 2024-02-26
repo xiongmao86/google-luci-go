@@ -40,3 +40,14 @@ func (fc *FakeClient) Insert(ctx context.Context, rows []*bqp.TestVerdictRow) er
 	fc.Insertions = append(fc.Insertions, rows...)
 	return nil
 }
+
+// FakeReadClient represents a fake implementation of the client to read test verdicts
+// from BigQuery, for testing.
+type FakeReadClient struct {
+	CommitsWithVerdicts []*CommitWithVerdicts
+}
+
+// ReadTestVerdictsPerCommitPosition reads test verdicts per commit.
+func (f *FakeReadClient) ReadTestVerdictsPerCommitPosition(ctx context.Context, options ReadTestVerdictsPerCommitPositionOptions) ([]*CommitWithVerdicts, error) {
+	return f.CommitsWithVerdicts, nil
+}
