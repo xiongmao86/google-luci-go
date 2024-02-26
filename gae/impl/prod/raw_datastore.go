@@ -262,33 +262,51 @@ func (d *rdsImpl) DecodeCursor(s string) (ds.Cursor, error) {
 }
 
 func (d *rdsImpl) Run(fq *ds.FinalizedQuery, cb ds.RawRunCB) error {
-	q, err := d.fixQuery(fq)
-	if err != nil {
-		return err
-	}
-
-	t := q.Run(d.aeCtx)
-
-	cfunc := func() (ds.Cursor, error) {
-		return t.Cursor()
-	}
-	tf := typeFilter{}
+	it := d.Iterate(fq)
 	for {
-		k, err := t.Next(&tf)
-		if err == datastore.Done {
+		key, pmap, err := it.Next()
+		if err == nil {
+			err = cb(key, pmap, it.Cursor)
+		}
+		switch {
+		case err == ds.Stop:
 			return nil
-		}
-		if err != nil {
-			return err
-		}
-		if err := cb(dsR2F(k), tf.pm, cfunc); err != nil {
+		case err != nil:
 			return err
 		}
 	}
 }
 
+type rawIterator struct {
+	it  *datastore.Iterator
+	err error
+}
+
+func (it *rawIterator) Next() (key *ds.Key, val ds.PropertyMap, err error) {
+	if it.err != nil {
+		return nil, nil, it.err
+	}
+	var tf typeFilter
+	switch k, err := it.it.Next(&tf); {
+	case err == datastore.Done:
+		return nil, nil, ds.Stop
+	case err != nil:
+		return nil, nil, err
+	default:
+		return dsR2F(k), tf.pm, nil
+	}
+}
+
+func (it *rawIterator) Cursor() (ds.Cursor, error) {
+	return it.it.Cursor()
+}
+
 func (d *rdsImpl) Iterate(fq *ds.FinalizedQuery) ds.RawIterator {
-	panic("not implemented yet")
+	q, err := d.fixQuery(fq)
+	if err != nil {
+		return &rawIterator{err: err}
+	}
+	return &rawIterator{it: q.Run(d.aeCtx)}
 }
 
 func (d *rdsImpl) Count(fq *ds.FinalizedQuery) (int64, error) {

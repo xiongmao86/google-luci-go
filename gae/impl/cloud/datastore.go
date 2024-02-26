@@ -97,40 +97,60 @@ func (bds *boundDatastore) DecodeCursor(s string) (ds.Cursor, error) {
 	return cursor, normalizeError(err)
 }
 
-func (bds *boundDatastore) Run(q *ds.FinalizedQuery, cb ds.RawRunCB) error {
-	it := bds.client.Run(bds, bds.prepareNativeQuery(q))
-	cursorFn := func() (ds.Cursor, error) {
-		return it.Cursor()
-	}
-
+func (bds *boundDatastore) Run(fq *ds.FinalizedQuery, cb ds.RawRunCB) error {
+	it := bds.Iterate(fq)
 	for {
-		var npl *nativePropertyLoader
-		if !q.KeysOnly() {
-			npl = &nativePropertyLoader{kc: bds.kc}
+		key, pmap, err := it.Next()
+		if err == nil {
+			err = cb(key, pmap, it.Cursor)
 		}
-		nativeKey, err := it.Next(npl)
-		if err != nil {
-			if err == iterator.Done {
-				return nil
-			}
-			return normalizeError(err)
-		}
-
-		var pmap ds.PropertyMap
-		if npl != nil {
-			pmap = npl.pmap
-		}
-		if err := cb(nativeKeyToGAE(bds.kc, nativeKey), pmap, cursorFn); err != nil {
-			if err == ds.Stop {
-				return nil
-			}
-			return normalizeError(err)
+		switch {
+		case err == ds.Stop:
+			return nil
+		case err != nil:
+			return err
 		}
 	}
 }
 
+type rawIterator struct {
+	it       *datastore.Iterator
+	keysOnly bool
+	kc       ds.KeyContext
+}
+
+func (it *rawIterator) Next() (key *ds.Key, val ds.PropertyMap, err error) {
+	var npl *nativePropertyLoader
+	if !it.keysOnly {
+		npl = &nativePropertyLoader{kc: it.kc}
+	}
+
+	nativeKey, err := it.it.Next(npl)
+	switch {
+	case err == iterator.Done:
+		return nil, nil, ds.Stop
+	case err != nil:
+		return nil, nil, normalizeError(err)
+	}
+
+	var pmap ds.PropertyMap
+	if npl != nil {
+		pmap = npl.pmap
+	}
+
+	return nativeKeyToGAE(it.kc, nativeKey), pmap, nil
+}
+
+func (it *rawIterator) Cursor() (ds.Cursor, error) {
+	return it.it.Cursor()
+}
+
 func (bds *boundDatastore) Iterate(fq *ds.FinalizedQuery) ds.RawIterator {
-	panic("not implemented yet")
+	return &rawIterator{
+		it:       bds.client.Run(bds, bds.prepareNativeQuery(fq)),
+		keysOnly: fq.KeysOnly(),
+		kc:       bds.kc,
+	}
 }
 
 func (bds *boundDatastore) Count(q *ds.FinalizedQuery) (int64, error) {
