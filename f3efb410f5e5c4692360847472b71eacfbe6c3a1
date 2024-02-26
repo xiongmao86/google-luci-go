@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575340e2_0e5ceb21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T23:45:51Z",
+      "side": 1,
+      "message": "`:shrek:`",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "f3efb410f5e5c4692360847472b71eacfbe6c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09306a2c_fecc358f",
+        "filename": "gae/impl/memory/datastore_query_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-02-26T23:45:51Z",
+      "side": 1,
+      "message": "hm... is this because it.Cursor() was being implicitly called before, and now it\u0027s not? I\u0027m not following the bug or remedy here :/",
+      "revId": "f3efb410f5e5c4692360847472b71eacfbe6c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
