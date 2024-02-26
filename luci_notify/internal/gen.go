@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package internal holds code that is internal to LUCI Notify.  See also the `notify` package.
 package internal
 
 //go:generate cproto -discovery=false

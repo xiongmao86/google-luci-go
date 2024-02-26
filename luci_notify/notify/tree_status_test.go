@@ -116,7 +116,7 @@ func TestUpdateTrees(t *testing.T) {
 		cleanup := func() {
 			var treeClosers []*config.TreeCloser
 			So(datastore.GetAll(c, datastore.NewQuery("TreeClosers"), &treeClosers), ShouldBeNil)
-			datastore.Delete(c, treeClosers)
+			_ = datastore.Delete(c, treeClosers)
 		}
 
 		// Helper function for basic tests. Sets an initial tree state, adds two tree closers
@@ -143,14 +143,14 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder1),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         builder1Status,
 				Timestamp:      time.Now().UTC(),
 			}), ShouldBeNil)
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder2),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         builder2Status,
 				Timestamp:      time.Now().UTC(),
 			}), ShouldBeNil)
@@ -203,7 +203,7 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder1),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      time.Now().UTC(),
 			}), ShouldBeNil)
@@ -232,7 +232,7 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder1),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Closed,
 				Timestamp:      evenEarlierTime,
 			}), ShouldBeNil)
@@ -262,7 +262,7 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder1),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Closed,
 				Timestamp:      time.Now().UTC(),
 			}), ShouldBeNil)
@@ -298,21 +298,21 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder1),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      time.Now().UTC(),
 			}), ShouldBeNil)
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder2),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      time.Now().UTC(),
 			}), ShouldBeNil)
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder3),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      time.Now().UTC(),
 			}), ShouldBeNil)
@@ -320,21 +320,21 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder2),
 				TreeStatusHost: "v8-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      time.Now().UTC(),
 			}), ShouldBeNil)
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder3),
 				TreeStatusHost: "v8-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      time.Now().UTC(),
 			}), ShouldBeNil)
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder4),
 				TreeStatusHost: "v8-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Closed,
 				Timestamp:      earlierTime,
 				Message:        "Correct message",
@@ -371,7 +371,7 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder1),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Closed,
 				Timestamp:      evenEarlierTime,
 			}), ShouldBeNil)
@@ -405,13 +405,13 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder1),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      evenEarlierTime,
 			}, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder2),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Closed,
 				Timestamp:      evenEarlierTime,
 			}), ShouldBeNil)
@@ -444,13 +444,13 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder1),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      time.Now().UTC(),
 			}, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder2),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Closed,
 				Timestamp:      evenEarlierTime,
 			}), ShouldBeNil)
@@ -487,13 +487,13 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder1),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      time.Now().UTC(),
 			}, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder5),
 				TreeStatusHost: "infra-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Closed,
 				Timestamp:      time.Now().UTC(),
 				Message:        "Close it up!",
@@ -546,25 +546,25 @@ func TestUpdateTrees(t *testing.T) {
 			So(datastore.Put(c, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder1),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      time.Now().UTC(),
 			}, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder5),
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Closed,
 				Timestamp:      time.Now().UTC(),
 			}, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder2),
 				TreeStatusHost: "infra-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Open,
 				Timestamp:      time.Now().UTC(),
 			}, &config.TreeCloser{
 				BuilderKey:     datastore.KeyForObj(c, builder6),
 				TreeStatusHost: "infra-status.appspot.com",
-				TreeCloser:     notifypb.TreeCloser{},
+				TreeCloser:     &notifypb.TreeCloser{},
 				Status:         config.Closed,
 				Timestamp:      time.Now().UTC(),
 			}), ShouldBeNil)

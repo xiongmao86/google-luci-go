@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package notify implements the business logic of LUCI Notify email and tree status notifications.
 package notify
 
 import (
@@ -27,7 +28,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/golang/protobuf/ptypes"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 
@@ -78,7 +78,9 @@ func createEmailTasks(c context.Context, recipients []EmailNotify, input *notify
 		// Note: this buffer should not be reused.
 		buf := &bytes.Buffer{}
 		gz := gzip.NewWriter(buf)
-		io.WriteString(gz, body)
+		if _, err := io.WriteString(gz, body); err != nil {
+			panic("failed to write HTML body in memory")
+		}
 		if err := gz.Close(); err != nil {
 			panic("failed to gzip HTML body in memory")
 		}
@@ -104,9 +106,9 @@ func createEmailTasks(c context.Context, recipients []EmailNotify, input *notify
 		}
 		seen.Add(emailKey)
 
-		task := *taskTemplates[name] // copy
+		task := taskTemplates[name] // copy
 		task.Recipients = []string{r.Email}
-		tasks[emailKey] = &task
+		tasks[emailKey] = task
 	}
 	return tasks, nil
 }
@@ -125,7 +127,7 @@ func isRecipientAllowed(c context.Context, recipient string, build *buildbucketp
 
 // BlamelistRepoAllowset computes the aggregate repository allowlist for all
 // blamelist notification configurations in a given set of notifications.
-func BlamelistRepoAllowset(notifications notifypb.Notifications) stringset.Set {
+func BlamelistRepoAllowset(notifications *notifypb.Notifications) stringset.Set {
 	allowset := stringset.New(0)
 	for _, notification := range notifications.GetNotifications() {
 		blamelistInfo := notification.GetNotifyBlamelist()
@@ -168,8 +170,8 @@ func ComputeRecipients(c context.Context, notifications []ToNotify, inputBlame [
 			if err != nil {
 				return nil, errors.Annotate(err, "failed to get data from %q", url).Err()
 			}
-
 			defer response.Body.Close()
+
 			bytes, err := io.ReadAll(response.Body)
 			if err != nil {
 				return nil, errors.Annotate(err, "failed to read response body from %q", url).Err()
@@ -402,14 +404,14 @@ func UpdateTreeClosers(c context.Context, build *Build, oldStatus buildbucketpb.
 	// Don't update the status at all unless we have a definite
 	// success or failure - infra failures, for example, shouldn't
 	// cause us to close or re-open the tree.
-	if build.Status != buildbucketpb.Status_SUCCESS && build.Status != buildbucketpb.Status_FAILURE {
+	if build.Build.Status != buildbucketpb.Status_SUCCESS && build.Build.Status != buildbucketpb.Status_FAILURE {
 		return nil
 	}
 
-	project := &config.Project{Name: build.Builder.Project}
+	project := &config.Project{Name: build.Build.Builder.Project}
 	parentBuilder := &config.Builder{
 		ProjectKey: datastore.KeyForObj(c, project),
-		ID:         getBuilderID(&build.Build),
+		ID:         getBuilderID(build.Build),
 	}
 	q := datastore.NewQuery("TreeCloser").Ancestor(datastore.KeyForObj(c, parentBuilder))
 	var toUpdate []*config.TreeCloser
@@ -420,18 +422,19 @@ func UpdateTreeClosers(c context.Context, build *Build, oldStatus buildbucketpb.
 	for _, tc := range toUpdate {
 		newStatus := config.Open
 		var steps []*buildbucketpb.Step
-		if build.Status == buildbucketpb.Status_FAILURE {
+		if build.Build.Status == buildbucketpb.Status_FAILURE {
 			t := tc.TreeCloser
 			var match bool
-			if match, steps = matchingSteps(findFailingSteps(&build.Build), t.FailedStepRegexp, t.FailedStepRegexpExclude); match {
+			if match, steps = matchingSteps(findFailingSteps(build.Build), t.FailedStepRegexp, t.FailedStepRegexpExclude); match {
 				newStatus = config.Closed
 			}
 		}
 
 		tc.Status = newStatus
-		var err error
-		if tc.Timestamp, err = ptypes.Timestamp(build.EndTime); err != nil {
-			logging.Warningf(c, "Build EndTime is invalid (%s), defaulting to time.Now()", err)
+		if build.Build.EndTime.IsValid() {
+			tc.Timestamp = build.Build.EndTime.AsTime()
+		} else {
+			logging.Warningf(c, "Build EndTime is invalid, defaulting to time.Now()")
 			tc.Timestamp = time.Now().UTC()
 		}
 
@@ -443,7 +446,7 @@ func UpdateTreeClosers(c context.Context, build *Build, oldStatus buildbucketpb.
 			tc.Message = bundle.GenerateStatusMessage(c, tc.TreeCloser.Template,
 				&notifypb.TemplateInput{
 					BuildbucketHostname: build.BuildbucketHostname,
-					Build:               &build.Build,
+					Build:               build.Build,
 					OldStatus:           oldStatus,
 					MatchingFailedSteps: steps,
 				})

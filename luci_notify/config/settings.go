@@ -94,11 +94,11 @@ func updateSettings(c context.Context) error {
 	return datastore.RunInTransaction(c, func(c context.Context) error {
 		oldSettings := Settings{}
 		err := datastore.Get(c, &oldSettings)
-		switch err {
-		case datastore.ErrNoSuchEntity:
+		switch {
+		case errors.Is(err, datastore.ErrNoSuchEntity):
 			// This might be the first time this has run, so a warning here is ok.
 			logging.WithError(err).Warningf(c, "no existing service config")
-		case nil:
+		case err == nil:
 			// Continue
 		default:
 			return errors.Annotate(err, "loading existing config").Err()

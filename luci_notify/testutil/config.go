@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package testutil contains utility functions used in tests.
 package testutil
 
 import (

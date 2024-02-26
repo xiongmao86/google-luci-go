@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package config manages the configuration and types for LUCI Notify.
 package config
 
 import (
@@ -175,7 +176,9 @@ func updateProjectNotifiers(ctx context.Context, parentKey *datastore.Key, notif
 
 		// Lookup the builders and tree closers in the datastore, if they're not
 		// found that's OK since there could be new entities being initialized.
-		datastore.Get(ctx, builders, treeClosers)
+		if err := datastore.Get(ctx, builders, treeClosers); err != nil && errors.Is(err, datastore.ErrNoSuchEntity) {
+			return errors.Annotate(err, "lookup builders").Err()
+		}
 
 		toSave := make([]any, 0, 1+len(notifiers))
 		builderIndex := 0
@@ -192,7 +195,7 @@ func updateProjectNotifiers(ctx context.Context, parentKey *datastore.Key, notif
 
 				for _, cfgTreeCloser := range cfgNotifier.TreeClosers {
 					treeCloser := treeClosers[treeCloserIndex]
-					treeCloser.TreeCloser = *cfgTreeCloser
+					treeCloser.TreeCloser = cfgTreeCloser
 
 					// Default the status to "Open" for new TreeClosers that we haven't
 					// yet seen any builds for.

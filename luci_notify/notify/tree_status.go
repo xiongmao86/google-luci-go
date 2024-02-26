@@ -78,8 +78,8 @@ func NewHTTPTreeStatusClient(ctx context.Context, luciTreeStatusHost string) (*h
 	}
 
 	return &httpTreeStatusClient{
-		getFunc:  getHttp,
-		postFunc: postHttp,
+		getFunc:  getHTTP,
+		postFunc: postHTTP,
 		client:   tspb.NewTreeStatusPRPCClient(prpcClient),
 	}, nil
 }
@@ -102,7 +102,7 @@ func (ts *httpTreeStatusClient) getStatus(c context.Context, host string) (*tree
 		return nil, errors.Annotate(err, "failed to unmarshal JSON").Err()
 	}
 
-	var status config.TreeCloserStatus = config.Closed
+	var status = config.Closed
 	if r.CanCommitFreely {
 		status = config.Open
 	}
@@ -170,13 +170,13 @@ func (ts *httpTreeStatusClient) postStatus(ctx context.Context, host, message st
 
 }
 
-func getHttp(c context.Context, url string) ([]byte, error) {
-	response, err := makeHttpRequest(c, url, "GET")
+func getHTTP(c context.Context, url string) ([]byte, error) {
+	response, err := makeHTTPRequest(c, url, "GET")
 	if err != nil {
 		return nil, err
 	}
-
 	defer response.Body.Close()
+
 	bytes, err := io.ReadAll(response.Body)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to read response body from %q", url).Err()
@@ -185,13 +185,12 @@ func getHttp(c context.Context, url string) ([]byte, error) {
 	return bytes, nil
 }
 
-func postHttp(c context.Context, url string) error {
-	response, err := makeHttpRequest(c, url, "POST")
+func postHTTP(c context.Context, url string) error {
+	response, err := makeHTTPRequest(c, url, "POST")
 	if err != nil {
 		return err
 	}
-
-	response.Body.Close()
+	defer response.Body.Close()
 
 	// If the operation succeeded, the status app will apply the update, and
 	// then redirect back to the main page. Let's also check for a 200, as this
@@ -203,7 +202,7 @@ func postHttp(c context.Context, url string) error {
 	return fmt.Errorf("POST to %q returned unexpected status code %d", url, response.StatusCode)
 }
 
-func makeHttpRequest(c context.Context, url, method string) (*http.Response, error) {
+func makeHTTPRequest(c context.Context, url, method string) (*http.Response, error) {
 	transport, err := auth.GetRPCTransport(c, auth.AsSelf)
 	if err != nil {
 		return nil, err
@@ -279,7 +278,7 @@ func updateTrees(c context.Context, ts treeStatusClient) error {
 					switch err := datastore.Get(c, project); {
 					// The project was deleted since the previous time we fetched it just above.
 					// In this case, just move on, since the project is no more.
-					case err == datastore.ErrNoSuchEntity:
+					case errors.Is(err, datastore.ErrNoSuchEntity):
 						logging.Infof(c, "Project %s removed between queries, ignoring it", project.Name)
 						return nil
 					case err != nil:

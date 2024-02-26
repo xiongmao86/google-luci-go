@@ -30,6 +30,7 @@ import (
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
+
 	"go.chromium.org/luci/luci_notify/api/config"
 	"go.chromium.org/luci/luci_notify/mailtmpl"
 )
@@ -57,7 +58,7 @@ func main() {
 	flag.StringVar(&f.BuildbucketHostname, "buildbucket-hostname", chromeinfra.BuildbucketHost, "Buildbucket hostname")
 
 	flag.Usage = func() {
-		fmt.Fprintf(flag.CommandLine.Output(), text.Doc(`
+		fmt.Fprint(flag.CommandLine.Output(), text.Doc(`
 			Usage: preview_email TEMPLATE_FILE [BUILD]
 
 			BUILD is a path to a buildbucket.v2.Build JSON file

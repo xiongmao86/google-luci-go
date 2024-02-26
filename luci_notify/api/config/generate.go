@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package config holds proto definitions for the configuraiton of LUCI Notify.
 package config
 
 //go:generate cproto -discovery=false

@@ -252,12 +252,14 @@ func TestValidation(t *testing.T) {
 		validFileContent := []byte("a\n\nb")
 
 		Convey("valid", func() {
-			validateEmailTemplateFile(ctx, "projects/x", "luci-notify/email-templates/a.template", validFileContent)
+			err := validateEmailTemplateFile(ctx, "projects/x", "luci-notify/email-templates/a.template", validFileContent)
+			So(err, ShouldBeNil)
 			So(ctx.Finalize(), ShouldBeNil)
 		})
 
 		Convey("invalid char", func() {
-			validateEmailTemplateFile(ctx, "projects/x", "luci-notify/email-templates/A.template", validFileContent)
+			err := validateEmailTemplateFile(ctx, "projects/x", "luci-notify/email-templates/A.template", validFileContent)
+			So(err, ShouldBeNil)
 			So(ctx.Finalize(), ShouldErrLike, "does not match")
 		})
 	})

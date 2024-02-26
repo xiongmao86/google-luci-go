@@ -43,7 +43,7 @@ type CheckoutFunc func(context.Context, *Build) (Checkout, error)
 // to a build by querying LogDog for a source manifest stream associated with
 // that build. It assumes that the build has exactly one source manifest.
 func srcmanCheckout(c context.Context, build *Build) (Checkout, error) {
-	if build.Infra == nil || build.Infra.Logdog == nil || build.Infra.Logdog.Hostname == "" {
+	if build.Build.Infra == nil || build.Build.Infra.Logdog == nil || build.Build.Infra.Logdog.Hostname == "" {
 		return nil, errors.Reason("logdog hostname is not set in the build proto").Err()
 	}
 	transport, err := auth.GetRPCTransport(c, auth.AsSelf)
@@ -52,14 +52,14 @@ func srcmanCheckout(c context.Context, build *Build) (Checkout, error) {
 	}
 	client := coordinator.NewClient(&prpc.Client{
 		C:       &http.Client{Transport: transport},
-		Host:    build.Infra.Logdog.Hostname,
+		Host:    build.Build.Infra.Logdog.Hostname,
 		Options: prpc.DefaultOptions(),
 	})
 	qo := coordinator.QueryOptions{
 		ContentType: srcman.ContentTypeSourceManifest,
 	}
-	logProject := build.Infra.Logdog.Project
-	logPath := path.Join(build.Infra.Logdog.Prefix, "+", "**")
+	logProject := build.Build.Infra.Logdog.Project
+	logPath := path.Join(build.Build.Infra.Logdog.Prefix, "+", "**")
 
 	// Perform the query, capturing exactly one log stream and erroring otherwise.
 	var log *coordinator.LogStream
@@ -72,7 +72,7 @@ func srcmanCheckout(c context.Context, build *Build) (Checkout, error) {
 		return nil, grpcutil.WrapIfTransient(err)
 	case log == nil:
 		logging.Infof(c, "unable to find source manifest in project %s at path %s",
-			build.Infra.Logdog.Project, logPath)
+			build.Build.Infra.Logdog.Project, logPath)
 		return nil, nil
 	}
 

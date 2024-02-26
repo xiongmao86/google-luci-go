@@ -12,15 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Define the constants to use in notify
 package notify
+
+// Define the constants to use in notify
 
 import (
 	"time"
 )
 
-const PUBSUB_POST_REQUEST_TIMEOUT = 60 * time.Second
+const PubsubPostRequestTimeout = 60 * time.Second
 
-// As Logdog request is a component of pubsub post request,
-// LOGDOG_REQUEST_TIMEOUT should be smaller than PUBSUB_POST_REQUEST_TIMEOUT
-const LOGDOG_REQUEST_TIMEOUT = 30 * time.Second
+// LogdogRequestTimeout is the timeout used when calling LogDog.
+// As Logdog request is a component of pubsub post request
+// should be smaller than PUBSUB_POST_REQUEST_TIMEOUT
+const LogdogRequestTimeout = 30 * time.Second

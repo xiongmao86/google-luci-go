@@ -19,6 +19,8 @@ import (
 	"net/http"
 
 	"github.com/golang/protobuf/proto"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
@@ -33,8 +35,6 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/tq"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 
 	pb "go.chromium.org/luci/luci_notify/api/service/v1"
 	"go.chromium.org/luci/luci_notify/config"
@@ -84,7 +84,7 @@ func main() {
 		// Buildbucket Pub/Sub endpoint.
 		srv.Routes.POST("/_ah/push-handlers/buildbucket", nil,
 			func(c *router.Context) {
-				ctx, cancel := context.WithTimeout(c.Request.Context(), notify.PUBSUB_POST_REQUEST_TIMEOUT)
+				ctx, cancel := context.WithTimeout(c.Request.Context(), notify.PubsubPostRequestTimeout)
 				defer cancel()
 				c.Request = c.Request.WithContext(ctx)
 

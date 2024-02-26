@@ -56,7 +56,7 @@ import (
 
 func dummyBuildWithEmails(builder string, status buildbucketpb.Status, creationTime time.Time, revision string, notifyEmails ...EmailNotify) *Build {
 	ret := &Build{
-		Build: buildbucketpb.Build{
+		Build: &buildbucketpb.Build{
 			Builder: &buildbucketpb.BuilderID{
 				Project: "chromium",
 				Bucket:  "ci",
@@ -79,7 +79,7 @@ func dummyBuildWithEmails(builder string, status buildbucketpb.Status, creationT
 
 func dummyBuildWithFailingSteps(status buildbucketpb.Status, failingSteps []string) *Build {
 	build := &Build{
-		Build: buildbucketpb.Build{
+		Build: &buildbucketpb.Build{
 			Builder: &buildbucketpb.BuilderID{
 				Project: "chromium",
 				Bucket:  "ci",
@@ -284,14 +284,14 @@ func TestHandleBuild(t *testing.T) {
 
 		verifyBuilder := func(build *Build, revision string, checkout Checkout) {
 			datastore.GetTestable(c).CatchupIndexes()
-			id := getBuilderID(&build.Build)
+			id := getBuilderID(build.Build)
 			builder := config.Builder{
 				ProjectKey: datastore.KeyForObj(c, project),
 				ID:         id,
 			}
 			So(datastore.Get(c, &builder), ShouldBeNil)
 			So(builder.Revision, ShouldResemble, revision)
-			So(builder.Status, ShouldEqual, build.Status)
+			So(builder.Status, ShouldEqual, build.Build.Status)
 			expectCommits := checkout.ToGitilesCommits()
 			So(builder.GitilesCommits, ShouldResembleProto, expectCommits)
 		}
@@ -355,7 +355,7 @@ func TestHandleBuild(t *testing.T) {
 
 		Convey(`no revision`, func() {
 			build := &Build{
-				Build: buildbucketpb.Build{
+				Build: &buildbucketpb.Build{
 					Builder: &buildbucketpb.BuilderID{
 						Project: "chromium",
 						Bucket:  "ci",
@@ -393,7 +393,7 @@ func TestHandleBuild(t *testing.T) {
 			verifyBuilder(build, rev1, nil)
 
 			newBuild := &Build{
-				Build: buildbucketpb.Build{
+				Build: &buildbucketpb.Build{
 					Builder: &buildbucketpb.BuilderID{
 						Project: "chromium",
 						Bucket:  "ci",
@@ -429,7 +429,7 @@ func TestHandleBuild(t *testing.T) {
 			verifyBuilder(build, rev1, nil)
 
 			newBuild := dummyBuildWithEmails("test-builder-3", buildbucketpb.Status_FAILURE, newTime, rev2)
-			newBuild.Id++
+			newBuild.Build.Id++
 			assertTasks(newBuild, mockCheckoutFunc(nil), successEmail, failEmail, changeEmail)
 			verifyBuilder(newBuild, rev2, nil)
 		})
@@ -440,19 +440,19 @@ func TestHandleBuild(t *testing.T) {
 			verifyBuilder(build, rev1, nil)
 
 			newBuild := dummyBuildWithEmails("test-builder-3", buildbucketpb.Status_FAILURE, newTime, rev2, propEmail)
-			newBuild.Id++
+			newBuild.Build.Id++
 			assertTasks(newBuild, mockCheckoutFunc(nil), successEmail, propEmail, failEmail, changeEmail, propEmail)
 			verifyBuilder(newBuild, rev2, nil)
 		})
 
 		Convey(`out-of-order creation time`, func() {
 			build := dummyBuildWithEmails("test-builder-4", buildbucketpb.Status_SUCCESS, newTime, rev1)
-			build.Id = 2
+			build.Build.Id = 2
 			assertTasks(build, mockCheckoutFunc(nil), successEmail)
 			verifyBuilder(build, rev1, nil)
 
 			oldBuild := dummyBuildWithEmails("test-builder-4", buildbucketpb.Status_FAILURE, oldTime, rev1)
-			oldBuild.Id = 1
+			oldBuild.Build.Id = 1
 			assertTasks(oldBuild, mockCheckoutFunc(nil), successEmail, failEmail)
 			grepLog("old time")
 		})
@@ -472,7 +472,7 @@ func TestHandleBuild(t *testing.T) {
 			verifyBuilder(build, rev1, checkoutOld)
 
 			newBuild := dummyBuildWithEmails(builderID, buildbucketpb.Status_FAILURE, newTime, rev2)
-			newBuild.Id++
+			newBuild.Build.Id++
 			assertTasks(newBuild, mockCheckoutFunc(checkoutNew), emails...)
 			verifyBuilder(newBuild, rev2, checkoutNew)
 		}
@@ -491,13 +491,13 @@ func TestHandleBuild(t *testing.T) {
 			verifyBuilder(build, rev1, checkoutOld)
 
 			newBuild := dummyBuildWithEmails("test-builder-blamelist-2", buildbucketpb.Status_FAILURE, newTime, rev2)
-			newBuild.Id++
+			newBuild.Build.Id++
 			assertTasks(newBuild, mockCheckoutFunc(nil), changeEmail)
 			verifyBuilder(newBuild, rev2, checkoutOld)
 
 			newestTime := time.Date(2017, 2, 3, 12, 59, 9, 0, time.UTC)
 			newestBuild := dummyBuildWithEmails("test-builder-blamelist-2", buildbucketpb.Status_SUCCESS, newestTime, rev2)
-			newestBuild.Id++
+			newestBuild.Build.Id++
 			assertTasks(newestBuild, mockCheckoutFunc(checkoutNew), changeEmail, commit1Email)
 			verifyBuilder(newestBuild, rev2, checkoutNew)
 		})
@@ -511,25 +511,25 @@ func TestHandleBuild(t *testing.T) {
 		})
 
 		Convey(`failure type infra`, func() {
-			infra_failure_build := dummyBuildWithEmails("test-builder-infra-1", buildbucketpb.Status_SUCCESS, oldTime, rev2)
-			assertTasks(infra_failure_build, mockCheckoutFunc(nil))
+			infraFailureBuild := dummyBuildWithEmails("test-builder-infra-1", buildbucketpb.Status_SUCCESS, oldTime, rev2)
+			assertTasks(infraFailureBuild, mockCheckoutFunc(nil))
 
-			infra_failure_build = dummyBuildWithEmails("test-builder-infra-1", buildbucketpb.Status_FAILURE, newTime, rev2)
-			assertTasks(infra_failure_build, mockCheckoutFunc(nil))
+			infraFailureBuild = dummyBuildWithEmails("test-builder-infra-1", buildbucketpb.Status_FAILURE, newTime, rev2)
+			assertTasks(infraFailureBuild, mockCheckoutFunc(nil))
 
-			infra_failure_build = dummyBuildWithEmails("test-builder-infra-1", buildbucketpb.Status_INFRA_FAILURE, newTime2, rev2)
-			assertTasks(infra_failure_build, mockCheckoutFunc(nil), infraFailEmail)
+			infraFailureBuild = dummyBuildWithEmails("test-builder-infra-1", buildbucketpb.Status_INFRA_FAILURE, newTime2, rev2)
+			assertTasks(infraFailureBuild, mockCheckoutFunc(nil), infraFailEmail)
 		})
 
 		Convey(`failure type mixed`, func() {
-			failure_and_infra_failure_build := dummyBuildWithEmails("test-builder-failure-and-infra-failures-1", buildbucketpb.Status_SUCCESS, oldTime, rev2)
-			assertTasks(failure_and_infra_failure_build, mockCheckoutFunc(nil))
+			failureAndInfraFailureBuild := dummyBuildWithEmails("test-builder-failure-and-infra-failures-1", buildbucketpb.Status_SUCCESS, oldTime, rev2)
+			assertTasks(failureAndInfraFailureBuild, mockCheckoutFunc(nil))
 
-			failure_and_infra_failure_build = dummyBuildWithEmails("test-builder-failure-and-infra-failures-1", buildbucketpb.Status_FAILURE, newTime, rev2)
-			assertTasks(failure_and_infra_failure_build, mockCheckoutFunc(nil), failAndInfraFailEmail)
+			failureAndInfraFailureBuild = dummyBuildWithEmails("test-builder-failure-and-infra-failures-1", buildbucketpb.Status_FAILURE, newTime, rev2)
+			assertTasks(failureAndInfraFailureBuild, mockCheckoutFunc(nil), failAndInfraFailEmail)
 
-			failure_and_infra_failure_build = dummyBuildWithEmails("test-builder-failure-and-infra-failures-1", buildbucketpb.Status_INFRA_FAILURE, newTime2, rev2)
-			assertTasks(failure_and_infra_failure_build, mockCheckoutFunc(nil), failAndInfraFailEmail)
+			failureAndInfraFailureBuild = dummyBuildWithEmails("test-builder-failure-and-infra-failures-1", buildbucketpb.Status_INFRA_FAILURE, newTime2, rev2)
+			assertTasks(failureAndInfraFailureBuild, mockCheckoutFunc(nil), failAndInfraFailEmail)
 		})
 
 		// Some arbitrary time guaranteed to be less than time.Now() when called from handleBuild.
@@ -546,7 +546,7 @@ func TestHandleBuild(t *testing.T) {
 			tc := &config.TreeCloser{
 				BuilderKey:     builderKey,
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser: apicfg.TreeCloser{
+				TreeCloser: &apicfg.TreeCloser{
 					FailedStepRegexp:        "include",
 					FailedStepRegexpExclude: "exclude",
 					Template:                "template",
@@ -632,7 +632,7 @@ func TestHandleBuild(t *testing.T) {
 			tc := &config.TreeCloser{
 				BuilderKey:     builderKey,
 				TreeStatusHost: "chromium-status.appspot.com",
-				TreeCloser:     apicfg.TreeCloser{Template: "template"},
+				TreeCloser:     &apicfg.TreeCloser{Template: "template"},
 				Status:         config.Open,
 				Timestamp:      initialTimestamp,
 			}
@@ -725,13 +725,13 @@ func TestExtractBuild(t *testing.T) {
 			So(err, ShouldBeNil)
 			b, err := extractBuild(ctx, &http.Request{Body: pubsubMsg})
 			So(err, ShouldBeNil)
-			So(b.Id, ShouldEqual, originalBuild.Id)
-			So(b.Builder, ShouldResembleProto, originalBuild.Builder)
-			So(b.Status, ShouldEqual, buildbucketpb.Status_SUCCESS)
-			So(b.Infra, ShouldResembleProto, originalBuild.Infra)
-			So(b.Input, ShouldResembleProto, originalBuild.Input)
-			So(b.Output, ShouldResembleProto, originalBuild.Output)
-			So(b.Steps, ShouldResembleProto, originalBuild.Steps)
+			So(b.Build.Id, ShouldEqual, originalBuild.Id)
+			So(b.Build.Builder, ShouldResembleProto, originalBuild.Builder)
+			So(b.Build.Status, ShouldEqual, buildbucketpb.Status_SUCCESS)
+			So(b.Build.Infra, ShouldResembleProto, originalBuild.Infra)
+			So(b.Build.Input, ShouldResembleProto, originalBuild.Input)
+			So(b.Build.Output, ShouldResembleProto, originalBuild.Output)
+			So(b.Build.Steps, ShouldResembleProto, originalBuild.Steps)
 			So(b.BuildbucketHostname, ShouldEqual, originalBuild.Infra.Buildbucket.Hostname)
 			So(b.EmailNotify, ShouldResemble, []EmailNotify{{Email: "abc@gmail.com"}})
 		})
@@ -776,13 +776,13 @@ func TestExtractBuild(t *testing.T) {
 			So(err, ShouldBeNil)
 			b, err := extractBuild(ctx, &http.Request{Body: pubsubMsg})
 			So(err, ShouldBeNil)
-			So(b.Id, ShouldEqual, originalBuild.Id)
-			So(b.Builder, ShouldResembleProto, originalBuild.Builder)
-			So(b.Status, ShouldEqual, buildbucketpb.Status_CANCELED)
-			So(b.Infra, ShouldResembleProto, originalBuild.Infra)
-			So(b.Input, ShouldResembleProto, originalBuild.Input)
-			So(b.Output, ShouldResembleProto, originalBuild.Output)
-			So(b.Steps, ShouldResembleProto, originalBuild.Steps)
+			So(b.Build.Id, ShouldEqual, originalBuild.Id)
+			So(b.Build.Builder, ShouldResembleProto, originalBuild.Builder)
+			So(b.Build.Status, ShouldEqual, buildbucketpb.Status_CANCELED)
+			So(b.Build.Infra, ShouldResembleProto, originalBuild.Infra)
+			So(b.Build.Input, ShouldResembleProto, originalBuild.Input)
+			So(b.Build.Output, ShouldResembleProto, originalBuild.Output)
+			So(b.Build.Steps, ShouldResembleProto, originalBuild.Steps)
 			So(b.BuildbucketHostname, ShouldEqual, originalBuild.Infra.Buildbucket.Hostname)
 			So(b.EmailNotify, ShouldBeNil)
 		})

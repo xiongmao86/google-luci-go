@@ -162,7 +162,7 @@ func putWithRetry(c context.Context, entity any) error {
 // revision ordering purposes. It's passed in as a parameter in order to mock it
 // for testing.
 func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, history HistoryFunc) error {
-	luciProject := build.Builder.Project
+	luciProject := build.Build.Builder.Project
 	project := &config.Project{Name: luciProject}
 	switch ex, err := datastore.Exists(c, project); {
 	case err != nil:
@@ -177,7 +177,8 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 	// error getting the checkout (mostly because there is no source manifest)
 	// we should not throw 500, but just log the error, and inform the builder
 	// owner that they are missing source manifest in their builds
-	logdogContext, _ := context.WithTimeout(c, LOGDOG_REQUEST_TIMEOUT)
+	logdogContext, cancel := context.WithTimeout(c, LogdogRequestTimeout)
+	defer cancel()
 	checkout, err := getCheckout(logdogContext, build)
 	if err != nil {
 		// TODO (crbug.com/1058190): log the error and let the owner know
@@ -185,10 +186,10 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 	}
 
 	// Get the Builder for the first time, and initialize if there's nothing there.
-	builderID := getBuilderID(&build.Build)
+	builderID := getBuilderID(build.Build)
 	templateInput := &notifypb.TemplateInput{
 		BuildbucketHostname: build.BuildbucketHostname,
-		Build:               &build.Build,
+		Build:               build.Build,
 	}
 
 	// Set up the initial list of recipients, derived from the build.
@@ -196,35 +197,35 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 	copy(recipients, build.EmailNotify)
 
 	// Helper functions for notifying and updating tree closer status.
-	notifyNoBlame := func(c context.Context, b config.Builder, oldStatus buildbucketpb.Status) error {
-		notifications := Filter(c, &b.Notifications, oldStatus, &build.Build)
+	notifyNoBlame := func(c context.Context, b *config.Builder, oldStatus buildbucketpb.Status) error {
+		notifications := Filter(c, &b.Notifications, oldStatus, build.Build)
 		recipients = append(recipients, ComputeRecipients(c, notifications, nil, nil)...)
 		templateInput.OldStatus = oldStatus
 		return Notify(c, recipients, templateInput)
 	}
-	notifyAndUpdateTrees := func(c context.Context, b config.Builder, oldStatus buildbucketpb.Status) error {
+	notifyAndUpdateTrees := func(c context.Context, b *config.Builder, oldStatus buildbucketpb.Status) error {
 		return parallel.FanOutIn(func(ch chan<- func() error) {
 			ch <- func() error { return notifyNoBlame(c, b, oldStatus) }
 			ch <- func() error { return UpdateTreeClosers(c, build, oldStatus) }
 		})
 	}
 
-	gCommit := build.Input.GetGitilesCommit()
-	buildCreateTime := build.CreateTime.AsTime()
+	gCommit := build.Build.Input.GetGitilesCommit()
+	buildCreateTime := build.Build.CreateTime.AsTime()
 
 	var keepGoing bool
-	var builder config.Builder
+	var builder *config.Builder
 	err = datastore.RunInTransaction(c, func(c context.Context) error {
 		// Reset these values everytime the transaction is retried, to avoid
 		// leaking state from a previous attempt to this attempt.
 		keepGoing = false
-		builder = config.Builder{
+		builder = &config.Builder{
 			ProjectKey: datastore.KeyForObj(c, project),
 			ID:         builderID,
 		}
 
 		switch err := datastore.Get(c, &builder); {
-		case err == datastore.ErrNoSuchEntity:
+		case errors.Is(err, datastore.ErrNoSuchEntity):
 			// Even if the builder isn't found, we may still want to notify if the build
 			// specifies email addresses to notify.
 			logging.Infof(c, "No builder %q found for project %q", builderID, luciProject)
@@ -235,7 +236,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 
 		// Create a new builder as a copy of the old, updated with build information.
 		updatedBuilder := builder
-		updatedBuilder.Status = build.Status
+		updatedBuilder.Status = build.Build.Status
 		updatedBuilder.BuildTime = buildCreateTime
 		if len(checkout) > 0 {
 			updatedBuilder.GitilesCommits = checkout.ToGitilesCommits()
@@ -311,7 +312,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 
 	// Get the blamelist logs, if needed.
 	var aggregateLogs Logs
-	aggregateRepoAllowset := BlamelistRepoAllowset(builder.Notifications)
+	aggregateRepoAllowset := BlamelistRepoAllowset(&builder.Notifications)
 	if len(aggregateRepoAllowset) > 0 && len(checkout) > 0 {
 		oldCheckout := NewCheckout(builder.GitilesCommits)
 		aggregateLogs, err = ComputeLogs(c, luciProject, oldCheckout, checkout.Filter(aggregateRepoAllowset), history)
@@ -324,7 +325,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 	oldRepository := builder.Repository
 	err = datastore.RunInTransaction(c, func(c context.Context) error {
 		switch err := datastore.Get(c, &builder); {
-		case err == datastore.ErrNoSuchEntity:
+		case errors.Is(err, datastore.ErrNoSuchEntity):
 			return errors.New("builder deleted between datastore.Get calls")
 		case err != nil:
 			return err
@@ -338,7 +339,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 
 		// Create a new builder as a copy of the old, updated with build information.
 		updatedBuilder := builder
-		updatedBuilder.Status = build.Status
+		updatedBuilder.Status = build.Build.Status
 		updatedBuilder.BuildTime = buildCreateTime
 		updatedBuilder.Revision = gCommit.Id
 		if len(checkout) > 0 {
@@ -369,7 +370,7 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 		}
 
 		// Notify, and include the blamelist.
-		n := Filter(c, &builder.Notifications, builder.Status, &build.Build)
+		n := Filter(c, &builder.Notifications, builder.Status, build.Build)
 		recipients = append(recipients, ComputeRecipients(c, n, commits[:index], aggregateLogs)...)
 		templateInput.OldStatus = builder.Status
 
@@ -416,8 +417,8 @@ func BuildbucketPubSubHandler(ctx *router.Context) error {
 // Build is buildbucketpb.Build along with the parsed 'email_notify' values.
 type Build struct {
 	BuildbucketHostname string
-	buildbucketpb.Build
-	EmailNotify []EmailNotify
+	Build               *buildbucketpb.Build
+	EmailNotify         []EmailNotify
 }
 
 // extractBuild constructs a Build from the PubSub HTTP request.
@@ -466,7 +467,7 @@ func extractBuild(c context.Context, r *http.Request) (*Build, error) {
 
 		return &Build{
 			BuildbucketHostname: buildsV2Msg.Build.GetInfra().GetBuildbucket().GetHostname(),
-			Build:               *buildsV2Msg.Build,
+			Build:               buildsV2Msg.Build,
 			EmailNotify:         emails,
 		}, nil
 	}
@@ -517,7 +518,7 @@ func extractBuild(c context.Context, r *http.Request) (*Build, error) {
 
 	return &Build{
 		BuildbucketHostname: message.Hostname,
-		Build:               *res,
+		Build:               res,
 		EmailNotify:         emails,
 	}, nil
 }
