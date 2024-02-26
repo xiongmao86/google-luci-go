@@ -106,6 +106,24 @@
       "parentUuid": "dfc0afe7_1a6f5d6b",
       "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37170c71_97c73d8c",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-26T18:52:33Z",
+      "side": 1,
+      "message": "\u003e My initial idea was to handle this repetition within starlark code as mentioned in the description.\n\noops. sorry I certainly missed this in the description. I agree that putting the exhaustion message within UserLimit would provide us maximum flexibility although I\u0027m skeptical about whether we would need such flexibility in the future. The good thing about having something like ConfigGroup.UserLimitQuotaExhuastionMessage is that you don\u0027t need all the changes to make quota packages return userLimit instead of policy because all you need to do is to load the config group to get the message. However, since you have already implement all the changes, I think I\u0027m fine with proceeding with the current approach. Do you have different thoughts, Scott?",
+      "parentUuid": "cce38219_ed47a926",
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
