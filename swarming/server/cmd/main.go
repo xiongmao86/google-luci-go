@@ -41,6 +41,7 @@ import (
 	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/internals"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/namedcaches"
 	"go.chromium.org/luci/swarming/server/pubsub"
 	"go.chromium.org/luci/swarming/server/rbe"
 	"go.chromium.org/luci/swarming/server/rpcs"
@@ -148,6 +149,11 @@ func main() {
 				*bqExportDataset,
 				bq.TaskRequests,
 			)
+		})
+
+		// A cron that aggregates named caches sizes.
+		cron.RegisterHandler("update-named-caches", func(ctx context.Context) error {
+			return namedcaches.Update(ctx, cfg.Config(ctx).Pools())
 		})
 
 		// PubSub push handler for notifications from the RBE scheduler.

@@ -347,6 +347,11 @@ func FilterByDimensions(q *datastore.Query, mode SplitMode, dims Filter) []*data
 	return dims.Apply(q, "dimensions_flat", mode)
 }
 
+// FilterByPool limited the query to return bots in the given pool.
+func FilterByPool(q *datastore.Query, pool string) *datastore.Query {
+	return q.Eq("dimensions_flat", "pool:"+pool)
+}
+
 // FilterByState limits the query to return bots in particular state.
 func FilterByState(q *datastore.Query, state StateFilter) *datastore.Query {
 	switch state.Quarantined {
