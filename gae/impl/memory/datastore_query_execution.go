@@ -26,14 +26,14 @@ import (
 )
 
 type queryStrategy interface {
-	// handle applies the strategy to the embedded user callback.
+	// handle decides what to do with a fetched entity before passing it to the
+	// user callback.
 	//   - rawData is the slice of encoded Properties from the index row
 	//     (correctly de-inverted).
 	//   - decodedProps is the slice of decoded Properties from the index row
-	//   - key is the decoded Key from the index row (the last item in rawData and
-	//     decodedProps)
-	//   - gc is the getCursor function to be passed to the user's callback
-	handle(rawData [][]byte, decodedProps []ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error
+	// It returns (true, pmap) to proceed with this entity or (false, nil) to skip
+	// it. pmap may be nil for keys-only queries.
+	handle(rawData [][]byte, decodedProps []ds.Property) (ok bool, pmap ds.PropertyMap)
 }
 
 type projectionLookup struct {
@@ -42,13 +42,11 @@ type projectionLookup struct {
 }
 
 type projectionStrategy struct {
-	cb ds.RawRunCB
-
 	project  []projectionLookup
 	distinct stringset.Set
 }
 
-func newProjectionStrategy(fq *ds.FinalizedQuery, rq *reducedQuery, cb ds.RawRunCB) queryStrategy {
+func newProjectionStrategy(fq *ds.FinalizedQuery, rq *reducedQuery) queryStrategy {
 	proj := fq.Project()
 
 	projectionLookups := make([]projectionLookup, len(proj))
@@ -64,14 +62,14 @@ func newProjectionStrategy(fq *ds.FinalizedQuery, rq *reducedQuery, cb ds.RawRun
 		}
 		impossible(lookupErr)
 	}
-	ret := &projectionStrategy{cb: cb, project: projectionLookups}
+	ret := &projectionStrategy{project: projectionLookups}
 	if fq.Distinct() {
 		ret.distinct = stringset.New(0)
 	}
 	return ret
 }
 
-func (s *projectionStrategy) handle(rawData [][]byte, decodedProps []ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error {
+func (s *projectionStrategy) handle(rawData [][]byte, decodedProps []ds.Property) (bool, ds.PropertyMap) {
 	projectedRaw := [][]byte(nil)
 	if s.distinct != nil {
 		projectedRaw = make([][]byte, len(decodedProps))
@@ -85,66 +83,59 @@ func (s *projectionStrategy) handle(rawData [][]byte, decodedProps []ds.Property
 	}
 	if s.distinct != nil {
 		if !s.distinct.Add(string(cmpbin.ConcatBytes(projectedRaw...))) {
-			return nil
+			return false, nil
 		}
 	}
-	return s.cb(key, pmap, gc)
+	return true, pmap
 }
 
 type keysOnlyStrategy struct {
-	cb ds.RawRunCB
-
 	dedup stringset.Set
 }
 
-func (s *keysOnlyStrategy) handle(rawData [][]byte, _ []ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error {
-	if !s.dedup.Add(string(rawData[len(rawData)-1])) {
-		return nil
-	}
-	return s.cb(key, nil, gc)
+func (s *keysOnlyStrategy) handle(rawData [][]byte, _ []ds.Property) (bool, ds.PropertyMap) {
+	return s.dedup.Add(string(rawData[len(rawData)-1])), nil
 }
 
 type normalStrategy struct {
-	cb ds.RawRunCB
-
 	kc    ds.KeyContext
 	head  memCollection
 	dedup stringset.Set
 }
 
-func newNormalStrategy(kc ds.KeyContext, cb ds.RawRunCB, head memStore) queryStrategy {
+func newNormalStrategy(kc ds.KeyContext, head memStore) queryStrategy {
 	coll := head.GetCollection("ents:" + kc.Namespace)
 	if coll == nil {
 		return nil
 	}
-	return &normalStrategy{cb, kc, coll, stringset.New(0)}
+	return &normalStrategy{kc, coll, stringset.New(0)}
 }
 
-func (s *normalStrategy) handle(rawData [][]byte, _ []ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error {
+func (s *normalStrategy) handle(rawData [][]byte, _ []ds.Property) (bool, ds.PropertyMap) {
 	rawKey := rawData[len(rawData)-1]
 	if !s.dedup.Add(string(rawKey)) {
-		return nil
+		return false, nil
 	}
 
 	rawEnt := s.head.Get(rawKey)
 	if rawEnt == nil {
 		// entity doesn't exist at head
-		return nil
+		return false, nil
 	}
 	pm, err := ds.Deserializer{KeyContext: s.kc}.PropertyMap(bytes.NewBuffer(rawEnt))
 	memoryCorruption(err)
 
-	return s.cb(key, pm, gc)
+	return true, pm
 }
 
-func pickQueryStrategy(fq *ds.FinalizedQuery, rq *reducedQuery, cb ds.RawRunCB, head memStore) queryStrategy {
+func pickQueryStrategy(fq *ds.FinalizedQuery, rq *reducedQuery, head memStore) queryStrategy {
 	if fq.KeysOnly() {
-		return &keysOnlyStrategy{cb, stringset.New(0)}
+		return &keysOnlyStrategy{stringset.New(0)}
 	}
 	if len(fq.Project()) > 0 {
-		return newProjectionStrategy(fq, rq, cb)
+		return newProjectionStrategy(fq, rq)
 	}
-	return newNormalStrategy(rq.kc, cb, head)
+	return newNormalStrategy(rq.kc, head)
 }
 
 func parseSuffix(aid, ns string, suffixFormat []ds.IndexColumn, suffix []byte, count int) (raw [][]byte, decoded []ds.Property) {
@@ -259,7 +250,7 @@ func executeQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head
 		return err
 	}
 
-	strategy := pickQueryStrategy(fq, rq, cb, head)
+	strategy := pickQueryStrategy(fq, rq, head)
 	if strategy == nil {
 		// e.g. the normalStrategy found that there were NO entities in the current
 		// namespace.
@@ -316,6 +307,9 @@ func executeQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, isTxn bool, idx, head
 			limit--
 		}
 
-		return strategy.handle(rawData, decodedProps, key, getCursorFn(suffix))
+		if ok, pmap := strategy.handle(rawData, decodedProps); ok {
+			return cb(key, pmap, getCursorFn(suffix))
+		}
+		return nil
 	})
 }
