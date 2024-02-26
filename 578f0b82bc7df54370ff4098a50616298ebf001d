@@ -182,6 +182,24 @@
       },
       "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2221637b_d1d8030b",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-26T22:44:43Z",
+      "side": 1,
+      "message": "correct myself\n`user_limit_default` is actually defined in config.proto. 😞",
+      "parentUuid": "0e7391bc_ac23bab6",
+      "revId": "578f0b82bc7df54370ff4098a50616298ebf001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
