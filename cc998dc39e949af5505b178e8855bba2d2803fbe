@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0626b25_de309217",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-27T00:17:55Z",
+      "side": 1,
+      "message": "Can you update the doc to reflect the name change as well?",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 855,
+        "endChar": 36
+      },
+      "revId": "cc998dc39e949af5505b178e8855bba2d2803fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
