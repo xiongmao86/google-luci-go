@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4070fa_8732bca1",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/infra_section/backend_rows.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-27T04:15:43Z",
+      "side": 1,
+      "message": "@chanli@chromium.org\nIt seems like there\u0027s no way to get the host (unless we hardcode a mapping between target and host).\nSo we can no longer render a link.",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "1adde12de86c7c4adfaebaca5c318c4f16c47a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
