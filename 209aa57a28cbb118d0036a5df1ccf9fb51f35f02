@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e9fe38_a7d2ee8f",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-27T00:05:32Z",
+      "side": 1,
+      "message": "1. should the field number be 2?\n1. It just occurs to me that throughout the config, we never use the term \"quota\", instead we use term \"limit\". I hope we can change as we always call it quota during the launch that but the ship has sailed. Should we rename this field to something like \"reach_limit_msg\" for consistency purpose?",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 856,
+        "endChar": 40
+      },
+      "revId": "209aa57a28cbb118d0036a5df1ccf9fb51f35f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
