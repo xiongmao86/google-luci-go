@@ -1,0 +1,194 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138a598e_c22282b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T01:22:25Z",
+      "side": 1,
+      "message": "This CL in itself LGTM, but I have a question about what we will do with the data in Spanner and how will it be populated from SoM. Do you have a bug or request that I can read for the context?",
+      "revId": "dd73d5c4bfcb8b68616665f5e52b011a16787fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d11beeef_329b56ef",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T01:22:25Z",
+      "side": 1,
+      "message": "Where will we use this variable?",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "dd73d5c4bfcb8b68616665f5e52b011a16787fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfcf41e_0004df13",
+        "filename": "luci_notify/internal/alerts/alerts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T01:22:25Z",
+      "side": 1,
+      "message": "Do you mean the key in the datastore of Sheriff-o-matic?",
+      "range": {
+        "startLine": 31,
+        "startChar": 30,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "dd73d5c4bfcb8b68616665f5e52b011a16787fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec2ed45_cb0456b8",
+        "filename": "luci_notify/internal/alerts/alerts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T01:22:25Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported function Put should be of the form \"Put ...\"\n\nPlease fix.",
+      "parentUuid": "d4199dec_f46f8011",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "dd73d5c4bfcb8b68616665f5e52b011a16787fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16b6857_98d263ea",
+        "filename": "luci_notify/internal/alerts/alerts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T01:22:25Z",
+      "side": 1,
+      "message": "Why do we need this? Are we not expecting an alert without an associated bug and not silenced?\n\nI think if we really need this, we should at least state it explicitly in the comment and/or have a more descriptive function name (i.e. the \"Put\" name does not suggest it can do deletion).",
+      "revId": "dd73d5c4bfcb8b68616665f5e52b011a16787fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afd3bb6_18e3f077",
+        "filename": "luci_notify/internal/alerts/alerts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T01:22:25Z",
+      "side": 1,
+      "message": "Do you mean \"all fields other than the key will set to blank\"?",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 92
+      },
+      "revId": "dd73d5c4bfcb8b68616665f5e52b011a16787fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc32655_7178553a",
+        "filename": "luci_notify/internal/alerts/alerts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T01:22:25Z",
+      "side": 1,
+      "message": "Nits: keys",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 20
+      },
+      "revId": "dd73d5c4bfcb8b68616665f5e52b011a16787fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6009517_b2db3de0",
+        "filename": "luci_notify/internal/alerts/alerts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T01:22:25Z",
+      "side": 1,
+      "message": "Nits: Perhaps we want to move the \"return err\" to line 122?",
+      "revId": "dd73d5c4bfcb8b68616665f5e52b011a16787fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090868ad_5e080583",
+        "filename": "luci_notify/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T01:22:25Z",
+      "side": 1,
+      "message": "Nits: Sheriff-o-Matic",
+      "range": {
+        "startLine": 19,
+        "startChar": 37,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "dd73d5c4bfcb8b68616665f5e52b011a16787fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

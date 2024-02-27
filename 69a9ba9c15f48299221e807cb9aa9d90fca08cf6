@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a352ec7_175b1b03",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T01:22:25Z",
+      "side": 0,
+      "message": "Are we setting the environment variables in deployment? Perhaps it worths to double-check",
+      "revId": "69a9ba9c15f48299221e807cb9aa9d90fca08cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
