@@ -16,6 +16,24 @@
       "message": "Are we setting the environment variables in deployment? Perhaps it worths to double-check",
       "revId": "69a9ba9c15f48299221e807cb9aa9d90fca08cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a26a3c_fff5c41d",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-27T03:13:27Z",
+      "side": 0,
+      "message": "Yes, these are unused in deployment (or anywhere?)\n\ne.g. tree status app: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/tree_status/app.yaml",
+      "parentUuid": "2a352ec7_175b1b03",
+      "revId": "69a9ba9c15f48299221e807cb9aa9d90fca08cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
