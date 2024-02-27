@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8bdf7a_c2440c5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T04:56:49Z",
+      "side": 1,
+      "message": "utils.ts and test_id_label.tsx LGTM except one comment. I will leave the final approval to Chan.",
+      "revId": "1adde12de86c7c4adfaebaca5c318c4f16c47a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b4070fa_8732bca1",
@@ -20,6 +37,23 @@
         "endLine": 76,
         "endChar": 20
       },
+      "revId": "1adde12de86c7c4adfaebaca5c318c4f16c47a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c11fa6d_ec2ae109",
+        "filename": "milo/ui/src/test_verdict/legacy/test_history_page/test_id_label.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T04:56:49Z",
+      "side": 1,
+      "message": "should be `json: testMetadata.properties`",
       "revId": "1adde12de86c7c4adfaebaca5c318c4f16c47a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
