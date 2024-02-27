@@ -46,6 +46,30 @@
       },
       "revId": "209aa57a28cbb118d0036a5df1ccf9fb51f35f02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e50cc90_94da870d",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-27T00:15:15Z",
+      "side": 1,
+      "message": "https://crrev.com/c/5324887",
+      "parentUuid": "160e3ee9_7562f046",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 856,
+        "endChar": 40
+      },
+      "revId": "209aa57a28cbb118d0036a5df1ccf9fb51f35f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
