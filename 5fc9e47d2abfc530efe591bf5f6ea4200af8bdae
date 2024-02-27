@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab0d864_c6b4e785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T00:23:29Z",
+      "side": 1,
+      "message": "I think the dry run test failures may be related to this CL, do you want to have a look?",
+      "revId": "5fc9e47d2abfc530efe591bf5f6ea4200af8bdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a604b4d_e578fdc0",
+        "filename": "luci_notify/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T00:23:29Z",
+      "side": 1,
+      "message": "In the comment it said\n\"if they\u0027re not found that\u0027s OK since there could be new entities being initialized\"\n\nBut we actually returns an error here if not found. Should it be\n\n```\nif err :\u003d datastore.Get(ctx, builders, treeClosers); err !\u003d nil \u0026\u0026 !errors.Is(err, datastore.ErrNoSuchEntity) {\n...\n}\n```",
+      "revId": "5fc9e47d2abfc530efe591bf5f6ea4200af8bdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
