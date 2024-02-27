@@ -62,7 +62,7 @@ func (s *HTTPService) buildRawArtifactHandler(prefix string) func(ctx *router.Co
 			return appstatus.GRPCifyAndLog(ctx.Request.Context(), err)
 		}
 
-		http.Redirect(ctx.Writer, ctx.Request, artifact.FetchUrl, http.StatusFound)
+		http.Redirect(ctx.Writer, ctx.Request, artifact.FetchUrl+"?"+ctx.Request.URL.RawQuery, http.StatusFound)
 		return nil
 	}
 }
