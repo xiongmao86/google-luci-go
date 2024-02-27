@@ -90,3 +90,20 @@ func (s *DecoratedTestHistory) QueryTests(ctx context.Context, req *QueryTestsRe
 	}
 	return
 }
+
+func (s *DecoratedTestHistory) QuerySourcePositionsVerdicts(ctx context.Context, req *QuerySourcePositionsVerdictsRequest) (rsp *QuerySourcePositionsVerdictsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "QuerySourcePositionsVerdicts", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.QuerySourcePositionsVerdicts(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "QuerySourcePositionsVerdicts", rsp, err)
+	}
+	return
+}
