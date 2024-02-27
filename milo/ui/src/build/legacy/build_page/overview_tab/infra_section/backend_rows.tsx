@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { Icon, Link } from '@mui/material';
+import { JSONPath as jsonpath } from 'jsonpath-plus';
 
 import {
   BUILD_STATUS_COLOR_MAP,
@@ -27,7 +28,19 @@ export interface BackendRowsProps {
 
 export function BackendRows({ backend }: BackendRowsProps) {
   const task = backend.task;
-  const config = backend.config;
+
+  const botId = jsonpath<string | undefined>({
+    json: task.details,
+    path: '$.bot_dimensions.id[0]@string()',
+    wrap: false,
+    preventEval: true,
+  });
+  const serviceAccount = jsonpath<string | undefined>({
+    json: backend.config,
+    path: '$.service_account@string()',
+    wrap: false,
+    preventEval: true,
+  });
 
   return (
     <>
@@ -57,10 +70,16 @@ export function BackendRows({ backend }: BackendRowsProps) {
           )}
         </td>
       </tr>
-      {typeof config['service_account'] === 'string' && (
+      {botId && (
+        <tr>
+          <td>Backend Bot:</td>
+          <td>{botId}</td>
+        </tr>
+      )}
+      {serviceAccount && (
         <tr>
           <td>Service Account:</td>
-          <td>{config['service_account']}</td>
+          <td>{serviceAccount}</td>
         </tr>
       )}
     </>
