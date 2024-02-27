@@ -16,6 +16,7 @@ package frontend
 
 import (
 	"net/http"
+	"net/url"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
@@ -62,7 +63,19 @@ func (s *HTTPService) buildRawArtifactHandler(prefix string) func(ctx *router.Co
 			return appstatus.GRPCifyAndLog(ctx.Request.Context(), err)
 		}
 
-		http.Redirect(ctx.Writer, ctx.Request, artifact.FetchUrl, http.StatusFound)
+		fetchUrl := artifact.FetchUrl
+		parsedFetchUrl, err := url.Parse(fetchUrl)
+		if err != nil {
+			return errors.Annotate(err, "failed to parse artifact.fetchUrl").Err()
+		}
+		if ctx.Request.URL.RawQuery != "" {
+			if parsedFetchUrl.RawQuery != "" {
+				parsedFetchUrl.RawQuery += "&"
+			}
+			parsedFetchUrl.RawQuery += ctx.Request.URL.RawQuery
+		}
+
+		http.Redirect(ctx.Writer, ctx.Request, parsedFetchUrl.String(), http.StatusFound)
 		return nil
 	}
 }
