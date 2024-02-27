@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46ba3630_121b0565",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/infra_section/backend_rows.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-27T05:04:09Z",
+      "side": 1,
+      "message": "We have the backend hostname [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d886;drc\u003d19a07406e0f08c0263c046d66a120c3b1536596a) so we could use that?\n\nAlthough I think it\u0027s safer to limit this to swarming backends only (by checking if the task target starts with \"swarming://\")",
+      "parentUuid": "3b4070fa_8732bca1",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "1adde12de86c7c4adfaebaca5c318c4f16c47a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c11fa6d_ec2ae109",
         "filename": "milo/ui/src/test_verdict/legacy/test_history_page/test_id_label.tsx",
         "patchSetId": 1
