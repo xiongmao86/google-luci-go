@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146c8f6a_2803ed7e",
+        "filename": "milo/frontend/raw_artifact.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-27T03:47:08Z",
+      "side": 1,
+      "message": "nit: key can\n```suggestion\n\t\t// We use two for loops as a query key can have multiple values.\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 37,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "b877ffb3d1513a17fb81db9752edfcfc48fd176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492ea3c4_0e736db9",
+        "filename": "milo/frontend/raw_artifact.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-27T03:47:08Z",
+      "side": 1,
+      "message": "Optional:\n\nnot sure how I feel about this. `URL.Query()` discards malformed value pairs and then `URL.Encode()` sorts the keys.\ngolang seems always wanted to do smart things.\nBut I feel that we should try to modify the original fetch URL as little as possible, because who knows how the other services receiving the fetch URL decide to interpret it.\n\nMaybe just do the following?\n```suggestion\n\t\tif ctx.Request.URL.RawQuery !\u003d \"\" {\n\t\t\tif parsedFetchUrl.RawQuery !\u003d \"\" {\n\t\t\t\tparsedFetchUrl.RawQuery +\u003d \"\u0026\"\n\t\t\t}\n\t\t\tparsedFetchUrl.RawQuery +\u003d ctx.Request.URL.RawQuery\n\t\t}\n```\nIt\u0027s a bit simpler as well.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 50
+      },
+      "revId": "b877ffb3d1513a17fb81db9752edfcfc48fd176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
