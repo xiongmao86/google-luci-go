@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c19c89a_c7c6b106",
+        "filename": "analysis/proto/v1/test_history.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-27T06:18:49Z",
+      "side": 1,
+      "message": "As discussed, `QuerySourcePositions`",
+      "parentUuid": "be793324_b9bfb0c8",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 30
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe4f81c5_3e7e5fbd",
         "filename": "analysis/proto/v1/test_history.proto",
         "patchSetId": 7
@@ -423,6 +447,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "478976c1_0a8825fd",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-27T06:18:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa8ce8d8_0ba21cff",
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03be4912_26702a42",
@@ -648,6 +690,30 @@
       "side": 1,
       "message": "We don\u0027t page the gitiles log call here. So maybe remove the \"page backwards from there\" part?",
       "parentUuid": "ac96a124_60b6aea9",
+      "range": {
+        "startLine": 348,
+        "startChar": 36,
+        "endLine": 348,
+        "endChar": 79
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d075aa_749d9250",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-27T06:18:49Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "7c30fc35_6cace2ba",
       "range": {
         "startLine": 348,
         "startChar": 36,
