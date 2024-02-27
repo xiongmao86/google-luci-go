@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f90844_2d4a663e",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/infra_section/backend_rows.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-27T05:17:56Z",
+      "side": 1,
+      "message": "Thanks. Added the link and restrict the target to `swarming://`",
+      "parentUuid": "46ba3630_121b0565",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "1adde12de86c7c4adfaebaca5c318c4f16c47a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c11fa6d_ec2ae109",
