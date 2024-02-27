@@ -33,7 +33,6 @@ import (
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/tq"
 
-	"go.chromium.org/luci/swarming/internal/notifications"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/botsrv"
 	"go.chromium.org/luci/swarming/server/bq"
@@ -41,6 +40,7 @@ import (
 	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/internals"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/notifications"
 	"go.chromium.org/luci/swarming/server/pubsub"
 	"go.chromium.org/luci/swarming/server/rbe"
 	"go.chromium.org/luci/swarming/server/rpcs"
@@ -130,6 +130,12 @@ func main() {
 		// Handlers for TQ tasks submitted by Python Swarming.
 		rbeReservations := rbe.NewReservationServer(srv.Context, reservationsConn, internals, srv.Options.ImageVersion())
 		rbeReservations.RegisterTQTasks(&tq.Default)
+		pubSubNotifier, err := notifications.NewPubSubNotifier(srv.Context, srv.Options.CloudProject)
+		if err != nil {
+			return errors.Annotate(err, "failed to initialize the PubSubNotifier").Err()
+		}
+		pubSubNotifier.RegisterTQTasks(&tq.Default)
+		defer pubSubNotifier.Stop()
 
 		// Handlers for TQ tasks involving bigquery export.
 		bq.RegisterTQTasks()
