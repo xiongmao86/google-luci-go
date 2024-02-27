@@ -34,6 +34,24 @@
       "parentUuid": "2a352ec7_175b1b03",
       "revId": "69a9ba9c15f48299221e807cb9aa9d90fca08cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c768d865_385f89cb",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-27T04:06:12Z",
+      "side": 0,
+      "message": "I see they are being set here\n\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:data/gae/apps/luci-notify/prod/app.star;l\u003d17\n\nI think perhaps we need a separate CL to add the SPANNER_DB key in.",
+      "parentUuid": "64a26a3c_fff5c41d",
+      "revId": "69a9ba9c15f48299221e807cb9aa9d90fca08cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
