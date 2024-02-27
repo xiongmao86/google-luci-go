@@ -56,6 +56,24 @@
       "message": "should be `json: testMetadata.properties`",
       "revId": "1adde12de86c7c4adfaebaca5c318c4f16c47a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382d3ffe_b9409c19",
+        "filename": "milo/ui/src/test_verdict/legacy/test_history_page/test_id_label.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-27T05:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c11fa6d_ec2ae109",
+      "revId": "1adde12de86c7c4adfaebaca5c318c4f16c47a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
