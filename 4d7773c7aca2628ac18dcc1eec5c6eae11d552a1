@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8044f75c_8b3eac31",
+        "filename": "cv/api/bigquery/v1/attempt.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-27T17:48:01Z",
+      "side": 1,
+      "message": "could these be moved to a g3doc, and put a link here?\n\ne.g.,\n\n```\n// CV determines whether the owner account is a bot based on\n// the domain of the account email address and whether the account\n// is a member of the Gerrit service account group for bots.\n//\n// To get the full list of the bot account domains and user groups,\n// contact ....\n```",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 47
+      },
+      "revId": "4d7773c7aca2628ac18dcc1eec5c6eae11d552a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
