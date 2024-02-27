@@ -35,8 +35,9 @@ import (
 
 	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/impl/model"
-	"go.chromium.org/luci/auth_service/impl/util/gs"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
+	"go.chromium.org/luci/auth_service/internal/gs"
+	"go.chromium.org/luci/auth_service/internal/pubsub"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -52,6 +53,11 @@ func TestCheckAccess(t *testing.T) {
 	Convey("CheckAccess works", t, func() {
 		ctx := memory.Use(context.Background())
 		ctx = clock.Set(ctx, testclock.New(testModifiedTS))
+
+		// Set up mock Pubsub and GS client
+		ctl := gomock.NewController(t)
+		mockPubsubClient := pubsub.NewMockedClient(ctx, ctl)
+		ctx = mockPubsubClient.Ctx
 
 		// Set up settings config.
 		cfg := &configspb.SettingsCfg{}
@@ -76,6 +82,12 @@ func TestCheckAccess(t *testing.T) {
 		})
 
 		Convey("false for not authorized", func() {
+			// Set expected Pubsub client calls.
+			gomock.InOrder(
+				mockPubsubClient.Client.EXPECT().IsAuthorizedSubscriber(
+					gomock.Any(), "user:somebody@example.com").Return(false, nil).Times(1),
+				mockPubsubClient.Client.EXPECT().Close().Times(1))
+
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:somebody@example.com",
 			})
@@ -86,11 +98,17 @@ func TestCheckAccess(t *testing.T) {
 			}
 			err := CheckAccess(rctx)
 			So(err, ShouldBeNil)
-			expectedBlob := []byte(`{"gs":{"auth_db_gs_path":"","authorized":false}}`)
+			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":false,"gs":{"auth_db_gs_path":"","authorized":false}}`)
 			So(rw.Body.Bytes(), ShouldEqual, expectedBlob)
 		})
 
 		Convey("true for authorized", func() {
+			// Set expected Pubsub client calls.
+			gomock.InOrder(
+				mockPubsubClient.Client.EXPECT().IsAuthorizedSubscriber(
+					gomock.Any(), "user:someone@example.com").Return(true, nil).Times(1),
+				mockPubsubClient.Client.EXPECT().Close().Times(1))
+
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:someone@example.com",
 			})
@@ -101,7 +119,7 @@ func TestCheckAccess(t *testing.T) {
 			}
 			err := CheckAccess(rctx)
 			So(err, ShouldBeNil)
-			expectedBlob := []byte(`{"gs":{"auth_db_gs_path":"","authorized":true}}`)
+			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":true,"gs":{"auth_db_gs_path":"","authorized":true}}`)
 			So(rw.Body.Bytes(), ShouldEqual, expectedBlob)
 		})
 	})
@@ -114,10 +132,11 @@ func TestSubscribe(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		ctx = clock.Set(ctx, testclock.New(testModifiedTS))
 
-		// Set up mock GS client
+		// Set up mock Pubsub and GS client
 		ctl := gomock.NewController(t)
-		mockClient := gs.NewMockedClient(ctx, ctl)
-		ctx = mockClient.Ctx
+		mockGSClient := gs.NewMockedClient(ctx, ctl)
+		mockPubsubClient := pubsub.NewMockedClient(mockGSClient.Ctx, ctl)
+		ctx = mockPubsubClient.Ctx
 
 		// Set up settings config.
 		cfg := &configspb.SettingsCfg{
@@ -141,10 +160,17 @@ func TestSubscribe(t *testing.T) {
 		})
 
 		Convey("authorizes a new user", func() {
-			// Set expected client calls from updating ACLs.
-			aclUpdate := mockClient.Client.EXPECT().UpdateReadACL(
-				gomock.Any(), gomock.Any(), stringset.NewFromSlice("someone@example.com")).Times(2)
-			mockClient.Client.EXPECT().Close().Times(1).After(aclUpdate)
+			// Set expected GS client calls from updating ACLs.
+			gomock.InOrder(
+				mockGSClient.Client.EXPECT().UpdateReadACL(
+					gomock.Any(), gomock.Any(), stringset.NewFromSlice("someone@example.com")).Times(2),
+				mockGSClient.Client.EXPECT().Close().Times(1))
+
+			// Set expected Pubsub client calls.
+			gomock.InOrder(
+				mockPubsubClient.Client.EXPECT().AuthorizeSubscriber(
+					gomock.Any(), "user:someone@example.com").Times(1),
+				mockPubsubClient.Client.EXPECT().Close().Times(1))
 
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:someone@example.com",
@@ -156,20 +182,25 @@ func TestSubscribe(t *testing.T) {
 			}
 			err := Subscribe(rctx)
 			So(err, ShouldBeNil)
-			expectedBlob := []byte(`{"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":true}}`)
+			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":true,"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":true}}`)
 			So(rw.Body.Bytes(), ShouldEqual, expectedBlob)
 		})
 
 		Convey("succeeds for already-authorized user", func() {
-			// Set expected client calls for authorized user setup, then for
-			// authorizing.
+			// Set expected GS client calls for test setup, followed by
+			// expected authorization of the user from Subscribe.
 			gomock.InOrder(
-				mockClient.Client.EXPECT().UpdateReadACL(
+				mockGSClient.Client.EXPECT().UpdateReadACL(
 					gomock.Any(), gomock.Any(), stringset.NewFromSlice("somebody@example.com")).Times(2),
-				mockClient.Client.EXPECT().Close().Times(1),
-				mockClient.Client.EXPECT().UpdateReadACL(
+				mockGSClient.Client.EXPECT().Close().Times(1),
+				mockGSClient.Client.EXPECT().UpdateReadACL(
 					gomock.Any(), gomock.Any(), stringset.NewFromSlice("somebody@example.com")).Times(2),
-				mockClient.Client.EXPECT().Close().Times(1))
+				mockGSClient.Client.EXPECT().Close().Times(1))
+
+			// Set expected Pubsub client calls.
+			gomock.InOrder(
+				mockPubsubClient.Client.EXPECT().AuthorizeSubscriber(gomock.Any(), "user:somebody@example.com").Times(1),
+				mockPubsubClient.Client.EXPECT().Close().Times(1))
 
 			// Set up an authorized user.
 			So(model.AuthorizeReader(ctx, "somebody@example.com"), ShouldBeNil)
@@ -184,7 +215,7 @@ func TestSubscribe(t *testing.T) {
 			}
 			err := Subscribe(rctx)
 			So(err, ShouldBeNil)
-			expectedBlob := []byte(`{"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":true}}`)
+			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":true,"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":true}}`)
 			So(rw.Body.Bytes(), ShouldEqual, expectedBlob)
 		})
 	})
@@ -197,10 +228,11 @@ func TestUnsubscribe(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		ctx = clock.Set(ctx, testclock.New(testModifiedTS))
 
-		// Set up mock GS client
+		// Set up mock GS client and mock Pubsub client
 		ctl := gomock.NewController(t)
-		mockClient := gs.NewMockedClient(ctx, ctl)
-		ctx = mockClient.Ctx
+		mockGSClient := gs.NewMockedClient(ctx, ctl)
+		mockPubsubClient := pubsub.NewMockedClient(mockGSClient.Ctx, ctl)
+		ctx = mockPubsubClient.Ctx
 
 		// Set up settings config.
 		cfg := &configspb.SettingsCfg{
@@ -224,15 +256,21 @@ func TestUnsubscribe(t *testing.T) {
 		})
 
 		Convey("revokes for authorized user", func() {
-			// Set expected client calls for authorized user setup, then for
-			// deauthorizing.
+			// Set expected GS client calls for test setup, followed by
+			// expected deauthorization of the user from Unsubscribe.
 			gomock.InOrder(
-				mockClient.Client.EXPECT().UpdateReadACL(
+				mockGSClient.Client.EXPECT().UpdateReadACL(
 					gomock.Any(), gomock.Any(), stringset.NewFromSlice("someone@example.com")).Times(2),
-				mockClient.Client.EXPECT().Close().Times(1),
-				mockClient.Client.EXPECT().UpdateReadACL(
+				mockGSClient.Client.EXPECT().Close().Times(1),
+				mockGSClient.Client.EXPECT().UpdateReadACL(
 					gomock.Any(), gomock.Any(), stringset.Set{}).Times(2),
-				mockClient.Client.EXPECT().Close().Times(1))
+				mockGSClient.Client.EXPECT().Close().Times(1))
+
+			// Set expected Pubsub client calls.
+			gomock.InOrder(
+				mockPubsubClient.Client.EXPECT().DeauthorizeSubscriber(
+					gomock.Any(), "user:someone@example.com").Times(1),
+				mockPubsubClient.Client.EXPECT().Close().Times(1))
 
 			// Set up an authorized user.
 			So(model.AuthorizeReader(ctx, "someone@example.com"), ShouldBeNil)
@@ -247,15 +285,22 @@ func TestUnsubscribe(t *testing.T) {
 			}
 			err := Unsubscribe(rctx)
 			So(err, ShouldBeNil)
-			expectedBlob := []byte(`{"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":false}}`)
+			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":false,"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":false}}`)
 			So(rw.Body.Bytes(), ShouldEqual, expectedBlob)
 		})
 
 		Convey("succeeds for non-authorized user", func() {
 			// Set expected client calls from updating ACLs.
-			aclUpdate := mockClient.Client.EXPECT().UpdateReadACL(
-				gomock.Any(), gomock.Any(), stringset.Set{}).Times(2)
-			mockClient.Client.EXPECT().Close().Times(1).After(aclUpdate)
+			gomock.InOrder(
+				mockGSClient.Client.EXPECT().UpdateReadACL(
+					gomock.Any(), gomock.Any(), stringset.Set{}).Times(2),
+				mockGSClient.Client.EXPECT().Close().Times(1))
+
+			// Set expected Pubsub client calls.
+			gomock.InOrder(
+				mockPubsubClient.Client.EXPECT().DeauthorizeSubscriber(
+					gomock.Any(), "user:somebody@example.com").Times(1),
+				mockPubsubClient.Client.EXPECT().Close().Times(1))
 
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:somebody@example.com",
@@ -267,7 +312,7 @@ func TestUnsubscribe(t *testing.T) {
 			}
 			err := Unsubscribe(rctx)
 			So(err, ShouldBeNil)
-			expectedBlob := []byte(`{"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":false}}`)
+			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":false,"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":false}}`)
 			So(rw.Body.Bytes(), ShouldEqual, expectedBlob)
 		})
 	})
