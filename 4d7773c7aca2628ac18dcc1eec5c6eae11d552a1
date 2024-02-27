@@ -22,6 +22,30 @@
       },
       "revId": "4d7773c7aca2628ac18dcc1eec5c6eae11d552a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbcf91d_57b61380",
+        "filename": "cv/api/bigquery/v1/attempt.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-27T17:52:33Z",
+      "side": 1,
+      "message": "\u003e could these be moved to a g3doc, and put a link here?\n\nI can do that but I\u0027m curious what would be the gain of putting a very short doc in g3doc? I think inlining those comments will give readers better locality (they don\u0027t need an extra hop to g3doc) and keep the information available to public users.",
+      "parentUuid": "8044f75c_8b3eac31",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 47
+      },
+      "revId": "4d7773c7aca2628ac18dcc1eec5c6eae11d552a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
