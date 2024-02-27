@@ -22,6 +22,30 @@
       },
       "revId": "209aa57a28cbb118d0036a5df1ccf9fb51f35f02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160e3ee9_7562f046",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-02-27T00:07:51Z",
+      "side": 1,
+      "message": "\u003e should the field number be 2?\nDamn, my bad, I just moved the field and didn\u0027t notice. I will sent out a fix. Sorry about this.\n\n\u003e Should we rename this field to something like \"reach_limit_msg\" for consistency purpose?\n\nGood point, I will send it out along with the fix.",
+      "parentUuid": "73e9fe38_a7d2ee8f",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 856,
+        "endChar": 40
+      },
+      "revId": "209aa57a28cbb118d0036a5df1ccf9fb51f35f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
