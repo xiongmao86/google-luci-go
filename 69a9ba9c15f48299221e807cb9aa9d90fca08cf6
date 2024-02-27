@@ -52,6 +52,24 @@
       "parentUuid": "64a26a3c_fff5c41d",
       "revId": "69a9ba9c15f48299221e807cb9aa9d90fca08cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abfcc2d_fe097a6a",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-27T06:01:51Z",
+      "side": 0,
+      "message": "I already sent you one: https://chrome-internal-review.googlesource.com/c/infradata/gae/+/6997915",
+      "parentUuid": "c768d865_385f89cb",
+      "revId": "69a9ba9c15f48299221e807cb9aa9d90fca08cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
