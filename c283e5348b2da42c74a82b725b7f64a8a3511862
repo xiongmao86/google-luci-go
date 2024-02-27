@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eecd86b_4aba4121",
+        "filename": "analysis/internal/gitiles/gitiles.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "This should work. Milo already talk to gitiles to get blamelist for each build. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/rpc/query_blamelist.go;l\u003d68?q\u003dQueryBlamelist\u0026ss\u003dchromium",
+      "parentUuid": "051a7606_ccf79985",
+      "range": {
+        "startLine": 52,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 79
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "129e4c90_9bc2f33f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-26T06:48:48Z",
       "side": 1,
       "message": "what about naming this `QuerySourcePositions`?\n\nrationale:\n- prefer \"source position\" over \"commit position\" as commit is specific to `git` source control system whereas the concept of an ordering over sources (what we are aiming for) is a more general. The schema for `Sources` message allows for other source control systems to be added in future.\n- API names with joining words like \"With\", \"And\" typically don\u0027t flow as well (am I querying with verdicts, or am I receiving verdicts?).",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 30
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be793324_b9bfb0c8",
+        "filename": "analysis/proto/v1/test_history.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "I agree with your rationale. What `QuerySourcePositionsVerdicts` to reflect the response contains between commits and verdicts.",
+      "parentUuid": "129e4c90_9bc2f33f",
       "range": {
         "startLine": 52,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8740d75a_6704f1f0",
+        "filename": "analysis/proto/v1/test_history.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe4f81c5_3e7e5fbd",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 82
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01d7e812_3b1f01e3",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-02-26T06:48:48Z",
       "side": 1,
       "message": "Ditto here, maybe copy our convention elsewhere:\n```\n  // The maximum number of test variants to return.\n  //\n  // The service may return fewer than this value.\n  // If unspecified, at most 100 test variants will be returned.\n  // The maximum value is 1,000; values above 1,000 will be coerced to 1,000.\n```",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 51
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "343f4067_38a414bc",
+        "filename": "analysis/proto/v1/test_history.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01d7e812_3b1f01e3",
       "range": {
         "startLine": 282,
         "startChar": 0,
@@ -110,6 +206,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5020c57_9935278e",
+        "filename": "analysis/proto/v1/test_history.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84f522b4_3797b928",
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55e91328_3ebc45dc",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-02-26T06:48:48Z",
       "side": 1,
       "message": "maybe: \"Source positions in descending order.\"",
+      "range": {
+        "startLine": 287,
+        "startChar": 5,
+        "endLine": 287,
+        "endChar": 12
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9b8d72_d9fb9f9d",
+        "filename": "analysis/proto/v1/test_history.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e91328_3ebc45dc",
       "range": {
         "startLine": 287,
         "startChar": 5,
@@ -179,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5ba281_f0c85119",
+        "filename": "analysis/proto/v1/test_history.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6888d7b6_00ad7eae",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 21
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e80673ea_2471bb31",
@@ -192,6 +354,30 @@
       "writtenOn": "2024-02-26T06:48:48Z",
       "side": 1,
       "message": "nit: source",
+      "range": {
+        "startLine": 298,
+        "startChar": 27,
+        "endLine": 298,
+        "endChar": 33
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43829fd0_269d204f",
+        "filename": "analysis/proto/v1/test_history.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e80673ea_2471bb31",
       "range": {
         "startLine": 298,
         "startChar": 27,
@@ -221,6 +407,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa8ce8d8_0ba21cff",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "How do you define \"expensive\" here? The query consume around ~2min slot time, and also we have bigquery reservation. I think it is not expensive on normal load.",
+      "parentUuid": "57e3dfc3_1045ef85",
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03be4912_26702a42",
         "filename": "analysis/rpc/test_history.go",
         "patchSetId": 7
@@ -232,6 +436,30 @@
       "writtenOn": "2024-02-26T06:48:48Z",
       "side": 1,
       "message": "requires us to supply a commit hash to fetch a commit log.",
+      "range": {
+        "startLine": 343,
+        "startChar": 11,
+        "endLine": 343,
+        "endChar": 58
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e42ab9c_546aa25c",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03be4912_26702a42",
       "range": {
         "startLine": 343,
         "startChar": 11,
@@ -265,6 +493,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c23011_9152f877",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9c2ed55_bd582561",
+      "range": {
+        "startLine": 345,
+        "startChar": 26,
+        "endLine": 345,
+        "endChar": 27
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e9a8e71_19fab59a",
@@ -278,6 +530,30 @@
       "writtenOn": "2024-02-26T06:48:48Z",
       "side": 1,
       "message": "However, as test verdicts are spare, we may not have the commit_hash for a given start_commit_position.",
+      "range": {
+        "startLine": 346,
+        "startChar": 4,
+        "endLine": 346,
+        "endChar": 78
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9289477f_02ccf285",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e9a8e71_19fab59a",
       "range": {
         "startLine": 346,
         "startChar": 4,
@@ -334,6 +610,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba291370_f1fef4a5",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26e229a1_fa4c8edd",
+      "range": {
+        "startLine": 348,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 13
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c30fc35_6cace2ba",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "We don\u0027t page the gitiles log call here. So maybe remove the \"page backwards from there\" part?",
+      "parentUuid": "ac96a124_60b6aea9",
+      "range": {
+        "startLine": 348,
+        "startChar": 36,
+        "endLine": 348,
+        "endChar": 79
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf1b7ddc_75b7b1ca",
@@ -357,6 +681,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6da1ca_6ef8b0dc",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf1b7ddc_75b7b1ca",
+      "range": {
+        "startLine": 361,
+        "startChar": 13,
+        "endLine": 361,
+        "endChar": 63
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe8f740f_17e7dc2c",
@@ -370,6 +718,30 @@
       "writtenOn": "2024-02-26T06:48:48Z",
       "side": 1,
       "message": "A test case where we query for a position we cannot get commit for would be good too. (This should assert the GRPC status of NotFound is returned.)",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 773,
+        "endChar": 25
+      },
+      "revId": "c283e5348b2da42c74a82b725b7f64a8a3511862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ed94f5_8a9bad3d",
+        "filename": "analysis/rpc/test_history_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-27T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe8f740f_17e7dc2c",
       "range": {
         "startLine": 772,
         "startChar": 0,
