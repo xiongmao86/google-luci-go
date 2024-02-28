@@ -16,6 +16,190 @@
       "message": "gentle ping",
       "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93bb897f_5b7a2336",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-28T00:50:51Z",
+      "side": 1,
+      "message": "I feel this is not really necessary...",
+      "range": {
+        "startLine": 220,
+        "startChar": 45,
+        "endLine": 220,
+        "endChar": 68
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541abfd5_69063035",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-28T00:50:51Z",
+      "side": 1,
+      "message": "In [py code](https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_result.py;l\u003d804;drc\u003d733d5d3b5299408cbc6a5e5b33b1a461ea9e0acd) I think bot id and pool are still in bot dimensions. Looks like this an intended change to take them out? Not sure if it will break anyone\u0027s BQ queries...",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 47
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f57af10_d632e37e",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-28T00:50:51Z",
+      "side": 1,
+      "message": "naming nit: `casOverhead`?",
+      "range": {
+        "startLine": 245,
+        "startChar": 5,
+        "endLine": 245,
+        "endChar": 18
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b419f57_765fb4e7",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-28T00:50:51Z",
+      "side": 1,
+      "message": "naming nit: I think `setupOverhead` is clearer. Same for the `tearDown` below",
+      "range": {
+        "startLine": 298,
+        "startChar": 1,
+        "endLine": 298,
+        "endChar": 6
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd398bc0_e686098e",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-28T00:50:51Z",
+      "side": 1,
+      "message": "I think this can be moved out of this func, so that addSetup and addTeardown can be merged.",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 3
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af39d1f0_f2f7a631",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-28T00:50:51Z",
+      "side": 1,
+      "message": "nit:change this to a switch block?",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 414,
+        "endChar": 2
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd153b7_3e19e016",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-28T00:50:51Z",
+      "side": 1,
+      "message": "Why not check individual get request error like stats above?",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 82
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f633b2d_aa5a1ec8",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-28T00:50:51Z",
+      "side": 1,
+      "message": "naming nit: use `stat` instead?",
+      "range": {
+        "startLine": 555,
+        "startChar": 6,
+        "endLine": 555,
+        "endChar": 10
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
