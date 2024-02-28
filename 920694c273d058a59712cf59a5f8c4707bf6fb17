@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa3caf6_521c90bd",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T23:35:43Z",
+      "side": 0,
+      "message": "this moved below to legacySummaryEmitter.finish",
+      "range": {
+        "startLine": 381,
+        "startChar": 5,
+        "endLine": 381,
+        "endChar": 27
+      },
+      "revId": "920694c273d058a59712cf59a5f8c4707bf6fb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31857d4b_78f5809a",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T23:35:43Z",
+      "side": 0,
+      "message": "this moved below to defaultSummaryEmitter.emit",
+      "range": {
+        "startLine": 414,
+        "startChar": 24,
+        "endLine": 414,
+        "endChar": 40
+      },
+      "revId": "920694c273d058a59712cf59a5f8c4707bf6fb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

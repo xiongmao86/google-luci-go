@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874a829a_e7110ae1",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T23:35:43Z",
+      "side": 1,
+      "message": "this is where the magic happens: it appends to an open JSON file. Once it is done, we discard the task results entry (and presumably Go reclaims memory used by it immediately...)",
+      "range": {
+        "startLine": 499,
+        "startChar": 11,
+        "endLine": 499,
+        "endChar": 53
+      },
+      "revId": "911293fc3f8e15eda6e457065b7c777db32bd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
