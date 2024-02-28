@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf98442_0b7b0dc4",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-28T21:40:42Z",
+      "side": 1,
+      "message": "This function reads a bit confusing to me, could we rewrite it to something like\n\n```\nif status.Code(err) \u003d\u003d codes.FailedPrecondition \u0026\u0026 hasCLAbandoned(ctx, rcl) {\n  logging.Infof(ctx, \"CL %d is abandoned; skip post action\", latest.ID)\n  return nil\n}\nreturn err\n```",
+      "revId": "b7c4cb7b9cbe55ddc7dc8a21f63fdc5f7362ed18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473d5a81_9dbf2b8b",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-28T21:40:42Z",
+      "side": 1,
+      "message": "\u003e SA1019: grpc.Code is deprecated: use status.Code instead. \n\nPlease fix.",
+      "parentUuid": "cdc04fde_dd42560c",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 0
+      },
+      "revId": "b7c4cb7b9cbe55ddc7dc8a21f63fdc5f7362ed18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29806f8_9bc9e876",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-28T21:40:42Z",
+      "side": 1,
+      "message": "using external id to load CL requires an extra look up(i.e. externalID -\u003e internal ID). Can we just use the ID of rcl to load CL entity directly?",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 47
+      },
+      "revId": "b7c4cb7b9cbe55ddc7dc8a21f63fdc5f7362ed18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
