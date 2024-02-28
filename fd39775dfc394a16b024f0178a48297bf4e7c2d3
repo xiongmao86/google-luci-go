@@ -22,6 +22,30 @@
       },
       "revId": "fd39775dfc394a16b024f0178a48297bf4e7c2d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e779493_602dd6f9",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-02-28T06:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a493688_6966e32f",
+      "range": {
+        "startLine": 427,
+        "startChar": 46,
+        "endLine": 427,
+        "endChar": 62
+      },
+      "revId": "fd39775dfc394a16b024f0178a48297bf4e7c2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
