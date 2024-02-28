@@ -20,6 +20,9 @@ import (
 	"strings"
 	"time"
 
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
@@ -143,8 +146,9 @@ func (exe *Executor) voteGerritLabels(ctx context.Context, votes []*cfgpb.Config
 					if exe.IsCancelRequested() {
 						return errOpCancel
 					}
-					return util.MutateGerritCL(ctx, exe.GFactory, rcl, req, 2*time.Minute,
+					err := util.MutateGerritCL(ctx, exe.GFactory, rcl, req, 2*time.Minute,
 						fmt.Sprintf("post-action-%s", exe.Payload.GetName()))
+					return nilIfCLAbandoned(ctx, rcl, err)
 				}, nil)
 				return nil
 			}
@@ -192,4 +196,23 @@ func (exe *Executor) voteSummary(ctx context.Context, rcls []*run.RunCL, errs er
 		}
 	}
 	return s.String()
+}
+
+// nilIfCLAbandoned returns nil if mutationErr != nil and the CL is abandoned.
+func nilIfCLAbandoned(ctx context.Context, rcl *run.RunCL, mutationErr error) error {
+	if grpc.Code(mutationErr) != codes.FailedPrecondition {
+		return mutationErr
+	}
+
+	// fetch the latest snapshot and check the status
+	switch latest, err := rcl.ExternalID.Load(ctx); {
+	case err != nil:
+		// probably transient.
+		return err
+	case latest.Snapshot.GetGerrit().GetInfo().GetStatus() == gerritpb.ChangeStatus_ABANDONED:
+		logging.Infof(ctx, "CL %d is abandoned; skip post action", latest.ID)
+		return nil
+	default:
+		return mutationErr
+	}
 }
