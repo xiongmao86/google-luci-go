@@ -1,0 +1,229 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54fdd5a3_be117978",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:07:48Z",
+      "side": 1,
+      "message": "nit: new line before that and add some comment like \n\n```\n// For sending PubSub messages.\n```\n\nTo visually make it a distinct section. This main function is full of little bits of initialization like that. It is nice when they visually are distinct.",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 2
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef059bf3_f3fdfa15",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:07:48Z",
+      "side": 1,
+      "message": "The callback passed to `server.Main(...)` is called to initialize the server when the server starts. It is not itself hanging around waiting for the server to exit, i.e. this defer will stop the notifier right after starting it.\n\nTo do something on server exit, use \n\n```\nsrv.RegisterCleanup(func(context.Context) {\n  pubSubNotifier.Stop()\n})\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 29
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1665497f_5b8f5ec0",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:07:48Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04185489_eb480d31",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:07:48Z",
+      "side": 1,
+      "message": "This requires taking the lock, since we are about to read `topics`. \n\nActually it would be nice if `Stop` marked the notifier as stopped: once stopped, getTopic should return an error. This may become useful in case there are weird things happening when stopping the server (I can imagine possibility of Stop() being called while there are still in-flight requests).\n\ni.e. Stop should take the write lock, stop all topics, clear `topics` map and set some `ps.stopped \u003d true` flag. In getTopic, when trying to create a new topic, check if `ps.stopped` is set and return an error if it is.",
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56782cfc_b44cf1a1",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:07:48Z",
+      "side": 1,
+      "message": "NonTransactional for now",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debfc745_2747e653",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:07:48Z",
+      "side": 1,
+      "message": "I believe tq.Dispatcher already logs tasks",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5476187_03fecbeb",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:07:48Z",
+      "side": 1,
+      "message": "`tq.Fatal`\n\nIf it failed here once, it will fail again (since `t` doesn\u0027t change). Retrying won\u0027t help.\n\nThis will never happen anyway...",
+      "range": {
+        "startLine": 118,
+        "startChar": 67,
+        "endLine": 118,
+        "endChar": 80
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45de7022_c6f1249b",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:07:48Z",
+      "side": 1,
+      "message": "This takes the full write lock, even though most of the time it only reads stuff. The correct pattern for this kind of code is:\n\n```\ntopicName :\u003d ...\n\nps.lock.RLock()\ntopic :\u003d ps.topics[topicName]\nps.lock.RUnlock()\n\nif topic !\u003d nil {\n  return topic\n}\n\nps.lock.Lock()\ndefer ps.lock.Unlock()\n\n// Recheck now that we have the exclusive lock.\nif topic :\u003d ps.topics[topicName]; topic !\u003d nil {\n  return topic\n}\n\n// Create the new topic.\n...\n```\n\nThis matters if there\u0027s a lot of concurrent readers. By taking only the read lock, they do not block one another. (The actual gain from this at our scale is miniscule, but this is the correct approach).",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499d1132_8ee41628",
+        "filename": "swarming/server/notifications/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:07:48Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix swarming/server/notifications` to fix this.\n\nPlease fix.",
+      "parentUuid": "ed7ad4c8_86790ef3",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390578fb_f73ca6eb",
+        "filename": "swarming/server/notifications/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:07:48Z",
+      "side": 1,
+      "message": "It would be better if this is in pubsubnotifier_test.go (or any other *_test.go file there). That way \"cloud.google.com/go/pubsub/pstest\" will be linked only from the test code. Right now it is linked into the final \"production\" binary as well. In Go linking to test packages from production code can be bad due to `init() {...}` calls that test packages might do. So generally it is best to avoid unnecessary test dependencies like that.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
