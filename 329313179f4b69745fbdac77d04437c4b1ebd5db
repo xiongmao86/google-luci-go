@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543164e1_78d09d97",
+        "filename": "client/cmd/swarming/swarmingimpl/cancel_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T23:23:51Z",
+      "side": 0,
+      "message": "this didn\u0027t do anything since command doesn\u0027t have `-jsout-output` flag (see line 42)",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 11
+      },
+      "revId": "329313179f4b69745fbdac77d04437c4b1ebd5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
