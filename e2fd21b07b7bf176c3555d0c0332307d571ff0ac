@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b51dc3_8e6ade2a",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:20:04Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "78f23465_b4deb5f6",
+      "range": {
+        "startLine": 698,
+        "startChar": 0,
+        "endLine": 699,
+        "endChar": 18
+      },
+      "revId": "e2fd21b07b7bf176c3555d0c0332307d571ff0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e37dd632_61f61aad",

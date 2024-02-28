@@ -16,6 +16,121 @@
       "message": "PTAL. I have updated the code since our last conversation.",
       "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d76cfe9_13e16470",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:20:04Z",
+      "side": 1,
+      "message": "nit: cannot (lowercase)",
+      "range": {
+        "startLine": 710,
+        "startChar": 29,
+        "endLine": 710,
+        "endChar": 35
+      },
+      "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca1ddf4_e4d1ab74",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:20:04Z",
+      "side": 1,
+      "message": "this error message is weird. Like, if I\u0027m a Swarming API client, and I see this message, I\u0027ll be confused. It asks me to add some indexes somewhere.\n\nmaybe `filtering by tags while sorting by %v is not supported`\n\n(and keep the information about indexes in the code comment above the error)",
+      "range": {
+        "startLine": 733,
+        "startChar": 30,
+        "endLine": 733,
+        "endChar": 33
+      },
+      "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debdc60e_aed3a890",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:20:04Z",
+      "side": 1,
+      "message": "So I noticed Python code had a useful comment. If we have to, we can change this to be `q.Lte(\"state\", apipb.TaskState_PENDING)` (because RUNNING and PENDING are first two valid states). Maybe keep this comment here as a reminder. Or just do it this way from the start to avoid complex queries.",
+      "range": {
+        "startLine": 748,
+        "startChar": 2,
+        "endLine": 748,
+        "endChar": 69
+      },
+      "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981b44c8_ee8e6448",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:20:04Z",
+      "side": 1,
+      "message": "That\u0027s not why we do it. We don\u0027t care about entity content when counting them. We\u0027d use keys only even when not using strong consistency. Actually, CountMulti sets KeysOnly to true itself, so this can be omitted.\n\nAlso I\u0027m not sure that strong vs eventual consistency makes any difference for query performance. At least I didn\u0027t notice any. The performance win for eventually consistent aggregation queries happen mostly because they run on the backend side (and not because they are eventually consistent... strongly consistent queries are just not supported in aggregations).",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 69
+      },
+      "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0705fe98_9e0deafa",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T22:20:04Z",
+      "side": 1,
+      "message": "return err",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
