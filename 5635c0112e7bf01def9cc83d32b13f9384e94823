@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5de404_681e70db",
+        "filename": "auth_service/internal/pubsub/authorization.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-02-28T05:09:20Z",
+      "side": 1,
+      "message": "Where we\u0027ve used the defer methods in this file, is it possible to leave clients open if the call to `newClient` raises an error?",
+      "revId": "5635c0112e7bf01def9cc83d32b13f9384e94823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
