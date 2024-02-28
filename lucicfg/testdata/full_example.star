@@ -543,7 +543,7 @@ luci.cq_group(
         cq.user_limit(
             name = "comitters",
             groups = ["comitters"],
-            run = cq.run_limits(max_active = 3),
+            run = cq.run_limits(max_active = 3, reach_limit_msg = "hello"),
         ),
     ],
     user_limit_default = cq.user_limit(
