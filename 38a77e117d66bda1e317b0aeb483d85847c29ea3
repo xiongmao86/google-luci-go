@@ -16,6 +16,29 @@
       "message": "gentle ping :)",
       "revId": "38a77e117d66bda1e317b0aeb483d85847c29ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d40a3e7_ea80254e",
+        "filename": "swarming/server/notifications/taskspb/notifications.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T21:06:07Z",
+      "side": 1,
+      "message": "was enqueued",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "38a77e117d66bda1e317b0aeb483d85847c29ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
