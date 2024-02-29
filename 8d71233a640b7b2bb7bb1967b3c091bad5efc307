@@ -16,6 +16,24 @@
       "message": "`auth.IsMember` is only for checking caller. Need to update tests and use `authdb.DB`\u0027s `IsMember`.",
       "revId": "8d71233a640b7b2bb7bb1967b3c091bad5efc307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "116e3b30_1d335a98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-29T05:36:37Z",
+      "side": 1,
+      "message": "Done.\n\nThe old implementation checked whether the current caller was in `auth-trusted-services`, which was wrong. I\u0027ve updated this to check the membership for each identity against the `AuthDB` from the context.",
+      "parentUuid": "17f2b7f5_c7158f15",
+      "revId": "8d71233a640b7b2bb7bb1967b3c091bad5efc307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
