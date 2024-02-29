@@ -22,6 +22,29 @@
       },
       "revId": "7a32c19574f52432fa80c1d969a942d6e757b343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57e2f70_643d55e6",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T15:28:18Z",
+      "side": 1,
+      "message": "should we log when `cmd.outputFetchConcurrency \u003d\u003d 0`. That way if this blows up, we can better diagnose?\n\nor is `cmd` logged at some point?",
+      "range": {
+        "startLine": 429,
+        "startChar": 1,
+        "endLine": 434,
+        "endChar": 0
+      },
+      "revId": "7a32c19574f52432fa80c1d969a942d6e757b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
