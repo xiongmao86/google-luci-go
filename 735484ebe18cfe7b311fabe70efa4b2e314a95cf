@@ -16,6 +16,69 @@
       "message": "PTAL (particularly at the comment regarding `FirestoreMode` and `CountMulti`.",
       "revId": "735484ebe18cfe7b311fabe70efa4b2e314a95cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5439e4c_542529a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T19:30:55Z",
+      "side": 1,
+      "message": "lgtm, more changes will be needed for ListTasks though",
+      "revId": "735484ebe18cfe7b311fabe70efa4b2e314a95cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1daca1ee_5dfb378e",
+        "filename": "swarming/server/model/taskresult_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T19:30:55Z",
+      "side": 1,
+      "message": "well, crap\n\nI don\u0027t think we want this generally: it is a user-visible change (all PENDING tasks will show up before RUNNING tasks, instead all tasks just ordered by creation time).\n\nI don\u0027t think it is possible to change that. So looks like we\u0027ll have to use In(...) for task listing queries to maintain correct order.\n\nFor count queries it doesn\u0027t matter and Lte is fine (and probably faster than In). \n\nLooks like we\u0027ll need to add a flag to FilterByStateQuery when implementing ListTasks.",
+      "range": {
+        "startLine": 719,
+        "startChar": 14,
+        "endLine": 719,
+        "endChar": 23
+      },
+      "revId": "735484ebe18cfe7b311fabe70efa4b2e314a95cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd67a09_561ec1ff",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T19:30:55Z",
+      "side": 1,
+      "message": "Yes, but not directly.\n\nAccurate count is ensured by running all queries in a single readonly transaction: they all operate on the same snapshot of data.\n\nFirestore mode is required to run non-ancestore queries like that in a transaction. It is a datastore-on-firestore feature.",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 35
+      },
+      "revId": "735484ebe18cfe7b311fabe70efa4b2e314a95cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
