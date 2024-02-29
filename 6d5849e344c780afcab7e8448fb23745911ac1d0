@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6676e25_25f1d409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-29T05:32:53Z",
+      "side": 1,
+      "message": "I know this is mostly copy and paste, but how did you get it done so fast? :)",
+      "revId": "6d5849e344c780afcab7e8448fb23745911ac1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c571a9_7e2e0acf",
+        "filename": "teams/proto/v1/teams.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-29T05:32:53Z",
+      "side": 1,
+      "message": "Not for this CL, but this assumes only one team per user\n\nThis functionality should probably go in a list method instead.",
+      "revId": "6d5849e344c780afcab7e8448fb23745911ac1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
