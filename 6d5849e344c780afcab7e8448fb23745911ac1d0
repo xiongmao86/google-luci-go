@@ -38,6 +38,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "75490fc6_64d6401f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-29T05:37:23Z",
+      "side": 1,
+      "message": "Add Takuto to approve OWNERS for the new directory and the .go-lintable change.",
+      "revId": "6d5849e344c780afcab7e8448fb23745911ac1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "60c571a9_7e2e0acf",
         "filename": "teams/proto/v1/teams.proto",
         "patchSetId": 5
