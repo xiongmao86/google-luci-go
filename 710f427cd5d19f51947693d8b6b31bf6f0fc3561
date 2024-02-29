@@ -46,6 +46,30 @@
       },
       "revId": "710f427cd5d19f51947693d8b6b31bf6f0fc3561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d0b704_63e2fa3e",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-29T16:41:24Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I take it back. I just came to realize I need ctx for instant trigger work to decide whether a triggerer is dogfooder. Can you assign this TODO to me?",
+      "parentUuid": "461988a1_6eb28464",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 16
+      },
+      "revId": "710f427cd5d19f51947693d8b6b31bf6f0fc3561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
