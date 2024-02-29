@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e052db_af12bf5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-29T03:23:46Z",
+      "side": 1,
+      "message": "Not yet called, but will be part of a regular cron task.\n\nLink to Python implementation counterpart: https://source.corp.google.com/h/github/googlesource/codesearch/+/master:luci/luci-py/appengine/auth_service/pubsub.py;l\u003d77",
+      "revId": "9e7e040ad9cabf7f1b4e24e98147c56f59cdc400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
