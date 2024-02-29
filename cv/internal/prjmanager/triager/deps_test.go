@@ -40,7 +40,7 @@ func TestDepsTriage(t *testing.T) {
 
 	Convey("Component's PCL deps triage", t, func() {
 		ct := cvtesting.Test{}
-		ctx, cancel := ct.SetUp(t)
+		_, cancel := ct.SetUp(t)
 		defer cancel()
 
 		// Truncate start time point s.t. easy to see diff in test failures.
@@ -67,7 +67,7 @@ func TestDepsTriage(t *testing.T) {
 			proto.Merge(&backup, sup.pb)
 
 			// Actual component doesn't matter in this test.
-			td := triageDeps(ctx, pcl, cgIdx, pmState{sup})
+			td := triageDeps(pcl, cgIdx, pmState{sup})
 			So(sup.pb, ShouldResembleProto, &backup) // must not be modified
 			return td
 		}

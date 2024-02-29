@@ -15,7 +15,6 @@
 package triager
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"time"
@@ -59,12 +58,12 @@ type triagedDeps struct {
 }
 
 // triageDeps triages deps of a PCL. See triagedDeps for documentation.
-func triageDeps(ctx context.Context, pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
+func triageDeps(pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
 	cg := pm.ConfigGroup(cgIndex).Content
 	res := &triagedDeps{}
 	for _, dep := range pcl.GetDeps() {
 		dPCL := pm.PCL(dep.GetClid())
-		res.categorize(ctx, pcl, cgIndex, cg, dPCL, dep)
+		res.categorize(pcl, cgIndex, cg, dPCL, dep)
 		cqTrigger := dPCL.GetTriggers().GetCqVoteTrigger()
 		if cqTrigger != nil {
 			if tPB := cqTrigger.GetTime(); tPB != nil {
@@ -103,7 +102,7 @@ func (t *triagedDeps) makePurgeReason() *changelist.CLError {
 //
 // pcl is dependent PCL, which must be triggered.
 // Its dep is represented by dPCL.
-func (t *triagedDeps) categorize(ctx context.Context, pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.ConfigGroup, dPCL *prjpb.PCL, dep *changelist.Dep) {
+func (t *triagedDeps) categorize(pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.ConfigGroup, dPCL *prjpb.PCL, dep *changelist.Dep) {
 	if dPCL == nil {
 		t.notYetLoaded = append(t.notYetLoaded, dep)
 		return
@@ -160,7 +159,7 @@ func (t *triagedDeps) categorize(ctx context.Context, pcl *prjpb.PCL, cgIndex in
 	tr := pcl.GetTriggers().GetCqVoteTrigger()
 	dtr := dPCL.GetTriggers().GetCqVoteTrigger()
 	if cg.GetCombineCls() == nil {
-		t.categorizeSingle(ctx, tr, dtr, dep, cg)
+		t.categorizeSingle(tr, dtr, dep, cg)
 	} else {
 		t.categorizeCombinable(tr, dtr, dep)
 	}
@@ -194,11 +193,7 @@ func (t *triagedDeps) categorizeCombinable(tr, dtr *run.Trigger, dep *changelist
 	}
 }
 
-func (t *triagedDeps) categorizeSingle(ctx context.Context, tr, dtr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
-	// TODO(crbug/1470341) once the dogfood process is done,
-	// enable chained cq votes by default, and remove all the unnecessary
-	// param "ctx".
-
+func (t *triagedDeps) categorizeSingle(tr, dtr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
 	// dependent is guaranteed non-nil.
 	switch mode := run.Mode(tr.GetMode()); {
 	case mode != run.FullRun:
