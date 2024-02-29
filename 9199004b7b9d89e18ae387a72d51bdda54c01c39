@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc28ee1f_6b9a7ef8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-29T01:13:41Z",
+      "side": 1,
+      "message": "to be posted",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "9199004b7b9d89e18ae387a72d51bdda54c01c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8350672b_1cd520b3",
@@ -14,6 +37,29 @@
       "writtenOn": "2024-02-29T01:02:07Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "9199004b7b9d89e18ae387a72d51bdda54c01c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc36e5d_cbc5de1f",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-29T01:13:41Z",
+      "side": 1,
+      "message": "so.....\n\nfor each of tryjob failures,\n- `failed_tryjobs[n]` shows the ID of the failed tryjob, and\n- `launch_tryjobs[n]` describes the launch failure of the corresponding tryjob in `failed_tryjobs`?",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 45
+      },
       "revId": "9199004b7b9d89e18ae387a72d51bdda54c01c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
