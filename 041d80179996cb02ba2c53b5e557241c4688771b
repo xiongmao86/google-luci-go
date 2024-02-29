@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c7865a_36451ae1",
+        "filename": "cv/internal/prjmanager/triager/cls_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-29T02:41:05Z",
+      "side": 1,
+      "message": "Previously, CL triager will put both HARD and SOFT deps into the purge reasons, if they are open. MCE doesn\u0027t consider soft deps. Hence, the soft dep is listed in the failure reason, whereas the hard dep is listed in the `triagedDeps{}` at L456.\n\nThe intent of this test is to ensure that, when the CL triager decides to reject a full-run trigger, it doesn\u0027t affect the NPR trigger. Thus, I kept both soft and hard deps to achieve the original test target, but the only SOFT was necessary, indeed. but not a big deal.\n\nWhether AllowSubmissionWithOpenDeps is set or not doesn\u0027t affect this target.",
+      "range": {
+        "startLine": 440,
+        "startChar": 11,
+        "endLine": 442,
+        "endChar": 11
+      },
+      "revId": "041d80179996cb02ba2c53b5e557241c4688771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02cc25e_615ab3a5",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-29T02:41:05Z",
+      "side": 1,
+      "message": "This is the only logical change, made in this CL, other than simply removing checks with `ISMCEDogfooder()`. PTAL. This is to ensure that the CL triager lets the triage results go through (i.e., keep the cqReady decision made by dep triager), if allow_submit_with_open_deps() is set.\n\n\nPreviously, if a given user is dogfooder, but the CQ config is set with the option, the option is ignored and chained-cq-vote will kick in.\n\nHowever, after this CL, `allow_submit_with_open_deps` will be honored. It means that PM will skip voting the open deps, and create a Run with the open deps, if `allow_submit_with_open_deps` is set. PTAL",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 15
+      },
+      "revId": "041d80179996cb02ba2c53b5e557241c4688771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caea3400_93674bd1",
+        "filename": "cv/internal/prjmanager/triager/deps_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-29T02:41:05Z",
+      "side": 1,
+      "message": "Note that `allow_submit_with_open_deps` didn\u0027t support soft_deps. i.e., soft open deps have never been allowed, unless combine_cl is set, but `combine_cl` and `allow_submit_with_open_deps` cannot be set together.",
+      "range": {
+        "startLine": 245,
+        "startChar": 12,
+        "endLine": 245,
+        "endChar": 44
+      },
+      "revId": "041d80179996cb02ba2c53b5e557241c4688771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

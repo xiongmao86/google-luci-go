@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05682c39_95d7bc9b",
+        "filename": "cv/internal/cvtesting/e2e/purges_cl_without_starting_runs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-29T02:41:05Z",
+      "side": 0,
+      "message": "This test is no longer applicable.\n- If AllowSubmitWithOpenDeps is not set, chained-cq-votes will allow it.\n- If AllowSubmitWithOpenDeps is set, submission with open deps is allowed.",
+      "range": {
+        "startLine": 358,
+        "startChar": 9,
+        "endLine": 358,
+        "endChar": 67
+      },
+      "revId": "fb0ef6c62e309bc3d38164a4c07770d5def8fb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75873574_7baa009e",
+        "filename": "cv/internal/prjmanager/triager/cls_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-29T02:41:05Z",
+      "side": 0,
+      "message": "The original testing conditions are\n- allow_submit_with_open_deps is not set\n- CL3 has a mix of submitted and unsubmitted CLs\n\nThis is to ensure that CL triager purges the CQ vote, if a given CL has a mix of both open and closed deps. This is no longer applicable, and is safe to remove.",
+      "range": {
+        "startLine": 461,
+        "startChar": 3,
+        "endLine": 461,
+        "endChar": 9
+      },
+      "revId": "fb0ef6c62e309bc3d38164a4c07770d5def8fb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
