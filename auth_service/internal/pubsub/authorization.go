@@ -29,7 +29,7 @@ import (
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server/auth"
 
-	"go.chromium.org/luci/auth_service/impl"
+	"go.chromium.org/luci/auth_service/impl/model"
 )
 
 const (
@@ -183,10 +183,10 @@ func RevokeStaleAuthorization(ctx context.Context) (retErr error) {
 			continue
 		}
 
-		trusted, err := authDB.IsMember(ctx, authIdentity, []string{impl.TrustedServicesGroup})
+		trusted, err := authDB.IsMember(ctx, authIdentity, []string{model.TrustedServicesGroup})
 		if err != nil {
 			return errors.Annotate(err, "error checking %s membership for %s",
-				impl.TrustedServicesGroup, authIdentity).Err()
+				model.TrustedServicesGroup, authIdentity).Err()
 		}
 		if !trusted {
 			logging.Warningf(ctx, "revoking subscribing authorization for %s", iamIdentity)

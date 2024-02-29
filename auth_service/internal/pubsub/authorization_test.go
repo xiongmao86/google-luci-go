@@ -24,7 +24,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
-	"go.chromium.org/luci/auth_service/impl"
+	"go.chromium.org/luci/auth_service/impl/model"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -155,7 +155,7 @@ func TestRevokeStaleAuthorization(t *testing.T) {
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:someone@example.com",
 				FakeDB: authtest.NewFakeDB(
-					authtest.MockMembership("user:someone@example.com", impl.TrustedServicesGroup),
+					authtest.MockMembership("user:someone@example.com", model.TrustedServicesGroup),
 				),
 			})
 
@@ -173,7 +173,7 @@ func TestRevokeStaleAuthorization(t *testing.T) {
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:someone@example.com",
 				FakeDB: authtest.NewFakeDB(
-					authtest.MockMembership("user:old.trusted@example.com", impl.TrustedServicesGroup),
+					authtest.MockMembership("user:old.trusted@example.com", model.TrustedServicesGroup),
 				),
 			})
 
