@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc6506d_1050f84e",
+        "filename": "teams/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-29T05:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4049d9a8_92f220e8",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "6d5849e344c780afcab7e8448fb23745911ac1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcf93331_b9f87b7f",
@@ -89,6 +113,30 @@
       "writtenOn": "2024-02-29T05:52:05Z",
       "side": 1,
       "message": "teams?",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "6d5849e344c780afcab7e8448fb23745911ac1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e39a479_802bf6ac",
+        "filename": "teams/internal/testutil/spantest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-29T05:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf93331_b9f87b7f",
       "range": {
         "startLine": 65,
         "startChar": 33,
