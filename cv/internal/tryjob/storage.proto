@@ -245,6 +245,20 @@ message ExecutionState {
     // All the critical Tryjobs in the execution state succeeded.
     SUCCEEDED = 3;
   }
+  // Failures describe why the Tryjobs execution fails.
+  message Failures {
+    // LaunchTryjob describes the failures when launching critical Tryjob.
+    message LaunchTryjob {
+      Definition definition = 1;
+      string reason = 2;
+    }
+    // FailedTryjob contains the ID of failed Tryjob.
+    message FailedTryjob {
+      int64 id = 1;
+    }
+    repeated LaunchTryjob launch_tryjobs = 1;
+    repeated FailedTryjob failed_tryjobs = 2;
+  }
   // Executions track the execution state of all required Tryjobs.
   //
   // It is one to one mapped to `requirement.definitions`
@@ -262,7 +276,11 @@ message ExecutionState {
   string failure_reason = 4 [deprecated=true];
   // FailureReasonTmpl provides a user-readable explanation of the
   // failure, with template support.
-  string failure_reason_tmpl = 7;
+  string failure_reason_tmpl = 7 [deprecated=true];
+  // Failures describe why the Tryjob execution has failed.
+  //
+  // Must set if status == FAILED.
+  Failures failures = 8;
   // The time when the executions end with a terminal status
   google.protobuf.Timestamp end_time = 6;
 }
