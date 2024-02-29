@@ -62,6 +62,30 @@
       },
       "revId": "9199004b7b9d89e18ae387a72d51bdda54c01c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "468da12d_efd9b462",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-29T01:16:11Z",
+      "side": 1,
+      "message": "those two are unrelated. `launch_tryjobs` are tryjobs that fails to launch(e.g. CV doesn\u0027t have the permission to launch in BB). `failed_tryjobs` are tryjobs that are launched in bb but turned red or purple at the end that in turns fails the run. Any suggestion to make the naming clearer?",
+      "parentUuid": "1bc36e5d_cbc5de1f",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 45
+      },
+      "revId": "9199004b7b9d89e18ae387a72d51bdda54c01c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
