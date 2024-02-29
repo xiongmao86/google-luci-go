@@ -79,6 +79,29 @@
       },
       "revId": "735484ebe18cfe7b311fabe70efa4b2e314a95cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "324376a7_706648b1",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T19:33:59Z",
+      "side": 1,
+      "message": "speaking of read-only transactions, this should be\n\n```\n\u0026datastore.TransactionOptions{ReadOnly: true}\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 8
+      },
+      "revId": "735484ebe18cfe7b311fabe70efa4b2e314a95cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
