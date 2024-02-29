@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d8c269_dacd051f",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-29T22:17:12Z",
+      "side": 1,
+      "message": "In the existing code, this function  has two big sections.\n\n1. the switch from L104 to L153\nIt diagnoses the operation or tryjob statuses and populates `msgtmpl` and `attentionReason`, as appropriate for the status.\n2. From L155 to the rest\nWith the given the `msgtmpl` and `attentionReason`, schedule TriggerReset.\n\nBy having this highlighted block, which also modifies the payload of TriggerReset based on the run status, and it feels harder to follow and couple all the conditions between the two blocks. What do you think of refactor this with sub functions, like below?\n\n```\nfunc (impl *Impl) onCompletedExecuteTryjobs(...) (...) {\n\t...\n\tvar meta reviewInputMeta\n\t\n\tswitch opCompleted.GetStatus() {\n\tcase eventpb.LongOpCompleted_EXPIRED, eventpb.LongOpCompleted_FAILED:\n\t\t// normally indicates ...\n\t\trunStatus \u003d run.Status_FAILED\n\t\tmeta \u003d makeReviewInputMetaForOpFailure()\n\tcase eventpb.LongOpCompleted_SUCCEEDED:\n\t\t// check if the run should wait for submission\n\t\t...\n\t\tif executionStatus \u003d\u003d tryjob.ExecutionState_SUCCEEDED \u0026\u0026 run.ShouldSubmit(\u0026rs.Run) {\n\t\t\trs.Status \u003d run.Status_WAITING_FOR_SUBMISSION\n\t\t\treturn impl.OnReadyForSubmission(ctx, rs)\n\t\t}\n\t\tmeta \u003d makeReviewInputMetaForTryjobStatus()\n\tdefault:\n\t\tpanic(\"impossible\")\n\t}\n\t\n\t...\n\tif meta !\u003d nil {\n\t\tscheduleTriggersReset(...)\n\t}\n\treturn \u0026Result{\n\t\tState: rs,\n\t}, nil\n}\n```",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 195,
+        "endChar": 5
+      },
+      "revId": "3ae87dd90ffd45efcf566840c9f671ef42a6d8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
