@@ -49,6 +49,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d7716834_2e2ad15d",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-29T05:43:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a02cc25e_615ab3a5",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 15
+      },
+      "revId": "041d80179996cb02ba2c53b5e557241c4688771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "caea3400_93674bd1",
         "filename": "cv/internal/prjmanager/triager/deps_test.go",
         "patchSetId": 2

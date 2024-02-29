@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3fb4351_396e1286",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-29T05:43:39Z",
+      "side": 1,
+      "message": "should this TODO be implemented?",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 16
+      },
+      "revId": "710f427cd5d19f51947693d8b6b31bf6f0fc3561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
