@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e03387f_ce814fa9",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-29T05:20:35Z",
+      "side": 1,
+      "message": "The following functions are almost the same copy as https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/execute/util.go;l\u003d36-180;drc\u003d9d9c66da8ca916680f2b38e67bb3c3fcb6c429f7\n\nNoticeable changes:\n\n1. composeReason renamed to composeTryjobsFailureReason\n2. Instead of adding template placeholder like {{. GerritChecksTabMDLink}}, `composeTryjobsFailureReason` directly take the CL and generate the link.\n3. composeLaunchFailureReason takes `[]*tryjob.ExecutionState_Failures_LaunchFailure` as the input.",
+      "revId": "2f1cbcb6de85b8fcfbd922e181c8f3aa61dd5821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba6c92d_4b708913",
+        "filename": "cv/internal/run/impl/handler/tryjobs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-29T05:20:35Z",
+      "side": 1,
+      "message": "Test are also copied over.",
+      "revId": "2f1cbcb6de85b8fcfbd922e181c8f3aa61dd5821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
