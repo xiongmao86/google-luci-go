@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788e1c9c_174a9310",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T00:14:55Z",
+      "side": 1,
+      "message": "Raising it higher seems to have diminishing returns. I believe no one will notice this new default.",
+      "range": {
+        "startLine": 238,
+        "startChar": 68,
+        "endLine": 238,
+        "endChar": 69
+      },
+      "revId": "7a32c19574f52432fa80c1d969a942d6e757b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
