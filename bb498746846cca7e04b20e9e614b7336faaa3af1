@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a541c3d_6adc4f00",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:12:03Z",
+      "side": 1,
+      "message": "I modified this to just pre-allocate memory of size `len(rc.BotDimensions)` and not use `append` and just do assignment via `botDims[i]`.",
+      "parentUuid": "93bb897f_5b7a2336",
+      "range": {
+        "startLine": 220,
+        "startChar": 45,
+        "endLine": 220,
+        "endChar": 68
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "541abfd5_69063035",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-28T00:50:51Z",
       "side": 1,
       "message": "In [py code](https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/task_result.py;l\u003d804;drc\u003d733d5d3b5299408cbc6a5e5b33b1a461ea9e0acd) I think bot id and pool are still in bot dimensions. Looks like this an intended change to take them out? Not sure if it will break anyone\u0027s BQ queries...",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 47
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5df0ba_788cb90c",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:12:03Z",
+      "side": 1,
+      "message": "Yeah I think the original thinking was that since those fields live in `out.Bot.BotId` and `out.Bot.Pools`, they are not needed in dims, but they 100% should be in dims. \n\nI refactored the code to ensure all dims are added to dims.",
+      "parentUuid": "541abfd5_69063035",
       "range": {
         "startLine": 229,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e6d7cf_79051106",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f57af10_d632e37e",
+      "range": {
+        "startLine": 245,
+        "startChar": 5,
+        "endLine": 245,
+        "endChar": 18
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b419f57_765fb4e7",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-02-28T00:50:51Z",
       "side": 1,
       "message": "naming nit: I think `setupOverhead` is clearer. Same for the `tearDown` below",
+      "range": {
+        "startLine": 298,
+        "startChar": 1,
+        "endLine": 298,
+        "endChar": 6
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f01ddb_52e433b4",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b419f57_765fb4e7",
       "range": {
         "startLine": 298,
         "startChar": 1,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e85cbc0_792a84cd",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:12:03Z",
+      "side": 1,
+      "message": "sgtm. I refactored this.",
+      "parentUuid": "fd398bc0_e686098e",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 3
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af39d1f0_f2f7a631",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-02-28T00:50:51Z",
       "side": 1,
       "message": "nit:change this to a switch block?",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 414,
+        "endChar": 2
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336fe391_d58a0bf1",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:12:03Z",
+      "side": 1,
+      "message": "the `state, ok :\u003d taskStateMapping[res.State]; ok` makes the default case a little ugly but I changed it.",
+      "parentUuid": "af39d1f0_f2f7a631",
       "range": {
         "startLine": 408,
         "startChar": 1,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1f6000_8c970118",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:12:03Z",
+      "side": 1,
+      "message": "This is because for PerformanceStats, they can be nil if there is an error (we don\u0027t really care about missing out on it). So in the stats logic, we check the multi error to best case get as many PerformanceStats entities we can, and filling the errored ones with nil (`stats[i] \u003d nil`)\n\nIf we cannot fetch any `TaskRequest` entity that was provided, then there is something wrong with the `results` input of the function, hence the erroring out of the entire function.",
+      "parentUuid": "9cd153b7_3e19e016",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 82
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f633b2d_aa5a1ec8",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-02-28T00:50:51Z",
       "side": 1,
       "message": "naming nit: use `stat` instead?",
+      "range": {
+        "startLine": 555,
+        "startChar": 6,
+        "endLine": 555,
+        "endChar": 10
+      },
+      "revId": "bb498746846cca7e04b20e9e614b7336faaa3af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d09235_dd98e417",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f633b2d_aa5a1ec8",
       "range": {
         "startLine": 555,
         "startChar": 6,
