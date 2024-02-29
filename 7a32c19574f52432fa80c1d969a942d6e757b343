@@ -92,6 +92,30 @@
       },
       "revId": "7a32c19574f52432fa80c1d969a942d6e757b343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3931a3_c0eb2a3e",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T20:38:23Z",
+      "side": 1,
+      "message": "This will not help. Imaging we keep the channel at 0 capacity and pushes to it block. All fetch goroutines will load everything into memory and then will just all get stuck writing to this channel (while already consuming memory). We need them to get stuck *before* they load stuff.",
+      "parentUuid": "2e9e0fbd_3e68267a",
+      "range": {
+        "startLine": 438,
+        "startChar": 14,
+        "endLine": 438,
+        "endChar": 35
+      },
+      "revId": "7a32c19574f52432fa80c1d969a942d6e757b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
