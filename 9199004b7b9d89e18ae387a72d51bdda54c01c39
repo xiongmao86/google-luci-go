@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9f92c7a6_4d95ff76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-29T04:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc28ee1f_6b9a7ef8",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "9199004b7b9d89e18ae387a72d51bdda54c01c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8350672b_1cd520b3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "`failed_tryjobs` sounds too general. At least, it should look clear that it doesn\u0027t include the tryjob launch failures.\n\nHow about,\n\n```\nmessage Failure {\n    repeated LaunchFailure launch_fails;\n    repeated CompletionFailure completion_fails;\n}\n```\n\n(or, BuildFails, TestFails, or anything that sounds intuitive enough not to imply inclusion of launch failures)",
       "parentUuid": "468da12d_efd9b462",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 45
+      },
+      "revId": "9199004b7b9d89e18ae387a72d51bdda54c01c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7fd89b_81b077ef",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-29T04:44:50Z",
+      "side": 1,
+      "message": "i renamed it to unsuccessful_result. WDYT?",
+      "parentUuid": "6383fdfd_186b176e",
       "range": {
         "startLine": 259,
         "startChar": 4,
