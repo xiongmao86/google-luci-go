@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "257c9b88_0202f68a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:32:56Z",
+      "side": 1,
+      "message": "PTAL (particularly at the comment regarding `FirestoreMode` and `CountMulti`.",
+      "revId": "735484ebe18cfe7b311fabe70efa4b2e314a95cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

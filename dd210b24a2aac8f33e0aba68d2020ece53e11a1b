@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e6edb0_64de8fb6",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d76cfe9_13e16470",
+      "range": {
+        "startLine": 710,
+        "startChar": 29,
+        "endLine": 710,
+        "endChar": 35
+      },
+      "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ca1ddf4_e4d1ab74",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-28T22:20:04Z",
       "side": 1,
       "message": "this error message is weird. Like, if I\u0027m a Swarming API client, and I see this message, I\u0027ll be confused. It asks me to add some indexes somewhere.\n\nmaybe `filtering by tags while sorting by %v is not supported`\n\n(and keep the information about indexes in the code comment above the error)",
+      "range": {
+        "startLine": 733,
+        "startChar": 30,
+        "endLine": 733,
+        "endChar": 33
+      },
+      "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3030347f_36111618",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ca1ddf4_e4d1ab74",
       "range": {
         "startLine": 733,
         "startChar": 30,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a1586b_2af757b8",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:32:56Z",
+      "side": 1,
+      "message": "good catch! Done.",
+      "parentUuid": "debdc60e_aed3a890",
+      "range": {
+        "startLine": 748,
+        "startChar": 2,
+        "endLine": 748,
+        "endChar": 69
+      },
+      "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "981b44c8_ee8e6448",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b635a2e5_d3fcb3e2",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:32:56Z",
+      "side": 1,
+      "message": "\u003e Actually, CountMulti sets KeysOnly to true itself, so this can be omitted.\n\nGood point. I removed `KeysOnly`.\n\nI\u0027ve updated the comment to only reflect why we use `FirestoreMode`.",
+      "parentUuid": "981b44c8_ee8e6448",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 69
+      },
+      "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0705fe98_9e0deafa",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-02-28T22:20:04Z",
       "side": 1,
       "message": "return err",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "dd210b24a2aac8f33e0aba68d2020ece53e11a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1860b009_dd9a2e48",
+        "filename": "swarming/server/rpcs/tasks_count_tasks.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-02-29T16:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0705fe98_9e0deafa",
       "range": {
         "startLine": 99,
         "startChar": 3,
