@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ca2353fa_ca72a512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-29T01:22:42Z",
+      "side": 1,
+      "message": "lgtm with small comments",
+      "revId": "920694c273d058a59712cf59a5f8c4707bf6fb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "217cc45c_9c15f75f",
         "filename": "client/cmd/swarming/swarmingimpl/output/output.go",
         "patchSetId": 1
@@ -36,6 +53,52 @@
         "startChar": 0,
         "endLine": 130,
         "endChar": 57
+      },
+      "revId": "920694c273d058a59712cf59a5f8c4707bf6fb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bab1d07_8b4f68f2",
+        "filename": "client/cmd/swarming/swarmingimpl/output/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-29T01:22:42Z",
+      "side": 1,
+      "message": "Should Map be move down to be closer to StartMap and MapEntry?",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 8
+      },
+      "revId": "920694c273d058a59712cf59a5f8c4707bf6fb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ce103c_f6b82357",
+        "filename": "client/cmd/swarming/swarmingimpl/output/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-29T01:22:42Z",
+      "side": 1,
+      "message": "Should StartList be a private func? I think it\u0027s a util func for List, right? Same for ListEntry and the map funcs.",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 169,
+        "endChar": 14
       },
       "revId": "920694c273d058a59712cf59a5f8c4707bf6fb17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
