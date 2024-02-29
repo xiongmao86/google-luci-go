@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f2b7f5_c7158f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-29T05:00:49Z",
+      "side": 1,
+      "message": "`auth.IsMember` is only for checking caller. Need to update tests and use `authdb.DB`\u0027s `IsMember`.",
+      "revId": "8d71233a640b7b2bb7bb1967b3c091bad5efc307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
