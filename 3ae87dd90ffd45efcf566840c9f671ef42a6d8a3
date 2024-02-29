@@ -22,6 +22,30 @@
       },
       "revId": "3ae87dd90ffd45efcf566840c9f671ef42a6d8a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf3b93f_df286ef4",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-29T22:28:15Z",
+      "side": 1,
+      "message": "I think it\u0027s good suggestion. One challenge with your suggestion is that different CL would have different meta, which means we would need to compute meta for each CL that increases the complexity of the giant switch statement.\n\nI\u0027m wondering if you would change your mind if you take a look at the [subsequent clean up CL](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5334004/4/cv/internal/run/impl/handler/tryjobs.go). That would effectively make the logic much simpler by first switch is for computing final run status, and then second switch to decide trigger reset based on the final status. so status is the only coupling that two switch statements have.",
+      "parentUuid": "52d8c269_dacd051f",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 195,
+        "endChar": 5
+      },
+      "revId": "3ae87dd90ffd45efcf566840c9f671ef42a6d8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
