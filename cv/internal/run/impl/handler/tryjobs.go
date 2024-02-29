@@ -15,14 +15,12 @@
 package handler
 
 import (
-	"bytes"
 	"context"
 	"fmt"
 	"slices"
 	"sort"
 	"strconv"
 	"strings"
-	"text/template"
 	"time"
 
 	"google.golang.org/protobuf/proto"
@@ -46,24 +44,6 @@ const (
 	// can process.
 	maxTryjobExecutorDuration = 8 * time.Minute
 )
-
-var (
-	LoadCLs = run.LoadRunCLs
-)
-
-type tmplInfo struct {
-	cl *run.RunCL
-}
-
-func (ti tmplInfo) IsGerritCL() bool {
-	return ti.cl.Detail.GetGerrit() != nil
-}
-
-func (ti tmplInfo) GerritChecksTabMDLink() string {
-	patchset := ti.cl.Detail.Patchset
-	gerritURL := ti.cl.ExternalID.MustURL()
-	return fmt.Sprintf("[(view all results)](%s?checksPatchset=%d&tab=checks)", gerritURL, patchset)
-}
 
 // OnTryjobsUpdated implements Handler interface.
 func (impl *Impl) OnTryjobsUpdated(ctx context.Context, rs *state.RunState, tryjobs common.TryjobIDs) (*Result, error) {
@@ -96,10 +76,8 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 		return &Result{State: rs}, nil
 	}
 	var (
-		runStatus       run.Status
-		msgTmpl         string
-		failures        *tryjob.ExecutionState_Failures
-		attentionReason string
+		runStatus run.Status
+		failures  *tryjob.ExecutionState_Failures
 	)
 	switch opCompleted.GetStatus() {
 	case eventpb.LongOpCompleted_EXPIRED:
@@ -109,8 +87,6 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 		// normally indicates tryjob executor itself encounters error (e.g. failed
 		// to read from datastore).
 		runStatus = run.Status_FAILED
-		msgTmpl = "Unexpected error when processing Tryjobs. Please retry. If retry continues to fail, please contact LUCI team.\n\n" + cvBugLink
-		attentionReason = "Run failed"
 	case eventpb.LongOpCompleted_SUCCEEDED:
 		switch es, _, err := tryjob.LoadExecutionState(ctx, rs.ID); {
 		case err != nil:
@@ -130,16 +106,9 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 				return impl.OnReadyForSubmission(ctx, rs)
 			case executionStatus == tryjob.ExecutionState_SUCCEEDED:
 				runStatus = run.Status_SUCCEEDED
-				if rs.Mode != run.NewPatchsetRun {
-					msgTmpl = "This CL has passed the run"
-				}
 			case executionStatus == tryjob.ExecutionState_FAILED:
 				runStatus = run.Status_FAILED
-				if es.FailureReasonTmpl != "" {
-					msgTmpl = "This CL has failed the run. Reason:\n\n" + es.FailureReasonTmpl
-				}
 				failures = es.GetFailures()
-				attentionReason = "Tryjobs failed"
 			case executionStatus == tryjob.ExecutionState_RUNNING:
 				// Tryjobs are still running. No change to run status.
 			case executionStatus == tryjob.ExecutionState_STATUS_UNSPECIFIED:
@@ -153,7 +122,7 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 	}
 
 	if run.IsEnded(runStatus) {
-		cls, err := LoadCLs(ctx, rs.ID, rs.CLs)
+		cls, err := run.LoadRunCLs(ctx, rs.ID, rs.CLs)
 		if err != nil {
 			return nil, err
 		}
@@ -192,30 +161,6 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 					meta.message = "This CL has failed the run. Reason:\n\n" + composeTryjobsFailureReason(cl, failedTryjobs)
 				case len(failures.GetLaunchTryjobs()) > 0:
 					meta.message = composeLaunchFailureReason(failures.GetLaunchTryjobs())
-				}
-			case msgTmpl != "":
-				whoms := rs.Mode.GerritNotifyTargets()
-				var msg string
-				switch t, err := template.New("FailureReason").Parse(msgTmpl); {
-				case err != nil:
-					logging.Errorf(ctx, "CL %d: failed to parse FailureReason template %q: %s", cl.ID, msgTmpl, err)
-					msg = "This CL has failed the run. LUCI CV is having trouble with generating the reason. Please visit the check result tab for the failed Tryjobs."
-				default:
-					msgBuf := bytes.Buffer{}
-					if err := t.Execute(&msgBuf, tmplInfo{cl: cl}); err != nil {
-						logging.Errorf(ctx, "CL %d: failed to execute FailureReason template: %q: %s", cl.ID, msgTmpl, err)
-						msg = "This CL has failed the run. LUCI CV is having trouble with generating the reason. Please visit the check result tab for the failed Tryjobs."
-						//return nil, errors.Annotate(err, "failed to execute FailureReason template").Err()
-					}
-					msg = msgBuf.String()
-				}
-				meta = reviewInputMeta{
-					message: msg,
-					notify:  whoms,
-				}
-				if attentionReason != "" {
-					meta.addToAttention = whoms
-					meta.reason = attentionReason
 				}
 			default:
 				meta = reviewInputMeta{
