@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba795b2_670e74e9",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-29T22:54:30Z",
+      "side": 1,
+      "message": "```\ndefault:\n    panic(\"bug?\")\n```\n\nnit; panic may help for future development to find a missing place?\ne.g., a new field was added into `message Failures`, but was missing a case in this switch.",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 5
+      },
+      "revId": "21f5d3b4de9fe51943e363173bb4be0a7a80b509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
