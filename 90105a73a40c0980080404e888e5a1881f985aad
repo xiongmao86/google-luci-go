@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38d5c64_ab3fde22",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-29T02:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54fdd5a3_be117978",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 2
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef059bf3_f3fdfa15",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-28T22:07:48Z",
       "side": 1,
       "message": "The callback passed to `server.Main(...)` is called to initialize the server when the server starts. It is not itself hanging around waiting for the server to exit, i.e. this defer will stop the notifier right after starting it.\n\nTo do something on server exit, use \n\n```\nsrv.RegisterCleanup(func(context.Context) {\n  pubSubNotifier.Stop()\n})\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 29
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99164f0a_207344c1",
+        "filename": "swarming/server/cmd/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-29T02:03:36Z",
+      "side": 1,
+      "message": "ah, right, I forgot this func.",
+      "parentUuid": "ef059bf3_f3fdfa15",
       "range": {
         "startLine": 138,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c471d1_37c3b9d1",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-29T02:03:36Z",
+      "side": 1,
+      "message": "I was thinking to prevent a corner case when it\u0027s a nil pointer. Just removed it since it shouldn\u0027t happen practically. And even if it\u0027s nil, it\u0027s a misuse and should error out.",
+      "parentUuid": "1665497f_5b8f5ec0",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04185489_eb480d31",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba70f4c_aced4cef",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-29T02:03:36Z",
+      "side": 1,
+      "message": "Thanks for catching it. It should use lock in case getTopic writes into the map at the same time.",
+      "parentUuid": "04185489_eb480d31",
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56782cfc_b44cf1a1",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-02-28T22:07:48Z",
       "side": 1,
       "message": "NonTransactional for now",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556a627b_33bf5d9d",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-29T02:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56782cfc_b44cf1a1",
       "range": {
         "startLine": 92,
         "startChar": 16,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3625ec_71560954",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-29T02:03:36Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "debfc745_2747e653",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5476187_03fecbeb",
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e989c8e1_55723de4",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-29T02:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5476187_03fecbeb",
+      "range": {
+        "startLine": 118,
+        "startChar": 67,
+        "endLine": 118,
+        "endChar": 80
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45de7022_c6f1249b",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-02-28T22:07:48Z",
       "side": 1,
       "message": "This takes the full write lock, even though most of the time it only reads stuff. The correct pattern for this kind of code is:\n\n```\ntopicName :\u003d ...\n\nps.lock.RLock()\ntopic :\u003d ps.topics[topicName]\nps.lock.RUnlock()\n\nif topic !\u003d nil {\n  return topic\n}\n\nps.lock.Lock()\ndefer ps.lock.Unlock()\n\n// Recheck now that we have the exclusive lock.\nif topic :\u003d ps.topics[topicName]; topic !\u003d nil {\n  return topic\n}\n\n// Create the new topic.\n...\n```\n\nThis matters if there\u0027s a lot of concurrent readers. By taking only the read lock, they do not block one another. (The actual gain from this at our scale is miniscule, but this is the correct approach).",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f5a145_9d43a638",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-29T02:03:36Z",
+      "side": 1,
+      "message": "yeah, should use reader and writer locks separately.",
+      "parentUuid": "45de7022_c6f1249b",
       "range": {
         "startLine": 135,
         "startChar": 0,
@@ -203,6 +389,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "359e10a7_ff1a3f44",
+        "filename": "swarming/server/notifications/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-29T02:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "499d1132_8ee41628",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "390578fb_f73ca6eb",
@@ -216,6 +426,30 @@
       "writtenOn": "2024-02-28T22:07:48Z",
       "side": 1,
       "message": "It would be better if this is in pubsubnotifier_test.go (or any other *_test.go file there). That way \"cloud.google.com/go/pubsub/pstest\" will be linked only from the test code. Right now it is linked into the final \"production\" binary as well. In Go linking to test packages from production code can be bad due to `init() {...}` calls that test packages might do. So generally it is best to avoid unnecessary test dependencies like that.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "90105a73a40c0980080404e888e5a1881f985aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d30618_82c4aa26",
+        "filename": "swarming/server/notifications/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-02-29T02:03:36Z",
+      "side": 1,
+      "message": "make sense",
+      "parentUuid": "390578fb_f73ca6eb",
       "range": {
         "startLine": 45,
         "startChar": 0,
