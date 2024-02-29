@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7939eda_fedf195b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-29T20:59:29Z",
+      "side": 1,
+      "message": "lgtm. But I think Vadim should also take a look.",
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6ea09b_99e36826",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-02-29T20:59:29Z",
+      "side": 1,
+      "message": "How about:\n\n```\nsetupOverhead :\u003d 0.\nmaybeAddToOverhead :\u003d func(x, overhead float64) *durationpb.Duration {\n\t\tif x \u003c\u003d 0 {\n\t\t\treturn nil\n\t\t}\n\t\toverhead +\u003d x\n\t\treturn d(x)\n\t}\n// later in code\nteardownOverhead :\u003d 0\n...\n```",
+      "range": {
+        "startLine": 295,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 2
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
