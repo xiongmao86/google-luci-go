@@ -202,7 +202,7 @@ func (info *clInfo) triageInCQVoteRun(ctx context.Context, pm pmState) {
 			return
 		}
 		cgIndex := pcl.GetConfigGroupIndexes()[0]
-		info.deps = triageDeps(ctx, pcl, cgIndex, pm)
+		info.deps = triageDeps(pcl, cgIndex, pm)
 		// A purging or triggering CL must not be "ready" to a new cq run.
 		if info.deps.OK() && !isCQVotePurging(info.purgingCL) && len(info.deps.needToTrigger) == 0 {
 			info.cqReady = true
@@ -246,7 +246,7 @@ func (info *clInfo) triageInCQVotePurge(ctx context.Context, pm pmState) {
 		case 0:
 			panic(fmt.Errorf("PCL %d without ConfigGroup index not possible for CL not referenced by any Runs (partitioning bug?)", info.pcl.GetClid()))
 		case 1:
-			info.deps = triageDeps(ctx, info.pcl, cgIndexes[0], pm)
+			info.deps = triageDeps(info.pcl, cgIndexes[0], pm)
 			// info.deps.OK() may be true, for example if user has already corrected the
 			// mistake that previously resulted in purging op. However, don't mark CL
 			// ready until purging op completes or expires.
@@ -336,7 +336,7 @@ func (info *clInfo) triageNewTriggers(ctx context.Context, pm pmState, triageCQT
 	case 1:
 		// if either trigger is being purged, do not mark it as ready.
 		if triageCQTrigger {
-			info.deps = triageDeps(ctx, pcl, cgIndexes[0], pm)
+			info.deps = triageDeps(pcl, cgIndexes[0], pm)
 			switch {
 			case !info.deps.OK():
 				info.addPurgeReason(info.pcl.Triggers.GetCqVoteTrigger(), info.deps.makePurgeReason())
