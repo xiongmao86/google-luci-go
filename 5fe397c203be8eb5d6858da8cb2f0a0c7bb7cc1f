@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2d32b2_51794ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-01T06:40:07Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "5fe397c203be8eb5d6858da8cb2f0a0c7bb7cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c58d596_c008da4b",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-01T06:40:07Z",
+      "side": 1,
+      "message": "Nit: what if s has the same value as t\u0027s current dir? Shouldn\u0027t that be a noop instead of an err?",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "5fe397c203be8eb5d6858da8cb2f0a0c7bb7cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72096027_3bd8617e",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-01T06:40:07Z",
+      "side": 1,
+      "message": "I assume it\u0027s an intentional choice of putting the log txt files in \u003cpath\u003e, instead of \u003cpath\u003e/\u003ctask_id\u003e subdirs?\n\nI guess that makes sense, since those files are named after task_ids, so they will not collide as the isolated outs.",
+      "range": {
+        "startLine": 234,
+        "startChar": 36,
+        "endLine": 234,
+        "endChar": 56
+      },
+      "revId": "5fe397c203be8eb5d6858da8cb2f0a0c7bb7cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1cf33bb_e8334e15",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-01T06:40:07Z",
+      "side": 1,
+      "message": "nit: also remove `isolated` from this paragraph?",
+      "range": {
+        "startLine": 238,
+        "startChar": 41,
+        "endLine": 238,
+        "endChar": 49
+      },
+      "revId": "5fe397c203be8eb5d6858da8cb2f0a0c7bb7cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83cc85cf_5e4bfc1e",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-01T06:40:07Z",
+      "side": 1,
+      "message": "`all` should still be here?",
+      "revId": "5fe397c203be8eb5d6858da8cb2f0a0c7bb7cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
