@@ -333,9 +333,9 @@ func (ck runCreateChecker) isCommitter(ctx context.Context, id identity.Identity
 
 // CheckRunCreate verifies that the user(s) who triggered Run are authorized
 // to create the Run for the CLs.
-func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger, cls []*changelist.CL) (CheckResult, error) {
+func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, r *run.Run, rcls []*run.RunCL, cls []*changelist.CL) (CheckResult, error) {
 	res := make(CheckResult, len(cls))
-	cks, err := evaluateCLs(ctx, cg, trs, cls)
+	cks, err := evaluateCLs(cg, r, rcls, cls)
 	if err != nil {
 		return nil, err
 	}
@@ -350,16 +350,28 @@ func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trig
 	return res, nil
 }
 
-func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger, cls []*changelist.CL) ([]*runCreateChecker, error) {
+func evaluateCLs(cg *prjcfg.ConfigGroup, r *run.Run, rcls []*run.RunCL, cls []*changelist.CL) ([]*runCreateChecker, error) {
 	gVerifier := cg.Content.Verifiers.GetGerritCqAbility()
-
 	cks := make([]*runCreateChecker, len(cls))
 	trustedDeps := make(common.CLIDsSet, len(cls))
+
+	var rootTrigger *run.Trigger
+	if r.HasRootCL() {
+		var err error
+		if rootTrigger, err = findRootTrigger(r, rcls); err != nil {
+			return nil, err
+		}
+	}
+
 	for i, cl := range cls {
-		tr := trs[i]
-		triggerer, err := identity.MakeIdentity(fmt.Sprintf("%s:%s", identity.User, tr.Email))
+		tr := rcls[i].Trigger
+		if rootTrigger != nil {
+			tr = rootTrigger
+		}
+
+		triggerer, err := identity.MakeIdentity(fmt.Sprintf("%s:%s", identity.User, tr.GetEmail()))
 		if err != nil {
-			return nil, errors.Annotate(err, "CL(%d): triggerer %q", cl.ID, tr.Email).Err()
+			return nil, errors.Annotate(err, "CL(%d): triggerer %q", cl.ID, tr.GetEmail()).Err()
 		}
 		owner, err := cl.Snapshot.OwnerIdentity()
 		if err != nil {
@@ -385,7 +397,7 @@ func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger
 		trustedDeps.Add(cl.ID)
 		cks[i] = &runCreateChecker{
 			cl:                      cl,
-			runMode:                 run.Mode(tr.Mode),
+			runMode:                 r.Mode,
 			runModeDef:              tr.GetModeDefinition(),
 			allowOwnerIfSubmittable: gVerifier.GetAllowOwnerIfSubmittable(),
 			trustDryRunnerDeps:      gVerifier.GetTrustDryRunnerDeps(),
@@ -396,7 +408,7 @@ func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger
 
 			owner:          owner,
 			triggerer:      triggerer,
-			triggererEmail: tr.Email,
+			triggererEmail: tr.GetEmail(),
 			submittable:    submittable,
 			submitted:      submitted,
 			depsToExamine:  depsToExamine,
@@ -404,6 +416,22 @@ func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger
 		}
 	}
 	return cks, nil
+}
+
+// findRootTrigger finds the trigger of the root CL.
+//
+// Returns error if root cl trigger is empty or root CL doesn't exist in the
+// provided run CLs.
+func findRootTrigger(r *run.Run, rcls []*run.RunCL) (*run.Trigger, error) {
+	for _, rcl := range rcls {
+		if rcl.ID == r.RootCL {
+			if rcl.Trigger == nil {
+				return nil, errors.Reason("CL %d is root CL but has empty trigger", r.RootCL).Err()
+			}
+			return rcl.Trigger, nil
+		}
+	}
+	return nil, errors.Reason("fatal: CL %d is the root CL but can't find the matching run CL", r.RootCL).Err()
 }
 
 // untrustedDepsReason generates a RunCreate rejection comment for untrusted deps.

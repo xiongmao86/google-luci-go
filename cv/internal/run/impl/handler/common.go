@@ -260,11 +260,7 @@ func checkRunCreate(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGr
 	if len(runCLs) == 0 {
 		return true, nil
 	}
-	trs := make([]*run.Trigger, len(runCLs))
-	for i, r := range runCLs {
-		trs[i] = r.Trigger
-	}
-	switch aclResult, err := acls.CheckRunCreate(ctx, cg, trs, cls); {
+	switch aclResult, err := acls.CheckRunCreate(ctx, cg, &rs.Run, runCLs, cls); {
 	case err != nil:
 		return false, errors.Annotate(err, "acls.CheckRunCreate").Err()
 	case !aclResult.OK():
