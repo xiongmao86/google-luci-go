@@ -80,10 +80,13 @@ func TestCheckRunCLs(t *testing.T) {
 		}
 
 		// test helpers
+		r := &run.Run{
+			ID: common.MakeRunID(lProject, ct.Clock.Now(), 1, []byte("deadbeef")),
+		}
 		var cls []*changelist.CL
-		var trs []*run.Trigger
+		var rcls []*run.RunCL
 		var clid int64
-		addCL := func(triggerer, owner string, m run.Mode) (*changelist.CL, *run.Trigger) {
+		addCL := func(triggerer, owner string, m run.Mode) (*changelist.CL, *run.RunCL) {
 			clid++
 			cl := &changelist.CL{
 				ID:         common.CLID(clid),
@@ -101,14 +104,21 @@ func TestCheckRunCLs(t *testing.T) {
 					},
 				},
 			}
-			So(datastore.Put(ctx, cl), ShouldBeNil)
-			cls = append(cls, cl)
-			tr := &run.Trigger{
-				Email: triggerer,
-				Mode:  string(m),
+			rcl := &run.RunCL{
+				ID:         cl.ID,
+				ExternalID: cl.ExternalID,
+				Detail:     cl.Snapshot,
 			}
-			trs = append(trs, tr)
-			return cl, tr
+			if triggerer != "" {
+				rcl.Trigger = &run.Trigger{
+					Email: triggerer,
+					Mode:  string(m),
+				}
+			}
+			So(datastore.Put(ctx, cl, rcl), ShouldBeNil)
+			cls = append(cls, cl)
+			rcls = append(rcls, rcl)
+			return cl, rcl
 		}
 		addDep := func(base *changelist.CL, owner string) *changelist.CL {
 			clid++
@@ -134,13 +144,13 @@ func TestCheckRunCLs(t *testing.T) {
 		}
 
 		mustOK := func() {
-			res, err := CheckRunCreate(ctx, &cg, trs, cls)
+			res, err := CheckRunCreate(ctx, &cg, r, rcls, cls)
 			So(err, ShouldBeNil)
 			So(res.FailuresSummary(), ShouldBeEmpty)
 			So(res.OK(), ShouldBeTrue)
 		}
 		mustFailWith := func(cl *changelist.CL, format string, args ...any) CheckResult {
-			res, err := CheckRunCreate(ctx, &cg, trs, cls)
+			res, err := CheckRunCreate(ctx, &cg, r, rcls, cls)
 			So(err, ShouldBeNil)
 			So(res.OK(), ShouldBeFalse)
 			So(res.Failure(cl), ShouldContainSubstring, fmt.Sprintf(format, args...))
@@ -181,11 +191,11 @@ func TestCheckRunCLs(t *testing.T) {
 		}
 
 		Convey("mode == FullRun", func() {
-			m := run.FullRun
+			r.Mode = run.FullRun
 
 			Convey("triggerer == owner", func() {
 				tr, owner := "t@example.org", "t@example.org"
-				cl, _ := addCL(tr, owner, m)
+				cl, _ := addCL(tr, owner, r.Mode)
 
 				Convey("triggerer is a committer", func() {
 					addCommitter(tr)
@@ -230,7 +240,7 @@ func TestCheckRunCLs(t *testing.T) {
 
 			Convey("triggerer != owner", func() {
 				tr, owner := "t@example.org", "o@example.org"
-				cl, _ := addCL(tr, owner, m)
+				cl, _ := addCL(tr, owner, r.Mode)
 
 				Convey("triggerer is a committer", func() {
 					addCommitter(tr)
@@ -248,7 +258,6 @@ func TestCheckRunCLs(t *testing.T) {
 					mustFailWith(cl, "neither the CL owner nor a committer")
 					markCLSubmittable(cl)
 					mustFailWith(cl, "neither the CL owner nor a committer")
-
 					// AllowOwnerIfSubmittable doesn't change the decision, either.
 					setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 					mustFailWith(cl, "neither the CL owner nor a committer")
@@ -277,11 +286,11 @@ func TestCheckRunCLs(t *testing.T) {
 		})
 
 		Convey("mode == DryRun", func() {
-			m := run.DryRun
+			r.Mode = run.DryRun
 
 			Convey("triggerer == owner", func() {
 				tr, owner := "t@example.org", "t@example.org"
-				cl, _ := addCL(tr, owner, m)
+				cl, _ := addCL(tr, owner, r.Mode)
 
 				Convey("triggerer is a committer", func() {
 					// Committers can trigger a dry-run for someone else' CL
@@ -317,7 +326,7 @@ func TestCheckRunCLs(t *testing.T) {
 
 			Convey("triggerer != owner", func() {
 				tr, owner := "t@example.org", "o@example.org"
-				cl, _ := addCL(tr, owner, m)
+				cl, _ := addCL(tr, owner, r.Mode)
 
 				Convey("triggerer is a committer", func() {
 					// Should succeed whether CL is submittable or not.
@@ -367,7 +376,7 @@ func TestCheckRunCLs(t *testing.T) {
 				// committer/dry-runner, then untrusted deps
 				// should be checked.
 				tr, owner := "t@example.org", "o@example.org"
-				cl, _ := addCL(tr, owner, m)
+				cl, _ := addCL(tr, owner, r.Mode)
 
 				dep1 := addDep(cl, "dep_owner1@example.org")
 				dep2 := addDep(cl, "dep_owner2@example.org")
@@ -424,8 +433,20 @@ func TestCheckRunCLs(t *testing.T) {
 					})
 					Convey("trusted because it's apart of the Run", func() {
 						cls = append(cls, dep1, dep2)
-						trs = append(trs, &run.Trigger{Email: tr, Mode: string(m)})
-						trs = append(trs, &run.Trigger{Email: tr, Mode: string(m)})
+						rcls = append(rcls,
+							&run.RunCL{
+								ID:         dep1.ID,
+								ExternalID: dep1.ExternalID,
+								Detail:     dep1.Snapshot,
+								Trigger:    &run.Trigger{Email: tr, Mode: string(r.Mode)},
+							},
+							&run.RunCL{
+								ID:         dep2.ID,
+								ExternalID: dep2.ExternalID,
+								Detail:     dep2.Snapshot,
+								Trigger:    &run.Trigger{Email: tr, Mode: string(r.Mode)},
+							},
+						)
 						mustOK()
 					})
 					Convey("trusted because of submittable", func() {
@@ -433,7 +454,7 @@ func TestCheckRunCLs(t *testing.T) {
 						markCLSubmittable(dep2)
 						mustOK()
 					})
-					Convey("trusterd because they have been merged already", func() {
+					Convey("trusted because they have been merged already", func() {
 						submitCL(dep1)
 						submitCL(dep2)
 						mustOK()
@@ -477,6 +498,7 @@ func TestCheckRunCLs(t *testing.T) {
 		})
 
 		Convey("mode == NewPatchsetRun", func() {
+			r.Mode = run.NewPatchsetRun
 			tr, owner := "t@example.org", "t@example.org"
 			cl, _ := addCL(tr, owner, run.NewPatchsetRun)
 			Convey("owner is disallowed", func() {
@@ -489,15 +511,16 @@ func TestCheckRunCLs(t *testing.T) {
 		})
 
 		Convey("mode is non standard mode", func() {
+			r.Mode = "CUSTOM_RUN"
 			tr, owner := "t@example.org", "t@example.org"
-			cl, trigger := addCL(tr, owner, "CUSTOM_RUN")
-			trigger.ModeDefinition = &cfgpb.Mode{
+			cl, rcl := addCL(tr, owner, "CUSTOM_RUN")
+			rcl.Trigger.ModeDefinition = &cfgpb.Mode{
 				Name:            "CUSTOM_RUN",
 				TriggeringLabel: "CUSTOM",
 				TriggeringValue: 1,
 			}
 			Convey("dry", func() {
-				trigger.ModeDefinition.CqLabelValue = 1
+				rcl.Trigger.ModeDefinition.CqLabelValue = 1
 				Convey("disallowed", func() {
 					mustFailWith(cl, "CV cannot start a Run for `%s` because the user is not a dry-runner", owner)
 				})
@@ -507,7 +530,7 @@ func TestCheckRunCLs(t *testing.T) {
 				})
 			})
 			Convey("full", func() {
-				trigger.ModeDefinition.CqLabelValue = 2
+				rcl.Trigger.ModeDefinition.CqLabelValue = 2
 				markCLSubmittable(cl)
 				Convey("disallowed", func() {
 					mustFailWith(cl, "CV cannot start a Run for `%s` because the user is not a committer", owner)
@@ -520,10 +543,10 @@ func TestCheckRunCLs(t *testing.T) {
 		})
 
 		Convey("multiple CLs", func() {
-			m := run.DryRun
+			r.Mode = run.DryRun
 			tr, owner := "t@example.org", "t@example.org"
-			cl1, _ := addCL(tr, owner, m)
-			cl2, _ := addCL(tr, owner, m)
+			cl1, _ := addCL(tr, owner, r.Mode)
+			cl2, _ := addCL(tr, owner, r.Mode)
 			setAllowOwner(cfgpb.Verifiers_GerritCQAbility_DRY_RUN)
 
 			Convey("all CLs passed", func() {
@@ -540,6 +563,18 @@ func TestCheckRunCLs(t *testing.T) {
 				mustFailWith(cl1, "CV cannot start a Run due to errors in the following CL(s)")
 				mustFailWith(cl2, notSubmittable)
 			})
+		})
+
+		Convey("root CLs", func() {
+			r.Mode = run.DryRun
+			tr := "t@example.org"
+			// 1 is root CL so 2 doesn't have trigger
+			cl1, _ := addCL(tr, tr, r.Mode)
+			cl2, _ := addCL("", "another_owner@example.org", r.Mode)
+			r.RootCL = cl1.ID
+			mustFailWith(cl2, "neither the CL owner nor a committer")
+			addCommitter(tr)
+			mustOK()
 		})
 	})
 }
