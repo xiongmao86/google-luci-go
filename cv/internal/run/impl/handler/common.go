@@ -264,19 +264,44 @@ func checkRunCreate(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGr
 	case err != nil:
 		return false, errors.Annotate(err, "acls.CheckRunCreate").Err()
 	case !aclResult.OK():
+		rootCL := findRootCL(&rs.Run, cls)
 		var b strings.Builder
 		b.WriteString("the Run does not pass eligibility checks. See reasons at:")
-		for cl := range aclResult {
-			fmt.Fprintf(&b, "\n  * %s", cl.ExternalID.MustURL())
+		if rootCL != nil {
+			fmt.Fprintf(&b, " %s", rootCL.ExternalID.MustURL())
+		} else {
+			for cl := range aclResult {
+				fmt.Fprintf(&b, "\n  * %s", cl.ExternalID.MustURL())
+			}
 		}
 		rs.LogInfof(ctx, "Run failed", b.String())
 		metas := make(map[common.CLID]reviewInputMeta, len(cls))
-		for _, cl := range cls {
-			switch rs.Mode {
-			case run.NewPatchsetRun:
-				// silently
+		whoms := rs.Mode.GerritNotifyTargets()
+		switch {
+		case rs.Mode == run.NewPatchsetRun:
+			// don't need to notify any one if user is not eligible to create a
+			// a new patchset run.
+			for _, cl := range cls {
 				metas[cl.ID] = reviewInputMeta{}
-			default:
+			}
+		case rs.HasRootCL() && aclResult.Has(rootCL) && len(aclResult) == 1:
+			// If only the root CL doesn't pass the eligibility check, simply relay
+			// the failure to the root CL.
+			metas[rs.RootCL] = reviewInputMeta{
+				message:        aclResult.Failure(rootCL),
+				notify:         whoms,
+				addToAttention: whoms,
+				reason:         "CQ/CV Run failed",
+			}
+		case rs.HasRootCL():
+			metas[rs.RootCL] = reviewInputMeta{
+				message:        fmt.Sprintf("can not start the Run due to following errors\n\n%s", aclResult.FailuresSummary()),
+				notify:         whoms,
+				addToAttention: whoms,
+				reason:         "CQ/CV Run failed",
+			}
+		default:
+			for _, cl := range cls {
 				metas[cl.ID] = reviewInputMeta{
 					message:        aclResult.Failure(cl),
 					notify:         gerrit.Whoms{gerrit.Whom_OWNER, gerrit.Whom_CQ_VOTERS},
@@ -289,4 +314,16 @@ func checkRunCreate(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGr
 		return false, nil
 	}
 	return true, nil
+}
+
+func findRootCL(r *run.Run, cls []*changelist.CL) *changelist.CL {
+	if !r.HasRootCL() {
+		return nil
+	}
+	for _, cl := range cls {
+		if cl.ID == r.RootCL {
+			return cl
+		}
+	}
+	panic(fmt.Errorf("can not find root CL %d in the provided CLs", r.RootCL))
 }
