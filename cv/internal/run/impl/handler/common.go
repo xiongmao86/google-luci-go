@@ -264,19 +264,49 @@ func checkRunCreate(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGr
 	case err != nil:
 		return false, errors.Annotate(err, "acls.CheckRunCreate").Err()
 	case !aclResult.OK():
+		var rootCL *changelist.CL
+		if run.HasRootCL(&rs.Run) {
+			for _, cl := range cls {
+				if cl.ID == rs.RootCL {
+					rootCL = cl
+					break
+				}
+			}
+		}
 		var b strings.Builder
 		b.WriteString("the Run does not pass eligibility checks. See reasons at:")
-		for cl := range aclResult {
-			fmt.Fprintf(&b, "\n  * %s", cl.ExternalID.MustURL())
+		if run.HasRootCL(&rs.Run) {
+			fmt.Fprintf(&b, " %s", rootCL.ExternalID.MustURL())
+		} else {
+			for cl := range aclResult {
+				fmt.Fprintf(&b, "\n  * %s", cl.ExternalID.MustURL())
+			}
 		}
 		rs.LogInfof(ctx, "Run failed", b.String())
 		metas := make(map[common.CLID]reviewInputMeta, len(cls))
-		for _, cl := range cls {
-			switch rs.Mode {
-			case run.NewPatchsetRun:
-				// silently
+		switch {
+		case rs.Mode == run.NewPatchsetRun:
+			// silently
+			for _, cl := range cls {
 				metas[cl.ID] = reviewInputMeta{}
-			default:
+			}
+		case run.HasRootCL(&rs.Run) && len(aclResult) == 1 && aclResult[rootCL] != "":
+			// only the root CL doesn't pass the acl check
+			metas[rs.RootCL] = reviewInputMeta{
+				message:        aclResult.Failure(rootCL),
+				notify:         gerrit.Whoms{gerrit.Whom_OWNER, gerrit.Whom_CQ_VOTERS},
+				addToAttention: gerrit.Whoms{gerrit.Whom_OWNER, gerrit.Whom_CQ_VOTERS},
+				reason:         "CQ/CV Run failed",
+			}
+		case run.HasRootCL(&rs.Run):
+			metas[rs.RootCL] = reviewInputMeta{
+				message:        fmt.Sprintf("can not start the Run due to following errors\n\n%s", aclResult.FailuresSummary()),
+				notify:         gerrit.Whoms{gerrit.Whom_OWNER, gerrit.Whom_CQ_VOTERS},
+				addToAttention: gerrit.Whoms{gerrit.Whom_OWNER, gerrit.Whom_CQ_VOTERS},
+				reason:         "CQ/CV Run failed",
+			}
+		default:
+			for _, cl := range cls {
 				metas[cl.ID] = reviewInputMeta{
 					message:        aclResult.Failure(cl),
 					notify:         gerrit.Whoms{gerrit.Whom_OWNER, gerrit.Whom_CQ_VOTERS},

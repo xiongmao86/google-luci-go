@@ -73,3 +73,8 @@ func ComputeCLGroupKey(cls []*RunCL, isEquivalent bool) string {
 func ShouldSubmit(r *Run) bool {
 	return r.Mode == FullRun || r.ModeDefinition.GetCqLabelValue() == 2
 }
+
+// HasRootCL returns true if the run has root CL specified.
+func HasRootCL(r *Run) bool {
+	return r.RootCL != 0
+}
