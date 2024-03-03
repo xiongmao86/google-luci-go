@@ -136,13 +136,16 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 		}
 		rims := make(map[common.CLID]reviewInputMeta, len(rs.CLs))
 		whoms := rs.Mode.GerritNotifyTargets()
-		for _, id := range rs.CLs {
-			rims[id] = reviewInputMeta{
-				notify: whoms,
-				// Add the same set of group/people to the attention set.
-				addToAttention: whoms,
-				reason:         treeStatusCheckFailedReason,
-				message:        fmt.Sprintf(persistentTreeStatusAppFailureTemplate, cg.Content.GetVerifiers().GetTreeStatus().GetUrl()),
+		meta := reviewInputMeta{
+			notify: whoms,
+			// Add the same set of group/people to the attention set.
+			addToAttention: whoms,
+			reason:         treeStatusCheckFailedReason,
+			message:        fmt.Sprintf(persistentTreeStatusAppFailureTemplate, cg.Content.GetVerifiers().GetTreeStatus().GetUrl()),
+		}
+		for _, cl := range rs.CLs {
+			if !run.HasRootCL(&rs.Run) || rs.RootCL == cl {
+				rims[cl] = meta
 			}
 		}
 		scheduleTriggersReset(ctx, rs, rims, run.Status_FAILED)
@@ -301,7 +304,7 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 		if err != nil {
 			return nil, err
 		}
-		impl.scheduleResetTriggersForNotSubmittedCLs(ctx, rs, allRunCLs, sc, cg)
+		impl.scheduleResetTriggersForNotSubmittedCLs(ctx, rs, allRunCLs, sc)
 		return &Result{State: rs}, nil
 	default:
 		panic(fmt.Errorf("impossible submission result %s", sc.GetResult()))
@@ -384,7 +387,7 @@ func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *state.RunState, s
 			if err != nil {
 				return nil, err
 			}
-			impl.scheduleResetTriggersForNotSubmittedCLs(ctx, rs, allRunCLs, sc, cg)
+			impl.scheduleResetTriggersForNotSubmittedCLs(ctx, rs, allRunCLs, sc)
 			if err := releaseSubmitQueueIfTaken(ctx, rs, impl.RM); err != nil {
 				return nil, err
 			}
@@ -522,7 +525,7 @@ func markSubmitting(ctx context.Context, rs *state.RunState) error {
 	return nil
 }
 
-func (impl *Impl) scheduleResetTriggersForNotSubmittedCLs(ctx context.Context, rs *state.RunState, allRunCLs []*run.RunCL, sc *eventpb.SubmissionCompleted, cg *prjcfg.ConfigGroup) {
+func (impl *Impl) scheduleResetTriggersForNotSubmittedCLs(ctx context.Context, rs *state.RunState, allRunCLs []*run.RunCL, sc *eventpb.SubmissionCompleted) {
 	whoms := rs.Mode.GerritNotifyTargets()
 	// Single-CL Run
 	if len(allRunCLs) == 1 {
@@ -552,6 +555,39 @@ func (impl *Impl) scheduleResetTriggersForNotSubmittedCLs(ctx context.Context, r
 	// Multi-CL Run
 	submitted, failed, pending := splitRunCLs(allRunCLs, rs.Submission, sc)
 	msgSuffix := makeSubmissionMsgSuffix(submitted, failed, pending)
+	// Multi-CL Run with root CL (i.e. instantly triggered multi-CL Run)
+	if run.HasRootCL(&rs.Run) {
+		meta := reviewInputMeta{
+			notify:         whoms,
+			addToAttention: whoms,
+			reason:         submissionFailureAttentionReason,
+		}
+		switch {
+		case sc.GetClFailures() != nil && len(sc.GetClFailures().GetFailures()) == 1 && sc.GetClFailures().GetFailures()[0].GetClid() == int64(rs.RootCL):
+			meta.message = fmt.Sprintf("%s\n\n%s", sc.GetClFailures().GetFailures()[0].GetMessage(), msgSuffix)
+		case sc.GetClFailures() != nil:
+			var sb strings.Builder
+			failureMsgByCLID := map[common.CLID]string{}
+			for _, f := range sc.GetClFailures().GetFailures() {
+				failureMsgByCLID[common.CLID(f.GetClid())] = f.GetMessage()
+			}
+			for _, f := range failed {
+				fmt.Fprintf(&sb, "\n* %s: %s", f.ExternalID.MustURL(), failureMsgByCLID[f.ID])
+			}
+			fmt.Fprint(&sb, "\n\n")
+			fmt.Fprint(&sb, msgSuffix)
+			meta.message = fmt.Sprintf("%s%s", partiallySubmittedMsgForRootCL, sb.String())
+		case sc.GetTimeout():
+			meta.message = fmt.Sprintf("%s\n\n%s", timeoutMsg, msgSuffix)
+		default:
+			meta.message = fmt.Sprintf("%s\n\n%s", defaultMsg, msgSuffix)
+		}
+		scheduleTriggersReset(ctx, rs, map[common.CLID]reviewInputMeta{
+			rs.RootCL: meta,
+		}, run.Status_FAILED)
+		return
+	}
+	// Multi-CL Run without root CL
 	metas := make(map[common.CLID]reviewInputMeta, len(failed)+len(pending))
 	switch {
 	case sc.GetClFailures() != nil:
@@ -736,6 +772,8 @@ const (
 		"error. Please contact LUCI team.\n\n" + cvBugLink
 	noneSubmittedMsgSuffixFmt = "None of the CLs in the Run has been " +
 		"submitted. CLs:\n* %s"
+	partiallySubmittedMsgForRootCL = "Failed to submit all CLs in this Run " +
+		"because submission has failed for the following CL(s)."
 	partiallySubmittedMsgForPendingCLs = "This CL is not submitted because " +
 		"submission has failed for the following CL(s) which this CL depends on."
 	partiallySubmittedMsgForSubmittedCLs = "This CL is submitted. However, " +
