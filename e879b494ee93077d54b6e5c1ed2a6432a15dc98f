@@ -22,6 +22,30 @@
       },
       "revId": "e879b494ee93077d54b6e5c1ed2a6432a15dc98f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562ed0af_da1ad52d",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-03-03T23:33:23Z",
+      "side": 1,
+      "message": "IMO start is better here, because commit with start_source_position will the the first element in the response.",
+      "parentUuid": "d4ea4624_0d5a17f5",
+      "range": {
+        "startLine": 336,
+        "startChar": 8,
+        "endLine": 336,
+        "endChar": 13
+      },
+      "revId": "e879b494ee93077d54b6e5c1ed2a6432a15dc98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
