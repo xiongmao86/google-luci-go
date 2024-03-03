@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f9be21_f4f5e1b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-03T23:55:05Z",
+      "side": 1,
+      "message": "Note that the linter auto-fixed a bunch of unrelated files too",
+      "revId": "bba42d59d1ddd73e600f5a5b3a25a239d0dbe80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
