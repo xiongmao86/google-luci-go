@@ -1,0 +1,86 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package luci.notify.v1;
+
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "go.chromium.org/luci/luci_notify/proto/v1";
+
+service Alerts {
+  rpc BatchGetAlerts(BatchGetAlertsRequest) returns (BatchGetAlertsResponse) {};
+
+  rpc BatchUpdateAlerts(BatchUpdateAlertsRequest) returns (BatchUpdateAlertsResponse) {};
+}
+
+message BatchGetAlertsRequest {
+  // The names of the alerts to get.
+  //
+  // Currently by convention the keys match the keys in sheriff-o-matic, but
+  // this is not a requirement.
+  //
+  // Format: alerts/{key}
+  repeated string names = 1;
+}
+
+// The Status of a tree for an interval of time.
+message Alert {
+  // The name of this alert.
+  // Format: alerts/{key}
+  string name = 1 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
+  // The message explaining details about the status.  This may contain HTML,
+  // it is the responsibility of the caller to sanitize the HTML before display.
+  // Maximum length of 1024 bytes.  Must be a valid UTF-8 string in normalized form
+  // C without any non-printable runes.
+  int64 bug = 3;
+  // The email address of the user who added this.  May be empty if
+  // the reader does not have permission to see personal data.  Will also be
+  // set to 'user' after the user data TTL (of 30 days).
+  int64 silence_until = 4;
+  // The time the alert was last modified.
+  //
+  // This is automatically set by the server and cannot be modified explicitly
+  // through RPC.
+  google.protobuf.Timestamp modify_time = 5
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+message BatchGetAlertsResponse {
+  // Alerts requested.
+  // The order matches the order of names in the request.
+  repeated Alert alerts = 1;
+}
+
+message UpdateAlertRequest {
+  // The alert to update.
+  Alert alert = 1;
+}
+
+message BatchUpdateAlertsRequest {
+  // The request messages specifying the alerts to update.
+  // A maximum of 1000 alerts can be modified in a batch.
+  repeated UpdateAlertRequest requests = 1;
+}
+
+message BatchUpdateAlertsResponse {
+  // Alerts updated.
+  // The order matches the order of names in the request.
+  repeated Alert alerts = 1;
+}
