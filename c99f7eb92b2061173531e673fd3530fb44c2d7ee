@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd473d33_d9f1a0fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-04T01:39:21Z",
+      "side": 1,
+      "message": "Cannot be submitted until after crrev.com/c/5335520",
+      "revId": "c99f7eb92b2061173531e673fd3530fb44c2d7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
