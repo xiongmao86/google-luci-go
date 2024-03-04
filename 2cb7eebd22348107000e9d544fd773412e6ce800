@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af3c3b1_afac4716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-03-04T04:56:33Z",
+      "side": 1,
+      "message": "Looks LGTM to me.",
+      "revId": "2cb7eebd22348107000e9d544fd773412e6ce800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199dd466_d69a1b42",
+        "filename": "auth_service/internal/pubsub/authorization.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-03-04T04:56:33Z",
+      "side": 1,
+      "message": "It looks like nothing in here calls this yet, so nothing has to be updated to reflect this change, is that correct? Will this be a cron as well?",
+      "revId": "2cb7eebd22348107000e9d544fd773412e6ce800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
