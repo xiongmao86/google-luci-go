@@ -33,6 +33,24 @@
       "message": "It looks like nothing in here calls this yet, so nothing has to be updated to reflect this change, is that correct? Will this be a cron as well?",
       "revId": "2cb7eebd22348107000e9d544fd773412e6ce800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9891b0e_e9c6e5d3",
+        "filename": "auth_service/internal/pubsub/authorization.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-03-04T04:59:01Z",
+      "side": 1,
+      "message": "Yep, I\u0027ve got an upcoming CL that will call this 😊",
+      "parentUuid": "199dd466_d69a1b42",
+      "revId": "2cb7eebd22348107000e9d544fd773412e6ce800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
