@@ -16,6 +16,52 @@
       "message": "Cannot be submitted until after crrev.com/c/5335520",
       "revId": "c99f7eb92b2061173531e673fd3530fb44c2d7ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e817055_61aaa51a",
+        "filename": "milo/ui/.env.development",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-04T01:42:42Z",
+      "side": 1,
+      "message": "is there not a -dev instance?\nYou can put the local instance in `.env.development.local`",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "c99f7eb92b2061173531e673fd3530fb44c2d7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf6579b_c62b1348",
+        "filename": "milo/ui/guides/add_new_host.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-04T01:42:42Z",
+      "side": 1,
+      "message": "```suggestion\n* `ui/.env.development` defines the default values for the environment\n variables in the local development environment. This file is committed and shared by all developers.\n* `ui/.env.development.local` overrides the value defined in `ui/.env.development`. This file is gitignored. Useful for pointing requests to a custom host.\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 118
+      },
+      "revId": "c99f7eb92b2061173531e673fd3530fb44c2d7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
