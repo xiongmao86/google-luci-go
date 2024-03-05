@@ -275,6 +275,30 @@
       },
       "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d53bcc_6ae24a5b",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:35:11Z",
+      "side": 1,
+      "message": "An easier alternative for now can be:\n1. modify \u003cmilo-artifact-provider /\u003e to providing test result name and invocation name instead of providing an artifact map. Since test result name and invocation name are both strings, this make it easier to use \u003cmilo-artifact-provider /\u003e in a React component.\n2. modify \u003ctext-artifact /\u003e to consume invocation name and result name, instead of artifact maps.\n3. use \u003cmilo-artifact-provider /\u003e directly in the \u003cResultSummary /\u003e component to provide the context to \u003ctext-artifact /\u003e.\n\nThe pro is we no longer need to worry about synchronization, updates, etc. It\u0027s all implemented already.\nThe con is that there will be more lit-element remain in the code base.",
+      "parentUuid": "7808d49c_fd33de5e",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
