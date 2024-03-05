@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c7b391_201ec598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-05T17:05:18Z",
+      "side": 1,
+      "message": "LGTM but will need to test for real it doesn\u0027t blow up (when the file is absent). I believe once this lands, it eventually will be deployed to chromium-swarm-dev (per https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/dev-configs/gce-provider-dev/metadata/linux.json#12). Once it happens, we can check VMs on dev to see they are still OK.",
+      "revId": "b4a8e48a92507d36e4652c9bd04f04cdd995c26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
