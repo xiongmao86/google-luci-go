@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d6c10b_77acacad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-03-05T07:47:31Z",
+      "side": 1,
+      "message": "Links to Auth Service v1 functionality:\n* https://source.corp.google.com/h/github/googlesource/codesearch/+/master:luci/luci-py/appengine/auth_service/pubsub.py;l\u003d92\n* https://source.corp.google.com/h/github/googlesource/codesearch/+/master:luci/luci-py/appengine/components/components/pubsub.py",
+      "revId": "baa6f1ff51748f1a6cf6a0d6aeee78c72cea1583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
