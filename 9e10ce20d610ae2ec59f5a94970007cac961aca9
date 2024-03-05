@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d485b9_934415b2",
+        "filename": "milo/ui/src/common/components/result_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "is this used anywhere?",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 21
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edef9f80_9245ef50",
+        "filename": "milo/ui/src/common/components/result_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "would this cause the `this` to be rebind?",
+      "range": {
+        "startLine": 218,
+        "startChar": 47,
+        "endLine": 218,
+        "endChar": 73
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b358454e_fd2048fc",
+        "filename": "milo/ui/src/common/components/result_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "we also need to handle updates to `this.testResult`. In the current impl, the change won\u0027t be propagated to the text artifact automatically since the element will not necessarily be reconnected when `this.testResult` is assigned another value.",
+      "range": {
+        "startLine": 218,
+        "startChar": 27,
+        "endLine": 218,
+        "endChar": 44
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45841c28_54f1a11b",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "no longer needed.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4eb4299_09bc12d1",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "should this be `||`?",
+      "range": {
+        "startLine": 79,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec1d2f9_ead80dfe",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "nit: maybe also explain why the timeout is needed?",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 40
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02409fbc_107645aa",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "maybe extract this to a constant and export it?",
+      "range": {
+        "startLine": 130,
+        "startChar": 46,
+        "endLine": 130,
+        "endChar": 63
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1930cee2_ce546a9c",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "this likely won\u0027t work in a React parent.\nIt will probably propagate all the way to the `\u003cmilo-lit-env-provider /\u003e`.\nTherefore breaking the entire page.\n\nThe error will be thrown by L108 if the content fetch request is rejected.\nThis is more of an issue now because we no longer verify whether the artifact exists before sending out the request.\n\nThe easiest fix for now is probably remove L106-109, and handle the error locally in the rendering function.",
+      "range": {
+        "startLine": 155,
+        "startChar": 21,
+        "endLine": 155,
+        "endChar": 38
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c516a38c_9f6fda9c",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "this is no longer true.\nrecipe can generate a text-artifact tag with an non-existing artifact ID.\nSince the fetch URL is now directly constructed from the result/inv name,\n`this.fetchUrl \u003d\u003d\u003d \u0027\u0027` simply means the result/inv name is not provided by the parent yet.",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4722f4fe_59a43774",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/artifact_content_link.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "`artifact.name` should be enough. It already includes the ID.",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 50,
+        "endChar": 60
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42841f57_f9c411bf",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "move this into the `useEffect` hook so you can declare\n`resultName`, `invId` as dependencies and do not need to use `eslint-disable`",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7808d49c_fd33de5e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T06:19:47Z",
+      "side": 1,
+      "message": "we probably need another hook to handle updates to `resultName` and `invId`.\nMaybe just save the `setData` callback somewhere and call it again when `resultName` and `invId` are updated.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
