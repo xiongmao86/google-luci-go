@@ -565,6 +565,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d087da9c_47e02d83",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:53:31Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "005f2184_86ae6b53",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2209fdca_ec64de3a",
@@ -612,6 +636,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1a33f2_1cf8816e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:53:31Z",
+      "side": 1,
+      "message": "event handling updated",
+      "parentUuid": "925f22ca_514d3f56",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "048f17ee_1f1522eb",
@@ -635,6 +683,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "466a9eb2_4c0a76e7",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:53:31Z",
+      "side": 1,
+      "message": "no longer used",
+      "parentUuid": "048f17ee_1f1522eb",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d839ecd1_5996be1d",
@@ -648,6 +720,30 @@
       "writtenOn": "2024-02-23T06:17:45Z",
       "side": 1,
       "message": "use \u003cSanitizedHtml /\u003e so we have two layers of defense.",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737dda96_8e306c8c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d839ecd1_5996be1d",
       "range": {
         "startLine": 67,
         "startChar": 6,
@@ -695,6 +791,30 @@
       "side": 1,
       "message": "which one can we use? The main difference is that one of them receives it\u0027s data from the dispatched event while the other receives it from the provider?",
       "parentUuid": "5360d755_d3f2cd6a",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "14564e87c64cbe32fdd372e04dc2f4089bb3ce88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77ff414_6d4dbb0b",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/text_artifact.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:53:31Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "d5787eb8_65e5c8e4",
       "range": {
         "startLine": 28,
         "startChar": 16,
