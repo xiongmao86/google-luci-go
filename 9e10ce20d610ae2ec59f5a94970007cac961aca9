@@ -72,6 +72,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc2b5a73_63e81f45",
+        "filename": "milo/ui/src/common/components/result_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T23:51:11Z",
+      "side": 1,
+      "message": "Here\u0027s the MDN link explaining this issue. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_objects/Function/bind\n\nBasically, the value of `this` in the function body of `this.handleResultDataReady` depends on where the function is executed (unless it\u0027s explicitly bind to something).",
+      "parentUuid": "edef9f80_9245ef50",
+      "range": {
+        "startLine": 218,
+        "startChar": 47,
+        "endLine": 218,
+        "endChar": 73
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4efb9f_3f559afc",
+        "filename": "milo/ui/src/common/components/result_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-05T23:51:11Z",
+      "side": 1,
+      "message": "if `this.testResult` gets assigned another value, therefore having a different invocation name and result name, the change won\u0027t be propagated to `\u003ctext-artifact /\u003e`, because the event is fired when the \u003ctext-artifact /\u003e is connected. But during an updates, `\u003ctext-artifact /\u003e` is already connected. So it won\u0027t fire an event again, therefore it won\u0027t get the update.",
+      "parentUuid": "b358454e_fd2048fc",
+      "range": {
+        "startLine": 218,
+        "startChar": 27,
+        "endLine": 218,
+        "endChar": 44
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45841c28_54f1a11b",
         "filename": "milo/ui/src/common/components/text_artifact.ts",
         "patchSetId": 4
