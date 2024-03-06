@@ -56,6 +56,30 @@
       },
       "revId": "047b1673b3c4082fde650bd87a6da5f06fbc40fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5969b97_bc0e0112",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-06T00:39:56Z",
+      "side": 1,
+      "message": "Done. Nullified the ps.topics in `Stop()`\n\nI didn\u0027t check the `ps.stopped` in the read lock part, because each `pubsub.topc` has a lock inside[1].  That inside lock can handle this situation correctly.\n\n[1] https://github.com/googleapis/google-cloud-go/blob/main/pubsub/topic.go#L613",
+      "parentUuid": "ce84f782_e8a26945",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "047b1673b3c4082fde650bd87a6da5f06fbc40fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
