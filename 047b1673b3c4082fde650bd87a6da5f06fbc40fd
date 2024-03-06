@@ -80,6 +80,30 @@
       },
       "revId": "047b1673b3c4082fde650bd87a6da5f06fbc40fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223eaecb_2c3cd689",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-06T00:42:33Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize that. Still I think the \"the PubSubNotifier has already stopped\" error message is cleaner.",
+      "parentUuid": "a5969b97_bc0e0112",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "047b1673b3c4082fde650bd87a6da5f06fbc40fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
