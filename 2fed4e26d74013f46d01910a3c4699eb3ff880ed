@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61628735_e9b3c952",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-06T05:47:20Z",
+      "side": 1,
+      "message": "Somehow I thought the key must be set on the parent. And the users of \u003cResultSummary /\u003e needed to be extra careful.\nThis is definitely good enough.",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 55
+      },
+      "revId": "2fed4e26d74013f46d01910a3c4699eb3ff880ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

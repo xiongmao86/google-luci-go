@@ -592,6 +592,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "379a8514_fd2148fb",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-06T05:47:20Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the case. IIUC,\n\nin the first rendering cycle:\n1. let say the `resultName` has memeory address `0x0000`\n2. the first instance of `handleGetTextArtifactData` (let say its has memory address 0x0001) will be declared, and as a closure, it will capture `resultName@0x0000`.\n3. the useEffect hook will be called. `handleGetTextArtifactData@0x0000` is registered as the event handler.\n4. the text-artifact tag is mounted and fires a event, it gets handled by `handleGetTextArtifactData@0x0001` and we get `resultName@0x0000` back.\n\nin the second rendering cycle:\n1. let say a new `resultName@0x0002` is provided as props.\n2. the second instance of `handleGetTextArtifactData@0x0003` will be constructed, and it will capture `resultName@0x0002`.\n3. the useEffect hook will not be called since the dependency array is empty.\n4. the text-artifact tag is mounted again due to key change, it fires an event, but since the event handler was registered in the previous cycle, it will still hit `handleGetTextArtifactData@0x0000`, therefore getting `resultName@0x0000`.\n\nBut we want `resultName@0x0002` in the 2nd cycle.",
+      "parentUuid": "f0bc9183_8dc5942c",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7808d49c_fd33de5e",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
         "patchSetId": 4
