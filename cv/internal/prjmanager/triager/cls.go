@@ -21,8 +21,10 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/cv/internal/changelist"
-	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run"
+
+	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 )
 
 // triageCLs decides whether individual CLs ought to be acted upon.
@@ -74,6 +76,11 @@ func triageCLs(ctx context.Context, c *prjpb.Component, pm pmState) map[int64]*c
 			if di, ok := cls[depCLID]; ok {
 				di.cqReady = false
 			}
+		}
+	}
+	for _, info := range cls {
+		if info.cqReady && canInstantTriggerCL(ctx, info, pm) {
+			info.triageDepsOfInstantlyTriggeredCL(ctx, pm, cls)
 		}
 	}
 	return cls
@@ -375,4 +382,48 @@ func (info *clInfo) triageNewTriggers(ctx context.Context, pm pmState, triageCQT
 
 func (info *clInfo) hasIncompleteRun(m run.Mode) bool {
 	return info.runCountByMode[m] > 0
+}
+
+func (info *clInfo) triageDepsOfInstantlyTriggeredCL(ctx context.Context, pm pmState, clInfoByID map[int64]*clInfo) {
+	var depCLErrs []*changelist.CLError
+	cgIdx := info.pcl.GetConfigGroupIndexes()[0] // must have 1
+	info.traverseDepsRecurse(common.CLIDsSet{}, clInfoByID, func(info *clInfo) {
+		if info.deps != nil {
+			// already triaged
+			return
+		}
+		info.deps = triageDeps(ctx, info.pcl, cgIdx, pm)
+		if !info.deps.OK() {
+			depCLErrs = append(depCLErrs, info.deps.makePurgeReason())
+		}
+	})
+
+	if len(depCLErrs) > 0 {
+		info.cqReady = false
+		for _, depCLErr := range depCLErrs {
+			info.addPurgeReason(info.pcl.GetTriggers().GetCqVoteTrigger(), depCLErr)
+		}
+	}
+}
+
+// traverseDepsRecurse recursively traverse the not submitted deps of the CL.
+//
+// skip the deps if it is not in `clInfoByID`.
+func (info *clInfo) traverseDepsRecurse(visited common.CLIDsSet, clInfoByID map[int64]*clInfo, cb func(*clInfo)) {
+	switch {
+	case info == nil:
+		return
+	case visited.HasI64(info.pcl.GetClid()):
+		return
+	default:
+		visited.AddI64(info.pcl.GetClid())
+	}
+	cb(info)
+	if info.deps != nil {
+		info.deps.iterateNotSubmitted(info.pcl, func(dep *changelist.Dep) {
+			if depInfo, ok := clInfoByID[dep.GetClid()]; ok {
+				depInfo.traverseDepsRecurse(visited, clInfoByID, cb)
+			}
+		})
+	}
 }

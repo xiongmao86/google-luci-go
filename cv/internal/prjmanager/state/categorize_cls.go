@@ -120,16 +120,8 @@ func (s *State) categorizeCLs(ctx context.Context) *categorizedCLs {
 
 	// Second, compute `deps` and if any of them are unloaded.
 	for _, pcl := range pcls {
-		if res.active.HasI64(pcl.GetClid()) {
-			for _, dep := range pcl.GetDeps() {
-				id := dep.GetClid()
-				if !res.active.HasI64(id) {
-					res.deps.AddI64(id)
-					if !s.pclIndex.hasI64(id) {
-						res.unloaded.AddI64(id)
-					}
-				}
-			}
+		if res.active.HasI64(pcl.Clid) {
+			s.recursivelyAddDep(common.CLIDsSet{}, res, pcl, pcls)
 		}
 	}
 	// Third, compute `unused` as all unreferenced CLs in PCLs.
@@ -140,6 +132,24 @@ func (s *State) categorizeCLs(ctx context.Context) *categorizedCLs {
 		}
 	}
 	return res
+}
+
+func (s *State) recursivelyAddDep(visited common.CLIDsSet, cat *categorizedCLs, pcl *prjpb.PCL, pcls []*prjpb.PCL) {
+	if visited.HasI64(pcl.GetClid()) {
+		return
+	}
+	for _, dep := range pcl.GetDeps() {
+		depID := dep.GetClid()
+		if !cat.active.HasI64(depID) && !cat.deps.HasI64(depID) {
+			cat.deps.AddI64(depID)
+			if s.pclIndex.hasI64(depID) {
+				depPCL := pcls[s.pclIndex[common.CLID(depID)]]
+				s.recursivelyAddDep(visited, cat, depPCL, pcls)
+			} else {
+				cat.unloaded.AddI64(depID)
+			}
+		}
+	}
 }
 
 // loadActiveIntoPCLs ensures PCLs contain all active CLs and modifies

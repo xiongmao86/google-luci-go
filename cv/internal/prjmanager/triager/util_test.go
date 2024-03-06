@@ -82,3 +82,11 @@ func TestEarliest(t *testing.T) {
 		So(earliest(epoch, before, zero, after), ShouldResemble, before)
 	})
 }
+
+func TestCanInstantTriggerCL(t *testing.T) {
+	t.Parallel()
+
+	Convey("CanInstantTriggerCL", t, func() {
+		// TBD
+	})
+}

@@ -88,11 +88,20 @@ func TestCLsTriage(t *testing.T) {
 
 		// Truncate start time point s.t. easy to see diff in test failures.
 		epoch := testclock.TestRecentTimeUTC.Truncate(10000 * time.Second)
+		voterEmail := "test@example.org"
 		dryRun := func(t time.Time) *run.Trigger {
-			return &run.Trigger{Mode: string(run.DryRun), Time: timestamppb.New(t)}
+			return &run.Trigger{
+				Mode:  string(run.DryRun),
+				Time:  timestamppb.New(t),
+				Email: voterEmail,
+			}
 		}
 		fullRun := func(t time.Time) *run.Trigger {
-			return &run.Trigger{Mode: string(run.FullRun), Time: timestamppb.New(t)}
+			return &run.Trigger{
+				Mode:  string(run.FullRun),
+				Time:  timestamppb.New(t),
+				Email: voterEmail,
+			}
 		}
 		newPatchsetTrigger := func(t time.Time) *run.Trigger {
 			return &run.Trigger{Mode: string(run.NewPatchsetRun), Time: timestamppb.New(t)}
@@ -742,6 +751,61 @@ func TestCLsTriage(t *testing.T) {
 					So(cls[clid4].cqReady, ShouldBeFalse)
 				})
 			})
+		})
+
+		Convey("Instant trigger Run in combined mode", func() {
+			// CL 3 depends on 2 and in turn depends on 1.
+			sup.pb.Pcls = []*prjpb.PCL{
+				{
+					Clid:               1,
+					ConfigGroupIndexes: []int32{combIdx},
+					Status:             prjpb.PCL_OK,
+					Triggers:           nil,
+					Submitted:          false,
+					Deps:               []*changelist.Dep{{Clid: 2, Kind: changelist.DepKind_SOFT}},
+				},
+				{
+					Clid:               2,
+					ConfigGroupIndexes: []int32{combIdx},
+					Status:             prjpb.PCL_OK,
+					Triggers:           nil,
+					Submitted:          false,
+					Deps:               []*changelist.Dep{{Clid: 1, Kind: changelist.DepKind_HARD}},
+				},
+				{
+					Clid:               3,
+					ConfigGroupIndexes: []int32{combIdx},
+					Status:             prjpb.PCL_OK,
+					Triggers:           &run.Triggers{CqVoteTrigger: dryRun(epoch)},
+					Submitted:          false,
+					Deps:               []*changelist.Dep{{Clid: 2, Kind: changelist.DepKind_HARD}},
+				},
+			}
+			Convey("Make sure CL is purged if voter is not allowed to instantly trigger run", func() {
+				cls := do(&prjpb.Component{Clids: []int64{1, 2, 3}})
+				So(cls, ShouldHaveLength, 3)
+				for clid, info := range cls {
+					So(info.cqReady, ShouldBeFalse)
+					if clid == 3 {
+						So(info.purgeReasons, ShouldNotBeEmpty)
+					}
+				}
+			})
+			ct.AddMember(voterEmail, common.InstantTriggerDogfooderGroup)
+			Convey("Can trigger run", func() {
+				cls := do(&prjpb.Component{Clids: []int64{1, 2, 3}})
+				So(cls, ShouldHaveLength, 3)
+				for clid, info := range cls {
+					if clid == 3 {
+						So(info.cqReady, ShouldBeTrue)
+					} else {
+						So(info.cqReady, ShouldBeFalse)
+					}
+					So(info.deps, ShouldNotBeNil)
+					So(info.deps.OK(), ShouldBeTrue)
+				}
+			})
+
 		})
 	})
 }
