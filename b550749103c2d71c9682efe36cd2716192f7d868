@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "054c79ce_c1208f5f",
+        "filename": "luci_notify/api/service/v1/alerts.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56b8e3a6_45402c0d",
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98c25cf0_95cdc7a3",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-04T04:16:58Z",
       "side": 1,
       "message": "nit: resource names",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17699844_48d29747",
+        "filename": "luci_notify/api/service/v1/alerts.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98c25cf0_95cdc7a3",
       "range": {
         "startLine": 31,
         "startChar": 9,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b09f44c_d721a890",
+        "filename": "luci_notify/api/service/v1/alerts.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c76f92_84b69625",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d63ed4dc_71b8a579",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-03-04T04:16:58Z",
       "side": 1,
       "message": "Not a message, a bug?",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a4a6f0_d1070634",
+        "filename": "luci_notify/api/service/v1/alerts.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d63ed4dc_71b8a579",
       "range": {
         "startLine": 48,
         "startChar": 5,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc0b08b_972e1018",
+        "filename": "luci_notify/api/service/v1/alerts.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a6c989_8dce93a4",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7402fc6_bf2676af",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-03-04T04:16:58Z",
       "side": 1,
       "message": "optional: IIRC, we usually use `LastUpdatedTime` but that is not part of this CL.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866954cf_aef4d59f",
+        "filename": "luci_notify/internal/alerts/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Why the difference between the RPC API and the internal API?\n\nWill leave as is for now anyway.",
+      "parentUuid": "a7402fc6_bf2676af",
       "range": {
         "startLine": 51,
         "startChar": 1,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70598ba6_3963d59c",
+        "filename": "luci_notify/rpc/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6887bcf_2e6b0c00",
+      "range": {
+        "startLine": 66,
+        "startChar": 56,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58a08b35_279755c6",
@@ -169,6 +331,24 @@
       "writtenOn": "2024-03-04T04:16:58Z",
       "side": 1,
       "message": "AIP-134 Update methods should not succeed if the entity does not exist (unless the \"Create or Update\" extension is implemented: https://google.aip.dev/134 )\n\nI believe the approach we are taking here to comply with that is to define every entity as existing, and leveraging sparsity when storing the data (i.e. only insert rows for alerts with non-nil fields).\n\nConsider putting a comment to this effect so that future readers of the code understand the approach to complying with AIPs.",
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d90d272_86181797",
+        "filename": "luci_notify/rpc/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a08b35_279755c6",
       "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -198,6 +378,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30c70936_7d9222e5",
+        "filename": "luci_notify/rpc/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Theoretically the alerts should belong to the realm of the builder that they are generated by.  However, while we are still using SOM, we don\u0027t really know what builder, etc this maps to.\n\nI could introduce code relying on the SOM key starting with the LUCI project name, but I\u0027m not sure this holds for all SOM alerts.\n\nSince the consequences here are very low, and we are restricting this to Googlers anyway, I think it is ok until we move alerts from SOM to LUCI Notify.\n\nWDYT?",
+      "parentUuid": "c2882330_8e0df19c",
+      "range": {
+        "startLine": 83,
+        "startChar": 43,
+        "endLine": 83,
+        "endChar": 69
+      },
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a3e66a1_b5cb27af",
         "filename": "luci_notify/rpc/alerts.go",
         "patchSetId": 3
@@ -209,6 +413,30 @@
       "writtenOn": "2024-03-04T04:16:58Z",
       "side": 1,
       "message": "update to: `\"alerts[%v]: name\", i)` or `\"alerts: [%v]: name\", i)`",
+      "range": {
+        "startLine": 99,
+        "startChar": 58,
+        "endLine": 99,
+        "endChar": 62
+      },
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bfaf14c_011e7bf6",
+        "filename": "luci_notify/rpc/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a3e66a1_b5cb27af",
       "range": {
         "startLine": 99,
         "startChar": 58,
@@ -259,6 +487,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e68197_96e2dbd5",
+        "filename": "luci_notify/rpc/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50cbf6d3_dd0a2914",
+      "range": {
+        "startLine": 108,
+        "startChar": 57,
+        "endLine": 108,
+        "endChar": 72
+      },
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "457ac54a_246693de",
@@ -272,6 +524,24 @@
       "writtenOn": "2024-03-04T04:16:58Z",
       "side": 1,
       "message": "nit: Note, if you are writing Bug \u003d 0, SilenceUntil \u003d 0, the ModifyTime is currently destroyed in Put(...).\n\nYou may prefer to keep the row intact and use a TTL to delete rows eventually, to avoid such rollbacks in time/ inconsistencies between your Get and Update RPCs?",
+      "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "635d207e_0d93d004",
+        "filename": "luci_notify/rpc/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-06T03:40:10Z",
+      "side": 1,
+      "message": "This is relatively short term anyway.  When we retire SOM we can change these alerts to have a traditional CRUD lifecycle, where creation is from the pubsub feed and deletion is from TTL.  I will leave as is for now.",
+      "parentUuid": "457ac54a_246693de",
       "revId": "b550749103c2d71c9682efe36cd2716192f7d868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
