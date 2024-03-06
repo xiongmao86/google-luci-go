@@ -16,6 +16,23 @@
       "message": "Links to Auth Service v1 functionality:\n* https://source.corp.google.com/h/github/googlesource/codesearch/+/master:luci/luci-py/appengine/auth_service/pubsub.py;l\u003d92\n* https://source.corp.google.com/h/github/googlesource/codesearch/+/master:luci/luci-py/appengine/components/components/pubsub.py",
       "revId": "baa6f1ff51748f1a6cf6a0d6aeee78c72cea1583",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1df01a2_2a97f217",
+        "filename": "auth_service/internal/pubsub/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-03-06T01:09:59Z",
+      "side": 1,
+      "message": "nit: Are we going to need this pubsub topic checker elsewhere with other topics? Is it worth moving into a helper?",
+      "revId": "baa6f1ff51748f1a6cf6a0d6aeee78c72cea1583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
