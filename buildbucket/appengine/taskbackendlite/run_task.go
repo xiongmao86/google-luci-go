@@ -35,6 +35,7 @@ import (
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
 const (
@@ -113,10 +114,15 @@ func (t *TaskBackendLite) RunTask(ctx context.Context, req *pb.RunTaskRequest) (
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to compose pubsub message: %s", err)
 	}
+
+	proj, bkt, _ := protoutil.ParseBucketID(req.BackendConfig.Fields["buildbucket_bucket"].GetStringValue())
 	result := topic.Publish(ctx, &pubsub.Message{
 		Data: data,
 		Attributes: map[string]string{
 			"dummy_task_id": dummyTaskID, // can be used for deduplication on the subscriber side.
+			"project":       proj,
+			"bucket":        bkt,
+			"builder":       req.BackendConfig.Fields["builder"].GetStringValue(),
 		},
 	})
 	if _, err = result.Get(ctx); err != nil {

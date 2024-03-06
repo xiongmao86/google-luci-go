@@ -21,6 +21,7 @@ import (
 	"testing"
 
 	"google.golang.org/grpc/codes"
+	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/gae/impl/memory"
@@ -65,6 +66,12 @@ func TestRunTask(t *testing.T) {
 			Secrets: &pb.BuildSecrets{
 				StartBuildToken: "token",
 			},
+			BackendConfig: &structpb.Struct{
+				Fields: map[string]*structpb.Value{
+					"buildbucket_bucket": structpb.NewStringValue("infra/try"),
+					"builder":            structpb.NewStringValue("foo"),
+				},
+			},
 		}
 		Convey("ok", func() {
 			res, err := srv.RunTask(ctx, req)
@@ -82,6 +89,9 @@ func TestRunTask(t *testing.T) {
 			So(psserver.Messages(), ShouldHaveLength, 1)
 			publishedMsg := psserver.Messages()[0]
 			So(publishedMsg.Attributes["dummy_task_id"], ShouldEqual, "123_request_id")
+			So(publishedMsg.Attributes["project"], ShouldEqual, "infra")
+			So(publishedMsg.Attributes["bucket"], ShouldEqual, "try")
+			So(publishedMsg.Attributes["builder"], ShouldEqual, "foo")
 			data := &TaskNotification{}
 			err = json.Unmarshal(publishedMsg.Data, data)
 			So(err, ShouldBeNil)
