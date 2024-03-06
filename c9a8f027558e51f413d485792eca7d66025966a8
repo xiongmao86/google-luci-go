@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e18c5e_d0d86b82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-06T02:27:26Z",
+      "side": 1,
+      "message": "This one is used when the repo is consumed by a recipe that works on it as a standalone repo (not as a part of a large infra.git gclient checkout). \n\nCurrently this is only https://ci.chromium.org/ui/p/infra-internal/builders/prod/luci-go-gae-tarballs-continuous which is not really sensitive to Go minor versions (it doesn\u0027t really do builds, it just needs Go locally to run \"go list ...\" when discovered dependencies to put into the tarball). \n\nI\u0027m explaining why it is not a big deal that this version was lagging behind 😐",
+      "revId": "c9a8f027558e51f413d485792eca7d66025966a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
