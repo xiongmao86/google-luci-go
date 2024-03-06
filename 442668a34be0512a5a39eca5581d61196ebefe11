@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6fdba18_a78703d6",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-06T01:02:20Z",
+      "side": 1,
+      "message": "Do you need to do logging.Errorf here? I think status.Errorf will also log the message?",
+      "revId": "442668a34be0512a5a39eca5581d61196ebefe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
