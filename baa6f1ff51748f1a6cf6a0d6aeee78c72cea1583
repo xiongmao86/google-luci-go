@@ -33,6 +33,24 @@
       "message": "nit: Are we going to need this pubsub topic checker elsewhere with other topics? Is it worth moving into a helper?",
       "revId": "baa6f1ff51748f1a6cf6a0d6aeee78c72cea1583",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31685d33_7f579ad0",
+        "filename": "auth_service/internal/pubsub/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-03-06T06:59:21Z",
+      "side": 1,
+      "message": "Good point, thanks! Just re-read the Python version. It creates topics on the fly for IAM policy updates. I\u0027ll refactor in another CL though.",
+      "parentUuid": "d1df01a2_2a97f217",
+      "revId": "baa6f1ff51748f1a6cf6a0d6aeee78c72cea1583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
