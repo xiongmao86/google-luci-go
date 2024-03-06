@@ -33,6 +33,29 @@
       "message": "friendly ping:)",
       "revId": "047b1673b3c4082fde650bd87a6da5f06fbc40fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce84f782_e8a26945",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-06T00:18:42Z",
+      "side": 1,
+      "message": "need to check `ps.stopped` here too (just be careful to release the lock)\n\n```\nps.lock.RLock()\ntopic :\u003d ...\nstopped :\u003d ps.stopped\nps.lock.RUnlock()\nif stopped {\n  return nil, errors.Reason(\"the server is stopping\").Err()\n}\n```\n\nAnd the same below under the write lock.\n\nTo avoid writing same check twice, I suggest to clear `ps.topics \u003d nil` in Stop. This will force getTopic to fallback into the write-lock path, where we can check `ps.stop` condition once. \n\nOh, it is already checked there. Then just need to `ps.topics \u003d nil` in Stop.",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "047b1673b3c4082fde650bd87a6da5f06fbc40fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
