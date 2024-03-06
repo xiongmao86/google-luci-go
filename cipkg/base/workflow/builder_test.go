@@ -16,6 +16,7 @@ package workflow
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"testing"
@@ -78,10 +79,11 @@ func TestBuilder(t *testing.T) {
 		So(err, ShouldBeNil)
 
 		b := NewBuilder(generators.Platforms{}, pm, actions.NewActionProcessor())
-		b.SetExecutor(func(context.Context, *ExecutionConfig, *core.Derivation) error { return nil })
+		execFn := func(context.Context, *ExecutionConfig, *core.Derivation) error { return nil }
 
 		Convey("ok", func() {
-			pkg, err := b.Build(ctx, "", &Generator{
+			e := NewPackageExecutor("", nil, execFn)
+			pkg, err := b.Build(ctx, e, &Generator{
 				Name: "first",
 				Dependencies: []generators.Dependency{
 					{Generator: &Generator{Name: "second"}, Type: generators.DepsBuildHost, Runtime: true},
@@ -96,25 +98,29 @@ func TestBuilder(t *testing.T) {
 		})
 
 		Convey("preExec", func() {
-			b.SetExecutor(func(context.Context, *ExecutionConfig, *core.Derivation) error { panic("unreachable") })
-			b.SetPreExecuteHook(func(ctx context.Context, pkg actions.Package) error {
-				return pkg.Handler.Build(func() error { return nil })
-			})
-		})
-
-		var pkg actions.Package
-		So(func() {
-			pkg, err = b.Build(ctx, "", &Generator{
-				Name: "first",
-				Dependencies: []generators.Dependency{
-					{Generator: &Generator{Name: "second"}, Type: generators.DepsBuildHost, Runtime: true},
+			e := NewPackageExecutor("",
+				func(ctx context.Context, pkg actions.Package) error {
+					return pkg.Handler.Build(func() error { return nil })
 				},
-			})
-		}, ShouldNotPanic)
-		So(err, ShouldBeNil)
+				func(context.Context, *ExecutionConfig, *core.Derivation) error {
+					return errors.New("unreachable")
+				},
+			)
 
-		// all packages are available
-		So(func() { MustIncRefRecursiveRuntime(pkg) }, ShouldNotPanic)
-		So(func() { MustDecRefRecursiveRuntime(pkg) }, ShouldNotPanic)
+			var pkg actions.Package
+			So(func() {
+				pkg, err = b.Build(ctx, e, &Generator{
+					Name: "first",
+					Dependencies: []generators.Dependency{
+						{Generator: &Generator{Name: "second"}, Type: generators.DepsBuildHost, Runtime: true},
+					},
+				})
+			}, ShouldNotPanic)
+			So(err, ShouldBeNil)
+
+			// all packages are available
+			So(func() { MustIncRefRecursiveRuntime(pkg) }, ShouldNotPanic)
+			So(func() { MustDecRefRecursiveRuntime(pkg) }, ShouldNotPanic)
+		})
 	})
 }
