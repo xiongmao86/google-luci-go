@@ -104,6 +104,30 @@
       },
       "revId": "047b1673b3c4082fde650bd87a6da5f06fbc40fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46706cb_64944199",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-06T00:53:12Z",
+      "side": 1,
+      "message": "yeah, clearer err msg is a good point. Since `ps.topics \u003d nil` is set. It will fall into write-lock part where it has this msg. Should be fine now.",
+      "parentUuid": "223eaecb_2c3cd689",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "047b1673b3c4082fde650bd87a6da5f06fbc40fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
