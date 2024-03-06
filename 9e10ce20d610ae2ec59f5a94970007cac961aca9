@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e18ee1f_85db4675",
+        "filename": "milo/ui/src/common/components/result_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "d4d485b9_934415b2",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 21
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edef9f80_9245ef50",
@@ -118,6 +142,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb80cf8e_385dd589",
+        "filename": "milo/ui/src/common/components/result_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "As discussed IRL, the text-artifact will be unmounted and so the event will fire again.",
+      "parentUuid": "5c4efb9f_3f559afc",
+      "range": {
+        "startLine": 218,
+        "startChar": 27,
+        "endLine": 218,
+        "endChar": 44
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3656d086_d66eb6f4",
+        "filename": "milo/ui/src/common/components/result_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2b5a73_63e81f45",
+      "range": {
+        "startLine": 218,
+        "startChar": 47,
+        "endLine": 218,
+        "endChar": 73
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45841c28_54f1a11b",
@@ -131,6 +203,54 @@
       "writtenOn": "2024-03-05T06:19:47Z",
       "side": 1,
       "message": "no longer needed.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db86fdb_bba2bc36",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45841c28_54f1a11b",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e74be17_4ea3c50c",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45841c28_54f1a11b",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -164,6 +284,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a65207_524a79cf",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4eb4299_09bc12d1",
+      "range": {
+        "startLine": 79,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ec1d2f9_ead80dfe",
@@ -177,6 +321,30 @@
       "writtenOn": "2024-03-05T06:19:47Z",
       "side": 1,
       "message": "nit: maybe also explain why the timeout is needed?",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 40
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b02197_7a4d5971",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec1d2f9_ead80dfe",
       "range": {
         "startLine": 126,
         "startChar": 4,
@@ -210,6 +378,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb95c067_c66862ce",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02409fbc_107645aa",
+      "range": {
+        "startLine": 130,
+        "startChar": 46,
+        "endLine": 130,
+        "endChar": 63
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1930cee2_ce546a9c",
@@ -223,6 +415,30 @@
       "writtenOn": "2024-03-05T06:19:47Z",
       "side": 1,
       "message": "this likely won\u0027t work in a React parent.\nIt will probably propagate all the way to the `\u003cmilo-lit-env-provider /\u003e`.\nTherefore breaking the entire page.\n\nThe error will be thrown by L108 if the content fetch request is rejected.\nThis is more of an issue now because we no longer verify whether the artifact exists before sending out the request.\n\nThe easiest fix for now is probably remove L106-109, and handle the error locally in the rendering function.",
+      "range": {
+        "startLine": 155,
+        "startChar": 21,
+        "endLine": 155,
+        "endChar": 38
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b2ed3d_043baf65",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1930cee2_ce546a9c",
       "range": {
         "startLine": 155,
         "startChar": 21,
@@ -256,6 +472,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d828cc_faeee42a",
+        "filename": "milo/ui/src/common/components/text_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c516a38c_9f6fda9c",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4722f4fe_59a43774",
@@ -279,6 +519,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40b49e5_048e12e5",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/artifact_content_link.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4722f4fe_59a43774",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 50,
+        "endChar": 60
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42841f57_f9c411bf",
@@ -292,6 +556,30 @@
       "writtenOn": "2024-03-05T06:19:47Z",
       "side": 1,
       "message": "move this into the `useEffect` hook so you can declare\n`resultName`, `invId` as dependencies and do not need to use `eslint-disable`",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bc9183_8dc5942c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "as discussed, I kept this explicitly out of useEffect to make sure that it always gets the latest version of props without needing to add dependencies.",
+      "parentUuid": "42841f57_f9c411bf",
       "range": {
         "startLine": 32,
         "startChar": 11,
@@ -339,6 +627,30 @@
       "side": 1,
       "message": "An easier alternative for now can be:\n1. modify \u003cmilo-artifact-provider /\u003e to providing test result name and invocation name instead of providing an artifact map. Since test result name and invocation name are both strings, this make it easier to use \u003cmilo-artifact-provider /\u003e in a React component.\n2. modify \u003ctext-artifact /\u003e to consume invocation name and result name, instead of artifact maps.\n3. use \u003cmilo-artifact-provider /\u003e directly in the \u003cResultSummary /\u003e component to provide the context to \u003ctext-artifact /\u003e.\n\nThe pro is we no longer need to worry about synchronization, updates, etc. It\u0027s all implemented already.\nThe con is that there will be more lit-element remain in the code base.",
       "parentUuid": "7808d49c_fd33de5e",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "9e10ce20d610ae2ec59f5a94970007cac961aca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1c907e_f9e7412c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-06T05:23:53Z",
+      "side": 1,
+      "message": "Discuessed IRL, we use the key to unmount the summary HTML.",
+      "parentUuid": "a8d53bcc_6ae24a5b",
       "range": {
         "startLine": 39,
         "startChar": 2,
