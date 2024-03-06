@@ -16,6 +16,24 @@
       "message": "Do you need to do logging.Errorf here? I think status.Errorf will also log the message?",
       "revId": "442668a34be0512a5a39eca5581d61196ebefe11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af0fdf4_ef188d81",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-03-06T01:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6fdba18_a78703d6",
+      "revId": "442668a34be0512a5a39eca5581d61196ebefe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
