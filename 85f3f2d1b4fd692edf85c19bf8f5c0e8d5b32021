@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21dd7888_9b41504f",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-07T22:58:32Z",
+      "side": 1,
+      "message": "Not sure I follow... We could just panic on the impossible error, right?\n\nAnyway, it\u0027s just a nit.",
+      "parentUuid": "576e8d2a_4c58c75f",
+      "range": {
+        "startLine": 482,
+        "startChar": 23,
+        "endLine": 482,
+        "endChar": 33
+      },
+      "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a264533_281eae11",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "There is no way we can make the ` pubsub Publish` and the `datastore update` in a transaction. We don\u0027t use `luci/server/tq` pkg for the Pubsub Publish, where it internally use Datastore to make it possible to be in one transaction. We use raw pubsub pkg here.",
       "parentUuid": "5a264533_281eae11",
+      "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ce7e36_962d77e1",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-07T22:58:32Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "0523b5e2_33f03d7b",
       "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
