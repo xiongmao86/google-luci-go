@@ -16,6 +16,29 @@
       "message": "I think we need to do a nil check here.",
       "revId": "4400e7cd22ec936638ef72f88a61c27b7b80d13b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12991a5b_b1c27733",
+        "filename": "buildbucket/appengine/taskbackendlite/run_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-07T00:06:24Z",
+      "side": 1,
+      "message": "`buildbucket_bucket` and `builder` are tags, they are not directly in backend config.",
+      "range": {
+        "startLine": 118,
+        "startChar": 59,
+        "endLine": 118,
+        "endChar": 87
+      },
+      "revId": "4400e7cd22ec936638ef72f88a61c27b7b80d13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
