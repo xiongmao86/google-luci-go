@@ -282,6 +282,24 @@
       "parentUuid": "863d876b_32ce025d",
       "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d472b1d_901f4073",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-07T23:43:14Z",
+      "side": 1,
+      "message": "Oh, I think I get it, by setting it on chrome invocation, you can export to any chrome table too 😊",
+      "parentUuid": "2730a48d_583631ed",
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
