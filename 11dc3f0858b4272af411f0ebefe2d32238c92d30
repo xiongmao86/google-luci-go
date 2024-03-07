@@ -16,6 +16,24 @@
       "message": "shouldn\u0027t we fix this?\n\nEither delete this check or add the other one.\n\nI\u0027m not sure why this permission needs to be restricted though, it is not mentioned in the original design doc: go/resultdb-bq-design\n\nFrom what I can see it was added in the original realms CL for this file with no comments, and not replacing any existing check. https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2231820\n\n@chanli@chromium.org Do you have any more context here?",
       "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0fdb91d_a0a1799b",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-07T22:31:08Z",
+      "side": 1,
+      "message": "Adding the other one would blow up the current user (ChromeOS builders?), as this permission is currently only granted to LUCI services.\n\nI assume the permission was introduced to ensure the integrity of the export configuration (ensure it comes from the buildbucket configs).\nAs anyone who can modify this field can write to any BigQuery table that the project scoped service account has access to.",
+      "parentUuid": "430cd715_832bc009",
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
