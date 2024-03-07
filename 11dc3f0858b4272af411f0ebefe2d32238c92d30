@@ -3,6 +3,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26fbdb47_d50d4b55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-07T22:38:44Z",
+      "side": 1,
+      "message": "Could you give me an example?",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e062751_5ffe665a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-07T22:38:44Z",
+      "side": 1,
+      "message": "To me that\u0027s WAI: build invocation should be in the same realm as the build, and the underlying swarming task invocation should be in the same realm as the swarming task.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c247b3_8535f110",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-07T22:38:44Z",
+      "side": 1,
+      "message": "I don\u0027t understand, to me these two sentences are conflicting to each other.",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218ea966_afcb72ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-07T22:38:44Z",
+      "side": 1,
+      "message": "+Vadim +Joey\n\nI think this is a potentially dangerous change. Vadim, Joey, WDYT?",
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "430cd715_832bc009",
         "filename": "resultdb/internal/services/recorder/create_invocation.go",
         "patchSetId": 2
@@ -31,6 +117,24 @@
       "writtenOn": "2024-03-07T22:31:08Z",
       "side": 1,
       "message": "Adding the other one would blow up the current user (ChromeOS builders?), as this permission is currently only granted to LUCI services.\n\nI assume the permission was introduced to ensure the integrity of the export configuration (ensure it comes from the buildbucket configs).\nAs anyone who can modify this field can write to any BigQuery table that the project scoped service account has access to.",
+      "parentUuid": "430cd715_832bc009",
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9690961b_0a09e5ff",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-07T22:38:44Z",
+      "side": 1,
+      "message": "https://docs.google.com/document/d/1C8P0k4BgiQmuCq19wbXeOW0kQlsJJgSrtE8uzNYHqDg/edit?disco\u003dAAAAD_p4ctY is the discussion.\n\nBasically it\u0027s to prevent less restricted project X (say chromium) to create an invocation in project Y (say chrome) - which is allowed,  and export the results of that invocation to a place not controlled by Y (say export chrome data to a chromium table).",
       "parentUuid": "430cd715_832bc009",
       "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
