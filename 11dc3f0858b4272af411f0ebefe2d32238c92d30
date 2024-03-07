@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dd95a26_033a77a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-07T23:30:47Z",
+      "side": 1,
+      "message": "For CQ, it is often sufficient to run a test on a category of device, e.g. any model of jacuzzi. We do not wish to be overly specific as there is limited lab capacity and being overly specific limits scheduling options.\n\nHowever, we want to protect the bill of materials for each device model, which could be revealed through test logs, so each device model has its own realm to upload test results to, e.g. chromeos:jacuzzi-cozmo for Jacuzzi (cosmo).\n\ngo/cros-test-luci-access-proposal has more background.",
+      "parentUuid": "26fbdb47_d50d4b55",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e062751_5ffe665a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7fd3e75_3da610c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-07T23:30:47Z",
+      "side": 1,
+      "message": "It is already the case that the test results are not uploaded to the same realm as the build, for the above reasons.\n\nWe could let the realm of a build change after creation to match the ResultDB realm but it would involve yet more work.",
+      "parentUuid": "6e062751_5ffe665a",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2c247b3_8535f110",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-07T22:38:44Z",
       "side": 1,
       "message": "I don\u0027t understand, to me these two sentences are conflicting to each other.",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d796db84_1d57be99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-07T23:30:47Z",
+      "side": 1,
+      "message": "Currently, we have the following structure:\n- cq-orchestrator build-8754089340832651073\n  - cros_test_platform build-8754083723003250321\n    - build-8754083494147406609 (realm: chromeos:testrunner) [1]\n      - u-chromeos-test-2024-03-07-23-10-00-7c7a6001e2b85365 (realm: chromeos: jacuzzi-cozmo) [2]\n\nWith the test results supposed to be uploaded to the inner invocation ([2]). Most of them are there, but due various implementation difficulties some types end up in the parent invocation (e.g. unexpected skips), [1]. This typically because they are  uploaded by the recipe outside the `rdb stream` call that creates the inner invocation.\n\nViewed from cq-orchestrator, test results in the innermost invocation have no links to the build they were created in [3], because they are associated with this u-chromeos-.... invocation, not the parent test_runner invocation build-8754083494147406609.\n \n[1] https://ci.chromium.org/ui/inv/build-8754083289503269265/invocation-details\n[2] https://ci.chromium.org/ui/inv/u-chromeos-test-2024-03-07-23-10-00-7c7a6001e2b85365/test-results?sortby\u003d\u0026groupby\u003d\n[3] https://screenshot.googleplex.com/5HikpS8fZooKLQ2.png",
+      "parentUuid": "d2c247b3_8535f110",
       "range": {
         "startLine": 21,
         "startChar": 30,
@@ -154,6 +226,24 @@
       "side": 1,
       "message": "\u003e https://docs.google.com/document/d/1C8P0k4BgiQmuCq19wbXeOW0kQlsJJgSrtE8uzNYHqDg/edit?disco\u003dAAAAD_p4ctY is the discussion.\n\u003e \n\u003e Basically it\u0027s to prevent less restricted project X (say chromium) to create an invocation in project Y (say chrome) - which is allowed, \n\nby saying \"which is allowed\", I meant we could grant \u0027role/resultdb.invocationCreator\u0027 to project X (or other identity).",
       "parentUuid": "9690961b_0a09e5ff",
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880d2c37_52821927",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-07T23:30:47Z",
+      "side": 1,
+      "message": "E.g.\n- chromium creates invocation in chrome (which we suppose chrome has allowed).\n- chromium specifies in buildbucket config all test results to be exported to table X.\n- chrome test results get exported to chromium table.\n\nWhich step does the original design prevent?",
+      "parentUuid": "8dbcded6_6464a277",
       "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
