@@ -138,6 +138,24 @@
       "parentUuid": "430cd715_832bc009",
       "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbcded6_6464a277",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-07T22:40:34Z",
+      "side": 1,
+      "message": "\u003e https://docs.google.com/document/d/1C8P0k4BgiQmuCq19wbXeOW0kQlsJJgSrtE8uzNYHqDg/edit?disco\u003dAAAAD_p4ctY is the discussion.\n\u003e \n\u003e Basically it\u0027s to prevent less restricted project X (say chromium) to create an invocation in project Y (say chrome) - which is allowed, \n\nby saying \"which is allowed\", I meant we could grant \u0027role/resultdb.invocationCreator\u0027 to project X (or other identity).",
+      "parentUuid": "9690961b_0a09e5ff",
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
