@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "576e8d2a_4c58c75f",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-07T20:23:38Z",
+      "side": 1,
+      "message": "One of the return params of `structpb.NewStruct()` is `error` . But BotDimensions is a `map[string][]string`, it definitely won\u0027t have an any error in conversion. So I choose to construct it manually instead of using that function to avoid the trouble of dealing that error param.",
+      "parentUuid": "3fa51511_d1f7aaee",
+      "range": {
+        "startLine": 482,
+        "startChar": 23,
+        "endLine": 482,
+        "endChar": 33
+      },
+      "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a264533_281eae11",
         "filename": "swarming/server/notifications/pubsubnotifier.go",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2024-03-07T01:02:32Z",
       "side": 1,
       "message": "do we need to write in a transaction?",
+      "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0523b5e2_33f03d7b",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-07T20:23:38Z",
+      "side": 1,
+      "message": "There is no way we can make the ` pubsub Publish` and the `datastore update` in a transaction. We don\u0027t use `luci/server/tq` pkg for the Pubsub Publish, where it internally use Datastore to make it possible to be in one transaction. We use raw pubsub pkg here.",
+      "parentUuid": "5a264533_281eae11",
       "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
