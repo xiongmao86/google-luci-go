@@ -246,6 +246,24 @@
       "parentUuid": "8dbcded6_6464a277",
       "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863d876b_32ce025d",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-07T23:37:15Z",
+      "side": 1,
+      "message": "the second one should be prevented, since chromium does not have the permission to set bq export for an invocation in chrome (even if it\u0027s the one creating this invocation).",
+      "parentUuid": "880d2c37_52821927",
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
