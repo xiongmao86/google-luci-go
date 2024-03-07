@@ -50,6 +50,24 @@
       "message": "Calling packages added directly to the scheduler \"root packages\" makes sense, but \"root dependencies\" seems like an overly ambiguous term.\n\nShould these just be called \"dependencies\", or maybe \"package dependencies\"?\n\nOr is there some concept you are trying to convey with this naming that I\u0027m missing?",
       "revId": "561f9ba96edab5dd69b7055e7b5e9ccadbf5349f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b01ab3_7d4cc90b",
+        "filename": "cipkg/base/workflow/scheduler.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-07T03:26:41Z",
+      "side": 1,
+      "message": "Package can also depend on non-root packages (which ExecutionScheduler should ignore). e.g. a 3pp package will depend on its source package and cmake package. The former on is not root package.",
+      "parentUuid": "10f1c767_8f7ab5ee",
+      "revId": "561f9ba96edab5dd69b7055e7b5e9ccadbf5349f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
