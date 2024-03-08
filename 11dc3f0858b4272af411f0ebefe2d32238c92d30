@@ -342,6 +342,24 @@
       "parentUuid": "9d472b1d_901f4073",
       "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18196f7_c205e826",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-08T00:29:07Z",
+      "side": 1,
+      "message": "So there are a few risks here.\n\nFirst, the risks that were part of the original ResultDB design:\n- If a chromium invocation can include a chrome invocation (e.g. can kick off a chrome builder and has invocation include permission on the relevant chrome realm), those **chrome** test results can be exported to a **chromium** BQ table.\n  - This risk was pre-existing and arises because BQ exporter exports all included test results, regardless of the realm of the sub-invocations. The invocation inclusion permission is the only way to control it: allow invocation inclusion sparingly!\n\nThen the additional risks that arose when we allowed an invocation\u0027s BigQuery exports to be updated (not just set at creation time by buildbucket):\n- A builder in realm chromium:foo can decide to export its test results to any BQ table the chromium-scoped LUCI service account has access to. \n  - This could present an integrity risk, for example, by writing fake results to a table intended only to store release testing results (for qualifying releases).\n  - It could also present an integrity risk, by allowing a rogue recipe to mess up the schema of a non-test results table that another LUCI Service was exporting to.\n  - It could present a confidentiality risk, by writing sensitive test results to a table intended for chromium:public results.\n  - Currently, we appear to rely on projects managing the integrity of their own recipes to manage this risk.\n- A builder which has permission to create an invocation in another project, say a chromium builder creating an invocation in **chrome:myrealm**, can export those test results to any BigQuery table any **chrome**-scoped service account has access to. Again, this can then lead to integrity and confidentiality risks.\n  - This should be controllable by restricting the cross-project invocation creation permission?",
+      "parentUuid": "780dc102_125316ff",
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
