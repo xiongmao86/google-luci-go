@@ -33,6 +33,47 @@
       "message": "Friendly ping on the CLs",
       "revId": "4dc1b8f205d1dc9987d0c914be2569801e84d451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbae9c8e_3b88fbc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-08T22:45:29Z",
+      "side": 1,
+      "message": "I was reviewing actually. sorry for delays.",
+      "parentUuid": "54b6c02a_a1c50673",
+      "revId": "4dc1b8f205d1dc9987d0c914be2569801e84d451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86aa86c2_4261645c",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-08T22:45:29Z",
+      "side": 1,
+      "message": "I feel that it may be better to move the logic of finding and choosing the trigger into `run/impl/common.go`. In the current implementation, this function only needs the CLs and its trigger info to perform all the checks, and it will remain true after this CL.\ni.e., the rest of this logic would still perform the check against each of (tr, cl), wherether the tr is from the same root trigger or not.\n\nWDYT of keeping this interface, but updating `run/impl/common.go` like below?\n\n```\nfunc checkRunCreate(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGroup, runCLs []*run.RunCL, cls []*changelist.CL) (ok bool, err error) {\n\tif len(runCLs) \u003d\u003d 0 {\n\t\treturn true, nil\n\t}\n\trootTr :\u003d findRootTrigger(...)\n\t\n\ttrs :\u003d make([]*run.Trigger, len(runCLs))\n\tfor i, r :\u003d range runCLs {\n\t\tif rootTr !\u003d nil {\n\t\t\t...\n\t\t}\n\t\ttrs[i] \u003d ...\n\t}\n\t...\n\n```\n\nIf this ACL module actually has a logic to use the data from RunCL and Run entities, it\u0027d be good to pass them as they are, but afaict, they are only used to find the root trigger in this CL. Then, copying the root trigger could be handled in common.go, and keep this function as original.",
+      "range": {
+        "startLine": 353,
+        "startChar": 58,
+        "endLine": 353,
+        "endChar": 92
+      },
+      "revId": "4dc1b8f205d1dc9987d0c914be2569801e84d451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
