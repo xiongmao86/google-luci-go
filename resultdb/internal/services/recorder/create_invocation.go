@@ -172,6 +172,12 @@ func verifyCreateInvocationPermissions(ctx context.Context, in *pb.CreateInvocat
 	}
 
 	if !strings.HasPrefix(in.InvocationId, "u-") {
+		// N.B. The realm we check against here is essentially irrelevant, as
+		// this is an internal permission granted only to LUCI services
+		// and it is granted on all realms at the same time.
+		// Note it is possible to change the realm of an invocation after
+		// creation and this permission check is taken as an advance check
+		// for all those future changes too.
 		switch allowed, err := auth.HasPermission(ctx, permCreateWithReservedID, realm, nil); {
 		case err != nil:
 			return err
@@ -181,6 +187,9 @@ func verifyCreateInvocationPermissions(ctx context.Context, in *pb.CreateInvocat
 	}
 
 	if len(inv.GetBigqueryExports()) > 0 {
+		// Note: This check is effectively pointless now, as it is
+		// possible to update an invocation after creation with whatever exports
+		// you want (without incurring any permission check).
 		switch allowed, err := auth.HasPermission(ctx, permExportToBigQuery, realm, nil); {
 		case err != nil:
 			return err
@@ -190,6 +199,12 @@ func verifyCreateInvocationPermissions(ctx context.Context, in *pb.CreateInvocat
 	}
 
 	if inv.GetProducerResource() != "" {
+		// N.B. The realm we check against here is essentially irrelevant, as
+		// this is an internal permission granted only to LUCI services
+		// and it is granted on all realms at the same time.
+		// Note it is possible to change the realm of an invocation after
+		// creation and this permission check is taken as an advance check
+		// for all those future changes too.
 		switch allowed, err := auth.HasPermission(ctx, permSetProducerResource, realm, nil); {
 		case err != nil:
 			return err
