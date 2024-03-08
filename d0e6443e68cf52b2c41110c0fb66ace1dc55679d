@@ -39,6 +39,30 @@
       },
       "revId": "d0e6443e68cf52b2c41110c0fb66ace1dc55679d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8cff1f_d5edf9b0",
+        "filename": "swarming/server/model/filters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-08T23:11:21Z",
+      "side": 1,
+      "message": "Currently yes. But also a hint to the reader that a filter can be empty.",
+      "parentUuid": "b547bf58_09f8fbdc",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "d0e6443e68cf52b2c41110c0fb66ace1dc55679d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
