@@ -63,8 +63,10 @@ function getTitle(result: TestResult) {
   }`;
 }
 
-function getFirstFailedResult(results: readonly TestResultBundle[]) {
-  return results.findIndex((e) => !e.result?.expected) ?? 0;
+function getDefaultTestResult(results: readonly TestResultBundle[]) {
+  // The default result is either the first failed result or the first result.
+  const firstFailedIndex = results.findIndex((e) => !e.result?.expected);
+  return firstFailedIndex >= 0 ? firstFailedIndex : 0;
 }
 
 export function ResultsHeader() {
@@ -74,7 +76,7 @@ export function ResultsHeader() {
 
   useEffectOnce(() => {
     if (selectedResultIndex === null) {
-      updateSelectedTabIndex(getFirstFailedResult(results));
+      updateSelectedTabIndex(getDefaultTestResult(results));
     }
   });
 
