@@ -74,6 +74,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4565695_e0cddfc0",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-08T00:20:58Z",
+      "side": 1,
+      "message": "nit: allocate capacity, since we know the final size\n\n```\nmake(map[...]..., len(p))\n```",
+      "range": {
+        "startLine": 484,
+        "startChar": 10,
+        "endLine": 484,
+        "endChar": 42
+      },
+      "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa288a97_c85b6a44",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-08T00:20:58Z",
+      "side": 1,
+      "message": "nit: this doesn\u0027t do anything, ranging over empty list if noop anyway",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 2
+      },
+      "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c72761_04361c1b",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-08T00:20:58Z",
+      "side": 1,
+      "message": "same comment regarding capacity\n\n```\nmake([]*structpb.Value, 0, len(valList))\n```\n\nthis is important in servers because without it Go has to reallocate memory more often, which leads to more work for garbage collector, which leads to higher CPU usage overall",
+      "range": {
+        "startLine": 490,
+        "startChar": 10,
+        "endLine": 490,
+        "endChar": 29
+      },
+      "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac36506_004ce16d",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-08T00:20:58Z",
+      "side": 1,
+      "message": "I believe this doesn\u0027t work on non-GAEv1. Just store `cloudProj` that `NewPubSubNotifier` received in `ps` and use it here. This will be cleaner.",
+      "range": {
+        "startLine": 187,
+        "startChar": 40,
+        "endLine": 187,
+        "endChar": 55
+      },
+      "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a264533_281eae11",
         "filename": "swarming/server/notifications/pubsubnotifier.go",
         "patchSetId": 1
@@ -121,6 +213,47 @@
       "side": 1,
       "message": "Got it.",
       "parentUuid": "0523b5e2_33f03d7b",
+      "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c6639a_55f78d6a",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-08T00:20:58Z",
+      "side": 1,
+      "message": "This means we can\u0027t start using this implementation yet :-/ Or we\u0027ll need to do it carefully: Python is using a caching layer on top of datastore. When we write from Go, we don\u0027t clear this cache. Thus we\u0027ll need to disable it for this entity.",
+      "range": {
+        "startLine": 235,
+        "startChar": 24,
+        "endLine": 235,
+        "endChar": 37
+      },
+      "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb65555_7924aa30",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-08T00:20:58Z",
+      "side": 1,
+      "message": "It is fine. If datastore.Put fails, the whole thing will be retried, and another PubSub message will be sent. Buildbucket should already expect duplicates (I believe it should be using UpdateID to skip them).",
+      "parentUuid": "c0ce7e36_962d77e1",
       "revId": "85f3f2d1b4fd692edf85c19bf8f5c0e8d5b32021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
