@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf299ca_22e505bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-08T20:07:46Z",
+      "side": 1,
+      "message": "Can I get a stamp again?  I forgot to change the version in a BB test. Thanks",
+      "revId": "6902b17da65a5dbd08ba76370c75abe3aa9b3a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0964370_383398cb",
+        "filename": "buildbucket/appengine/rpc/common_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-08T20:07:46Z",
+      "side": 1,
+      "message": "Running this will reorder 10+ BB files. I\u0027ll do it in a follow-up CL.",
+      "parentUuid": "e4186658_5f01e051",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "6902b17da65a5dbd08ba76370c75abe3aa9b3a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
