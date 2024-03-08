@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc296d2f_83e2e1d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-08T22:53:48Z",
+      "side": 1,
+      "message": "PTAL\n\nThese are used to filter queries by tags and dimensions.",
+      "revId": "d0e6443e68cf52b2c41110c0fb66ace1dc55679d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
