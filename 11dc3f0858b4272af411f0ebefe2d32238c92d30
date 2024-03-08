@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b82101_2b9a976d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-08T00:02:19Z",
+      "side": 1,
+      "message": "So basically you want to get rid of the u-chromeos-.... invocation, and update invocations/build-8754083494147406609\u0027s realm to \" chromeos: jacuzzi-cozmo\".\n\nI have doubt on this, since realm sets the security boundary of the resource, changing that seems very insecure. I suppose tighten it should be fine, but it seems hard to do it right. @vadimsh@chromium.org @jsca@chromium.org thoughts?\n\nEven assuming it can be done:\n* users can view the test runner build could potentially can\u0027t see the test results\n* for bq exports, test results for this invocation should be in a jacuzzi only table, instead of a shared \"chromeos:testrunner\" table - to prevent partners seeing each other\u0027s data.\n* and maybe some more cases that need to think about.",
+      "parentUuid": "d796db84_1d57be99",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "218ea966_afcb72ea",
@@ -298,6 +322,24 @@
       "side": 1,
       "message": "Oh, I think I get it, by setting it on chrome invocation, you can export to any chrome table too 😊",
       "parentUuid": "2730a48d_583631ed",
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780dc102_125316ff",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-08T00:02:19Z",
+      "side": 1,
+      "message": "I think you meant `expert to any chromium table`? Because that\u0027s what we want to prevent: to expose more restricted data (chrome test results) to less restricted place (chromium bq table).",
+      "parentUuid": "9d472b1d_901f4073",
       "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
