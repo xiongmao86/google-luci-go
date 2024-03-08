@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4dc1b8f205d1dc9987d0c914be2569801e84d451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b6c02a_a1c50673",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-08T22:30:47Z",
+      "side": 1,
+      "message": "Friendly ping on the CLs",
+      "revId": "4dc1b8f205d1dc9987d0c914be2569801e84d451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
