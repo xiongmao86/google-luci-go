@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59cffbce_ec6aa092",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-08T03:40:06Z",
+      "side": 1,
+      "message": "This breaks backward compatibility, but the existing projects using test baselines (chromium, chrome) have granted permissions to write to the baseline in a way that means this permission check should continue to pass.\n\nBaselines are project-scoped resources, so this simplifies their treatment.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 0
+      },
+      "revId": "a45234d05878b12efa31aba0f5f64fb3e38cefe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
