@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e60b86e_b7417ea0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-08T04:04:02Z",
+      "side": 1,
+      "message": "\u003e I have doubt on this, since realm sets the security boundary of the resource, changing that seems very insecure. I suppose tighten it should be fine, but it seems hard to do it right. \n\nI think the direction is not particularly important (tighter, looser, or a bit of both), so long as you set the correct access before you upload the data.\n\n\u003e - users can view the test runner build could potentially can\u0027t see the test results\n\nI recognise the inconsistency, but IIRC it is already the case that partners can see their test results (e.g. through TestHaus) but not the test_runner build that produced them. Fixing this would require the realm of a buildbucket build to be refined after creation, but this is not a current priority.\n\nFor the configuration we are planning, Googlers would be able to see the test_runner builds and all the test results.\n\n\u003e - for bq exports, test results for this invocation should be in a jacuzzi only table, instead of a shared \"chromeos:testrunner\" table - to prevent partners seeing each other\u0027s data.\n\nNothing about this change affects BigQuery exports. BigQuery exports always included all (recursively included) test results, regardless of the realm they appeared in.\n\nChromeOS doesn\u0027t maintain separate partner tables, all of it goes into one table which is Googler-only/tool-only access. Tooling which exposes that data to partners does ACLing based on the realm of the test result.",
+      "parentUuid": "06b82101_2b9a976d",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "218ea966_afcb72ea",
