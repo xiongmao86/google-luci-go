@@ -421,6 +421,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7676a2_4d002201",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-08T04:33:07Z",
+      "side": 1,
+      "message": "Let\u0027s follow up on this issue offline, as this CL didn\u0027t introduce this issue, it only found it: b/328701359.",
+      "parentUuid": "a18196f7_c205e826",
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "224df24b_39453dd6",
