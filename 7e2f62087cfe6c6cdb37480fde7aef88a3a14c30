@@ -79,6 +79,30 @@
       },
       "revId": "7e2f62087cfe6c6cdb37480fde7aef88a3a14c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b99941a_a86239a2",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-09T00:51:17Z",
+      "side": 1,
+      "message": "Oops. Right. Updated the comment.",
+      "parentUuid": "d50dbf93_e9a1d304",
+      "range": {
+        "startLine": 698,
+        "startChar": 47,
+        "endLine": 698,
+        "endChar": 70
+      },
+      "revId": "7e2f62087cfe6c6cdb37480fde7aef88a3a14c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
