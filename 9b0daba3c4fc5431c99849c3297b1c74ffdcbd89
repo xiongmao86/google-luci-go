@@ -22,6 +22,30 @@
       },
       "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e330ea8c_59e2ffaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-09T01:54:24Z",
+      "side": 1,
+      "message": "I\u0027ll double check with chromeOS team to see if they need this information before I introduce that. Another alternative without having to modify the schema is to always make gerrit_cls[0] the root CL.",
+      "parentUuid": "775c413d_f0ae4feb",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
