@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "174629f6_7ba00413",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-09T00:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b66bd38f_366cdb8a",
+      "range": {
+        "startLine": 9,
+        "startChar": 36,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "566078d75d03423c20cc1406b5a2b73bd3858d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "23694b41_a2a79217",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-08T22:57:28Z",
       "side": 1,
       "message": "Would you move this block into a separate function?",
+      "range": {
+        "startLine": 267,
+        "startChar": 3,
+        "endLine": 312,
+        "endChar": 3
+      },
+      "revId": "566078d75d03423c20cc1406b5a2b73bd3858d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8d7322_7764d9a9",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-09T00:15:06Z",
+      "side": 1,
+      "message": "Moved to a separate function.",
+      "parentUuid": "a0b398b5_c15f1c01",
       "range": {
         "startLine": 267,
         "startChar": 3,
