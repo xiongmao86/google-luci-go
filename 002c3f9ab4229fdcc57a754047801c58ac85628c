@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f507d15d_bb6e167d",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-09T00:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcdf544c_60c237f1",
+      "range": {
+        "startLine": 565,
+        "startChar": 8,
+        "endLine": 565,
+        "endChar": 10
+      },
+      "revId": "002c3f9ab4229fdcc57a754047801c58ac85628c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23a1aeae_11845294",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-09T00:03:54Z",
       "side": 1,
       "message": "```suggestion\n\t\tcase len(sc.GetClFailures().GetFailures()) \u003d\u003d 1 \u0026\u0026 sc.GetClFailures().GetFailures()[0].GetClid() \u003d\u003d int64(rs.RootCL):\n```",
+      "range": {
+        "startLine": 566,
+        "startChar": 7,
+        "endLine": 566,
+        "endChar": 36
+      },
+      "revId": "002c3f9ab4229fdcc57a754047801c58ac85628c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c220d33_2eade749",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-09T00:32:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "23a1aeae_11845294",
       "range": {
         "startLine": 566,
         "startChar": 7,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02339bed_6cbc0e6e",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-09T00:32:16Z",
+      "side": 1,
+      "message": "make sense done.",
+      "parentUuid": "a18f9f43_10d44282",
+      "range": {
+        "startLine": 567,
+        "startChar": 3,
+        "endLine": 567,
+        "endChar": 75
+      },
+      "revId": "002c3f9ab4229fdcc57a754047801c58ac85628c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e1b9df6_8c133ee8",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b494a828_c6615a21",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-09T00:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e1b9df6_8c133ee8",
+      "range": {
+        "startLine": 570,
+        "startChar": 3,
+        "endLine": 571,
+        "endChar": 9
+      },
+      "revId": "002c3f9ab4229fdcc57a754047801c58ac85628c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb2b5d2f_ba94d51e",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-03-09T00:03:54Z",
       "side": 1,
       "message": "maybe, simpler to say\n\n```\nFailed to submit the following CL(s).\n```",
+      "range": {
+        "startLine": 779,
+        "startChar": 34,
+        "endLine": 780,
+        "endChar": 58
+      },
+      "revId": "002c3f9ab4229fdcc57a754047801c58ac85628c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33d5653_75b750e4",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-09T00:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb2b5d2f_ba94d51e",
       "range": {
         "startLine": 779,
         "startChar": 34,
