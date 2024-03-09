@@ -22,6 +22,30 @@
       },
       "revId": "d71be2b8e6eda848cd389817b9a5ca878e67090a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20618d29_3ce2830a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-09T01:51:28Z",
+      "side": 1,
+      "message": "I really hope we can do that through LUCI CV UI but that\u0027s not available for chromeOS developer yet. Fine if I address it in a follow up CL? I left a TODO in the code now.",
+      "parentUuid": "eeef78c6_8d420f27",
+      "range": {
+        "startLine": 10,
+        "startChar": 55,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "d71be2b8e6eda848cd389817b9a5ca878e67090a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
