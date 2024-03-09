@@ -16,6 +16,69 @@
       "message": "PTAL.\n\nI\u0027m sorry, it is a bit chaotic. I started and couldn\u0027t stop myself.",
       "revId": "7e2f62087cfe6c6cdb37480fde7aef88a3a14c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f41f21_60e61d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-09T00:44:26Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "7e2f62087cfe6c6cdb37480fde7aef88a3a14c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a8ee7d_3c937cc2",
+        "filename": "swarming/server/model/taskid.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-09T00:44:26Z",
+      "side": 1,
+      "message": "😜",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "7e2f62087cfe6c6cdb37480fde7aef88a3a14c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50dbf93_e9a1d304",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-09T00:44:26Z",
+      "side": 1,
+      "message": "I don\u0027t see `tags` field in `TaskRunResult`, so I think this func should only limit TaskResultSummary query?",
+      "range": {
+        "startLine": 698,
+        "startChar": 47,
+        "endLine": 698,
+        "endChar": 70
+      },
+      "revId": "7e2f62087cfe6c6cdb37480fde7aef88a3a14c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
