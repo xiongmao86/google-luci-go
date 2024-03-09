@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeef78c6_8d420f27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-09T00:58:44Z",
+      "side": 1,
+      "message": "can we do this now? I believe that it\u0027s one of the known problems that happens once in a while.\n- skipping some CLs in the middle.\n\nIt\u0027s very possible that most people would not pay attention to the list, but it\u0027d be still helpful for debugging, if the CL author wants to find why and how.",
+      "range": {
+        "startLine": 10,
+        "startChar": 55,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "d71be2b8e6eda848cd389817b9a5ca878e67090a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
