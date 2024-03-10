@@ -86,5 +86,8 @@ message TestResult {
 }
 
 message UpdateTestAnalysisProgressResponse {
-  // Nothing here for the moment.
+  // Whether the update is successful.
+  bool successful = 1;
+  // The error message, if not successful.
+  string error = 2;
 }
