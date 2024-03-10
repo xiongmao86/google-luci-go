@@ -86,5 +86,10 @@ message TestResult {
 }
 
 message UpdateTestAnalysisProgressResponse {
-  // Nothing here for the moment.
+  // Whether the update is successful.
+  // We don't want to return the error with the prpc code, because it will
+  // trigger retry, which we don't want.
+  bool successful = 1;
+  // The error message, if not successful.
+  string error = 2;
 }
