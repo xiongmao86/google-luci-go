@@ -18,6 +18,17 @@ import (
 	"context"
 	"fmt"
 
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/tq"
+
 	"go.chromium.org/luci/bisection/compilefailureanalysis/nthsection"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/statusupdater"
 	"go.chromium.org/luci/bisection/model"
@@ -27,16 +38,6 @@ import (
 	taskpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 	"go.chromium.org/luci/bisection/util/loggingutil"
-
-	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/tq"
-
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // BotUpdatesServer implements the LUCI Bisection proto service for BotUpdates.
@@ -161,10 +162,28 @@ func (server *BotUpdatesServer) UpdateAnalysisProgress(c context.Context, req *p
 
 func (server *BotUpdatesServer) UpdateTestAnalysisProgress(ctx context.Context, req *pb.UpdateTestAnalysisProgressRequest) (*pb.UpdateTestAnalysisProgressResponse, error) {
 	err := updatetestrerun.Update(ctx, req)
-	if err != nil {
-		return nil, err
+	return processUpdateTestRerunError(ctx, err)
+}
+
+func processUpdateTestRerunError(ctx context.Context, err error) (*pb.UpdateTestAnalysisProgressResponse, error) {
+	if err == nil {
+		return &pb.UpdateTestAnalysisProgressResponse{
+			Successful: true,
+		}, nil
 	}
-	return &pb.UpdateTestAnalysisProgressResponse{}, nil
+	// For non-transient internal error (like primary test not found),
+	// We do not return the error here, because we do not want the recipe to retry.
+	// The retry will likely end up with a failure.
+	if status.Convert(err).Code() == codes.Internal && !transient.Tag.In(err) {
+		logging.Errorf(ctx, "%s", err.Error())
+		return &pb.UpdateTestAnalysisProgressResponse{
+			Successful: false,
+			Error:      err.Error(),
+		}, nil
+	}
+	// For transient errors or non-internal error,
+	// such as Invalid argument, still return error.
+	return nil, err
 }
 
 func setNthSectionError(c context.Context, nsa *model.CompileNthSectionAnalysis) error {

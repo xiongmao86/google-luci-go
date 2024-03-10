@@ -20,12 +20,20 @@ import (
 	"time"
 
 	"github.com/golang/mock/gomock"
-	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/tq"
+
 	"go.chromium.org/luci/bisection/compilefailureanalysis/cancelanalysis"
-	_ "go.chromium.org/luci/bisection/culpritaction/revertculprit"
 	"go.chromium.org/luci/bisection/culpritverification"
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/config"
@@ -34,14 +42,11 @@ import (
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	tpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/bisection/util/testutil"
-	"go.chromium.org/luci/server/tq"
 
-	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/clock/testclock"
+	_ "go.chromium.org/luci/bisection/culpritaction/revertculprit"
+
+	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
-	"go.chromium.org/luci/gae/impl/memory"
-	"go.chromium.org/luci/gae/service/datastore"
 )
 
 func TestUpdateAnalysisProgress(t *testing.T) {
@@ -674,5 +679,44 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 		So(verifyUpdateAnalysisProgressRequest(c, req), ShouldNotBeNil)
 		req.BotId = "botid"
 		So(verifyUpdateAnalysisProgressRequest(c, req), ShouldBeNil)
+	})
+}
+
+func TestProcessUpdateTestRerunError(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	Convey("process update test rerun error", t, func() {
+		Convey("no error", func() {
+			res, err := processUpdateTestRerunError(ctx, nil)
+			So(res, ShouldResembleProto, &pb.UpdateTestAnalysisProgressResponse{
+				Successful: true,
+			})
+			So(err, ShouldBeNil)
+		})
+
+		Convey("Internal non-transient error", func() {
+			err := status.Errorf(codes.Internal, "rerun has ended")
+			res, err1 := processUpdateTestRerunError(ctx, err)
+			So(res, ShouldResembleProto, &pb.UpdateTestAnalysisProgressResponse{
+				Successful: false,
+				Error:      "rpc error: code = Internal desc = rerun has ended",
+			})
+			So(err1, ShouldBeNil)
+		})
+
+		Convey("Non internal error", func() {
+			err := status.Errorf(codes.InvalidArgument, "invalid argument")
+			res, err1 := processUpdateTestRerunError(ctx, err)
+			So(res, ShouldBeNil)
+			So(err, ShouldResemble, err1)
+		})
+
+		Convey("Transient error", func() {
+			err := status.Errorf(codes.Internal, "rerun has ended")
+			err = transient.Tag.Apply(err)
+			res, err1 := processUpdateTestRerunError(ctx, err)
+			So(res, ShouldBeNil)
+			So(err, ShouldResemble, err1)
+		})
 	})
 }
