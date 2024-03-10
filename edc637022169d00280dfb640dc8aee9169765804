@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd31e615_18659dd6",
+        "filename": "resultdb/proto/bq/test_result_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-10T21:33:58Z",
+      "side": 1,
+      "message": "nit: avoid using \"it\" as the main subject in a comment, either \"insert_time is the time...\" or just \"The time...\"",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 10
+      },
+      "revId": "edc637022169d00280dfb640dc8aee9169765804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
