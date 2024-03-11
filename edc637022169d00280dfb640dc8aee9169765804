@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e756fd08_ff0447b6",
+        "filename": "resultdb/proto/bq/test_result_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-03-11T17:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd31e615_18659dd6",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 10
+      },
+      "revId": "edc637022169d00280dfb640dc8aee9169765804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88ce74a0_8ab31c9a",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-03-10T22:29:30Z",
       "side": 1,
       "message": "You may wish to note:\n\n\u003e This is the time the server commenced the export, not the time it became visible in the BigQuery table.\n\nI.E. you may need to overlap your reads a bit or wait before reading data for a given hour as not all rows with insertion times \u003c\u003d T will be inserted by that time T.",
+      "revId": "edc637022169d00280dfb640dc8aee9169765804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e80c38_fa8cbcb0",
+        "filename": "resultdb/proto/bq/test_result_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-03-11T17:44:48Z",
+      "side": 1,
+      "message": "Thanks, this is a good idea for clarifying what this timing is.",
+      "parentUuid": "88ce74a0_8ab31c9a",
       "revId": "edc637022169d00280dfb640dc8aee9169765804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
