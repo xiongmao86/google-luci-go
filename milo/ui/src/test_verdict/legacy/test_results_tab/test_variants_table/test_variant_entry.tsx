@@ -51,7 +51,11 @@ import { urlSetSearchQueryParam } from '@/generic_libs/tools/utils';
 import { TestLocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_metadata.pb';
 import { getSortedTestVariantDef } from '@/test_verdict/tools/utils';
 
-import { consumeInvId, consumeProject, consumeTestTabUrl } from './context';
+import {
+  consumeProject,
+  consumeResultDBInvId,
+  consumeTestTabUrl,
+} from './context';
 
 /**
  * Renders an expandable entry of the given test variant.
@@ -64,7 +68,7 @@ export class TestVariantEntryElement
 {
   @observable.ref @consumeStore() store!: StoreInstance;
   @observable.ref @consumeProject() project: string | undefined;
-  @observable.ref @consumeInvId() invId: string | undefined;
+  @observable.ref @consumeResultDBInvId() invId: string | undefined;
   @observable.ref @consumeTestTabUrl() testTabUrl: string | undefined;
 
   @observable.ref variant!: TestVariant;
@@ -83,6 +87,19 @@ export class TestVariantEntryElement
   }
 
   @observable.ref private shouldRenderContent = false;
+
+  @computed
+  private get testVerdictPageUrl() {
+    if (!this.project || !this.invId || !this.invId.startsWith('build-')) {
+      return '';
+    }
+
+    return `/ui/labs/p/${this.project}/inv/${
+      this.invId
+    }/test/${encodeURIComponent(this.variant.testId)}/variant/${
+      this.variant.variantHash
+    }`;
+  }
 
   @computed
   private get shortName() {
@@ -278,14 +295,20 @@ export class TestVariantEntryElement
         ${this.variantDef.length !== 0 ? '|' : ''}
         <span class="greyed-out">
           ${this.variantDef.map(
-            ([k, v]) => html`
-              <span class="kv">
+            ([k, v]) =>
+              html` <span class="kv">
                 <span class="kv-key">${k}</span>
                 <span class="kv-value">${v}</span>
-              </span>
-            `,
+              </span>`,
           )}
         </span>
+        ${this.testVerdictPageUrl
+          ? html` |
+              <a href=${this.testVerdictPageUrl} target="_blank">
+                view in new test verdict page</a
+              >`
+          : ''}
+        <span></span>
       </div>
       ${this.variant.results?.length === RESULT_LIMIT
         ? html`<div id="result-limit-warning">
