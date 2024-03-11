@@ -71,8 +71,6 @@ func TestFailureAnalysisToBqRow(ctx context.Context, tfa *model.TestFailureAnaly
 
 	result.TestFailures = protoutil.TestFailureBundleToPb(ctx, bundle, tfMask)
 	primary := bundle.Primary()
-	result.StartFailureRate = float32(primary.StartPositionFailureRate)
-	result.EndFailureRate = float32(primary.EndPositionFailureRate)
 	result.StartGitilesCommit = &buildbucketpb.GitilesCommit{
 		Host:     primary.Ref.GetGitiles().GetHost(),
 		Project:  primary.Ref.GetGitiles().GetProject(),
