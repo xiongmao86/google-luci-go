@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ea5791_4b71250d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-11T21:56:01Z",
+      "side": 1,
+      "message": "lgtm with nit",
+      "revId": "be6d74660e1f8a86b1f588897ffe7af0b8d067e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989a9b06_ce28f898",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-11T21:56:01Z",
+      "side": 1,
+      "message": "not needed anymore",
+      "range": {
+        "startLine": 447,
+        "startChar": 1,
+        "endLine": 447,
+        "endChar": 7
+      },
+      "revId": "be6d74660e1f8a86b1f588897ffe7af0b8d067e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
