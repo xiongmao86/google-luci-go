@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cdde4ed_f55d64c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-03-11T23:11:26Z",
+      "side": 1,
+      "message": "FWIW I think this is ok. If we trust a service account to write test results to a partner-visible bucket without leaking, then I don\u0027t think it\u0027s any extra risk to allow that same service account to change the realm of an existing invocation.",
+      "parentUuid": "7e60b86e_b7417ea0",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "11dc3f0858b4272af411f0ebefe2d32238c92d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "218ea966_afcb72ea",

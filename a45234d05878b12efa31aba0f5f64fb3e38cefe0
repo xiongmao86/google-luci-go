@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ad396c1a_8696dbc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-03-11T23:11:26Z",
+      "side": 1,
+      "message": "LGTM modulo one possible bug.",
+      "revId": "a45234d05878b12efa31aba0f5f64fb3e38cefe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "59cffbce_ec6aa092",
         "filename": "resultdb/internal/services/recorder/create_invocation.go",
         "patchSetId": 6
@@ -37,6 +54,23 @@
         "endLine": 236,
         "endChar": 0
       },
+      "revId": "a45234d05878b12efa31aba0f5f64fb3e38cefe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f554a0_16d0c6b4",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-03-11T23:11:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be checked on the old realm (which in the inclusion scenario would be the parent), not the new realm?",
       "revId": "a45234d05878b12efa31aba0f5f64fb3e38cefe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
