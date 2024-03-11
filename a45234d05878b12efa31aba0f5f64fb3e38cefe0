@@ -73,6 +73,24 @@
       "message": "Shouldn\u0027t this be checked on the old realm (which in the inclusion scenario would be the parent), not the new realm?",
       "revId": "a45234d05878b12efa31aba0f5f64fb3e38cefe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8c8054_78515b9c",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-11T23:53:39Z",
+      "side": 1,
+      "message": "As discussed offline, consistent with\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/recorder/update_included_invocations.go?q\u003dpermIncludeInvocation\u0026type\u003dcs",
+      "parentUuid": "d2f554a0_16d0c6b4",
+      "revId": "a45234d05878b12efa31aba0f5f64fb3e38cefe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
