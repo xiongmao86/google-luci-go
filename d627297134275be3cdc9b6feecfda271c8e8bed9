@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b47b8d_c50b49ce",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e8f0c22_3a258487",
+      "range": {
+        "startLine": 258,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 2
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef9698e9_ed708500",
@@ -77,6 +101,30 @@
       "writtenOn": "2024-03-06T01:37:44Z",
       "side": 1,
       "message": "This looses precision by truncating it to be integer number of seconds.\n\nPython code uses \n\n```\nout.duration.FromTimedelta(datetime.timedelta(seconds\u003dself.duration))\n```\n\nHere `self.duration` is a float and e.g. `datetime.timedelta(seconds\u003d0.1)` is a perfectly normal thing to do to represent 100ms.\n\nIn Go this should be something like:\n\n```\ndurationpb.New(time.Duration(float64(time.Second) * x))\n```\n\n(1 time.Duration is 1 nanosecond, so this really just calculates `1000000000.0 * x` to get the number of nanoseconds in `x` float seconds).",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 291,
+        "endChar": 2
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "496b3dee_dd5af76c",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9698e9_ed708500",
       "range": {
         "startLine": 289,
         "startChar": 1,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34eeffaf_4571b1b1",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b448073_7fea4ecf",
+      "range": {
+        "startLine": 295,
+        "startChar": 1,
+        "endLine": 295,
+        "endChar": 15
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c6ea09b_99e36826",
@@ -123,6 +195,30 @@
       "writtenOn": "2024-02-29T20:59:29Z",
       "side": 1,
       "message": "How about:\n\n```\nsetupOverhead :\u003d 0.\nmaybeAddToOverhead :\u003d func(x, overhead float64) *durationpb.Duration {\n\t\tif x \u003c\u003d 0 {\n\t\t\treturn nil\n\t\t}\n\t\toverhead +\u003d x\n\t\treturn d(x)\n\t}\n// later in code\nteardownOverhead :\u003d 0\n...\n```",
+      "range": {
+        "startLine": 295,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 2
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f051f6b2_b5cd6a57",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6ea09b_99e36826",
       "range": {
         "startLine": 295,
         "startChar": 1,
@@ -156,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43fbbe2_e4a8d888",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a54b26c_5dfbea01",
+      "range": {
+        "startLine": 447,
+        "startChar": 1,
+        "endLine": 447,
+        "endChar": 15
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0681dca3_888cdef4",
@@ -169,6 +289,30 @@
       "writtenOn": "2024-03-06T01:37:44Z",
       "side": 1,
       "message": "I\u0027m sorry I know you are sick of hearing this, but please use lowercase for error message in go",
+      "range": {
+        "startLine": 475,
+        "startChar": 38,
+        "endLine": 475,
+        "endChar": 39
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859126c5_e5c1bcf7",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "not sick of hearing this, I actually greatly appreciate it! I need to just get it to stick in my head lol",
+      "parentUuid": "0681dca3_888cdef4",
       "range": {
         "startLine": 475,
         "startChar": 38,
@@ -202,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb4683d_b9be1cbc",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a540f6b5_7af618b1",
+      "range": {
+        "startLine": 480,
+        "startChar": 20,
+        "endLine": 480,
+        "endChar": 21
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcdc764d_3b5e4eba",
@@ -215,6 +383,30 @@
       "writtenOn": "2024-03-06T01:37:44Z",
       "side": 1,
       "message": "f",
+      "range": {
+        "startLine": 506,
+        "startChar": 35,
+        "endLine": 506,
+        "endChar": 36
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192bd7e1_362f38c3",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcdc764d_3b5e4eba",
       "range": {
         "startLine": 506,
         "startChar": 35,
@@ -248,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d166dcbd_ee7c5c84",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd86d72a_daf14f1f",
+      "range": {
+        "startLine": 515,
+        "startChar": 31,
+        "endLine": 515,
+        "endChar": 32
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a4d61e6_cb0588c5",
@@ -271,6 +487,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa69c7b_e2a421ef",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "lol done.",
+      "parentUuid": "7a4d61e6_cb0588c5",
+      "range": {
+        "startLine": 528,
+        "startChar": 32,
+        "endLine": 528,
+        "endChar": 33
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3145758c_e692a639",
@@ -284,6 +524,30 @@
       "writtenOn": "2024-03-06T01:37:44Z",
       "side": 1,
       "message": "nit: this is too defensive, let it crash naturally in `p.Key` below. Otherwise half of all Go code will be checking for nils (and the other half checking for \"err !\u003d nil\" 🙈). Though I guess it makes some sense here, consider below we deal with nil receivers too. So whatever...",
+      "range": {
+        "startLine": 575,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 0
+      },
+      "revId": "d627297134275be3cdc9b6feecfda271c8e8bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d510337_7a57cde5",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T18:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3145758c_e692a639",
       "range": {
         "startLine": 575,
         "startChar": 0,
