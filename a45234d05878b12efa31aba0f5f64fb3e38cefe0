@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ac165292_5bc4e8d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-11T22:46:41Z",
+      "side": 1,
+      "message": "Friendly ping 😊",
+      "revId": "a45234d05878b12efa31aba0f5f64fb3e38cefe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "59cffbce_ec6aa092",
         "filename": "resultdb/internal/services/recorder/create_invocation.go",
         "patchSetId": 6
