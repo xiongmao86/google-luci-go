@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "651ae4e8_f55b3049",
+        "filename": "milo/ui/src/test_verdict/legacy/test_results_tab/test_variants_table/test_variant_entry.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-11T22:43:44Z",
+      "side": 1,
+      "message": "there\u0027s nothing preventing the parent passing in a `build-\u003cbuilder-hash\u003e-\u003cbuild-num\u003e`. I think we should\n1. do a full regex check here, or\n2. rename `provide/consumeResultDBInvId` to `provide/consumeBuildIdInvId`, so is clear what parent should provide, or\n3. better, just pass in the build ID instead of the inv ID from parent.",
+      "range": {
+        "startLine": 93,
+        "startChar": 40,
+        "endLine": 93,
+        "endChar": 72
+      },
+      "revId": "90d0b6cb123cbf123714992e57af9e0990bce215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ab559f5_f3c70e25",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_identifier/cl_info/cl_info.tsx",
         "patchSetId": 3
