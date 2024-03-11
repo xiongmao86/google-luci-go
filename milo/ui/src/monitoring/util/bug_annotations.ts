@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { AlertJson, BugId, TreeJson } from '@/monitoring/util/server_json';
+import { AlertJson, TreeJson } from '@/monitoring/util/server_json';
 
 const monorailProjectId = (tree: TreeJson): string => {
   return tree.default_monorail_project_name || 'chromium';

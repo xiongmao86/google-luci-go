@@ -21,7 +21,7 @@ import { ReasonSection } from './reason_section';
 it('displays message when no test results', async () => {
   render(
     <ReasonSection
-      failureBBID="1234"
+      failureBuildUrl="1234"
       tree={configuredTrees[0]}
       reason={{
         num_failing_tests: 0,
@@ -38,7 +38,7 @@ it('displays message when no test results', async () => {
 it('displays test info', async () => {
   render(
     <ReasonSection
-      failureBBID="1234"
+      failureBuildUrl="1234"
       tree={configuredTrees[0]}
       reason={{
         num_failing_tests: 0,
