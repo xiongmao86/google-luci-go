@@ -30,7 +30,7 @@ import {
 } from '@/monitoring/util/server_json';
 
 interface ReasonSectionProps {
-  failureBBID: string;
+  failureBuildUrl: string;
   tree: TreeJson;
   reason: AlertReasonJson | null | undefined;
   bug?: Bug;
@@ -60,7 +60,7 @@ export const ReasonSection = (props: ReasonSectionProps) => {
               test={t}
               tree={props.tree}
               bug={props.bug}
-              failureBBID={props.failureBBID}
+              failureBuildUrl={props.failureBuildUrl}
             />
           ))}
           {props.reason.tests.length < props.reason.num_failing_tests && (
@@ -139,14 +139,14 @@ interface TestFailureRowProps {
   test: AlertReasonTestJson;
   tree: TreeJson;
   bug?: Bug;
-  failureBBID: string;
+  failureBuildUrl: string;
 }
 
 const TestFailureRow = ({
   test,
   tree,
   bug,
-  failureBBID,
+  failureBuildUrl,
 }: TestFailureRowProps) => {
   const currentRate =
     test.cur_counts.total_results === 0
@@ -172,7 +172,15 @@ const TestFailureRow = ({
 
   return (
     <TableRow hover>
-      <TableCell>{test.test_name}</TableCell>
+      <TableCell>
+        <a
+          href={`${failureBuildUrl}/test-results?q=ID%3A${test.test_id}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {test.test_name}
+        </a>
+      </TableCell>
       <TableCell sx={{ backgroundColor: cellColor(currentRate) }}>
         {currentRate === undefined
           ? 'No longer running'
@@ -181,7 +189,14 @@ const TestFailureRow = ({
             }/${test.cur_counts.total_results})`}
       </TableCell>
       <TableCell>
-        {test.regression_start_position} - {test.regression_end_position}
+        <a
+          href={`https://crrev.com/${test.regression_start_position}..${test.regression_end_position}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {test.regression_end_position - test.regression_start_position}{' '}
+          commits
+        </a>
       </TableCell>
       <TableCell sx={{ backgroundColor: cellColor(previousRate) }}>
         {previousRate === undefined
@@ -217,7 +232,7 @@ const TestFailureRow = ({
           <DisableTestButton
             bug={bug}
             testID={test.test_id}
-            failureBBID={failureBBID}
+            failureBBID={failureBuildUrl}
           />
         ) : null}
       </TableCell>
