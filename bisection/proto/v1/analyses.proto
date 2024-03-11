@@ -259,10 +259,6 @@ message TestAnalysis {
   buildbucket.v2.GitilesCommit start_commit = 10;
   // The end commit of the regression range (inclusive).
   buildbucket.v2.GitilesCommit end_commit = 11;
-  // The start failure rate of the failures.
-  float start_failure_rate = 12;
-  // The end failure rate of the failures.
-  float end_failure_rate = 13;
   // Sample build bucket ID where the primary test failure failed.
   int64 sample_bbid = 14;
   // Nthsection result.
@@ -285,6 +281,10 @@ message TestFailure {
   bool is_primary = 6;
   // Start hour of the test failure.
   google.protobuf.Timestamp start_hour = 7;
+  // The start failure rate of the failure.
+  float start_failure_rate = 8;
+  // The end failure rate of the failure.
+  float end_failure_rate = 9;
 }
 
 message TestNthSectionAnalysisResult {
