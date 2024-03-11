@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371a8c0b_e37d29d7",
+        "filename": "milo/ui/src/build/legacy/build_page/build_lit_env_provider.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-11T22:39:41Z",
+      "side": 1,
+      "message": "relying on this to be `build/\u003cbuild-id\u003e` is a bit fragile IMO.\nIf the verdict page only works for build invocations, why not make it take a build-id instead? We can then construct the invocation ID from there.",
+      "range": {
+        "startLine": 144,
+        "startChar": 56,
+        "endLine": 144,
+        "endChar": 66
+      },
+      "revId": "90d0b6cb123cbf123714992e57af9e0990bce215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3263e634_a9294ac7",
+        "filename": "milo/ui/src/build/legacy/build_page/build_lit_env_provider.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-11T22:39:41Z",
+      "side": 1,
+      "message": "nit: a bit safer to do `invName.slice(\"invocations/\".length)` so it works even if inv ID somehow has a `/`.",
+      "range": {
+        "startLine": 145,
+        "startChar": 21,
+        "endLine": 145,
+        "endChar": 42
+      },
+      "revId": "90d0b6cb123cbf123714992e57af9e0990bce215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab559f5_f3c70e25",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_identifier/cl_info/cl_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-11T22:39:41Z",
+      "side": 1,
+      "message": "nit:\n```suggestion\n        {sources?.changelists.length \u0026\u0026 (\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "90d0b6cb123cbf123714992e57af9e0990bce215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
