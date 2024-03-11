@@ -72,13 +72,13 @@ func TestConvertTestFailureAnalysisToPb(t *testing.T) {
 			Variant: map[string]string{
 				"key2": "val2",
 			},
-			VariantHash:      "vhash2",
-			RefHash:          "refhash",
-			StartPosition:    100,
-			EndPosition:      199,
-			StartFailureRate: 0,
-			EndFailureRate:   1.0,
-			IsDiverged:       true,
+			VariantHash:               "vhash2",
+			RefHash:                   "refhash",
+			StartPosition:             100,
+			EndPosition:               199,
+			StartUnexpectedResultRate: 0,
+			EndUnexpectedResultRate:   1.0,
+			IsDiverged:                true,
 		})
 		primaryTf := testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
 			ID:        int64(100),
@@ -99,12 +99,12 @@ func TestConvertTestFailureAnalysisToPb(t *testing.T) {
 			Variant: map[string]string{
 				"key1": "val1",
 			},
-			VariantHash:      "vhash1",
-			RefHash:          "refhash",
-			StartPosition:    100,
-			EndPosition:      199,
-			StartFailureRate: 0,
-			EndFailureRate:   1.0,
+			VariantHash:               "vhash1",
+			RefHash:                   "refhash",
+			StartPosition:             100,
+			EndPosition:               199,
+			StartUnexpectedResultRate: 0,
+			EndUnexpectedResultRate:   1.0,
 		})
 		nsa := testutil.CreateTestNthSectionAnalysis(ctx, &testutil.TestNthSectionAnalysisCreationOption{
 			ID:                200,
@@ -412,9 +412,7 @@ func TestConvertTestFailureAnalysisToPb(t *testing.T) {
 					Id:       "end_commit_hash",
 					Position: 199,
 				},
-				SampleBbid:       8000,
-				StartFailureRate: 0,
-				EndFailureRate:   1.0,
+				SampleBbid: 8000,
 				TestFailures: []*pb.TestFailure{
 					{
 						TestId:      "testID1",
@@ -425,8 +423,10 @@ func TestConvertTestFailureAnalysisToPb(t *testing.T) {
 								"key1": "val1",
 							},
 						},
-						IsPrimary: true,
-						StartHour: timestamppb.New(time.Unix(int64(100), 0).UTC()),
+						IsPrimary:                 true,
+						StartHour:                 timestamppb.New(time.Unix(int64(100), 0).UTC()),
+						StartUnexpectedResultRate: 0,
+						EndUnexpectedResultRate:   1,
 					},
 					{
 						TestId:      "testID2",
@@ -437,8 +437,10 @@ func TestConvertTestFailureAnalysisToPb(t *testing.T) {
 								"key2": "val2",
 							},
 						},
-						IsDiverged: true,
-						StartHour:  timestamppb.New(time.Unix(int64(100), 0).UTC()),
+						IsDiverged:                true,
+						StartHour:                 timestamppb.New(time.Unix(int64(100), 0).UTC()),
+						StartUnexpectedResultRate: 0,
+						EndUnexpectedResultRate:   1,
 					},
 				},
 				NthSectionResult: &pb.TestNthSectionAnalysisResult{
