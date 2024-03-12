@@ -70,6 +70,30 @@
       },
       "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf425b9_26c27c4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2024-03-12T23:12:30Z",
+      "side": 1,
+      "message": "I think it\u0027s possible someone would find such a use case, thought I spend a minute thinking and I didn\u0027t immediately come up with one.\n\nHow difficult would it be to add after the fact? Are we going through a \"one way door\" here?",
+      "parentUuid": "758727c8_e1113147",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
