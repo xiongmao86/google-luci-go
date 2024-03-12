@@ -22,6 +22,10 @@ export const [provideInvId, consumeInvId] = createContextLink<
   string | undefined
 >();
 
+export const [provideResultDBInvId, consumeResultDBInvId] = createContextLink<
+  string | undefined
+>();
+
 /**
  * Test tab URL is used when generating links to a test.
  */

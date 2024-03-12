@@ -38,6 +38,7 @@ import { attachTags, hasTags } from '@/generic_libs/tools/tag';
 import {
   provideInvId,
   provideProject,
+  provideResultDBInvId,
   provideTestTabUrl,
 } from '@/test_verdict/legacy/test_results_tab/test_variants_table/context';
 
@@ -134,6 +135,14 @@ export class BuildLitEnvProviderElement extends MobxExtLitElement {
   @computed
   get invId() {
     return this.store.buildPage.invocationId || undefined;
+  }
+
+  @provideResultDBInvId({ global: true })
+  @computed
+  get resultDBInvId() {
+    const invName =
+      this.store.buildPage.build?.data.infra?.resultdb?.invocation;
+    return invName ? invName.slice('invocations/'.length) : undefined;
   }
 
   @provideTestTabUrl({ global: true })
