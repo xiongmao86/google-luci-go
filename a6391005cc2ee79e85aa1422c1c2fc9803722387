@@ -34,6 +34,167 @@
       "parentUuid": "f1aa4fe6_99de03c3",
       "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac5f0ed_48641322",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/details_tab.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T04:39:56Z",
+      "side": 1,
+      "message": "`useMemo` is a performance optimization. There\u0027s no guarantee that React will keep this object during re renders even when there\u0027s no dependency change.\nYou probably want `useState` instead.",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 44,
+        "endChar": 38
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31dddbf_a9bf57c2",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T04:39:56Z",
+      "side": 1,
+      "message": "add copyright header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fa52b5_9ad24438",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T04:39:56Z",
+      "side": 1,
+      "message": "nit: this can never be undefined.\nthe code-generated binding will populate this with a default value (empty array)",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2151c2_2d94c423",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T04:39:56Z",
+      "side": 1,
+      "message": "Q: would it be better to show No when it\u0027s not dirty?",
+      "range": {
+        "startLine": 38,
+        "startChar": 22,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b567230_e7278e07",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T04:39:56Z",
+      "side": 1,
+      "message": "Q: does the sourceSpec come from the parent or child?",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 77
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734d4e63_de1fa165",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/string_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T04:39:56Z",
+      "side": 1,
+      "message": "add copyright header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908a0d7f_11a936c3",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/timestamp_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T04:39:56Z",
+      "side": 1,
+      "message": "add copyright header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
