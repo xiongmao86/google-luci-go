@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f97223c_86ee33e6",
+        "filename": "swarming/server/model/taskresult_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-12T22:25:33Z",
+      "side": 1,
+      "message": "that was a bug in the original ToProto implementation, it didn\u0027t populate that field",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 74
+      },
+      "revId": "396620bd0b7bc584f91f879898b186f5d8e9457c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
