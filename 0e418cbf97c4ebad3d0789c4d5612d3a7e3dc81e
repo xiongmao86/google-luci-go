@@ -22,6 +22,30 @@
       },
       "revId": "0e418cbf97c4ebad3d0789c4d5612d3a7e3dc81e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38234cb_f66e18cc",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-12T23:51:39Z",
+      "side": 1,
+      "message": "The build id is a int64 in a flaot64 field, it is rounded and ends up being wrong.  This is a known issue with SOM data, the workaround is to use the url as is done here.\n\nIt is not worth fixing SOM at the moment, so I\u0027m just adopting the workaround here.",
+      "parentUuid": "bb868759_30d76030",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 22
+      },
+      "revId": "0e418cbf97c4ebad3d0789c4d5612d3a7e3dc81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
