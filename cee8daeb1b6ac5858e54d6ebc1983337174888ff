@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde3625b_8c4d478c",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T23:04:32Z",
+      "side": 1,
+      "message": "no. create-at is unindexed.",
+      "parentUuid": "a1d269c9_7bb4f925",
+      "range": {
+        "startLine": 251,
+        "startChar": 24,
+        "endLine": 251,
+        "endChar": 40
+      },
+      "revId": "cee8daeb1b6ac5858e54d6ebc1983337174888ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8538f755_0d9b7f40",
@@ -142,6 +166,30 @@
       "writtenOn": "2024-03-12T22:56:19Z",
       "side": 1,
       "message": "note that this will happen implicitly when you do datastore.Put anyway",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 49
+      },
+      "revId": "cee8daeb1b6ac5858e54d6ebc1983337174888ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08bd30f_8e0d0327",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T23:04:32Z",
+      "side": 1,
+      "message": "Done. Didn\u0027t know that.",
+      "parentUuid": "8538f755_0d9b7f40",
       "range": {
         "startLine": 257,
         "startChar": 0,
@@ -169,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a094fda4_feaf09f1",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T23:04:32Z",
+      "side": 1,
+      "message": "Ack. But let\u0027s keep it as is. Retrying the whole batch is simpler. The worst thing can happen is just that we update the same entities twice. And we get slightly inflated error count. Both of which should be fine.",
+      "parentUuid": "3a2801ee_34d418f7",
+      "revId": "cee8daeb1b6ac5858e54d6ebc1983337174888ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814d5ecd_9e26f4ea",
@@ -182,6 +248,30 @@
       "writtenOn": "2024-03-12T22:56:19Z",
       "side": 1,
       "message": "technically not a transaction any more 😊 - \"failed to Put entities\"\n```suggestion\n\t\t\treturn errors.Annotate(err, \"failed to Put entities\").Err()\n```",
+      "range": {
+        "startLine": 273,
+        "startChar": 46,
+        "endLine": 273,
+        "endChar": 57
+      },
+      "revId": "cee8daeb1b6ac5858e54d6ebc1983337174888ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74902d31_9ee1d6cd",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T23:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "814d5ecd_9e26f4ea",
       "range": {
         "startLine": 273,
         "startChar": 46,
