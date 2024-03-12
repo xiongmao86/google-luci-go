@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb868759_30d76030",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T22:38:37Z",
+      "side": 1,
+      "message": "is there any reason we need to pass the failure build URL down?\ncan we just pass the build ID down and construct the build URL from the build ID?\nI think that will be lot more robust than using a regex to exact the build ID.",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 22
+      },
+      "revId": "0e418cbf97c4ebad3d0789c4d5612d3a7e3dc81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
