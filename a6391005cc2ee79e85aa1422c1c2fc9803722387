@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de2b639_236a3c18",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/details_tab.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-12T05:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ac5f0ed_48641322",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 44,
+        "endChar": 38
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f31dddbf_a9bf57c2",
@@ -82,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4484725_4d9d019a",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-12T05:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f31dddbf_a9bf57c2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9fa52b5_9ad24438",
@@ -95,6 +143,30 @@
       "writtenOn": "2024-03-12T04:39:56Z",
       "side": 1,
       "message": "nit: this can never be undefined.\nthe code-generated binding will populate this with a default value (empty array)",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afbc4d4_c3f80502",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-12T05:06:33Z",
+      "side": 1,
+      "message": "Good spot! Done.",
+      "parentUuid": "d9fa52b5_9ad24438",
       "range": {
         "startLine": 22,
         "startChar": 45,
@@ -247,6 +319,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d285629_f62caca2",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-12T05:06:33Z",
+      "side": 1,
+      "message": "Yes, it is context-sensitive ... it only picks up sources when it is queried as an included invocation within another invocation.\n\nIn the updated patchset the word \"parent\" is included in brackets.",
+      "parentUuid": "9b0ff624_92af3825",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 77
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "734d4e63_de1fa165",
@@ -270,6 +366,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9762ed_08c30c4f",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/string_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-12T05:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "734d4e63_de1fa165",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "908a0d7f_11a936c3",
@@ -283,6 +403,30 @@
       "writtenOn": "2024-03-12T04:39:56Z",
       "side": 1,
       "message": "add copyright header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b688d6_506000e3",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/timestamp_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-12T05:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908a0d7f_11a936c3",
       "range": {
         "startLine": 1,
         "startChar": 0,
