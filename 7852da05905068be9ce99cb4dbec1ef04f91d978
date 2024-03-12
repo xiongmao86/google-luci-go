@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d9038c_9bcb195d",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-12T05:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac562c34_8b65d23f",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 5
+      },
+      "revId": "7852da05905068be9ce99cb4dbec1ef04f91d978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41cf830_79205a5c",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-12T04:27:37Z",
       "side": 1,
       "message": "what happens when this is called with `\"0\"`?",
+      "range": {
+        "startLine": 216,
+        "startChar": 32,
+        "endLine": 216,
+        "endChar": 38
+      },
+      "revId": "7852da05905068be9ce99cb4dbec1ef04f91d978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "631aab4c_979b6c97",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-12T05:54:08Z",
+      "side": 1,
+      "message": "It is silenced until build number 0 - i.e. it is unsilenced.",
+      "parentUuid": "b41cf830_79205a5c",
       "range": {
         "startLine": 216,
         "startChar": 32,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb704d8d_f9704363",
+        "filename": "milo/ui/src/monitoring/components/alerts/alerts.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-12T05:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8269cac6_96a18838",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "7852da05905068be9ce99cb4dbec1ef04f91d978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fb245a2_a7d86417",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-03-12T04:27:37Z",
       "side": 1,
       "message": "do we need to add some throttling logic?\nWill the component re-render fast enough when the user is typing the query?",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 53
+      },
+      "revId": "7852da05905068be9ce99cb4dbec1ef04f91d978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83b32a0_756ed2b4",
+        "filename": "milo/ui/src/monitoring/components/alerts/alerts.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-12T05:54:08Z",
+      "side": 1,
+      "message": "I haven\u0027t had any problems with it so far, there is not much to filter/display.  We can revisit if it becomes a problem later.",
+      "parentUuid": "3fb245a2_a7d86417",
       "range": {
         "startLine": 80,
         "startChar": 10,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad72b3c_ebc15fe6",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-12T05:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ddad41_25336e73",
+      "range": {
+        "startLine": 176,
+        "startChar": 9,
+        "endLine": 176,
+        "endChar": 10
+      },
+      "revId": "7852da05905068be9ce99cb4dbec1ef04f91d978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e66dec6_2ab9ec7f",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-03-12T04:27:37Z",
       "side": 1,
       "message": "don\u0027t we need a build ID instead of a URL here?",
+      "range": {
+        "startLine": 235,
+        "startChar": 12,
+        "endLine": 235,
+        "endChar": 23
+      },
+      "revId": "7852da05905068be9ce99cb4dbec1ef04f91d978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c882de5a_f4568844",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-12T05:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e66dec6_2ab9ec7f",
       "range": {
         "startLine": 235,
         "startChar": 12,
