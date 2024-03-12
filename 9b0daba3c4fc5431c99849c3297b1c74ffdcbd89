@@ -46,6 +46,30 @@
       },
       "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758727c8_e1113147",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-12T23:00:28Z",
+      "side": 1,
+      "message": "actually might be easier just to @ @engeg@google.com here. George, do you foresee someday, one might be interested to know in **BigQuery** which CL is the one that triggers an instantly triggered run . Right now, the [BQ data](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/bigquery/v1/attempt.proto;l\u003d30;drc\u003d69ae9a34d43f630ac363033fbe4d7890d99a9b30) doesn\u0027t tell that information.",
+      "parentUuid": "e330ea8c_59e2ffaa",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
