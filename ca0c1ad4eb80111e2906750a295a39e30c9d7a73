@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c9dcc2_d7bbc480",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_identifier/cl_info/cl_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-12T03:21:27Z",
+      "side": 1,
+      "message": "This fixes the issue with host not found",
+      "revId": "ca0c1ad4eb80111e2906750a295a39e30c9d7a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bff408_ac98607d",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-12T03:21:27Z",
+      "side": 1,
+      "message": "this ensures that the event handler is registered in the same cycle as the paint",
+      "revId": "ca0c1ad4eb80111e2906750a295a39e30c9d7a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
