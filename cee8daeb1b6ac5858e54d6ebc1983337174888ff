@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7957e5d9_6defc25c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T22:31:56Z",
+      "side": 1,
+      "message": "I think the main thing to review is the flushBatch method in logdog/dataflow/logstream/backfill_expire_at.go\n\nAs long as that\u0027s correct, we at least won\u0027t break anything by running this pipeline in prod.",
+      "parentUuid": "2a1462a3_0d65b73c",
+      "revId": "cee8daeb1b6ac5858e54d6ebc1983337174888ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6b9f13a_c30303fa",
         "filename": "logdog/dataflow/cmd/backfill_expire_at.go",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-12T06:34:57Z",
       "side": 1,
       "message": "Do you need LogStreamState as well?",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 26
+      },
+      "revId": "cee8daeb1b6ac5858e54d6ebc1983337174888ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123dbc73_a01669ca",
+        "filename": "logdog/dataflow/cmd/backfill_expire_at.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T22:31:56Z",
+      "side": 1,
+      "message": "This is only to act as the kind used when splitting the query.\nLogStreamState also use LogStream to split entities.\n\nThe equivalent query will look like this\n```\nSELECT * FROM `LogStreamState`\nWHERE\n  __key__ \u003e\u003d Key(LogStream, \u003chex_prefix_lower_bound\u003e, LogStreamState, 1) AND\n  __key__ \u003c Key(LogStream, \u003chex_prefix_upper_bound\u003e, LogStreamState, 1)\n```",
+      "parentUuid": "d6b9f13a_c30303fa",
       "range": {
         "startLine": 100,
         "startChar": 17,
