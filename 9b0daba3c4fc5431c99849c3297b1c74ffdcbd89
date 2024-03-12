@@ -94,6 +94,30 @@
       },
       "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84f42a6_37152294",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-12T23:39:35Z",
+      "side": 1,
+      "message": "It\u0027s fairly easy to add and even backfill. Since today, the BQ schema was carried over from legacy CQ time, I wanna be a bit cautious to introduce new data as that could potentially means more work in future migration so I wanna make sure we have a known use case for new data introduced to legacy BQ schema.",
+      "parentUuid": "eaf425b9_26c27c4d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
