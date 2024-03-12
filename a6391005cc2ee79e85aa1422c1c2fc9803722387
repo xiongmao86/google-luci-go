@@ -16,6 +16,24 @@
       "message": "Demo: https://15263-4d05af6-meiring-invocationdetails-dot-luci-milo-dev.appspot.com/ui/",
       "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518510ac_7f2df608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-12T00:23:21Z",
+      "side": 1,
+      "message": "Example for posterity: https://screenshot.googleplex.com/3JPHQZPpX49YHhu",
+      "parentUuid": "f1aa4fe6_99de03c3",
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
