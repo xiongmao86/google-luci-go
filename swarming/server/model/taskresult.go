@@ -772,6 +772,11 @@ func TaskResultSummaryQuery() *datastore.Query {
 	return datastore.NewQuery("TaskResultSummary")
 }
 
+// TaskRunResultQuery prepares a query that fetches TaskRunResult entities.
+func TaskRunResultQuery() *datastore.Query {
+	return datastore.NewQuery("TaskRunResult")
+}
+
 // FilterTasksByTags limits a TaskResultSummary query to return tasks matching
 // given tags filter.
 //
@@ -808,6 +813,24 @@ func FilterTasksByCreationTime(ctx context.Context, q *datastore.Query, start, e
 		q = q.Gt("__key__", TaskResultSummaryKey(ctx, endReqKey))
 	}
 	return q, nil
+}
+
+// FilterTasksByTimestampField orders the query by a timestamp stored in the
+// given field, filtering based on it as well.
+//
+// Tasks will be returned in the descending order (i.e. the most recent first).
+//
+// The filter range is [start, end). Zero time means no limit on the
+// corresponding side of the range.
+func FilterTasksByTimestampField(q *datastore.Query, field string, start, end time.Time) *datastore.Query {
+	q = q.Order("-" + field)
+	if !start.IsZero() {
+		q = q.Gte(field, start)
+	}
+	if !end.IsZero() {
+		q = q.Lt(field, end)
+	}
+	return q
 }
 
 // FilterTasksByState limits a TaskResultSummary query to return tasks in
