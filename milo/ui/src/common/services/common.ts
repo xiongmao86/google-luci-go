@@ -22,7 +22,7 @@ export interface GitilesCommit {
   readonly project: string;
   readonly id?: string;
   readonly ref?: string;
-  readonly position?: number;
+  readonly position?: number | string;
 }
 
 export interface GerritChange {
