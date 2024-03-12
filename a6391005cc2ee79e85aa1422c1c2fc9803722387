@@ -152,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ef9120_03073e10",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T05:02:40Z",
+      "side": 1,
+      "message": "Let\u0027s keep it minimal for now.",
+      "parentUuid": "223c30c2_a9366c7d",
+      "range": {
+        "startLine": 38,
+        "startChar": 22,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b567230_e7278e07",
@@ -189,6 +213,30 @@
       "side": 1,
       "message": "The sources then come from the parent.",
       "parentUuid": "2b567230_e7278e07",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 77
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b0ff624_92af3825",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-12T05:02:40Z",
+      "side": 1,
+      "message": "Maybe it\u0027s just me but I find that hard to understand. \"Parent\" might be clearer?\nAnd how does this work exactly? There could be many \"including invocations\" right?",
+      "parentUuid": "677c86a4_64baa369",
       "range": {
         "startLine": 47,
         "startChar": 10,
