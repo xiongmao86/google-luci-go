@@ -343,6 +343,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f088df3f_6e10300d",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-12T05:08:19Z",
+      "side": 1,
+      "message": "go/resultdb-commit-position-design explains more if you are curious.\nThe section `QueryTestVariants / BQ Export` explains the source inheritance resolution.",
+      "parentUuid": "8d285629_f62caca2",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 77
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "734d4e63_de1fa165",
