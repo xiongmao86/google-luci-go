@@ -130,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "223c30c2_a9366c7d",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-12T04:43:25Z",
+      "side": 1,
+      "message": "I\u0027m open to your thoughts, but when I wrote this, I thought it better to keep the presentation more minimal",
+      "parentUuid": "3a2151c2_2d94c423",
+      "range": {
+        "startLine": 38,
+        "startChar": 22,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b567230_e7278e07",
         "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
         "patchSetId": 1
@@ -141,6 +165,30 @@
       "writtenOn": "2024-03-12T04:39:56Z",
       "side": 1,
       "message": "Q: does the sourceSpec come from the parent or child?",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 77
+      },
+      "revId": "a6391005cc2ee79e85aa1422c1c2fc9803722387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677c86a4_64baa369",
+        "filename": "milo/ui/src/test_verdict/pages/invocation_page/details_tab/source_spec_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-12T04:43:25Z",
+      "side": 1,
+      "message": "The sources then come from the parent.",
+      "parentUuid": "2b567230_e7278e07",
       "range": {
         "startLine": 47,
         "startChar": 10,
