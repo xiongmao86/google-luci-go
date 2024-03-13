@@ -142,6 +142,53 @@
       },
       "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f39fdc_7368319b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-13T00:17:09Z",
+      "side": 1,
+      "message": "acked; closing, then. thanks for input, George.",
+      "parentUuid": "ebf9f0ec_3fa47cad",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ac180b_8d2f42d3",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-13T00:17:09Z",
+      "side": 1,
+      "message": "nit; I\u0027d remove this. This conditional statement will be false in all cases, except for the iteration for the root CL, and setting the trigger time of the gerrit change for root CL with the root CL trigger time is not a big deal.\n\ni.e.,\n```\nif r.HasRootCL() {\n    a.GerritChanges[i].TriggerTime \u003d rootCL.Trigger.GetTime()\n}\n```",
+      "range": {
+        "startLine": 163,
+        "startChar": 18,
+        "endLine": 163,
+        "endChar": 41
+      },
+      "revId": "9b0daba3c4fc5431c99849c3297b1c74ffdcbd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
