@@ -21,18 +21,13 @@ import (
 )
 
 // Equal checks whether two objects are equal.
-func Equal[T any](expected T) results.Comparison[any] {
+func Equal[T comparable](expected T) results.Comparison[T] {
 	cmpName := "should.Equal"
 	rtype := reflect.TypeOf(expected)
 
-	return func(actual any) (ret *results.Result) {
-		if reflect.TypeOf(actual) != rtype {
-			return results.NewResultBuilder().
-				SetName(cmpName, rtype).
-				Because("Type of actual does not match (is `%T`)", actual).
-				Result()
-		}
-		if reflect.DeepEqual(actual, expected) {
+	return func(actual T) (ret *results.Result) {
+		// TODO(gregorynisbet): tolerance for floats?
+		if actual == expected {
 			return nil
 		}
 

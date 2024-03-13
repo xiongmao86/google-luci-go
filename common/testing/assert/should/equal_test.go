@@ -20,27 +20,27 @@ import (
 	"go.chromium.org/luci/common/testing/typed"
 )
 
-// TestEqual checks whether two things are equal.
-func TestEqual(t *testing.T) {
+// TestEqualInt checks whether two ints are equal.
+func TestEqualInt(t *testing.T) {
 	t.Parallel()
 
 	cases := []struct {
 		name string
-		lhs  interface{}
-		rhs  interface{}
+		lhs  int
+		rhs  int
 		ok   bool
 	}{
 		{
-			name: "empty",
-			lhs:  nil,
-			rhs:  nil,
-			ok:   true,
+			name: "not equal",
+			lhs:  9,
+			rhs:  8,
+			ok:   false,
 		},
 		{
-			name: "nil vs non-nil",
-			lhs:  nil,
+			name: "equal",
+			lhs:  7,
 			rhs:  7,
-			ok:   false,
+			ok:   true,
 		},
 	}
 
