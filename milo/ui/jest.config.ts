@@ -43,6 +43,7 @@ const config: Config = {
     '^@/(.*)': '<rootDir>/src/$1',
     '^@root/(.*)': '<rootDir>/$1',
   },
+  moduleDirectories: ['<rootDir>/node_modules', 'node_modules'],
 };
 
 export default config;
