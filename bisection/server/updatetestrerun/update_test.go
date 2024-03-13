@@ -245,7 +245,7 @@ func TestUpdate(t *testing.T) {
 
 			err := Update(ctx, req)
 			So(err, ShouldNotBeNil)
-			So(status.Convert(err).Code(), ShouldEqual, codes.Internal)
+			So(status.Convert(err).Code(), ShouldEqual, codes.InvalidArgument)
 			So(err.Error(), ShouldContainSubstring, "no result for primary failure")
 			datastore.GetTestable(ctx).CatchupIndexes()
 			err = datastore.Get(ctx, rerun)
