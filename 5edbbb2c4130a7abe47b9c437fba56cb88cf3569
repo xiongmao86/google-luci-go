@@ -33,6 +33,24 @@
       "message": "@jtamasleloup@google.com, is this change supposed to be temporary and removed after Device Manager is rolled out?",
       "revId": "5edbbb2c4130a7abe47b9c437fba56cb88cf3569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab68f987_8e95d379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-03-13T21:53:16Z",
+      "side": 1,
+      "message": "Yes, with Device Manager there should be no need to map DUTs to VMs. I will be removing anything specific to CloudBots in GCE Provider after DM rolls out.",
+      "parentUuid": "5c8aa577_75e9a559",
+      "revId": "5edbbb2c4130a7abe47b9c437fba56cb88cf3569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
