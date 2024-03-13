@@ -16,6 +16,24 @@
       "message": "I think this this hide all internal error from our SLOs. We won\u0027t be able to detect internal errors caused by other type of failures.\n\nWhat about treat the \"primary test not found\" as an `InvalidArgumentError` and just return all errors as it is?",
       "revId": "1c770b6e2d4ba6c8dec7b7b729da9f89cfde634a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f51f8f7_c5352951",
+        "filename": "bisection/server/bot_updates.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-13T01:55:20Z",
+      "side": 1,
+      "message": "Done. I think this may need to be revisited, since if we are returning Internal error, we expect the prpc to retry (which in some cases, we may not desire to).\n\nSince \"primary test error\" is the only one we are aware of this prpc at the moment, I think we can deal with other errors later.",
+      "parentUuid": "8ffbc37c_aa5c30a1",
+      "revId": "1c770b6e2d4ba6c8dec7b7b729da9f89cfde634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
