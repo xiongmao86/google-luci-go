@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a38224_0e1ed716",
+        "filename": "swarming/server/rpcs/bots_list_bot_tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-13T19:08:31Z",
+      "side": 1,
+      "message": "Not in proto3 AFAIK. We can hook up some proto validator that consumes field options, but this seems like an overkill.",
+      "parentUuid": "f3baee91_f76c7971",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "ed468b6ad45bb2e55e83d987343f0a0ed97eae0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430776ad_815d9846",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-03-13T18:24:33Z",
       "side": 1,
       "message": "Maybe also add a comment in proto to list the supported states?",
+      "revId": "ed468b6ad45bb2e55e83d987343f0a0ed97eae0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "573cd45d_cfdea19b",
+        "filename": "swarming/server/rpcs/bots_list_bot_tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-13T19:08:31Z",
+      "side": 1,
+      "message": "I\u0027ll make a separate pass over API protos to clean them up later, once I revisit all RPCs and fully understand their details. Existing proto comments are almost all horrible and need complete rewrite.",
+      "parentUuid": "430776ad_815d9846",
       "revId": "ed468b6ad45bb2e55e83d987343f0a0ed97eae0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3518ce8_1ffab57e",
+        "filename": "swarming/server/rpcs/bots_list_bot_tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-13T19:08:31Z",
+      "side": 1,
+      "message": "I moved req.State and req.Sort validations into separate functions, but kept the rest here. Other RPCs do no have dedicated \"validate everything\" functions. This all is also pretty linear, I don\u0027t think it hampers readibility.",
+      "parentUuid": "1ccf472b_9399c4e5",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 2
+      },
+      "revId": "ed468b6ad45bb2e55e83d987343f0a0ed97eae0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4568e10f_f38aa9c8",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-03-13T18:24:33Z",
       "side": 1,
       "message": "I thought the time that a task is assigned to a bot will be its start time.  Looks like that\u0027s a wrong assumption.",
+      "range": {
+        "startLine": 128,
+        "startChar": 64,
+        "endLine": 129,
+        "endChar": 29
+      },
+      "revId": "ed468b6ad45bb2e55e83d987343f0a0ed97eae0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36054b09_808b8351",
+        "filename": "swarming/server/rpcs/bots_list_bot_tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-13T19:08:31Z",
+      "side": 1,
+      "message": "Yes, you are correct. \"started_ts\" is when the bot picked up the task. \n\nBut one interpretation of the datastore model is that we are listing TaskRunResult entities (because we are), and sorting by creation time should sort by when they were created. They are created when the task starts running on the bot. But we are sorting instead by when TaskRequest entity was created.\n\nI reworded this comment, since looks like it adds more confusion that clarification...",
+      "parentUuid": "4568e10f_f38aa9c8",
       "range": {
         "startLine": 128,
         "startChar": 64,
