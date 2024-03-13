@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7101470b_95b69e9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-03-13T02:43:10Z",
+      "side": 1,
+      "message": "Hi Tuan, \nThe idea of this CL is to treat very low failure rate on the passing tail the same as 0% failure rate. I agree that 5% failure rate is probably too high. What about change it to 0.5%? There is still a quite number of tests fall into this category.  Running a test with 0.5% failure rate for 10 times and get all passes has a likelihood of 95%. I think this is acceptable for bisection.\n\nNumber of test failures each day increased by 25%. https://docs.google.com/spreadsheets/d/1ztfKQgpiJhTlyA3K44R46kV40_mumP0196BiAO6wMvI/edit?usp\u003dsharing\u0026resourcekey\u003d0-Kksn9God3mA7RMrIk2U8uQ",
+      "parentUuid": "f58902a3_e2cf9153",
+      "revId": "53dc5fb63995095534a57f7cd6cf3116e0e896f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "737bab70_6f4d95a6",
         "filename": "bisection/proto/bq/test_analysis_row.proto",
         "patchSetId": 7
