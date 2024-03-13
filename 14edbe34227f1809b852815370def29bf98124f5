@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77a7ea6_09c1e399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-03-13T04:30:42Z",
+      "side": 1,
+      "message": "Moves all the fun publishing code to an unexported function, and checks if the app server is a dev server (i.e. running on a developer\u0027s machine) before calling the unexported helper.\n\nPython version also checks this: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/auth_service/pubsub.py;l\u003d98",
+      "revId": "14edbe34227f1809b852815370def29bf98124f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
