@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad56a955_b5de383b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-13T03:12:46Z",
+      "side": 1,
+      "message": "I think we can start with 0.5%. Does it worth it to make the \"0.5%\" part of the config?",
+      "parentUuid": "7101470b_95b69e9b",
+      "revId": "53dc5fb63995095534a57f7cd6cf3116e0e896f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "737bab70_6f4d95a6",
         "filename": "bisection/proto/bq/test_analysis_row.proto",
         "patchSetId": 7
