@@ -46,6 +46,30 @@
       },
       "revId": "68ca4f2216e8d5c0c750ea18ff0a8e1e761ea7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad0de3f_bfbcd7d5",
+        "filename": "milo/ui/jest.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-13T07:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22a0da57_83880fcb",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "68ca4f2216e8d5c0c750ea18ff0a8e1e761ea7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
