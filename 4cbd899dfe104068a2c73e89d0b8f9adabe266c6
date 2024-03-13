@@ -16,6 +16,23 @@
       "message": "Python stale replicas check and related functions are in `auth_service/replication.py`: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/auth_service/replication.py;l\u003d356\n\nI have created a separate file for replica-related functionality, in an attempt to keep `replication.go` to high-level replication task processing.",
       "revId": "4cbd899dfe104068a2c73e89d0b8f9adabe266c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba64cb2b_7857712e",
+        "filename": "auth_service/impl/model/replica.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-03-13T07:13:14Z",
+      "side": 1,
+      "message": "Unused in this CL but will be used in later CLs. Useful right now to define how `replicaStateKey`s relate to the `replicasRootKey`.",
+      "revId": "4cbd899dfe104068a2c73e89d0b8f9adabe266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
