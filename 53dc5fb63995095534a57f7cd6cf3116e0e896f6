@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58902a3_e2cf9153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-13T00:43:37Z",
+      "side": 1,
+      "message": "I wonder if there is any changes we need to do on the recipe side here. Let\u0027s say if the pass rate is 95%, if the rerun results in a failure, it may be because we are unlucky. I am not sure if the current bisection algorithm is robust enough to handle those cases (if we need to run 10 reruns, and with 5% flakiness, there is a good chance that we may find the wrong culprit)",
+      "revId": "53dc5fb63995095534a57f7cd6cf3116e0e896f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737bab70_6f4d95a6",
+        "filename": "bisection/proto/bq/test_analysis_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-13T00:43:37Z",
+      "side": 1,
+      "message": "Nits: I think usually we moved the reserved fields to the front (i.e. line 32)",
+      "revId": "53dc5fb63995095534a57f7cd6cf3116e0e896f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
