@@ -22,6 +22,30 @@
       },
       "revId": "68ca4f2216e8d5c0c750ea18ff0a8e1e761ea7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a0da57_83880fcb",
+        "filename": "milo/ui/jest.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-13T07:04:08Z",
+      "side": 1,
+      "message": "yes it does work and builds correctly, this doesn\u0027t affect our normal build or development.",
+      "parentUuid": "4fba752b_92af88ce",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "68ca4f2216e8d5c0c750ea18ff0a8e1e761ea7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
