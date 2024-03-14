@@ -19,11 +19,21 @@
 package model
 
 import (
+	"bytes"
 	"context"
+	"io"
+	"net/http"
+	"net/url"
+	"strings"
 	"time"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/gae/service/info"
+	"go.chromium.org/luci/gae/service/urlfetch"
+	"go.chromium.org/luci/server/auth/service/protocol"
 )
 
 // The possible values for the PushStatus field of AuthReplicaState.
@@ -31,6 +41,11 @@ const (
 	ReplicaPushStatusSuccess ReplicaPushStatus = iota
 	ReplicaPushStatusTransientError
 	ReplicaPushStatusFatalError
+)
+
+var (
+	FatalReplicaUpdateError = errors.New("fatal error when updating replica")
+	TransientReplicaUpdateError = errors.New("transient error when updating replica")
 )
 
 // ReplicaPushStatus is an enum for the replica push attempt status.
@@ -96,4 +111,178 @@ func getAllStaleReplicas(ctx context.Context, authDBRev int64) ([]*AuthReplicaSt
 	}
 
 	return staleReplicas, nil
+}
+
+func getAuthReplicaState(ctx context.Context, key *datastore.Key) (*AuthReplicaState, error) {
+	replicaState := &AuthReplicaState{}
+	if populated := datastore.PopulateKey(replicaState, key); !populated {
+		return nil, errors.New("failed getting AuthReplicaState; problem setting key")
+	}
+
+	switch err := datastore.Get(ctx, replicaState); {
+	case err == nil:
+		return replicaState, nil
+	case errors.Is(err, datastore.ErrNoSuchEntity):
+		return nil, nil
+	default:
+		return nil, errors.Annotate(err, "failed getting AuthReplicaState").Err()
+	}
+}
+
+func pushToReplica(ctx context.Context, replicaURL string, authDBBlob []byte, keyName string, sig []byte) error {
+	replicaURL = strings.TrimRight(replicaURL, "/")
+	var protocol string
+	if info.IsDevAppServer(ctx) {
+		protocol = "http://"
+	} else {
+		protocol = "https://"
+	}
+	if !strings.HasPrefix(replicaURL, protocol) {
+		return errors.Annotate(FatalReplicaUpdateError,
+			"incorrect protocol - must use '%s' but replica URL is '%s'",
+			protocol, replicaURL).Err()
+	}
+
+	pushURL := replicaURL + "/auth/api/v1/internal/replication"
+	requestTarget, err := url.Parse(pushURL)
+	if err != nil {
+		return errors.Annotate(FatalReplicaUpdateError,
+			"error parsing replica push URL '%s': %s",
+			pushURL, err).Err()
+	}
+
+	// Pass signature via the headers.
+	headers := http.Header{
+		"Content-Type": []string{"application/octet-stream"},
+		"X-URLFetch-Service-Id": []string{getURLFetchServiceID(ctx)},
+		"X-AuthDB-SigKey-v1": []string{keyName},
+		"X-AuthDB-SigVal-v1": []string{string(sig)},
+	}
+	// On dev appserver emulate X-Appengine-Inbound-Appid header.
+	if info.IsDevAppServer(ctx) {
+		headers.Add("X-Appengine-Inbound-Appid", info.AppID(ctx))
+	}
+
+	c, cancel := clock.WithTimeout(ctx, 70*time.Second)
+	defer cancel()
+	client := &http.Client{
+		Transport: urlfetch.Get(c),
+		// Don't follow redirects.
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+	resp, err := client.Do(&http.Request{
+		Method: "POST",
+		URL: requestTarget,
+		Header: headers,
+		Body: io.NopCloser(bytes.NewReader(authDBBlob)),
+		ContentLength: int64(len(authDBBlob)),
+	})
+
+}
+
+// updateReplicaStateOnSuccess updates an AuthReplicaState after a
+// successful direct push of the AuthDB.
+//
+// MUST be called in a datastore transaction.
+func updateReplicaStateOnSuccess(ctx context.Context, replicaKey *datastore.Key,
+	started, finished time.Time, currentRevision *protocol.AuthDBRevision, authCodeVersion string) (int64, error) {
+	if datastore.CurrentTransaction(ctx) == nil {
+		panic("updateReplicaStateOnSuccess must be called in a transaction")
+	}
+
+	// Get currently stored replica state. May be ahead of the state
+	// initially fetched when processing replication tasks. If missing,
+	// the replica was removed from the replication list (and shouldn't be
+	// added back).
+	replica, err := getAuthReplicaState(ctx, replicaKey)
+	if err != nil {
+		return 0, err
+	}
+	if replica == nil {
+		logging.Infof(ctx, "skipping state update - replica was removed")
+		return 0, nil
+	}
+
+	if replica.AuthDBRev >= currentRevision.AuthDbRev {
+		// The replica state has already been updated by another task;
+		// don't mess with it.
+		return replica.AuthDBRev, nil
+	}
+
+	// Update the AuthReplicaState.
+	replica.AuthDBRev = currentRevision.AuthDbRev
+	replica.RevModifiedTS = time.UnixMicro(currentRevision.ModifiedTs)
+	replica.AuthCodeVersion = authCodeVersion
+	replica.PushStartedTS = started
+	replica.PushFinishedTS = finished
+	replica.PushStatus = ReplicaPushStatusSuccess
+	replica.PushError = ""
+
+	if err := datastore.Put(ctx, replica); err != nil {
+		return replica.AuthDBRev, errors.Annotate(err, "error updating stored AuthReplicaState").Err()
+	}
+
+	return replica.AuthDBRev, nil
+}
+
+// updateReplicaStateOnFail updates an AuthReplicaState after a failed
+// attempt to push the AuthDB to a replica.
+//
+// MUST be called in a datastore transaction.
+func updateReplicaStateOnFail(ctx context.Context, replicaKey *datastore.Key, started, finished time.Time, oldAuthDBRev int64, pushErr error) (int64, error) {
+	if datastore.CurrentTransaction(ctx) == nil {
+		panic("updateReplicaStateOnFail must be called in a transaction")
+	}
+
+	// Get currently stored replica state.
+	replica, err := getAuthReplicaState(ctx, replicaKey)
+	if err != nil {
+		return 0, err
+	}
+	if replica == nil {
+		logging.Infof(ctx, "skipping state update - replica was removed")
+		return 0, nil
+	}
+
+	if replica.AuthDBRev > oldAuthDBRev {
+		// The replica state has already been updated by another task;
+		// don't mess with it.
+		return replica.AuthDBRev, nil
+	}
+
+	// Update the push attempt fields and add the error message to the
+	// last known state.
+	replica.PushStartedTS = started
+	replica.PushFinishedTS = finished
+	if errors.Is(pushErr, FatalReplicaUpdateError) {
+		replica.PushStatus = ReplicaPushStatusFatalError
+	} else {
+		replica.PushStatus = ReplicaPushStatusTransientError
+	}
+	replica.PushError = pushErr.Error()
+
+	if err := datastore.Put(ctx, replica); err != nil {
+		return replica.AuthDBRev, errors.Annotate(err, "error updating stored AuthReplicaState").Err()
+	}
+
+	return replica.AuthDBRev, nil
+}
+
+// getURLFetchServiceID returns a value for X-URLFetch-Service-Id header
+// for GAE <-> GAE calls.
+//
+// Usually it can be omitted. It is required in certain environments.
+func getURLFetchServiceID(ctx context.Context) string {
+	if info.IsDevAppServer(ctx) {
+		return "LOCAL"
+	}
+
+	hostnameParts := strings.Split(info.DefaultVersionHostname(ctx), ".")
+	if len(hostnameParts) >= 3 {
+		return strings.ToUpper(hostnameParts[len(hostnameParts)-2])
+	}
+
+	return "APPSPOT"
 }
