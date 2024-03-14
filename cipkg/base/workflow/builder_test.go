@@ -16,59 +16,15 @@ package workflow
 
 import (
 	"context"
-	"fmt"
-	"os"
+	"errors"
 	"testing"
 
 	"go.chromium.org/luci/cipkg/base/actions"
 	"go.chromium.org/luci/cipkg/base/generators"
 	"go.chromium.org/luci/cipkg/core"
-	"go.chromium.org/luci/common/exec/execmock"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
-
-func TestExecutor(t *testing.T) {
-	Convey("Test executor", t, func() {
-		ctx := execmock.Init(context.Background())
-		uses := execmock.Simple.Mock(ctx, execmock.SimpleInput{})
-		out := t.TempDir()
-
-		Convey("ok", func() {
-			err := Execute(ctx, &ExecutionConfig{
-				OutputDir:  out,
-				WorkingDir: out,
-				Stdin:      os.Stdin,
-				Stdout:     os.Stdout,
-				Stderr:     os.Stderr,
-			}, &core.Derivation{
-				Args: []string{"bin", "-args", "1"},
-				Env:  []string{"env1=1", "env2=2"},
-			})
-			So(err, ShouldBeNil)
-			usage := uses.Snapshot()
-			So(usage[0].Args, ShouldEqual, []string{"bin", "-args", "1"})
-			So(usage[0].Env.Sorted(), ShouldEqual, []string{"env1=1", "env2=2", fmt.Sprintf("out=%s", out)})
-		})
-
-		Convey("env - override out", func() {
-			err := Execute(ctx, &ExecutionConfig{
-				OutputDir:  out,
-				WorkingDir: out,
-				Stdin:      os.Stdin,
-				Stdout:     os.Stdout,
-				Stderr:     os.Stderr,
-			}, &core.Derivation{
-				Args: []string{"bin", "-args", "1"},
-				Env:  []string{"env1=1", "env2=2", "out=something"},
-			})
-			So(err, ShouldBeNil)
-			usage := uses.Snapshot()
-			So(usage[0].Args, ShouldEqual, []string{"bin", "-args", "1"})
-			So(usage[0].Env.Sorted(), ShouldEqual, []string{"env1=1", "env2=2", fmt.Sprintf("out=%s", out)})
-		})
-	})
-}
 
 func TestBuilder(t *testing.T) {
 	Convey("Test Builder", t, func() {
@@ -78,10 +34,11 @@ func TestBuilder(t *testing.T) {
 		So(err, ShouldBeNil)
 
 		b := NewBuilder(generators.Platforms{}, pm, actions.NewActionProcessor())
-		b.SetExecutor(func(context.Context, *ExecutionConfig, *core.Derivation) error { return nil })
+		execFn := func(context.Context, *ExecutionConfig, *core.Derivation) error { return nil }
 
 		Convey("ok", func() {
-			pkg, err := b.Build(ctx, "", &Generator{
+			e := NewPackageExecutor("", nil, execFn)
+			pkg, err := b.Build(ctx, e, &Generator{
 				Name: "first",
 				Dependencies: []generators.Dependency{
 					{Generator: &Generator{Name: "second"}, Type: generators.DepsBuildHost, Runtime: true},
@@ -96,25 +53,29 @@ func TestBuilder(t *testing.T) {
 		})
 
 		Convey("preExec", func() {
-			b.SetExecutor(func(context.Context, *ExecutionConfig, *core.Derivation) error { panic("unreachable") })
-			b.SetPreExecuteHook(func(ctx context.Context, pkg actions.Package) error {
-				return pkg.Handler.Build(func() error { return nil })
-			})
-		})
-
-		var pkg actions.Package
-		So(func() {
-			pkg, err = b.Build(ctx, "", &Generator{
-				Name: "first",
-				Dependencies: []generators.Dependency{
-					{Generator: &Generator{Name: "second"}, Type: generators.DepsBuildHost, Runtime: true},
+			e := NewPackageExecutor("",
+				func(ctx context.Context, pkg actions.Package) error {
+					return pkg.Handler.Build(func() error { return nil })
 				},
-			})
-		}, ShouldNotPanic)
-		So(err, ShouldBeNil)
+				func(context.Context, *ExecutionConfig, *core.Derivation) error {
+					return errors.New("unreachable")
+				},
+			)
 
-		// all packages are available
-		So(func() { MustIncRefRecursiveRuntime(pkg) }, ShouldNotPanic)
-		So(func() { MustDecRefRecursiveRuntime(pkg) }, ShouldNotPanic)
+			var pkg actions.Package
+			So(func() {
+				pkg, err = b.Build(ctx, e, &Generator{
+					Name: "first",
+					Dependencies: []generators.Dependency{
+						{Generator: &Generator{Name: "second"}, Type: generators.DepsBuildHost, Runtime: true},
+					},
+				})
+			}, ShouldNotPanic)
+			So(err, ShouldBeNil)
+
+			// all packages are available
+			So(func() { MustIncRefRecursiveRuntime(pkg) }, ShouldNotPanic)
+			So(func() { MustDecRefRecursiveRuntime(pkg) }, ShouldNotPanic)
+		})
 	})
 }
