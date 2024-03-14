@@ -343,7 +343,8 @@ func (a *Application) BuildVENV(ctx context.Context, ap *actions.ActionProcessor
 	}
 
 	b := workflow.NewBuilder(plats, pm, ap)
-	pkg, err := b.Build(ctx, "", venv)
+	e := workflow.NewPackageExecutor("", nil, nil)
+	pkg, err := b.Build(ctx, e, venv)
 	if err != nil {
 		return errors.Annotate(err, "failed to generate venv derivation").Err()
 	}
