@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { GitilesCommit } from '@/common/services/common';
-import { getGitilesCommitURL } from '@/common/tools/gitiles_utils';
+import { CommitLink } from '@/gitiles/components/commit_link';
+import { GitilesCommit } from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb';
 
 export interface RevisionRowProps {
   readonly commit: GitilesCommit;
@@ -24,10 +24,7 @@ export function RevisionRow({ commit }: RevisionRowProps) {
     <tr>
       <td>Revision:</td>
       <td>
-        <a href={getGitilesCommitURL(commit)} target="_blank" rel="noreferrer">
-          {commit.id}
-        </a>
-        {commit.position ? ` CP #${commit.position}` : ''}
+        <CommitLink commit={commit} />
       </td>
     </tr>
   );
