@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951e6f1a_72de519b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-03-15T11:28:47Z",
+      "side": 1,
+      "message": "I tested this change on my machine:\n\n```\n$ ./luci-auth token\n\u003credacted\u003e\n\n$ ./luci-auth token -json-output -\n{\"token\":\"\u003credacted\u003e\",\"expiry\":1710503894}\n\n$ ./luci-auth token -json-output - -json-format luci\n{\"token\":\"\u003credacted\u003e\",\"expiry\":1710503894}\n\n$ ./luci-auth token -json-output - -json-format reclient\n{\"token\":\"\u003credacted\u003e\",\"expiry\":\"Fri Mar 15 11:58:14 UTC 2024\"}\n\n$ ./luci-auth token -json-output - -json-format bazel\n{\"headers\":{\"Authorization\":\"Bearer \u003credacted\u003e\"}}\n\n$ ./luci-auth token -json-output - -json-format foobar\nUnknown -json-format \"foobar\", must be \u0027luci\u0027, \u0027reclient\u0027 or \u0027bazel\u0027.\n```\n\nI also tested that reclient could successfully use luci-auth as a credshelper with this change and fetch a token.",
+      "revId": "5c16a34f720dd3d21f9dcdf878f7c95846417a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
