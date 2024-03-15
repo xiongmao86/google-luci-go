@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28107b89_b7a13131",
+        "filename": "swarming/server/model/batchfetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-15T23:25:24Z",
+      "side": 1,
+      "message": "```\nerr \u003d datastore.Run(ctx, q, func(task *model.TaskRunResult, cb datastore.CursorCB) error {\n  resp :\u003d task.ToProto()\n  out.Items \u003d append(out.Items, resp)\n  stats.Fetch(resp, \u0026model.PerformanceStats{Key: ...})\n  if len(out.Items) \u003d\u003d int(req.Limit) {\n    ...\n    return datastore.Stop\n  }\n  return nil\n})\n...\nstats.Wait()\nfor _, item :\u003d range out.Items {\n  stats, err :\u003d stats.Get(item)\n  ...\n  item.PerformanceStats \u003d stats.ToProto()\n}\n```\n\nHere we start fetching stuff even while datastore.Run(...) is still iterating. datastore.Run internally makes multiple RPCs to Cloud Datastore. By using BatchFetcher we can do mulit-get fetches in parallel with RPCs done by datastore.Run(...), reducing the overall response time (especially when fetching a lot of stuff).",
+      "parentUuid": "f493788b_c8f9d3b5",
+      "range": {
+        "startLine": 46,
+        "startChar": 41,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "039cb895_cab99aa9",
         "filename": "swarming/server/model/batchfetch.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-15T23:12:26Z",
       "side": 1,
       "message": "nit: the",
+      "range": {
+        "startLine": 112,
+        "startChar": 63,
+        "endLine": 112,
+        "endChar": 68
+      },
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4fd2bf_11f81477",
+        "filename": "swarming/server/model/batchfetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-15T23:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "039cb895_cab99aa9",
       "range": {
         "startLine": 112,
         "startChar": 63,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18c9ca7_99651039",
+        "filename": "swarming/server/model/batchfetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-15T23:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3937cc0b_1128fce9",
+      "range": {
+        "startLine": 113,
+        "startChar": 75,
+        "endLine": 113,
+        "endChar": 76
+      },
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "019beb28_e4faedeb",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e77f06f_391ea8af",
+        "filename": "swarming/server/model/batchfetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-15T23:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "019beb28_e4faedeb",
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e88258b_dc81b5c4",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-03-15T23:12:26Z",
       "side": 1,
       "message": "delete?",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b34006_fe23028b",
+        "filename": "swarming/server/model/batchfetch_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-15T23:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e88258b_dc81b5c4",
       "range": {
         "startLine": 84,
         "startChar": 3,
