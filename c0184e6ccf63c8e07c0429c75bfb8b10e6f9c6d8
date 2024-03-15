@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "c0184e6ccf63c8e07c0429c75bfb8b10e6f9c6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91b6c72_7cf58055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-15T22:36:58Z",
+      "side": 1,
+      "message": "This is sad, the link is internal-only. Ideally we should have a proper documentation generated either by chrome-infra-auth on the fly, or via some separate generator.",
+      "revId": "c0184e6ccf63c8e07c0429c75bfb8b10e6f9c6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
