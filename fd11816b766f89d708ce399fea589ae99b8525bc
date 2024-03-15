@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f5b560_ece07ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-15T20:27:21Z",
+      "side": 1,
+      "message": "PTAL\n\nIt is not critically necessary, but I think it will make RPC code and BQ exporter code a bit simpler.",
+      "revId": "fd11816b766f89d708ce399fea589ae99b8525bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
