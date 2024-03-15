@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a2e542_db79613a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-15T23:48:27Z",
+      "side": 1,
+      "message": "lgtm, but a question",
+      "revId": "1aa3dfaf2dfe70578669539e0ba3a13a98d0cd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d51894_7115c929",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-15T23:48:27Z",
+      "side": 1,
+      "message": "Is it ever possible that runs for the previous patchset that is older than the min_equivalent_patchset() is still alive?\n\nIn other words, could this be `ScheduleCancelStale(1, mul.CL.Snapshot.GetPatchset()+1)` to ensure that it cancels any tryjobs for this abandoned CL?",
+      "range": {
+        "startLine": 472,
+        "startChar": 4,
+        "endLine": 472,
+        "endChar": 47
+      },
+      "revId": "1aa3dfaf2dfe70578669539e0ba3a13a98d0cd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
