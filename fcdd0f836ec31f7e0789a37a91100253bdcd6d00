@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad88b976_a7c03558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-15T00:15:35Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "fcdd0f836ec31f7e0789a37a91100253bdcd6d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80e9b78_2c99e194",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-15T00:15:35Z",
+      "side": 1,
+      "message": "if pool is the only tag included in the metric, why not just pass it in?",
+      "range": {
+        "startLine": 47,
+        "startChar": 49,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "fcdd0f836ec31f7e0789a37a91100253bdcd6d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
