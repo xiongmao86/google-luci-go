@@ -39,6 +39,30 @@
       },
       "revId": "1aa3dfaf2dfe70578669539e0ba3a13a98d0cd60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d99812_7b69413e",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-03-15T23:54:08Z",
+      "side": 1,
+      "message": "\u003e Is it ever possible that runs for the previous patchset that is older than the min_equivalent_patchset() is still alive?\n\nIt would be a bug if that happens because the moment CL changes to the current min_equivalent_patchset, the switch case above should be triggered and fire a task to cancel the tryjob involves [prev_min_equivalent_patchset, cur_min_equivalent_patchset).\n\n\u003e In other words, could this be ScheduleCancelStale(1, mul.CL.Snapshot.GetPatchset()+1) to ensure that it cancels any tryjobs for this abandoned CL?\n\nTherefore, I\u0027d rather not cover the bug by cancelling all patchsets but expose the bug if it exists. Also, searching for tryjobs for all patchset could be a very heavy operation especially when CL has a lot of patchsets.",
+      "parentUuid": "69d51894_7115c929",
+      "range": {
+        "startLine": 472,
+        "startChar": 4,
+        "endLine": 472,
+        "endChar": 47
+      },
+      "revId": "1aa3dfaf2dfe70578669539e0ba3a13a98d0cd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
