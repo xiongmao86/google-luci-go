@@ -20,11 +20,11 @@ modules.
 """
 
 def _to_textpb(msg):
-    """Serializes a protobuf message to a string using ASCII proto serialization.
+    '''Serializes a protobuf message to a string using ASCII proto serialization.
 
     Args:
       msg: a proto message to serialize. Required.
-    """
+    '''
     _unused(msg)
 
 def _to_jsonpb(msg, use_proto_names = None):
