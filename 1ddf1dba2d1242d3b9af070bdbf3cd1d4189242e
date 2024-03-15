@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f493788b_c8f9d3b5",
+        "filename": "swarming/server/model/batchfetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-15T23:12:26Z",
+      "side": 1,
+      "message": "I don\u0027t understand this. From how Get and Wait are supposed to be called, we\u0027ll need to fetch everything before getting any of it. Or do I misunderstood what does \"iterating over the query results\" mean?",
+      "range": {
+        "startLine": 46,
+        "startChar": 41,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039cb895_cab99aa9",
+        "filename": "swarming/server/model/batchfetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-15T23:12:26Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 112,
+        "startChar": 63,
+        "endLine": 112,
+        "endChar": 68
+      },
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3937cc0b_1128fce9",
+        "filename": "swarming/server/model/batchfetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-15T23:12:26Z",
+      "side": 1,
+      "message": "nit: are",
+      "range": {
+        "startLine": 113,
+        "startChar": 75,
+        "endLine": 113,
+        "endChar": 76
+      },
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019beb28_e4faedeb",
+        "filename": "swarming/server/model/batchfetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-15T23:12:26Z",
+      "side": 1,
+      "message": "Nit: \"... if it is full after adding K.\"\n\n(It got me confused when reading the comment first)",
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e88258b_dc81b5c4",
+        "filename": "swarming/server/model/batchfetch_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-15T23:12:26Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
