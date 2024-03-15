@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "170ef189_94bb4ce7",
+        "filename": "swarming/server/model/batchfetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-15T23:32:06Z",
+      "side": 1,
+      "message": "Ah got it. Thanks for the explanation!",
+      "parentUuid": "28107b89_b7a13131",
+      "range": {
+        "startLine": 46,
+        "startChar": 41,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "1ddf1dba2d1242d3b9af070bdbf3cd1d4189242e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "039cb895_cab99aa9",
