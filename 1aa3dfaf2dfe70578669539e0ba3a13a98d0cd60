@@ -63,6 +63,30 @@
       },
       "revId": "1aa3dfaf2dfe70578669539e0ba3a13a98d0cd60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ceb756d_a516463e",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-16T00:04:38Z",
+      "side": 1,
+      "message": "sgtm; thanks for expl.",
+      "parentUuid": "99d99812_7b69413e",
+      "range": {
+        "startLine": 472,
+        "startChar": 4,
+        "endLine": 472,
+        "endChar": 47
+      },
+      "revId": "1aa3dfaf2dfe70578669539e0ba3a13a98d0cd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
