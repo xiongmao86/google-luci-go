@@ -153,7 +153,7 @@ func TestHandleBBNotifyTask(t *testing.T) {
 			BuildID:          "1",
 			BuildbucketHost:  "bb-host",
 			UpdateID:         100,
-			LatestTaskStatus: bbpb.Status_SCHEDULED,
+			LatestTaskStatus: apipb.TaskState_PENDING,
 			PubSubTopic:      "projects/bb/topics/bb-updates",
 		}
 		resultSummary := &model.TaskResultSummary{
@@ -250,7 +250,7 @@ func TestHandleBBNotifyTask(t *testing.T) {
 
 			updatedBuildTask := &model.BuildTask{Key: model.BuildTaskKey(ctx, reqKey)}
 			So(datastore.Get(ctx, updatedBuildTask), ShouldBeNil)
-			So(updatedBuildTask.LatestTaskStatus, ShouldEqual, bbpb.Status_STARTED)
+			So(updatedBuildTask.LatestTaskStatus, ShouldEqual, apipb.TaskState_RUNNING)
 			So(updatedBuildTask.BotDimensions, ShouldEqual, resultSummary.BotDimensions)
 		})
 	})
