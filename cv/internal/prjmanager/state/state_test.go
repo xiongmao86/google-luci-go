@@ -55,8 +55,8 @@ import (
 type ctest struct {
 	cvtesting.Test
 
-	lProject  string
-	gHost     string
+	lProject  string remove
+	gHost     string remove
 	pm        *prjmanager.Notifier
 	clUpdater *changelist.Updater
 }
