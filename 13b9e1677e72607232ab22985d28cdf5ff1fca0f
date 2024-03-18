@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1696a9a9_25a41502",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-18T18:08:49Z",
+      "side": 1,
+      "message": "nit: let\u0027s convert to UTC explicitly, since I\u0027m not sure there\u0027s a guarantee that token.Expiry is in UTC already (and using a local time zone seems icky)\n\n```\ntoken.Expiry.UTC().Format(...)\n```",
+      "range": {
+        "startLine": 562,
+        "startChar": 24,
+        "endLine": 562,
+        "endChar": 58
+      },
+      "revId": "13b9e1677e72607232ab22985d28cdf5ff1fca0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
