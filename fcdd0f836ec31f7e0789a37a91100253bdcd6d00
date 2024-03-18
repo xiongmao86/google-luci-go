@@ -39,6 +39,30 @@
       },
       "revId": "fcdd0f836ec31f7e0789a37a91100253bdcd6d00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c89dad_79667701",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-18T20:52:03Z",
+      "side": 1,
+      "message": "Make sense. Removed this func and let notifier to directly add the metric.",
+      "parentUuid": "d80e9b78_2c99e194",
+      "range": {
+        "startLine": 47,
+        "startChar": 49,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "fcdd0f836ec31f7e0789a37a91100253bdcd6d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
