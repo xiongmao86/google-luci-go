@@ -22,6 +22,30 @@
       },
       "revId": "13b9e1677e72607232ab22985d28cdf5ff1fca0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29d1ee5_41b79d05",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-03-18T23:27:03Z",
+      "side": 1,
+      "message": "Good catch, thank you!",
+      "parentUuid": "1696a9a9_25a41502",
+      "range": {
+        "startLine": 562,
+        "startChar": 24,
+        "endLine": 562,
+        "endChar": 58
+      },
+      "revId": "13b9e1677e72607232ab22985d28cdf5ff1fca0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
