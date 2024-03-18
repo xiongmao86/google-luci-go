@@ -50,6 +50,11 @@ var _ gerrit.Client = (*Client)(nil)
 ///////////////////////////////////////////////////////////////////////////////
 // Read RPCs
 
+// ListAccountEmails returns a list of all email addresses for the given email account.
+func (*Client) ListAccountEmails(ctx context.Context, req *gerritpb.ListAccountEmailsRequest, opts ...grpc.CallOption) (*gerritpb.ListAccountEmailsResponse, error) {
+	panic("unimplemented")
+}
+
 // ListChanges lists changes that match a query.
 //
 // Note, although the Gerrit API supports multiple queries, for which
