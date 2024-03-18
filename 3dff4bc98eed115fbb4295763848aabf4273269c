@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5093b0_072f0235",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-18T23:43:03Z",
+      "side": 1,
+      "message": "actually this should probably be \"\u003e\u003d\"? If we handled `t` already, there\u0027s no need to handle it again.",
+      "range": {
+        "startLine": 194,
+        "startChar": 23,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "3dff4bc98eed115fbb4295763848aabf4273269c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
