@@ -16,8 +16,11 @@ package model
 
 import (
 	"context"
+	"fmt"
+
 	"testing"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 
@@ -33,6 +36,30 @@ func testReplicaState(ctx context.Context, appID string, authDBRev int64) *AuthR
 		AuthDBRev: authDBRev,
 	}
 }
+
+func TestReplicaUpdateError(t *testing.T) {
+	t.Parallel()
+
+	Convey("custom error ReplicaUpdateError works", t, func() {
+		Convey("unwrapping works", func() {
+			replicaErr := &ReplicaUpdateError{
+				RootErr: errors.Annotate(datastore.ErrNoSuchEntity, "annotated test error").Err(),
+				IsFatal: true,
+			}
+			So(errors.Is(replicaErr, datastore.ErrNoSuchEntity), ShouldBeTrue)
+		})
+
+		Convey("returns error message", func() {
+			replicaErr := &ReplicaUpdateError{
+				RootErr: fmt.Errorf("custom test error"),
+				IsFatal: false,
+			}
+			So(replicaErr.Error(), ShouldEqual,
+				"(non-fatal) custom test error")
+		})
+	})
+}
+
 func TestGetAllStaleReplicas(t *testing.T) {
 	t.Parallel()
 
