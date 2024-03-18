@@ -22,6 +22,30 @@
       },
       "revId": "3dff4bc98eed115fbb4295763848aabf4273269c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19fd0be_2c4a3320",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-18T23:51:05Z",
+      "side": 1,
+      "message": "uh, right. Thanks for catching it.",
+      "parentUuid": "9a5093b0_072f0235",
+      "range": {
+        "startLine": 194,
+        "startChar": 23,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "3dff4bc98eed115fbb4295763848aabf4273269c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
