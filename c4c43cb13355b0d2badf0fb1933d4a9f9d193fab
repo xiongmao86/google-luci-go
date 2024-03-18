@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c06a2c_ff5992b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-03-18T23:01:14Z",
+      "side": 1,
+      "message": "Thanks for the quick turnaround! :)",
+      "revId": "c4c43cb13355b0d2badf0fb1933d4a9f9d193fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
