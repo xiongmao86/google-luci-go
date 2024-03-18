@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc226ce5_91a6e7c9",
+        "filename": "cipkg/base/actions/url.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-18T03:04:12Z",
+      "side": 1,
+      "message": "Do we distinguish between error types at all, i.e. retry for a 5xx response but not for a 4xx response?",
+      "revId": "bd8c4a94f9e3fc02d78f4f990efd33b421e6c192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
