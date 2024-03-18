@@ -84,7 +84,7 @@ func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest) (*pb.
 	case err != nil:
 		return nil, errors.Annotate(err, "failed to get builder config").Err()
 	default:
-		bld := scheduleShadowBuild(ctx, schReq, nil, bktCfg.Proto.Shadow, globalCfg, bldrCfg.Config)
+		bld := scheduleShadowBuild(ctx, schReq, nil, bktCfg.Proto.GetShadow(), globalCfg, bldrCfg.Config)
 		return bld, nil
 	}
 }
