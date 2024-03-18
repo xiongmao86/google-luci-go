@@ -117,7 +117,15 @@ func protoFromProperty(field reflect.Value, prop Property, opt protoOption) erro
 	if err != nil {
 		return err
 	}
+
 	blob := data.([]byte)
+
+	// Blob can be empty if `prop` is NULL. Python can write such properties.
+	if len(blob) == 0 {
+		field.SetZero()
+		return nil
+	}
+
 	pm = pm.ProtoReflect().New().Interface()
 
 	switch opt {
