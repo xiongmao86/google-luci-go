@@ -16,6 +16,24 @@
       "message": "Do we distinguish between error types at all, i.e. retry for a 5xx response but not for a 4xx response?",
       "revId": "bd8c4a94f9e3fc02d78f4f990efd33b421e6c192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb654019_50b6a888",
+        "filename": "cipkg/base/actions/url.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-18T03:09:42Z",
+      "side": 1,
+      "message": "We can add retry, but that will also be added to here. We don\u0027t retry derivation execution as a whole.",
+      "parentUuid": "fc226ce5_91a6e7c9",
+      "revId": "bd8c4a94f9e3fc02d78f4f990efd33b421e6c192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
