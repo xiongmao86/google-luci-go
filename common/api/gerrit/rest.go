@@ -97,6 +97,11 @@ type client struct {
 	testBaseURL string
 }
 
+// ListAccountEmails implements gerritpb.GerritClient.
+func (*client) ListAccountEmails(ctx context.Context, req *gerritpb.ListAccountEmailsRequest, opts ...grpc.CallOption) (*gerritpb.ListAccountEmailsResponse, error) {
+	panic("unimplemented")
+}
+
 func (c *client) ListChanges(ctx context.Context, req *gerritpb.ListChangesRequest, opts ...grpc.CallOption) (*gerritpb.ListChangesResponse, error) {
 	limit := req.Limit
 	if req.Limit < 0 {

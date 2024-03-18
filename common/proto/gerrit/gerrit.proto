@@ -41,6 +41,11 @@ service Gerrit {
   // https://chromium-review.googlesource.com/plugins/code-owners/Documentation/rest-api.html#list-code-owners-for-path-in-branch
   rpc ListFileOwners(ListFileOwnersRequest) returns (ListOwnersResponse);
 
+  // Returns a list of all email addresses for the given email account.
+  //
+  // https://gerrit-review.googlesource.com/Documentation/rest-api-accounts.html#list-account-emails
+  rpc ListAccountEmails(ListAccountEmailsRequest) returns (ListAccountEmailsResponse);
+
 
   /////////////////////////////////////////////////////////////////////////////
   //                            Change read-only RPCs.
@@ -1499,6 +1504,21 @@ message OwnerInfo{
 message ListOwnersResponse{
   // The account(s) who are OWNERS
   repeated OwnerInfo owners = 1;
+}
+
+message EmailInfo {
+  string email = 1;
+  bool preferred = 2;
+  bool pending_confirmation = 3;
+}
+
+message ListAccountEmailsRequest {
+  // user email address.
+  string email = 1;
+}
+
+message ListAccountEmailsResponse {
+  repeated EmailInfo emails = 1;
 }
 
 message GetPureRevertRequest {
