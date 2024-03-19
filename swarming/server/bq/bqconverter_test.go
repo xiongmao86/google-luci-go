@@ -223,10 +223,10 @@ func createPerformanceStats() *model.PerformanceStats {
 func createBQPerformanceStats() *bqpb.TaskPerformance {
 	return &bqpb.TaskPerformance{
 		CostUsd:       10.,
-		OtherOverhead: seconds(int64(1)),
-		TotalOverhead: seconds(int64(8)),
+		OtherOverhead: secondsInt(int64(1)),
+		TotalOverhead: secondsInt(int64(8)),
 		Setup: &bqpb.TaskOverheadStats{
-			Duration: seconds(1),
+			Duration: secondsInt(1),
 			Hot: &bqpb.CASEntriesStats{
 				NumItems:        2,
 				TotalBytesItems: 5,
@@ -237,7 +237,7 @@ func createBQPerformanceStats() *bqpb.TaskPerformance {
 			},
 		},
 		Teardown: &bqpb.TaskOverheadStats{
-			Duration: seconds(1),
+			Duration: secondsInt(1),
 			Hot: &bqpb.CASEntriesStats{
 				NumItems:        2,
 				TotalBytesItems: 5,
@@ -248,18 +248,18 @@ func createBQPerformanceStats() *bqpb.TaskPerformance {
 			},
 		},
 		SetupOverhead: &bqpb.TaskSetupOverhead{
-			Duration: seconds(4),
+			Duration: secondsInt(4),
 			CacheTrim: &bqpb.CacheTrimOverhead{
-				Duration: seconds(1),
+				Duration: secondsInt(1),
 			},
 			Cipd: &bqpb.CIPDOverhead{
-				Duration: seconds(1),
+				Duration: secondsInt(1),
 			},
 			NamedCache: &bqpb.NamedCacheOverhead{
-				Duration: seconds(1),
+				Duration: secondsInt(1),
 			},
 			Cas: &bqpb.CASOverhead{
-				Duration: seconds(1),
+				Duration: secondsInt(1),
 				Hot: &bqpb.CASEntriesStats{
 					NumItems:        2,
 					TotalBytesItems: 5,
@@ -271,9 +271,9 @@ func createBQPerformanceStats() *bqpb.TaskPerformance {
 			},
 		},
 		TeardownOverhead: &bqpb.TaskTeardownOverhead{
-			Duration: seconds(3),
+			Duration: secondsInt(3),
 			Cas: &bqpb.CASOverhead{
-				Duration: seconds(1),
+				Duration: secondsInt(1),
 				Hot: &bqpb.CASEntriesStats{
 					NumItems:        2,
 					TotalBytesItems: 5,
@@ -284,10 +284,10 @@ func createBQPerformanceStats() *bqpb.TaskPerformance {
 				},
 			},
 			NamedCache: &bqpb.NamedCacheOverhead{
-				Duration: seconds(1),
+				Duration: secondsInt(1),
 			},
 			Cleanup: &bqpb.CleanupOverhead{
-				Duration: seconds(1),
+				Duration: secondsInt(1),
 			},
 		},
 	}
@@ -317,7 +317,7 @@ func createBQTaskResultSummary(taskID string, testTime time.Time) *bqpb.TaskResu
 		CurrentTaskSlice: 0,
 		StartTime:        timestamppb.New(testTime),
 		EndTime:          timestamppb.New(testTime),
-		Duration:         seconds(10.),
+		Duration:         secondsInt(10.),
 		ExitCode:         int64(0),
 		TryNumber:        int32(1),
 		CipdPins: &bqpb.CIPDPins{
@@ -394,9 +394,9 @@ func createBQTaskRequest(taskID string, testTime time.Time) *bqpb.TaskRequest {
 						Values: []string{val},
 					},
 				},
-				ExecutionTimeout: seconds(123),
-				GracePeriod:      seconds(456),
-				IoTimeout:        seconds(789),
+				ExecutionTimeout: secondsInt(123),
+				GracePeriod:      secondsInt(456),
+				IoTimeout:        secondsInt(789),
 				Command:          []string{"run", val},
 				RelativeCwd:      "./rel/cwd",
 				Env: []*bqpb.StringPair{
@@ -448,7 +448,7 @@ func createBQTaskRequest(taskID string, testTime time.Time) *bqpb.TaskRequest {
 					ContainmentType: bqpb.Containment_NOT_SPECIFIED,
 				},
 			},
-			Expiration:      seconds(int64(exp.Sub(testTime).Seconds())),
+			Expiration:      secondsInt(int64(exp.Sub(testTime).Seconds())),
 			WaitForCapacity: true,
 		}
 	}
@@ -467,7 +467,7 @@ func createBQTaskRequest(taskID string, testTime time.Time) *bqpb.TaskRequest {
 		ServiceAccount:   "service-account",
 		Realm:            "realm",
 		Priority:         123,
-		BotPingTolerance: seconds(456),
+		BotPingTolerance: secondsInt(456),
 		PubsubNotification: &bqpb.PubSub{
 			Topic:    "pubsub-topic",
 			Userdata: "pubsub-user-data",
