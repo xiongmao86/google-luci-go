@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c605c9_9f45e3db",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-19T01:38:16Z",
+      "side": 0,
+      "message": "it is used not only with dimensions, but with other dicts as well",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "b692ec9dedb295f92b785b8f54ca94e2698957a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5136002_bbffbaf6",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-19T01:38:16Z",
+      "side": 0,
+      "message": "This was a bug.",
+      "range": {
+        "startLine": 206,
+        "startChar": 17,
+        "endLine": 206,
+        "endChar": 66
+      },
+      "revId": "b692ec9dedb295f92b785b8f54ca94e2698957a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2255348_d31cfef0",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-19T01:38:16Z",
+      "side": 0,
+      "message": "This was a bug.",
+      "range": {
+        "startLine": 253,
+        "startChar": 12,
+        "endLine": 253,
+        "endChar": 46
+      },
+      "revId": "b692ec9dedb295f92b785b8f54ca94e2698957a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7953f926_5b44c66f",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-19T01:38:16Z",
+      "side": 0,
+      "message": "This was mostly copy-pasted from taskresult.go",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 271,
+        "endChar": 2
+      },
+      "revId": "b692ec9dedb295f92b785b8f54ca94e2698957a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66aeceea_c1ff1e03",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-19T01:38:16Z",
+      "side": 0,
+      "message": "I split this into two functions: taskResultCommon (that only uses TaskResultCommon) + taskResultSummary (that adds stuff from TaskResultSummary, just 3 fields). That way taskResultCommon can be reused from taskRunResult.",
+      "range": {
+        "startLine": 364,
+        "startChar": 5,
+        "endLine": 364,
+        "endChar": 22
+      },
+      "revId": "b692ec9dedb295f92b785b8f54ca94e2698957a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0ddbea_c681fb0d",
+        "filename": "swarming/server/bq/bqconverter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-19T01:38:16Z",
+      "side": 0,
+      "message": "This will be replaced with a cleaner variant in a separate CL.",
+      "range": {
+        "startLine": 439,
+        "startChar": 5,
+        "endLine": 439,
+        "endChar": 16
+      },
+      "revId": "b692ec9dedb295f92b785b8f54ca94e2698957a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
