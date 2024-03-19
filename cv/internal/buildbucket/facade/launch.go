@@ -316,7 +316,10 @@ func makeTags(r *run.Run, cls []*run.RunCL) (nonOpt, opt []*bbpb.StringPair, err
 			return nil, nil, err
 		}
 		owners.Add(ownerID.Email())
-		triggerers.Add(cl.Trigger.GetEmail())
+		if cl.Trigger != nil {
+			// trigger is not available for non-root CL in instantly triggered Runs.
+			triggerers.Add(cl.Trigger.GetEmail())
+		}
 	}
 	addTag("cq_cl_owner", owners.ToSlice()...)
 	addTag("cq_triggerer", triggerers.ToSlice()...)

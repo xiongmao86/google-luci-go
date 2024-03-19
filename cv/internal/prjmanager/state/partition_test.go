@@ -18,12 +18,14 @@ import (
 	"testing"
 	"time"
 
+	"google.golang.org/protobuf/types/known/timestamppb"
+
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/cvtesting"
-	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
-	"google.golang.org/protobuf/types/known/timestamppb"
+
+	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -212,27 +214,27 @@ func TestRepartition(t *testing.T) {
 					},
 				})
 			})
-			Convey("Loaded and unloaded deps can be shared by several components", func() {
-				cat.active.ResetI64(1, 2, 3)
-				cat.deps.ResetI64(4, 5)
-				cat.unloaded.ResetI64(5)
-				state.PB.Pcls = []*prjpb.PCL{
-					{Clid: 1, Deps: []*changelist.Dep{{Clid: 3}, {Clid: 4}, {Clid: 5}}},
-					{Clid: 2, Deps: []*changelist.Dep{{Clid: 4}, {Clid: 5}}},
-					{Clid: 3},
-					{Clid: 4},
-				}
-				orig := backupPB(state)
+		})
 
-				state.repartition(cat)
-				sortByFirstCL(state.PB.Components)
-				So(state.PB, ShouldResembleProto, &prjpb.PState{
-					Pcls: orig.Pcls,
-					Components: []*prjpb.Component{
-						{Clids: []int64{1, 3}, TriageRequired: true},
-						{Clids: []int64{2}, TriageRequired: true},
-					},
-				})
+		Convey("Transitively merge all deps", func() {
+			cat.active.ResetI64(3, 4)
+			cat.deps.ResetI64(2, 1)
+
+			state.PB.Pcls = []*prjpb.PCL{
+				{Clid: 1},
+				{Clid: 2, Deps: []*changelist.Dep{{Clid: 1}}},
+				{Clid: 3, Deps: []*changelist.Dep{{Clid: 2}}},
+				{Clid: 4, Deps: []*changelist.Dep{{Clid: 1}}},
+			}
+			orig := backupPB(state)
+
+			state.repartition(cat)
+			sortByFirstCL(state.PB.Components)
+			So(state.PB, ShouldResembleProto, &prjpb.PState{
+				Pcls: orig.Pcls,
+				Components: []*prjpb.Component{
+					{Clids: []int64{1, 2, 3, 4}, TriageRequired: true},
+				},
 			})
 		})
 
@@ -303,7 +305,7 @@ func TestRepartition(t *testing.T) {
 			state.PB.Pcls = []*prjpb.PCL{
 				{Clid: 1},
 				{Clid: 2, Deps: []*changelist.Dep{{Clid: 1}}},
-				{Clid: 3, Deps: []*changelist.Dep{{Clid: 1}, {Clid: 2}}}, // but unused
+				{Clid: 3, Deps: []*changelist.Dep{{Clid: 2}}}, // but unused
 				{Clid: 4},
 				{Clid: 5, Deps: []*changelist.Dep{{Clid: 4}}},
 				{Clid: 6, Deps: []*changelist.Dep{{Clid: 7}}},
@@ -421,7 +423,7 @@ func TestPartitionSpecialCases(t *testing.T) {
 			// both Runs.
 			So(s1.PB.GetComponents(), ShouldResembleProto, []*prjpb.Component{
 				{
-					Clids: []int64{10, 12},
+					Clids: []int64{10, 11, 12},
 					Pruns: []*prjpb.PRun{
 						{Id: "chromium/8999-1-aa10", Clids: []int64{10}},
 						{Id: "chromium/8999-1-aa12", Clids: []int64{12}},
