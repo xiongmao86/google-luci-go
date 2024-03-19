@@ -819,4 +819,29 @@ func TestArtifactExportCounter(t *testing.T) {
 		So(err, ShouldNotBeNil)
 		So(artifactExportCounter.Get(ctx, "chromium", "failure_input"), ShouldEqual, 1)
 	})
+
+	Convey("Invalid unicode", t, func() {
+		ctx := testutil.SpannerTestContext(t)
+		ctx, _ = tsmon.WithDummyInMemory(ctx)
+		client := &fakeBQClient{}
+		invInfo := &invocationInfo{
+			id:         "invid",
+			realm:      "chromium:ci",
+			createTime: time.Unix(1000, 0),
+		}
+		reqs := []*artifactCreationRequest{
+			{
+				testID:      "testid",
+				resultID:    "resultid",
+				artifactID:  "artifactid",
+				contentType: "text/plain",
+				size:        20,
+				// Invalid Unicode.
+				data:        []byte{0xFF, 0xFE},
+			},
+		}
+		err := uploadArtifactsToBQ(ctx, client, reqs, invInfo)
+		So(err, ShouldBeNil)
+		So(artifactExportCounter.Get(ctx, "chromium", "failure_input"), ShouldEqual, 1)
+	})
 }
