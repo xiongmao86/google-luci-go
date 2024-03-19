@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "464822f82bbead0f4169cb0e0d88b9a2f90d3725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c5606d_e3047478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-19T20:28:49Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "464822f82bbead0f4169cb0e0d88b9a2f90d3725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e28b87_ab08d8a8",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-19T20:28:49Z",
+      "side": 1,
+      "message": "nit: run",
+      "range": {
+        "startLine": 48,
+        "startChar": 65,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "464822f82bbead0f4169cb0e0d88b9a2f90d3725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34c67cc_c2f72efa",
+        "filename": "swarming/server/rpcs/tasks_get_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-19T20:28:49Z",
+      "side": 1,
+      "message": "But based on ranAndDidNotCrash(), the task should not be BOT_DIED, should it?\n\nMaybe add a debug log here?",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "464822f82bbead0f4169cb0e0d88b9a2f90d3725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
