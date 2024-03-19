@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc06b47a_b7309e3a",
+        "filename": "swarming/server/model/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-19T21:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e28b87_ab08d8a8",
+      "range": {
+        "startLine": 48,
+        "startChar": 65,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "464822f82bbead0f4169cb0e0d88b9a2f90d3725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a34c67cc_c2f72efa",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-03-19T20:28:49Z",
       "side": 1,
       "message": "But based on ranAndDidNotCrash(), the task should not be BOT_DIED, should it?\n\nMaybe add a debug log here?",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "464822f82bbead0f4169cb0e0d88b9a2f90d3725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd32940_2a660000",
+        "filename": "swarming/server/rpcs/tasks_get_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-19T21:10:59Z",
+      "side": 1,
+      "message": "Added logging and reformulated comment.\n\nWhat I meant by that comment is that I believe there\u0027s no 100% guarantee that task has performance stats even if it finished with e.g. TIMED_OUT or KILLED status (because Swarming task termination code is crap with no guarantees). If ranAndDidNotCrash() is true, it means performance stats may potentially exist, but there\u0027s no guarantee they are.",
+      "parentUuid": "a34c67cc_c2f72efa",
       "range": {
         "startLine": 68,
         "startChar": 22,

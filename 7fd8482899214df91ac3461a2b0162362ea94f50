@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da03f4fa_81ba942e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-19T21:10:59Z",
+      "side": 1,
+      "message": "Also stopped exporting CAS `items` list to BQ, since Python code doesn\u0027t actually export them (only the aggregated sum).",
+      "revId": "7fd8482899214df91ac3461a2b0162362ea94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
