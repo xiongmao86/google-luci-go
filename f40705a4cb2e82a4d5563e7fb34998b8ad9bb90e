@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77359eb8_09e339e7",
+        "filename": "common/testing/assert/interfaces/interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-20T21:35:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7994833d_4e21c2fa",
+      "revId": "f40705a4cb2e82a4d5563e7fb34998b8ad9bb90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0604fadf_7c277278",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-20T19:42:08Z",
       "side": 1,
       "message": "```suggestion\n// Package should contains comparisons such as should.Equal.\n//\n// These are meant to be used with the \u0027assert\u0027 library like:\n//\n//     import \"testing\"\n//     import . \"go.chromium.org/luci/common/testing/assert\"\n//     import \"go.chromium.org/luci/common/testing/assert/should\"\n//\n//     func TestSomething(t *testing.T) {\n//         Assert(t, something(), should.Equal(\"hello\"))\n//     }\n```",
+      "revId": "f40705a4cb2e82a4d5563e7fb34998b8ad9bb90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356fc652_41da4e38",
+        "filename": "common/testing/assert/should/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-20T21:35:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "0604fadf_7c277278",
       "revId": "f40705a4cb2e82a4d5563e7fb34998b8ad9bb90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
