@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096d1c03_6838da3f",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-20T21:49:42Z",
+      "side": 1,
+      "message": "Good question. It depends on how we want to handle changes to dataset name. With the how code is written, if we change a dataset, we\u0027ll still keep using existing ExportSchedule entity (since dataset is not part of the key). It means we\u0027ll start writing to the new dataset from the same exact point where old dataset ended.\n\nIf we use tableID(...) as the key (which has dataset as a part of it), we\u0027ll have a completely new ExportSchedule. It will hit ErrNoSuchEntity code path below and we\u0027ll end up with either gaps in exported events or duplications.\n\nSo I think using tableName is better. In fact, for similar reasons, we should probably stop using dataset as part of the TQ tasks deduplication keys. I did that change.\n\nThis is all theoretical since we have no plans to dynamically change dataset name yet.",
+      "parentUuid": "750d801f_149dcd3b",
+      "range": {
+        "startLine": 119,
+        "startChar": 28,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb0f3b2a_3eaeaec6",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-20T21:01:56Z",
       "side": 1,
       "message": "Do we need UTC here?",
+      "range": {
+        "startLine": 125,
+        "startChar": 25,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38655435_52484e10",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-20T21:49:42Z",
+      "side": 1,
+      "message": "IIRC, datastore wants UTC times. It doesn\u0027t matter when running \"for real\" since GAE runs in UTC as local time.",
+      "parentUuid": "eb0f3b2a_3eaeaec6",
       "range": {
         "startLine": 125,
         "startChar": 25,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfabfa34_c09e4c33",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-20T21:49:42Z",
+      "side": 1,
+      "message": "Yeah, though how to change it isn\u0027t very thought through. There\u0027s no plan yet to change it.",
+      "parentUuid": "00cf6a5e_f894d6de",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "400cf791_b29cdc30",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-20T21:01:56Z",
       "side": 1,
       "message": "naming nit: I think this should be named `sch` or `schedule`. `state` confuses me to `ExportState`",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d4f6e0_10ad3f71",
+        "filename": "swarming/server/bq/export_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-20T21:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "400cf791_b29cdc30",
       "range": {
         "startLine": 60,
         "startChar": 3,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32922531_7a2f8850",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-20T21:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488ad18c_689b3eac",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 7
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bf6f6b9_0e46fe08",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-03-20T21:01:56Z",
       "side": 1,
       "message": "To double check: ExportState has not been actually used, right? I see exportTask() is not implemented, ExportState should be written there, right?",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4ea3ee_696161c0",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-20T21:49:42Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "6bf6f6b9_0e46fe08",
       "range": {
         "startLine": 58,
         "startChar": 5,
