@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439ec430_095fb883",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/steps_tab.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-20T04:10:59Z",
+      "side": 1,
+      "message": "nit: `in the URL`",
+      "revId": "6e8ed6a9aeb3a369135620d5a1af64a7bd0a401e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
