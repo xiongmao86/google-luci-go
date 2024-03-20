@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750d801f_149dcd3b",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-20T21:01:56Z",
+      "side": 1,
+      "message": "Should this be tableName or tableID?",
+      "range": {
+        "startLine": 119,
+        "startChar": 28,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0f3b2a_3eaeaec6",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-20T21:01:56Z",
+      "side": 1,
+      "message": "Do we need UTC here?",
+      "range": {
+        "startLine": 125,
+        "startChar": 25,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00cf6a5e_f894d6de",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-20T21:01:56Z",
+      "side": 1,
+      "message": "Do we include this in case that the `exportDuration` constant was changed?",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400cf791_b29cdc30",
+        "filename": "swarming/server/bq/export_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-20T21:01:56Z",
+      "side": 1,
+      "message": "naming nit: I think this should be named `sch` or `schedule`. `state` confuses me to `ExportState`",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488ad18c_689b3eac",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-20T21:01:56Z",
+      "side": 1,
+      "message": "nit: add `is`",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 7
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf6f6b9_0e46fe08",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-20T21:01:56Z",
+      "side": 1,
+      "message": "To double check: ExportState has not been actually used, right? I see exportTask() is not implemented, ExportState should be written there, right?",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "13d590f5bbdf306d45a5b72d593aabee22481979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
