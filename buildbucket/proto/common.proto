@@ -14,6 +14,7 @@
 
 syntax = "proto3";
 
+
 package buildbucket.v2;
 
 option go_package = "go.chromium.org/luci/buildbucket/proto;buildbucketpb";
@@ -395,3 +396,4 @@ message HealthStatus {
   // See contact_team_email field in project_config.BuilderConfig
   string contact_team_email = 8;
 }
+

@@ -1432,6 +1432,304 @@ var _ interface {
 	ErrorName() string
 } = CipdSettingsValidationError{}
 
+// Validate checks the field values on CustomBuildMetricsConfig with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *CustomBuildMetricsConfig) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on CustomBuildMetricsConfig with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// CustomBuildMetricsConfigMultiError, or nil if none found.
+func (m *CustomBuildMetricsConfig) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *CustomBuildMetricsConfig) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	for idx, item := range m.GetCustomMetrics() {
+		_, _ = idx, item
+
+		if item == nil {
+			err := CustomBuildMetricsConfigValidationError{
+				field:  fmt.Sprintf("CustomMetrics[%v]", idx),
+				reason: "value is required",
+			}
+			if !all {
+				return err
+			}
+			errors = append(errors, err)
+		}
+
+		if all {
+			switch v := interface{}(item).(type) {
+			case interface{ ValidateAll() error }:
+				if err := v.ValidateAll(); err != nil {
+					errors = append(errors, CustomBuildMetricsConfigValidationError{
+						field:  fmt.Sprintf("CustomMetrics[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			case interface{ Validate() error }:
+				if err := v.Validate(); err != nil {
+					errors = append(errors, CustomBuildMetricsConfigValidationError{
+						field:  fmt.Sprintf("CustomMetrics[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			}
+		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+			if err := v.Validate(); err != nil {
+				return CustomBuildMetricsConfigValidationError{
+					field:  fmt.Sprintf("CustomMetrics[%v]", idx),
+					reason: "embedded message failed validation",
+					cause:  err,
+				}
+			}
+		}
+
+	}
+
+	if len(errors) > 0 {
+		return CustomBuildMetricsConfigMultiError(errors)
+	}
+
+	return nil
+}
+
+// CustomBuildMetricsConfigMultiError is an error wrapping multiple validation
+// errors returned by CustomBuildMetricsConfig.ValidateAll() if the designated
+// constraints aren't met.
+type CustomBuildMetricsConfigMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m CustomBuildMetricsConfigMultiError) Error() string {
+	var msgs []string
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m CustomBuildMetricsConfigMultiError) AllErrors() []error { return m }
+
+// CustomBuildMetricsConfigValidationError is the validation error returned by
+// CustomBuildMetricsConfig.Validate if the designated constraints aren't met.
+type CustomBuildMetricsConfigValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e CustomBuildMetricsConfigValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e CustomBuildMetricsConfigValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e CustomBuildMetricsConfigValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e CustomBuildMetricsConfigValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e CustomBuildMetricsConfigValidationError) ErrorName() string {
+	return "CustomBuildMetricsConfigValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e CustomBuildMetricsConfigValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sCustomBuildMetricsConfig.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = CustomBuildMetricsConfigValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = CustomBuildMetricsConfigValidationError{}
+
+// Validate checks the field values on CustomMetric with the rules defined in
+// the proto definition for this message. If any rules are violated, the first
+// error encountered is returned, or nil if there are no violations.
+func (m *CustomMetric) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on CustomMetric with the rules defined
+// in the proto definition for this message. If any rules are violated, the
+// result is a list of violation errors wrapped in CustomMetricMultiError, or
+// nil if none found.
+func (m *CustomMetric) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *CustomMetric) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if !_CustomMetric_Name_Pattern.MatchString(m.GetName()) {
+		err := CustomMetricValidationError{
+			field:  "Name",
+			reason: "value does not match regex pattern \"^(/[a-zA-Z0-9_-]+)+$\"",
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
+	// no validation rules for Description
+
+	for idx, item := range m.GetFields() {
+		_, _ = idx, item
+
+		if !_CustomMetric_Fields_Pattern.MatchString(item) {
+			err := CustomMetricValidationError{
+				field:  fmt.Sprintf("Fields[%v]", idx),
+				reason: "value does not match regex pattern \"^[A-Za-z_][A-Za-z0-9_]{,31}$\"",
+			}
+			if !all {
+				return err
+			}
+			errors = append(errors, err)
+		}
+
+	}
+
+	// no validation rules for Disabled
+
+	switch v := m.Class.(type) {
+	case *CustomMetric_MetricBase:
+		if v == nil {
+			err := CustomMetricValidationError{
+				field:  "Class",
+				reason: "oneof value cannot be a typed-nil",
+			}
+			if !all {
+				return err
+			}
+			errors = append(errors, err)
+		}
+		// no validation rules for MetricBase
+	default:
+		_ = v // ensures v is used
+	}
+
+	if len(errors) > 0 {
+		return CustomMetricMultiError(errors)
+	}
+
+	return nil
+}
+
+// CustomMetricMultiError is an error wrapping multiple validation errors
+// returned by CustomMetric.ValidateAll() if the designated constraints aren't met.
+type CustomMetricMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m CustomMetricMultiError) Error() string {
+	var msgs []string
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m CustomMetricMultiError) AllErrors() []error { return m }
+
+// CustomMetricValidationError is the validation error returned by
+// CustomMetric.Validate if the designated constraints aren't met.
+type CustomMetricValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e CustomMetricValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e CustomMetricValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e CustomMetricValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e CustomMetricValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e CustomMetricValidationError) ErrorName() string { return "CustomMetricValidationError" }
+
+// Error satisfies the builtin error interface
+func (e CustomMetricValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sCustomMetric.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = CustomMetricValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = CustomMetricValidationError{}
+
+var _CustomMetric_Name_Pattern = regexp.MustCompile("^(/[a-zA-Z0-9_-]+)+$")
+
+var _CustomMetric_Fields_Pattern = regexp.MustCompile("^[A-Za-z_][A-Za-z0-9_]{,31}$")
+
 // Validate checks the field values on BackendSetting_BuildSyncSetting with the
 // rules defined in the proto definition for this message. If any rules are
 // violated, the first error encountered is returned, or nil if there are no violations.
