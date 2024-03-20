@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7db50d0_b1831779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2024-03-20T20:41:32Z",
+      "side": 1,
+      "message": "I\u0027m -0 but deferring.  At a minimum staticcheck should run as part of presubmit (ideally also preupload). Dunno if it does already",
+      "revId": "021ab84b4b8fff9381bddacfcc2288dd2c6aeb54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
