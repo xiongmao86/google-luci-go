@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae2e21d_0a848131",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-20T04:09:45Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t// If it is the case, we will just skip those artifacts and log a warning.\n```",
+      "revId": "3a9aee9c1049c602d80a0753794126c5c9378c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
