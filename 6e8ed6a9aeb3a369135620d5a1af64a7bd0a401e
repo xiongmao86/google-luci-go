@@ -16,6 +16,24 @@
       "message": "nit: `in the URL`",
       "revId": "6e8ed6a9aeb3a369135620d5a1af64a7bd0a401e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28028e6_445223bb",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/steps_tab.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-20T22:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "439ec430_095fb883",
+      "revId": "6e8ed6a9aeb3a369135620d5a1af64a7bd0a401e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
