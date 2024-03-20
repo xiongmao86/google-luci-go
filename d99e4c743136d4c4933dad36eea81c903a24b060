@@ -16,6 +16,24 @@
       "message": "```suggestion\n\t// status of the artifact\u0027s parent test result.\n```",
       "revId": "d99e4c743136d4c4933dad36eea81c903a24b060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d648503_1efa8fba",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-20T04:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0bb7d04_bff0cb9d",
+      "revId": "d99e4c743136d4c4933dad36eea81c903a24b060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
