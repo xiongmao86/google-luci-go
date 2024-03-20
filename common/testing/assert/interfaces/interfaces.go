@@ -16,6 +16,9 @@
 // components of the testing library like TestingTB
 package interfaces
 
+// TestingTB exposes a subset of the testing.T interface from the standard
+// library.
+//
 // Keep this in sync with results.FakeTB.
 type TestingTB interface {
 	Helper()
