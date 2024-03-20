@@ -23,6 +23,11 @@ import { useAuthState } from '@/common/components/auth_state_provider';
 import { LinkifiedText } from '@/common/components/linkified_text';
 import { Timestamp } from '@/common/components/timestamp';
 import {
+  statusColor,
+  statusIcon,
+  statusText,
+} from '@/common/tools/tree_status/tree_status_utils';
+import {
   GeneralState,
   Status,
   generalStateToJSON,
@@ -75,40 +80,16 @@ interface GeneralStateDisplayProps {
 
 // Display component for a GeneralState value.
 const GeneralStateDisplay = ({ state }: GeneralStateDisplayProps) => {
-  const uppercase = generalStateToJSON(state);
-  const text = uppercase.charAt(0) + uppercase.substring(1).toLocaleLowerCase();
-  const icon =
-    state === GeneralState.OPEN ? (
-      <CheckCircleOutlineIcon />
-    ) : state === GeneralState.CLOSED ? (
-      <CancelIcon />
-    ) : state === GeneralState.THROTTLED ? (
-      <FlakyIcon />
-    ) : state === GeneralState.MAINTENANCE ? (
-      <ConstructionIcon />
-    ) : (
-      <></>
-    );
-  const color =
-    state === GeneralState.OPEN
-      ? 'var(--success-color)'
-      : state === GeneralState.CLOSED
-      ? 'var(--failure-color)'
-      : state === GeneralState.THROTTLED
-      ? 'var(--warning-text-color)'
-      : state === GeneralState.MAINTENANCE
-      ? 'var(--critical-failure-color)'
-      : 'inherit';
   return (
     <div
       style={{
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
-        color,
+        color: statusColor(state),
       }}
     >
-      {icon} {text}
+      {statusIcon(state, {})} {statusText(state)}
     </div>
   );
 };
