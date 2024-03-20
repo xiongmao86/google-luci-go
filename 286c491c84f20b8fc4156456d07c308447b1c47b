@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4c6a9b_c09fa39a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-20T05:35:11Z",
+      "side": 1,
+      "message": "PTAL. It is a mess again. I start fixing one thing and end up touching lots of things nearby. It is very hard to go and untouch them to split the CL in smaller bits. I hope this is not too overwhelming.",
+      "revId": "286c491c84f20b8fc4156456d07c308447b1c47b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d566dd_9790f206",
+        "filename": "swarming/server/bq/taskspb/bq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-20T05:35:11Z",
+      "side": 1,
+      "message": "This proto message isn\u0027t really used by anything yet, it is OK to change it in backward incompatible way.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "286c491c84f20b8fc4156456d07c308447b1c47b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
