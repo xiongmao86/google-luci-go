@@ -286,6 +286,8 @@ message Config {
 
   // The hostname of the Swarming server these VMs should connect to.
   string swarming = 6;
+  // The pool of the Swarming assosiated with this config.
+  string swarming_pool = 11;
 
   // The timeout of these VMs.
   // If no Swarming bot has connected by the timeout,
