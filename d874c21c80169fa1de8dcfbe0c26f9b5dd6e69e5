@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30e555e_fce97825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-20T08:20:06Z",
+      "side": 1,
+      "message": "Demo: https://15315-208b9f3-tainted-mwarton-monitoring-dot-luci-milo-dev.appspot.com/ui/labs/monitoring/chromium",
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
