@@ -12,6 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package interfaces contains all the interfaces necessary for the different
+// components of the testing library like TestingTB.
+//
+// If you are just using the assert or should libraries, you shouldn't
+// need to worry about this package.
 package interfaces
 
 // Keep this in sync with results.FakeTB.

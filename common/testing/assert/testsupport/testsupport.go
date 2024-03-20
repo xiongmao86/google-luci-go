@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// testsupport contains helpers for testing the assertion library.
+// Package testsupport contains helpers for testing the assertion library.
 package testsupport
 
 import (
