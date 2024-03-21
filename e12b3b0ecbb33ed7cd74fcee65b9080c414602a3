@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34595943_912f581a",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-03-21T05:20:17Z",
+      "side": 1,
+      "message": "I am not sure whether we should do `notifyNoBlame` or `notify` here. \n@Patrick, do you have any idea?",
+      "revId": "e12b3b0ecbb33ed7cd74fcee65b9080c414602a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
