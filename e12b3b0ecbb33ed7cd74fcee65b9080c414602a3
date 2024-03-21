@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c273ae84_9a76d79b",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-21T05:30:00Z",
+      "side": 1,
+      "message": "I assume you mean \u0027log\u0027? \u0027notify\u0027 is an overloaded term in this context, as this process is about notifying folks...",
+      "range": {
+        "startLine": 306,
+        "startChar": 63,
+        "endLine": 306,
+        "endChar": 69
+      },
+      "revId": "e12b3b0ecbb33ed7cd74fcee65b9080c414602a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34595943_912f581a",
         "filename": "luci_notify/notify/pubsub.go",
         "patchSetId": 1
@@ -14,6 +37,24 @@
       "writtenOn": "2024-03-21T05:20:17Z",
       "side": 1,
       "message": "I am not sure whether we should do `notifyNoBlame` or `notify` here. \n@Patrick, do you have any idea?",
+      "revId": "e12b3b0ecbb33ed7cd74fcee65b9080c414602a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf7ed60_ed7dd573",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-21T05:30:00Z",
+      "side": 1,
+      "message": "I think notifyNoBlame is what we want, otherwise we will email/take action every time we can\u0027t fetch a CL from gerrit.",
+      "parentUuid": "34595943_912f581a",
       "revId": "e12b3b0ecbb33ed7cd74fcee65b9080c414602a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
