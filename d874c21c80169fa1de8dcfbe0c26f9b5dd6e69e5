@@ -16,6 +16,121 @@
       "message": "Demo: https://15315-208b9f3-tainted-mwarton-monitoring-dot-luci-milo-dev.appspot.com/ui/labs/monitoring/chromium",
       "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa263bba_07927829",
+        "filename": "milo/ui/src/common/tools/tree_status/tree_status_utils.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-21T05:25:51Z",
+      "side": 1,
+      "message": "optional: just make this a component instead of a function?",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb89490_80748c80",
+        "filename": "milo/ui/src/monitoring/components/alerts/tree_status_card.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-21T05:25:51Z",
+      "side": 1,
+      "message": "nit: use\n```\n/**\n * doc\n */\n```\nso it can be captured by the IDE.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 59
+      },
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0a10db_71ae7a57",
+        "filename": "milo/ui/src/monitoring/components/alerts/tree_status_card.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-21T05:25:51Z",
+      "side": 1,
+      "message": "do we need to throw/log the query error?",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf672306_eeec8fa4",
+        "filename": "milo/ui/src/monitoring/components/alerts/tree_status_card.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-21T05:25:51Z",
+      "side": 1,
+      "message": "nit: `status?.length \u003d\u003d\u003d 0`\n\nAnd maybe add a comment\n```\n// If the server did not record any status change, default to open.\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 68
+      },
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92cd2b8f_937cb394",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-21T05:25:51Z",
+      "side": 1,
+      "message": "this is trying to align the sub tables?\nIt seems like this is not actually aligning the columns since the first column, failed test, does not have a fixed width.",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
