@@ -33,6 +33,24 @@
       "message": "The `updateReplicaStateOnSuccess` has this check as `if storedReplicaRev \u003e\u003d currentRevision.AuthDbRev`, should this check for equality also?",
       "revId": "f99fec6cf937488a147f6656592f66c71bde8a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe112b35_f7455924",
+        "filename": "auth_service/impl/model/replica.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-03-21T02:00:44Z",
+      "side": 1,
+      "message": "No, the revision comparison is different between success and failure. For updating on success, the last known replica state is compared to the revision of the AuthDB we just `POST`\u0027d to it. So if the last known state of the replica is already this revision, we don\u0027t need to update the last known state.\n\nFor failure though, the replica\u0027s revision was not changed. So in general we expect `oldReplicaRev` to still match the stored last known state of the replica. We can only deduce that the replica was successfully updated if the last known revision is strictly greater than `oldReplicaRev`.\n\nPython version: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/auth_service/replication.py;l\u003d680",
+      "parentUuid": "43f67287_b06cfb2b",
+      "revId": "f99fec6cf937488a147f6656592f66c71bde8a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
