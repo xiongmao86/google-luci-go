@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6718677f_79c9ba0f",
+        "filename": "auth_service/services/backend/dispatch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-03-21T06:24:21Z",
+      "side": 1,
+      "message": "This is not necessary in that the queue definitions in `queue.yaml` specifically target `backendv2`. However, I don\u0027t think `dispatch.yaml` should be deleted until it\u0027s no longer referenced in the GAE deployment process. So for now, I will keep it up-to-date.",
+      "revId": "eb2f572d3e4ae1a97b20d97c7f02cd1bd771d9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
