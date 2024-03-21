@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb74de7c_9617e045",
+        "filename": "luciexe/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-03-21T08:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "556e482b_25a25f4b",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "1569000f76d98fe4c91227b607784af07c926c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f395e683_1c4b64a4",
@@ -49,6 +73,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9401838e_f94a88b5",
+        "filename": "luciexe/build/step_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-03-21T08:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f395e683_1c4b64a4",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 0
+      },
+      "revId": "1569000f76d98fe4c91227b607784af07c926c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1458941e_f9ed4ff7",
@@ -62,6 +110,24 @@
       "writtenOn": "2024-03-19T21:36:56Z",
       "side": 1,
       "message": "Why is it necessary to call End in a defer block instead of calling it inline after the assertions?",
+      "revId": "1569000f76d98fe4c91227b607784af07c926c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fb560f_c45a64f6",
+        "filename": "luciexe/build/step_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-03-21T08:27:26Z",
+      "side": 1,
+      "message": "It\u0027s not, but it\u0027s the way this library is meant to be used (and documented as such). Basically, Step.End can detect if a panic is happening without recover\u0027ing.",
+      "parentUuid": "1458941e_f9ed4ff7",
       "revId": "1569000f76d98fe4c91227b607784af07c926c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
