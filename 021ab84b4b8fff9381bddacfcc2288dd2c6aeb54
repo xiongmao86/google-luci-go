@@ -16,6 +16,24 @@
       "message": "I\u0027m -0 but deferring.  At a minimum staticcheck should run as part of presubmit (ideally also preupload). Dunno if it does already",
       "revId": "021ab84b4b8fff9381bddacfcc2288dd2c6aeb54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b730a94_7a5a3d7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-21T16:51:05Z",
+      "side": 1,
+      "message": "There\u0027s a staticcheck bot that adds comments. The tree needs to be staticcheck clean before we can even think about turning on enforcement.",
+      "parentUuid": "b7db50d0_b1831779",
+      "revId": "021ab84b4b8fff9381bddacfcc2288dd2c6aeb54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
