@@ -201,3 +201,7 @@ func countTasks(c context.Context) error {
 	}
 	return nil
 }
+
+func dumpConfigsAsync(c context.Context) error {
+	return trigger(c, &tasks.DumpConfig{}, datastore.NewQuery(model.ConfigKind))
+}

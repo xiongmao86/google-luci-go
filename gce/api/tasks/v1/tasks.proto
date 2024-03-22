@@ -128,3 +128,8 @@ message DeleteStaleSwarmingBots {
   // The DeleteStaleSwarmingBot payload for the bot
   repeated DeleteStaleSwarmingBot bots = 1;
 }
+
+message DumpConfig {
+  // The ID of the config to dump.
+  string id = 1;
+}

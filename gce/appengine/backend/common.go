@@ -136,6 +136,7 @@ func registerTasks(dsp *tq.Dispatcher) {
 	dsp.RegisterTask(&tasks.DrainVM{}, drainVMQueueHandler, drainVMQueue, nil)
 	dsp.RegisterTask(&tasks.InspectSwarming{}, inspectSwarming, inspectSwarmingQueue, nil)
 	dsp.RegisterTask(&tasks.DeleteStaleSwarmingBots{}, deleteStaleSwarmingBots, deleteStaleSwarmingBotsQueue, nil)
+	dsp.RegisterTask(&tasks.DumpConfig{}, dumpConfig, dumpConfigQueue, nil)
 }
 
 // gceKey is the key to a *compute.Service in the context.
@@ -229,4 +230,5 @@ func InstallHandlers(r *router.Router, mw router.MiddlewareChain) {
 	r.GET("/internal/cron/audit-project", mw, newHTTPHandler(auditInstances))
 	r.GET("/internal/cron/drain-vms", mw, newHTTPHandler(drainVMsAsync))
 	r.GET("/internal/cron/inspect-swarming", mw, newHTTPHandler(inspectSwarmingAsync))
+	r.GET("/internal/cron/dump-configs", mw, newHTTPHandler(dumpConfigsAsync))
 }

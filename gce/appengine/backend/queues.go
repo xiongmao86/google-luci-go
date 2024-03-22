@@ -476,3 +476,11 @@ func reportQuota(c context.Context, payload proto.Message) error {
 	}
 	return nil
 }
+
+// dumpConfigQueue is the name of the dump config task handler queue.
+const dumpConfigQueue = "dump-config"
+
+// dumpConfig dumps the VM configs to BigQuery.
+func dumpConfig(c context.Context, payload proto.Message) error {
+	return nil
+}

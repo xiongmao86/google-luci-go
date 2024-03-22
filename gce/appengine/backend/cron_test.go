@@ -373,6 +373,21 @@ func TestCron(t *testing.T) {
 			})
 		})
 
+		Convey("dumpConfigsAsync", func() {
+			Convey("none", func() {
+				So(dumpConfigsAsync(c), ShouldBeNil)
+				So(tqt.GetScheduledTasks(), ShouldBeEmpty)
+			})
+
+			Convey("one", func() {
+				datastore.Put(c, &model.Config{
+					ID: "id",
+				})
+				So(dumpConfigsAsync(c), ShouldBeNil)
+				So(tqt.GetScheduledTasks(), ShouldHaveLength, 1)
+			})
+		})
+
 		Convey("trigger", func() {
 			Convey("none", func() {
 				So(trigger(c, &tasks.ManageBot{}, datastore.NewQuery(model.VMKind)), ShouldBeNil)
