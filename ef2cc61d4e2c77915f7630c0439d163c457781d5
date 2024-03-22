@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22675b46_ae02cdc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-22T20:18:27Z",
+      "side": 1,
+      "message": "jfyi, there are two different implementations under common/api/gerrit.\n\n1) gerrit.NewClient()\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/api/gerrit/gerrit.go\n\n2) gerrit.NewRESTClient()\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/api/gerrit/rest.go\n\nThey basically implement the same functionality, but one without proto, and one another with proto.\n\nOriginally, we happened to implement (1), but later on, we started implementing (2) with protos. For historical reasons, both clients are still being used and we happened to provide API functions to both client implementations.\n\n- Apps using the old client: https://source.chromium.org/search?q\u003d%22gerrit.NewClient%22\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:go%2F\n- Apps using the REST(new) client: https://source.chromium.org/search?q\u003d%22gerrit.NewRESTClient%22\u0026ss\u003dchromium%2Finfra%2Finfra:go%2F\n\nYou can implement the new API in the old client, but adding a TODO is also ok, like\n\n```\nfunc (c *Client) ListEmailAccounts(...) (...) {\n    // TODO: implement me.\n    panic(\"not implemented\")\n}\n```",
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd357764_58e15b01",
         "filename": "common/api/gerrit/rest.go",
         "patchSetId": 2
@@ -70,6 +87,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b5c8fb_32a3d5e5",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-22T20:18:27Z",
+      "side": 1,
+      "message": "Looking at the Gerrit API page, this is mapped to an existing entity, `EmailInfo`. \nhttps://gerrit-review.googlesource.com/Documentation/rest-api-accounts.html#email-info\n\nThis name lgtm, as we tend to match the exact entity names in this proto.",
+      "parentUuid": "ebcb228f_d0e6ec77",
+      "range": {
+        "startLine": 1509,
+        "startChar": 8,
+        "endLine": 1509,
+        "endChar": 17
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d5d927_1eedef3d",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-22T20:18:27Z",
+      "side": 1,
+      "message": "Add a message header comment with the following url.\n\n```\n// Source of truth:\n// https://gerrit-review.googlesource.com/Documentation/rest-api-accounts.html#email-info\n```",
+      "range": {
+        "startLine": 1509,
+        "startChar": 0,
+        "endLine": 1509,
+        "endChar": 19
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06e252a0_6b4ce91e",
@@ -106,6 +170,30 @@
       "writtenOn": "2024-03-22T19:38:26Z",
       "side": 1,
       "message": "Can this be any of the email addresses, linked in the Gerrit account? `User email address` may not sound clear what it means.",
+      "range": {
+        "startLine": 1516,
+        "startChar": 2,
+        "endLine": 1517,
+        "endChar": 19
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec331eb_76db077c",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-22T20:18:27Z",
+      "side": 1,
+      "message": "Tested with my own account, and querying with either account returns the same response. can you add an inline comment to indicate that this can be any of the email addresses linked to the Gerrit account to query for",
+      "parentUuid": "05f38893_48029e3a",
       "range": {
         "startLine": 1516,
         "startChar": 2,
