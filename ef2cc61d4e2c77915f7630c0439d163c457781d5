@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd357764_58e15b01",
+        "filename": "common/api/gerrit/rest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-22T19:38:26Z",
+      "side": 1,
+      "message": "to match with the other panic messages in `fake.go`\n```suggestion\n\tpanic(\"not implemented\")\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 21
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53867f3_94806ef7",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-22T19:38:26Z",
+      "side": 1,
+      "message": "```suggestion\n  // Returns the email addresses linked in the given Gerrit account.\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 71
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcb228f_d0e6ec77",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-22T19:38:26Z",
+      "side": 1,
+      "message": "The fields are not generic enough to applicable to all email info messages, but they look specific to the account email info. For example, pending_confirmation doesn\u0027t make sense to the general concept of email info.\n\nWDYT of renaming this to `AccountEmailInfo`?",
+      "range": {
+        "startLine": 1509,
+        "startChar": 8,
+        "endLine": 1509,
+        "endChar": 17
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e252a0_6b4ce91e",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-22T19:38:26Z",
+      "side": 1,
+      "message": "can you add field descriptions?",
+      "range": {
+        "startLine": 1510,
+        "startChar": 2,
+        "endLine": 1512,
+        "endChar": 32
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f38893_48029e3a",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-22T19:38:26Z",
+      "side": 1,
+      "message": "Can this be any of the email addresses, linked in the Gerrit account? `User email address` may not sound clear what it means.",
+      "range": {
+        "startLine": 1516,
+        "startChar": 2,
+        "endLine": 1517,
+        "endChar": 19
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
