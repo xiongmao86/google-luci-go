@@ -201,3 +201,8 @@ func countTasks(c context.Context) error {
 	}
 	return nil
 }
+
+// dumpConfigsAsync dumps VM configs to a BigQuery table.
+func dumpConfigsAsync(c context.Context) error {
+	return trigger(c, &tasks.DumpConfig{}, datastore.NewQuery(model.ConfigKind))
+}
