@@ -22,6 +22,30 @@
       },
       "revId": "19f162fa67f3d9d2561589c82462e0d07dbcc0c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae97459e_01550587",
+        "filename": "swarming/server/cmd/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-25T23:37:59Z",
+      "side": 1,
+      "message": "Yes, URL can stay the same. But the code that submits tasks will need to be updated to specify \"pubsub-v2\" queue.",
+      "parentUuid": "b83b863d_b4d62d6a",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "19f162fa67f3d9d2561589c82462e0d07dbcc0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
