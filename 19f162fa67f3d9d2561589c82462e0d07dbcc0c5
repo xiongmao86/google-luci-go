@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83b863d_b4d62d6a",
+        "filename": "swarming/server/cmd/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-25T23:35:27Z",
+      "side": 1,
+      "message": "I think we can still POST to the same URL. `tq` lib can handle it as long as the registration code in the Go service still use pubsub-go.",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "19f162fa67f3d9d2561589c82462e0d07dbcc0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
