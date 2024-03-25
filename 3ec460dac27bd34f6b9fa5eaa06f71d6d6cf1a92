@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ec820b_892dfd0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-25T23:16:53Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "3ec460dac27bd34f6b9fa5eaa06f71d6d6cf1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e83591f_8337a7b2",
+        "filename": "swarming/server/bq/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-25T23:16:53Z",
+      "side": 1,
+      "message": "This is just default page size when doing datastore queries.",
+      "range": {
+        "startLine": 136,
+        "startChar": 18,
+        "endLine": 136,
+        "endChar": 21
+      },
+      "revId": "3ec460dac27bd34f6b9fa5eaa06f71d6d6cf1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fde4c8c_e6adf929",
+        "filename": "swarming/server/bq/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-25T23:16:53Z",
+      "side": 1,
+      "message": "this is ultimately BQ limit (the real limit is 10MB per write, but I decided its probably better to avoid being very close to it and picked 5MB).",
+      "range": {
+        "startLine": 137,
+        "startChar": 18,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "3ec460dac27bd34f6b9fa5eaa06f71d6d6cf1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504e1d35_e1871225",
+        "filename": "swarming/server/bq/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-25T23:16:53Z",
+      "side": 1,
+      "message": "I decided to \"develop\" all exporters in parallel, since I noticed that previous attempts that concentrated on only one entity kind resulted in lots of copy-pasta when other entity types are added.\n\nMy plan is to finish TaskRequest exporter for real, while setting up structure for all other exporters in parallel, leaving their internal implementation bits as TODO (as in this CL).",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "3ec460dac27bd34f6b9fa5eaa06f71d6d6cf1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ffe5c2_33f0330d",
+        "filename": "swarming/server/bq/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-25T23:16:53Z",
+      "side": 1,
+      "message": "This will fetch TaskRequest and PerformanceStats in parallel to \"join\" them will TaskRunResult.",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "3ec460dac27bd34f6b9fa5eaa06f71d6d6cf1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
