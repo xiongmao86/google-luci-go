@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31edc6e4_5179ce01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-25T06:29:28Z",
+      "side": 1,
+      "message": "Both the clients do not seem to implement similar APIs. For example, the old client is missing APIs such as `ListChanges()` and `GetChange()` to name a few.\n\n\u003e but adding a TODO is also ok\n\nCurrently CV seems to only rely on the new client. Is implementing the old necessary? Would not implementing break anything?",
+      "parentUuid": "22675b46_ae02cdc0",
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd357764_58e15b01",
         "filename": "common/api/gerrit/rest.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-22T19:38:26Z",
       "side": 1,
       "message": "to match with the other panic messages in `fake.go`\n```suggestion\n\tpanic(\"not implemented\")\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 21
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c416f0a_1ba50bfa",
+        "filename": "common/api/gerrit/rest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-25T06:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd357764_58e15b01",
       "range": {
         "startLine": 101,
         "startChar": 8,
@@ -54,6 +96,30 @@
       "writtenOn": "2024-03-22T19:38:26Z",
       "side": 1,
       "message": "```suggestion\n  // Returns the email addresses linked in the given Gerrit account.\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 71
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a4d67a_22679d3c",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-25T06:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c53867f3_94806ef7",
       "range": {
         "startLine": 44,
         "startChar": 5,
@@ -134,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2fff70c_9a4dc398",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-25T06:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d5d927_1eedef3d",
+      "range": {
+        "startLine": 1509,
+        "startChar": 0,
+        "endLine": 1509,
+        "endChar": 19
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06e252a0_6b4ce91e",
@@ -147,6 +237,30 @@
       "writtenOn": "2024-03-22T19:38:26Z",
       "side": 1,
       "message": "can you add field descriptions?",
+      "range": {
+        "startLine": 1510,
+        "startChar": 2,
+        "endLine": 1512,
+        "endChar": 32
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30cffc7_bd6aad29",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-25T06:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06e252a0_6b4ce91e",
       "range": {
         "startLine": 1510,
         "startChar": 2,
@@ -194,6 +308,30 @@
       "side": 1,
       "message": "Tested with my own account, and querying with either account returns the same response. can you add an inline comment to indicate that this can be any of the email addresses linked to the Gerrit account to query for",
       "parentUuid": "05f38893_48029e3a",
+      "range": {
+        "startLine": 1516,
+        "startChar": 2,
+        "endLine": 1517,
+        "endChar": 19
+      },
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1567268e_81ee5527",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-25T06:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec331eb_76db077c",
       "range": {
         "startLine": 1516,
         "startChar": 2,
