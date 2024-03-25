@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b11c7ddd_a96cc1f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-25T07:05:30Z",
+      "side": 1,
+      "message": "\u003e Currently CV seems to only rely on the new client. Is implementing the old necessary?\n\nFirst of all, the library this CL and its child CL modify is luci-go/common/{api,proto}, not luci-go/cv. We try to maintain the common Gerrit proto and API such that other programs can also benefit from it. As the codesearch links show, many other apps use them.\n\nNo, it is not necessary to implement the API in the old one for LUCI CV. However, we have tried to keep both client libraries up to date. Yes, CV only needs one, but this library is not a CV library. this is the common Gerrit library.\n\n\u003e Would not implementing break anything?\n\nNo, it would not break anything. Again, this is the common Gerrit library we have maintained and kept well for all apps. Hence, when we update it, we try to make it available for both clients and the protos are as generic as possible so that all other peeps apps can benefit from the clients.\n\n\u003e Both the clients do not seem to implement similar APIs. For example, the old client is missing APIs such as ListChanges() and GetChange() to name a few.\n\nThe old client offers equivalent functions.\n- ChangeQuery() is equivalent to ListChanges()\n- ChangeDetails() is equivalent to GetChange()\n\nThere may be some APIs missing, but it\u0027s not intentional. If you find those, let me know.",
+      "parentUuid": "31edc6e4_5179ce01",
+      "revId": "ef2cc61d4e2c77915f7630c0439d163c457781d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd357764_58e15b01",
         "filename": "common/api/gerrit/rest.go",
         "patchSetId": 2
