@@ -22,8 +22,6 @@ import (
 
 	cloudds "cloud.google.com/go/datastore"
 	"github.com/apache/beam/sdks/v2/go/pkg/beam"
-	"github.com/apache/beam/sdks/v2/go/pkg/beam/core/graph/window"
-	"github.com/apache/beam/sdks/v2/go/pkg/beam/core/graph/window/trigger"
 	"github.com/apache/beam/sdks/v2/go/pkg/beam/log"
 	"github.com/apache/beam/sdks/v2/go/pkg/beam/register"
 
@@ -33,14 +31,13 @@ import (
 	"go.chromium.org/luci/gae/impl/cloud"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
-
 	"go.chromium.org/luci/logdog/dataflow/dsutils"
 )
 
 func init() {
 	beam.RegisterType(reflect.TypeOf((*backfillExpireAtFromCreatedFn)(nil)).Elem())
-	register.DoFn4x1(&backfillExpireAtFromCreatedFn{})
-	register.Emitter2[string, dsutils.NamespaceKey]()
+	register.DoFn3x1(&backfillExpireAtFromCreatedFn{})
+	register.Emitter2[string, dsutils.KeyBatch]()
 }
 
 type BackfillOptions struct {
@@ -61,52 +58,35 @@ type BackfillOptions struct {
 	Expiry time.Duration
 }
 
-// BackfillExpireAtFromCreated takes a PCollection<NamespaceKey> and updates all
-// the entities' ExpireAt timestamp from its Created timestamp according to
-// expiry.
-func BackfillExpireAtFromCreated(s beam.Scope, project string, nk beam.PCollection, opts BackfillOptions) beam.PCollection {
+// BackfillExpireAtFromCreated takes a PCollection<KeyBatch> and updates all the
+// entities' ExpireAt timestamp from its Created timestamp according to expiry.
+func BackfillExpireAtFromCreated(s beam.Scope, project string, logStreamKeys beam.PCollection, opts BackfillOptions) beam.PCollection {
 	s = s.Scope(fmt.Sprintf("logdog.backfill-expire-at.%s", project))
 
-	// Use a trigger to divide the window into smaller collections so hopefully
-	// the pipeline can don't have to retry the entire shard when an element
-	// fails to be processed.
-	nk = beam.WindowInto(
-		s,
-		window.NewGlobalWindows(),
-		nk,
-		beam.Trigger(
-			trigger.Repeat(
-				trigger.AfterProcessingTime().PlusDelay(10*time.Minute),
-			),
-		),
-		beam.PanesDiscard(),
-	)
-
-	// Group by PCollection key (`${namespace}-${shard}`) so they can be batched
-	// together.
-	groupedNk := beam.GroupByKey(s, nk)
-	failedNk := beam.ParDo(s, &backfillExpireAtFromCreatedFn{
+	failedKeys := beam.ParDo(s, &backfillExpireAtFromCreatedFn{
 		Project:          project,
 		Expiry:           opts.Expiry,
 		SkipCreatedAfter: opts.SkipCreatedAfter,
 		DryRun:           opts.DryRun,
-		MaxBatchSize:     opts.BatchSize,
-		Workers:          opts.Workers,
-	}, groupedNk)
+		UpdateBatchSize:  opts.BatchSize,
+	}, logStreamKeys)
 
 	// Try failed batches again but with less workers.
 	// It's ok if they fail yet again. We will just leave a bit of extra entities
 	// in the datastore. If we want, we can sweep all entities without expiry in
 	// the future.
-	groupedFailedNk := beam.GroupByKey(s, failedNk)
+	//
+	// Reshuffle so retry only happens after the all the key batches have been
+	// tried at least once.
+	failedKeys = beam.Reshuffle(s, failedKeys)
 	return beam.ParDo(s, &backfillExpireAtFromCreatedFn{
 		Project:          project,
 		Expiry:           opts.Expiry,
 		SkipCreatedAfter: opts.SkipCreatedAfter,
 		DryRun:           opts.DryRun,
-		MaxBatchSize:     opts.BatchSize,
+		UpdateBatchSize:  opts.BatchSize,
 		Workers:          1,
-	}, groupedFailedNk)
+	}, failedKeys)
 }
 
 // backfillExpireAtFromCreatedFn is a DoFn that backfills the ExpireAt timestamp
@@ -116,23 +96,24 @@ type backfillExpireAtFromCreatedFn struct {
 	Expiry           time.Duration
 	SkipCreatedAfter time.Time
 	DryRun           bool
-	MaxBatchSize     int
+	UpdateBatchSize  int
 	Workers          int
 
-	withEnv        func(context.Context) context.Context
-	skippedCounter beam.Counter
-	updatedCounter beam.Counter
-	failedCounter  beam.Counter
+	withDatastoreEnv func(context.Context) context.Context
+	skippedCounter   beam.Counter
+	updatedCounter   beam.Counter
+	notFoundCounter  beam.Counter
+	failedCounter    beam.Counter
 }
 
 // Setup implements beam DoFn protocol.
 func (fn *backfillExpireAtFromCreatedFn) Setup(ctx context.Context) error {
-	if fn.withEnv == nil {
+	if fn.withDatastoreEnv == nil {
 		client, err := cloudds.NewClient(ctx, fn.Project)
 		if err != nil {
 			return errors.Annotate(err, "failed to construct cloud datastore client").Err()
 		}
-		fn.withEnv = func(ctx context.Context) context.Context {
+		fn.withDatastoreEnv = func(ctx context.Context) context.Context {
 			return (&cloud.ConfigLite{
 				ProjectID: fn.Project,
 				DS:        client,
@@ -143,6 +124,7 @@ func (fn *backfillExpireAtFromCreatedFn) Setup(ctx context.Context) error {
 	namespace := fmt.Sprintf("logdog.backfill-expire-at.%s", fn.Project)
 	fn.skippedCounter = beam.NewCounter(namespace, "skipped")
 	fn.updatedCounter = beam.NewCounter(namespace, "updated")
+	fn.notFoundCounter = beam.NewCounter(namespace, "not-found")
 	fn.failedCounter = beam.NewCounter(namespace, "failed")
 
 	return nil
@@ -151,62 +133,39 @@ func (fn *backfillExpireAtFromCreatedFn) Setup(ctx context.Context) error {
 // ProcessElement implements beam DoFn protocol.
 func (fn *backfillExpireAtFromCreatedFn) ProcessElement(
 	ctx context.Context,
-	eleKey string,
-	loadKey func(*dsutils.NamespaceKey) bool,
-	emit func(string, dsutils.NamespaceKey),
+	keyBatch dsutils.KeyBatch,
+	emit func(dsutils.KeyBatch),
 ) error {
-	ctx = fn.withEnv(ctx)
-
-	var nk dsutils.NamespaceKey
-	if !loadKey(&nk) {
+	// Short circuit if there's nothing in the batch.
+	if len(keyBatch.Keys) == 0 {
 		return nil
 	}
-	namespace := nk.Namespace
-	ctx, err := info.Namespace(ctx, namespace)
-	if err != nil {
-		return errors.Annotate(err, "failed to apply namespace: `%s`", namespace).Err()
-	}
 
-	reportError := func(err error, batch []*datastore.Key) {
-		// Log the error and send the batch to the next stage instead of triggering
-		// an error so the worker can keep progressing.
-		log.Errorf(ctx, "%v", err)
-		for _, failedNk := range batch {
-			emit(eleKey, dsutils.NamespaceKey{Namespace: namespace, Key: failedNk})
-		}
+	// Setup query context.
+	ctx = fn.withDatastoreEnv(ctx)
+	ctx, err := info.Namespace(ctx, keyBatch.Namespace)
+	if err != nil {
+		return errors.Annotate(err, "failed to apply namespace: `%s`", keyBatch.Namespace).Err()
 	}
 
 	return parallel.WorkPool(fn.Workers, func(c chan<- func() error) {
-		nextBatch := make([]*datastore.Key, 0, fn.MaxBatchSize)
-
-		// Keep acquiring and processing batches.
-		for {
-			nextBatch = append(nextBatch, nk.Key)
-
-			if len(nextBatch) == fn.MaxBatchSize {
-				currentBatch := nextBatch
-				c <- func() error {
-					err := fn.flushBatch(ctx, currentBatch)
-					if err != nil {
-						reportError(err, currentBatch)
-					}
+		for i := 0; i*fn.UpdateBatchSize < len(keyBatch.Keys); i++ {
+			keys := keyBatch.Keys[i*fn.UpdateBatchSize : min((i+1)*fn.UpdateBatchSize, len(keyBatch.Keys))]
+			c <- func() error {
+				err := fn.updateEntities(ctx, keys)
+				// In case of a datastore error, log the error and send the batch to the next
+				// stage instead of returning an error so the worker can keep progressing.
+				// Some keys might've been processed already. But it doesn't hurt to
+				// retry them.
+				if err != nil {
+					fn.failedCounter.Inc(ctx, int64(len(keys)*2))
+					log.Errorf(ctx, "%v", err)
+					emit(dsutils.KeyBatch{Namespace: keyBatch.Namespace, Keys: keys})
 					return nil
 				}
-				nextBatch = make([]*datastore.Key, 0, fn.MaxBatchSize)
-			}
 
-			if !loadKey(&nk) {
-				break
+				return nil
 			}
-		}
-
-		// Process the remaining items in the batch.
-		c <- func() error {
-			err := fn.flushBatch(ctx, nextBatch)
-			if err != nil {
-				reportError(err, nextBatch)
-			}
-			return nil
 		}
 	})
 }
@@ -218,27 +177,52 @@ type entityWithCreatedAndExpireAt struct {
 	Extra    datastore.PropertyMap `gae:",extra"`
 }
 
-func (fn *backfillExpireAtFromCreatedFn) flushBatch(
+func (fn *backfillExpireAtFromCreatedFn) updateEntities(
 	ctx context.Context,
-	keys []*datastore.Key,
+	logStreamKeys []*datastore.Key,
 ) error {
-	if len(keys) == 0 {
-		return nil
-	}
-
-	entities := make([]*entityWithCreatedAndExpireAt, 0, len(keys))
-	for _, k := range keys {
+	// Prepare the entity list to read.
+	entities := make([]*entityWithCreatedAndExpireAt, 0, len(logStreamKeys)*2)
+	for _, streamKey := range logStreamKeys {
 		entities = append(entities, &entityWithCreatedAndExpireAt{
-			Key: k,
+			Key: streamKey,
+		})
+
+		// Also update the corresponding LogStreamState.
+		stateKey := streamKey.KeyContext().NewKey("LogStreamState", "", 1, streamKey)
+		entities = append(entities, &entityWithCreatedAndExpireAt{
+			Key: stateKey,
 		})
 	}
+
+	// Read the entities.
 	err := datastore.Get(ctx, entities)
 	if err != nil {
-		return err
+		me := err.(errors.MultiError)
+		lme := errors.NewLazyMultiError(len(me))
+		for i, ierr := range me {
+			if ierr == datastore.ErrNoSuchEntity {
+				ierr = nil        // ignore ErrNoSuchEntity
+				entities[i] = nil // nil out the entity, so we can skip it later.
+			}
+			lme.Assign(i, ierr)
+		}
+
+		// Return an error only if we encounter an error other than ErrNoSuchEntity.
+		if err := lme.Get(); err != nil {
+			return errors.Annotate(err, "failed to read entities").Err()
+		}
 	}
 
+	// Get the list of entities to update.
+	notFound := 0
 	updatedEntities := make([]*entityWithCreatedAndExpireAt, 0, len(entities))
 	for _, entity := range entities {
+		if entity == nil {
+			notFound++
+			continue
+		}
+
 		createdAt := entity.Created
 
 		// If somehow the created timestamp is not defined, make it expire in
@@ -264,15 +248,16 @@ func (fn *backfillExpireAtFromCreatedFn) flushBatch(
 		updatedEntities = append(updatedEntities, entity)
 	}
 
+	// Update the entities.
 	if !fn.DryRun {
 		err := datastore.Put(ctx, updatedEntities)
 		if err != nil {
-			fn.failedCounter.Inc(ctx, int64(len(keys)))
 			return errors.Annotate(err, "failed to Put entities").Err()
 		}
 	}
 
 	fn.updatedCounter.Inc(ctx, int64(len(updatedEntities)))
-	fn.skippedCounter.Inc(ctx, int64(len(keys)-len(updatedEntities)))
+	fn.skippedCounter.Inc(ctx, int64(len(entities)-len(updatedEntities)-notFound))
+	fn.notFoundCounter.Inc(ctx, int64(notFound))
 	return nil
 }
