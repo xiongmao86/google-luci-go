@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f7a598_0e3faacf",
+        "filename": "gae/impl/memory/datastore_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-26T23:36:06Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is the right place for this unit test.\n\nOriginally I wanted to put it in the datastore wrapper library, but I kept hitting circular import problems so I moved it here.",
+      "revId": "2cdecec32b5a192216dd203ee839e643237e5f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac2ddaf_89a3c4fc",
+        "filename": "gae/impl/memory/datastore_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-26T23:36:06Z",
+      "side": 1,
+      "message": "As it stands right now, this test FAILS with the error messages:\n\n```\n...--- FAIL: TestComputedIDStruct (0.00s)                                                                                                                    \n    datastore_test.go:984: unexpected error: key [dev~app::/computedIDStruct,0] is incomplete: datastore: invalid key                                        \n    datastore_test.go:988: unexpected value for data 0 \n```\n\nI\u0027m included the test anyway as part of this CL because I think this is a reasonable way to implement the desired functionality and it is surprising that it doesn\u0027t actually work.",
+      "revId": "2cdecec32b5a192216dd203ee839e643237e5f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
