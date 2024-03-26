@@ -18,6 +18,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6cc3c4_3a158a62",
+        "filename": "buildbucket/appengine/frontend/queue.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-26T18:52:59Z",
+      "side": 1,
+      "message": "nit: this comment will no longer be true. We can remove it. The same for all the rest.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 61
+      },
+      "revId": "b9a64215387ed75a0a9909bc53778870944f0305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77459ef_39a33812",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-03-26T18:52:59Z",
+      "side": 1,
+      "message": "I\u0027m thinking we probably should split yaml and tasks.go changes into 2 CLs, roll out queue.yaml first in Prod. Creating queues will take a bit time. If we roll out at the same time, it may see some not_found error due to the queues haven\u0027t been created it.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "b9a64215387ed75a0a9909bc53778870944f0305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6a38e70b_920c6955",
