@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535c0ff7_c105cb7d",
+        "filename": "analysis/internal/testresults/gerritchangelists/fetch_owner_kinds.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-26T00:21:05Z",
+      "side": 1,
+      "message": "Future note: it would be good if we could surface these warnings to project owners rather than having to follow up ourselves.  Not sure how to do this though...",
+      "revId": "db76c773095fc94e9475cab4ce6813e2b9115d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
