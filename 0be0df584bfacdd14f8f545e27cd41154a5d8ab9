@@ -16,6 +16,29 @@
       "message": "Is this still needed?",
       "revId": "0be0df584bfacdd14f8f545e27cd41154a5d8ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "237bbdf1_e55e92f5",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-26T00:36:55Z",
+      "side": 1,
+      "message": "These should already have the ExpireAt timestamp set so no update is required at all?",
+      "range": {
+        "startLine": 252,
+        "startChar": 51,
+        "endLine": 254,
+        "endChar": 68
+      },
+      "revId": "0be0df584bfacdd14f8f545e27cd41154a5d8ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
