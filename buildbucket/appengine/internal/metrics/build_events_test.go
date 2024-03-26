@@ -24,7 +24,9 @@ import (
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
+	"go.chromium.org/luci/gae/impl/memory"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
 
@@ -51,7 +53,30 @@ func TestBuildEvents(t *testing.T) {
 	t.Parallel()
 
 	Convey("Works", t, func() {
-		ctx, _ := tsmon.WithDummyInMemory(context.Background())
+		settingsCfg := &pb.SettingsCfg{
+			CustomBuildMetricsConfig: &pb.CustomBuildMetricsConfig{
+				CustomMetrics: []*pb.CustomMetric{
+					&pb.CustomMetric{
+						Name:        "custommetric/started",
+						Description: "test description",
+						Fields:      []string{"field1", "field2"},
+						Disabled:    false,
+						Class:       &pb.CustomMetric_MetricBase{MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED},
+					},
+					&pb.CustomMetric{
+						Name:        "custommetric/created",
+						Description: "test description",
+						Fields:      []string{"field1", "field2"},
+						Disabled:    false,
+						Class:       &pb.CustomMetric_MetricBase{MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED},
+					},
+				},
+			},
+		}
+		ctx := memory.Use(context.Background())
+		config.SetTestSettingsCfg(ctx, settingsCfg)
+		ctx, _ = tsmon.WithDummyInMemory(ctx)
+		DeclareCustomMetrics(ctx)
 		ctx = WithServiceInfo(ctx, "svc", "job", "ins")
 		ctx = WithBuilder(ctx, "project", "bucket", "builder")
 		store := tsmon.Store(ctx)

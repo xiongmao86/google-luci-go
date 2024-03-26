@@ -40,6 +40,7 @@ func BuildCreated(ctx context.Context, b *model.Build) {
 	// V2
 	ctx = WithBuilder(ctx, bpb.Project, bpb.Bucket, bpb.Builder)
 	V2.BuildCountCreated.Add(ctx, 1, b.ExperimentsString())
+	InsertCustomMetricsBaseCreated(ctx, b)
 }
 
 // BuildStarted updates metrics for a build start event.
