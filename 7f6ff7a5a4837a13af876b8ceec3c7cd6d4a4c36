@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ab85c6_1ad20ea8",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-26T23:46:04Z",
+      "side": 1,
+      "message": "In Buildbucket we [save the bq client in context](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/frontend/main.go;l\u003d104), have you considered that?",
+      "range": {
+        "startLine": 112,
+        "startChar": 26,
+        "endLine": 112,
+        "endChar": 32
+      },
+      "revId": "7f6ff7a5a4837a13af876b8ceec3c7cd6d4a4c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
