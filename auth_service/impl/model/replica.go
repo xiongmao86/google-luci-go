@@ -28,6 +28,8 @@ import (
 	"strings"
 	"time"
 
+	"google.golang.org/appengine"
+	"google.golang.org/appengine/urlfetch"
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/clock"
@@ -35,7 +37,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
-	"go.chromium.org/luci/gae/service/urlfetch"
 	"go.chromium.org/luci/server/auth/service/protocol"
 )
 
@@ -350,26 +351,27 @@ func postToReplica(ctx context.Context, replicaURL string, authDBBlob []byte,
 		headers.Add("X-Appengine-Inbound-Appid", info.AppID(ctx))
 	}
 
-	// This deadline corresponds to:
-	// - 60 sec for GAE foreground request; plus
-	// - 10 sec to account for URL Fetch lag.
-	c, cancel := clock.WithTimeout(ctx, 70*time.Second)
-	defer cancel()
-	client := &http.Client{
-		Transport: urlfetch.Get(c),
-		// Don't follow redirects (required for 'X-Appengine-Inbound-Appid'
-		// to work).
-		CheckRedirect: func(req *http.Request, via []*http.Request) error {
-			return http.ErrUseLastResponse
-		},
-	}
-	res, err := client.Do(&http.Request{
+	req := &http.Request{
 		Method:        "POST",
 		URL:           requestTarget,
 		Header:        headers,
 		Body:          io.NopCloser(bytes.NewReader(authDBBlob)),
 		ContentLength: int64(len(authDBBlob)),
-	})
+	}
+
+	aeCtx := appengine.NewContext(req)
+	client := urlfetch.Client(aeCtx)
+	// Don't follow redirects (required for 'X-Appengine-Inbound-Appid'
+	// to work).
+	client.CheckRedirect = func(*http.Request, []*http.Request) error {
+		return http.ErrUseLastResponse
+	}
+
+	// Set a 60 sec timeout for the request.
+	c, cancel := clock.WithTimeout(ctx, 60*time.Second)
+	defer cancel()
+	res, err := client.Do(req.WithContext(c))
+
 	if err != nil {
 		return nil, &ReplicaUpdateError{
 			RootErr: err,
@@ -447,11 +449,6 @@ func postToReplica(ctx context.Context, replicaURL string, authDBBlob []byte,
 func getURLFetchServiceID(ctx context.Context) string {
 	if info.IsDevAppServer(ctx) {
 		return "LOCAL"
-	}
-
-	hostnameParts := strings.Split(info.DefaultVersionHostname(ctx), ".")
-	if len(hostnameParts) >= 3 {
-		return strings.ToUpper(hostnameParts[len(hostnameParts)-2])
 	}
 
 	return "APPSPOT"
