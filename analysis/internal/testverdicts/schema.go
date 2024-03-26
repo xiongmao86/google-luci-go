@@ -77,7 +77,7 @@ func generateRowSchema() (schema bigquery.Schema, err error) {
 	fdcl, _ := descriptor.MessageDescriptorProto(&pb.Changelist{})
 	fdtmd, _ := descriptor.MessageDescriptorProto(&pb.TestMetadata{})
 	fdtl, _ := descriptor.MessageDescriptorProto(&pb.TestLocation{})
-	fdbtc, _ := descriptor.MessageDescriptorProto(&pb.BugTrackingComponent{})
+	fdbtc, _ := descriptor.MessageDescriptorProto(&pb.BugComponent{})
 	fdset := &desc.FileDescriptorSet{File: []*desc.FileDescriptorProto{
 		fd, fdsp, fdfr, fdsrc, fdgc, fdcl, fdtmd, fdtl, fdbtc,
 	}}

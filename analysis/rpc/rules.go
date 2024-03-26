@@ -472,6 +472,14 @@ func (*rulesServer) LookupBug(ctx context.Context, req *pb.LookupBugRequest) (*p
 	}, nil
 }
 
+func (*rulesServer) PrepareDefaults(ctx context.Context, req *pb.PrepareDefaultsRequest) (*pb.PrepareDefaultsResponse, error) {
+	return nil, appstatus.Errorf(codes.Unimplemented, "not yet implemented")
+}
+
+func (*rulesServer) CreateWithNewIssue(ctx context.Context, req *pb.CreateRuleWithNewIssueRequest) (*pb.Rule, error) {
+	return nil, appstatus.Errorf(codes.Unimplemented, "not yet implemented")
+}
+
 func createRulePB(r *rules.Entry, cfg *configpb.ProjectConfig, mask ruleMask) *pb.Rule {
 	definition := ""
 	if mask.IncludeDefinition {
