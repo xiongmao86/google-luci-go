@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e06cc4f_2c014c78",
+        "filename": "analysis/internal/testverdicts/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-26T04:58:27Z",
+      "side": 0,
+      "message": "This was pulling in the wrong proto, but it was still working as the actual proto was in the same file as one of these other protos. When we moved the actual BugComponent proto we were using to a new file, it stopped working.",
+      "range": {
+        "startLine": 80,
+        "startChar": 51,
+        "endLine": 80,
+        "endChar": 71
+      },
+      "revId": "2c27f203c153329a6662df3630faefa8afe49f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
