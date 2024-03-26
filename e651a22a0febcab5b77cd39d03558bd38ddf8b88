@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c0ce84_843b36f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-26T00:24:22Z",
+      "side": 1,
+      "message": "I launch the server locally to verify real BQ interactions (using `-cloud-project chromium-swarm-dev` to point it to chromium-swarm-dev datastore, since I need real entities to export). This CL makes this process less scary.",
+      "revId": "e651a22a0febcab5b77cd39d03558bd38ddf8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
