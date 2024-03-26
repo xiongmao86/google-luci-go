@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89980a2_0e9bdf4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-03-26T22:42:05Z",
+      "side": 1,
+      "message": "We can try this out first. We might also need to change `chromebuild-startup.py` to start after `google-startup-scripts.service` since it is also calling the swarming agent.",
+      "revId": "48f81d9fd582fbeb4bb7f1ae0a885d3010d652a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
