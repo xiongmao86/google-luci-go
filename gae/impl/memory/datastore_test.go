@@ -932,3 +932,59 @@ func TestConcurrentTxn(t *testing.T) {
 		}
 	})
 }
+
+// computedIDStruct is a struct that computes the $id property.
+type computedIDStruct struct {
+	prefix string
+	suffix string
+	data   int
+}
+
+// Check that our computedIDStruct is a PropertyLoadSaver.
+var _ ds.PropertyLoadSaver = &computedIDStruct{}
+
+// Save builds a new ID field by joining together the prefix and suffix with a `-` in the middle.
+func (s *computedIDStruct) Save(withMeta bool) (ds.PropertyMap, error) {
+	propertyMap, err := ds.GetPLS(s).Save(withMeta)
+	if err != nil {
+		return nil, err
+	}
+	propertyMap.SetMeta("id", fmt.Sprintf("%s-%s", s.prefix, s.suffix))
+	return propertyMap, nil
+}
+
+// Load just passes through to the default implementation.
+func (s *computedIDStruct) Load(propertyMap ds.PropertyMap) error {
+	return ds.GetPLS(s).Load(propertyMap)
+}
+
+// TestComputedIDStruct tests that reading and writing a ComputedIDStruct works.
+func TestComputedIDStruct(t *testing.T) {
+	t.Parallel()
+
+	ctx := Use(context.Background())
+	ds.GetTestable(ctx).Consistent(true)
+
+	record := &computedIDStruct{
+		prefix: "head",
+		suffix: "tail",
+		data:   500,
+	}
+	err := ds.Put(ctx, record)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	extractor := &computedIDStruct{
+		prefix: "head",
+		suffix: "tail",
+	}
+	err = ds.Get(ctx, extractor)
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+
+	if extractor.data != 400 {
+		t.Errorf("unexpected value for data %d", extractor.data)
+	}
+}
