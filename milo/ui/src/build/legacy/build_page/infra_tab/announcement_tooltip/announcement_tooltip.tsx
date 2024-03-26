@@ -18,7 +18,8 @@ import { useClickAway, useLocalStorage, useTimeout } from 'react-use';
 
 import { HtmlTooltip } from '@/common/components/html_tooltip';
 
-const HIDE_NEW_INFRA_TAB_NOTIFICATION_KEY = 'hide-new-infra-tab-notification';
+const HIDE_NEW_INFRA_TAB_NOTIFICATION_KEY =
+  'hide-new-infra-tab-notification-v2';
 
 export interface InfraTabAnnouncementTooltipProps {
   readonly children: JSX.Element;
@@ -53,7 +54,9 @@ export function InfraTabAnnouncementTooltip({
             padding: '10px 5px 0px 5px',
           }}
         >
-          Infra details & build steps have been moved to the infra tab.
+          Infra details & build steps have been moved to the infra tab. You can
+          use the page settings menu on the top-right corner to change the
+          default tab to infra tab.
           <Box sx={{ display: 'grid', gridTemplateColumns: '1fr auto' }}>
             <Box />
             <Button
