@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b9fd78_6eca9532",
+        "filename": "gce/appengine/backend/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-26T23:46:13Z",
+      "side": 1,
+      "message": "I thought to follow the pattern w/ other cron jobs. Deprecated it in the new PS.",
+      "parentUuid": "42544f8e_f0c5eb12",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 72
+      },
+      "revId": "4be9885054c6847adceb00983831d048961d4a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e16998f0_7c7b76e3",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82873116_f26c03d3",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-26T23:46:13Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "e16998f0_7c7b76e3",
+      "revId": "4be9885054c6847adceb00983831d048961d4a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5be185a_f9f24408",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-03-23T00:24:53Z",
       "side": 1,
       "message": "nits: probably 1 minute is the goal, I think for now we are ok with any time, maybe we can start from 10 minutes.",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "4be9885054c6847adceb00983831d048961d4a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24bec860_4d79532e",
+        "filename": "gce/appengine/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-26T23:46:13Z",
+      "side": 1,
+      "message": "As count-vm run every 2 mins, so dumping InstanceCount shorter than it isn\u0027t useful I think.",
+      "parentUuid": "d5be185a_f9f24408",
       "range": {
         "startLine": 25,
         "startChar": 18,
