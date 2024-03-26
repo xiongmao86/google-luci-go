@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77724b5d_3b804849",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-26T06:43:57Z",
+      "side": 1,
+      "message": "Also describe how steps refer to a build instruction (i.e. what tag to use)",
+      "revId": "9b83061435df5fb92166d0d3f34880421e1940e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
