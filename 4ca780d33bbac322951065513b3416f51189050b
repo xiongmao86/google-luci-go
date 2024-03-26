@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50439895_58834f68",
+        "filename": "analysis/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-26T01:53:54Z",
+      "side": 1,
+      "message": "Yes, it will be dropped after we drain the old task queue.\nI can\u0027t use the same proto as LUCI task queue framework identifies the task queue based on the message proto.",
+      "parentUuid": "eb280c54_d6f3b7eb",
+      "revId": "4ca780d33bbac322951065513b3416f51189050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce4d3d2a_b5bc9161",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-26T01:43:34Z",
       "side": 1,
       "message": "task",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "4ca780d33bbac322951065513b3416f51189050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06431465_3360b2eb",
+        "filename": "analysis/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-26T01:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce4d3d2a_b5bc9161",
       "range": {
         "startLine": 52,
         "startChar": 33,
