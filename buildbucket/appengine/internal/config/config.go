@@ -28,7 +28,11 @@ import (
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
-const settingsCfgFilename = "settings.cfg"
+const (
+	settingsCfgFilename      = "settings.cfg"
+	customMetricNamePattern  = "^(/[a-zA-Z0-9_-]+)+$"
+	customMetricFieldPattern = "^[A-Za-z_][A-Za-z0-9_]{,31}$"
+)
 
 // Cached settings config.
 var cachedSettingsCfg = cfgcache.Register(&cfgcache.Entry{
@@ -56,6 +60,11 @@ func validateSettingsCfg(ctx *validation.Context, configSet, path string, conten
 	if s := cfg.Swarming; s != nil {
 		ctx.Enter("swarming")
 		validateSwarmingSettings(ctx, s)
+		ctx.Exit()
+	}
+	if c := cfg.CustomBuildMetricsConfig; c != nil {
+		ctx.Enter("CustomBuildMetricsConfig")
+		validateCustomBuildMetricsConfig(ctx, c)
 		ctx.Exit()
 	}
 
@@ -120,6 +129,18 @@ func validateSwarmingSettings(ctx *validation.Context, s *pb.SwarmingSettings) {
 		ctx.Enter("kitchen_package")
 		validatePackage(ctx, kitchen)
 		ctx.Exit()
+	}
+}
+
+func validateCustomBuildMetricsConfig(ctx *validation.Context, c *pb.CustomBuildMetricsConfig) {
+	for _, m := range c.CustomMetrics {
+		validateRegex(ctx, m.Name, []string{customMetricNamePattern})
+		if m.Description == "" {
+			ctx.Errorf("description unspecified")
+		}
+		for _, f := range m.Fields {
+			validateRegex(ctx, f, []string{customMetricFieldPattern})
+		}
 	}
 }
 
