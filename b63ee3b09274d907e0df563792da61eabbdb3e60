@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125d6137_0846320c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-26T22:57:35Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis concludes the overall BQ export flow. Now just need to finish TODOs and fix proto schemas (to use float instead of time.Duration and string with JSON instead of struct.Struct).",
+      "revId": "b63ee3b09274d907e0df563792da61eabbdb3e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
