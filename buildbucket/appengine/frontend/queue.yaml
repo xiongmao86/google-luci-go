@@ -31,3 +31,31 @@ queue:
   # TODO(crbug/1328646): Switch to backend-go once it exists.
   target: default-go
   rate: 500/s
+- name: finalize-resultdb-go
+  # TODO(crbug/1042991): Target backend-go once it exists.
+  target: default-go
+  rate: 500/s
+- name: cancel-build
+  # TODO(crbug/1042991): Target backend-go once it exists.
+  target: default-go
+  rate: 500/s
+- name: export-bigquery-go
+  # TODO(crbug/1042991): Target backend-go once it exists.
+  target: default-go
+  rate: 500/s
+- name: check-build-liveness
+  # TODO(crbug/1042991): Target backend-go once it exists.
+  target: default-go
+  rate: 500/s
+- name: create-backend-task-go
+  # TODO(crbug/1328646): Switch to backend-go once it exists.
+  target: default-go
+  rate: 500/s
+- name: sync-builds-with-backend-tasks
+  # TODO(crbug/1328646): Switch to backend-go once it exists.
+  target: default-go
+  rate: 500/s
+- name: cancel-backend-task
+  # TODO(crbug/1042991): Target backend-go once it exists.
+  target: default-go
+  rate: 500/s
