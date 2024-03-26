@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64ffaa52_1034dd09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-26T00:37:20Z",
+      "side": 1,
+      "message": "I prefer using this pipeline over the JS one.\n\nThe main reasons are:\n1. The JS based bulk delete template is actually a lot slower than this one.\nDollar cost wise they should be similar (after the change).\n\n2. And I don\u0027t have high confidence in fixing the JS template.\nWe either need to import a 3rd party lib, set up a JS build pipeline so it can output a single JS file to be used as UDF. Or write our own data parsing logic. whichever we chose, we then need to testing it against the custom JS engine dataflow uses, and hope that we can catch all the subtle behavior differences.\n\n3. Also we need to run the bulk JS delete template ~300 times. We need to figure out how to schedule those jobs back to back, so we don\u0027t need to sit around and wait for the jobs to finish. There are two problems we need to solve. Find a non-async (so we know when a job finishes) API for scheduling those jobs, and write a script to schedule those jobs.",
+      "parentUuid": "03e8fdea_f9e8fa89",
+      "revId": "0be0df584bfacdd14f8f545e27cd41154a5d8ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "237bbdf1_e55e92f5",
         "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
         "patchSetId": 3
