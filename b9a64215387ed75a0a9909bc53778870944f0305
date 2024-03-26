@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9521f4c2_0ed4cfc4",
+        "filename": "buildbucket/appengine/frontend/queue.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-26T18:53:58Z",
+      "side": 1,
+      "message": "lets bump this to 500 as well, since this queue is still sending global PubSub notifications",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "b9a64215387ed75a0a9909bc53778870944f0305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb6cc3c4_3a158a62",
         "filename": "buildbucket/appengine/frontend/queue.yaml",
         "patchSetId": 2
