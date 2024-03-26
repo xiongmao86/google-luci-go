@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb280c54_d6f3b7eb",
+        "filename": "analysis/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-26T01:43:34Z",
+      "side": 1,
+      "message": "I guess this will be modified in a later CL?",
+      "revId": "4ca780d33bbac322951065513b3416f51189050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4d3d2a_b5bc9161",
+        "filename": "analysis/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-26T01:43:34Z",
+      "side": 1,
+      "message": "task",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "4ca780d33bbac322951065513b3416f51189050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
