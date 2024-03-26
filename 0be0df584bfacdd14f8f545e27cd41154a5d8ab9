@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "146feb6e_4df50da9",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-26T00:59:53Z",
+      "side": 1,
+      "message": "yes. Added a comment.",
+      "parentUuid": "237bbdf1_e55e92f5",
+      "range": {
+        "startLine": 252,
+        "startChar": 51,
+        "endLine": 254,
+        "endChar": 68
+      },
+      "revId": "0be0df584bfacdd14f8f545e27cd41154a5d8ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "857a8ba8_9865196f",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-03-26T00:45:02Z",
       "side": 1,
       "message": "I assume these methods work fine on empty collections?",
+      "range": {
+        "startLine": 276,
+        "startChar": 8,
+        "endLine": 276,
+        "endChar": 42
+      },
+      "revId": "0be0df584bfacdd14f8f545e27cd41154a5d8ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1733c75_521f3761",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-26T00:59:53Z",
+      "side": 1,
+      "message": "They do. They just trigger early return.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/gae/service/datastore/interface.go;l\u003d911\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/gae/service/datastore/interface.go;l\u003d974",
+      "parentUuid": "857a8ba8_9865196f",
       "range": {
         "startLine": 276,
         "startChar": 8,
