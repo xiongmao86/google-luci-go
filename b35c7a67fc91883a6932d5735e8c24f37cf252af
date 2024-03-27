@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b748acb_af917483",
+        "filename": "analysis/proto/v1/issue_tracking.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-27T06:03:25Z",
+      "side": 1,
+      "message": "We may be able to remove it if all projects have migrated off monorail, but I would prefer to defer that a separate CL.\n\nNote that this message is currently only being moved from another file, it is still part of the Test Verdict row schema (via the TestMetadata message).",
+      "parentUuid": "3167f4d0_fcea41fc",
+      "revId": "b35c7a67fc91883a6932d5735e8c24f37cf252af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "684b6534_0dc15ad3",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9084f6_c90d6e3c",
+        "filename": "analysis/proto/v1/rules.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-27T06:03:25Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "684b6534_0dc15ad3",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "b35c7a67fc91883a6932d5735e8c24f37cf252af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b08aa5b9_ea0e0f47",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-03-27T02:35:29Z",
       "side": 1,
       "message": "This is confusing, I\u0027m not sure I understand exactly what will be added to the end.  maybe an example would be more helpful?",
+      "range": {
+        "startLine": 339,
+        "startChar": 7,
+        "endLine": 341,
+        "endChar": 43
+      },
+      "revId": "b35c7a67fc91883a6932d5735e8c24f37cf252af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4416cf_79fd5cc3",
+        "filename": "analysis/proto/v1/rules.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-27T06:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b08aa5b9_ea0e0f47",
       "range": {
         "startLine": 339,
         "startChar": 7,
