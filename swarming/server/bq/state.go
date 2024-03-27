@@ -36,6 +36,9 @@ const (
 	TaskResultSummaries = "task_results_summary"
 )
 
+// How long to keep ExportState in datastore before deleting it.
+const exportStateExpiry = 7 * 24 * time.Hour
+
 // ExportSchedule stores the per-table timestamp to start exporting events from.
 type ExportSchedule struct {
 	_extra datastore.PropertyMap `gae:"-,extra"`
@@ -72,4 +75,9 @@ type ExportState struct {
 	// After the WriteStream has been committed, this can be checked using the
 	// BigQuery managedwriter SDK.
 	WriteStreamName string `gae:",noindex"`
+
+	// ExpireAt is a timestamp when this entity can be deleted.
+	//
+	// Used in the Cloud Datastore TTL policy.
+	ExpireAt time.Time `gae:",noindex"`
 }
