@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1935b73_4427a3ef",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-27T22:43:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this skip emails with true in `pending_confirmation`? I don\u0027t know why and who would have an email with such a status, but let\u0027s be conservative and then change it later, if we find valid use cases where folks have an email link with pending.",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "8d58c18b4acf27b4f6a02a6ef72a1054eaab30f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c90cd3d_53b877e4",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-27T22:43:22Z",
+      "side": 1,
+      "message": "can you also cover the case where all email addresses are in pending? it doesn\u0027t make sense. it\u0027s either there is a bug in CV or something else is wrong. I meant, catch the case and populate with an error message for the particular case.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 9
+      },
+      "revId": "8d58c18b4acf27b4f6a02a6ef72a1054eaab30f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "308caacd_d4bcedc5",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-27T22:43:22Z",
+      "side": 1,
+      "message": "So...if this function is called with a non-existing account, this returns an error, and the caller has no way to recognize and skip the error.\n\nHow about returning `codes.NotFound`? Then, the callsite can handle the particular error code and decide to reject the CQ vote, for example. Without the code, the callsite may have to retry the call in the next execution, like Poke().\n```suggestion\n\t\treturn nil, status.Errorf(codes.NotFound, \"Account \u0027%s\u0027 not found\", req.GetEmail())\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 79
+      },
+      "revId": "8d58c18b4acf27b4f6a02a6ef72a1054eaab30f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
