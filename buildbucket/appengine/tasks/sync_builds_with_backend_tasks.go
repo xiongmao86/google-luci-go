@@ -180,7 +180,9 @@ func updateEntities(ctx context.Context, bks []*datastore.Key, now time.Time, ta
 				endedBld = append(endedBld, bld)
 			}
 		}
-		return datastore.Put(ctx, toPut)
+		err = datastore.Put(ctx, toPut)
+		logging.Infof(ctx, "result of putting %d entities: %s", len(toPut), err)
+		return err
 	}, nil)
 	return endedBld, err
 }
