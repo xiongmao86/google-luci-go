@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2801b7_11d789bc",
+        "filename": "milo/ui/src/build/legacy/build_page/infra_tab/announcement_tooltip/announcement_tooltip.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-27T00:27:44Z",
+      "side": 1,
+      "message": "Can we put this on a second line and change the wording slightly?\n\n\"Infra details \u0026 build steps have been moved to the infra tab.\n\nIf you still want to see these details by default, you can\n use the page settings menu on the top-right corner to change the\n default tab to the infra tab.\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 35
+      },
+      "revId": "f0e3faab2349a6f5a7a437af2a21f82beac01aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
