@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f8ad925_0a5c3153",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-27T23:04:42Z",
+      "side": 1,
+      "message": "sg; it\u0027d be great if this fake emulates the same behaviour.",
+      "parentUuid": "7b941eda_5e45edda",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "8d58c18b4acf27b4f6a02a6ef72a1054eaab30f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c90cd3d_53b877e4",
         "filename": "cv/internal/gerrit/gerritfake/client.go",
         "patchSetId": 2
