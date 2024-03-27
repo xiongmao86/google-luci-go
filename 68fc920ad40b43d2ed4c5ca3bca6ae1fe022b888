@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345b9a3e_00c243fe",
+        "filename": "logdog/dataflow/dsutils/query_keys.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-27T23:40:19Z",
+      "side": 1,
+      "message": "I think the following would be more reliable w.r.t. namespaces that may successfully return 0 size or errors which occur after Count is set on the keyStat.\n```\nif stat.Count \u003c fn.DefaultEstimatedCount {\n   stat.Count \u003d fn.DefaultEstimatedCount\n}\n```",
+      "revId": "68fc920ad40b43d2ed4c5ca3bca6ae1fe022b888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
