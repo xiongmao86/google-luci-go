@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ca520117_9fa547ab",
+        "filename": "swarming/server/bq/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-27T18:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd33942a_87db428f",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 11
+      },
+      "revId": "3ec460dac27bd34f6b9fa5eaa06f71d6d6cf1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e83591f_8337a7b2",
         "filename": "swarming/server/bq/fetcher.go",
         "patchSetId": 1
@@ -100,6 +124,30 @@
       "writtenOn": "2024-03-26T23:29:57Z",
       "side": 1,
       "message": "nit: make these constants?",
+      "range": {
+        "startLine": 136,
+        "startChar": 18,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "3ec460dac27bd34f6b9fa5eaa06f71d6d6cf1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e16c601_14f4435f",
+        "filename": "swarming/server/bq/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-27T18:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9510b9dd_106fa622",
       "range": {
         "startLine": 136,
         "startChar": 18,
