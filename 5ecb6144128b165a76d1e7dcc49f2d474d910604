@@ -22,6 +22,30 @@
       },
       "revId": "5ecb6144128b165a76d1e7dcc49f2d474d910604",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34340548_ccc13431",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-27T23:37:05Z",
+      "side": 1,
+      "message": "I think this may defeat the purpose of the backoff as the next set of keys will be in the same range and thus cause the contention which we are trying to backoff from?",
+      "parentUuid": "babd25ae_5234d69f",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 55
+      },
+      "revId": "5ecb6144128b165a76d1e7dcc49f2d474d910604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
