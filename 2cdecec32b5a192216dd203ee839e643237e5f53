@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb070ae8_70be2938",
+        "filename": "gae/impl/memory/datastore_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-03-27T00:04:28Z",
+      "side": 1,
+      "message": "Ok, now I recall why PLS is insufficient - it\u0027s because keys frequently get computed in contexts where computing the entire entity is not desired. I think you need to implement https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20240326204218-1b5635781939/gae/service/datastore#MetaGetter",
+      "range": {
+        "startLine": 944,
+        "startChar": 9,
+        "endLine": 944,
+        "endChar": 26
+      },
+      "revId": "2cdecec32b5a192216dd203ee839e643237e5f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ac2ddaf_89a3c4fc",
         "filename": "gae/impl/memory/datastore_test.go",
         "patchSetId": 2
