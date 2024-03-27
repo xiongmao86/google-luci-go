@@ -12,13 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Link, TableCell } from '@mui/material';
+import { TableCell } from '@mui/material';
 
 import { getAssociatedGitilesCommit } from '@/build/tools/build_utils';
-import {
-  getGitilesCommitLabel,
-  getGitilesCommitURL,
-} from '@/common/tools/gitiles_utils';
+import { CommitLink } from '@/gitiles/components/commit_link';
 
 import { useBuild } from './context';
 
@@ -31,14 +28,6 @@ export function CommitContentCell() {
   const commit = getAssociatedGitilesCommit(build);
 
   return (
-    <TableCell>
-      {commit ? (
-        <Link href={getGitilesCommitURL(commit)}>
-          {getGitilesCommitLabel(commit)}
-        </Link>
-      ) : (
-        'N/A'
-      )}
-    </TableCell>
+    <TableCell>{commit ? <CommitLink commit={commit} /> : 'N/A'}</TableCell>
   );
 }
