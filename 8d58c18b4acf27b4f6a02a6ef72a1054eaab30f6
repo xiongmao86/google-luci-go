@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90d6987_ef160d29",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-27T23:20:28Z",
+      "side": 1,
+      "message": "Discussed in chat, will be adding the filtering logic within the account linking module that would expose the `IsMember()` fn in a follow-up change.",
+      "parentUuid": "8f8ad925_0a5c3153",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "8d58c18b4acf27b4f6a02a6ef72a1054eaab30f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c90cd3d_53b877e4",
@@ -85,6 +109,30 @@
       "writtenOn": "2024-03-27T22:43:22Z",
       "side": 1,
       "message": "can you also cover the case where all email addresses are in pending? it doesn\u0027t make sense. it\u0027s either there is a bug in CV or something else is wrong. I meant, catch the case and populate with an error message for the particular case.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 9
+      },
+      "revId": "8d58c18b4acf27b4f6a02a6ef72a1054eaab30f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58199334_b72c9adc",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-27T23:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c90cd3d_53b877e4",
       "range": {
         "startLine": 68,
         "startChar": 1,
