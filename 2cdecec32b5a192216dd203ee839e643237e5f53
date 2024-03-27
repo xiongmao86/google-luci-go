@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4868b808_edb23168",
+        "filename": "gae/impl/memory/datastore_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-27T01:24:47Z",
+      "side": 1,
+      "message": "For posterity, patchset #3 is the patchset that implements JUST PropertyLoadSaver AND MetaGetter. I\u0027ll try some more stuff to get it to work in subsequent patchsets.\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5398772/3",
+      "parentUuid": "e3673c19_446f5a3e",
+      "range": {
+        "startLine": 944,
+        "startChar": 9,
+        "endLine": 944,
+        "endChar": 26
+      },
+      "revId": "2cdecec32b5a192216dd203ee839e643237e5f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ac2ddaf_89a3c4fc",
         "filename": "gae/impl/memory/datastore_test.go",
         "patchSetId": 2
