@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac5a7e3_abf6ef69",
+        "filename": "logdog/dataflow/dsutils/query_keys.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-27T22:20:03Z",
+      "side": 1,
+      "message": "I don\u0027t see this being used?",
+      "revId": "b727c2e775c8d473618b6015be54bbc6d716156e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9772a052_f4e11447",
+        "filename": "logdog/dataflow/dsutils/query_keys.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-27T22:20:03Z",
+      "side": 1,
+      "message": "Should we set some non-zero estimated count here?",
+      "revId": "b727c2e775c8d473618b6015be54bbc6d716156e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
