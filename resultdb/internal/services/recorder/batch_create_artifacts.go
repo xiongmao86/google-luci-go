@@ -22,6 +22,7 @@ import (
 	"hash/fnv"
 	"mime"
 	"time"
+	"unicode/utf8"
 
 	"cloud.google.com/go/spanner"
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
@@ -108,6 +109,8 @@ type artifactCreationRequest struct {
 	data []byte
 	// gcsURI is the location of the artifact content if it is stored in GCS.  If this is provided, data must be empty.
 	gcsURI string
+	// status of the artifact's parent test result.
+	testStatus pb.TestStatus
 }
 
 type invocationInfo struct {
@@ -183,6 +186,7 @@ func parseCreateArtifactRequest(req *pb.CreateArtifactRequest) (invocations.ID, 
 		testID:      testID,
 		resultID:    resultID,
 		gcsURI:      req.Artifact.GcsUri,
+		testStatus:  req.Artifact.TestStatus,
 	}, nil
 }
 
@@ -609,9 +613,19 @@ func shouldUploadToBQ(ctx context.Context) (bool, error) {
 }
 
 func uploadArtifactsToBQ(ctx context.Context, client BQExportClient, reqs []*artifactCreationRequest, invInfo *invocationInfo) error {
+	project, _ := realms.Split(invInfo.realm)
 	rowsToUpload := []*bqpb.TextArtifactRow{}
 	for _, req := range reqs {
-		rows, err := reqToProtos(ctx, req, invInfo, MaxShardContentSize, LookbackWindow)
+		// Some artifacts uploaded contains invalid Unicode.
+		// If it is the case, we will just skip those artifacts and log a warning.
+		// We do not use logging.Error because it will make it harder
+		// to review the log viewer for the logs we are concerned about.
+		if !utf8.Valid(req.data) {
+			logging.Warningf(ctx, "Invalid UTF-8 content. Inv ID: %s. Test ID: %s. Artifact ID: %s.", invInfo.id, req.testID, req.artifactID)
+			artifactExportCounter.Add(ctx, 1, project, "failure_input")
+			continue
+		}
+		rows, err := reqToProtos(ctx, req, invInfo, req.testStatus, MaxShardContentSize, LookbackWindow)
 		if err != nil {
 			return errors.Annotate(err, "req to protos").Err()
 		}
@@ -635,7 +649,7 @@ func uploadArtifactsToBQ(ctx context.Context, client BQExportClient, reqs []*art
 	return nil
 }
 
-func reqToProtos(ctx context.Context, req *artifactCreationRequest, invInfo *invocationInfo, maxSize int, lookbackWindow int) ([]*bqpb.TextArtifactRow, error) {
+func reqToProtos(ctx context.Context, req *artifactCreationRequest, invInfo *invocationInfo, status pb.TestStatus, maxSize int, lookbackWindow int) ([]*bqpb.TextArtifactRow, error) {
 	chunks, err := util.SplitToChunks(req.data, maxSize, lookbackWindow)
 	if err != nil {
 		return nil, errors.Annotate(err, "split to chunk").Err()
@@ -658,7 +672,15 @@ func reqToProtos(ctx context.Context, req *artifactCreationRequest, invInfo *inv
 			ArtifactContentSize: int32(req.size),
 			PartitionTime:       timestamppb.New(invInfo.createTime),
 			ArtifactShard:       fmt.Sprintf("%s:%d", req.artifactID, i),
+			TestStatus:          testStatusToString(status),
 		})
 	}
 	return results, nil
+}
+
+func testStatusToString(status pb.TestStatus) string {
+	if status == pb.TestStatus_STATUS_UNSPECIFIED {
+		return ""
+	}
+	return pb.TestStatus_name[int32(status)]
 }

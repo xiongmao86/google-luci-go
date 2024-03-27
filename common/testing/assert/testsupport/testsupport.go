@@ -12,14 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// testsupport contains helpers for testing the assertion library.
+// Package testsupport contains helpers for testing the assertion library.
+//
+// This library is not intended for direct use. It is ONLY used to test the
+// inner workings of assert/should and similar libraries.
 package testsupport
 
 import (
 	"go.chromium.org/luci/common/testing/assert/interfaces"
 )
 
-// zeroTB is a do nothing test implementation.
+// ZeroTB is a do nothing test implementation.
 //
 // Check and Assert both call methods on the test interface, and this can result in
 // really confusing error messages or the test being aborted early. In other to prevent this

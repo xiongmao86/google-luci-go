@@ -45,15 +45,29 @@ func checkIsHex(s string, minLen int) error {
 	return nil
 }
 
+// ranAndDidNotCrash is true if the state indicates the task has run on a bot
+// and potentially terminated in some graceful way (i.e. it managed to report
+// the final result).
+func ranAndDidNotCrash(state apipb.TaskState) bool {
+	switch state {
+	case apipb.TaskState_COMPLETED,
+		apipb.TaskState_TIMED_OUT,
+		apipb.TaskState_KILLED,
+		apipb.TaskState_CLIENT_ERROR:
+		return true
+	default:
+		return false
+	}
+}
+
 // ToJSONProperty serializes a value into a JSON blob property.
 //
 // Empty maps and lists are stored as nulls.
 func ToJSONProperty(val any) (datastore.Property, error) {
-	if val == nil {
-		return datastore.MkPropertyNI(nil), nil
-	}
 	blob, err := json.Marshal(val)
-	if bytes.Equal(blob, []byte("{}")) || bytes.Equal(blob, []byte("[]")) {
+	if bytes.Equal(blob, []byte("{}")) ||
+		bytes.Equal(blob, []byte("[]")) ||
+		bytes.Equal(blob, []byte("null")) {
 		return datastore.MkPropertyNI(nil), nil
 	}
 	return datastore.MkPropertyNI(string(blob)), err
@@ -71,7 +85,7 @@ func FromJSONProperty(prop datastore.Property, val any) error {
 		return err
 	}
 	blob, _ := propVal.([]byte)
-	if len(blob) == 0 {
+	if len(blob) == 0 || bytes.Equal(blob, []byte("null")) {
 		return nil
 	}
 

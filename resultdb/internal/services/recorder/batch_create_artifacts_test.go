@@ -191,11 +191,11 @@ func TestBatchCreateArtifacts(t *testing.T) {
 		recorder.casClient = casClient
 		bReq := &pb.BatchCreateArtifactsRequest{}
 
-		appendArtReq := func(aID, content, cType, parent string) {
+		appendArtReq := func(aID, content, cType, parent string, testStatus pb.TestStatus) {
 			bReq.Requests = append(bReq.Requests, &pb.CreateArtifactRequest{
 				Parent: parent,
 				Artifact: &pb.Artifact{
-					ArtifactId: aID, Contents: []byte(content), ContentType: cType,
+					ArtifactId: aID, Contents: []byte(content), ContentType: cType, TestStatus: testStatus,
 				},
 			})
 		}
@@ -272,10 +272,12 @@ func TestBatchCreateArtifacts(t *testing.T) {
 			testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_ACTIVE, map[string]any{
 				"CreateTime": time.Unix(10000, 0),
 			}))
-			appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv")
-			appendArtReq("art2", "c1ntent", "text/richtext", "invocations/inv/tests/test_id/results/result_id")
+
+			appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv", pb.TestStatus_STATUS_UNSPECIFIED)
+			appendArtReq("art2", "c1ntent", "text/richtext", "invocations/inv/tests/test_id/results/0", pb.TestStatus_PASS)
 			appendGcsArtReq("art3", 0, "text/plain", "gs://testbucket/art3")
 			appendGcsArtReq("art4", 500, "text/richtext", "gs://testbucket/art4")
+			appendArtReq("art5", "c5ntent", "text/richtext", "invocations/inv/tests/test_id_1/results/0", pb.TestStatus_FAIL)
 
 			casClient.mockResp(nil, codes.OK, codes.OK)
 			bqClient := &fakeBQClient{}
@@ -292,7 +294,7 @@ func TestBatchCreateArtifacts(t *testing.T) {
 						SizeBytes:   7,
 					},
 					{
-						Name:        "invocations/inv/tests/test_id/results/result_id/artifacts/art2",
+						Name:        "invocations/inv/tests/test_id/results/0/artifacts/art2",
 						ArtifactId:  "art2",
 						ContentType: "text/richtext",
 						SizeBytes:   7,
@@ -308,6 +310,12 @@ func TestBatchCreateArtifacts(t *testing.T) {
 						ArtifactId:  "art4",
 						ContentType: "text/richtext",
 						SizeBytes:   500,
+					},
+					{
+						Name:        "invocations/inv/tests/test_id_1/results/0/artifacts/art5",
+						ArtifactId:  "art5",
+						ContentType: "text/richtext",
+						SizeBytes:   7,
 					},
 				},
 			})
@@ -329,6 +337,13 @@ func TestBatchCreateArtifacts(t *testing.T) {
 						},
 						Data: []byte("c1ntent"),
 					},
+					{
+						Digest: &repb.Digest{
+							Hash:      compHash("c5ntent"),
+							SizeBytes: int64(len("c5ntent")),
+						},
+						Data: []byte("c5ntent"),
+					},
 				},
 			})
 			// verify the Spanner states
@@ -338,9 +353,15 @@ func TestBatchCreateArtifacts(t *testing.T) {
 			So(cType, ShouldEqual, "text/plain")
 			So(gcsURI, ShouldEqual, "")
 
-			size, hash, cType, gcsURI = fetchState("tr/test_id/result_id", "art2")
+			size, hash, cType, gcsURI = fetchState("tr/test_id/0", "art2")
 			So(size, ShouldEqual, int64(len("c1ntent")))
 			So(hash, ShouldEqual, artifacts.AddHashPrefix(compHash("c1ntent")))
+			So(cType, ShouldEqual, "text/richtext")
+			So(gcsURI, ShouldEqual, "")
+
+			size, hash, cType, gcsURI = fetchState("tr/test_id_1/0", "art5")
+			So(size, ShouldEqual, int64(len("c5ntent")))
+			So(hash, ShouldEqual, artifacts.AddHashPrefix(compHash("c5ntent")))
 			So(cType, ShouldEqual, "text/richtext")
 			So(gcsURI, ShouldEqual, "")
 
@@ -356,11 +377,11 @@ func TestBatchCreateArtifacts(t *testing.T) {
 			So(cType, ShouldEqual, "text/richtext")
 			So(gcsURI, ShouldEqual, "gs://testbucket/art4")
 
-			// RowCount metric should be increased by 4.
-			So(store.Get(ctx, spanutil.RowCounter, time.Time{}, artMFVs), ShouldEqual, 4)
+			// RowCount metric should be increased by 5.
+			So(store.Get(ctx, spanutil.RowCounter, time.Time{}, artMFVs), ShouldEqual, 5)
 
 			// Verify the bigquery rows.
-			So(len(bqClient.Rows), ShouldEqual, 2)
+			So(len(bqClient.Rows), ShouldEqual, 3)
 			So(bqClient.Rows, ShouldResembleProto, []*bqpb.TextArtifactRow{
 				{
 					Project:             "testproject",
@@ -375,6 +396,7 @@ func TestBatchCreateArtifacts(t *testing.T) {
 					ArtifactContentSize: 7,
 					PartitionTime:       timestamppb.New(time.Unix(10000, 0)),
 					ArtifactShard:       "art1:0",
+					TestStatus:          "",
 				},
 				{
 					Project:             "testproject",
@@ -389,17 +411,35 @@ func TestBatchCreateArtifacts(t *testing.T) {
 					ArtifactContentSize: 7,
 					PartitionTime:       timestamppb.New(time.Unix(10000, 0)),
 					TestId:              "test_id",
-					ResultId:            "result_id",
+					ResultId:            "0",
 					ArtifactShard:       "art2:0",
+					TestStatus:          "PASS",
+				},
+				{
+					Project:             "testproject",
+					Realm:               "testrealm",
+					InvocationId:        "inv",
+					ArtifactId:          "art5",
+					ContentType:         "text/richtext",
+					Content:             "c5ntent",
+					NumShards:           1,
+					ShardId:             0,
+					ShardContentSize:    7,
+					ArtifactContentSize: 7,
+					PartitionTime:       timestamppb.New(time.Unix(10000, 0)),
+					TestId:              "test_id_1",
+					ResultId:            "0",
+					ArtifactShard:       "art5:0",
+					TestStatus:          "FAIL",
 				},
 			})
-			So(artifactExportCounter.Get(ctx, "testproject", "success"), ShouldEqual, 2)
+			So(artifactExportCounter.Get(ctx, "testproject", "success"), ShouldEqual, 3)
 		})
 
 		Convey("BatchUpdateBlobs fails", func() {
 			testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_ACTIVE, nil))
-			appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv")
-			appendArtReq("art2", "c1ntent", "text/richtext", "invocations/inv")
+			appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv", pb.TestStatus_STATUS_UNSPECIFIED)
+			appendArtReq("art2", "c1ntent", "text/richtext", "invocations/inv", pb.TestStatus_STATUS_UNSPECIFIED)
 
 			Convey("Partly", func() {
 				casClient.mockResp(nil, codes.OK, codes.InvalidArgument)
@@ -420,7 +460,7 @@ func TestBatchCreateArtifacts(t *testing.T) {
 		})
 
 		Convey("Token", func() {
-			appendArtReq("art1", "", "text/plain", "invocations/inv")
+			appendArtReq("art1", "", "text/plain", "invocations/inv", pb.TestStatus_STATUS_UNSPECIFIED)
 			testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_ACTIVE, nil))
 
 			Convey("Missing", func() {
@@ -440,7 +480,7 @@ func TestBatchCreateArtifacts(t *testing.T) {
 
 			Convey("Finalized invocation", func() {
 				testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_FINALIZED, nil))
-				appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv")
+				appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv", pb.TestStatus_STATUS_UNSPECIFIED)
 				_, err = recorder.BatchCreateArtifacts(ctx, bReq)
 				So(err, ShouldHaveAppStatus, codes.FailedPrecondition, `invocations/inv is not active`)
 			})
@@ -467,7 +507,7 @@ func TestBatchCreateArtifacts(t *testing.T) {
 					insert.Invocation("inv", pb.Invocation_ACTIVE, nil),
 					spanutil.InsertMap("Artifacts", art),
 				)
-				appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv")
+				appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv", pb.TestStatus_STATUS_UNSPECIFIED)
 				resp, err := recorder.BatchCreateArtifacts(ctx, bReq)
 				So(err, ShouldBeNil)
 				So(resp, ShouldResemble, &pb.BatchCreateArtifactsResponse{})
@@ -480,7 +520,7 @@ func TestBatchCreateArtifacts(t *testing.T) {
 					spanutil.InsertMap("Artifacts", art),
 				)
 
-				appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv")
+				appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv", pb.TestStatus_STATUS_UNSPECIFIED)
 				bReq.Requests[0].Artifact.Contents = []byte("loooong content")
 				_, err := recorder.BatchCreateArtifacts(ctx, bReq)
 				So(err, ShouldHaveAppStatus, codes.AlreadyExists, "exists w/ different size")
@@ -502,7 +542,7 @@ func TestBatchCreateArtifacts(t *testing.T) {
 					spanutil.InsertMap("Artifacts", gcsArt),
 				)
 
-				appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv")
+				appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv", pb.TestStatus_STATUS_UNSPECIFIED)
 				_, err := recorder.BatchCreateArtifacts(ctx, bReq)
 				So(err, ShouldHaveAppStatus, codes.AlreadyExists, "exists w/ different storage scheme")
 
@@ -511,7 +551,7 @@ func TestBatchCreateArtifacts(t *testing.T) {
 				_, err = recorder.BatchCreateArtifacts(ctx, bReq)
 				So(err, ShouldHaveAppStatus, codes.AlreadyExists, "exists w/ different GCS URI")
 
-				appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv")
+				appendArtReq("art1", "c0ntent", "text/plain", "invocations/inv", pb.TestStatus_STATUS_UNSPECIFIED)
 				bReq.Requests[0].Artifact.SizeBytes = 42
 				_, err = recorder.BatchCreateArtifacts(ctx, bReq)
 				So(err, ShouldHaveAppStatus, codes.AlreadyExists, "exists w/ different size")
@@ -684,7 +724,7 @@ func TestReqToProto(t *testing.T) {
 			realm:      "chromium:ci",
 			createTime: time.Unix(1000, 0),
 		}
-		results, err := reqToProtos(ctx, req, invInfo, 10, 10)
+		results, err := reqToProtos(ctx, req, invInfo, pb.TestStatus_PASS, 10, 10)
 		So(err, ShouldBeNil)
 		So(results, ShouldResembleProto, []*bqpb.TextArtifactRow{
 			{
@@ -702,6 +742,7 @@ func TestReqToProto(t *testing.T) {
 				ArtifactContentSize: 20,
 				PartitionTime:       timestamppb.New(time.Unix(1000, 0)),
 				ArtifactShard:       "artifactid:0",
+				TestStatus:          "PASS",
 			},
 			{
 				Project:             "chromium",
@@ -718,6 +759,7 @@ func TestReqToProto(t *testing.T) {
 				ArtifactContentSize: 20,
 				PartitionTime:       timestamppb.New(time.Unix(1000, 0)),
 				ArtifactShard:       "artifactid:1",
+				TestStatus:          "PASS",
 			},
 		})
 	})
@@ -725,7 +767,7 @@ func TestReqToProto(t *testing.T) {
 
 func TestArtifactExportCounter(t *testing.T) {
 	Convey("BQ export error", t, func() {
-		ctx := context.Background()
+		ctx := testutil.SpannerTestContext(t)
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
 		client := &fakeBQClient{
 			Error: fmt.Errorf("Some error"),
@@ -751,7 +793,7 @@ func TestArtifactExportCounter(t *testing.T) {
 	})
 
 	Convey("Input error", t, func() {
-		ctx := context.Background()
+		ctx := testutil.SpannerTestContext(t)
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
 		client := &fakeBQClient{
 			Error: errors.Annotate(fmt.Errorf("error"), "marshal proto").Tag(errors.BoolTag{Key: bqutil.InvalidRowTagKey}).Err(),
@@ -774,5 +816,40 @@ func TestArtifactExportCounter(t *testing.T) {
 		err := uploadArtifactsToBQ(ctx, client, reqs, invInfo)
 		So(err, ShouldNotBeNil)
 		So(artifactExportCounter.Get(ctx, "chromium", "failure_input"), ShouldEqual, 1)
+	})
+
+	Convey("Invalid unicode", t, func() {
+		ctx := testutil.SpannerTestContext(t)
+		ctx, _ = tsmon.WithDummyInMemory(ctx)
+		client := &fakeBQClient{}
+		invInfo := &invocationInfo{
+			id:         "invid",
+			realm:      "chromium:ci",
+			createTime: time.Unix(1000, 0),
+		}
+		reqs := []*artifactCreationRequest{
+			{
+				testID:      "testid",
+				resultID:    "resultid",
+				artifactID:  "artifactid",
+				contentType: "text/plain",
+				size:        20,
+				// Invalid Unicode.
+				data: []byte{0xFF, 0xFE},
+			},
+			{
+				testID:      "testid",
+				resultID:    "resultid",
+				artifactID:  "artifactid_1",
+				contentType: "text/plain",
+				size:        20,
+				data:        []byte("content"),
+			},
+		}
+		err := uploadArtifactsToBQ(ctx, client, reqs, invInfo)
+		So(err, ShouldBeNil)
+		So(artifactExportCounter.Get(ctx, "chromium", "failure_input"), ShouldEqual, 1)
+		So(len(client.Rows), ShouldEqual, 1)
+		So(client.Rows[0].ArtifactId, ShouldEqual, "artifactid_1")
 	})
 }
