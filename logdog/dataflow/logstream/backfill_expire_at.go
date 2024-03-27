@@ -17,6 +17,7 @@ package logstream
 import (
 	"context"
 	"fmt"
+	"math/rand"
 	"reflect"
 	"time"
 
@@ -27,6 +28,7 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/impl/cloud"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -56,8 +58,6 @@ type BackfillOptions struct {
 	// Expiry is the duration added to entities creation time to obtain the expiry
 	// date.
 	Expiry time.Duration
-	// RetryCount is the number of times a failed batch will be retried.
-	RetryCount int
 }
 
 // BackfillExpireAtFromCreated takes a PCollection<KeyBatch> and updates all the
@@ -73,21 +73,20 @@ func BackfillExpireAtFromCreated(s beam.Scope, cloudProject string, logStreamKey
 		UpdateBatchSize:  opts.BatchSize,
 	}, logStreamKeys)
 
-	// Retry failed batches a few times but with less go workers (to reduce
-	// the chance of datastore contention).
+	// Retry failed batches but with less go workers (to reduce the chance of
+	// datastore contention).
 	// It's ok if they fail yet again. We will just leave a bit of extra entities
 	// in the datastore. If we want, we can sweep all entities without expiry in
 	// the future.
-	for i := 0; i < opts.RetryCount; i++ {
-		failedKeys = beam.ParDo(s, &backfillExpireAtFromCreatedFn{
-			CloudProject:     cloudProject,
-			Expiry:           opts.Expiry,
-			SkipCreatedAfter: opts.SkipCreatedAfter,
-			DryRun:           opts.DryRun,
-			UpdateBatchSize:  opts.BatchSize,
-			Workers:          1,
-		}, failedKeys)
-	}
+	failedKeys = beam.Reshuffle(s, failedKeys)
+	failedKeys = beam.ParDo(s, &backfillExpireAtFromCreatedFn{
+		CloudProject:     cloudProject,
+		Expiry:           opts.Expiry,
+		SkipCreatedAfter: opts.SkipCreatedAfter,
+		DryRun:           opts.DryRun,
+		UpdateBatchSize:  opts.BatchSize,
+		Workers:          1,
+	}, failedKeys)
 
 	// Log the failed batches.
 	return beam.ParDo(s, func(ctx context.Context, keyBatch dsutils.KeyBatch, emit func(dsutils.KeyBatch)) {
@@ -145,6 +144,44 @@ func (fn *backfillExpireAtFromCreatedFn) Setup(ctx context.Context) error {
 	return nil
 }
 
+// Similar to ExponentialBackoff but the actual delay is a random duration
+// between [thisDelay, nextDelay).
+type RandomizedExponentialBackoff struct {
+	retry.ExponentialBackoff
+}
+
+// Next implements Iterator.
+func (b *RandomizedExponentialBackoff) Next(ctx context.Context, err error) time.Duration {
+	// Get ExponentialBackoff base delay.
+	delay := b.ExponentialBackoff.Next(ctx, err)
+	if delay == retry.Stop {
+		return retry.Stop
+	}
+
+	nextDelay := b.Delay
+	delay += time.Duration(rand.Float64() * float64(nextDelay-delay))
+
+	// Respect the bound.
+	if b.MaxDelay > 0 && b.MaxDelay < delay {
+		delay = b.MaxDelay
+	}
+
+	return delay
+}
+
+func retryParams() retry.Iterator {
+	return &RandomizedExponentialBackoff{
+		retry.ExponentialBackoff{
+			Limited: retry.Limited{
+				Delay:   time.Second,
+				Retries: 6,
+			},
+			Multiplier: 2,
+			MaxDelay:   120 * time.Second,
+		},
+	}
+}
+
 // ProcessElement implements beam DoFn protocol.
 func (fn *backfillExpireAtFromCreatedFn) ProcessElement(
 	ctx context.Context,
@@ -166,15 +203,23 @@ func (fn *backfillExpireAtFromCreatedFn) ProcessElement(
 	return parallel.WorkPool(fn.Workers, func(c chan<- func() error) {
 		for i := 0; i*fn.UpdateBatchSize < len(keyBatch.Keys); i++ {
 			keys := keyBatch.Keys[i*fn.UpdateBatchSize : min((i+1)*fn.UpdateBatchSize, len(keyBatch.Keys))]
+			start := keys[0].String()
+			end := keys[0].String()
 			c <- func() error {
-				err := fn.updateEntities(ctx, keys)
+				err := retry.Retry(ctx, retryParams, func() error {
+					return fn.updateEntities(ctx, keys)
+				}, func(err error, d time.Duration) {
+					log.Errorf(ctx, "retry batch (Namespace: `%s`, Start: `%s`, End: `%s`) in %s; it failed due to: %v",
+						keyBatch.Namespace, start, end, d.String(), err)
+				})
 				// In case of a datastore error, log the error and send the batch to the next
 				// stage instead of returning an error so the worker can keep progressing.
 				// Some keys might've been processed already. But it doesn't hurt to
 				// retry them.
 				if err != nil {
 					fn.failedCounter.Inc(ctx, int64(len(keys)*2))
-					log.Errorf(ctx, "%v", err)
+					log.Errorf(ctx, "batch (Namespace: `%s`, Start: `%s`, End: `%s`) failed due to %v",
+						keyBatch.Namespace, start, end, err)
 					emit(dsutils.KeyBatch{Namespace: keyBatch.Namespace, Keys: keys})
 					return nil
 				}

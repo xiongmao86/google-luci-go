@@ -86,7 +86,6 @@ func run(ctx context.Context) error {
 		// using transaction.
 		SkipCreatedAfter: time.Date(2024, time.January, 1, 0, 0, 0, 0, time.UTC),
 		Expiry:           coordinator.LogStreamExpiry,
-		RetryCount:       5,
 	}
 
 	readOpts := dsutils.ReadOptions{
