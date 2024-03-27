@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3167f4d0_fcea41fc",
+        "filename": "analysis/proto/v1/issue_tracking.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-27T02:35:29Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "revId": "b35c7a67fc91883a6932d5735e8c24f37cf252af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684b6534_0dc15ad3",
+        "filename": "analysis/proto/v1/rules.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-27T02:35:29Z",
+      "side": 1,
+      "message": "This wording can be misinterpreted, how about \"and creates an issue\"",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "b35c7a67fc91883a6932d5735e8c24f37cf252af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08aa5b9_ea0e0f47",
+        "filename": "analysis/proto/v1/rules.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-27T02:35:29Z",
+      "side": 1,
+      "message": "This is confusing, I\u0027m not sure I understand exactly what will be added to the end.  maybe an example would be more helpful?",
+      "range": {
+        "startLine": 339,
+        "startChar": 7,
+        "endLine": 341,
+        "endChar": 43
+      },
+      "revId": "b35c7a67fc91883a6932d5735e8c24f37cf252af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
