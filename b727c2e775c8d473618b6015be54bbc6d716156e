@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee24bf5_a0614503",
+        "filename": "logdog/dataflow/dsutils/query_keys.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-27T22:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ac5a7e3_abf6ef69",
+      "revId": "b727c2e775c8d473618b6015be54bbc6d716156e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9772a052_f4e11447",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-27T22:20:03Z",
       "side": 1,
       "message": "Should we set some non-zero estimated count here?",
+      "revId": "b727c2e775c8d473618b6015be54bbc6d716156e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86f45b1_39811c3d",
+        "filename": "logdog/dataflow/dsutils/query_keys.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-27T22:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9772a052_f4e11447",
       "revId": "b727c2e775c8d473618b6015be54bbc6d716156e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
