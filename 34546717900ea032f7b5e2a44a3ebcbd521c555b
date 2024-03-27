@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2acfff20_750e31ad",
+        "filename": "swarming/server/cmd/exporter/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-27T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7b8ae1a_375ea4f0",
+      "revId": "34546717900ea032f7b5e2a44a3ebcbd521c555b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d5750c8_2726bbd8",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "690d257c_d5b694b4",
+        "filename": "swarming/server/cmd/update_bq_schema.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-27T18:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d5750c8_2726bbd8",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "34546717900ea032f7b5e2a44a3ebcbd521c555b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33ca5f13_c907b923",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-03-27T00:58:54Z",
       "side": 1,
       "message": "I thought we\u0027ll have separated BQ protos? Or do you intend to change here later when the protos are added?",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "34546717900ea032f7b5e2a44a3ebcbd521c555b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb7ff1d_88295c9f",
+        "filename": "swarming/server/cmd/update_bq_schema.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-27T18:08:30Z",
+      "side": 1,
+      "message": "I\u0027ll do it in a separate series of CLs after landing this series.",
+      "parentUuid": "33ca5f13_c907b923",
       "range": {
         "startLine": 37,
         "startChar": 12,
