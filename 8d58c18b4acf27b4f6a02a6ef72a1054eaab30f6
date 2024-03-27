@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b941eda_5e45edda",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-27T23:02:27Z",
+      "side": 1,
+      "message": "This is the fake\u0027s implementation. I wasn\u0027t concerned with supporting this within fake.\n\n\u003e but let\u0027s be conservative and then change it later\n\nI agree, this should be a part of the actual implementation within common. I will add this.",
+      "parentUuid": "a1935b73_4427a3ef",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "8d58c18b4acf27b4f6a02a6ef72a1054eaab30f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c90cd3d_53b877e4",
         "filename": "cv/internal/gerrit/gerritfake/client.go",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2024-03-27T22:43:22Z",
       "side": 1,
       "message": "So...if this function is called with a non-existing account, this returns an error, and the caller has no way to recognize and skip the error.\n\nHow about returning `codes.NotFound`? Then, the callsite can handle the particular error code and decide to reject the CQ vote, for example. Without the code, the callsite may have to retry the call in the next execution, like Poke().\n```suggestion\n\t\treturn nil, status.Errorf(codes.NotFound, \"Account \u0027%s\u0027 not found\", req.GetEmail())\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 79
+      },
+      "revId": "8d58c18b4acf27b4f6a02a6ef72a1054eaab30f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0705bf_566fcf22",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-27T23:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "308caacd_d4bcedc5",
       "range": {
         "startLine": 69,
         "startChar": 2,
