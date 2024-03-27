@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb66376_a7c45ba7",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-27T23:01:49Z",
+      "side": 1,
+      "message": "Something like this.\n\n```suggestion\n\ttokens :\u003d make(chan int, fn.Workers)\n\tdefer close(tokens)\n\treturn parallel.FanOutIn(func(c chan\u003c- func() error) {\n\t\tfor i :\u003d 0; i*fn.UpdateBatchSize \u003c len(keyBatch.Keys); i++ {\n\t\t\tkeys :\u003d keyBatch.Keys[i*fn.UpdateBatchSize : min((i+1)*fn.UpdateBatchSize, len(keyBatch.Keys))]\n\t\t\tstartKey :\u003d keys[0]\n\t\t\tendKey :\u003d keys[len(keys)-1]\n\t\t\tc \u003c- func() error {\n\t\t\t\t\ttokens \u003c- 0\n\t\t\t\t\tdefer func() { \u003c-tokens }()\n```",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 22
+      },
+      "revId": "523ed30c4035e8f2d86a30aebd51f939816b6e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
