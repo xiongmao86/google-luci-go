@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80af063b_40ee7072",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-27T22:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95c52e15_f25eb5db",
+      "revId": "d4fc242936b3aa82f417a2f2e1b9253b6453015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3637a26d_b56a50aa",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-27T22:30:34Z",
       "side": 1,
       "message": "Given the multiplier is two, I believe nextDelay-delay \u003d\u003d delay (unless we hit the max delay, but we won\u0027t hit that with six steps from 1 second?)\n\ni.e. can we simplify this to:\ndelay +\u003d time.Duration(rand.Float64() * delay)\n\n(which is a bit easier to follow?)",
+      "range": {
+        "startLine": 162,
+        "startChar": 41,
+        "endLine": 162,
+        "endChar": 65
+      },
+      "revId": "d4fc242936b3aa82f417a2f2e1b9253b6453015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34183019_24f95aab",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-27T22:48:33Z",
+      "side": 1,
+      "message": "Done. Also got rid of the bound so they won\u0027t clutter into a single point.",
+      "parentUuid": "3637a26d_b56a50aa",
       "range": {
         "startLine": 162,
         "startChar": 41,
