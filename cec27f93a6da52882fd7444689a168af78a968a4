@@ -94,6 +94,30 @@
       },
       "revId": "cec27f93a6da52882fd7444689a168af78a968a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc3a14b_2d1181e6",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-28T20:53:40Z",
+      "side": 1,
+      "message": "This is a batch processor, so I try to process builds in batch.\n\nI think transactions come with a cost, so we should reduce the number of transactions where possible.",
+      "parentUuid": "edaa713f_d70f8ac1",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "cec27f93a6da52882fd7444689a168af78a968a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
