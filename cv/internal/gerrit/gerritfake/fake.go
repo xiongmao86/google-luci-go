@@ -740,6 +740,20 @@ func (f *Fake) SetDependsOn(host string, child any, parents ...any) {
 	}
 }
 
+// AddLinkedAccountMapping maps each of the email to the set of email addresses.
+func (f *Fake) AddLinkedAccountMapping(emails []string) {
+	f.m.Lock()
+	defer f.m.Unlock()
+
+	if f.linkedAccounts == nil {
+		f.linkedAccounts = make(map[string][]string)
+	}
+
+	for _, email := range emails {
+		f.linkedAccounts[email] = emails
+	}
+}
+
 ///////////////////////////////////////////////////////////////////////////////
 // Helpers
 
