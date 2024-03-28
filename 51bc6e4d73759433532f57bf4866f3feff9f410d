@@ -178,6 +178,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d9f3ed3_fb568c25",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-28T22:39:17Z",
+      "side": 1,
+      "message": "thanks for the summary. sgtm",
+      "parentUuid": "df9a8ccb_40d0617d",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 0
+      },
+      "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d87e0313_62258126",

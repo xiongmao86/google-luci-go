@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f6bffa_bf0a1df0",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-28T22:39:17Z",
+      "side": 1,
+      "message": "If !ok \u0026\u0026 err \u003d\u003d nil, this should continue the iteration but this will return false immediately.\n\nI\u0027d something like below\n\n```\nswitch ok, err :\u003d ...; {\ncase err !\u003d nil:\n    return errors.Annotate(err, \"auth.IsMember\").Err()\ncase ok:\n    return true, nil\n}\n```",
+      "range": {
+        "startLine": 147,
+        "startChar": 78,
+        "endLine": 147,
+        "endChar": 94
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39d0112b_585a62a9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/errors\"\n"
+            },
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "\t\tswitch ok, err :\u003d auth.GetState(ctx).DB().IsMember(ctx, emailIdentity, groups); {\n\t\tcase err !\u003d nil:\n\t\t\treturn false, errors.Annotate(err, \"failed to check membership for %s\", emailIdentity).Err()\n\t\tcase ok:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "82a4348e5e3e9df54205c5c5eae4ba5f76bb5b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
