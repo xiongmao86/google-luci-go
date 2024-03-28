@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f546db82_4e712430",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-28T08:47:38Z",
+      "side": 1,
+      "message": "This uses layered over directly calling redis as suggested by @vadimsh@chromium.org within the design doc. The layered cache is used as a drop-in replacement to directly calling redis.",
+      "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87e0313_62258126",
+        "filename": "cv/internal/acls/membership_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-28T08:47:38Z",
+      "side": 1,
+      "message": "I haven\u0027t added tests for caching logic yet, sending the CL out early since its a large change.",
+      "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
