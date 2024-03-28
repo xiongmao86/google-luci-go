@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ebd6875_4e67c7bf",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-28T05:24:26Z",
+      "side": 1,
+      "message": "Let\u0027s keep it as it.",
+      "parentUuid": "07c5c73d_312315d1",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 27
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d42a428_cf9921e3",
@@ -156,6 +180,30 @@
       "writtenOn": "2024-03-28T04:49:36Z",
       "side": 1,
       "message": "ditto here (copy int rather than alias?)",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7a9a2f_070f6518",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-28T05:24:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5d42a428_cf9921e3",
       "range": {
         "startLine": 129,
         "startChar": 1,
@@ -227,6 +275,30 @@
       "side": 1,
       "message": "Below you do `endInt \u003d endInt.Add(pivotInt, splitSize)`\n\nWhich may end up modifying endPrefixInt ?",
       "parentUuid": "acb7c97d_f37bff8f",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d622b63_799f32e1",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-28T05:24:26Z",
+      "side": 1,
+      "message": "It\u0027s only modified after a new instance is created in the previous line though.\n```\nendInt \u003d big.NewInt(0)\nendInt \u003d endInt.Add(pivotInt, splitSize)\n```\nWe still do not modify any instance (other than immediately after creation).",
+      "parentUuid": "a53db60a_3eea6761",
       "range": {
         "startLine": 133,
         "startChar": 2,
