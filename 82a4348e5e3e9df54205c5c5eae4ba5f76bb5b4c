@@ -50,6 +50,30 @@
       ],
       "revId": "82a4348e5e3e9df54205c5c5eae4ba5f76bb5b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6312ca7_a232c89c",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-28T22:40:21Z",
+      "side": 1,
+      "message": "oh I read from the other way. The existing code is correct, but I\u0027d still recommend switch with annotate for readability.",
+      "parentUuid": "86f6bffa_bf0a1df0",
+      "range": {
+        "startLine": 147,
+        "startChar": 78,
+        "endLine": 147,
+        "endChar": 94
+      },
+      "revId": "82a4348e5e3e9df54205c5c5eae4ba5f76bb5b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
