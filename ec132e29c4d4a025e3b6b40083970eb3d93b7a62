@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcfb468_a94d09a4",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T04:49:36Z",
+      "side": 1,
+      "message": "very optional: I am not sure why there is an unbounded option here. I believe it is equivalent to End \u003d strings.Repeat(\"f\", r.HexPrefixLength), EndIsExclusive \u003d false.\nGetting rid of it might simplify some of the logic.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8a2176_762a5dde",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T04:49:36Z",
+      "side": 1,
+      "message": "FYI, I think this is equivalent to `var totalSize big.NewInt` (except that you get an Int, not an *Int although the usage is the same)",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 27
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d42a428_cf9921e3",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T04:49:36Z",
+      "side": 1,
+      "message": "ditto here (copy int rather than alias?)",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef70650_0a66ed50",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T04:49:36Z",
+      "side": 1,
+      "message": "I think this is not copying an int (what reader may expect), but creating an alias.\n\nIf you did intend aliasing, then maybe don\u0027t do the assignment and keep the variable name the same.\n\nIf you didn\u0027t intend aliasing, prefer to use .Set(...) to copy the int value so that we keep similar semantics to golang\u0027s `int` type.\n\nSee also https://pkg.go.dev/math/big#Int (Shallow copies of big.Ints are not supported and may result in unexpected aliasing effects, please use .Set(...) to copy them).",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f200285_b0b8e81a",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T04:49:36Z",
+      "side": 1,
+      "message": "IIUC it could be the case that splitSize is 0 (e.g. because we are asking for more splits than there is remaining keyspace), and this means we produce a bunch of splits that are empty. And the final split getting all of the remaining split.\n\nI believe we are using a fair number of prefix characters so this is probably not a concern.",
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
