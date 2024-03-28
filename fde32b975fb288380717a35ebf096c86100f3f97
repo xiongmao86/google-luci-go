@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c866b475_ccbde8be",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:36:07Z",
+      "side": 1,
+      "message": "Update test for GetInvocation?",
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66768395_a09bc9c2",
         "filename": "resultdb/internal/services/recorder/create_invocation.go",
         "patchSetId": 2
