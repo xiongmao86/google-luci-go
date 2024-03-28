@@ -39,6 +39,30 @@
       },
       "revId": "54c041609aea7c3d895fcd4784f5d15c7b7d62e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef1709e_82efdf19",
+        "filename": "gce/api/bigquery/v1/bq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-28T23:30:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4727e043_ffa7c86b",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "54c041609aea7c3d895fcd4784f5d15c7b7d62e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
