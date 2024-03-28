@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5030562_ac317c16",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T03:54:02Z",
+      "side": 1,
+      "message": "maybe: `errors.Is(c.Err(), context.DeadlineExceeded)` so that we are more targeted about the errors we are ignoring here",
+      "range": {
+        "startLine": 305,
+        "startChar": 5,
+        "endLine": 305,
+        "endChar": 38
+      },
+      "revId": "09d286af7e3ceb9da6f8991e10863ac7c8c24d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
