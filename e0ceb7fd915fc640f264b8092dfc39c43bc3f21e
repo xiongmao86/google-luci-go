@@ -33,6 +33,24 @@
       "message": "can we call it something related to `dump_time` or `snapshot_time` or `update_time`?",
       "revId": "e0ceb7fd915fc640f264b8092dfc39c43bc3f21e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bbfeee5_3ee30ba5",
+        "filename": "gce/api/bigquery/v1/bq.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-28T23:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c41ba391_8e4f8936",
+      "revId": "e0ceb7fd915fc640f264b8092dfc39c43bc3f21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
