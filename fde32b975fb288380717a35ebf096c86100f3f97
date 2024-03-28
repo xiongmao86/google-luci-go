@@ -130,6 +130,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b63d431f_f0519e7d",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:40:43Z",
+      "side": 1,
+      "message": "Also step pair, and length limits on all fields?",
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e9faa19_a050b894",
         "filename": "resultdb/proto/v1/instruction.proto",
         "patchSetId": 2
@@ -147,6 +164,23 @@
         "endLine": 32,
         "endChar": 56
       },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfcaca80_e1b097d0",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:40:43Z",
+      "side": 1,
+      "message": "We have a limit on the content of an instruction, but not on the total size of all instructions (or total number of instructions?).\n\nThe underlying storage does have limits, and there are pRPC limits too, so maybe set a suitable limit? (either at the message level or each field level)",
       "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
