@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ff6c362_8fd699a6",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-28T05:23:28Z",
+      "side": 1,
+      "message": "We should be validating this is a valid mustache template/uses valid data.  Ok for another CL though.",
+      "range": {
+        "startLine": 277,
+        "startChar": 29,
+        "endLine": 277,
+        "endChar": 36
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9faa19_a050b894",
+        "filename": "resultdb/proto/v1/instruction.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-03-28T05:23:28Z",
+      "side": 1,
+      "message": "Should this be \u0027invocation\u0027?  Also, what about included invocations?",
+      "range": {
+        "startLine": 32,
+        "startChar": 51,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
