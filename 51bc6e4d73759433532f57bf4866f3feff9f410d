@@ -229,6 +229,24 @@
       "parentUuid": "742b4bd3_4a8f8196",
       "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e8e58b_52c2fd8e",
+        "filename": "cv/internal/acls/membership_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-28T22:30:49Z",
+      "side": 1,
+      "message": "For tests that mock global cache see e.g. https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/server/auth/cache_test.go;l\u003d45?q\u003dWithGlobalCache%20lang:go\u0026ss\u003dchromium (or generally https://source.chromium.org/search?q\u003dWithGlobalCache%20file:_test.go\u0026sq\u003d\u0026ss\u003dchromium)\n\nTo test expiration, you\u0027ll also need to use testclock.",
+      "parentUuid": "a4865f5e_032a5755",
+      "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
