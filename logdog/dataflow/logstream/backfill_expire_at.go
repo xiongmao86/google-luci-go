@@ -67,6 +67,7 @@ type BackfillOptions struct {
 func BackfillExpireAtFromCreated(s beam.Scope, cloudProject string, logStreamKeys beam.PCollection, opts BackfillOptions) beam.PCollection {
 	s = s.Scope(fmt.Sprintf("logdog.backfill-expire-at.%s", cloudProject))
 
+	logStreamKeys = beam.Reshuffle(s, logStreamKeys)
 	failedKeys := beam.ParDo(s, &backfillExpireAtFromCreatedFn{
 		CloudProject:     cloudProject,
 		Expiry:           opts.Expiry,

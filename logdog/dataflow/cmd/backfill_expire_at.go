@@ -95,6 +95,7 @@ func run(ctx context.Context) error {
 		// Can split to at most 16^10 + 1 splits.
 		HexPrefixLength:   10,
 		MinEstimatedCount: 1000,
+		InitialSplitSize:  500_000_000,
 	}
 
 	namespaces := dsutils.GetAllNamespaces(s, *cloudProject)
