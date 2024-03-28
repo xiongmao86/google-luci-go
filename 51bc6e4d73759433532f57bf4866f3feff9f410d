@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00033d9b_36fa9d91",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-28T20:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "948cea93_51da951a",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 19
+      },
+      "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd224fad_67d00b3e",
@@ -126,6 +150,30 @@
           ]
         }
       ],
+      "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9a8ccb_40d0617d",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-28T20:55:26Z",
+      "side": 1,
+      "message": "Discussed this offline, adding my reasoning to keep this below:\n\nIn cases where the user doesn\u0027t have a linked account or their requesting email has authorization, we don\u0027t reverse index anything to the cache.\n\nI do agree that in cases where a user has two linked accounts (say @google.com and @chromium.org) and has authorization for one of them, the reverse index created for that will be never used. For example, say I have authorization for my @google.com account and I CQ+1 from my @chromium.org account, reverse-indexing for @google.com is unnecessary since any request from @google.com would be authorized already and would be check the cache.\n\nHowever, in cases where I do not have authorization for both my accounts, sending requests from both accounts generates two gerrit queries (over one when reverse-indexed). So, we either make O(M * N) gerrit requests or reverse-index and store O(M * N) keys by default, where M \u003d # of linked accounts (on avg, M \u003d 1-2), N \u003d # of users.\n \nGiven we are optimizing for a trivial case anyway, I don\u0027t think either is a bad approach. Dropping the either reverse-caching would probably have unnoticeable effects (and so will keeping it). We agreed to keep this call while acknowledging that the cost of not having this is minimal.",
+      "parentUuid": "fd224fad_67d00b3e",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 0
+      },
       "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
