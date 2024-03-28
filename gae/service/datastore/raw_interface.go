@@ -101,6 +101,14 @@ type nullMetaGetterType struct{}
 
 func (nullMetaGetterType) GetMeta(string) (any, bool) { return nil, false }
 
+func (nullMetaGetterType) GetAllMeta() PropertyMap {
+	return nil
+}
+
+func (nullMetaGetterType) SetMeta(string, any) bool {
+	return false
+}
+
 var nullMetaGetter MetaGetter = nullMetaGetterType{}
 
 // MultiMetaGetter is a carrier for metadata, used with RawInterface.GetMulti

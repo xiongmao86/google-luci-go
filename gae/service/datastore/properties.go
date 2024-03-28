@@ -837,9 +837,30 @@ func (s PropertySlice) Len() int           { return len(s) }
 func (s PropertySlice) Swap(i, j int)      { s[i], s[j] = s[j], s[i] }
 func (s PropertySlice) Less(i, j int) bool { return s[i].Less(&s[j]) }
 
-// MetaGetter is a subinterface of PropertyLoadSaver, but is also used to
-// abstract the meta argument for RawInterface.GetMulti.
-type MetaGetter interface {
+// PropertyLoadSaver may be implemented by a user type, and Interface will
+// use this interface to serialize the type instead of trying to automatically
+// create a serialization codec for it with helper.GetPLS.
+type PropertyLoadSaver interface {
+	// Load takes the values from the given map and attempts to save them into
+	// the underlying object (usually a struct or a PropertyMap). If a fatal
+	// error occurs, it's returned via error. If non-fatal conversion errors
+	// occur, error will be a MultiError containing one or more ErrFieldMismatch
+	// objects.
+	Load(PropertyMap) error
+
+	// Save returns the current property as a PropertyMap. if withMeta is true,
+	// then the PropertyMap contains all the metadata (e.g. '$meta' fields)
+	// which was held by this PropertyLoadSaver.
+	Save(withMeta bool) (PropertyMap, error)
+}
+
+// MetaGetterSetter is the subset of PropertyLoadSaver which pertains to
+// getting and saving metadata.
+//
+// A *struct may implement this interface to provide metadata which is
+// supplimental to the variety described by GetPLS. For example, this could be
+// used to implement a parsed-out $kind or $id.
+type MetaGetterSetter interface {
 	// GetMeta will get information about the field which has the struct tag in
 	// the form of `gae:"$<key>[,<default>]?"`.
 	//
@@ -873,33 +894,6 @@ type MetaGetter interface {
 	//     // BadFlag  Toggle `gae:"$flag3"` // ILLEGAL
 	//   }
 	GetMeta(key string) (any, bool)
-}
-
-// PropertyLoadSaver may be implemented by a user type, and Interface will
-// use this interface to serialize the type instead of trying to automatically
-// create a serialization codec for it with helper.GetPLS.
-type PropertyLoadSaver interface {
-	// Load takes the values from the given map and attempts to save them into
-	// the underlying object (usually a struct or a PropertyMap). If a fatal
-	// error occurs, it's returned via error. If non-fatal conversion errors
-	// occur, error will be a MultiError containing one or more ErrFieldMismatch
-	// objects.
-	Load(PropertyMap) error
-
-	// Save returns the current property as a PropertyMap. if withMeta is true,
-	// then the PropertyMap contains all the metadata (e.g. '$meta' fields)
-	// which was held by this PropertyLoadSaver.
-	Save(withMeta bool) (PropertyMap, error)
-}
-
-// MetaGetterSetter is the subset of PropertyLoadSaver which pertains to
-// getting and saving metadata.
-//
-// A *struct may implement this interface to provide metadata which is
-// supplimental to the variety described by GetPLS. For example, this could be
-// used to implement a parsed-out $kind or $id.
-type MetaGetterSetter interface {
-	MetaGetter
 
 	// GetAllMeta returns a PropertyMap with all of the metadata in this
 	// MetaGetterSetter. If a metadata field has an error during serialization,
@@ -916,6 +910,10 @@ type MetaGetterSetter interface {
 	// It returns true iff the field was set.
 	SetMeta(key string, val any) bool
 }
+
+// MetaGetter is deprecated and the original implemenation shouldn't
+// be used, so just make it a synonym for MetaGetterSetter for now.
+type MetaGetter = MetaGetterSetter
 
 // PropertyData is an interface implemented by Property and PropertySlice to
 // identify themselves as valid PropertyMap values.
