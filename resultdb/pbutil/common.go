@@ -24,6 +24,7 @@ import (
 
 	structpb "github.com/golang/protobuf/ptypes/struct"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	resultpb "go.chromium.org/luci/resultdb/proto/v1"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/durationpb"
@@ -33,6 +34,8 @@ import (
 )
 
 const MaxSizeProperties = 4 * 1024
+
+const MaxInstructionSize = 10 * 1024 // 10 KB
 
 var requestIDRe = regexp.MustCompile(`^[[:ascii:]]{0,36}$`)
 
@@ -218,6 +221,67 @@ func ValidateGerritChange(change *pb.GerritChange) error {
 	default:
 		return nil
 	}
+}
+
+func ValidateTestInstruction(instruction *pb.Instruction) error {
+	if err := ValidateInstruction(instruction); err != nil {
+		return errors.Annotate(err, "test instruction").Err()
+	}
+	return nil
+}
+
+func ValidateStepInstructions(instructions *pb.Instructions) error {
+	idMap := map[string]bool{}
+	for _, instruction := range instructions.Instructions {
+		// Make sure that all instructions have id, and id are unique.
+		if instruction.Id == "" {
+			return errors.Reason("step instructions: unspecified id").Err()
+		}
+		if _, ok := idMap[instruction.Id]; ok {
+			return errors.Reason("step instructions: duplicated id").Err()
+		}
+		idMap[instruction.Id] = true
+		if err := ValidateInstruction(instruction); err != nil {
+			return errors.Annotate(err, "step instructions").Err()
+		}
+	}
+	return nil
+}
+
+func ValidateInstruction(instruction *pb.Instruction) error {
+	targetMap := map[resultpb.InstructionTarget]bool{}
+	for _, targetedInstruction := range instruction.TargetedInstructions {
+		// Check that targets are valid
+		for _, target := range targetedInstruction.Targets {
+			if target == pb.InstructionTarget_INSTRUCTION_TARGET_UNSPECIFIED {
+				return errors.Reason("target: unspecified").Err()
+			}
+			if _, ok := targetMap[target]; ok {
+				return errors.Reason("target: duplicated").Err()
+			}
+			targetMap[target] = true
+		}
+		// Make sure content size <= 10KB.
+		if len(targetedInstruction.Content) > MaxInstructionSize {
+			return errors.Reason("content: exceed size limit").Err()
+		}
+		// Check dependency.
+		if err := ValidateDependencies(targetedInstruction.Dependency); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func ValidateDependencies(dependencies []*pb.InstructionDependency) error {
+	if len(dependencies) == 0 {
+		return nil
+	}
+	if len(dependencies) > 1 {
+		return errors.Reason("dependency: more than 1").Err()
+	}
+	// TODO (nqmtuan): Validate dependency.build_id is either integer or mustache format.
+	return nil
 }
 
 // SortGerritChanges sorts in-place the gerrit changes lexicographically.
