@@ -357,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45be9dc2_81bbf130",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-28T05:27:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ebe37042_896471df",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f200285_b0b8e81a",
