@@ -20,6 +20,118 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "948cea93_51da951a",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-28T17:53:14Z",
+      "side": 1,
+      "message": "First of all, the groups[] is CrIA groups, not Gerrit groups. It\u0027d be good to mention that param `groups` is CrIA groups.\n\nSecondly, `IsGerritMember` sounds like it\u0027s to check whether a given user is a Gerrit member. Maybe, a better function name can be used. IsMemberWithLinkedAccounts() or something.",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "126e3130_00c45253",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "// IsGerritMember valids group memebership for the given indentity and for all\n// its associated gerrit email addresses.\n//\n// groups is a list of CrIA groups to check membership for.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd224fad_67d00b3e",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-28T17:53:14Z",
+      "side": 1,
+      "message": "Arguably, I\u0027d not do this reverse cache.\n\nLet\u0027s say that\n- my google account is listed in the ACL group, and\n- there is no cache for my account yet.\n\nIf I use my chromium account for the first time, this function will create two cache entries for my chromium and google account. However, the cache entry for my google account will never be used, as it will just stop at L103.\n\nSo, in order for this reverse cache to be useful,\n#1. I need to have more than two linked accounts that are not listed in the ACL groups.\n#2. I need to use the not-explicitly-ACLed linked accounts within the 3 hours window.\n\nIf I assume that a majority of CV users\n- one ACLed account\n- one not-ACLed-explicitly linked account\n\nThe current logic will just double the cache entries and perform two look-ups.\n\nI\u0027d recommend either\n#1. don\u0027t call cacheAllEmails()\n#2. call cacheAllEmails() only if len(emails) \u003e 4. Even if # of emails is large, it\u0027d be pretty rare that the user creates CLs with each of the Gerrit email accounts within 3hours window.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c7d020dc_48553ae9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d87e0313_62258126",
         "filename": "cv/internal/acls/membership_test.go",
         "patchSetId": 7
