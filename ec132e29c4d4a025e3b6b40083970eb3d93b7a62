@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80c4a75_15e047c3",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-28T05:11:59Z",
+      "side": 1,
+      "message": "It\u0027t not quite the same.\nthe actual string key could be\n`ffffffthisisakey`, which will be larger than `ffffff`.",
+      "parentUuid": "9bcfb468_a94d09a4",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf8a2176_762a5dde",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-28T04:49:36Z",
       "side": 1,
       "message": "FYI, I think this is equivalent to `var totalSize big.NewInt` (except that you get an Int, not an *Int although the usage is the same)",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 27
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c0524b_0f4fad7d",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-28T05:11:59Z",
+      "side": 1,
+      "message": "All the methods works on pointer types though.\ne.g. `totalSize.Sub` expects `totalSize` to be a pointer.",
+      "parentUuid": "cf8a2176_762a5dde",
       "range": {
         "startLine": 123,
         "startChar": 1,
@@ -95,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acb7c97d_f37bff8f",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-28T05:11:59Z",
+      "side": 1,
+      "message": "copying it everywhere seems a big exessive. All those numbers are never mutated (other than the immediate update when they are created).\nShould be fine as long as we treat them as immutable.",
+      "parentUuid": "fef70650_0a66ed50",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f200285_b0b8e81a",
         "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
         "patchSetId": 4
@@ -106,6 +178,24 @@
       "writtenOn": "2024-03-28T04:49:36Z",
       "side": 1,
       "message": "IIUC it could be the case that splitSize is 0 (e.g. because we are asking for more splits than there is remaining keyspace), and this means we produce a bunch of splits that are empty. And the final split getting all of the remaining split.\n\nI believe we are using a fair number of prefix characters so this is probably not a concern.",
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6113201_1cbdc0c4",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-28T05:11:59Z",
+      "side": 1,
+      "message": "In that case, there will be some effectively empty splits. But that\u0027s still ok. Added a unit test for it.",
+      "parentUuid": "9f200285_b0b8e81a",
       "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
