@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bf443f_a486795c",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:19:43Z",
+      "side": 1,
+      "message": "Right, because of the truncated key length.\n\nPerfect, thank you",
+      "parentUuid": "e80c4a75_15e047c3",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf8a2176_762a5dde",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "All the methods works on pointer types though.\ne.g. `totalSize.Sub` expects `totalSize` to be a pointer.",
       "parentUuid": "cf8a2176_762a5dde",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 27
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c5c73d_312315d1",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:19:43Z",
+      "side": 1,
+      "message": "var a big.Int\nvar b big.Int\na.Sub(\u0026a, \u0026b)\n\t\nE.g.\n- \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/tq/internal/partition/partition.go;l\u003d136\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/clustering/state/span.go;l\u003d372?q\u003dbig.Int%20lang:go\u0026start\u003d11\n\nBut you can choose whether you prefer the *big.Int or big.Int 😊",
+      "parentUuid": "c6c0524b_0f4fad7d",
       "range": {
         "startLine": 123,
         "startChar": 1,
@@ -155,6 +203,30 @@
       "side": 1,
       "message": "copying it everywhere seems a big exessive. All those numbers are never mutated (other than the immediate update when they are created).\nShould be fine as long as we treat them as immutable.",
       "parentUuid": "fef70650_0a66ed50",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53db60a_3eea6761",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:19:43Z",
+      "side": 1,
+      "message": "Below you do `endInt \u003d endInt.Add(pivotInt, splitSize)`\n\nWhich may end up modifying endPrefixInt ?",
+      "parentUuid": "acb7c97d_f37bff8f",
       "range": {
         "startLine": 133,
         "startChar": 2,
