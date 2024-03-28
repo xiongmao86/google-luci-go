@@ -3,6 +3,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66768395_a09bc9c2",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:35:38Z",
+      "side": 1,
+      "message": "Update test for CreateInvocation too?",
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1786de16_59ae8b52",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:35:38Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix resultdb/pbutil` to fix this.\n\nPlease fix.",
+      "parentUuid": "07db1463_48e70d05",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7f7bda0_8c9ea587",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:35:38Z",
+      "side": 1,
+      "message": "very optional: here and below, store the index of the earlier occurance, so you can refer to it in the message.\n\n(\"step instructions: ID %q is re-used at index %v\", instruction.Id, i)",
+      "range": {
+        "startLine": 242,
+        "startChar": 21,
+        "endLine": 242,
+        "endChar": 27
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ff6c362_8fd699a6",
         "filename": "resultdb/pbutil/common.go",
         "patchSetId": 2
@@ -19,6 +83,29 @@
         "startChar": 29,
         "endLine": 277,
         "endChar": 36
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5301e57b_c588a740",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:35:38Z",
+      "side": 1,
+      "message": "maybe: \"longer than %v bytes\" (I believe this is the message used elsewhere)?",
+      "range": {
+        "startLine": 278,
+        "startChar": 34,
+        "endLine": 278,
+        "endChar": 51
       },
       "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
