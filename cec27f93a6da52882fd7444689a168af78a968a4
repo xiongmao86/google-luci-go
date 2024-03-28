@@ -118,6 +118,30 @@
       },
       "revId": "cec27f93a6da52882fd7444689a168af78a968a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6960d5_c3c3e07f",
+        "filename": "buildbucket/appengine/tasks/sync_builds_with_backend_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-28T20:59:58Z",
+      "side": 1,
+      "message": "Looked at the code. I think it should be refactored to update each build in an independent transaction (perhaps running in parallel). Mutating many unrelated things in a single transaction is not an optimization. Datastore had to do extra work to synchronize otherwise completely independent state. This makes such transactions (and all other transactions that touch these entities) slow. This also increases chances of them failing.\n\n\u003e I think transactions come with a cost, so we should reduce the number of transactions where possible.\n\nWhat sort of cost? $$$ cost is formulated in terms of number of entities read and written [1], it doesn\u0027t matter how they split across transactions or batch calls.\n\nIf this is performance cost, then a bunch of independent transaction running in parallel will be faster and more stable than a single transaction across many independent things. Datastore scales linearly with number of independent transactions. But it needs to do lot of overhead to run \"big\" transactions.\n\n[1]: https://cloud.google.com/datastore/pricing",
+      "parentUuid": "edaa713f_d70f8ac1",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "cec27f93a6da52882fd7444689a168af78a968a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
