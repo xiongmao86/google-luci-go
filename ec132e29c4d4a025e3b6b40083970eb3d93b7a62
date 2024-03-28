@@ -335,6 +335,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebe37042_896471df",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:26:33Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t see that. Feel free to leave it as is then.",
+      "parentUuid": "878e89e4_ab77dc1d",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f200285_b0b8e81a",
         "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
         "patchSetId": 4
