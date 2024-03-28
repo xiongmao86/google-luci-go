@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ba300b_478d8232",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c866b475_ccbde8be",
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66768395_a09bc9c2",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-28T05:35:38Z",
       "side": 1,
       "message": "Update test for CreateInvocation too?",
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44ea643_1f2f5e93",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66768395_a09bc9c2",
       "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -49,6 +85,54 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix resultdb/pbutil` to fix this.\n\nPlease fix.",
       "parentUuid": "07db1463_48e70d05",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ee5e6f_76f2c8ae",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1786de16_59ae8b52",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9172786b_16a347ea",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1786de16_59ae8b52",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -82,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d622fb44_be6b97e8",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:31:46Z",
+      "side": 1,
+      "message": "I did it here, but not for the target.\n\nI think just print out which target is duplicate makes it clear enough.",
+      "parentUuid": "d7f7bda0_8c9ea587",
+      "range": {
+        "startLine": 242,
+        "startChar": 21,
+        "endLine": 242,
+        "endChar": 27
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ff6c362_8fd699a6",
@@ -105,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f03b5c_d009e553",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:31:46Z",
+      "side": 1,
+      "message": "Yup. I added a TODO.",
+      "parentUuid": "3ff6c362_8fd699a6",
+      "range": {
+        "startLine": 277,
+        "startChar": 29,
+        "endLine": 277,
+        "endChar": 36
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5301e57b_c588a740",
@@ -118,6 +250,30 @@
       "writtenOn": "2024-03-28T05:35:38Z",
       "side": 1,
       "message": "maybe: \"longer than %v bytes\" (I believe this is the message used elsewhere)?",
+      "range": {
+        "startLine": 278,
+        "startChar": 34,
+        "endLine": 278,
+        "endChar": 51
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c914b046_22b11da0",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5301e57b_c588a740",
       "range": {
         "startLine": 278,
         "startChar": 34,
@@ -163,6 +319,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28bcea86_d462ad3e",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:31:46Z",
+      "side": 1,
+      "message": "Added a TODO,and update the comment of the proto for the size limit.",
+      "parentUuid": "b63d431f_f0519e7d",
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e9faa19_a050b894",
@@ -186,6 +360,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b35fbd9_2754fa9c",
+        "filename": "resultdb/proto/v1/instruction.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:31:46Z",
+      "side": 1,
+      "message": "Updated.\n\nI think we don\u0027t really care about included invocations here, as this is about step instruction, while included invocations are about test result.",
+      "parentUuid": "9e9faa19_a050b894",
+      "range": {
+        "startLine": 32,
+        "startChar": 51,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfcaca80_e1b097d0",
@@ -199,6 +397,24 @@
       "writtenOn": "2024-03-28T05:40:43Z",
       "side": 1,
       "message": "We have a limit on the content of an instruction, but not on the total size of all instructions (or total number of instructions?).\n\nThe underlying storage does have limits, and there are pRPC limits too, so maybe set a suitable limit? (either at the message level or each field level)",
+      "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953eb65b_5b781318",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:31:46Z",
+      "side": 1,
+      "message": "I think we can set the message limit of 1MB for all step instructions. Updated the comment.",
+      "parentUuid": "dfcaca80_e1b097d0",
       "revId": "fde32b975fb288380717a35ebf096c86100f3f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
