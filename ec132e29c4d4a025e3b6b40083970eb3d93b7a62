@@ -311,6 +311,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "878e89e4_ab77dc1d",
+        "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-03-28T05:24:49Z",
+      "side": 1,
+      "message": "I think the cost of a copy is marginal (and possibly embedded in the cost of basically every big.Int op) compared to the cost of correctness/bugs...\n\nif you are confident you are not going to be modifying the value, why not use endPrefixInt directly?",
+      "parentUuid": "a53db60a_3eea6761",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "ec132e29c4d4a025e3b6b40083970eb3d93b7a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f200285_b0b8e81a",
         "filename": "logdog/dataflow/dsutils/hex_prefix_restriction.go",
         "patchSetId": 4
