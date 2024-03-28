@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb7c85c_9d06aa49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-28T23:24:18Z",
+      "side": 1,
+      "message": "Well, at least `task_requests` exports work now. There may be more issues like that when `bot_events` and `task_results_run` exports are fully implemented.",
+      "revId": "424b8bbeb5a211bdf02119b47df7aea9ab048679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
