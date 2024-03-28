@@ -1,0 +1,105 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package acls
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"time"
+
+	"go.chromium.org/luci/auth/identity"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/cv/internal/gerrit"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/caching/layered"
+)
+
+// cacheTTL is the lifetime of the linked accounts cache.
+const cacheTTL = 3 * time.Hour
+
+// linkedAccountsCache caches email addresses linked within gerrit.
+//
+// The cache uses the host and the email address as the key for the cached set
+// of emails. The cache also stores a reverse index for each of the email within
+// the linked emails set so that the set could be retrived with any email within
+// it.
+var linkedAccountsCache = layered.RegisterCache(layered.Parameters[[]string]{
+	ProcessCacheCapacity: 0,
+	GlobalNamespace:      "gerrit_linked_accounts_cache",
+	Marshal: func(emails []string) ([]byte, error) {
+		return json.Marshal(emails)
+	},
+	Unmarshal: func(blob []byte) ([]string, error) {
+		out := make([]string, 0, 100)
+		err := json.Unmarshal(blob, &out)
+		return out, err
+	},
+})
+
+// linkedAccountKey constructs the cache key for the given host and email.
+func linkedAccountKey(host string, email string) string {
+	return fmt.Sprintf("linked_account:%s:%s", host, email)
+}
+
+// ListActiveAccountEmails returns all non-pending confirmation emails linked to the given gerrit account.
+func ListActiveAccountEmails(ctx context.Context, gf gerrit.Factory, gerritHost string, luciProject string, id identity.Identity) ([]string, error) {
+	client, err := gf.MakeClient(ctx, gerritHost, luciProject)
+	if err != nil {
+		return nil, err
+	}
+
+	res, err := client.ListAccountEmails(ctx, &gerritpb.ListAccountEmailsRequest{Email: id.Email()})
+	if err != nil {
+		return nil, err
+	}
+
+	var emails []string
+	for _, email := range res.GetEmails() {
+		// Ignore emails that are pending confirmation since these emails are used for ACL checks.
+		if !email.GetPendingConfirmation() {
+			emails = append(emails, email.GetEmail())
+		}
+	}
+
+	return emails, nil
+}
+
+// IsGerritMember valids group memebership for the given indentity and for all its associated gerrit email addresses.
+func IsGerritMember(ctx context.Context, gf gerrit.Factory, gerritHost string, luciProject string, id identity.Identity, groups []string) (bool, error) {
+	// Given identity is already authorized.
+	if ok, err := auth.GetState(ctx).DB().IsMember(ctx, id, groups); ok || err != nil {
+		return ok, err
+	}
+
+	emails, err := linkedAccountsCache.GetOrCreate(ctx, linkedAccountKey(gerritHost, id.Email()), func() (v []string, exp time.Duration, err error) {
+		emails, err := ListActiveAccountEmails(ctx, gf, gerritHost, luciProject, id)
+		// TODO(aravindvasudev): Implement reverse-indexing.
+		return emails, cacheTTL, err
+	})
+
+	if err != nil {
+		return false, err
+	}
+
+	// Check linked emails
+	for _, email := range emails {
+		if ok, err := auth.GetState(ctx).DB().IsMember(ctx, identity.Identity(email), groups); ok || err != nil {
+			return ok, err
+		}
+	}
+
+	return false, nil
+}
