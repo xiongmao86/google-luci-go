@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6804c806_809c0c7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-03-28T06:33:37Z",
+      "side": 1,
+      "message": "I updated the CL and the votes are outdated. May I get the re-stamp?",
+      "revId": "20a6321ef2b4756fb6941e6f6b3883868c6450bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
