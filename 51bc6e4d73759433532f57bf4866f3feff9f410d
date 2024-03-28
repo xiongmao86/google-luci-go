@@ -33,6 +33,24 @@
       "message": "I haven\u0027t added tests for caching logic yet, sending the CL out early since its a large change.",
       "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742b4bd3_4a8f8196",
+        "filename": "cv/internal/acls/membership_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-28T16:52:17Z",
+      "side": 1,
+      "message": "I don\u0027t see much examples within LUCI where they cache is tested, not sure how testable this is. I will go ahead and add caching test independent of layered (simply testing if re-calling the fake is avoided).",
+      "parentUuid": "d87e0313_62258126",
+      "revId": "51bc6e4d73759433532f57bf4866f3feff9f410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
