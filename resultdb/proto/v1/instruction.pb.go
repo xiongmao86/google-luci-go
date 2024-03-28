@@ -148,6 +148,8 @@ type Instruction struct {
 	// It is consumer-defined and is unique within a build.
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// List of instruction for different targets.
+	// There is at most 1 instruction per target.
+	// If there is more than 1, an error will be returned.
 	TargetedInstructions []*TargetedInstruction `protobuf:"bytes,2,rep,name=targeted_instructions,json=targetedInstructions,proto3" json:"targeted_instructions,omitempty"`
 }
 
@@ -215,7 +217,7 @@ type TargetedInstruction struct {
 	// Placeholders may be used and will be populated with real
 	// information when displayed in the UI.
 	// This will be limit to 10KB. If the content is longer than 10KB,
-	// it will be truncated (to the nearest whitespace).
+	// an error will be returned.
 	// See go/luci-failure-reproduction-instructions-dd for details.
 	Content string `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
 }
