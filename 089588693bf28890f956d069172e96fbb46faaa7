@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f76393d_25419ba1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-29T21:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92c627d_f7cad5b2",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "089588693bf28890f956d069172e96fbb46faaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53617a9d_51ede0a9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20caa4b1_55fef3d9",
+        "filename": "tools/cmd/bqschemaupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-29T21:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53617a9d_51ede0a9",
+      "range": {
+        "startLine": 160,
+        "startChar": 129,
+        "endLine": 160,
+        "endChar": 134
+      },
+      "revId": "089588693bf28890f956d069172e96fbb46faaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "852e9efe_2a0686b0",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-29T19:00:02Z",
       "side": 1,
       "message": "super nit: maybe Println in case `b` doesn\u0027t end with \u0027\\n\u0027 already",
+      "range": {
+        "startLine": 371,
+        "startChar": 5,
+        "endLine": 371,
+        "endChar": 10
+      },
+      "revId": "089588693bf28890f956d069172e96fbb46faaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f49dc0_07d95a07",
+        "filename": "tools/cmd/bqschemaupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-29T21:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "852e9efe_2a0686b0",
       "range": {
         "startLine": 371,
         "startChar": 5,
