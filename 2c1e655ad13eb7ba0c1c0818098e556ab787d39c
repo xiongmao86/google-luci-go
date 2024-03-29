@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c4d812_2e65d8ba",
+        "filename": "gce/appengine/backend/dumper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-29T18:19:47Z",
+      "side": 1,
+      "message": "There\u0027s no kind string defined for InstanceCount. (We could create a string InstanceCountKind as it\u0027s trivial, but maybe in a later CL).",
+      "parentUuid": "f52496a7_ec8056e4",
+      "range": {
+        "startLine": 65,
+        "startChar": 18,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "2c1e655ad13eb7ba0c1c0818098e556ab787d39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c305b1de_d5352623",
@@ -77,6 +101,24 @@
       "writtenOn": "2024-03-29T16:37:04Z",
       "side": 1,
       "message": "After thinking again, wonder why we not flatter the table when we dump it? the main key is prefix and it can belong to only 1 project at the time. which mean zone, and project can be on table level. Above will allow us to just set count as single value to the table and safe time in future.\n\nLet me know what you think. I will be ok with any of them as we also can flatter it later at dashboard.",
+      "revId": "2c1e655ad13eb7ba0c1c0818098e556ab787d39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d8c091_abcf031c",
+        "filename": "gce/appengine/backend/dumper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-29T18:19:47Z",
+      "side": 1,
+      "message": "My thought was keeping the InstanceCount BQ table schema as close as the datastore struct definition, which allows other applications to query it in the future.\n\nI agree that a flatter table is easier to understand and query, so I think the idea can be adding some redundant fields to the table for optimization. But as the starting point, we can keep the CL as it is, and add the redundant fields in later CLs if it\u0027s really needed.",
+      "parentUuid": "d2f70788_b474bccc",
       "revId": "2c1e655ad13eb7ba0c1c0818098e556ab787d39c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
