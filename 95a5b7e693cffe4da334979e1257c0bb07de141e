@@ -39,6 +39,30 @@
       },
       "revId": "95a5b7e693cffe4da334979e1257c0bb07de141e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec0a05e_fb58676e",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-03-29T19:02:46Z",
+      "side": 1,
+      "message": "Yes, removed.",
+      "parentUuid": "15343866_c666d681",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 73
+      },
+      "revId": "95a5b7e693cffe4da334979e1257c0bb07de141e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
