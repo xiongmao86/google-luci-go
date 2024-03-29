@@ -16,6 +16,23 @@
       "message": "Using `IsMemberLinkedAccounts` underneath uses gerrit fake and given our implementation, we are forced to register all user accounts as done in this patchset. Another approach would be what I did in client.go in patchset 1 where `ListEmailAccounts` wrapper doesn\u0027t error out when the test isn\u0027t about linked accounts. I think either approach is fine but leaning over this one since, after this is merged, linked accounts is going to be a major part of how CV does CRIA ACL checks so having them all test cases seems fine to be me. Wdyt?",
       "revId": "0301fe7e1b00b1040860d6dca089a063c583be2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa7799c_90c0ad5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-29T17:07:23Z",
+      "side": 1,
+      "message": "Also, this won\u0027t be merged until next week, just sending out for review. There will be follow-up CLs updating the rest of CV\u0027s `IsMember` usage.",
+      "revId": "0301fe7e1b00b1040860d6dca089a063c583be2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
