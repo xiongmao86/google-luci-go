@@ -64,7 +64,15 @@ func (client *Client) ListAccountEmails(ctx context.Context, req *gerritpb.ListA
 		}, nil
 	}
 
-	return nil, status.Errorf(codes.NotFound, "Account '%s' not found", req.GetEmail())
+	// The test only fails when its validated for linked accounts. If the test
+	// failed everytime an account is not registered, this would force all
+	// unrelated tests to register all their user accounts linked accounts.
+	// TODO(b/40287772): Remove this condition.
+	if len(client.f.linkedAccounts) > 0 {
+		return nil, status.Errorf(codes.NotFound, "Account '%s' not found", req.GetEmail())
+	}
+
+	return nil, nil
 }
 
 // ListChanges lists changes that match a query.

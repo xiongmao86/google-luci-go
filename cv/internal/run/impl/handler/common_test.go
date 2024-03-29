@@ -352,7 +352,7 @@ func TestCheckRunCreate(t *testing.T) {
 
 		Convey("Returns empty metas for new patchset run", func() {
 			rs.Mode = run.NewPatchsetRun
-			ok, err := checkRunCreate(ctx, rs, cg, rcls, cls)
+			ok, err := checkRunCreate(ctx, ct.GFake, rs, cg, rcls, cls)
 			So(err, ShouldBeNil)
 			So(ok, ShouldBeFalse)
 			So(rs.OngoingLongOps.Ops, ShouldHaveLength, 1)
@@ -369,7 +369,7 @@ func TestCheckRunCreate(t *testing.T) {
 		})
 		Convey("Populates metas for other modes", func() {
 			rs.Mode = run.FullRun
-			ok, err := checkRunCreate(ctx, rs, cg, rcls, cls)
+			ok, err := checkRunCreate(ctx, ct.GFake, rs, cg, rcls, cls)
 			So(err, ShouldBeNil)
 			So(ok, ShouldBeFalse)
 			So(rs.OngoingLongOps.Ops, ShouldHaveLength, 1)
@@ -409,7 +409,7 @@ func TestCheckRunCreate(t *testing.T) {
 
 			Convey("Only root CL fails the ACL check", func() {
 				ct.AddMember("user-1", "committer-group") // can create a full run on cl2 now
-				ok, err := checkRunCreate(ctx, rs, cg, rcls, cls)
+				ok, err := checkRunCreate(ctx, ct.GFake, rs, cg, rcls, cls)
 				So(err, ShouldBeNil)
 				So(ok, ShouldBeFalse)
 				So(rs.OngoingLongOps.Ops, ShouldHaveLength, 1)
@@ -425,7 +425,7 @@ func TestCheckRunCreate(t *testing.T) {
 			})
 
 			Convey("Non root CL also fails the ACL check", func() {
-				ok, err := checkRunCreate(ctx, rs, cg, rcls, cls)
+				ok, err := checkRunCreate(ctx, ct.GFake, rs, cg, rcls, cls)
 				So(err, ShouldBeNil)
 				So(ok, ShouldBeFalse)
 				So(rs.OngoingLongOps.Ops, ShouldHaveLength, 1)
