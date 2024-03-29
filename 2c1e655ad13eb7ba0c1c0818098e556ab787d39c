@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab763eec_49ad5f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-29T16:37:04Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "2c1e655ad13eb7ba0c1c0818098e556ab787d39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52496a7_ec8056e4",
+        "filename": "gce/appengine/backend/dumper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-29T16:37:04Z",
+      "side": 1,
+      "message": "can we use `metrics.InstanceCount` here?",
+      "range": {
+        "startLine": 65,
+        "startChar": 18,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "2c1e655ad13eb7ba0c1c0818098e556ab787d39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c305b1de_d5352623",
+        "filename": "gce/appengine/backend/dumper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-29T16:37:04Z",
+      "side": 1,
+      "message": "i think we can juts collect errors like in that case as we can have other tables.",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 74
+      },
+      "revId": "2c1e655ad13eb7ba0c1c0818098e556ab787d39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f70788_b474bccc",
+        "filename": "gce/appengine/backend/dumper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-29T16:37:04Z",
+      "side": 1,
+      "message": "After thinking again, wonder why we not flatter the table when we dump it? the main key is prefix and it can belong to only 1 project at the time. which mean zone, and project can be on table level. Above will allow us to just set count as single value to the table and safe time in future.\n\nLet me know what you think. I will be ok with any of them as we also can flatter it later at dashboard.",
+      "revId": "2c1e655ad13eb7ba0c1c0818098e556ab787d39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
