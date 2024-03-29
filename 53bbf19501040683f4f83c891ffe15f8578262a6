@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3fba6b0_4e4773bd",
+        "filename": "cv/internal/acls/run_create_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-03-29T18:57:29Z",
+      "side": 1,
+      "message": "can you explain why this is necessary?\n\nIf the account is already authorized, IsMemberLinkedAccounts() would have to call listActiveAccountEmails().\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/cv/internal/acls/membership.go;l\u003d109",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 124,
+        "endChar": 5
+      },
+      "revId": "53bbf19501040683f4f83c891ffe15f8578262a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
