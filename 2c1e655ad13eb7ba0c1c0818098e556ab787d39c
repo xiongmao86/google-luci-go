@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2f961f_230ba2b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-03-29T18:21:37Z",
+      "side": 1,
+      "message": "Reset CQ because this CL depends on another CL to create dataset and tables.",
+      "revId": "2c1e655ad13eb7ba0c1c0818098e556ab787d39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f52496a7_ec8056e4",
