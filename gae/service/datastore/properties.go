@@ -911,10 +911,6 @@ type MetaGetterSetter interface {
 	SetMeta(key string, val any) bool
 }
 
-// MetaGetter is deprecated and the original implemenation shouldn't
-// be used, so just make it a synonym for MetaGetterSetter for now.
-type MetaGetter = MetaGetterSetter
-
 // PropertyData is an interface implemented by Property and PropertySlice to
 // identify themselves as valid PropertyMap values.
 type PropertyData interface {
@@ -1105,7 +1101,7 @@ func isMetaKey(k string) bool {
 // Example:
 //
 //	pls.GetMetaDefault("foo", 100).(int64)
-func GetMetaDefault(getter MetaGetter, key string, dflt any) any {
+func GetMetaDefault(getter MetaGetterSetter, key string, dflt any) any {
 	dflt = UpconvertUnderlyingType(dflt)
 	cur, ok := getter.GetMeta(key)
 	if !ok || (dflt != nil && reflect.TypeOf(cur) != reflect.TypeOf(dflt)) {
