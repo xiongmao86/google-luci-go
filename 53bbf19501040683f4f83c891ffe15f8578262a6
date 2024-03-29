@@ -22,6 +22,30 @@
       },
       "revId": "53bbf19501040683f4f83c891ffe15f8578262a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017359d2_441a1923",
+        "filename": "cv/internal/acls/run_create_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-03-29T19:13:56Z",
+      "side": 1,
+      "message": "There are tests are [check the failure scenario](https://crsrc.org/i/go/src/go.chromium.org/luci/cv/internal/acls/run_create_test.go;l\u003d142-148) and in that case, we hit gerrit fake to get all linked accounts, check them, before returning false. If the account doesn\u0027t exist, gerrit fake returns 404.",
+      "parentUuid": "e3fba6b0_4e4773bd",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 124,
+        "endChar": 5
+      },
+      "revId": "53bbf19501040683f4f83c891ffe15f8578262a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
