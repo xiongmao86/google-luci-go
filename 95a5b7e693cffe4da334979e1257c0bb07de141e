@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a050befc_39c387ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-29T00:14:48Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "95a5b7e693cffe4da334979e1257c0bb07de141e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15343866_c666d681",
+        "filename": "swarming/server/bq/state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-29T00:14:48Z",
+      "side": 1,
+      "message": "I think this field would never by empty. If we haven\u0027t start to work on the export task, the entity would not exist.",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 73
+      },
+      "revId": "95a5b7e693cffe4da334979e1257c0bb07de141e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
