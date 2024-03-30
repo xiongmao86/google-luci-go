@@ -19,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/data/strpair"
@@ -198,4 +199,33 @@ func MustBotDimensions(b *pb.Build) []*pb.StringPair {
 		panic(err)
 	}
 	return botDims
+}
+
+// ConvertBotDimensionsStringPairsToStruct converts bot_dimensions from
+// a list of StringPairs to a field in Struct. Return the whole details Struct.
+func ConvertBotDimensionsStringPairsToStruct(botDims []*pb.StringPair, task_details *structpb.Struct) (*structpb.Struct, error) {
+	botDimensions := make(map[string][]string)
+	for _, dim := range botDims {
+		if _, ok := botDimensions[dim.Key]; !ok {
+			botDimensions[dim.Key] = make([]string, 0)
+		}
+		botDimensions[dim.Key] = append(botDimensions[dim.Key], dim.Value)
+	}
+
+	details_map := make(map[string]any)
+	if task_details != nil {
+		details_map = task_details.AsMap()
+	}
+	details_map["bot_dimensions"] = botDimensions
+
+	// Use json as an intermediate format to convert.
+	j, err := json.Marshal(details_map)
+	if err != nil {
+		return nil, err
+	}
+	var m map[string]any
+	if err = json.Unmarshal(j, &m); err != nil {
+		return nil, err
+	}
+	return structpb.NewStruct(m)
 }
