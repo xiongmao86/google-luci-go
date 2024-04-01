@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615e59ff_0332831a",
+        "filename": "gae/service/datastore/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-01T16:46:29Z",
+      "side": 1,
+      "message": "```suggestion\nMetaGetterSetter is the sister interface of PropertyLoadSaver, which pertains to\ngetting and saving metadata.\n\nMetadata are indicated on structs with the `gae:\"$\u003ckeyname\u003e[,default]\"`. Typical\nexamples include `$id`, `$kind`, `$parent` and `$key`, but some filters like\ndscache also use metadata to allow configurability for structs they interact with\n(such as `$dscache.enable` and `$dscache.expiration`).\n\nA *struct may implement MetaGetterSetter to provide metadata directly, e.g. via\ncomputation over the contents of the struct (for example, generating \"id\" as a\nhash of various fields in the struct).\n\nIf you implement the MetaGetterSetter interface, your implementation must respond\nto ALL keys - there is no fallback to the default behavior. You can re-use the\ndefault behavior by doing the following. This example is for a struct whose ID is\na pure function of the struct contents:\n\n    type MyStruct {  // $kind is derived from the public struct name\n       // We want to optionally allow this struct to have a parent.\n       OptionalParent *datastore.Key `gae:\"$parent\"`\n       \n       // other fields\n    }\n\n    func (s *MyStruct) GetMeta(key string) (any, bool) {\n      // If the gae/datastore library is asking for the id, calculate it.\n      if key \u003d\u003d \"id\" {\n        return s.calculateID(), true\n      }\n      // Otherwise use the datastore library default processing to read \n      // tagged struct fields (e.g. $kind, $parent) using the normal\n      // algorithm.\n      return datastore.GetPLS(s).GetMeta(key)\n    }\n    \n    func (s *MyStruct) GetAllMeta() datastore.PropertyMap {\n      // Note that GetAllMeta, confusingly, only needs to return a map containing\n      // the extra values returned by GetMeta.\n      ret :\u003d datastore.PropertyMap{}\n      ret.SetMeta(\"id\", s.calculateID())\n      return ret\n    }\n    \n    func (s *MyStruct) SetMeta(key string, value any) bool {\n      // We don\u0027t need to do any custom assignment, so just fallthrough to the\n      // default.\n      return datastore.GetPLS(s).SetMeta(key, value)\n    }\n\nNote: Because of the nature of the underlying datastore library, `$id` can be SET\neven during Put operations. This will happen when gae calculates an incomplete key\nfor an entity - when this happens, it means that the underlying datastore service\nwill compute and attach a generated id (int64) to the entity it saves, and then\nreturn this back to the user.\n```",
+      "range": {
+        "startLine": 857,
+        "startChar": 0,
+        "endLine": 862,
+        "endChar": 47
+      },
+      "revId": "e34b0923d8cca1cdb24f352f303aa288fa30767e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f775d193_a84e983a",
+        "filename": "gae/service/datastore/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-01T16:46:29Z",
+      "side": 1,
+      "message": "sidenote: this function is weird... we should audit how it\u0027s used. I seem to recall that we do need this, but it\u0027s fairly esoteric.\n\nMaybe we need to make all of these methods implicitly fall back to GetPLS(thing).Method. We even have the bool retval from SetMeta and GetMeta to indicate if something happened 😞",
+      "revId": "e34b0923d8cca1cdb24f352f303aa288fa30767e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
