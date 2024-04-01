@@ -278,6 +278,7 @@ func syncBuildsWithBackendTasks(ctx context.Context, mr parallel.MultiRunner, bc
 			}
 		}
 	})
+
 }
 
 // SyncBuildsWithBackendTasks syncs all the builds belongs to `project` running
