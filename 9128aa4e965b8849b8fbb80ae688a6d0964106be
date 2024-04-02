@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4568b58b_ccee2f12",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-02T23:40:59Z",
+      "side": 1,
+      "message": "```suggestion\n\trcls, err :\u003d run.LoadRunCLs(ctx, r.ID, r.CLs[0])\n```",
+      "range": {
+        "startLine": 205,
+        "startChar": 40,
+        "endLine": 205,
+        "endChar": 45
+      },
+      "revId": "9128aa4e965b8849b8fbb80ae688a6d0964106be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
