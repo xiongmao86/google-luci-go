@@ -22,6 +22,30 @@
       },
       "revId": "9128aa4e965b8849b8fbb80ae688a6d0964106be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c983dd77_3e68509f",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-04-02T23:44:01Z",
+      "side": 1,
+      "message": "This doesn\u0027t compile. `LoadRunCLs` takes `common.CLIDs`. Maybe I could convert `common.CLIDs` -\u003e `[]*common.CLID`, pick the first one, and repack it but I wasn\u0027t sure if that\u0027s the best approach (and not sure if that\u0027d interfere within any datastore caching).",
+      "parentUuid": "4568b58b_ccee2f12",
+      "range": {
+        "startLine": 205,
+        "startChar": 40,
+        "endLine": 205,
+        "endChar": 45
+      },
+      "revId": "9128aa4e965b8849b8fbb80ae688a6d0964106be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
