@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c31083_e986c56c",
+        "filename": "gae/service/datastore/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-02T20:13:22Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "615e59ff_0332831a",
+      "range": {
+        "startLine": 857,
+        "startChar": 0,
+        "endLine": 862,
+        "endChar": 47
+      },
+      "revId": "e34b0923d8cca1cdb24f352f303aa288fa30767e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f775d193_a84e983a",
