@@ -22,6 +22,30 @@
       },
       "revId": "09d286af7e3ceb9da6f8991e10863ac7c8c24d7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ac963d_cbbc86d3",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-02T00:39:51Z",
+      "side": 1,
+      "message": "The `context.DeadlineExceeded` is not been passed by the gitiles client. We need to check the error type inside the gitiles client, and attach the `codes.DeadlineExceeded`.",
+      "parentUuid": "e5030562_ac317c16",
+      "range": {
+        "startLine": 305,
+        "startChar": 5,
+        "endLine": 305,
+        "endChar": 38
+      },
+      "revId": "09d286af7e3ceb9da6f8991e10863ac7c8c24d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
