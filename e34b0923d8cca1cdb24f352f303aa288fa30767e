@@ -105,6 +105,24 @@
       "parentUuid": "f775d193_a84e983a",
       "revId": "e34b0923d8cca1cdb24f352f303aa288fa30767e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b046ab_953b6f8a",
+        "filename": "gae/service/datastore/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-02T20:17:12Z",
+      "side": 1,
+      "message": "b/332577407",
+      "parentUuid": "ae364b0d_cc444071",
+      "revId": "e34b0923d8cca1cdb24f352f303aa288fa30767e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
