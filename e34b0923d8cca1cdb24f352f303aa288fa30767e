@@ -87,6 +87,24 @@
       "message": "sidenote: this function is weird... we should audit how it\u0027s used. I seem to recall that we do need this, but it\u0027s fairly esoteric.\n\nMaybe we need to make all of these methods implicitly fall back to GetPLS(thing).Method. We even have the bool retval from SetMeta and GetMeta to indicate if something happened 😞",
       "revId": "e34b0923d8cca1cdb24f352f303aa288fa30767e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae364b0d_cc444071",
+        "filename": "gae/service/datastore/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-02T20:15:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f775d193_a84e983a",
+      "revId": "e34b0923d8cca1cdb24f352f303aa288fa30767e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
