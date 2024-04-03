@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "058c6e2e_cab513ca",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-03T04:05:02Z",
+      "side": 1,
+      "message": "Moved from tasks.go",
+      "revId": "6485d7d2bdd147926fc13b7ffb06e168cfcafd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec9d9eb_a411b497",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-03T04:05:02Z",
+      "side": 1,
+      "message": "New check, as when no buganizer flags are passed to main.go, the context key is still set, albeit with an empty value.",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "revId": "6485d7d2bdd147926fc13b7ffb06e168cfcafd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceed0f40_97f6f906",
+        "filename": "analysis/internal/bugs/buganizer/component_access.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-03T04:05:02Z",
+      "side": 1,
+      "message": "Moved from manager.go",
+      "revId": "6485d7d2bdd147926fc13b7ffb06e168cfcafd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
