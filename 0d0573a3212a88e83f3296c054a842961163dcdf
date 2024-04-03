@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dbadf7c_4a7f070d",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-04-03T01:41:45Z",
+      "side": 1,
+      "message": "Passing by value since all the other fns within this module follow same pattern.",
+      "revId": "0d0573a3212a88e83f3296c054a842961163dcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
