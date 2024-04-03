@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "007d3986_1a939500",
+        "filename": "analysis/rpc/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-03T06:47:35Z",
+      "side": 1,
+      "message": "We do validation of the rule in validateCreateRuleWithNewIssueRequest, including of rule syntax.\n\nThere should be almost nothing that prevents creation of rule here, other than:\n- The validation code gets out of sync with Spanner constraints or the validation in the creation code.\n- Someone already created a rule for the bug we just created (guessed the bug number and created a rule beforehand?)\n- GCP outage\n- A Rule ID collision, the likelihood of which appears so remote as to not even warrant consideration.",
+      "parentUuid": "90491fb4_9a5d8fd9",
+      "revId": "a5521fec7af748bf1272bc4f30d0df4655721f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dee2452e_40a0cf63",
