@@ -70,6 +70,30 @@
       },
       "revId": "9128aa4e965b8849b8fbb80ae688a6d0964106be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6296f514_9ae9989f",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-03T18:09:54Z",
+      "side": 1,
+      "message": "For defensive purpose, better to check r.CLs is non-empty as well",
+      "parentUuid": "092b626f_5b2781e6",
+      "range": {
+        "startLine": 205,
+        "startChar": 40,
+        "endLine": 205,
+        "endChar": 45
+      },
+      "revId": "9128aa4e965b8849b8fbb80ae688a6d0964106be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
