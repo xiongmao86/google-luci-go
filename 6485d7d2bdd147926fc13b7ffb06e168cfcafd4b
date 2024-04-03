@@ -73,6 +73,24 @@
       "message": "Why are you simulating here, isn\u0027t this the production code path?",
       "revId": "6485d7d2bdd147926fc13b7ffb06e168cfcafd4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57095086_6424f310",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-03T06:42:14Z",
+      "side": 1,
+      "message": "Good point. The buganizer bug manager had a simulation flag plumbed through it (presumably copied from monorail bug manager where it made sense), but it doesn\u0027t make sense as local testing is not possible for buganizer.",
+      "parentUuid": "51596c45_6b8d92d3",
+      "revId": "6485d7d2bdd147926fc13b7ffb06e168cfcafd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
