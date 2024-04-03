@@ -85,14 +85,14 @@ func TestBuganizerClient(t *testing.T) {
 	ctx := context.Background()
 	Convey("Buganizer client", t, func() {
 		Convey("no value in context means no buganizer client", func() {
-			client, err := createBuganizerClient(ctx)
+			client, err := buganizer.CreateBuganizerClient(ctx)
 			So(err, ShouldBeNil)
 			So(client, ShouldBeNil)
 		})
 
 		Convey("`disable` mode doesn't create any client", func() {
 			ctx = context.WithValue(ctx, &buganizer.BuganizerClientModeKey, buganizer.ModeDisable)
-			client, err := createBuganizerClient(ctx)
+			client, err := buganizer.CreateBuganizerClient(ctx)
 			So(err, ShouldBeNil)
 			So(client, ShouldBeNil)
 		})
