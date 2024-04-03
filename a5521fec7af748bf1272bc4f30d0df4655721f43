@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90491fb4_9a5d8fd9",
+        "filename": "analysis/rpc/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-03T06:33:49Z",
+      "side": 1,
+      "message": "Do we need to clean up the bug or comment on it somehow if the rule creation failed?\n\nShould we check the rule syntax is valid before filing the bug?",
+      "revId": "a5521fec7af748bf1272bc4f30d0df4655721f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee2452e_40a0cf63",
+        "filename": "analysis/rpc/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-03T06:33:49Z",
+      "side": 1,
+      "message": "nit: this comment is a little out of place - I would only expect to see this in the top level handler.  The caller is in charge of the behaviour of errors, so we can\u0027t really say what will happen here.",
+      "revId": "a5521fec7af748bf1272bc4f30d0df4655721f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
