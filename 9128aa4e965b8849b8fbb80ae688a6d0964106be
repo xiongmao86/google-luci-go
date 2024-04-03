@@ -46,6 +46,30 @@
       },
       "revId": "9128aa4e965b8849b8fbb80ae688a6d0964106be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092b626f_5b2781e6",
+        "filename": "cv/internal/quota/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-03T15:27:01Z",
+      "side": 1,
+      "message": "oh, right. Then, you can use `r.CLs[0:1]`.\n\n\u003e I wasn\u0027t sure if that\u0027s the best approach (and not sure if that\u0027d interfere within any datastore caching).\n\nThat\u0027s a good question! The ds cache works per entity. Let\u0027s say that CV modules call a ds function to fetch all the RunCL entities. dscache tries to look up cache entries for each of the given keys, and only fetch the cache missed entities.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/filter/dscache/memcache.go;l\u003d85-87",
+      "parentUuid": "c983dd77_3e68509f",
+      "range": {
+        "startLine": 205,
+        "startChar": 40,
+        "endLine": 205,
+        "endChar": 45
+      },
+      "revId": "9128aa4e965b8849b8fbb80ae688a6d0964106be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
