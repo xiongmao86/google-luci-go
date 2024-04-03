@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe037d50_0258eefa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-03T04:21:37Z",
+      "side": 1,
+      "message": "@mohrr@google.com Do you see any issue with this new behavior? The intended behavior is for all votes posted after run completion (i.e. Presubmit-Verified+1), only the latest one is shown in Gerrit. All the previous one will be hidden in Gerrit.",
+      "revId": "a1fed9a4bab00a39e5c76bfc0efb563b2b911d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
