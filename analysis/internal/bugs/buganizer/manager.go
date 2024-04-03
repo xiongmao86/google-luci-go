@@ -12,12 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package buganizer contains methods to manage issues in Issue Tracker
+// linked to failure association rules.
 package buganizer
 
 import (
 	"context"
 	"strconv"
-	"strings"
 	"time"
 
 	"google.golang.org/api/iterator"
@@ -148,12 +149,15 @@ func (bm *BugManager) Create(ctx context.Context, createRequest bugs.BugCreateRe
 	// Use wanted component if not in test mode.
 	if buganizerTestMode == nil || !buganizerTestMode.(bool) {
 		if wantedComponentID != componentID && wantedComponentID > 0 {
-			permissions, err := bm.checkComponentPermissions(ctx, wantedComponentID)
+			componentChecker := NewComponentAccessChecker(bm.client, bm.selfEmail)
+			componentChecker.Simulate = bm.Simulate
+
+			permissions, err := componentChecker.CheckAccess(ctx, wantedComponentID)
 			if err != nil {
 				response.Error = errors.Annotate(err, "check permissions to create Buganizer issue").Err()
 				return response
 			}
-			if permissions.appender && permissions.issueDefaultsAppender {
+			if permissions.Appender && permissions.IssueDefaultsAppender {
 				componentID = createRequest.BuganizerComponent
 			}
 		}
@@ -607,56 +611,4 @@ func (bm *BugManager) UpdateDuplicateSource(ctx context.Context, request bugs.Up
 		}
 	}
 	return nil
-}
-
-// componentPermissions contains the results of checking the permissions of a
-// Buganizer component.
-type componentPermissions struct {
-	// appender is permission to create issues in this component.
-	appender bool
-	// issueDefaultsAppender is permission to add comments to issues in
-	// this component.
-	issueDefaultsAppender bool
-}
-
-// checkComponentPermissions checks the permissions required to create an issue
-// in the specified component.
-func (bm *BugManager) checkComponentPermissions(ctx context.Context, componentID int64) (componentPermissions, error) {
-	var err error
-	permissions := componentPermissions{}
-	permissions.appender, err = bm.checkSinglePermission(ctx, componentID, false, "appender")
-	if err != nil {
-		return permissions, err
-	}
-	permissions.issueDefaultsAppender, err = bm.checkSinglePermission(ctx, componentID, true, "appender")
-	if err != nil {
-		return permissions, err
-	}
-	return permissions, nil
-}
-
-// checkSinglePermission checks a single permission of a Buganizer component
-// ID.  You should typically use checkComponentPermission instead of this
-// method.
-func (bm *BugManager) checkSinglePermission(ctx context.Context, componentID int64, issueDefaults bool, relation string) (bool, error) {
-	resource := []string{"components", strconv.Itoa(int(componentID))}
-	if issueDefaults {
-		resource = append(resource, "issueDefaults")
-	}
-	automationAccessRequest := &issuetracker.GetAutomationAccessRequest{
-		User:         &issuetracker.User{EmailAddress: bm.selfEmail},
-		Relation:     relation,
-		ResourceName: strings.Join(resource, "/"),
-	}
-	if bm.Simulate {
-		logging.Debugf(ctx, "Would check Buganizer component permission: %s", textPBMultiline.Format(automationAccessRequest))
-	} else {
-		access, err := bm.client.GetAutomationAccess(ctx, automationAccessRequest)
-		if err != nil {
-			logging.Errorf(ctx, "error when checking buganizer component permissions with request:\n%s\nerror:%s", textPBMultiline.Format(automationAccessRequest), err)
-			return false, err
-		}
-		return access.HasAccess, nil
-	}
-	return false, nil
 }
