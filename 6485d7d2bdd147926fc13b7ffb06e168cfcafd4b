@@ -56,6 +56,23 @@
       "message": "Moved from manager.go",
       "revId": "6485d7d2bdd147926fc13b7ffb06e168cfcafd4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51596c45_6b8d92d3",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-03T05:23:17Z",
+      "side": 1,
+      "message": "Why are you simulating here, isn\u0027t this the production code path?",
+      "revId": "6485d7d2bdd147926fc13b7ffb06e168cfcafd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
