@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c44d0da_a1986788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-04T22:44:35Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "ac9ac32aa82c3525ae2782d4d5069acd79f1d531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745720f4_c0dfd991",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-04T22:44:35Z",
+      "side": 1,
+      "message": "Actually, I think by now we could probably delete this, since there should be no more v2-for-v1 builds.",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 685,
+        "endChar": 7
+      },
+      "revId": "ac9ac32aa82c3525ae2782d4d5069acd79f1d531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
