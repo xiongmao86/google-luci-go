@@ -366,7 +366,7 @@ func TestListAccountEmails(t *testing.T) {
 	Convey("ListAccountEmails works", t, func() {
 
 		ctx := context.Background()
-		f := Fake{}
+		f := Fake{GerritModifyAccounts: true}
 		f.AddLinkedAccountMapping([]*gerritpb.EmailInfo{
 			&gerritpb.EmailInfo{Email: "foo@google.com"},
 			&gerritpb.EmailInfo{Email: "foo@chromium.org"},
@@ -394,6 +394,14 @@ func TestListAccountEmails(t *testing.T) {
 				Email: "bar@google.com",
 			})
 			So(err, ShouldErrLike, "Account 'bar@google.com' not found")
+		})
+
+		Convey("returns error when CV does not have ModifyAccounts permission", func() {
+			f.GerritModifyAccounts = false
+			_, err := client.ListAccountEmails(ctx, &gerritpb.ListAccountEmailsRequest{
+				Email: "bar@google.com",
+			})
+			So(err, ShouldErrLike, "view secondary emails not permitted")
 		})
 	})
 }
