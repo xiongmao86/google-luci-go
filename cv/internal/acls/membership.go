@@ -25,6 +25,8 @@ import (
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/caching/layered"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/cv/internal/gerrit"
 )
@@ -64,19 +66,23 @@ func listActiveAccountEmails(ctx context.Context, gf gerrit.Factory, gerritHost 
 	}
 
 	res, err := client.ListAccountEmails(ctx, &gerritpb.ListAccountEmailsRequest{Email: email})
-	if err != nil {
+	switch grpcStatus, ok := status.FromError(errors.Unwrap(err)); {
+	case grpcStatus.Code() == codes.PermissionDenied:
+		// Fail gracefully when CV does not have `ModifyAccounts` permission for the given host.
+		return []string{}, nil
+	case !ok:
 		return nil, err
-	}
-
-	var emails []string
-	for _, email := range res.GetEmails() {
-		// Ignore emails that are pending confirmation since these emails are used for ACL checks.
-		if !email.GetPendingConfirmation() {
-			emails = append(emails, email.GetEmail())
+	default:
+		var emails []string
+		for _, email := range res.GetEmails() {
+			// Ignore emails that are pending confirmation since these emails are used for ACL checks.
+			if !email.GetPendingConfirmation() {
+				emails = append(emails, email.GetEmail())
+			}
 		}
-	}
 
-	return emails, nil
+		return emails, nil
+	}
 }
 
 // cacheAllEmails indexes each email within emails to cache.

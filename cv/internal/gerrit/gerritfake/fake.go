@@ -59,6 +59,9 @@ type Fake struct {
 	// linkedAccounts is set of linked email addresses for a given email.
 	linkedAccounts map[string][]*gerritpb.EmailInfo
 
+	// GerritModifyAccounts emulates CV having `ModifyAccounts` permission within gerrit.
+	GerritModifyAccounts bool
+
 	// requests are all incoming requests that this Fake has received.
 	requests   []proto.Message
 	requestsMu sync.RWMutex

@@ -150,5 +150,17 @@ func TestMembership(t *testing.T) {
 				So(emails, ShouldEqual, []string{linkedEmail1})
 			})
 		})
+
+		Convey("listActiveAccountEmails returns empty slice when CV does not have ModifyAccounts permission", func() {
+			const unlinkedEmail = "bar@google.com"
+			ct.GFake.AddLinkedAccountMapping([]*gerritpb.EmailInfo{
+				&gerritpb.EmailInfo{Email: unlinkedEmail},
+			})
+			ct.GFake.GerritModifyAccounts = false
+
+			emails, err := listActiveAccountEmails(ctx, ct.GFake, "foo", "bar", unlinkedEmail)
+			So(err, ShouldBeNil)
+			So(emails, ShouldEqual, []string{})
+		})
 	})
 }
