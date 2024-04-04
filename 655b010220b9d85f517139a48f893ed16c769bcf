@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b79d14_543a18f8",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-04T22:45:40Z",
+      "side": 1,
+      "message": "nit: ok\u0026\u0026 grpcStatus.Code() \u003d\u003d codes.PermissionDenied:",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27bf3d9e_ed8b6a30",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\tcase ok \u0026\u0026 grpcStatus.Code() \u003d\u003d codes.PermissionDenied:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c43f1d3_d73670e6",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-04T22:45:40Z",
+      "side": 1,
+      "message": "I\u0027d add a error level logging for this because we want to have grant modifyaccount permission for all projects.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 90
+      },
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e8ed5d_54d7fbd1",
+        "filename": "cv/internal/gerrit/gerritfake/fake.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-04T22:45:40Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we can use this pattern to gate the modify account permission instead of using a property in the Fake struct just for access check. I can hijack this CL if you don\u0027t have time to follow up on this CL before you leave.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 1
+      },
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
