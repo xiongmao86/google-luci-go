@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae60a167_e5c40eb0",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-04T23:04:44Z",
+      "side": 1,
+      "message": "nit; status.FromError() works with wrapped errors. I don\u0027t think this is necessary.\nhttps://pkg.go.dev/google.golang.org/grpc/status#FromError",
+      "range": {
+        "startLine": 70,
+        "startChar": 43,
+        "endLine": 70,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5720813_d74486b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\tswitch grpcStatus, ok :\u003d status.FromError(err); {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5b79d14_543a18f8",
         "filename": "cv/internal/acls/membership.go",
         "patchSetId": 4
@@ -44,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9da5557_5ea931d6",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-04T23:04:44Z",
+      "side": 1,
+      "message": "Alternatively,\n\n```suggestion\n\nswitch ....; {\ncase !ok:\n    return errrors.Annotate(err, \"client.ListAccountEmails\").Err()\ncase grpc.Status.Code() \u003d\u003d codes.PermissionDenied:\n    logging.Errorf(ctx, \"beep %s\", err)\n    return ...\ncase grpc.Status.Code() \u003d\u003d codes.OK:\n    // good\n    var emails [] string\n    ...\n    \ndefault:\n    // Unexpected Gerrit error, like codes.NotFound.\n    // return the error to retry\n    return erros.Annotate(err, \"client.ListAccountEmails\").Err()\n}\n```",
+      "parentUuid": "c5b79d14_543a18f8",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c43f1d3_d73670e6",
         "filename": "cv/internal/acls/membership.go",
         "patchSetId": 4
@@ -60,6 +135,29 @@
         "startChar": 0,
         "endLine": 72,
         "endChar": 90
+      },
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d9d1817_7cb1cfc5",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-04T23:04:44Z",
+      "side": 1,
+      "message": "this assumes that codes.PermissionDenied is the only error codes that can be returned other than codes.OK. Please consider the suggested fix in my other comment.",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 9
       },
       "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
