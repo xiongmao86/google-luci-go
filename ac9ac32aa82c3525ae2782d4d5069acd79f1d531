@@ -39,6 +39,30 @@
       },
       "revId": "ac9ac32aa82c3525ae2782d4d5069acd79f1d531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7cef343_e6cf0744",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-04-04T22:56:49Z",
+      "side": 1,
+      "message": "Yeah, it should be safe to delete. I searched in logs for the recent days, none of builds produce `skipped creating swarming task for build` logs.",
+      "parentUuid": "745720f4_c0dfd991",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 685,
+        "endChar": 7
+      },
+      "revId": "ac9ac32aa82c3525ae2782d4d5069acd79f1d531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
