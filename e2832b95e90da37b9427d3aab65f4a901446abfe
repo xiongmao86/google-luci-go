@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b122680c_749797d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-04T23:21:15Z",
+      "side": 1,
+      "message": "lg, but does modeOverride really need to be a function? could it be a map[string]fs.FileMode instead?",
+      "revId": "e2832b95e90da37b9427d3aab65f4a901446abfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b142e3_267f5d97",
+        "filename": "cipkg/base/generators/embed.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-04T23:21:15Z",
+      "side": 1,
+      "message": "little docstring would be nice",
+      "revId": "e2832b95e90da37b9427d3aab65f4a901446abfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
