@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/permissions"
@@ -68,6 +69,11 @@ func (s *recorderServer) UpdateIncludedInvocations(ctx context.Context, in *pb.U
 	including := invocations.MustParseName(in.IncludingInvocation)
 	add := invocations.MustParseNames(in.AddInvocations)
 	remove := invocations.MustParseNames(in.RemoveInvocations)
+
+	if len(in.RemoveInvocations) > 0 {
+		// Instrumentation for possible design change to disallow invocation removal in ResultDB.
+		logging.Warningf(ctx, "Instrumentation for b/332787707: removing invocations %v from invocation %v", in.RemoveInvocations, in.IncludingInvocation)
+	}
 
 	err := mutateInvocation(ctx, including, func(ctx context.Context) error {
 		// To include invocation A into invocation B, in addition to checking the
