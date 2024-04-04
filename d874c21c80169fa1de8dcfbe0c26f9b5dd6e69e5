@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f9c84d_a0d2146f",
+        "filename": "milo/ui/src/common/tools/tree_status/tree_status_utils.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-04T23:07:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa263bba_07927829",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb89490_80748c80",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-21T05:25:51Z",
       "side": 1,
       "message": "nit: use\n```\n/**\n * doc\n */\n```\nso it can be captured by the IDE.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 59
+      },
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9366d25_61030c6b",
+        "filename": "milo/ui/src/monitoring/components/alerts/tree_status_card.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-04T23:07:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb89490_80748c80",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75db4b6c_affbf1cc",
+        "filename": "milo/ui/src/monitoring/components/alerts/tree_status_card.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-04T23:07:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c0a10db_71ae7a57",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf672306_eeec8fa4",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d16454_a3f6e2f6",
+        "filename": "milo/ui/src/monitoring/components/alerts/tree_status_card.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-04T23:07:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf672306_eeec8fa4",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 68
+      },
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92cd2b8f_937cb394",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-03-21T05:25:51Z",
       "side": 1,
       "message": "this is trying to align the sub tables?\nIt seems like this is not actually aligning the columns since the first column, failed test, does not have a fixed width.",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "d874c21c80169fa1de8dcfbe0c26f9b5dd6e69e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63223743_930fbde9",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-04T23:07:49Z",
+      "side": 1,
+      "message": "According to MDN (and tested manually) the table layout algorithm lays out columns with defined widths first and then allocates the leftover space equally to any remaining columns.\n\nSo this is essentially the first column as big as possible, the rest with fixed widths.",
+      "parentUuid": "92cd2b8f_937cb394",
       "range": {
         "startLine": 50,
         "startChar": 23,
