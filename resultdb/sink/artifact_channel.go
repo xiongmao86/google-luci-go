@@ -17,6 +17,7 @@ package sink
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"os"
 	"strconv"
 	"sync"
@@ -109,6 +110,9 @@ func (t *uploadTask) CreateRequest() (*pb.CreateArtifactRequest, error) {
 			return nil, err
 		}
 	}
+
+	// Update the content type if it is missing
+	updateArtifactContentType(req.Artifact)
 
 	// Perform size check only for non gcs artifact.
 	if req.Artifact.GcsUri == "" {
@@ -250,4 +254,13 @@ func (c *artifactChannel) schedule(tasks ...*uploadTask) {
 			c.batchChannel.C <- task
 		}
 	}
+}
+
+// updateArtifactContentType determines the MIME type by looking at the content.
+func updateArtifactContentType(a *pb.Artifact) {
+	if a.GetContentType() != "" || len(a.GetContents()) == 0 {
+		return
+	}
+
+	a.ContentType = http.DetectContentType(a.GetContents())
 }
