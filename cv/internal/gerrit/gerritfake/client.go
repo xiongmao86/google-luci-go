@@ -58,6 +58,10 @@ func (client *Client) ListAccountEmails(ctx context.Context, req *gerritpb.ListA
 	defer client.f.m.Unlock()
 	client.f.recordRequest(req)
 
+	if !client.f.GerritModifyAccounts {
+		return nil, status.Errorf(codes.PermissionDenied, "view secondary emails not permitted")
+	}
+
 	if emails, ok := client.f.linkedAccounts[req.GetEmail()]; ok {
 		return &gerritpb.ListAccountEmailsResponse{
 			Emails: emails,

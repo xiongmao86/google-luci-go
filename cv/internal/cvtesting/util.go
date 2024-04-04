@@ -196,7 +196,7 @@ func (t *Test) SetUp(testingT *testing.T) (context.Context, func()) {
 	t.TQ.TaskFailed = tqtesting.TasksCollector(&t.FailedTQTasks)
 
 	if t.GFake == nil {
-		t.GFake = &gf.Fake{}
+		t.GFake = &gf.Fake{GerritModifyAccounts: true}
 	}
 	if t.BuildbucketFake == nil {
 		t.BuildbucketFake = &bbfake.Fake{}
