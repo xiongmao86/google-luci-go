@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44446d4_955a6e9f",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-04-04T21:30:06Z",
+      "side": 1,
+      "message": "rest.go returns `codes.PermissionDenied` on HTTP 403: https://source.chromium.org/chromium/_/chromium/infra/luci/luci-go/+/b00442272dfcf0142abec865f559b1ce2d3ea62b:common/api/gerrit/rest.go;l\u003d617-619",
+      "revId": "6ce8734c9328663e41e5fbdd1fa9895aff4c7d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41a7560_5ffe6504",
+        "filename": "cv/internal/gerrit/gerritfake/fake.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-04-04T21:30:06Z",
+      "side": 1,
+      "message": "Since CV might/might not have `ModifyAccounts` permission, I thought it needed to be tested for both cases.",
+      "revId": "6ce8734c9328663e41e5fbdd1fa9895aff4c7d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
