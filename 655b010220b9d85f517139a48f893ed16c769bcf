@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7ee9ff6_9077ed6d",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-04-05T00:25:57Z",
+      "side": 1,
+      "message": "\u003e If err is nil, a Status is returned with codes.OK and no message, and ok is true.\n\nWould `ok \u003d\u003d true` when `grpcStatus.Code() \u003d\u003d codes.PermissionDenied`?",
+      "parentUuid": "f9da5557_5ea931d6",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c43f1d3_d73670e6",
         "filename": "cv/internal/acls/membership.go",
         "patchSetId": 4
@@ -165,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56189fe3_081529ae",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-04-05T00:25:57Z",
+      "side": 1,
+      "message": "When `ok \u003d\u003d false`, i.e., any other exit code occurs, it propagates the error. Can `ok \u003d\u003d true` for status codes other than 200?",
+      "parentUuid": "5d9d1817_7cb1cfc5",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 9
+      },
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6e8ed5d_54d7fbd1",
         "filename": "cv/internal/gerrit/gerritfake/fake.go",
         "patchSetId": 4
@@ -176,6 +224,30 @@
       "writtenOn": "2024-04-04T22:45:40Z",
       "side": 1,
       "message": "I\u0027m wondering if we can use this pattern to gate the modify account permission instead of using a property in the Fake struct just for access check. I can hijack this CL if you don\u0027t have time to follow up on this CL before you leave.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 1
+      },
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b814f66_61a3bde8",
+        "filename": "cv/internal/gerrit/gerritfake/fake.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2024-04-05T00:25:57Z",
+      "side": 1,
+      "message": "\u003e if we can use this pattern to gate the modify account permission instead of using a property in the Fake struct just for access check\n\nAh, interesting. iiuc, a user can have access to submit one change but not another within the same host. Whereas with `ModifyAccounts` permission, it\u0027s binary for CV, i.e., either CV has access to the ListAccountEmails endpoint or it does not. Hence I thought a bool would suffice. I\u0027m indifferent with either implementation.\n\n\u003e I can hijack this CL if you don\u0027t have time to follow up on this CL before you leave.\n\nI already unprovisioned my cloudtop machine, I don\u0027t think I can make changes anymore 😅",
+      "parentUuid": "f6e8ed5d_54d7fbd1",
       "range": {
         "startLine": 117,
         "startChar": 0,
