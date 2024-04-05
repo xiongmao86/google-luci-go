@@ -22,6 +22,30 @@
       },
       "revId": "bcf6395bce05339a933591a3430e6e76357d9eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6fd75a_c35a4569",
+        "filename": "logdog/dataflow/dsutils/query_keys.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-05T02:10:37Z",
+      "side": 1,
+      "message": "This is counted by the runner (dataflow). It retries a failed task up to 4 times. \"task\" is a bit vague here. In practice, I saw it retry the (element + restriction) pair when it encounters a failure.\n\nhttps://cloud.google.com/dataflow/docs/guides/troubleshooting-your-pipeline#detect_an_exception_in_worker_code",
+      "parentUuid": "07d83882_de0db93b",
+      "range": {
+        "startLine": 336,
+        "startChar": 18,
+        "endLine": 336,
+        "endChar": 27
+      },
+      "revId": "bcf6395bce05339a933591a3430e6e76357d9eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
