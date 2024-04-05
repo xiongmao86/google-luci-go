@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa5642f_f98b9525",
+        "filename": "resultdb/sink/artifact_channel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-05T23:10:38Z",
+      "side": 1,
+      "message": "nit: use len(contentType) !\u003d 0?",
+      "revId": "db0ec359bc4acc550f83ace3101a5f08add50138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79927a72_a1d2ca82",
+        "filename": "resultdb/sink/artifact_uploader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-05T23:10:38Z",
+      "side": 1,
+      "message": "move this comment above the hash line?",
+      "revId": "db0ec359bc4acc550f83ace3101a5f08add50138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
