@@ -105,7 +105,11 @@ func (u *artifactUploader) StreamUpload(ctx context.Context, t *uploadTask, upda
 
 	// calculates the hash and rewind the position back to the beginning so that
 	// the request body can be re-read by HTTPClient.Do.
-	hash, err := calculateHash(body)
+	contents, err := io.ReadAll(body)
+	if err != nil {
+		return err
+	}
+	hash, err := calculateHash(contents)
 	if err != nil {
 		return errors.Annotate(err, "artifact-hash").Err()
 	}
@@ -113,6 +117,9 @@ func (u *artifactUploader) StreamUpload(ctx context.Context, t *uploadTask, upda
 		return err
 	}
 	req.Header.Add("Content-Hash", hash)
+
+	// Update the artifact content type if it is missing
+	t.art.ContentType = artifactContentType(t.art.ContentType, contents)
 	if t.art.ContentType != "" {
 		req.Header.Add("Content-Type", t.art.ContentType)
 	}
@@ -142,9 +149,9 @@ func (u *artifactUploader) sendHTTP(req *http.Request) error {
 	}, nil)
 }
 
-func calculateHash(input io.Reader) (string, error) {
+func calculateHash(contents []byte) (string, error) {
 	hash := sha256.New()
-	if _, err := io.Copy(hash, input); err != nil {
+	if _, err := hash.Write(contents); err != nil {
 		return "", err
 	}
 	return "sha256:" + hex.EncodeToString(hash.Sum(nil)), nil
