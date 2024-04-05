@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/server/auth"
@@ -50,6 +51,9 @@ var linkedAccountsCache = layered.RegisterCache(layered.Parameters[[]string]{
 		return out, err
 	},
 })
+
+// TODO(crbug.com/40287772): remove.
+var linkedAccountAllowedProjects = stringset.NewFromSlice()
 
 // linkedAccountKey constructs the cache key for the given host and email.
 func linkedAccountKey(host string, email string) string {
@@ -110,6 +114,11 @@ func IsMemberLinkedAccounts(ctx context.Context, gf gerrit.Factory, gerritHost s
 		return ok, err
 	}
 
+	// TODO(crbug.com/40287772): remove the following check
+	if !linkedAccountAllowedProjects.Has(luciProject) {
+		return false, nil
+	}
+
 	// Set true if the given identity was a cache miss. This is used to initiate
 	// reverse indexing.
 	var forceReCache bool
@@ -154,4 +163,13 @@ func IsMemberLinkedAccounts(ctx context.Context, gf gerrit.Factory, gerritHost s
 	}
 
 	return false, nil
+}
+
+// AllowTestLinkedAccounts allows CV's ACL modules to work with Gerrit linked
+// accounts in a given project.
+//
+// This is to be used in UNITTESTS ONLY.
+func AllowTestLinkedAccounts(luciProject string) {
+	// TODO(crbug.com/40287772): remove this function
+	linkedAccountAllowedProjects.Add(luciProject)
 }
