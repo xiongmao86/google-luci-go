@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14753a20_4180b281",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-05T00:34:03Z",
+      "side": 1,
+      "message": "yes.\n\nok \u003d\u003d true, if err was produced by this package or implements the method `GRPCStatus() *Status` and `GRPCStatus()` does not return nil",
+      "parentUuid": "f7ee9ff6_9077ed6d",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c43f1d3_d73670e6",
         "filename": "cv/internal/acls/membership.go",
         "patchSetId": 4
@@ -201,6 +225,30 @@
       "side": 1,
       "message": "When `ok \u003d\u003d false`, i.e., any other exit code occurs, it propagates the error. Can `ok \u003d\u003d true` for status codes other than 200?",
       "parentUuid": "5d9d1817_7cb1cfc5",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 9
+      },
+      "revId": "655b010220b9d85f517139a48f893ed16c769bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5a5954_fdf7aad5",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-05T00:34:03Z",
+      "side": 1,
+      "message": "\u003e Can ok \u003d\u003d true for status codes other than 200?\n\nYes, `ok \u003d\u003d true` just means that the given `err` is either nil or an error containing grpc code.\n\nhttps://pkg.go.dev/google.golang.org/grpc/status#FromError\n```\nIf err was produced by this package or implements the method `GRPCStatus() *Status` and `GRPCStatus()` does not return nil, or if err wraps a type satisfying this, the Status from `GRPCStatus()` is returned. For wrapped errors, the message returned contains the entire err.Error() text and not just the wrapped status. In that case, ok is true.\n```",
+      "parentUuid": "56189fe3_081529ae",
       "range": {
         "startLine": 76,
         "startChar": 1,
