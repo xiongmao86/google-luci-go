@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/server/auth"
@@ -50,6 +51,9 @@ var linkedAccountsCache = layered.RegisterCache(layered.Parameters[[]string]{
 		return out, err
 	},
 })
+
+// TODO(crbug.com/40287772): remove.
+var linkedAccountAllowedProjects = stringset.NewFromSlice()
 
 // linkedAccountKey constructs the cache key for the given host and email.
 func linkedAccountKey(host string, email string) string {
@@ -108,6 +112,11 @@ func IsMemberLinkedAccounts(ctx context.Context, gf gerrit.Factory, gerritHost s
 	// Given identity is already authorized.
 	if ok, err := auth.GetState(ctx).DB().IsMember(ctx, id, groups); ok || err != nil {
 		return ok, err
+	}
+
+	// TODO(crbug.com/40287772): remove the following check
+	if !linkedAccountAllowedProjects.Has(luciProject) {
+		return false, nil
 	}
 
 	// Set true if the given identity was a cache miss. This is used to initiate
