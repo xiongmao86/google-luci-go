@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17bfc209_c053535f",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-05T03:54:00Z",
+      "side": 1,
+      "message": "nit: document exactly what value the string here will be",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24df577_4b6ed2b6",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-05T03:54:00Z",
+      "side": 1,
+      "message": "nit: document what the tempDir will be used for",
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7162d8a6_e93a6f31",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-05T03:54:00Z",
+      "side": 1,
+      "message": "mention that execFn is optional and defaults to Execute",
+      "range": {
+        "startLine": 84,
+        "startChar": 65,
+        "endLine": 84,
+        "endChar": 70
+      },
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87baa0b6_9fb983cc",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-05T03:54:00Z",
+      "side": 1,
+      "message": "what is tempDir for? Will it be cleaned up at some point?",
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8903badc_e68f19b8",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-05T03:54:00Z",
+      "side": 1,
+      "message": "if the PackageExecutor\u0027s preExecFn is set, it will be invoked prior to the rest of the preparation.\n\n\n(or something like this)\n\ndocument what the return value is \u0026 how it should be used",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 12
+      },
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b499208_151826c7",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-05T03:54:00Z",
+      "side": 1,
+      "message": "nit - I would consider having newPkgs be [][]actions.Package, and then allocating a single []actions.Package at the end to flatten them",
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8bbd56_59f935b3",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-05T03:54:00Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure why this is in metadata - isn\u0027t the step name derived from the Action name? And shouldn\u0027t continue_on_error be a feature of the executor, not the Action?",
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
