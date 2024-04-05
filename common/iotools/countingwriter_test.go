@@ -71,22 +71,6 @@ func TestCountingWriter(t *testing.T) {
 			So(cw.Count, ShouldEqual, 10)
 		})
 
-		Convey(`When using 32 sequential WriteByte, uses underlying WriteByte and registers a count of 32.`, func() {
-			written := bytes.Buffer{}
-
-			for i := 0; i < 32; i++ {
-				So(cw.WriteByte(byte(i)), ShouldBeNil)
-				So(cw.Count, ShouldEqual, i+1)
-
-				// Record for bulk comparison.
-				written.WriteByte(byte(i))
-			}
-
-			So(tw.buf.Bytes(), ShouldResemble, written.Bytes())
-			So(cw.Count, ShouldEqual, 32)
-			So(tw.writeByteCalled, ShouldBeTrue)
-		})
-
 		Convey(`When an error is returned in Write, the error is propagated.`, func() {
 			tw.err = errors.New("test error")
 			data := []byte{0, 1, 2, 3}
@@ -98,28 +82,5 @@ func TestCountingWriter(t *testing.T) {
 			So(cw.Count, ShouldEqual, len(data))
 		})
 
-		Convey(`When an error is returned in WriteByte, the error is propagated.`, func() {
-			tw.err = errors.New("test error")
-
-			err := cw.WriteByte(0x55)
-			So(err, ShouldEqual, tw.err)
-			So(tw.buf.Bytes(), ShouldHaveLength, 0)
-			So(cw.Count, ShouldEqual, 0)
-			So(tw.writeByteCalled, ShouldBeTrue)
-		})
-
-		Convey(`When WriteByte is disabled`, func() {
-			cw.Writer = &notAByteWriter{&tw}
-
-			Convey(`WriteByte calls the underlying Write and propagates test error.`, func() {
-				tw.err = errors.New("test error")
-
-				err := cw.WriteByte(0x55)
-				So(err, ShouldEqual, tw.err)
-				So(tw.buf.Bytes(), ShouldResemble, []byte{0x55})
-				So(cw.Count, ShouldEqual, 1)
-				So(tw.writeByteCalled, ShouldBeFalse)
-			})
-		})
 	})
 }

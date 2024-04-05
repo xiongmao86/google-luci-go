@@ -39,17 +39,8 @@ func (c *CountingWriter) Write(buf []byte) (int, error) {
 }
 
 // WriteByte implements io.ByteWriter.
+//
+// Deprecated, do not use.
 func (c *CountingWriter) WriteByte(b byte) error {
-	// If our underlying Writer is a ByteWriter, use its WriteByte directly.
-	if bw, ok := c.Writer.(io.ByteWriter); ok {
-		if err := bw.WriteByte(b); err != nil {
-			return err
-		}
-		c.Count++
-		return nil
-	}
-
-	c.singleByteBuf[0] = b
-	_, err := c.Write(c.singleByteBuf[:])
-	return err
+	panic("call to intentionalyl disabled function WriteByte in .../common/iotools/countingwriter.go")
 }
