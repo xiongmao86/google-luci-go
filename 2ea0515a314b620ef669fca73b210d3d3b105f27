@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc856184_3aa256e8",
+        "filename": "resultdb/sink/artifact_channel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-04-05T17:45:58Z",
+      "side": 1,
+      "message": "Great, thanks for pointing this out. Added the logic there too.",
+      "parentUuid": "d6ddc98a_f1b099c5",
+      "revId": "2ea0515a314b620ef669fca73b210d3d3b105f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5c5c55d_d559d135",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b869aa2_a6183849",
+        "filename": "resultdb/sink/artifact_channel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-04-05T17:45:58Z",
+      "side": 1,
+      "message": "Is there any benefit on not having the contentType in this case? `application/octet-stream` can refer to any arbitrary binary which the parser prob failed to detect.\n\nThough I guess it means less storage space for these in the long run?",
+      "parentUuid": "b5c5c55d_d559d135",
+      "revId": "2ea0515a314b620ef669fca73b210d3d3b105f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c0e4e0f_1e6ef9e5",
         "filename": "resultdb/sink/artifact_channel_test.go",
         "patchSetId": 1
@@ -48,6 +84,30 @@
       "writtenOn": "2024-04-05T00:59:45Z",
       "side": 1,
       "message": "I think the current content type does not have the charset part. I don\u0027t think adding the charset will cause any problem but just to be safe, maybe we can get the type only?\n\nhttps://pkg.go.dev/mime#ParseMediaType",
+      "range": {
+        "startLine": 206,
+        "startChar": 56,
+        "endLine": 206,
+        "endChar": 71
+      },
+      "revId": "2ea0515a314b620ef669fca73b210d3d3b105f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7aacb05_c5e73c16",
+        "filename": "resultdb/sink/artifact_channel_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-04-05T17:45:58Z",
+      "side": 1,
+      "message": "Sounds good. dropped the charset part.",
+      "parentUuid": "3c0e4e0f_1e6ef9e5",
       "range": {
         "startLine": 206,
         "startChar": 56,
