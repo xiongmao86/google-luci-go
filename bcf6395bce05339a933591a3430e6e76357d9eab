@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d83882_de0db93b",
+        "filename": "logdog/dataflow/dsutils/query_keys.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-05T01:50:29Z",
+      "side": 1,
+      "message": "clar: Where does this counting occur?",
+      "range": {
+        "startLine": 336,
+        "startChar": 18,
+        "endLine": 336,
+        "endChar": 27
+      },
+      "revId": "bcf6395bce05339a933591a3430e6e76357d9eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
