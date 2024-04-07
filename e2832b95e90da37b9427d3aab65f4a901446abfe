@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bebb4ed0_b5c0515f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-07T06:49:16Z",
+      "side": 1,
+      "message": "Maybe pattern to fs.FileMode is also enough. Though modeOverride is rarely used (mostly for bin/) so I\u0027m leaning to keep it flexible for now.",
+      "parentUuid": "b122680c_749797d4",
+      "revId": "e2832b95e90da37b9427d3aab65f4a901446abfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4b142e3_267f5d97",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-04T23:21:15Z",
       "side": 1,
       "message": "little docstring would be nice",
+      "revId": "e2832b95e90da37b9427d3aab65f4a901446abfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13bdb57_516a2815",
+        "filename": "cipkg/base/generators/embed.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-07T06:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b142e3_267f5d97",
       "revId": "e2832b95e90da37b9427d3aab65f4a901446abfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
