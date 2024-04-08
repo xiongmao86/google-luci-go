@@ -1,4 +1,4 @@
-// Copyright 2015 The LUCI Authors.
+// Copyright 2024 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,38 +18,157 @@ import (
 	"io"
 )
 
-// CountingWriter is an io.Writer that counts the number of bytes that are
-// written.
-type CountingWriter struct {
-	io.Writer // The underlying io.Writer.
+// CountingWriter is an io.Writer which also supports accessing the number of
+// bytes currently written.
+//
+// Implementations of this interface may also implement io.ByteWriter or
+// io.StringWriter.
+type CountingWriter interface {
+	io.Writer
 
-	// Count is the number of bytes that have been written.
-	Count int64
+	// Retrieve the number of bytes which have been written to this
+	// CountingWriter.
+	GetCount() int64
 
-	singleByteBuf [1]byte
+	// Resets the current byte count.
+	ResetCount()
 }
 
-var _ io.Writer = (*CountingWriter)(nil)
+// NewCountingWriter constructs a CountingWriter from w.
+//
+// If `w` implements io.ByteWriter and/or io.StringWriter, this will return
+// a concrete type which also directly implements those and passes through to
+// the underlying Writer's method.
+//
+// Note that implementations returned by this function are not thread-safe, even
+// if `w` itself is thread-safe. We considered adding atomics to protect the
+// counter, but the performance implications were unclear, and it still raised
+// questions around the safety of caller which expect to be able to call
+// GetCount or ResetCount in conjunction with Write across threads.
+func NewCountingWriter(w io.Writer) CountingWriter {
+	switch x := w.(type) {
+	case interface {
+		io.Writer
+		io.ByteWriter
+		io.StringWriter
+	}:
+		return &countingByteStringWriter{w: x}
+	case interface {
+		io.Writer
+		io.StringWriter
+	}:
+		return &countingStringWriter{w: x}
+	case interface {
+		io.Writer
+		io.ByteWriter
+	}:
+		return &countingByteWriter{w: x}
+	}
+	return &countingWriter{w: w}
+}
+
+type countingWriter struct {
+	counter
+	w io.Writer // The underlying io.Writer.
+}
+
+var _ CountingWriter = (*countingWriter)(nil)
+var _ io.Writer = (*countingWriter)(nil)
 
 // Write implements io.Writer.
-func (c *CountingWriter) Write(buf []byte) (int, error) {
-	amount, err := c.Writer.Write(buf)
-	c.Count += int64(amount)
+func (w *countingWriter) Write(buf []byte) (int, error) {
+	amount, err := w.w.Write(buf)
+	w.add(amount)
 	return amount, err
 }
 
-// WriteByte implements io.ByteWriter.
-func (c *CountingWriter) WriteByte(b byte) error {
-	// If our underlying Writer is a ByteWriter, use its WriteByte directly.
-	if bw, ok := c.Writer.(io.ByteWriter); ok {
-		if err := bw.WriteByte(b); err != nil {
-			return err
-		}
-		c.Count++
-		return nil
+type countingByteWriter struct {
+	counter
+	w interface {
+		io.Writer
+		io.ByteWriter
 	}
+}
 
-	c.singleByteBuf[0] = b
-	_, err := c.Write(c.singleByteBuf[:])
+var _ CountingWriter = (*countingByteWriter)(nil)
+var _ io.ByteWriter = (*countingByteWriter)(nil)
+var _ io.Writer = (*countingByteWriter)(nil)
+
+// Write implements io.Writer.
+func (w *countingByteWriter) Write(buf []byte) (int, error) {
+	amount, err := w.w.Write(buf)
+	w.add(amount)
+	return amount, err
+}
+
+// WriteByte implements io.ByteWriter
+func (w *countingByteWriter) WriteByte(c byte) error {
+	err := w.w.WriteByte(c)
+	if err == nil {
+		w.add(1)
+	}
+	return err
+}
+
+type countingStringWriter struct {
+	counter
+	w interface {
+		io.Writer
+		io.StringWriter
+	}
+}
+
+var _ CountingWriter = (*countingStringWriter)(nil)
+var _ io.StringWriter = (*countingStringWriter)(nil)
+var _ io.Writer = (*countingStringWriter)(nil)
+
+// Write implements io.Writer.
+func (w *countingStringWriter) Write(buf []byte) (int, error) {
+	amount, err := w.w.Write(buf)
+	w.add(amount)
+	return amount, err
+}
+
+// WriteString implements io.StringWriter
+func (w *countingStringWriter) WriteString(s string) (int, error) {
+	amount, err := w.w.WriteString(s)
+	w.add(amount)
+	return amount, err
+}
+
+type countingByteStringWriter struct {
+	counter
+	w interface {
+		io.Writer
+		io.ByteWriter
+		io.StringWriter
+	}
+}
+
+var _ CountingWriter = (*countingByteStringWriter)(nil)
+var _ io.StringWriter = (*countingByteStringWriter)(nil)
+var _ io.ByteWriter = (*countingByteStringWriter)(nil)
+var _ io.Writer = (*countingByteStringWriter)(nil)
+
+// Write implements io.Writer.
+func (w *countingByteStringWriter) Write(buf []byte) (int, error) {
+	amount, err := w.w.Write(buf)
+	w.add(amount)
+	return amount, err
+}
+
+// WriteString implements io.StringWriter
+func (w *countingByteStringWriter) WriteString(s string) (int, error) {
+	amount, err := w.w.WriteString(s)
+	w.add(amount)
+	return amount, err
+}
+
+// WriteByte implements io.ByteWriter
+func (w *countingByteStringWriter) WriteByte(c byte) error {
+	err := w.w.WriteByte(c)
+	if err == nil {
+		w.add(1)
+	}
 	return err
 }

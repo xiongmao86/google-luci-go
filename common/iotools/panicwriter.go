@@ -24,7 +24,7 @@ import (
 var ErrPanicWriter = errors.New("ErrPanicWriter")
 
 type panicWriter struct {
-	CountingWriter
+	w   CountingWriter
 	err error
 }
 
@@ -32,7 +32,7 @@ func (w *panicWriter) Write(p []byte) (int, error) {
 	if w.err != nil {
 		panic(ErrPanicWriter)
 	}
-	n, err := w.CountingWriter.Write(p)
+	n, err := w.w.Write(p)
 	if err != nil {
 		w.err = err
 		panic(ErrPanicWriter)
@@ -53,9 +53,9 @@ func (w *panicWriter) Write(p []byte) (int, error) {
 // If no io errors are encountered, this will return the callback's error and
 // the number of written bytes.
 func WriteTracker(w io.Writer, cb func(io.Writer) error) (n int, err error) {
-	pw := &panicWriter{CountingWriter{Writer: w}, nil}
+	pw := &panicWriter{NewCountingWriter(w), nil}
 	defer func() {
-		n = int(pw.Count)
+		n = int(pw.w.GetCount())
 		if r := recover(); r == ErrPanicWriter {
 			err = pw.err
 		} else if r != nil {
@@ -63,6 +63,6 @@ func WriteTracker(w io.Writer, cb func(io.Writer) error) (n int, err error) {
 		}
 	}()
 	err = cb(pw)
-	n = int(pw.Count)
+	n = int(pw.w.GetCount())
 	return
 }

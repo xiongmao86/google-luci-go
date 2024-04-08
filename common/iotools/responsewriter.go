@@ -33,13 +33,13 @@ type ResponseWriter struct {
 func NewResponseWriter(rw http.ResponseWriter) *ResponseWriter {
 	return &ResponseWriter{
 		rw:     rw,
-		writer: CountingWriter{Writer: rw},
+		writer: NewCountingWriter(rw),
 		status: http.StatusOK,
 	}
 }
 
 // ResponseSize is size of the response body written so far.
-func (rw *ResponseWriter) ResponseSize() int64 { return rw.writer.Count }
+func (rw *ResponseWriter) ResponseSize() int64 { return rw.writer.GetCount() }
 
 // Status is the HTTP status code set in the response.
 func (rw *ResponseWriter) Status() int { return rw.status }
