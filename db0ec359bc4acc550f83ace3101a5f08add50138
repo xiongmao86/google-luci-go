@@ -33,6 +33,29 @@
       "message": "move this comment above the hash line?",
       "revId": "db0ec359bc4acc550f83ace3101a5f08add50138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fcb2d8a_3c7e1f2a",
+        "filename": "resultdb/sink/artifact_uploader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-08T01:13:17Z",
+      "side": 1,
+      "message": "This can be a problem with large files, it was written this way to ensure we didn\u0027t run into memory limitations.\n\nAccording to the docs of DetectContentType it uses at most 512 bytes.  Please read only the first 512 bytes, feed that into detect content type, rewind and do the hashing in the original fashion.",
+      "range": {
+        "startLine": 108,
+        "startChar": 21,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "db0ec359bc4acc550f83ace3101a5f08add50138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
