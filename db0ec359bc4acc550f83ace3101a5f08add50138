@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80609789_e23c5733",
+        "filename": "resultdb/sink/artifact_channel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-04-08T17:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffa5642f_f98b9525",
+      "revId": "db0ec359bc4acc550f83ace3101a5f08add50138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79927a72_a1d2ca82",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb8b1e4_de3efd3e",
+        "filename": "resultdb/sink/artifact_uploader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-04-08T17:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79927a72_a1d2ca82",
+      "revId": "db0ec359bc4acc550f83ace3101a5f08add50138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fcb2d8a_3c7e1f2a",
@@ -48,6 +84,30 @@
       "writtenOn": "2024-04-08T01:13:17Z",
       "side": 1,
       "message": "This can be a problem with large files, it was written this way to ensure we didn\u0027t run into memory limitations.\n\nAccording to the docs of DetectContentType it uses at most 512 bytes.  Please read only the first 512 bytes, feed that into detect content type, rewind and do the hashing in the original fashion.",
+      "range": {
+        "startLine": 108,
+        "startChar": 21,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "db0ec359bc4acc550f83ace3101a5f08add50138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99550b6_634db9c1",
+        "filename": "resultdb/sink/artifact_uploader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-04-08T17:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcb2d8a_3c7e1f2a",
       "range": {
         "startLine": 108,
         "startChar": 21,
