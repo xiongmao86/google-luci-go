@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5178a7c_18fcdaa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-08T06:43:06Z",
+      "side": 1,
+      "message": "My bad, I thought I attached it. \nHere it is. \nhttps://15389-512d5e4-tainted-beining-ol-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/regressions/details?tvb\u003dprojects%2Fchromium%2Ftests%2Fninja%253A%252F%252F%253Acontent_shell_wpt%252Fexternal%252Fwpt%252Ffs%252FFileSystemWritableFileStream.https.any.html%2Fvariants%2F8258b0e1ff8835ee%2Frefs%2Fb920e251d550bbf7\u0026sh\u003d2024-04-07T13%3A00%3A00Z\u0026nsp\u003d1283612\u0026cp\u003d%7B%7D",
+      "parentUuid": "7a2fbbef_64f43f9d",
+      "revId": "935e9808783a9113977f12769a5b0ea4c5ed7cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eda0bdf3_5cf68c0c",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-04-08T05:15:16Z",
       "side": 1,
       "message": "nit: remove extra space.",
+      "range": {
+        "startLine": 74,
+        "startChar": 63,
+        "endLine": 74,
+        "endChar": 64
+      },
+      "revId": "935e9808783a9113977f12769a5b0ea4c5ed7cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d846b5_1de75593",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/regression_details.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-08T06:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda0bdf3_5cf68c0c",
       "range": {
         "startLine": 74,
         "startChar": 63,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad117cea_aca9be38",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/regression_details_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-08T06:43:06Z",
+      "side": 1,
+      "message": "I think we want to open the dialog when user click on a changepoint in the regression detail page which haven\u0027t been implemented yet. I open the dialog by default to see the dialog content during development.",
+      "parentUuid": "5ff6fb96_80d6b1d0",
+      "range": {
+        "startLine": 47,
+        "startChar": 49,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "935e9808783a9113977f12769a5b0ea4c5ed7cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba11f8ca_6352da18",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-04-08T05:15:16Z",
       "side": 1,
       "message": "nit: when default value is used, this can just be omitted.\n`pageSize: 0` is a bit confusing.",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "935e9808783a9113977f12769a5b0ea4c5ed7cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04eae8e5_fc141920",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/regression_details_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-08T06:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba11f8ca_6352da18",
       "range": {
         "startLine": 69,
         "startChar": 8,
