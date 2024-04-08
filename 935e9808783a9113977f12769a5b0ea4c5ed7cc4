@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2fbbef_64f43f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-08T05:15:16Z",
+      "side": 1,
+      "message": "Could you deploy a demo for this?",
+      "revId": "935e9808783a9113977f12769a5b0ea4c5ed7cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda0bdf3_5cf68c0c",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/regression_details.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-08T05:15:16Z",
+      "side": 1,
+      "message": "nit: remove extra space.",
+      "range": {
+        "startLine": 74,
+        "startChar": 63,
+        "endLine": 74,
+        "endChar": 64
+      },
+      "revId": "935e9808783a9113977f12769a5b0ea4c5ed7cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff6fb96_80d6b1d0",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/regression_details_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-08T05:15:16Z",
+      "side": 1,
+      "message": "shouldn\u0027t this hide by default?",
+      "range": {
+        "startLine": 47,
+        "startChar": 49,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "935e9808783a9113977f12769a5b0ea4c5ed7cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba11f8ca_6352da18",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/regression_details_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-08T05:15:16Z",
+      "side": 1,
+      "message": "nit: when default value is used, this can just be omitted.\n`pageSize: 0` is a bit confusing.",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "935e9808783a9113977f12769a5b0ea4c5ed7cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
