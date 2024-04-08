@@ -1,4 +1,4 @@
-// Copyright 2015 The LUCI Authors.
+// Copyright 2024 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,38 +18,80 @@ import (
 	"io"
 )
 
-// CountingReader is an io.Reader that counts the number of bytes that are read.
-type CountingReader struct {
-	io.Reader // The underlying io.Reader.
+// CountingReader is an io.Reader which also supports accessing the number of
+// bytes currently written.
+//
+// Implementations of this interface may also implement io.ByteReader.
+type CountingReader interface {
+	io.Reader
 
-	Count int64
+	// Retrieve the number of bytes which have been written to this
+	// CountingReader.
+	GetCount() int64
+
+	// Resets the current byte count.
+	ResetCount()
 }
 
-var _ io.Reader = (*CountingReader)(nil)
+// NewCountingReader constructs a CountingReader from r.
+//
+// If `r` implements io.ByteReader, this will return a concrete type which also
+// directly implements those and passes through to the underlying Reader's
+// method.
+//
+// Note that implementations returned by this function are not thread-safe, even
+// if `r` itself is thread-safe. We considered adding atomics to protect the
+// counter, but the performance implications were unclear, and it still raised
+// questions around the safety of caller which expect to be able to call
+// GetCount or ResetCount in conjunction with Read across threads.
+func NewCountingReader(r io.Reader) CountingReader {
+	switch x := r.(type) {
+	case interface {
+		io.Reader
+		io.ByteReader
+	}:
+		return &countingByteReader{r: x}
+	}
+	return &countingReader{r: r}
+}
+
+type countingReader struct {
+	counter
+	r io.Reader // The underlying io.Reader.
+}
+
+var _ CountingReader = (*countingReader)(nil)
+var _ io.Reader = (*countingReader)(nil)
 
 // Read implements io.Reader.
-func (c *CountingReader) Read(buf []byte) (int, error) {
-	amount, err := c.Reader.Read(buf)
-	c.Count += int64(amount)
+func (r *countingReader) Read(buf []byte) (int, error) {
+	amount, err := r.r.Read(buf)
+	r.add(amount)
 	return amount, err
 }
 
-// ReadByte implements io.ByteReader.
-func (c *CountingReader) ReadByte() (byte, error) {
-	// If our underlying reader is a ByteReader, use its ReadByte directly.
-	if br, ok := c.Reader.(io.ByteReader); ok {
-		b, err := br.ReadByte()
-		if err == nil {
-			c.Count++
-		}
-		return b, err
+type countingByteReader struct {
+	counter
+	r interface {
+		io.Reader
+		io.ByteReader
 	}
+}
 
-	data := []byte{0}
-	amount, err := c.Reader.Read(data)
-	if amount != 0 {
-		c.Count += int64(amount)
-		return data[0], err
-	}
-	return 0, err
+var _ CountingReader = (*countingByteReader)(nil)
+var _ io.ByteReader = (*countingByteReader)(nil)
+var _ io.Reader = (*countingByteReader)(nil)
+
+// Read implements io.Reader.
+func (r *countingByteReader) Read(buf []byte) (int, error) {
+	amount, err := r.r.Read(buf)
+	r.add(amount)
+	return amount, err
+}
+
+// ReadByte implements io.ByteReader
+func (r *countingByteReader) ReadByte() (byte, error) {
+	byt, err := r.r.ReadByte()
+	r.add(1)
+	return byt, err
 }
