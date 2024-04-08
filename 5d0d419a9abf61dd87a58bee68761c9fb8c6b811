@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02279064_7d3ac6a4",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-08T02:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17bfc209_c053535f",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c24df577_4b6ed2b6",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-04-05T03:54:00Z",
       "side": 1,
       "message": "nit: document what the tempDir will be used for",
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c22239_adbdf2a3",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-08T02:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c24df577_4b6ed2b6",
       "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "587c83df_b1d77865",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-08T02:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7162d8a6_e93a6f31",
+      "range": {
+        "startLine": 84,
+        "startChar": 65,
+        "endLine": 84,
+        "endChar": 70
+      },
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87baa0b6_9fb983cc",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2f5971_a98053ff",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-08T02:01:52Z",
+      "side": 1,
+      "message": "added doc.",
+      "parentUuid": "87baa0b6_9fb983cc",
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8903badc_e68f19b8",
@@ -94,6 +178,30 @@
       "writtenOn": "2024-04-05T03:54:00Z",
       "side": 1,
       "message": "if the PackageExecutor\u0027s preExecFn is set, it will be invoked prior to the rest of the preparation.\n\n\n(or something like this)\n\ndocument what the return value is \u0026 how it should be used",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 12
+      },
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e02e7b_086c433c",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-08T02:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8903badc_e68f19b8",
       "range": {
         "startLine": 100,
         "startChar": 3,
@@ -123,6 +231,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7486824b_661efe96",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-08T02:01:52Z",
+      "side": 1,
+      "message": "Is this for performance consideration? I feel like for now there is no straightforward way to flatten a 2d slice at least from https://pkg.go.dev/golang.org/x/exp/slices. We will still have to do the same `append(newPkgs, pkgs...)` thing.",
+      "parentUuid": "1b499208_151826c7",
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e8bbd56_59f935b3",
         "filename": "cipkg/core/action.proto",
         "patchSetId": 4
@@ -134,6 +260,24 @@
       "writtenOn": "2024-04-05T03:54:00Z",
       "side": 1,
       "message": "I\u0027m not 100% sure why this is in metadata - isn\u0027t the step name derived from the Action name? And shouldn\u0027t continue_on_error be a feature of the executor, not the Action?",
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ce037c_fa6bf86f",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-08T02:01:52Z",
+      "side": 1,
+      "message": "After playing with the interface a little, I agree that continue_on_error should be a feature of the executor.\n\nThough for root_step_name, I think this is both 1. indicates this is a root step 2. potentially improves the readability of the step name in luci",
+      "parentUuid": "0e8bbd56_59f935b3",
       "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
