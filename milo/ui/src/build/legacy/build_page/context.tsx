@@ -14,12 +14,13 @@
 
 import { ReactNode, createContext, useContext, useMemo } from 'react';
 
+import { OutputBuild } from '@/build/types';
 import { Build as JsonBuild } from '@/common/services/buildbucket';
 import { Build } from '@/proto/go.chromium.org/luci/buildbucket/proto/build.pb';
 
 // Use `undefined` to denote missing context provider.
 // `null` means there's no build.
-const BuildCtx = createContext<Build | null | undefined>(undefined);
+const BuildCtx = createContext<OutputBuild | null | undefined>(undefined);
 
 export interface BuildProviderProps {
   readonly build: JsonBuild | null;
@@ -32,7 +33,11 @@ export function BuildContextProvider({ build, children }: BuildProviderProps) {
   // is migrated to react query and the new bindings.
   // Add useMemo for now to achieve referential stability.
   const value = useMemo(() => build && Build.fromJSON(build), [build]);
-  return <BuildCtx.Provider value={value}>{children}</BuildCtx.Provider>;
+  return (
+    <BuildCtx.Provider value={value as OutputBuild}>
+      {children}
+    </BuildCtx.Provider>
+  );
 }
 
 export function useBuild() {
