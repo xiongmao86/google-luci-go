@@ -162,6 +162,11 @@ var api = (function() {
     return call('auth.service.Groups', 'UpdateGroup', {'group': authGroup});
   }
 
+  // Find the groups a principal (user or group) is in.
+  exports.groupLookup = function(principal) {
+    return call('auth.service.Groups', 'GetSubgraph', {'principal': principal});
+  }
+
   // Get all allowlists.
   exports.ipAllowlists = function() {
     return call('auth.service.Allowlists', 'ListAllowlists');
