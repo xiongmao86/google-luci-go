@@ -280,6 +280,24 @@
       "parentUuid": "0e8bbd56_59f935b3",
       "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2544dcc_109a35f7",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-09T17:17:15Z",
+      "side": 1,
+      "message": "Failed to send this last night - I was going to say, could we rephrase this as `roots []*Action` that we pass to the executor instead? I\u0027m not sure this is really luciexe-related.",
+      "parentUuid": "99ce037c_fa6bf86f",
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
