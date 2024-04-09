@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a5d605_e4d4c2b6",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/commit_row_entry.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-09T01:00:07Z",
+      "side": 1,
+      "message": "Is there way we can reuse the components in `@/gitiles/components/commit_table`?\nThe main challenge is that the commit table does not support passing associated data (e.g. verdicts). But if we can solve that, we can make this table very composable.\n\nI haven\u0027t looked into this very deeply so take my suggestion with a grain of salt. Also feel free to defer this to next CL even if we want to do this.",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "a2b077f8efe71445339bb65caf4223e9e895a924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f891a52_d36a34c9",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/commit_row_entry.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-09T01:00:07Z",
+      "side": 1,
+      "message": "I think some of the components are complicated enough to have their own file.\nWe can make `VerdictsStatusIcon` a generic components suitable for displaying statuses when there\u0027s a list of verdicts.",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 131,
+        "endChar": 32
+      },
+      "revId": "a2b077f8efe71445339bb65caf4223e9e895a924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9696905a_71d24a20",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/commit_row_entry.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-09T01:00:07Z",
+      "side": 1,
+      "message": "it seems like the color is not correctly applied somehow.\nNot sure what causes it however.",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 138,
+        "endChar": 36
+      },
+      "revId": "a2b077f8efe71445339bb65caf4223e9e895a924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63dea279_a5a79a3e",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/commit_row_entry.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-09T01:00:07Z",
+      "side": 1,
+      "message": "is there a demo with multiple verdicts? In the demo link you sent, I don\u0027t see any piecharts. Not sure if this is a bug or just the data issue.",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 36
+      },
+      "revId": "a2b077f8efe71445339bb65caf4223e9e895a924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
