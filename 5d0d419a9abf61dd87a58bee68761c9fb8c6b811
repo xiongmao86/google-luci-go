@@ -298,6 +298,24 @@
       "parentUuid": "99ce037c_fa6bf86f",
       "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf14877b_54b57f21",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-09T23:55:19Z",
+      "side": 1,
+      "message": "I think to avoid introducing a new concept here, maybe we can simply rename it to step_name which is part of the luciexe protocol.",
+      "parentUuid": "c2544dcc_109a35f7",
+      "revId": "5d0d419a9abf61dd87a58bee68761c9fb8c6b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
