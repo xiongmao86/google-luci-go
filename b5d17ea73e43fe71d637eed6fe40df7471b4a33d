@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2b9739_d07587b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-04-09T03:33:55Z",
+      "side": 1,
+      "message": "Demo at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/\n\nIt\u0027s the calendar icon in the heading for a group. I\u0027ve checked with both internal and external groups, but would be good to have a second person play around.",
+      "revId": "b5d17ea73e43fe71d637eed6fe40df7471b4a33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
