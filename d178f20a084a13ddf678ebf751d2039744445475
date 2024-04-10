@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d946239_d1bfb7fe",
+        "filename": "cipd/api/cipd/v1/repo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-10T02:47:41Z",
+      "side": 1,
+      "message": "@jojwang can you verify that this RPC will be suitable for your usecase?",
+      "revId": "d178f20a084a13ddf678ebf751d2039744445475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eeedf0c_c2a48f59",
         "filename": "cipd/appengine/impl/repo/repo.go",
         "patchSetId": 1
