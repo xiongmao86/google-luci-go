@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d137a2c1_f47140aa",
+        "filename": "milo/ui/src/proto_utils/batched_milo_internal_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-10T07:08:13Z",
+      "side": 1,
+      "message": "nit: move that 100 number to a constant for future reuse.",
+      "revId": "5c3740452db4781480b02f2da2ef5dc083e3a8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30154fe3_157687e7",
+        "filename": "milo/ui/src/proto_utils/batched_milo_internal_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-10T07:08:13Z",
+      "side": 1,
+      "message": "nit: I should have put this on the other CL, but I just noticed. Since the batched function is generic, we can make this either accept a function or a value that is property of the request object passed. That would make this line become: `shardFn: \u0027realm\u0027`.",
+      "revId": "5c3740452db4781480b02f2da2ef5dc083e3a8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
