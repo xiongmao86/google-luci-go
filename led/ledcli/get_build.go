@@ -69,8 +69,8 @@ func (c *cmdGetBuild) initFlags(opts cmdBaseOptions) {
 	c.Flags.IntVar(&c.priorityDiff, "adjust-priority", 10,
 		"Increase or decrease the priority of the generated job. Note: priority works like Unix 'niceness'; Higher values indicate lower priority.")
 
-	c.Flags.BoolVar(&c.realBuild, "real-build", false,
-		"Get a synthesized build using the provided build as template, instead the provided build itself.")
+	c.Flags.BoolVar(&c.realBuild, "real-build", true,
+		"Get a synthesized build using the provided build as template, instead the provided build itself. Default to true.")
 
 	c.Flags.Var(&c.experiments, "experiment",
 		"Note: only works in real-build mode.\n"+

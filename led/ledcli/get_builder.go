@@ -72,8 +72,8 @@ func (c *cmdGetBuilder) initFlags(opts cmdBaseOptions) {
 		"Get a 'canary' build, rather than a 'prod' build.")
 	c.Flags.IntVar(&c.priorityDiff, "adjust-priority", 10,
 		"Increase or decrease the priority of the generated job. Note: priority works like Unix 'niceness'; Higher values indicate lower priority.")
-	c.Flags.BoolVar(&c.realBuild, "real-build", false,
-		"Get a synthesized build for the builder, instead of the swarmbucket template.")
+	c.Flags.BoolVar(&c.realBuild, "real-build", true,
+		"Get a synthesized build for the builder, instead of the swarmbucket template. Default to true.")
 	c.Flags.Var(&c.experiments, "experiment",
 		"Note: only works in real-build mode.\n"+
 			"(repeatable) enable or disable an experiment. This takes a parameter of `experiment_name=true|false` and "+
@@ -179,7 +179,8 @@ func (c *cmdGetBuilder) validateFlags(ctx context.Context, positionals []string,
 		return errors.Reason("setting experiments only works in real-build mode.").Err()
 	}
 	if !c.realBuild {
-		// TODO(b/324312802): make c.realBuild to be true by default.
+		// TODO(b/324312802): remove c.realBuild entirely.
+		// We need to update all recipes first to remove its usages though.
 		logging.Warningf(ctx, "led get-builder without -real-build is scheduled to be deprecated at the end of Q1, 2024. Please follow http://shortn/_9FEIA3yZbK to enable led real builds in your project/bucket.")
 	}
 	if c.processedExperiments, err = processExperiments(c.experiments); err != nil {

@@ -77,8 +77,8 @@ func (c *cmdLaunch) initFlags(opts cmdBaseOptions) {
 		 If "on", resultdb will be forcefully enabled.
 		 If "off", resultdb will be forcefully disabled.
 		 If unspecified, resultdb will be enabled if the original build had resultdb enabled.`))
-	c.Flags.BoolVar(&c.realBuild, "real-build", false, text.Doc(`
-		DEPRECATED: Launch a real Buildbucket build instead of a raw swarming task.
+	c.Flags.BoolVar(&c.realBuild, "real-build", true, text.Doc(`
+		 DEPRECATED: Launch a real Buildbucket build instead of a raw swarming task.
 		 If the job definition is for a real build, led will launch a real build regardless of this flag.
 		 If the job definition is for a raw swarming task but this flag is set, led launch will fail.`))
 	c.Flags.BoolVar(&c.boundToParent, "bound-to-parent", false, text.Doc(`
