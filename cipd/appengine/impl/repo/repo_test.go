@@ -36,6 +36,7 @@ import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/tq"
@@ -364,7 +365,7 @@ func TestGetRolesInPrefix(t *testing.T) {
 	t.Parallel()
 
 	Convey("With fakes", t, func() {
-		_, _, as := testutil.TestingContext()
+		rootCtx, _, _ := testutil.TestingContext()
 
 		meta := testutil.MetadataStore{}
 
@@ -388,7 +389,10 @@ func TestGetRolesInPrefix(t *testing.T) {
 		impl := repoImpl{meta: &meta}
 
 		call := func(prefix string, user identity.Identity) (*api.RolesInPrefixResponse, error) {
-			return impl.GetRolesInPrefix(as(user.Email()), &api.PrefixRequest{Prefix: prefix})
+			return impl.GetRolesInPrefix(auth.WithState(rootCtx, &authtest.FakeState{
+				Identity: user,
+				FakeDB:   authtest.NewFakeDB(),
+			}), &api.PrefixRequest{Prefix: prefix})
 		}
 
 		Convey("Happy path", func() {
