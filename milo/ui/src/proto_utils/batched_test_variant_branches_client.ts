@@ -21,6 +21,8 @@ import {
 
 import { Rpc } from './types';
 
+const MAX_BATCH_SIZE = 100;
+
 export interface BatchedTestVariantBranchesClientImplOpts {
   readonly service?: string;
   /**
@@ -41,7 +43,7 @@ export class BatchedTestVariantBranchesClientImpl extends TestVariantBranchesCli
 
   constructor(rpc: Rpc, opts?: BatchedTestVariantBranchesClientImplOpts) {
     super(rpc, opts);
-    const maxBatchGetSize = opts?.maxBatchGetSize || 100;
+    const maxBatchGetSize = opts?.maxBatchGetSize || MAX_BATCH_SIZE;
 
     this.autoBatchedBatchGet = batched({
       // eslint-disable-next-line new-cap

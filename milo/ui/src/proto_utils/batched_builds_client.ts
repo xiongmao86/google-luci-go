@@ -28,6 +28,8 @@ import {
 
 import { Rpc } from './types';
 
+const MAX_BATCH_SIZE = 200;
+
 export interface BatchedBuildsClientImplOpts {
   readonly service?: string;
   /**
@@ -48,7 +50,7 @@ export class BatchedBuildsClientImpl extends BuildsClientImpl {
 
   constructor(rpc: Rpc, opts?: BatchedBuildsClientImplOpts) {
     super(rpc, opts);
-    const maxBatchSize = opts?.maxBatchSize || 200;
+    const maxBatchSize = opts?.maxBatchSize || MAX_BATCH_SIZE;
 
     this.autoBatchedBatch = batched({
       // eslint-disable-next-line new-cap

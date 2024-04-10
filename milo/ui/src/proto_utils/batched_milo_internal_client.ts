@@ -21,6 +21,8 @@ import {
 
 import { Rpc } from './types';
 
+const MAX_BATCH_SIZE = 100;
+
 export interface BatchedMiloInternalClientImplOpts {
   readonly service?: string;
   /**
@@ -41,7 +43,7 @@ export class BatchedMiloInternalClientImpl extends MiloInternalClientImpl {
 
   constructor(rpc: Rpc, opts?: BatchedMiloInternalClientImplOpts) {
     super(rpc, opts);
-    const maxBatchSize = opts?.maxBatchSize || 100;
+    const maxBatchSize = opts?.maxBatchSize || MAX_BATCH_SIZE;
 
     this.autoBatchedBatchCheckPermissions = batched({
       fn: (req: BatchCheckPermissionsRequest) =>
