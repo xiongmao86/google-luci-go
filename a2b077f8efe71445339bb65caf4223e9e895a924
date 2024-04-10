@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a953cc_6104448b",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/commit_row_entry.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-10T06:28:02Z",
+      "side": 1,
+      "message": "Thanks for your suggestion. I think the `@/gitiles/components/commit_table` component has more differences than similarities compare to what we need here. It uses `table` layout where here uses `grid` layout. We also need to support query test results for each test verdicts here. I think the effort to re-use this components is higher than write it separately.",
+      "parentUuid": "35a5d605_e4d4c2b6",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "a2b077f8efe71445339bb65caf4223e9e895a924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f891a52_d36a34c9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-09T01:00:07Z",
       "side": 1,
       "message": "I think some of the components are complicated enough to have their own file.\nWe can make `VerdictsStatusIcon` a generic components suitable for displaying statuses when there\u0027s a list of verdicts.",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 131,
+        "endChar": 32
+      },
+      "revId": "a2b077f8efe71445339bb65caf4223e9e895a924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc881f7a_90f650b2",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/commit_row_entry.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-10T06:28:02Z",
+      "side": 1,
+      "message": "Moved `VerdictsStatusIcon` to a separate file. We can move it to `@common` when needed, then we also need to move its dependency`@/test_verdict/constants/verdict` to `@common`.",
+      "parentUuid": "2f891a52_d36a34c9",
       "range": {
         "startLine": 131,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a889161c_1040c83c",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/commit_row_entry.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-10T06:28:02Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "9696905a_71d24a20",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 138,
+        "endChar": 36
+      },
+      "revId": "a2b077f8efe71445339bb65caf4223e9e895a924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63dea279_a5a79a3e",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-09T01:00:07Z",
       "side": 1,
       "message": "is there a demo with multiple verdicts? In the demo link you sent, I don\u0027t see any piecharts. Not sure if this is a bug or just the data issue.",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 36
+      },
+      "revId": "a2b077f8efe71445339bb65caf4223e9e895a924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5c09d4_c7c8fabd",
+        "filename": "milo/ui/src/test_verdict/pages/regression_details_page/commit_row_entry.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-10T06:28:02Z",
+      "side": 1,
+      "message": "It was working during my development.I can\u0027t find one with pie charts now either, I think it is expected to be rare at it requires at least two different verdict at the some commit position. It will be easier to verify after we add verdict information in the expandable section.",
+      "parentUuid": "63dea279_a5a79a3e",
       "range": {
         "startLine": 158,
         "startChar": 16,
