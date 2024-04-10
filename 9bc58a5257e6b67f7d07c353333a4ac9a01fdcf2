@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6dc50ca_e183d4dc",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/action_button/action_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-10T07:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932ea948_fcf58ea5",
+      "revId": "9bc58a5257e6b67f7d07c353333a4ac9a01fdcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18eaaad7_ee086177",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "because we want the same batch client instance, otherwise requests will not be batched. Will add a comment explaining this.",
       "parentUuid": "18eaaad7_ee086177",
+      "revId": "9bc58a5257e6b67f7d07c353333a4ac9a01fdcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94360656_cadeeac0",
+        "filename": "milo/ui/src/common/components/perm_check_provider.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-10T07:53:39Z",
+      "side": 1,
+      "message": "Added a comment in a follow up CL.",
+      "parentUuid": "0c666f40_d95d6a88",
       "revId": "9bc58a5257e6b67f7d07c353333a4ac9a01fdcf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
