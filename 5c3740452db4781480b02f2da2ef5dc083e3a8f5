@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b0c7c4_03776595",
+        "filename": "milo/ui/src/proto_utils/batched_milo_internal_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-10T07:13:57Z",
+      "side": 1,
+      "message": "The same pattern is used elsewhere. Let me fix this in a follow up CL.",
+      "parentUuid": "d137a2c1_f47140aa",
+      "revId": "5c3740452db4781480b02f2da2ef5dc083e3a8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30154fe3_157687e7",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-10T07:08:13Z",
       "side": 1,
       "message": "nit: I should have put this on the other CL, but I just noticed. Since the batched function is generic, we can make this either accept a function or a value that is property of the request object passed. That would make this line become: `shardFn: \u0027realm\u0027`.",
+      "revId": "5c3740452db4781480b02f2da2ef5dc083e3a8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff0d97e_edc8aa7a",
+        "filename": "milo/ui/src/proto_utils/batched_milo_internal_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-10T07:13:57Z",
+      "side": 1,
+      "message": "that\u0027s a bit hard. `batched` does not even know how many parameters there are.\nThere could be multiple parameters, or even none.",
+      "parentUuid": "30154fe3_157687e7",
       "revId": "5c3740452db4781480b02f2da2ef5dc083e3a8f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
