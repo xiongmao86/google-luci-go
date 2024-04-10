@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f927326_771ded63",
+        "filename": "cipd/appengine/impl/repo/repo_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-10T02:44:13Z",
+      "side": 0,
+      "message": "`as` is a function which takes an email and mocks the identity as `user:\u003cemail\u003e`. This was actually wrong before for the `anonymous:anonymous` identity passed in on line 406.\n\nI suspect the `as` function here really should take an identity, rather than just an \u0027email\u0027, but this would be a somewhat broad refactor in this repo. Worth considering doing anyway though.",
+      "revId": "0f378437573265b11cc253d500bd8c86b0af6323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
