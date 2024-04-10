@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6f1f44_c64309b2",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/failures_tab/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-10T07:54:50Z",
+      "side": 1,
+      "message": "nit: prefer `\u003d\u003d\u003d` over `\u003d\u003d`.",
+      "range": {
+        "startLine": 36,
+        "startChar": 70,
+        "endLine": 36,
+        "endChar": 72
+      },
+      "revId": "760e075d0d0844bd2ddc201a7600c1c1ac38d084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
