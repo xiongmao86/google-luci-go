@@ -16,6 +16,24 @@
       "message": "nit: these constants can probably be functions, this would allow us to customize the returned build according to the test, unless the returned result is not immutable.",
       "revId": "099e3fbddf9669612edc8bad618292010081e5dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1e1e08_3c0b7213",
+        "filename": "milo/ui/src/build/testing_tools/mock_builds.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-10T07:37:21Z",
+      "side": 1,
+      "message": "not quite sure what are the fields we want to customize. I\u0027m leaning more towards building a few builds that cover most if not all the cases over time and just use them.\nLet\u0027s keep it as it and we can always support customization in a future CL.",
+      "parentUuid": "ae415c6b_5bcc3d3e",
+      "revId": "099e3fbddf9669612edc8bad618292010081e5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
