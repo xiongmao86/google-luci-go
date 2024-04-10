@@ -26,6 +26,24 @@ import { deferred } from '@/generic_libs/tools/utils';
 
 import { aliveFlow, keepAliveComputed } from './mobx_utils';
 
+afterAll(() => {
+  // eslint-disable-next-line no-console
+  const logWarning = console.warn;
+  // Silence warning from mobx. We will purposefully access dead computed values.
+  // The logs from mobx-state-tree happens after all the unit tests and hooks
+  // are run. So we cannot recover the mocked `console.warn`. But this should
+  // not matter as jest tests from different test files are isolated from each
+  // other.
+  // eslint-disable-next-line no-console
+  console.warn = function (err) {
+    const errStr = `${err}`;
+    if (errStr.includes('[mobx-state-tree]')) {
+      return;
+    }
+    logWarning(err);
+  };
+});
+
 describe('aliveFlow', () => {
   const TestStore = types
     .model('TestStore', {
@@ -137,24 +155,23 @@ describe('keepAliveComputed', () => {
     }));
 
   let store: Instance<typeof TestStore>;
-  let computeSpy: jest.SpiedFunction<(v: number) => number>;
   beforeEach(() => {
     jest.useFakeTimers();
     store = TestStore.create({});
-    unprotect(store);
-    computeSpy = jest.spyOn(store, 'compute').mockImplementation((v) => v);
-    protect(store);
   });
 
   afterEach(() => {
     unprotect(store);
-    jest.restoreAllMocks();
     destroy(store);
     jest.useRealTimers();
   });
 
   test('e2e', async () => {
-    expect(computeSpy).toHaveBeenCalledTimes(0);
+    unprotect(store);
+    const computeSpy = jest
+      .spyOn(store, 'compute')
+      .mockImplementation((v) => v);
+    protect(store);
 
     // Access the computed value.
     expect(store.computedValue).toStrictEqual(0);
