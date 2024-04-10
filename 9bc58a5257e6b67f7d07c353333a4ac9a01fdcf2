@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932ea948_fcf58ea5",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/action_button/action_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-10T07:43:13Z",
+      "side": 1,
+      "message": "nit: \u0027You don\u0027t have permission to retry this build.\u0027 ditto below",
+      "revId": "9bc58a5257e6b67f7d07c353333a4ac9a01fdcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18eaaad7_ee086177",
+        "filename": "milo/ui/src/common/components/perm_check_provider.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-10T07:43:13Z",
+      "side": 1,
+      "message": "why did we create a context just for the client? repeating the couple of lines it takes to create those clients is not that big.\n\nOther wise we can just move the client declaration to the usePermCheck and only expose that as a hook.",
+      "revId": "9bc58a5257e6b67f7d07c353333a4ac9a01fdcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
