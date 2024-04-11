@@ -19,6 +19,7 @@ package luci.resultdb.v1;
 import "google/api/field_behavior.proto";
 import "google/protobuf/field_mask.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/artifact.proto";
+import "go.chromium.org/luci/resultdb/proto/v1/instruction.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/invocation.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/predicate.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/test_result.proto";
@@ -107,6 +108,10 @@ service ResultDB {
 
   // Retrieves test metadata from a LUCI project, matching the predicate.
   rpc QueryTestMetadata(QueryTestMetadataRequest) returns (QueryTestMetadataResponse) {};
+
+  // Retrieves instruction for a step or test result.
+  // The returned instruction will have placeholders populated with the real values.
+  rpc GetInstruction(GetInstructionRequest) returns (Instruction) {};
 }
 
 // A request message for GetInvocation RPC.
@@ -574,4 +579,26 @@ message QueryNewTestVariantsResponse {
   // Test variants that are new, meaning that they have not been part of
   // a submitted run prior.
   repeated NewTestVariant new_test_variants = 2;
+}
+
+message GetInstructionRequest {
+  // Name of the instruction.
+  // For step instruction, the format of the name is
+  // "builds/{BUILD_ID}/steps/{URL_ESCAPED_STEP_NAME}/{STEP_INDEX}", where
+  //   - BUILD_ID is the build bucket id of the build containing the step.
+  //   - URL_ESCAPED_STEP_NAME is the name of the step. If this is a nested step,
+  //     this field should contain both parent and child step names, separated by "|".
+  //     This is escaped with https://golang.org/pkg/net/url/#PathEscape (see also https://aip.dev/122),
+  //   - STEP_INDEX is used where multiple steps with the same name
+  //     present in the same build. For example, if there are 2 "compile" steps in the build,
+  //     the first will have index 0 and the second will have index 1.
+  //     If the step name is unique, step_index is set to 0.
+  // For test result instruction, the format of the name is
+  // "builds/{BUILD_ID}/invocations/{INV_ID}/tests/{URL_ESCAPED_TEST_ID}/results/{RESULT_ID}", where
+  //   - BUILD_ID is the build bucket id of the build containing the step.
+  //   - INV_ID refers to the leaf invocation that contains the test result.
+  //   - URL_ESCAPED_TEST_ID is the name of the test escaped with
+  //     https://golang.org/pkg/net/url/#PathEscape (see also https://aip.dev/122).
+  //   - RESULT_ID is the test result id.
+  string name = 1;
 }
