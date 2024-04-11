@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c151b9ff_43e83eec",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-11T04:59:20Z",
+      "side": 1,
+      "message": "We probably should also update the proto comment...",
+      "revId": "39447a371a077c62569e24602d2a2280beb1f5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
