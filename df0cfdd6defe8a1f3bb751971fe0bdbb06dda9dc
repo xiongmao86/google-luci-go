@@ -93,6 +93,30 @@
       },
       "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09776011_b2edd35b",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-11T07:15:15Z",
+      "side": 1,
+      "message": "ok, sounds good, but I would still prefer it to be the invocation id of the build rather than the buildbucket build id.  Does that work?",
+      "parentUuid": "f64621f0_7042315c",
+      "range": {
+        "startLine": 597,
+        "startChar": 6,
+        "endLine": 597,
+        "endChar": 44
+      },
+      "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
