@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b51d32d8_bca05965",
+        "filename": "cipd/appengine/impl/repo/acl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-11T03:05:41Z",
+      "side": 1,
+      "message": "the caller -\u003e ident",
+      "range": {
+        "startLine": 113,
+        "startChar": 46,
+        "endLine": 113,
+        "endChar": 52
+      },
+      "revId": "d178f20a084a13ddf678ebf751d2039744445475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eeedf0c_c2a48f59",
         "filename": "cipd/appengine/impl/repo/repo.go",
         "patchSetId": 1
@@ -37,6 +60,23 @@
         "endLine": 169,
         "endChar": 42
       },
+      "revId": "d178f20a084a13ddf678ebf751d2039744445475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb986056_98128542",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-11T03:05:41Z",
+      "side": 1,
+      "message": "This needs to actually use r.Identity ?",
       "revId": "d178f20a084a13ddf678ebf751d2039744445475",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
