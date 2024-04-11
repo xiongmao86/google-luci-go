@@ -22,6 +22,30 @@
       },
       "revId": "d72dba79627279c212ebf5695ec6c7629704a4e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af00805f_bc6dd21e",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-11T00:30:50Z",
+      "side": 1,
+      "message": "Actually, given that there are far more results than invocations. Maybe we do want to apply a smaller limit on result properties. WDYT @meiring@google.com",
+      "parentUuid": "14caa61b_db9e5ff3",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "d72dba79627279c212ebf5695ec6c7629704a4e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
