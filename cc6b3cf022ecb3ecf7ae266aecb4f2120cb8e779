@@ -39,6 +39,48 @@
       },
       "revId": "cc6b3cf022ecb3ecf7ae266aecb4f2120cb8e779",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9ab818_172d32ce",
+        "filename": "cv/internal/acls/membership_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-11T04:29:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18a6349e_841998af",
+      "revId": "cc6b3cf022ecb3ecf7ae266aecb4f2120cb8e779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d7aea69_4de49e54",
+        "filename": "cv/internal/acls/membership_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-11T04:29:57Z",
+      "side": 1,
+      "message": "Done. the stringset var will likely be removed this week and I will just add t.Parallel() back later.",
+      "parentUuid": "67cd43fe_418603fd",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "cc6b3cf022ecb3ecf7ae266aecb4f2120cb8e779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
