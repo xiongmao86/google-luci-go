@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91abc454_f7d2e747",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-11T07:10:46Z",
+      "side": 1,
+      "message": "Thank you.\n\nNo, I was intended to do the dependency traversal in the backend, but I forgot the fact that we only store the \"dependency pointer\" in the Instruction proto. Let me update it.",
+      "parentUuid": "35a62a94_af988200",
+      "range": {
+        "startLine": 114,
+        "startChar": 53,
+        "endLine": 114,
+        "endChar": 64
+      },
+      "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17e2ecf0_59b5b59d",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-11T06:27:31Z",
       "side": 1,
       "message": "Why do we have both build and invocation here?\n\nI would prefer not having the build id here at all (in steps or test results) as ResultDB up until this point doesn\u0027t care about the details of build id or who created it.  \n\nEnforcing this to be a buildbucket id will also prevent this feature from being used for android test results.",
+      "range": {
+        "startLine": 597,
+        "startChar": 6,
+        "endLine": 597,
+        "endChar": 44
+      },
+      "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64621f0_7042315c",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-11T07:10:46Z",
+      "side": 1,
+      "message": "I have the build id here because we may need to populate the templated placeholders with information from the build (e.g. build properties, or build tags).\n\nHaving the leaf invocation may not be enough, since it may be included in more than one build, and the instruction may be different.\n\nThe name \"builds/{BUILD_ID}/invocations/{INV_ID}/tests/{URL_ESCAPED_TEST_ID}/results/{RESULT_ID}\" is misleading here, because it may suggest the parent-child relationship.\n\nHow about we change the name of the RPC to `QueryInstruction`, and pass the build ID as an optional field of the request? The `QueryInstruction` will do the dependency traversal as well.",
+      "parentUuid": "17e2ecf0_59b5b59d",
       "range": {
         "startLine": 597,
         "startChar": 6,
