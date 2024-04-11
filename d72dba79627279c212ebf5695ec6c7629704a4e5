@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14caa61b_db9e5ff3",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-11T00:29:58Z",
+      "side": 1,
+      "message": "we can split the validation function and keep the limit on metadata/test result properties unchanged.\nBut having a consistent limit is probably better unless there is a performance concern.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "d72dba79627279c212ebf5695ec6c7629704a4e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

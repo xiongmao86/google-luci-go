@@ -16,6 +16,24 @@
       "message": "Thanks for the quick update!\n\nnit: update the proto comment as well?\n\nhttps://crsrc.org/i/go/src/go.chromium.org/luci/resultdb/proto/v1/test_result.proto;l\u003d147",
       "revId": "64c8284bc6ecaa890a3b160c5adbf2a41e5739bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c36acb_82b5691a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-11T00:29:58Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3e4ed1af_d9364249",
+      "revId": "64c8284bc6ecaa890a3b160c5adbf2a41e5739bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
