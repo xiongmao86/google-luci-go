@@ -75,11 +75,18 @@ func (s *resultDBServer) GetArtifact(ctx context.Context, in *pb.GetArtifactRequ
 		return nil, err
 	}
 
-	if err := s.populateFetchURLs(ctx, []string{realm}, art); err != nil {
+	ret := &pb.Artifact{
+		Name:        art.Name,
+		ArtifactId:  art.ArtifactId,
+		ContentType: art.ContentType,
+		SizeBytes:   art.SizeBytes,
+		GcsUri:      art.GcsUri,
+	}
+	if err := s.populateFetchURLs(ctx, []string{realm}, ret); err != nil {
 		return nil, err
 	}
 
-	return art, nil
+	return ret, nil
 }
 
 // populateFetchURLs populates FetchUrl and FetchUrlExpiration fields

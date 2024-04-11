@@ -29,7 +29,6 @@ import (
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/pbutil"
-	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 // MustParseName extracts invocation, test, result and artifactIDs.
@@ -72,11 +71,20 @@ func ParseParentID(parentID string) (testID, resultID string, err error) {
 	return parentID[:lastSlash], parentID[lastSlash+1:], nil
 }
 
+type ReadArtifact struct {
+	Name        string
+	ArtifactId  string
+	ContentType string
+	SizeBytes   int64
+	GcsUri      string
+	RBECASHash  string
+}
+
 // Read reads an artifact from Spanner with GCS URI if one is available.
 // If it does not exist, the returned error is annotated with NotFound GRPC
 // code.
 // Does not return artifact content.
-func Read(ctx context.Context, name string) (*pb.Artifact, error) {
+func Read(ctx context.Context, name string) (*ReadArtifact, error) {
 	invIDStr, testID, resultID, artifactID, err := pbutil.ParseArtifactName(name)
 	if err != nil {
 		return nil, err
@@ -84,7 +92,7 @@ func Read(ctx context.Context, name string) (*pb.Artifact, error) {
 	invID := invocations.ID(invIDStr)
 	parentID := ParentID(testID, resultID)
 
-	ret := &pb.Artifact{
+	ret := &ReadArtifact{
 		Name:       name,
 		ArtifactId: artifactID,
 	}
@@ -93,10 +101,12 @@ func Read(ctx context.Context, name string) (*pb.Artifact, error) {
 	var contentType spanner.NullString
 	var size spanner.NullInt64
 	var gcsURI spanner.NullString
+	var rbeCASHash spanner.NullString
 	err = spanutil.ReadRow(ctx, "Artifacts", invID.Key(parentID, artifactID), map[string]any{
 		"ContentType": &contentType,
 		"Size":        &size,
 		"GcsURI":      &gcsURI,
+		"RBECASHash":  &rbeCASHash,
 	})
 
 	switch {
@@ -110,6 +120,7 @@ func Read(ctx context.Context, name string) (*pb.Artifact, error) {
 		ret.ContentType = contentType.StringVal
 		ret.SizeBytes = size.Int64
 		ret.GcsUri = gcsURI.StringVal
+		ret.RBECASHash = rbeCASHash.StringVal
 		return ret, nil
 	}
 }

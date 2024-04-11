@@ -54,6 +54,26 @@ func (mr *MockResultDBClientMockRecorder) BatchGetTestVariants(ctx, in interface
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchGetTestVariants", reflect.TypeOf((*MockResultDBClient)(nil).BatchGetTestVariants), varargs...)
 }
 
+// GetAnnotatedArtifact mocks base method.
+func (m *MockResultDBClient) GetAnnotatedArtifact(ctx context.Context, in *GetArtifactRequest, opts ...grpc.CallOption) (*AnnotatedArtifact, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetAnnotatedArtifact", varargs...)
+	ret0, _ := ret[0].(*AnnotatedArtifact)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetAnnotatedArtifact indicates an expected call of GetAnnotatedArtifact.
+func (mr *MockResultDBClientMockRecorder) GetAnnotatedArtifact(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAnnotatedArtifact", reflect.TypeOf((*MockResultDBClient)(nil).GetAnnotatedArtifact), varargs...)
+}
+
 // GetArtifact mocks base method.
 func (m *MockResultDBClient) GetArtifact(ctx context.Context, in *GetArtifactRequest, opts ...grpc.CallOption) (*Artifact, error) {
 	m.ctrl.T.Helper()
@@ -370,6 +390,21 @@ func (m *MockResultDBServer) BatchGetTestVariants(arg0 context.Context, arg1 *Ba
 func (mr *MockResultDBServerMockRecorder) BatchGetTestVariants(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchGetTestVariants", reflect.TypeOf((*MockResultDBServer)(nil).BatchGetTestVariants), arg0, arg1)
+}
+
+// GetAnnotatedArtifact mocks base method.
+func (m *MockResultDBServer) GetAnnotatedArtifact(arg0 context.Context, arg1 *GetArtifactRequest) (*AnnotatedArtifact, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetAnnotatedArtifact", arg0, arg1)
+	ret0, _ := ret[0].(*AnnotatedArtifact)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetAnnotatedArtifact indicates an expected call of GetAnnotatedArtifact.
+func (mr *MockResultDBServerMockRecorder) GetAnnotatedArtifact(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAnnotatedArtifact", reflect.TypeOf((*MockResultDBServer)(nil).GetAnnotatedArtifact), arg0, arg1)
 }
 
 // GetArtifact mocks base method.

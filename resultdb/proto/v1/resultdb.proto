@@ -91,6 +91,12 @@ service ResultDB {
   // artifacts of included invocations. Use QueryArtifacts instead.
   rpc ListArtifacts(ListArtifactsRequest) returns (ListArtifactsResponse) {};
 
+  // Retrieves an artifact with annotations.
+  // Annotations are only supported for artifacts with a text content type, i.e. artifact type starts with 'text/'
+  //
+  // This method is in development and is currently accessible to ResultDB owners only.
+  rpc GetAnnotatedArtifact(GetArtifactRequest) returns (AnnotatedArtifact) {};
+
   // Retrieves artifacts from an invocation, recursively.
   // Can retrieve artifacts of test results included in the invocation
   // directly or indirectly.

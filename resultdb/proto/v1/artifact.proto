@@ -75,3 +75,46 @@ message Artifact {
   // The GCS URI of the artifact if it's stored in GCS.  If specified, `contents` must be empty.
   string gcs_uri = 8;
 }
+
+message AnnotatedArtifact {
+  // Can be used to refer to this artifact.
+  // Format:
+  // - For invocation-level artifacts:
+  //   "invocations/{INVOCATION_ID}/artifacts/{ARTIFACT_ID}".
+  // - For test-result-level artifacts:
+  //   "invocations/{INVOCATION_ID}/tests/{URL_ESCAPED_TEST_ID}/results/{RESULT_ID}/artifacts/{ARTIFACT_ID}".
+  // where URL_ESCAPED_TEST_ID is the test_id escaped with
+  // https://golang.org/pkg/net/url/#PathEscape (see also https://aip.dev/122),
+  // and ARTIFACT_ID is documented below.
+  // Examples: "screenshot.png", "traces/a.txt".
+  string name = 1;
+
+  // A local identifier of the artifact, unique within the parent resource.
+  // MAY have slashes, but MUST NOT start with a slash.
+  // SHOULD not use backslashes.
+  // Regex: ^[[:word:]]([[:print:]]{0,254}[[:word:]])?$
+  string artifact_id = 2;
+
+  // Media type of the artifact.
+  // Logs are typically "text/plain" and screenshots are typically "image/png".
+  // Optional.
+  string content_type = 5;
+
+  // Size of the file.
+  // Can be used in UI to decide between displaying the artifact inline or only
+  // showing a link if it is too large.
+  // If you are using the gcs_uri, this field is not verified, but only treated as a hint.
+  int64 size_bytes = 6;
+
+  bool comparative_analysis_succeeded = 7;
+
+  // TODO: Requires pagination.
+  // TODO: Allow specifying starting offset in file.
+  repeated AnnotatedLine lines = 8;
+}
+
+message AnnotatedLine {
+  bytes content = 1;
+  bool appears_in_passes = 2;
+  // TODO: parse other fields (like timestamp).
+}

@@ -33,6 +33,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
 	"go.chromium.org/luci/resultdb/internal/config"
+	"go.chromium.org/luci/resultdb/internal/loganalysis"
 	"go.chromium.org/luci/resultdb/internal/rpcutil"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
@@ -44,6 +45,9 @@ import (
 // internal.CommonPostlude.
 type resultDBServer struct {
 	generateArtifactURL func(ctx context.Context, requestHost, artifactName string) (url string, expiration time.Time, err error)
+	logAnalysisClient   *loganalysis.Client
+	ReadCASBlob         func(ctx context.Context, req *bytestream.ReadRequest) (bytestream.ByteStream_ReadClient, error)
+	RBECASInstanceName  string
 }
 
 // Options is resultdb server configuration.
@@ -69,6 +73,10 @@ func InitServer(srv *server.Server, opts Options) error {
 	if err != nil {
 		return errors.Annotate(err, "failed to create an artifact content server").Err()
 	}
+	logAnalysisClient, err := loganalysis.NewClient(srv.Context, srv.Options.CloudProject)
+	if err != nil {
+		return errors.Annotate(err, "faile to create log analysis client").Err()
+	}
 
 	// Serve all possible content hostnames.
 	hosts := stringset.New(len(opts.ContentHostnameMap))
@@ -84,6 +92,9 @@ func InitServer(srv *server.Server, opts Options) error {
 
 	rdbSvr := &resultDBServer{
 		generateArtifactURL: contentServer.GenerateSignedURL,
+		logAnalysisClient:   logAnalysisClient,
+		ReadCASBlob:         contentServer.ReadCASBlob,
+		RBECASInstanceName:  contentServer.RBECASInstanceName,
 	}
 	pb.RegisterResultDBServer(srv, &pb.DecoratedResultDB{
 		Service:  rdbSvr,

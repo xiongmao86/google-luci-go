@@ -210,6 +210,23 @@ func (s *DecoratedResultDB) ListArtifacts(ctx context.Context, req *ListArtifact
 	return
 }
 
+func (s *DecoratedResultDB) GetAnnotatedArtifact(ctx context.Context, req *GetArtifactRequest) (rsp *AnnotatedArtifact, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetAnnotatedArtifact", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetAnnotatedArtifact(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetAnnotatedArtifact", rsp, err)
+	}
+	return
+}
+
 func (s *DecoratedResultDB) QueryArtifacts(ctx context.Context, req *QueryArtifactsRequest) (rsp *QueryArtifactsResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
