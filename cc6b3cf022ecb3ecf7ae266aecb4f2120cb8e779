@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a6349e_841998af",
+        "filename": "cv/internal/acls/membership_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-11T04:24:31Z",
+      "side": 1,
+      "message": "```suggestion\n\tlinkedAccountAllowedProjects.Add(\"bar\")\n\tdefer linkedAccountAllowedProjects.Del(\"bar\")\n```",
+      "revId": "cc6b3cf022ecb3ecf7ae266aecb4f2120cb8e779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
