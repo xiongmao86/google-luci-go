@@ -46,6 +46,30 @@
       },
       "revId": "eff5397c46568d8ee1b5f074b2abf327bf74c578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f96b47_7990fdab",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-11T02:58:16Z",
+      "side": 1,
+      "message": "Missed the earlier sentence \"Notably the test verdict exports.\" so all good.",
+      "parentUuid": "a4d12d01_d86ecc7a",
+      "range": {
+        "startLine": 45,
+        "startChar": 38,
+        "endLine": 45,
+        "endChar": 39
+      },
+      "revId": "eff5397c46568d8ee1b5f074b2abf327bf74c578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
