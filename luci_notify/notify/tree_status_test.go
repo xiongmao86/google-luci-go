@@ -23,6 +23,7 @@ import (
 	"time"
 
 	grpc "google.golang.org/grpc"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -42,7 +43,6 @@ import (
 // but locally, in-memory.
 type fakeTreeStatusClient struct {
 	statusForHosts map[string]treeStatus
-	nextKey        int64
 	mu             sync.Mutex
 }
 
@@ -57,19 +57,9 @@ func (ts *fakeTreeStatusClient) getStatus(c context.Context, host string) (*tree
 	return nil, errors.New(fmt.Sprintf("No status for host %s", host))
 }
 
-func (ts *fakeTreeStatusClient) postStatus(c context.Context, host, message string, prevKey int64, treeName string, status config.TreeCloserStatus) error {
+func (ts *fakeTreeStatusClient) postStatus(c context.Context, host, message string, treeName string, status config.TreeCloserStatus) error {
 	ts.mu.Lock()
 	defer ts.mu.Unlock()
-
-	currStatus, exists := ts.statusForHosts[host]
-	if exists && currStatus.key != prevKey {
-		return errors.New(fmt.Sprintf(
-			"prevKey %q passed to postStatus doesn't match previously stored key %q",
-			prevKey, currStatus.key))
-	}
-
-	key := ts.nextKey
-	ts.nextKey++
 
 	var messageStatus config.TreeCloserStatus
 	if strings.Contains(message, "close") {
@@ -82,7 +72,7 @@ func (ts *fakeTreeStatusClient) postStatus(c context.Context, host, message stri
 	}
 
 	ts.statusForHosts[host] = treeStatus{
-		"buildbot@chromium.org", message, key, messageStatus, time.Now(),
+		"buildbot@chromium.org", message, messageStatus, time.Now(),
 	}
 	return nil
 }
@@ -133,7 +123,6 @@ func TestUpdateTrees(t *testing.T) {
 					"chromium-status.appspot.com": {
 						username:  botUsername,
 						message:   statusMessage,
-						key:       -1,
 						status:    initialTreeStatus,
 						timestamp: earlierTime,
 					},
@@ -193,7 +182,6 @@ func TestUpdateTrees(t *testing.T) {
 					"chromium-status.appspot.com": {
 						username:  "somedev@chromium.org",
 						message:   "Closed because of reasons",
-						key:       -1,
 						status:    config.Closed,
 						timestamp: earlierTime,
 					},
@@ -222,7 +210,6 @@ func TestUpdateTrees(t *testing.T) {
 					"chromium-status.appspot.com": {
 						username:  "somedev@chromium.org",
 						message:   "Opened, because I feel like it",
-						key:       -1,
 						status:    config.Open,
 						timestamp: earlierTime,
 					},
@@ -252,7 +239,6 @@ func TestUpdateTrees(t *testing.T) {
 					"chromium-status.appspot.com": {
 						username:  "somedev@chromium.org",
 						message:   "Opened, because I feel like it",
-						key:       -1,
 						status:    config.Open,
 						timestamp: earlierTime,
 					},
@@ -281,14 +267,12 @@ func TestUpdateTrees(t *testing.T) {
 					"chromium-status.appspot.com": {
 						username:  botUsername,
 						message:   "Closed up",
-						key:       -1,
 						status:    config.Closed,
 						timestamp: evenEarlierTime,
 					},
 					"v8-status.appspot.com": {
 						username:  botUsername,
 						message:   "Open for business",
-						key:       -1,
 						status:    config.Open,
 						timestamp: evenEarlierTime,
 					},
@@ -361,7 +345,6 @@ func TestUpdateTrees(t *testing.T) {
 					"chromium-status.appspot.com": {
 						username:  "somedev@chromium.org",
 						message:   "Opened, because I feel like it",
-						key:       -1,
 						status:    config.Open,
 						timestamp: earlierTime,
 					},
@@ -395,7 +378,6 @@ func TestUpdateTrees(t *testing.T) {
 					"chromium-status.appspot.com": {
 						username:  botUsername,
 						message:   "Tree is closed (Automatic: some builder failed)",
-						key:       -1,
 						status:    config.Closed,
 						timestamp: earlierTime,
 					},
@@ -434,7 +416,6 @@ func TestUpdateTrees(t *testing.T) {
 					"chromium-status.appspot.com": {
 						username:  botUsername,
 						message:   "Tree is closed (Automatic: some builder failed)",
-						key:       -1,
 						status:    config.Closed,
 						timestamp: earlierTime,
 					},
@@ -470,14 +451,12 @@ func TestUpdateTrees(t *testing.T) {
 					"chromium-status.appspot.com": {
 						username:  botUsername,
 						message:   "Tree is closed (Automatic: some builder failed)",
-						key:       -1,
 						status:    config.Closed,
 						timestamp: earlierTime,
 					},
 					"infra-status.appspot.com": {
 						username:  botUsername,
 						message:   "Tree is open (Automatic: Yes!)",
-						key:       -1,
 						status:    config.Open,
 						timestamp: earlierTime,
 					},
@@ -529,14 +508,12 @@ func TestUpdateTrees(t *testing.T) {
 					"chromium-status.appspot.com": {
 						username:  botUsername,
 						message:   "Tree is open (Flake)",
-						key:       -1,
 						status:    config.Open,
 						timestamp: earlierTime,
 					},
 					"infra-status.appspot.com": {
 						username:  botUsername,
 						message:   "Tree is closed (Automatic: Some builder failed)",
-						key:       -1,
 						status:    config.Closed,
 						timestamp: earlierTime,
 					},
@@ -590,42 +567,8 @@ func TestHttpTreeStatusClient(t *testing.T) {
 		c := memory.Use(context.Background())
 		c = common.SetAppIDForTest(c, "luci-notify-test")
 
-		// Real responses, with usernames redacted and readable formatting applied.
-		responses := map[string]string{
-			"https://chromium-status.appspot.com/current?format=json": `{
-				"username": "someone@google.com",
-				"can_commit_freely": false,
-				"general_state": "throttled",
-				"key": 5656890264518656,
-				"date": "2020-03-31 05:33:52.682351",
-				"message": "Tree is throttled (win rel 32 appears to be a goma flake. the other builds seem to be charging ahead OK. will fully open / fully close if win32 does/doesn't improve)"
-			}`,
-			"https://v8-status.appspot.com/current?format=json": `{
-				"username": "someone-else@google.com",
-				"can_commit_freely": true,
-				"general_state": "open",
-				"key": 5739466035560448,
-				"date": "2020-04-02 15:21:39.981072",
-				"message": "open (flake?)"
-			}`,
-		}
-
-		get := func(_ context.Context, url string) ([]byte, error) {
-			if s, e := responses[url]; e {
-				return []byte(s), nil
-			} else {
-				return nil, fmt.Errorf("Key not present: %q", url)
-			}
-		}
-
-		var postUrls []string
-		post := func(_ context.Context, url string) error {
-			postUrls = append(postUrls, url)
-			return nil
-		}
-
 		fakePrpcClient := &fakePRPCTreeStatusClient{}
-		ts := httpTreeStatusClient{get, post, fakePrpcClient}
+		ts := httpTreeStatusClient{fakePrpcClient}
 
 		Convey("getStatus, open tree", func() {
 			status, err := ts.getStatus(c, "chromium-status.appspot.com")
@@ -635,7 +578,6 @@ func TestHttpTreeStatusClient(t *testing.T) {
 			So(status, ShouldResemble, &treeStatus{
 				username:  "someone@google.com",
 				message:   "Tree is throttled (win rel 32 appears to be a goma flake. the other builds seem to be charging ahead OK. will fully open / fully close if win32 does/doesn't improve)",
-				key:       5656890264518656,
 				status:    config.Closed,
 				timestamp: expectedTime,
 			})
@@ -649,18 +591,15 @@ func TestHttpTreeStatusClient(t *testing.T) {
 			So(status, ShouldResemble, &treeStatus{
 				username:  "someone-else@google.com",
 				message:   "open (flake?)",
-				key:       5739466035560448,
 				status:    config.Open,
 				timestamp: expectedTime,
 			})
 		})
 
 		Convey("postStatus", func() {
-			err := ts.postStatus(c, "dart-status.appspot.com", "open for business", 1234, "dart", config.Open)
+			err := ts.postStatus(c, "dart-status.appspot.com", "open for business", "dart", config.Open)
 			So(err, ShouldBeNil)
 
-			So(postUrls, ShouldHaveLength, 1)
-			So(postUrls[0], ShouldEqual, "https://dart-status.appspot.com/?last_status_key=1234&message=open+for+business")
 			So(fakePrpcClient.latestStatus, ShouldNotBeNil)
 			So(fakePrpcClient.latestStatus.Message, ShouldEqual, "open for business")
 			So(fakePrpcClient.latestStatus.GeneralState, ShouldEqual, tspb.GeneralState_OPEN)
@@ -677,7 +616,25 @@ func (c *fakePRPCTreeStatusClient) ListStatus(ctx context.Context, in *tspb.List
 }
 
 func (c *fakePRPCTreeStatusClient) GetStatus(ctx context.Context, in *tspb.GetStatusRequest, opts ...grpc.CallOption) (*tspb.Status, error) {
-	return nil, errors.Reason("Not implemented").Err()
+	if c.latestStatus != nil {
+		return c.latestStatus, nil
+	}
+	if strings.HasPrefix(in.Name, "trees/v8-") {
+		return &tspb.Status{
+			Name:         in.Name,
+			GeneralState: tspb.GeneralState_OPEN,
+			Message:      "open (flake?)",
+			CreateUser:   "someone-else@google.com",
+			CreateTime:   timestamppb.New(time.Date(2020, time.April, 2, 15, 21, 39, 981072000, time.UTC)),
+		}, nil
+	}
+	return &tspb.Status{
+		Name:         "trees/chromium/status/fallback",
+		GeneralState: tspb.GeneralState_CLOSED,
+		Message:      "Tree is throttled (win rel 32 appears to be a goma flake. the other builds seem to be charging ahead OK. will fully open / fully close if win32 does/doesn't improve)",
+		CreateUser:   "someone@google.com",
+		CreateTime:   timestamppb.New(time.Date(2020, time.March, 31, 5, 33, 52, 682351000, time.UTC)),
+	}, nil
 }
 
 func (c *fakePRPCTreeStatusClient) CreateStatus(ctx context.Context, in *tspb.CreateStatusRequest, opts ...grpc.CallOption) (*tspb.Status, error) {
