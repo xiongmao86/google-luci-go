@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a62a94_af988200",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-11T06:27:31Z",
+      "side": 1,
+      "message": "So the frontend is going to walk the dependency tree itself?\n\n(not a problem, just wanted to clarify that this was intentional)",
+      "range": {
+        "startLine": 114,
+        "startChar": 53,
+        "endLine": 114,
+        "endChar": 64
+      },
+      "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e2ecf0_59b5b59d",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-11T06:27:31Z",
+      "side": 1,
+      "message": "Why do we have both build and invocation here?\n\nI would prefer not having the build id here at all (in steps or test results) as ResultDB up until this point doesn\u0027t care about the details of build id or who created it.  \n\nEnforcing this to be a buildbucket id will also prevent this feature from being used for android test results.",
+      "range": {
+        "startLine": 597,
+        "startChar": 6,
+        "endLine": 597,
+        "endChar": 44
+      },
+      "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
