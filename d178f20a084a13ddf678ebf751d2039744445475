@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2b812a1_8c2208ff",
+        "filename": "cipd/api/cipd/v1/repo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2024-04-11T13:38:19Z",
+      "side": 1,
+      "message": "yup, this should work",
+      "parentUuid": "6d946239_d1bfb7fe",
+      "revId": "d178f20a084a13ddf678ebf751d2039744445475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b51d32d8_bca05965",
         "filename": "cipd/appengine/impl/repo/acl.go",
         "patchSetId": 1
