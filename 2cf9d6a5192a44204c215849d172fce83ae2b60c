@@ -16,6 +16,41 @@
       "message": "Demo at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/lookup\n\nI\u0027ve tried to keep this as a basic search but enough that you can compare it to v1 (go/cria-dev/auth/lookup)\n\nThere\u0027s still `TODO`s, mainly for error handling, loading from a URL param and tooltips for indirect inclusion details.",
       "revId": "2cf9d6a5192a44204c215849d172fce83ae2b60c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7eaf710_8ba5ac05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-04-11T23:36:03Z",
+      "side": 1,
+      "message": "LGTM % the error handling and stuff which is coming soon.",
+      "parentUuid": "8df87779_6876076e",
+      "revId": "2cf9d6a5192a44204c215849d172fce83ae2b60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf8a55e_4aacef87",
+        "filename": "auth_service/services/frontend/static/js/lookup.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-04-11T23:36:03Z",
+      "side": 1,
+      "message": "nit: \n```suggestion\n// For each long path in the list kick out the middle, and replace it\n```",
+      "revId": "2cf9d6a5192a44204c215849d172fce83ae2b60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
