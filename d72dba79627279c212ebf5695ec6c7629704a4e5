@@ -46,6 +46,30 @@
       },
       "revId": "d72dba79627279c212ebf5695ec6c7629704a4e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3913c486_7b62b589",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-11T01:52:16Z",
+      "side": 1,
+      "message": "As discussed in stand-up, let\u0027s split the limits. Verdict export has up to 100 test results per row. BigQuery maximum row limit is 10MB by virtue of AppendRows request size limit of 10MB:\nhttps://cloud.google.com/bigquery/quotas#write-api-limits\n\nThis makes anything on the test result more critical than the invocation (until we include invocation properties in the verdict export).",
+      "parentUuid": "af00805f_bc6dd21e",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "d72dba79627279c212ebf5695ec6c7629704a4e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
