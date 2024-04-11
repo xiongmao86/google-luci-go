@@ -99,8 +99,7 @@ message TestResult {
   // Human-readable explanation of the result, in HTML.
   // MUST be sanitized before rendering in the browser.
   //
-  // The size of the summary must be equal to or smaller than 4096 bytes in
-  // UTF-8.
+  // The size of the summary must be equal to or smaller than 16MB in UTF-8.
   //
   // Supports artifact embedding using custom tags:
   // * <text-artifact> renders contents of an artifact as text.
@@ -143,7 +142,7 @@ message TestResult {
   // Arbitrary JSON object that contains structured, domain-specific properties
   // of the test result.
   //
-  // The serialized size must be <= 4096 bytes.
+  // The serialized size must be <= 16MB.
   google.protobuf.Struct properties = 15;
 
   // Whether the test result has been masked so that it includes only metadata.
