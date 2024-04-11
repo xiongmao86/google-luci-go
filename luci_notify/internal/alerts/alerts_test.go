@@ -45,6 +45,16 @@ func TestValidation(t *testing.T) {
 				So(err, ShouldBeNil)
 			})
 		})
+		Convey("cl", func() {
+			Convey("must not be negative", func() {
+				err := Validate(NewAlertBuilder().WithCL(-1).Build())
+				So(err, ShouldErrLike, "cl: must be zero or positive")
+			})
+			Convey("zero is valid", func() {
+				err := Validate(NewAlertBuilder().WithCL(0).Build())
+				So(err, ShouldBeNil)
+			})
+		})
 		Convey("SilenceUntil", func() {
 			Convey("must not be negative", func() {
 				err := Validate(NewAlertBuilder().WithSilenceUntil(-1).Build())
@@ -112,6 +122,7 @@ func TestStatusTable(t *testing.T) {
 			So(fetched, ShouldEqual, []*Alert{{
 				AlertKey:     "not-present",
 				Bug:          0,
+				CL:           0,
 				SilenceUntil: 0,
 				ModifyTime:   time.Time{},
 			}})
@@ -140,6 +151,7 @@ func NewAlertBuilder() *AlertBuilder {
 	return &AlertBuilder{alert: Alert{
 		AlertKey:     "test-alert",
 		Bug:          0,
+		CL:           0,
 		SilenceUntil: 0,
 		ModifyTime:   spanner.CommitTimestamp,
 	}}
@@ -152,6 +164,11 @@ func (b *AlertBuilder) WithAlertKey(alertKey string) *AlertBuilder {
 
 func (b *AlertBuilder) WithBug(bug int64) *AlertBuilder {
 	b.alert.Bug = bug
+	return b
+}
+
+func (b *AlertBuilder) WithCL(cl int64) *AlertBuilder {
+	b.alert.CL = cl
 	return b
 }
 
@@ -175,6 +192,7 @@ func (b *AlertBuilder) CreateInDB(ctx context.Context) *Alert {
 	row := map[string]any{
 		"AlertKey":     s.AlertKey,
 		"Bug":          s.Bug,
+		"CL":           s.CL,
 		"SilenceUntil": s.SilenceUntil,
 		"ModifyTime":   s.ModifyTime,
 	}
