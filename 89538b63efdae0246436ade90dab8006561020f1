@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f2104a_f24da006",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-11T10:21:35Z",
+      "side": 1,
+      "message": "\u003e ST1023: should omit type config.TreeCloserStatus from declaration; it will be inferred from the right-hand side\n\nPlease fix.",
+      "parentUuid": "0fb08716_e65f35c0",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "89538b63efdae0246436ade90dab8006561020f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e5bc130_69a4a97b",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-11T10:21:35Z",
+      "side": 1,
+      "message": "Do we need the host in this function?",
+      "range": {
+        "startLine": 102,
+        "startChar": 64,
+        "endLine": 102,
+        "endChar": 68
+      },
+      "revId": "89538b63efdae0246436ade90dab8006561020f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
