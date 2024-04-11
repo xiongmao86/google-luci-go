@@ -33,7 +33,7 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-const MaxSizeProperties = 4 * 1024
+const MaxSizeProperties = 16 * 1024
 
 const MaxInstructionsSize = 1024 * 1024 // 1 MB
 
