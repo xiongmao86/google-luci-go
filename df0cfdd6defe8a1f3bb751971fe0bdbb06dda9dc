@@ -117,6 +117,30 @@
       },
       "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd5aa23_a9f68bef",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-11T10:10:46Z",
+      "side": 1,
+      "message": "I think for step, it make sense to pass the invocation ID of the build, since we will look inside that invocation for the step instruction.\n\nBut I think for test result, we don\u0027t use the build as an invocation, but it only serves as a source of data for populating the template. So I think it would be more reasonable to pass as build ID. However, we can incorporate it in a struct \"TemplateDatasource\" or something, so down the road if we need to support Android, they can use the same RPC, but just replace the datasource with their own datasource.\n\nWDYT?",
+      "parentUuid": "09776011_b2edd35b",
+      "range": {
+        "startLine": 597,
+        "startChar": 6,
+        "endLine": 597,
+        "endChar": 44
+      },
+      "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
