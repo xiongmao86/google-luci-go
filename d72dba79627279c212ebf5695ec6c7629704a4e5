@@ -70,6 +70,30 @@
       },
       "revId": "d72dba79627279c212ebf5695ec6c7629704a4e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e73e35e_9aea549a",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-04-11T02:58:47Z",
+      "side": 1,
+      "message": "Though we separate the size limits, can we also double it to 8kb for the test level one?\n\nThe `testCaseInfo` section is stored in the test level properties. When I checked this sample (https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8751122272110683761/+/u/cros_test_runner/u/step/35/log/1), the size of the `testCaseInfo` section (~ 4.08 KB) almost hits the size limit.",
+      "parentUuid": "3913c486_7b62b589",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "d72dba79627279c212ebf5695ec6c7629704a4e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
