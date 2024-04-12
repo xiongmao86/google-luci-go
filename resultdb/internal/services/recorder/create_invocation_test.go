@@ -409,7 +409,7 @@ func TestCreateInvocation(t *testing.T) {
 					Realm: "testproject:testrealm",
 				},
 			})
-			So(err, ShouldHaveGRPCStatus, codes.InvalidArgument, `invocation_id: unspecified`)
+			So(err, ShouldBeRPCInvalidArgument, `invocation_id: unspecified`)
 		})
 
 		req := &pb.CreateInvocationRequest{
@@ -539,7 +539,8 @@ func TestCreateInvocation(t *testing.T) {
 					SourceSpec: &pb.SourceSpec{
 						Sources: testutil.TestSources(),
 					},
-					BaselineId: "testrealm:test-builder",
+					IsSourceSpecFinal: true,
+					BaselineId:        "testrealm:test-builder",
 					TestInstruction: &pb.Instruction{
 						TargetedInstructions: []*pb.TargetedInstruction{
 							{
