@@ -165,6 +165,30 @@
       },
       "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ea6eed_f30e39f2",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-12T00:09:36Z",
+      "side": 1,
+      "message": "\u003e not just the test result ID\n\nSorry, meant to say test result name (i.e. invocations/inv_id/tests/test_id/results/result_id )",
+      "parentUuid": "5a1eb9ae_5b2252dd",
+      "range": {
+        "startLine": 597,
+        "startChar": 6,
+        "endLine": 597,
+        "endChar": 44
+      },
+      "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
