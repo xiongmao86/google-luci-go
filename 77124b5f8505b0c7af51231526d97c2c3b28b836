@@ -16,6 +16,24 @@
       "message": "Did you check this function is only called once?",
       "revId": "77124b5f8505b0c7af51231526d97c2c3b28b836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4f22be_f073cb23",
+        "filename": "resultdb/internal/services/recorder/invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-12T04:59:42Z",
+      "side": 1,
+      "message": "This function is only called to create an invocation, so it is only called once in the lifecycle of an invocation.",
+      "parentUuid": "6c1418af_6a1bf822",
+      "revId": "77124b5f8505b0c7af51231526d97c2c3b28b836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
