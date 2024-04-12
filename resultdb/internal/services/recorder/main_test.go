@@ -18,6 +18,7 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/resultdb/internal/testutil"
+	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 const expectedResultExpiration = 60 * day
@@ -26,8 +27,18 @@ func TestMain(m *testing.M) {
 	testutil.SpannerTestMain(m)
 }
 
-func newTestRecorderServer() *recorderServer {
-	return &recorderServer{
-		Options: &Options{ExpectedResultsExpiration: expectedResultExpiration},
+type serverFakes struct {
+	casClient *fakeRBEClient
+	bqClient *fakeBQClient
+}
+
+func newTestRecorderServer() (*pb.DecoratedRecorder, serverFakes) {
+	opts := Options{ExpectedResultsExpiration: expectedResultExpiration}
+	casClient := &fakeRBEClient{}
+	bqClient := &fakeBQClient{}
+	srv := NewRecorderServer(opts, casClient, bqClient)
+	return srv, serverFakes{
+		casClient: casClient,
+		bqClient:  bqClient,
 	}
 }

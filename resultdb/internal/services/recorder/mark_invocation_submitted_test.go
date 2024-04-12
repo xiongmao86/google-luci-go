@@ -38,7 +38,7 @@ func TestMarkInvocationSubmitted(t *testing.T) {
 	Convey(`E2E`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
 		ctx, sched := tq.TestingContext(ctx, nil)
-		recorder := newTestRecorderServer()
+		recorder, _ := newTestRecorderServer()
 
 		Convey(`Empty Invocation`, func() {
 			_, err := recorder.MarkInvocationSubmitted(ctx, &pb.MarkInvocationSubmittedRequest{

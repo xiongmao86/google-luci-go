@@ -31,7 +31,6 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/prpctest"
-	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/span"
@@ -382,12 +381,8 @@ func TestCreateInvocation(t *testing.T) {
 
 		// Setup a full HTTP server in order to retrieve response headers.
 		server := &prpctest.Server{}
-		server.UnaryServerInterceptor = func(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
-			res, err := handler(ctx, req)
-			err = appstatus.GRPCifyAndLog(ctx, err)
-			return res, err
-		}
-		pb.RegisterRecorderServer(server, newTestRecorderServer())
+		srv, _ := newTestRecorderServer()
+		pb.RegisterRecorderServer(server, srv)
 		server.Start(ctx)
 		defer server.Close()
 		client, err := server.NewClient()
