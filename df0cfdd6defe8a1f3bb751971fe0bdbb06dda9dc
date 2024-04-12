@@ -141,6 +141,30 @@
       },
       "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1eb9ae_5b2252dd",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-12T00:08:16Z",
+      "side": 1,
+      "message": "Reviewing things again, have a few questions.\n\n1. I think we may have erred here:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/instruction.proto;l\u003d102\nI think should be an invocation name, not a build_id? (since ResultDB will have no dependency on buildbucket, and as far as ResultDB is concerned, it is just another invocation?)\n\n2. When querying instructions for a test result, why do we need the build ID (a context invocation ID), not just the test result ID? If the instruction for the test result depends on an instruction set on the root invocation, it will say so and we can chase that reference?\n\n3. How does the step name and step index help us find which instruction to show? (how does it link to the instruction ID?) https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/instruction.proto;l\u003d60\n\n4. Similarly, when I specify a test instruction with dependency in terms of a build_id, step_name and step_tag, how will that know which Instruction in the build_id\u0027s invocation to get? Since they are only stored by id.",
+      "parentUuid": "5fd5aa23_a9f68bef",
+      "range": {
+        "startLine": 597,
+        "startChar": 6,
+        "endLine": 597,
+        "endChar": 44
+      },
+      "revId": "df0cfdd6defe8a1f3bb751971fe0bdbb06dda9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
