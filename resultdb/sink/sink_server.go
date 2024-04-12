@@ -44,6 +44,11 @@ import (
 
 var zeroDuration = durationpb.New(0)
 
+var validUpdateInvocationFieldMaskPaths = stringset.NewFromSlice(
+	"extended_properties.exception_results",
+	"extended_properties.infra_metric_datapoints",
+)
+
 // sinkServer implements sinkpb.SinkServer.
 type sinkServer struct {
 	cfg           ServerConfig
@@ -245,4 +250,39 @@ func (s *sinkServer) ReportInvocationLevelArtifacts(ctx context.Context, in *sin
 	s.ac.schedule(uts...)
 
 	return &emptypb.Empty{}, nil
+}
+
+func updateArtifactContentType(a *sinkpb.Artifact) {
+	if a.GetFilePath() == "" || a.GetContentType() != "" {
+		return
+	}
+
+	switch path.Ext(a.GetFilePath()) {
+	case ".txt":
+		a.ContentType = "text/plain"
+	case ".html":
+		a.ContentType = "text/html"
+	case ".png":
+		a.ContentType = "image/png"
+	}
+}
+
+// UpdateInvocation implement sinkpb.SinkServer
+func (s *sinkServer) UpdateInvocation(ctx context.Context, in *sinkpb.UpdateInvocationRequest) (*sinkpb.UpdateInvocationResponse, error) {
+	invID := s.cfg.invocationID
+	// Call GetInvocation
+	inv, err = s.cfg.ResultDB.GetInvocation(ctx, &pb.GetInvocationRequest{Name: pbutil.InvocationName(invID)})
+	if err != nil {
+		return err
+	}
+	// Update given keys in the invocation instance
+	for _, maskPath := range in.UpdateMask.paths {
+		if !validUpdateInvocationFieldMaskPaths.Has(maskPath) {
+			return errors.Reason("%q is not a valid field mask path.", maskPath)
+		}
+	}
+	// TODO apply the update
+	// Save the updated invocation in db.
+	// TODO Enable writing back to spanner
+	//s.cfg.Recorder.UpdateInvocation(ctx, in)
 }

@@ -74,6 +74,8 @@ var ErrCloseBeforeStart error = errors.Reason("the server is not started yet").E
 type ServerConfig struct {
 	// Recorder is the gRPC client to the Recorder service exposed by ResultDB.
 	Recorder pb.RecorderClient
+	// ResultDB is the gRPC client to the ResultDB service
+	ResultDB pb.ResultDBClient
 	// ArtifactStreamClient is an HTTP client to be used for streaming artifacts larger than
 	// MaxBatchableArtifactSize.
 	ArtifactStreamClient *http.Client
@@ -164,6 +166,8 @@ func (c *ServerConfig) Validate() error {
 		return errors.Annotate(err, "Invocation").Err()
 	case c.Recorder == nil:
 		return errors.Reason("Recorder: unspecified").Err()
+	case c.ResultDB == nil:
+		return errors.Reason("ResultDB: unspecified").Err()
 	case c.UpdateToken == "":
 		return errors.Reason("UpdateToken: unspecified").Err()
 	case c.TestIDPrefix != "" && isErr(pbutil.ValidateTestID(c.TestIDPrefix)):

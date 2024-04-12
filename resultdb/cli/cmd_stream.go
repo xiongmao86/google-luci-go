@@ -457,6 +457,7 @@ func (r *streamRun) runTestCmd(ctx context.Context, args []string) error {
 		ArtifactStreamClient:       r.http,
 		ArtifactStreamHost:         r.host,
 		Recorder:                   r.recorder,
+		ResultDB:                   r.resultdb,
 		TestResultChannelMaxLeases: r.trChannelMaxLeases,
 
 		Invocation:  r.invocation.Name,
