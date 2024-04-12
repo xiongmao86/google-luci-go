@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e47828_878e9b01",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-12T23:24:36Z",
+      "side": 1,
+      "message": "missing a trailing dot.",
+      "range": {
+        "startLine": 211,
+        "startChar": 20,
+        "endLine": 211,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88d08396_0dd14cdd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/configs/prjcfg/store.go",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "\t// accounts in Gerrit.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8faf7b1204c49143985807ae96b8df5f1da4502e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6d5f5a_234eafaf",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-12T23:24:36Z",
+      "side": 1,
+      "message": "Are you going to enforce this in lucicfg validation? If you haven\u0027t started working on lucicfg yet, What do you think of defining this field in `Config{}` not in `ConfigGroup{}`?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/config.proto;l\u003d40",
+      "range": {
+        "startLine": 216,
+        "startChar": 55,
+        "endLine": 217,
+        "endChar": 74
+      },
+      "revId": "8faf7b1204c49143985807ae96b8df5f1da4502e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
