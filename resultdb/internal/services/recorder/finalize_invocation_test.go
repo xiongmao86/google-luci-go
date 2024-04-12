@@ -55,7 +55,7 @@ func TestFinalizeInvocation(t *testing.T) {
 	Convey(`TestFinalizeInvocation`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
 		ctx, sched := tq.TestingContext(ctx, nil)
-		recorder := newTestRecorderServer()
+		recorder, _ := newTestRecorderServer()
 
 		token, err := generateInvocationToken(ctx, "inv")
 		So(err, ShouldBeNil)
