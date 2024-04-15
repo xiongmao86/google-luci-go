@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3bbbbb_1fcd3738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-04-15T07:23:53Z",
+      "side": 1,
+      "message": "Demo: https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/\n\nNote that Auth Service v2\u0027s UI is in dry-run mode. So if you want to make a change and see if the cached AuthGroups is updated, the change will need to be in v1: go/cria-dev, then refresh v2\u0027s UI.",
+      "revId": "b2a10e38db64121e46ec5b271c23da711a5bd6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
