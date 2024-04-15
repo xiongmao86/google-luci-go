@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "lib": ["es2019", "dom", "dom.iterable", "webworker"],
+    "lib": ["es2022", "dom", "dom.iterable", "webworker"],
     "allowJs": true,
     "jsx": "react-jsx",
     "jsxImportSource": "@emotion/react",
