@@ -30,7 +30,7 @@ import (
 
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
-	"go.chromium.org/luci/resultdb/internal/services/artifactexporter"
+	"go.chromium.org/luci/resultdb/internal/artifactexporter"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
