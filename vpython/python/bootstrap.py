@@ -28,7 +28,9 @@ else:
 virtualenv = glob.glob(
     os.path.join(os.environ['virtualenv'], '*', 'virtualenv.py*'))[0]
 subprocess.check_call([
-    sys.executable, '-B', ISOLATION_FLAG, virtualenv,
+    sys.executable, '-B', ISOLATION_FLAG,
+    # Use realpath to mitigate https://github.com/pypa/virtualenv/issues/1949
+    os.path.realpath(virtualenv),
     '--no-download', '--always-copy', os.environ['out']
 ])
 
