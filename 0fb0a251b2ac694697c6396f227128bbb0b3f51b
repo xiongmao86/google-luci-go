@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb948bd_c416c43c",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-15T22:25:09Z",
+      "side": 1,
+      "message": "shouldn\u0027t this also consider the linked account?",
+      "range": {
+        "startLine": 252,
+        "startChar": 43,
+        "endLine": 252,
+        "endChar": 51
+      },
+      "revId": "0fb0a251b2ac694697c6396f227128bbb0b3f51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
