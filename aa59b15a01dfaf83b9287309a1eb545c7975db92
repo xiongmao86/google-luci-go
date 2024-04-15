@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf30e9e4_e675de70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-15T10:45:58Z",
+      "side": 1,
+      "message": "Found an one line mitigation to avoid fixing the actual issue :/\nIs there an existing bug for this issue?",
+      "revId": "aa59b15a01dfaf83b9287309a1eb545c7975db92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
