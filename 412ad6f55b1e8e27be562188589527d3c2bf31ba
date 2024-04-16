@@ -20,6 +20,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "934fd869_3850734d",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-16T07:11:18Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix resultdb/internal/services/artifactexporter` to fix this.\n\nPlease fix.",
+      "parentUuid": "ee151b88_d7ab0731",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07df62e5_6d6beddc",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-16T07:11:18Z",
+      "side": 1,
+      "message": "ExportArtifactsTask (add \u0027s\u0027)",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41e0849b_6b9182b8",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 1
