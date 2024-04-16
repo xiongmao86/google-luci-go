@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2d6977_4da93553",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/build_action_button/cancel_build_button/cancel_build_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T05:28:18Z",
+      "side": 1,
+      "message": "Actually, visually, it\u0027s a button. And the dialog is only there to support the function of the button. The parent really doesn\u0027t need to know what does the button do. The parent only need to place the component in a place proper for a button. So I\u0027d prefer keep the name \"Button\".",
+      "parentUuid": "a1730e23_82001dd1",
+      "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54906134_a68cec4d",
