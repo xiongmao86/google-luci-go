@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0402ee03_a91dd883",
+        "filename": "vpython/python/bootstrap.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115871
+      },
+      "writtenOn": "2024-04-16T16:14:00Z",
+      "side": 1,
+      "message": "Apparently the tests are making sure this works in python2? `TemporaryDirectory` was added in python3.2, and the tests exercising this do appear to pass when run with vpython3, but not when run with vpython. I\u0027m guessing that this means needing to use `mkstemp` and manually cleaning up?",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "988aaae74e27c6f8d191b31fcfa77340bfc64d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
