@@ -52,6 +52,24 @@
       "parentUuid": "a4a90c3d_534b0501",
       "revId": "ec40ad28d2235c6cb03c501b4ffe7dc2a69d08d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b706aca_24bc5b7c",
+        "filename": "milo/ui/.eslintrc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T04:43:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a4a90c3d_534b0501",
+      "revId": "ec40ad28d2235c6cb03c501b4ffe7dc2a69d08d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2388fbd_f1f3f409",
+        "filename": "milo/ui/src/build/legacy/build_page/context.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T04:43:05Z",
+      "side": 1,
+      "message": "you mean the pattern of null and undefined to denote different states? yeah perhaps we should migrate away from these as it is quite hard even for a seasoned developer to expect different meaning for these, a more declarative state would be better.",
+      "parentUuid": "38ec53c5_fb559adb",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acad98d2_71e4764d",
         "filename": "milo/ui/src/build/legacy/build_page/overview_tab/cancel_build_dialog/cancel_build_dialog.tsx",
         "patchSetId": 5
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "it\u0027s in the MUI labs though. We don\u0027t have that dependency.\nMaybe it\u0027s still better than creating our own components.\nWDYT?",
       "parentUuid": "454419b9_585bb485",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9040ec7c_85bf598e",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/cancel_build_dialog/cancel_build_dialog.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T04:43:05Z",
+      "side": 1,
+      "message": "I thought we had that dependency, we can add it, Luci analysis and testhaus already use it. It\u0027s not that risky. and it handles the states and CSS quite well.",
+      "parentUuid": "10dae6c8_63290bd9",
       "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
