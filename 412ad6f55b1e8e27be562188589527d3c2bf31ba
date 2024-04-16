@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbd863f_fcbd202c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-16T07:04:10Z",
+      "side": 1,
+      "message": "Seems ok, why did you decide on a new service instead of re-using the bqexporter service?",
+      "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
