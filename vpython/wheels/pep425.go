@@ -331,6 +331,8 @@ func PlatformForPEP425Tag(t *vpython.PEP425Tag) template.Platform {
 			return template.Platform{OS: "linux", Arch: "amd64"}
 		case "arm64", "aarch64":
 			return template.Platform{OS: "linux", Arch: "arm64"}
+		case "loongarch64":
+			return template.Platform{OS: "linux", Arch: "loong64"}
 		case "mipsel", "mips":
 			return template.Platform{OS: "linux", Arch: "mips32"}
 		case "mips64":
