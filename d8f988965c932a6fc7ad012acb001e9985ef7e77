@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a6f4fe_d52ed665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-16T15:50:01Z",
+      "side": 1,
+      "message": "np",
+      "parentUuid": "091d3e8c_7df9c253",
+      "revId": "d8f988965c932a6fc7ad012acb001e9985ef7e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd259ae6_82d2267a",
@@ -49,6 +67,30 @@
       "writtenOn": "2024-04-16T00:41:47Z",
       "side": 1,
       "message": "remove \u0027s\u0027 for consistency with L59\n\n```\nstatus_host: Optional. Decide\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 42,
+        "endLine": 66,
+        "endChar": 43
+      },
+      "revId": "d8f988965c932a6fc7ad012acb001e9985ef7e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04581ca8_fb0de6ca",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-16T15:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd259ae6_82d2267a",
       "range": {
         "startLine": 66,
         "startChar": 42,
