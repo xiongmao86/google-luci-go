@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b7c922_b6a6138b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-16T01:07:39Z",
+      "side": 1,
+      "message": "LGTM; thanks for the renaming!",
+      "revId": "8789c445322d7a06b89d409b19e291ea9069bed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3880b3aa_c2d03c3d",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-16T01:07:39Z",
+      "side": 1,
+      "message": "nit; I think this can go longer, like 10 mins.",
+      "range": {
+        "startLine": 127,
+        "startChar": 39,
+        "endLine": 127,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bdf19035_698a7ef5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn cg.HonorGerritLinkedAccounts, 10 * time.Minute, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8789c445322d7a06b89d409b19e291ea9069bed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5901919_02321d3c",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-16T01:07:39Z",
+      "side": 1,
+      "message": "a member",
+      "range": {
+        "startLine": 131,
+        "startChar": 49,
+        "endLine": 131,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3724c58d_11f2813a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "// IsMember checks whether the given identity is a member of any provided groups.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8789c445322d7a06b89d409b19e291ea9069bed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d67d32c_6ce1a19a",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-16T01:07:39Z",
+      "side": 1,
+      "message": "nit; LUCI project is configured to honor Gerrit ...",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa9e4dc5_81130e07",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "// If the LUCI project is configured to honor Gerrit linked accounts, this\n// function will returns if any of the linked accounts in the provided gerrit\n// host is a member of provided groups. Linked accounts could be one of the\n// following situations:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8789c445322d7a06b89d409b19e291ea9069bed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac2c5c4c_78168920",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-16T01:07:39Z",
+      "side": 1,
+      "message": "return  (or check)",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "38298dd9_df5c95b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "// will return if any of the linked accounts in the provided gerrit host is a\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8789c445322d7a06b89d409b19e291ea9069bed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46830099_5ca15899",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-16T01:07:39Z",
+      "side": 1,
+      "message": "With these sentences, readers may think that the primary account is not a linked account. If it\u0027s understood together with the following statement, readers may misunderstand that this function checks the linked accounts (secondary) only against the groups.\n\n\u003e will return if any of the linked accounts ... is a member of ...\n\n\nMaybe, the existing doc-string is clean enough? (also, a Gerrit account is tied into a host by its definition. Hence, I don\u0027t think it\u0027s necessary to state that \"the account in the host is a member of the CrIA groups)\n\n```\nIsMember returns whether the given Gerrit account or any of its linked accounts\nis a member in any of the given CrIA groups.\n```",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 26
+      },
+      "revId": "8789c445322d7a06b89d409b19e291ea9069bed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
