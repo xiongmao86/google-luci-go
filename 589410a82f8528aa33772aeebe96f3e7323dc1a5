@@ -87,6 +87,30 @@
       },
       "revId": "589410a82f8528aa33772aeebe96f3e7323dc1a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecad973_4c09e51f",
+        "filename": "gce/api/bigquery/v1/bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-16T16:17:57Z",
+      "side": 1,
+      "message": "resolving based on offline chat.\n\nthe reason to have a field is to match data we store in star files. no direct usage is planned at this point.",
+      "parentUuid": "d7fbf3b8_abddeb92",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 24
+      },
+      "revId": "589410a82f8528aa33772aeebe96f3e7323dc1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
