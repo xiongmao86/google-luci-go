@@ -22,6 +22,23 @@
       },
       "revId": "df22612d2f121c47a914c4ab864a4cd68c25cef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f45649_efd3f846",
+        "filename": "swarming/server/bbtaskbackend/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-16T21:45:34Z",
+      "side": 1,
+      "message": "It makes sense to me for checking if the caller is Buildbucket here. \n\nBut to make sure I didn\u0027t miss anything - this is a new check in go, and n python we only check if the caller is a luci project[1], right?\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/acl.py;l\u003d183",
+      "revId": "df22612d2f121c47a914c4ab864a4cd68c25cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
