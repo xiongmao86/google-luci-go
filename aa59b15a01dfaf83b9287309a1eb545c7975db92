@@ -16,6 +16,23 @@
       "message": "Found an one line mitigation to avoid fixing the actual issue :/\nIs there an existing bug for this issue?",
       "revId": "aa59b15a01dfaf83b9287309a1eb545c7975db92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1f3cc1_1c4ec981",
+        "filename": "vpython/python/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-16T00:34:59Z",
+      "side": 1,
+      "message": "Do we need to continue to use realpath when invoking python inside the virtualenv, or only for the initial creation?",
+      "revId": "aa59b15a01dfaf83b9287309a1eb545c7975db92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
