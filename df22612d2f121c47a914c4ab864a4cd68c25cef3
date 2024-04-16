@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a6e2ab_5fab491c",
+        "filename": "swarming/server/bbtaskbackend/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-04-16T00:38:47Z",
+      "side": 1,
+      "message": "Put the Taskbackend impl into a dedicated pkg for a better isolation purpose. I don\u0027t put it `swarming/server/rpcs` pkg, since that pkg is for hosting public RPCs while we consider Taskbackend RPCs are private for BB only, not for public users. Besides, `rpcs` pkgs are hosting gRPC services while Taskbackend is a pRPC server implementation. There is no reused code between them.",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "df22612d2f121c47a914c4ab864a4cd68c25cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
