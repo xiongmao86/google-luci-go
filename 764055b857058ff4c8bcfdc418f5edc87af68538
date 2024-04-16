@@ -34,6 +34,24 @@
       "parentUuid": "5f5fe2d7_d483c285",
       "revId": "764055b857058ff4c8bcfdc418f5edc87af68538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ecce15_ad18bc75",
+        "filename": "vpython/application/application.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-16T03:48:37Z",
+      "side": 1,
+      "message": "Oh, I see. This seems fine then.",
+      "parentUuid": "a0628951_8442b7a6",
+      "revId": "764055b857058ff4c8bcfdc418f5edc87af68538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
