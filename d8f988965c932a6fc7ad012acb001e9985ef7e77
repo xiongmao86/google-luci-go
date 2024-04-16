@@ -16,6 +16,47 @@
       "message": "friendly ping",
       "revId": "d8f988965c932a6fc7ad012acb001e9985ef7e77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "091d3e8c_7df9c253",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-16T00:41:47Z",
+      "side": 1,
+      "message": "sorry for delays!",
+      "parentUuid": "a6e19f76_25bd395a",
+      "revId": "d8f988965c932a6fc7ad012acb001e9985ef7e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd259ae6_82d2267a",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-16T00:41:47Z",
+      "side": 1,
+      "message": "remove \u0027s\u0027 for consistency with L59\n\n```\nstatus_host: Optional. Decide\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 42,
+        "endLine": 66,
+        "endChar": 43
+      },
+      "revId": "d8f988965c932a6fc7ad012acb001e9985ef7e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
