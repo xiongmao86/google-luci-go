@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1371e3e9_ddd11667",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T05:13:51Z",
+      "side": 1,
+      "message": "this is a nit for future CLs, but can we use luci-ui instead of ui to make it easy for me to identify which ui I am reviewing?",
+      "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7f5caf_f4836089",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/build_action_button/cancel_build_button/cancel_build_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T05:13:51Z",
+      "side": 1,
+      "message": "nit: since this is a button and a dialogue, perhaps it should be CancelBuildTrigger or CancelBuildAction, or even just CancelBuild?",
+      "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54906134_a68cec4d",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/build_action_button/retry_build_button/retry_build_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T05:13:51Z",
+      "side": 1,
+      "message": "Since the user will not be able to retry the build in these cases, we don\u0027t need the button and we can just put the tooltip text directly in-place of the button. That way they don\u0027t have to hover over the button to figure out why the build is not retriable.\nMoreover, if we decided to add more information or links as to why the build is not retriable in the future for more info, we won\u0027t have to do this in a tooltip and the information would be more direct.",
+      "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a1b24b_8e15719e",
+        "filename": "milo/ui/tsconfig.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T05:13:51Z",
+      "side": 1,
+      "message": "q: was there a significant difference?",
+      "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
