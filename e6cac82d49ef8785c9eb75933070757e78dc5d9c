@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc01d16_5bbf6d59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-04-16T19:27:41Z",
+      "side": 1,
+      "message": "Hi Chan, can you take a look at this CL first? It needs to merge first, before I can submit a child CL of crrev.com/c/5454049, as I need to call this shared function in that child CL.",
+      "revId": "e6cac82d49ef8785c9eb75933070757e78dc5d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
