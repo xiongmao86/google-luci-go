@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28044e39_098e1413",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T03:46:31Z",
+      "side": 1,
+      "message": "we don\u0027t need the project bucket and builder here?",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afdde685_72ca9e1a",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T03:46:31Z",
+      "side": 1,
+      "message": "nit: should this just be an if condition if the build is set?",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36bdeed8_9c4e78fc",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T03:46:31Z",
+      "side": 1,
+      "message": "should we just hide the progress bar when things are loaded?",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d819dd42_e9b78450",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page_short_link.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T03:46:31Z",
+      "side": 1,
+      "message": "can you track this with a bug and tag it here? `TODO:b/(bugid)`",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0461059e_a03e5d3c",
+        "filename": "milo/ui/src/build/legacy/build_page/context.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T03:46:31Z",
+      "side": 1,
+      "message": "having it like this seems a bit fragile, the distinction between undefined and null is very subtle in JS and requires a direct check, can we use something more obvious? perhaps a default value with everything empty instead of an undefined context?",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acad98d2_71e4764d",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/cancel_build_dialog/cancel_build_dialog.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T03:46:31Z",
+      "side": 1,
+      "message": "please mark those todo\u0027s with a bug.",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454419b9_585bb485",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/cancel_build_dialog/cancel_build_dialog.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T03:46:31Z",
+      "side": 1,
+      "message": "nit perhaps use a loading button? https://mui.com/material-ui/react-button/#loading-button",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801e34e1_3d35132c",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/retry_build_dialog.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T03:46:31Z",
+      "side": 1,
+      "message": "perhaps return an empty fragment to make sure the return type is consistent?",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

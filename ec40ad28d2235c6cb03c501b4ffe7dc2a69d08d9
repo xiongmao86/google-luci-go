@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc703e7_690ad579",
+        "filename": "milo/ui/.eslintrc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-16T03:46:31Z",
+      "side": 1,
+      "message": "q: can you explain this one?",
+      "revId": "ec40ad28d2235c6cb03c501b4ffe7dc2a69d08d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
