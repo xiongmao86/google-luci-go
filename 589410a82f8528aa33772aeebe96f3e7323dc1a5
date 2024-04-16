@@ -39,6 +39,30 @@
       },
       "revId": "589410a82f8528aa33772aeebe96f3e7323dc1a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae328c1_abfc3cdb",
+        "filename": "gce/api/bigquery/v1/bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-04-16T15:53:52Z",
+      "side": 1,
+      "message": "We have some special cases, like \u0027e2-small\u0027 which doesn\u0027t tell us the memory size from the name.",
+      "parentUuid": "e3427b65_539561e7",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 24
+      },
+      "revId": "589410a82f8528aa33772aeebe96f3e7323dc1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
