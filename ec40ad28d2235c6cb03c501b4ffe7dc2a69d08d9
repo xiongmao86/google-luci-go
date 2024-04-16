@@ -16,6 +16,24 @@
       "message": "q: can you explain this one?",
       "revId": "ec40ad28d2235c6cb03c501b4ffe7dc2a69d08d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a90c3d_534b0501",
+        "filename": "milo/ui/.eslintrc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T04:38:11Z",
+      "side": 1,
+      "message": "The code-generated pRPC bindings uses Pascal case.\nE.g. `BuildsClient.GetBuild`.\nThis lint rule prevents us from calling that function.",
+      "parentUuid": "ebc703e7_690ad579",
+      "revId": "ec40ad28d2235c6cb03c501b4ffe7dc2a69d08d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

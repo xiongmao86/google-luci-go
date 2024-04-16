@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b69ca9_ef7f3073",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T04:38:11Z",
+      "side": 1,
+      "message": "no. build Id uniquely identify a build in the buildbucket.\non the other hand, build number can only uniquely identify a build in a builder in buildbucket.",
+      "parentUuid": "28044e39_098e1413",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afdde685_72ca9e1a",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-16T03:46:31Z",
       "side": 1,
       "message": "nit: should this just be an if condition if the build is set?",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852a9b01_62665940",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T04:38:11Z",
+      "side": 1,
+      "message": "if the build become undefined somehow, e.g. a new build ID is provided, we want to set the build in the store back to null. So we don\u0027t display test results for the previous build.\nAdded a comment.",
+      "parentUuid": "afdde685_72ca9e1a",
       "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "579325fb_bb0d36f2",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T04:38:11Z",
+      "side": 1,
+      "message": "the progress bar is also used as a divider.\nWe will likely rework this design later this quarter.\nBut let\u0027s keep it as is for now.",
+      "parentUuid": "36bdeed8_9c4e78fc",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d819dd42_e9b78450",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-04-16T03:46:31Z",
       "side": 1,
       "message": "can you track this with a bug and tag it here? `TODO:b/(bugid)`",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04077c9_f0a5b2d3",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page_short_link.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T04:38:11Z",
+      "side": 1,
+      "message": "there\u0027s no tracking bug but this is resolved immediately in a follow up CL (already up for review).",
+      "parentUuid": "d819dd42_e9b78450",
       "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38ec53c5_fb559adb",
+        "filename": "milo/ui/src/build/legacy/build_page/context.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T04:38:11Z",
+      "side": 1,
+      "message": "I wish JS/TS had algebraic enums.\nEmpty build is not ideal because that will pollute our types so we will need to use type casting or optional chaining in a lot of places.\n\nWe can create a special symbol (e.g. `const MISSING_CONTEXT \u003d symbol(\u0027missing-context\u0027);`) to denote uninitialize context. And keep using `null` for \"no data\" WDYT?\n\nIf that sounds good to you, I can fix this in a follow up CL given that this pattern is used in multiple places already.",
+      "parentUuid": "0461059e_a03e5d3c",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acad98d2_71e4764d",
         "filename": "milo/ui/src/build/legacy/build_page/overview_tab/cancel_build_dialog/cancel_build_dialog.tsx",
         "patchSetId": 5
@@ -99,6 +189,24 @@
       "writtenOn": "2024-04-16T03:46:31Z",
       "side": 1,
       "message": "please mark those todo\u0027s with a bug.",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "240b5305_22905ca4",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/cancel_build_dialog/cancel_build_dialog.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T04:38:11Z",
+      "side": 1,
+      "message": "Done all except the ones that are immediately addressed in the follow up CLs.",
+      "parentUuid": "acad98d2_71e4764d",
       "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10dae6c8_63290bd9",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/cancel_build_dialog/cancel_build_dialog.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T04:38:11Z",
+      "side": 1,
+      "message": "it\u0027s in the MUI labs though. We don\u0027t have that dependency.\nMaybe it\u0027s still better than creating our own components.\nWDYT?",
+      "parentUuid": "454419b9_585bb485",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "801e34e1_3d35132c",
         "filename": "milo/ui/src/build/legacy/build_page/overview_tab/retry_build_dialog.tsx",
         "patchSetId": 5
@@ -133,6 +259,24 @@
       "writtenOn": "2024-04-16T03:46:31Z",
       "side": 1,
       "message": "perhaps return an empty fragment to make sure the return type is consistent?",
+      "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3993e93_3a4bdc07",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/retry_build_dialog.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T04:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801e34e1_3d35132c",
       "revId": "3e4650d32d221af613e73b0cc92be9dd1938e4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
