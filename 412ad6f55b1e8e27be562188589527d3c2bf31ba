@@ -16,6 +16,52 @@
       "message": "Seems ok, why did you decide on a new service instead of re-using the bqexporter service?",
       "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e0849b_6b9182b8",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-16T07:06:26Z",
+      "side": 1,
+      "message": "artifacts",
+      "range": {
+        "startLine": 31,
+        "startChar": 32,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5040c1ec_59f1407f",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-16T07:06:26Z",
+      "side": 1,
+      "message": "ExportArtifacts (add \u0027s\u0027)",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
