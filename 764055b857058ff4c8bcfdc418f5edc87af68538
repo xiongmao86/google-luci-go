@@ -16,6 +16,24 @@
       "message": "I wonder if a.VpythonRoot is already set, maybe we should not check VirtualEnvRootENV? So flip it around like:\n\n```\nif a.VpythonRoot \u003d\u003d \"\" {\n\tif v, ok :\u003d e.Lookup(VirtualEnvRootENV); ok {\n\t\ta.VpythonRoot \u003d v\n\t} else {\n\t    // use userCacheDir\n\t}\n}\n```",
       "revId": "764055b857058ff4c8bcfdc418f5edc87af68538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0628951_8442b7a6",
+        "filename": "vpython/application/application.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-16T03:45:36Z",
+      "side": 1,
+      "message": "The values in Application before ParseEnv \u0026 ParseArgs are treated as default values.\n\nI think as a user, I would expect setting `VPYTHON_VIRTUALENV_ROOT` is equivalent to `-vpython-root`. WDYT?",
+      "parentUuid": "5f5fe2d7_d483c285",
+      "revId": "764055b857058ff4c8bcfdc418f5edc87af68538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
