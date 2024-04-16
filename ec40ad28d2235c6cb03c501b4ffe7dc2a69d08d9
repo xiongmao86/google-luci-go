@@ -34,6 +34,24 @@
       "parentUuid": "ebc703e7_690ad579",
       "revId": "ec40ad28d2235c6cb03c501b4ffe7dc2a69d08d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995b5f65_4358c848",
+        "filename": "milo/ui/.eslintrc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T04:39:45Z",
+      "side": 1,
+      "message": "We can update the code generation to generate camel case methods.\nThe reason I kept it that way is because we might be able to use the function name strings to manually construct queries, which might be useful when prefetching resources.",
+      "parentUuid": "a4a90c3d_534b0501",
+      "revId": "ec40ad28d2235c6cb03c501b4ffe7dc2a69d08d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
