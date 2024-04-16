@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6373d4d9_4faf8057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-16T08:25:26Z",
+      "side": 1,
+      "message": "The reason why I created a new service was that the old one contains the legacy exporter code. Putting the new one together with the old one may cause naming conflicts/ confusion. The flags in the old service is not used in the new service as well.\n\nI think it\u0027s cleaner to make a new service.",
+      "parentUuid": "5fbd863f_fcbd202c",
+      "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "934fd869_3850734d",
@@ -32,6 +50,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix resultdb/internal/services/artifactexporter` to fix this.\n\nPlease fix.",
       "parentUuid": "ee151b88_d7ab0731",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51f1396_83ab3708",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-16T08:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934fd869_3850734d",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -65,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd39fce5_b9fb0b4a",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-16T08:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07df62e5_6d6beddc",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41e0849b_6b9182b8",
@@ -88,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "826fabf4_b8c9c20e",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-16T08:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e0849b_6b9182b8",
+      "range": {
+        "startLine": 31,
+        "startChar": 32,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5040c1ec_59f1407f",
@@ -101,6 +191,30 @@
       "writtenOn": "2024-04-16T07:06:26Z",
       "side": 1,
       "message": "ExportArtifacts (add \u0027s\u0027)",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "412ad6f55b1e8e27be562188589527d3c2bf31ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec97d66e_ba56ece8",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-16T08:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5040c1ec_59f1407f",
       "range": {
         "startLine": 51,
         "startChar": 8,
