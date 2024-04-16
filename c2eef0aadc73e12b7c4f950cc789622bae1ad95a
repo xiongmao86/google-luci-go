@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4605fb36_3ab87f86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T05:24:44Z",
+      "side": 1,
+      "message": "sure.",
+      "parentUuid": "1371e3e9_ddd11667",
+      "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe7f5caf_f4836089",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-16T05:13:51Z",
       "side": 1,
       "message": "nit: since this is a button and a dialogue, perhaps it should be CancelBuildTrigger or CancelBuildAction, or even just CancelBuild?",
+      "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1730e23_82001dd1",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/build_action_button/cancel_build_button/cancel_build_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T05:24:44Z",
+      "side": 1,
+      "message": "SG. The file is moved to another directory in a follow up CL. Let\u0027s rename it in a future CL so I don\u0027t need to address all the rebase conflicts.",
+      "parentUuid": "fe7f5caf_f4836089",
       "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78d3b37_ac32c471",
+        "filename": "milo/ui/src/build/legacy/build_page/overview_tab/build_action_button/retry_build_button/retry_build_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T05:24:44Z",
+      "side": 1,
+      "message": "This is the existing design. Let\u0027s keep it as is. We can revisit this later.\n\nI personally prefer a disabled button + tooltip. It\u0027s easier to spot when I\u0027m looking for an action that I want to perform.\nShowing a label makes it less distinguishable from the rest of the build properties. The reason the build cannot be retried only matters when users actually want to retry the build. So I think hiding it behind a tooltip isn\u0027t too bad.",
+      "parentUuid": "54906134_a68cec4d",
+      "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6a1b24b_8e15719e",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-04-16T05:13:51Z",
       "side": 1,
       "message": "q: was there a significant difference?",
+      "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2bca89c_c16294d4",
+        "filename": "milo/ui/tsconfig.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-16T05:24:44Z",
+      "side": 1,
+      "message": "hmm. I thought I reverted this change.\nIt was there to support `Error.cause`. but I didn\u0027t end up implementing it.\nWill revert the change.",
+      "parentUuid": "a6a1b24b_8e15719e",
       "revId": "c2eef0aadc73e12b7c4f950cc789622bae1ad95a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
