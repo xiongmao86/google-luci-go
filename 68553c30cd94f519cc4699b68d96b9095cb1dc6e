@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1a663e_93cfd898",
+        "filename": "logdog/dataflow/logstream/backfill_expire_at.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-17T06:02:55Z",
+      "side": 1,
+      "message": "nit: move Unlock up to here, in a defer. I.E. defer fn.mu.Unlock()\n\nThis guarantees the mutex will be unlocked even if a panic occurs while incrementing the counters.",
+      "revId": "68553c30cd94f519cc4699b68d96b9095cb1dc6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
