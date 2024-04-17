@@ -16,6 +16,24 @@
       "message": "It\u0027s ok to add this but unless we build wheels for loong64 it won\u0027t be useful. Any example for how could this help your use case?",
       "revId": "c99e984a530594132f85b2a3c3bdca6d657d7bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33abdb50_06c39d5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-17T03:56:58Z",
+      "side": 1,
+      "message": "Oops, accidentally mark the comment as resolved.",
+      "parentUuid": "4af55af4_3f0bd39d",
+      "revId": "c99e984a530594132f85b2a3c3bdca6d657d7bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
