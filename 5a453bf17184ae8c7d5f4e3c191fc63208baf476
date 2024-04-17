@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d805fc6d_08f11cf8",
+        "filename": "resultdb/internal/exportroots/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-17T07:40:22Z",
+      "side": 1,
+      "message": "Yes. I will update the method comment though as I think it should be clearer.",
+      "parentUuid": "442184ad_8ecabcf8",
+      "range": {
+        "startLine": 90,
+        "startChar": 45,
+        "endLine": 90,
+        "endChar": 113
+      },
+      "revId": "5a453bf17184ae8c7d5f4e3c191fc63208baf476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea1c15f7_40346273",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e055635_e0d94f4c",
+        "filename": "resultdb/internal/exportroots/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-17T07:40:22Z",
+      "side": 1,
+      "message": "No idea, but given the method name I think it should be pretty clear it is a testing method only.",
+      "parentUuid": "ea1c15f7_40346273",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 44
+      },
+      "revId": "5a453bf17184ae8c7d5f4e3c191fc63208baf476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7892d1ef_7dfeb3cf",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-04-17T04:39:39Z",
       "side": 1,
       "message": "Should we check if IsNotified is true?",
+      "range": {
+        "startLine": 206,
+        "startChar": 5,
+        "endLine": 206,
+        "endChar": 16
+      },
+      "revId": "5a453bf17184ae8c7d5f4e3c191fc63208baf476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f94d99_8ff7d49c",
+        "filename": "resultdb/internal/exportroots/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-17T07:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7892d1ef_7dfeb3cf",
       "range": {
         "startLine": 206,
         "startChar": 5,
