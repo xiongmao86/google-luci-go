@@ -16,6 +16,40 @@
       "message": "Screenshot: https://screenshot.googleplex.com/C7zUS67yg2kpa44\n\nDemo: https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/lookup",
       "revId": "19491f95ae09a7cf9f1b2aba295a7192ffb5f1c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d115e21f_6ba2ea21",
+        "filename": "auth_service/services/frontend/static/js/lookup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-04-17T05:48:38Z",
+      "side": 1,
+      "message": "nit:\n\n```suggestion\n    // Dispose of popovers that were for previous results, so there aren\u0027t\n```",
+      "revId": "19491f95ae09a7cf9f1b2aba295a7192ffb5f1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e30fab8_20a093cf",
+        "filename": "auth_service/services/frontend/static/js/lookup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-04-17T05:48:38Z",
+      "side": 1,
+      "message": "nit:\n\n```suggestion\n        // Keep track of the popover so it can be disposed of later.\n```",
+      "revId": "19491f95ae09a7cf9f1b2aba295a7192ffb5f1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
