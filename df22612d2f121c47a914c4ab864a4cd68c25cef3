@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ea3f6ddb_75fb5df4",
+        "filename": "swarming/server/bbtaskbackend/fetch_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-17T00:42:11Z",
+      "side": 1,
+      "message": "NVM, it should be fine",
+      "parentUuid": "e5accd7e_ae2bda47",
+      "revId": "df22612d2f121c47a914c4ab864a4cd68c25cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "53a6e2ab_5fab491c",
         "filename": "swarming/server/bbtaskbackend/server.go",
         "patchSetId": 1
