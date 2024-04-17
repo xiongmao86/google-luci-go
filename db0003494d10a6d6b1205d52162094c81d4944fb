@@ -16,6 +16,24 @@
       "message": "nit: add a message for debug?\n```suggestion\n        throw new Error(\u0027Abort the fetch to prevent the response from being consumed.\u0027);\n```",
       "revId": "db0003494d10a6d6b1205d52162094c81d4944fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76490f9_8ee2482b",
+        "filename": "milo/ui/src/common/service_workers/prefetch/prefetch.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-17T06:35:17Z",
+      "side": 1,
+      "message": "let me address this in a followup CL.",
+      "parentUuid": "437512aa_87a7ec6e",
+      "revId": "db0003494d10a6d6b1205d52162094c81d4944fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
