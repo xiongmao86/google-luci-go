@@ -16,6 +16,75 @@
       "message": "Either Tuan or Matthew can review",
       "revId": "5a453bf17184ae8c7d5f4e3c191fc63208baf476",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442184ad_8ecabcf8",
+        "filename": "resultdb/internal/exportroots/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-17T04:39:39Z",
+      "side": 1,
+      "message": "If we have\n\ninvocationIDs \u003d [\u0027inv-1\u0027, \u0027inv-2\u0027]\nrootInvocationIDs \u003d [\u0027root-1\u0027, \u0027root-2\u0027]\n\nThen this function may return all 4 combinations. Is it intended behavior?",
+      "range": {
+        "startLine": 90,
+        "startChar": 45,
+        "endLine": 90,
+        "endChar": 113
+      },
+      "revId": "5a453bf17184ae8c7d5f4e3c191fc63208baf476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea1c15f7_40346273",
+        "filename": "resultdb/internal/exportroots/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-17T04:39:39Z",
+      "side": 1,
+      "message": "Can we test for spanner testing context?",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 44
+      },
+      "revId": "5a453bf17184ae8c7d5f4e3c191fc63208baf476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7892d1ef_7dfeb3cf",
+        "filename": "resultdb/internal/exportroots/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-17T04:39:39Z",
+      "side": 1,
+      "message": "Should we check if IsNotified is true?",
+      "range": {
+        "startLine": 206,
+        "startChar": 5,
+        "endLine": 206,
+        "endChar": 16
+      },
+      "revId": "5a453bf17184ae8c7d5f4e3c191fc63208baf476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
