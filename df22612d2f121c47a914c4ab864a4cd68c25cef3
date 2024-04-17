@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "31a1d447_ade55c56",
+        "filename": "swarming/server/bbtaskbackend/fetch_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-04-17T19:07:13Z",
+      "side": 1,
+      "message": "yeah, `bbpb.UnimplementedTaskBackendServer` already handled this.",
+      "parentUuid": "ea3f6ddb_75fb5df4",
+      "revId": "df22612d2f121c47a914c4ab864a4cd68c25cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "53a6e2ab_5fab491c",
         "filename": "swarming/server/bbtaskbackend/server.go",
         "patchSetId": 1
@@ -72,6 +90,24 @@
       "writtenOn": "2024-04-16T21:45:34Z",
       "side": 1,
       "message": "It makes sense to me for checking if the caller is Buildbucket here. \n\nBut to make sure I didn\u0027t miss anything - this is a new check in go, and n python we only check if the caller is a luci project[1], right?\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/swarming/server/acl.py;l\u003d183",
+      "revId": "df22612d2f121c47a914c4ab864a4cd68c25cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db68142_6970f575",
+        "filename": "swarming/server/bbtaskbackend/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-04-17T19:07:13Z",
+      "side": 1,
+      "message": "Yeah, Py service only check if it uses project identity for all Taskbackend APIs. I add the extra check to make sure it\u0027s not exposed to others. If we find it\u0027s too strict, we can remove it later.",
+      "parentUuid": "b9f45649_efd3f846",
       "revId": "df22612d2f121c47a914c4ab864a4cd68c25cef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
