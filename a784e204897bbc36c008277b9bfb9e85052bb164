@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af540912_cb1a5088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-18T11:41:52Z",
+      "side": 1,
+      "message": "fwiw, I think the old code wasn\u0027t susceptible to this bug, it looks like this line deals with this specific case: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/vpython/legacy/vpython2.7/luci/venv/venv.go;l\u003d297;drc\u003d00732d6288d0ce26f664c062f78d4f13dd6098c5",
+      "revId": "a784e204897bbc36c008277b9bfb9e85052bb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30fe3b8f_fce9a919",
         "filename": "cipkg/base/workflow/packages.go",
         "patchSetId": 8
