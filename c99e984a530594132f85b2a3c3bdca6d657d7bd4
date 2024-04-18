@@ -52,6 +52,24 @@
       "parentUuid": "33abdb50_06c39d5c",
       "revId": "c99e984a530594132f85b2a3c3bdca6d657d7bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0087bfa3_0d582919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-18T02:09:10Z",
+      "side": 1,
+      "message": "This change won\u0027t help with that goal. This is mapping from host platform to cipd platform in https://chrome-infra-packages.appspot.com/p/infra/python/wheels. You can see we don\u0027t have compiled wheels for loong64 anyway.\n\nYou can bypass vpython entirely for platforms we don\u0027t have resource to support by setting env \"VPYTHON_BYPASS\u003dmanually managed python not supported by chrome operations\" (see: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/vpython/application/application.go;l\u003d194) and supply required wheels from your host python.",
+      "parentUuid": "54e276dc_f82d8c63",
+      "revId": "c99e984a530594132f85b2a3c3bdca6d657d7bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
