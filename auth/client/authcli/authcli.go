@@ -720,6 +720,54 @@ func (c *contextRun) Run(a subcommands.Application, args []string, env subcomman
 
 ////////////////////////////////////////////////////////////////////////////////
 
+// SubcommandGitCredentialGet returns subcommands.Command that
+// implements the `get` command for the Git credential helper API.
+//
+// This is an advanced command and shouldn't be embedded into binaries.
+// It is used solely by 'git-credential-luci-auth' program.
+func SubcommandGitCredentialGet(opts auth.Options) *subcommands.Command {
+	return SubcommandLoginWithParams(CommandParams{
+		Name:        "get",
+		AuthOptions: opts,
+	})
+}
+
+// SubcommandGitCredentialGetWithParams returns subcommands.Command
+// that can be used as a Git credential helper.
+func SubcommandGitCredentialGetWithParams(params CommandParams) *subcommands.Command {
+	return &subcommands.Command{
+		UsageLine: params.Name,
+		ShortDesc: "generate credential (called by Git)",
+		LongDesc:  "Generate credential for Git credential helper API",
+		CommandRun: func() subcommands.CommandRun {
+			c := &loginRun{}
+			c.registerBaseFlags(params)
+			return c
+		},
+	}
+}
+
+type gitCredentialGetRun struct {
+	commandRunBase
+}
+
+func (c *gitCredentialGetRun) Run(a subcommands.Application, _ []string, env subcommands.Env) int {
+	opts, err := c.flags.Options()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		return ExitCodeInvalidInput
+	}
+	ctx := cli.GetContext(a, c, env)
+	authenticator := auth.NewAuthenticator(ctx, auth.InteractiveLogin, opts)
+	if err := authenticator.Login(); err != nil {
+		fmt.Fprintf(os.Stderr, "Login failed: %s\n", err)
+		return ExitCodeBadLogin
+	}
+	return checkToken(ctx, &opts, authenticator)
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
 // checkToken prints information about the token carried by the authenticator.
 //
 // Prints errors to stderr and returns corresponding process exit code.
