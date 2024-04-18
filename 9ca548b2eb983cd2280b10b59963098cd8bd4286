@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fbb397_6aade949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-18T04:19:21Z",
+      "side": 1,
+      "message": "Cassie, I think this will impact Chrome Generic Flakiness dashboard.\n\nIn your update job SQL where you have:\n (\n              SELECT * FROM `luci-analysis.chromium.test_verdicts`\n              UNION ALL\n              SELECT * FROM `luci-analysis.chrome.test_verdicts`\n )\n\nI believe you want to change this to\n (\n              SELECT * FROM `luci-analysis.chromium.test_verdicts`\n              WHERE project \u003d \u0027chromium\u0027\n              UNION ALL\n              SELECT * FROM `luci-analysis.chrome.test_verdicts`\n              WHERE project \u003d \u0027chrome\u0027\n )\n\nto avoid impact from this rollout.\n\nCan you check if you have any other usages that might be impacted?",
+      "revId": "9ca548b2eb983cd2280b10b59963098cd8bd4286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
