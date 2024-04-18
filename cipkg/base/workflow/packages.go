@@ -113,32 +113,94 @@ func (h *localPackageHandler) Build(builder func() error) error {
 		return fmt.Errorf("can't build package when read lock is held")
 	}
 
-	return fslock.WithBlocking(h.lockFile, blocker, func() error {
+	var errPossibleRaceCondition = errors.New("possible race condition; retry with shared lock")
+
+	blocker := func() error {
+		// Avoid a race case:
+		// +-----------+             +-------+                +-----------+
+		// | vpython1  |             | lock  |                | vpython2  |
+		// +-----------+             +-------+                +-----------+
+		//       |                       |                          |
+		//       | Wait Exclusive        |           Wait Exclusive |
+		//       |---------------------->|<-------------------------|
+		//       |                       |                          |
+		//       |     Acquire Exclusive | -------------------\     |
+		//       |<----------------------|-| Lock unavailable |     |
+		//       |                       | |------------------|     |
+		//       | Build Package         |                          |
+		//       |--------------         |                          |
+		//       |             |         |                          |
+		//       |<-------------         |                          |
+		//       |                       |                          |
+		//       | Release Exclusive     | -----------------\       |
+		//       |---------------------->|-| Lock available |       |
+		//       |                       | |----------------|       |
+		//       | Wait Shared           |                          |
+		//       |---------------------->|                          |
+		//       |                       |                          |
+		//       |        Acquire Shared | -------------------\     |
+		//       |<----------------------|-| Lock unavailable |     |
+		//       |                       | |------------------|     |
+		//       | Executing Python      |                          |
+		//       |-----------------      |                          |
+		//       |                |      |                          |
+		//       |<----------------      |                          |
+		//       |                       |                          |
+		//       | Release Shared        | -----------------\       |
+		//       |---------------------->|-| Lock available |       |
+		//       |                       | |----------------|       |
+		//       |                       |                          |
+		//       |                       | Acquire Exclusive        |
+		//       |                       |------------------------->|
+		//       |                       |                          |
+		// If vpython2 miss the time windows for acquiring exclusive lock, it will
+		// wait the lock forever until vpython1 exit.
+		//
+		// In this case, we can check stamp and if its available, try shared lock
+		// instead.
 		if t := h.lastUsed(); !t.IsZero() {
-			return nil
+			return errPossibleRaceCondition
 		}
 
-		if err := filesystem.RemoveAll(h.baseDirectory); err != nil {
-			return fmt.Errorf("failed to remove package dir: %s: %w", h.baseDirectory, err)
-		}
-		if err := os.MkdirAll(h.OutputDirectory(), fs.ModePerm); err != nil {
-			return fmt.Errorf("failed to create package dir: %s: %w", h.OutputDirectory(), err)
-		}
-
-		if err := builder(); err != nil {
-			return fmt.Errorf("failed to execute builder: %w", err)
-		}
-
-		f, err := os.Create(h.stampPath())
-		if err != nil {
-			return fmt.Errorf("failed to create stamp file: %s: %w", h.stampPath(), err)
-		}
-		defer f.Close()
-		if err := h.touch(); err != nil {
-			return fmt.Errorf("failed to touch stamp file: %s: %w", h.stampPath(), err)
-		}
+		time.Sleep(time.Millisecond * 10)
 		return nil
-	})
+	}
+
+	for {
+		if err := fslock.WithBlocking(h.lockFile, blocker, func() error {
+			if t := h.lastUsed(); !t.IsZero() {
+				return nil
+			}
+
+			if err := filesystem.RemoveAll(h.baseDirectory); err != nil {
+				return fmt.Errorf("failed to remove package dir: %s: %w", h.baseDirectory, err)
+			}
+			if err := os.MkdirAll(h.OutputDirectory(), fs.ModePerm); err != nil {
+				return fmt.Errorf("failed to create package dir: %s: %w", h.OutputDirectory(), err)
+			}
+
+			if err := builder(); err != nil {
+				return fmt.Errorf("failed to execute builder: %w", err)
+			}
+
+			f, err := os.Create(h.stampPath())
+			if err != nil {
+				return fmt.Errorf("failed to create stamp file: %s: %w", h.stampPath(), err)
+			}
+			defer f.Close()
+			if err := h.touch(); err != nil {
+				return fmt.Errorf("failed to touch stamp file: %s: %w", h.stampPath(), err)
+			}
+			return nil
+		}); !errors.Is(errPossibleRaceCondition, err) {
+			return err
+		}
+
+		if err := h.IncRef(); err == nil {
+			return h.DecRef()
+		}
+
+	}
 }
 
 func (h *localPackageHandler) TryRemove() (ok bool, err error) {
@@ -193,6 +255,7 @@ func (h *localPackageHandler) IncRef() error {
 		}
 		return nil
 	}(); err != nil {
+		// Release the shared lock if any error happens.
 		return errors.Join(err, rl.Unlock())
 	}
 	h.rlockHandle = rl
