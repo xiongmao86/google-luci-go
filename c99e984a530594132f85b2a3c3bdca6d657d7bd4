@@ -70,6 +70,24 @@
       "parentUuid": "54e276dc_f82d8c63",
       "revId": "c99e984a530594132f85b2a3c3bdca6d657d7bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a839815e_425ccc11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1585327
+      },
+      "writtenOn": "2024-04-18T12:38:46Z",
+      "side": 1,
+      "message": "In addition, Golang\u0027s builder access method is currently switched to LUCI, so luci-go needs to run correctly on loong64.\nRelated issues:\n1) https://github.com/golang/go/issues/66759\n2) https://github.com/golang/go/issues/65398\n\nThanks.",
+      "parentUuid": "0087bfa3_0d582919",
+      "revId": "c99e984a530594132f85b2a3c3bdca6d657d7bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
