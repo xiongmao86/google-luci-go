@@ -20,10 +20,8 @@ import tempfile
 
 if sys.version_info[0] > 2:
   ISOLATION_FLAG = '-I'
-  COMPILE_WORKERS = os.cpu_count() or 1
 else:
   ISOLATION_FLAG = '-sSE'
-  COMPILE_WORKERS = 1
 
 # Create virtual environment in ${out} directory
 virtualenv = glob.glob(
@@ -33,7 +31,7 @@ args = [
     sys.executable, '-B', ISOLATION_FLAG,
     # Use realpath to mitigate https://github.com/pypa/virtualenv/issues/1949
     os.path.realpath(virtualenv),
-    '--no-download', '--always-copy', os.environ['out'],
+    '--no-download', os.environ['out'],
 ]
 if virtualenv.endswith('.pyz'):
   # .pyz ensures Python3 so we can use TemporaryDirectory.
@@ -56,15 +54,3 @@ if 'wheels' in os.environ:
       '--requirement',
       os.path.join(os.environ['wheels'], 'requirements.txt'),
   ])
-
-# Generate all .pyc in the output directory. This prevent generating .pyc on the
-# fly, which modifies derivation output after the build.
-# It may fail because lack of permission. Ignore the error since it won't affect
-# correctness if .pyc can't be written to the directory anyway.
-try:
-  subprocess.check_call([
-      sys.executable, ISOLATION_FLAG, '-m', 'compileall', '-j',
-      str(COMPILE_WORKERS), os.environ['out']
-  ])
-except subprocess.CalledProcessError as e:
-  print('complieall failed and ignored: {}'.format(e.returncode))
