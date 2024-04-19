@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4fb0de7_f8a5b2a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-19T00:01:59Z",
+      "side": 1,
+      "message": "LGTM. \n\nAlso +Vadim in case you want to take a look",
+      "revId": "e099a1b80c1e6b2a4f93e2a12b94047301e269f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a886ed87_5190c45c",
+        "filename": "swarming/server/bbtaskbackend/fetch_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-19T00:01:59Z",
+      "side": 1,
+      "message": "So if encounter errors for both BuildTask and TaskResultSummary, the former will mask the latter, right?",
+      "revId": "e099a1b80c1e6b2a4f93e2a12b94047301e269f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
