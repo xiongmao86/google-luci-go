@@ -16,6 +16,24 @@
       "message": "Need also pass command line flags that specify which installation of Gerrit to trust, see e.g. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/appengine/app.yaml;l\u003d57 (they are the same for all of GoB, so just copy paste these).",
       "revId": "c71daf6eddd40411f26240e400df4d70a696571b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa602d4_e969f4ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-19T05:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129702fd_e2bc7f49",
+      "revId": "c71daf6eddd40411f26240e400df4d70a696571b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
