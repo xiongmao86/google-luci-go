@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfc52ba_9b828023",
+        "filename": "resultdb/internal/invocations/id.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-19T05:12:32Z",
+      "side": 1,
+      "message": "nit: micro-optiomization - you should check which set is smaller and iterate through that\n\n```suggestion\n\tif len(s) \u003c len(other) {\n\t\tfor id :\u003d range s {\n\t\t\tif other.Has(id) {\n\t\t\t\tret.Add(id)\n\t\t\t}\n\t\t}\n\t} else {\n\t\tfor id :\u003d range other {\n\t\t\tif s.Has(id) {\n\t\t\t\tret.Add(id)\n\t\t\t}\n```",
+      "revId": "1141b3d3c6b202dafc09b9bfa24e3bb144125edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aaa24b9_fbb8c0a8",
+        "filename": "resultdb/internal/invocations/id.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-19T05:12:32Z",
+      "side": 1,
+      "message": "start rather than i?",
+      "range": {
+        "startLine": 246,
+        "startChar": 5,
+        "endLine": 246,
+        "endChar": 6
+      },
+      "revId": "1141b3d3c6b202dafc09b9bfa24e3bb144125edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e073b43_b6f80fbb",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-19T05:12:32Z",
+      "side": 1,
+      "message": "I get that this is different to the IsSourcesSpecFinal field, but this is a very confusing name.",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 31
+      },
+      "revId": "1141b3d3c6b202dafc09b9bfa24e3bb144125edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
