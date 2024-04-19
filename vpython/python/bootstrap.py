@@ -33,7 +33,7 @@ args = [
     sys.executable, '-B', ISOLATION_FLAG,
     # Use realpath to mitigate https://github.com/pypa/virtualenv/issues/1949
     os.path.realpath(virtualenv),
-    '--no-download', '--always-copy', os.environ['out'],
+    '--no-download', '--no-periodic-update', '--always-copy', os.environ['out'],
 ]
 if virtualenv.endswith('.pyz'):
   # .pyz ensures Python3 so we can use TemporaryDirectory.
