@@ -33,6 +33,24 @@
       "message": "So if encounter errors for both BuildTask and TaskResultSummary, the former will mask the latter, right?",
       "revId": "e099a1b80c1e6b2a4f93e2a12b94047301e269f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a40158d2_7b429e85",
+        "filename": "swarming/server/bbtaskbackend/fetch_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2024-04-19T00:29:51Z",
+      "side": 1,
+      "message": "Yeah, should be fine to only show either of the errors as long as it sets the corresponding error response.",
+      "parentUuid": "a886ed87_5190c45c",
+      "revId": "e099a1b80c1e6b2a4f93e2a12b94047301e269f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
