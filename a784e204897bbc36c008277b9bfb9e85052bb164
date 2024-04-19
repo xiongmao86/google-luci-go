@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6ac1d7_42c9e86e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-19T04:41:15Z",
+      "side": 1,
+      "message": "Ahh, thanks! That\u0027s seems to be the exact same situation.",
+      "parentUuid": "af540912_cb1a5088",
+      "revId": "a784e204897bbc36c008277b9bfb9e85052bb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30fe3b8f_fce9a919",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-04-18T09:33:14Z",
       "side": 1,
       "message": "It seems potentially confusing that this shadows the file-level \"blocker\" function. Maybe give it a different name? exclusiveLockBlocker?",
+      "revId": "a784e204897bbc36c008277b9bfb9e85052bb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3fca05_5bb62c7d",
+        "filename": "cipkg/base/workflow/packages.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-19T04:41:15Z",
+      "side": 1,
+      "message": "Removed top level blocker and moved it into IncRef",
+      "parentUuid": "30fe3b8f_fce9a919",
       "revId": "a784e204897bbc36c008277b9bfb9e85052bb164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3881cc07_e0c01bcd",
+        "filename": "cipkg/base/workflow/packages.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-19T04:41:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb3b35c_43639c88",
+      "revId": "a784e204897bbc36c008277b9bfb9e85052bb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce90814e_ae8eaffa",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecfa822_44683624",
+        "filename": "cipkg/base/workflow/packages.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-19T04:41:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce90814e_ae8eaffa",
+      "revId": "a784e204897bbc36c008277b9bfb9e85052bb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3d05497_be33e86a",
@@ -99,6 +171,24 @@
       "writtenOn": "2024-04-18T09:33:14Z",
       "side": 1,
       "message": "Just so I\u0027m clear -- if we reach this line, `err` (set above) must be `errPotentialRaceCondition`, right? That is, if the exclusive lock acquisition was successful, we already returned at line 195?",
+      "revId": "a784e204897bbc36c008277b9bfb9e85052bb164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc63b249_a967da86",
+        "filename": "cipkg/base/workflow/packages.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-19T04:41:15Z",
+      "side": 1,
+      "message": "Yes. Updated the code to make it more obvious.",
+      "parentUuid": "f3d05497_be33e86a",
       "revId": "a784e204897bbc36c008277b9bfb9e85052bb164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
