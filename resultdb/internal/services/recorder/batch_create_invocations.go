@@ -27,10 +27,13 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/span"
 
+	"go.chromium.org/luci/resultdb/internal/exportroots"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/permissions"
+	"go.chromium.org/luci/resultdb/internal/services/exportnotifier"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/tasks"
+	"go.chromium.org/luci/resultdb/internal/tasks/taskspb"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
@@ -179,6 +182,27 @@ func (s *recorderServer) createInvocationsRequestsToMutations(ctx context.Contex
 		pbutil.NormalizeInvocation(inv)
 		// Create a mutation to create the invocation.
 		ms = append(ms, spanutil.InsertMap("Invocations", s.rowOfInvocation(ctx, inv, requestID)))
+
+		if req.Invocation.GetIsExportRoot() {
+			// An export root has itself as an export root. Exportnotifier service
+			// will propagate the export root to included invocations in a separate
+			// task.
+			root := exportroots.ExportRoot{
+				Invocation:            invocations.ID(req.InvocationId),
+				RootInvocation:        invocations.ID(req.InvocationId),
+				IsInheritedSourcesSet: true, // Roots inherit nil sources.
+				InheritedSources:      nil,
+				IsNotified:            false,
+			}
+			ms = append(ms, exportroots.Create(root))
+
+			// Enqueue task to propagate export root to any included invocations
+			// and send any notifications.
+			exportnotifier.EnqueueTask(ctx, &taskspb.RunExportNotifications{
+				InvocationId:      req.InvocationId,
+				RootInvocationIds: []string{req.InvocationId},
+			})
+		}
 
 		// Add any inclusions.
 		for _, incName := range req.Invocation.IncludedInvocations {
