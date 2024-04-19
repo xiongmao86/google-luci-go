@@ -15,15 +15,20 @@
 package main
 
 import (
+	"flag"
+
 	"go.chromium.org/luci/server"
 
 	"go.chromium.org/luci/resultdb/internal"
+	"go.chromium.org/luci/resultdb/internal/artifactcontent"
 	"go.chromium.org/luci/resultdb/internal/services/artifactexporter"
 )
 
 func main() {
+	opts := artifactexporter.Options{}
+	artifactcontent.RegisterRBEInstanceFlag(flag.CommandLine, &opts.ArtifactRBEInstance)
 	internal.Main(func(srv *server.Server) error {
-		artifactexporter.InitServer(srv)
+		artifactexporter.InitServer(srv, opts)
 		return nil
 	})
 }
