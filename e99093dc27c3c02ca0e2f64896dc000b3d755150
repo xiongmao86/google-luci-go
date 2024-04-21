@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625fb33d_368aaccf",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-21T23:50:52Z",
+      "side": 1,
+      "message": "we don\u0027t need this anymore?",
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd1d043_1b4420aa",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-21T23:50:52Z",
+      "side": 1,
+      "message": "a small amount of dupliacted rows seems tolerable to me.  If it is a significant concern we can also schedule a job to delete the duplicates periodically.",
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d21dc9a_c95935f4",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-21T23:50:52Z",
+      "side": 1,
+      "message": "If we are going to run comparative analysis from the BigQuery (not sure we are going to do this long term) we also need the variant hash.",
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
