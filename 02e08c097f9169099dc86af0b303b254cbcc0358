@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93be1728_80efc054",
+        "filename": "resultdb/internal/services/recorder/batch_create_invocations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-21T23:00:13Z",
+      "side": 1,
+      "message": "Can there be any included invocations when the invocation is created?\n\nIf this is true and this code is defensive, then maybe at least note it in the comment.",
+      "revId": "02e08c097f9169099dc86af0b303b254cbcc0358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
