@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b8b05b_b8e9bf99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-22T23:38:30Z",
+      "side": 1,
+      "message": "1st CL for the exception DB :)\nI haven\u0027t work on spanner before so please let me know if anything needs fix.",
+      "revId": "a2a2f469b812f2c0b9f9c0c71c83b29627df5add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
