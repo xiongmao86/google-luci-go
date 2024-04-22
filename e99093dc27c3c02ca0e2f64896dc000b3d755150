@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e089ae5d_bc878f6e",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-22T01:12:18Z",
+      "side": 1,
+      "message": "nit: maybe expand to \u0027BigQuery\u0027 (for clarity)",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 37
+      },
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "625fb33d_368aaccf",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 5
@@ -14,6 +37,24 @@
       "writtenOn": "2024-04-21T23:50:52Z",
       "side": 1,
       "message": "we don\u0027t need this anymore?",
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1072d13c_9dbc10a8",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-22T01:12:18Z",
+      "side": 1,
+      "message": "May be better to keep it as this process will also increase read load on RBE?\nI thought we had an outage from this before.",
+      "parentUuid": "625fb33d_368aaccf",
       "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -37,6 +78,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb27bc4a_8c021c1f",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-22T01:12:18Z",
+      "side": 1,
+      "message": "In the other artifact exporter, reading data from Spanner is abstracted behind an artifacts.Query call. Does it make sense to do that here? (separate the higher-level service logic from the data access layer, by moving the types and methods to a different package)",
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d21dc9a_c95935f4",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 5
@@ -48,6 +106,70 @@
       "writtenOn": "2024-04-21T23:50:52Z",
       "side": 1,
       "message": "If we are going to run comparative analysis from the BigQuery (not sure we are going to do this long term) we also need the variant hash.",
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8cf499_f49e5950",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-22T01:12:18Z",
+      "side": 1,
+      "message": "You might also want the branch so you are not comparing different milestone branches, but that requires changing the trigger for this process, which is maybe more than what you want for now.",
+      "parentUuid": "2d21dc9a_c95935f4",
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d6dfd2_c120b403",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-22T01:12:18Z",
+      "side": 1,
+      "message": "Maybe prefer\n```\nlogging.Fields{\n  \"InvocationID\": artifact.InvocationID,\n  \"TestID\": ...\n}.Warningf(ctx, \"Test result artifact has invalid UTF-8\")\n```\n\nThis outputs the fields in a more structured form.",
+      "range": {
+        "startLine": 270,
+        "startChar": 43,
+        "endLine": 270,
+        "endChar": 96
+      },
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e0f235_389269a8",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-22T01:12:18Z",
+      "side": 1,
+      "message": "ditto here",
+      "range": {
+        "startLine": 272,
+        "startChar": 6,
+        "endLine": 272,
+        "endChar": 36
+      },
       "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
