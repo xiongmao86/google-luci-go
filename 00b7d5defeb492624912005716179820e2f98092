@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2bd24f_b55540d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-04-22T04:30:05Z",
+      "side": 1,
+      "message": "Despite the `service-*.yaml` files having `true` and `false` values, the AppEngine config environment variables are `\u0027True\u0027` and `\u0027False\u0027` (https://screenshot.googleplex.com/AK4k8ENtUYfLSLv).\n\nThis change makes the parsing helper functions be case insensitive.",
+      "revId": "00b7d5defeb492624912005716179820e2f98092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
