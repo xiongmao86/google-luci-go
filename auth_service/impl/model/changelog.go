@@ -561,10 +561,12 @@ func generateChanges(ctx context.Context, authDBRev int64, dryRun bool) ([]*Auth
 		} else if existingPrevLogRev == nil {
 			// Previous revision's changelog has not been processed yet.
 			err = EnqueueProcessChangeTask(ctx, prevAuthDBRev)
-			// Non-fatal, just log the error; this enqueuing is for redundancy.
-			logging.Warningf(
-				ctx, "failed when enqueuing changelog task for previous AuthDB revision %d: %s",
-				prevAuthDBRev, err)
+			if err != nil {
+				// Non-fatal, just log the error; this enqueuing is for redundancy.
+				logging.Warningf(
+					ctx, "failed when enqueuing changelog task for previous AuthDB revision %d: %s",
+					prevAuthDBRev, err)
+			}
 		}
 
 		return nil
