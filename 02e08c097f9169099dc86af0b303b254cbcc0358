@@ -16,6 +16,24 @@
       "message": "Can there be any included invocations when the invocation is created?\n\nIf this is true and this code is defensive, then maybe at least note it in the comment.",
       "revId": "02e08c097f9169099dc86af0b303b254cbcc0358",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cec1ad_bafa19fa",
+        "filename": "resultdb/internal/services/recorder/batch_create_invocations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-22T00:32:42Z",
+      "side": 1,
+      "message": "Yes, refactored code a bit to make the connection clearer.",
+      "parentUuid": "93be1728_80efc054",
+      "revId": "02e08c097f9169099dc86af0b303b254cbcc0358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
