@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f85ee3a_fa105b81",
+        "filename": "cv/internal/common/tree/tree.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-22T04:12:17Z",
+      "side": 1,
+      "message": "@yiwzhang@google.com can you help me here?",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 52
+      },
+      "revId": "2df45229b4a760ce7ded92d690d01f9516f43b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
