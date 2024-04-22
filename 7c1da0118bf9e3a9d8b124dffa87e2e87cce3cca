@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d1bbfd_77d2dde1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-22T04:11:37Z",
+      "side": 1,
+      "message": "Don\u0027t submit this (or at least don\u0027t release to prod) until I hear back from Fuchsia team about their migration preferences.",
+      "revId": "7c1da0118bf9e3a9d8b124dffa87e2e87cce3cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
