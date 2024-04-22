@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74544b3_dc5f6803",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-22T18:12:23Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "19e16314c231ed30848653f9af6f62689b4d1984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93e387bf_7789ab02",
@@ -20,6 +37,23 @@
         "endLine": 527,
         "endChar": 1
       },
+      "revId": "19e16314c231ed30848653f9af6f62689b4d1984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192b6374_8df64203",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-22T18:12:23Z",
+      "side": 1,
+      "message": "Please update here",
       "revId": "19e16314c231ed30848653f9af6f62689b4d1984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
