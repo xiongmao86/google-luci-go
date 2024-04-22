@@ -22,6 +22,30 @@
       },
       "revId": "2df45229b4a760ce7ded92d690d01f9516f43b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f35fbc1_97251fba",
+        "filename": "cv/internal/common/tree/tree.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-22T17:14:37Z",
+      "side": 1,
+      "message": "I think it depends on what you want here. Do you want cv-dev talks to tree dev endpoint and cv-prod talks to tree prod endpoint? Or do you want each LUCI project get to choose whether they want to connect to dev or prod endpoints? From your change in the config I suspect it\u0027s the former. \n\nI would recommend\n\n1. Change the NewClient function to take an additional endpoint parameter.\n2. In [main.go](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/cv/appengine/main.go), register a new `flag.StringVar` that take tree endpoint from command line args. i.e.\n3. register new command line arg in [app.yaml](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/cv/appengine/app.yaml) and the value is read from env var.\n4. Populate the env var value to cv dev and prod in https://chrome-internal.googlesource.com/infradata/gae/+/refs/heads/main/apps/luci-change-verifier/",
+      "parentUuid": "9f85ee3a_fa105b81",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 52
+      },
+      "revId": "2df45229b4a760ce7ded92d690d01f9516f43b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
