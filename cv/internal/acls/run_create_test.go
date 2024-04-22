@@ -544,6 +544,7 @@ func TestCheckRunCLs(t *testing.T) {
 				mustOK()
 			})
 			Convey("all CLs failed", func() {
+				markCLSubmittable(cl1)
 				mustFailWith(cl1, notSubmittable)
 				mustFailWith(cl2, notSubmittable)
 			})
