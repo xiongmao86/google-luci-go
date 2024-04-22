@@ -22,6 +22,30 @@
       },
       "revId": "ec4583052a033140991146876831117b81d8eba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6c69aa_40c0a42d",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-04-22T05:54:10Z",
+      "side": 1,
+      "message": "Yes but also I can reduce the nesting here. I\u0027ve restructured to remove this `else if` and just return earlier.",
+      "parentUuid": "0e8d736e_dadf9fc4",
+      "range": {
+        "startLine": 561,
+        "startChar": 4,
+        "endLine": 561,
+        "endChar": 11
+      },
+      "revId": "ec4583052a033140991146876831117b81d8eba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
