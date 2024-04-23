@@ -70,6 +70,24 @@
       "parentUuid": "83011f25_537472a4",
       "revId": "45cc62f235d7afbe03e579c5462d4e64135b39e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7a3a13_d9644c5b",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-23T06:09:53Z",
+      "side": 1,
+      "message": "Ok, thanks.  LGTM",
+      "parentUuid": "8bbe72bb_f614552e",
+      "revId": "45cc62f235d7afbe03e579c5462d4e64135b39e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
