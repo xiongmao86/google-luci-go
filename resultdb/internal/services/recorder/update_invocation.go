@@ -66,6 +66,11 @@ func validateUpdateInvocationRequest(req *pb.UpdateInvocationRequest, now time.T
 				}
 			}
 
+		case "extended_properties.exception_datapoints", "extended_properties.infra_metric_datapoints":
+			if err := pbutil.ValidateInvocationExtendedProperties(req.Invocation.ExtendedProperties); err != nil {
+				return errors.Annotate(err, "invocation: extended_properties").Err()
+			}
+
 		case "properties":
 			if err := pbutil.ValidateInvocationProperties(req.Invocation.Properties); err != nil {
 				return errors.Annotate(err, "invocation: properties").Err()

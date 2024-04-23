@@ -19,10 +19,15 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-const invocationIDPattern = `[a-z][a-z0-9_\-:.]{0,99}`
+const (
+	invocationIDPattern					= `[a-z][a-z0-9_\-:.]{0,99}`
+	extendedPropertyKeyPattern	= `[a-z]([a-z0-9_]{0,61}[a-z0-9])?`
+	maxLenExtendedPropertyValue	= 20000
+)
 
 var invocationIDRe = regexpf("^%s$", invocationIDPattern)
 var invocationNameRe = regexpf("^invocations/(%s)$", invocationIDPattern)
+var extendedPropertyKeyRe = regexpf("^%s$", extendedPropertyKeyPattern)
 
 // ValidateInvocationID returns a non-nil error if id is invalid.
 func ValidateInvocationID(id string) error {
@@ -108,4 +113,19 @@ func ValidateSources(sources *pb.Sources) error {
 		clToIndex[cl] = i
 	}
 	return nil
+}
+
+// ValidateExtendedPropertyKey returns a non-nil error if key is invalid.
+func ValidateExtendedPropertyKey(key string) error {
+	return validateWithRe(extendedPropertyKeyRe, key)
+}
+
+func ValidateExtendedPropertyValue(value any) error {
+	if len(value) > maxLenExtendedPropertyValue {
+		return errors.Reason("exceeds the maximum size of %d bytes", maxLenExtendedPropertyValue).Err()
+	}
+}
+
+func ValidateExtendedProperties() error {
+
 }

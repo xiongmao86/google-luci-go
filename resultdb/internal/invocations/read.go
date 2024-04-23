@@ -342,6 +342,28 @@ func ReadIncluded(ctx context.Context, id ID) (IDSet, error) {
 	return ret, nil
 }
 
+// ReadExtendedProperties returns the extended properties for an invocation
+func ReadExtendedProperties(ctx, context.Context, id ID) (map[string]any, error) {
+	var ret map[string]any
+	var b spanutil.Buffer
+	err := span.Read(ctx, "InvocationExtendedProperties", id.Key().AsPrefix(), []string{"PropertyName", "PropertyValue"}).Do(func(r *spanner.Row) error {
+		var name string
+		var value any
+		if err:= b.FromSpanner(r, &name, &value); err != nil {
+			return err
+		}
+		if ret == nil {
+			ret = make map[string]any)
+		}
+		ret[name] = value
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return ret, nil
+}
+
 // ReadSubmitted returns the invocation's submitted status.
 func ReadSubmitted(ctx context.Context, id ID) (bool, error) {
 	var submitted spanner.NullBool

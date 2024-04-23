@@ -44,6 +44,11 @@ import (
 
 var zeroDuration = durationpb.New(0)
 
+var validUpdateInvocationFieldMaskPaths = stringset.NewFromSlice(
+	"extended_properties.exception_datapoints",
+	"extended_properties.infra_metric_datapoints",
+)
+
 // sinkServer implements sinkpb.SinkServer.
 type sinkServer struct {
 	cfg           ServerConfig
@@ -244,5 +249,18 @@ func (s *sinkServer) ReportInvocationLevelArtifacts(ctx context.Context, in *sin
 	}
 	s.ac.schedule(uts...)
 
+	return &emptypb.Empty{}, nil
+}
+
+// UpdateInvocation implement sinkpb.SinkServer
+func (s *sinkServer) UpdateInvocation(ctx context.Context, in *sinkpb.UpdateInvocationRequest) (*emptypb.Empty, error) {
+	invID := s.cfg.invocationID
+	// Update given keys in the invocation instance
+	for _, maskPath := range in.UpdateMask.paths {
+		if !validUpdateInvocationFieldMaskPaths.Has(maskPath) {
+			return nil, status.Errorf(codes.InvalidArgument, "%q is not a valid field mask path. Expecting %q", maskPath, validUpdateInvocationFieldMaskPaths)
+		}
+	}
+	s.cfg.Recorder.UpdateInvocation(ctx, in)
 	return &emptypb.Empty{}, nil
 }
