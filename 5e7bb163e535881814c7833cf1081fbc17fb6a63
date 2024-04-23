@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde3dd32_6705ba04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-23T06:54:09Z",
+      "side": 1,
+      "message": "Instead of a scheduled query, can we make it run as a cron job?\n\nScheduled queries have not have automatic monitoring on them, so we do not know if they fail. With a cron job, we can report a 5XX error which can trigger alerts through SLO Repo.",
+      "revId": "5e7bb163e535881814c7833cf1081fbc17fb6a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
