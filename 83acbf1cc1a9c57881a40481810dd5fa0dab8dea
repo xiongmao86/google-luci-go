@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure this is the right thing to do. How does our existing `go vet` coverage work, if it exists?",
       "revId": "83acbf1cc1a9c57881a40481810dd5fa0dab8dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30411377_4647847c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-23T17:27:26Z",
+      "side": 1,
+      "message": "I\u0027m not aware of any `go vet` usages in our workflow.",
+      "parentUuid": "f25413c8_f266982f",
+      "revId": "83acbf1cc1a9c57881a40481810dd5fa0dab8dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
