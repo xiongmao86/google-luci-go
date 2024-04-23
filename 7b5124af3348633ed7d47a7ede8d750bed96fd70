@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01240971_0dffe404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-23T07:09:39Z",
+      "side": 1,
+      "message": "I will hold off landing this change until we get the corresponding change to ResultDB fully rolled out.",
+      "revId": "7b5124af3348633ed7d47a7ede8d750bed96fd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
