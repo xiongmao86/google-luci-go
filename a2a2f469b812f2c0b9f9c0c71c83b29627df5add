@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20ac40a_ef87795c",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-23T18:29:06Z",
+      "side": 1,
+      "message": "Done.\n\nThanks for the suggestions. It was exactly the situation I am facing in drafting the go/proto side CL.",
+      "parentUuid": "cdf83c7c_5380f477",
+      "revId": "a2a2f469b812f2c0b9f9c0c71c83b29627df5add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecec1d76_b4b98e95",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b64ff9_529d9ef0",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-23T18:29:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecec1d76_b4b98e95",
+      "range": {
+        "startLine": 244,
+        "startChar": 5,
+        "endLine": 244,
+        "endChar": 8
+      },
+      "revId": "a2a2f469b812f2c0b9f9c0c71c83b29627df5add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdfe5f06_22c7a749",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-04-23T03:59:42Z",
       "side": 1,
       "message": "The proto spec says that the value can be up to 20 KB as measured by proto.Size().\n\nNote that compressing a value can sometimes make it slightly larger. Maybe add a margin or use BYTES(MAX) with all length enforcement on the service side?",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 43
+      },
+      "revId": "a2a2f469b812f2c0b9f9c0c71c83b29627df5add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a4191c_afe51b1c",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-23T18:29:06Z",
+      "side": 1,
+      "message": "Switched to serialized `InvocationExtendedProperties` cell",
+      "parentUuid": "cdfe5f06_22c7a749",
       "range": {
         "startLine": 247,
         "startChar": 0,
