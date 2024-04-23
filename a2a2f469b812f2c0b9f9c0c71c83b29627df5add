@@ -16,6 +16,69 @@
       "message": "1st CL for the exception DB :)\nI haven\u0027t work on spanner before so please let me know if anything needs fix.",
       "revId": "a2a2f469b812f2c0b9f9c0c71c83b29627df5add",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf83c7c_5380f477",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-23T03:59:42Z",
+      "side": 1,
+      "message": "You will likely make your life unnecessarily hard if you choose to use an interleaved table instead of a cell in the existing invocations table.\n\n100 KB seems small enough that on any UpdateInvocation RPC we can get away with reading the whole lot, applying any changes, and saving the lot, and don\u0027t need to worry about doing partial updates and splitting the change into multiple spanner adds/updates/deletes.\n\nI would recommend defining something like:\n```\nCREATE Invocation (\n  -- A compressed, serialized luci.resultdb.internal.invocations.InvocationExtendedProperties proto.\n  InvocationExtendedProperties BYTES(MAX)\n)\n```\n\nAnd in a proto file somewhere under resultdb/internal/invocations define a message like:\n```\nmessage InvocationExtendedProperties {\n   map\u003cstring,  google.protobuf.Struct\u003e extended_properties \u003d 1;\n}\n```\n\n(so you can serialise the whole map as a single value to a cell and have something to call proto.Size() on for the 100KB limit.)",
+      "revId": "a2a2f469b812f2c0b9f9c0c71c83b29627df5add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecec1d76_b4b98e95",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-23T03:59:42Z",
+      "side": 1,
+      "message": "delete //",
+      "range": {
+        "startLine": 244,
+        "startChar": 5,
+        "endLine": 244,
+        "endChar": 8
+      },
+      "revId": "a2a2f469b812f2c0b9f9c0c71c83b29627df5add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdfe5f06_22c7a749",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-23T03:59:42Z",
+      "side": 1,
+      "message": "The proto spec says that the value can be up to 20 KB as measured by proto.Size().\n\nNote that compressing a value can sometimes make it slightly larger. Maybe add a margin or use BYTES(MAX) with all length enforcement on the service side?",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 43
+      },
+      "revId": "a2a2f469b812f2c0b9f9c0c71c83b29627df5add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
