@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f33322_77b30149",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-23T01:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e089ae5d_bc878f6e",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 37
+      },
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "625fb33d_368aaccf",
@@ -61,6 +85,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bf095ced_9bcc3865",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-23T01:57:38Z",
+      "side": 1,
+      "message": "Yes, I planned to roll it out slowly rather than full roll-out.",
+      "parentUuid": "1072d13c_9dbc10a8",
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0bd1d043_1b4420aa",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 5
@@ -89,6 +131,24 @@
       "writtenOn": "2024-04-22T01:12:18Z",
       "side": 1,
       "message": "In the other artifact exporter, reading data from Spanner is abstracted behind an artifacts.Query call. Does it make sense to do that here? (separate the higher-level service logic from the data access layer, by moving the types and methods to a different package)",
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83fe4dd_e692888c",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-23T01:57:38Z",
+      "side": 1,
+      "message": "I think it makes sense to move the query spanner to a different package. But I am not sure if we can easily reuse the current artifacts.Query, as we want some slightly different fields. I will keep it as is for this CL and will do it in a later CL.",
+      "parentUuid": "eb27bc4a_8c021c1f",
       "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d44c8d1_975a9257",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-23T01:57:38Z",
+      "side": 1,
+      "message": "Noted. Thank you.\n\nI think I will focus on making this to have the same data as the same exporter first. I can add in the variant hash information later if we need it.",
+      "parentUuid": "7c8cf499_f49e5950",
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77d6dfd2_c120b403",
@@ -151,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d598e884_8f4ffd56",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-23T01:57:38Z",
+      "side": 1,
+      "message": "Thank you. Done.",
+      "parentUuid": "77d6dfd2_c120b403",
+      "range": {
+        "startLine": 270,
+        "startChar": 43,
+        "endLine": 270,
+        "endChar": 96
+      },
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2e0f235_389269a8",
@@ -164,6 +266,30 @@
       "writtenOn": "2024-04-22T01:12:18Z",
       "side": 1,
       "message": "ditto here",
+      "range": {
+        "startLine": 272,
+        "startChar": 6,
+        "endLine": 272,
+        "endChar": 36
+      },
+      "revId": "e99093dc27c3c02ca0e2f64896dc000b3d755150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be69d47_ea9e1553",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-23T01:57:38Z",
+      "side": 1,
+      "message": "Do you know if we can set the fields for error?",
+      "parentUuid": "f2e0f235_389269a8",
       "range": {
         "startLine": 272,
         "startChar": 6,
