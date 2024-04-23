@@ -88,6 +88,24 @@
       "parentUuid": "0087bfa3_0d582919",
       "revId": "c99e984a530594132f85b2a3c3bdca6d657d7bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9767420c_0aec9b9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-23T05:59:21Z",
+      "side": 1,
+      "message": "Sorry for late reply. Packages used in the task need to suuport loong64 natively (from https://github.com/golang/go/issues/65398 I think someone from go side is working on that?).\n\nFor vpython, we don\u0027t have any immediate plan for supporting new platforms. You can create an issue for vpython to add loong64 support but I would suggest you to use \"VPYTHON_BYPASS\u003dmanually managed python not supported by chrome operations\" for mitigation. This is a common way to use depot_tools (which relies on vpython) on a niche platform.",
+      "parentUuid": "a839815e_425ccc11",
+      "revId": "c99e984a530594132f85b2a3c3bdca6d657d7bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
