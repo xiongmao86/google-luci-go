@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb4636c_3ba7f6c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-23T22:23:58Z",
+      "side": 1,
+      "message": "Note that this CL redefines chrome dataset to contain both chrome and chromium data. This means with your UNION ALL, you will get chromium data twice.\n\nThe suggested filters avoid this.",
+      "parentUuid": "188e92b3_bc7c9d59",
+      "revId": "9ca548b2eb983cd2280b10b59963098cd8bd4286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e1e7b15b_c0575fc0",
