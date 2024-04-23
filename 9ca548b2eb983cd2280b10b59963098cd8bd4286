@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "188e92b3_bc7c9d59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-04-23T18:57:44Z",
+      "side": 1,
+      "message": "Project should also be part of realm (like \u0027chromium-m123:ci\u0027) that we are already filtering on. That we should be able to support branches without any changes.",
+      "parentUuid": "61fbb397_6aade949",
+      "revId": "9ca548b2eb983cd2280b10b59963098cd8bd4286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e1e7b15b_c0575fc0",
         "filename": "analysis/internal/views/ensure_views_cron.go",
         "patchSetId": 1
