@@ -52,6 +52,24 @@
       "parentUuid": "2e05acb3_ae85d5af",
       "revId": "45cc62f235d7afbe03e579c5462d4e64135b39e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbe72bb_f614552e",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-23T06:04:10Z",
+      "side": 1,
+      "message": "CreateInvocation is only changed in a token way, checking the permission in @root realm instead of a specific realm.\n\nIf you review\nhttps://chrome-internal-review.googlesource.com/c/infradata/config/+/7196219\nyou\u0027ll see that only LUCI services had the exportToBigQuery permission until very recently, so only buildbucket is calling CreateInvocation with BigQueryExports specified.\n\nUpdateInvocation is the one with the new permission check in this CL.\n\nIt makes sense to check a project-scoped realm as the permission grants use of the project-scoped service account to write to a BigQuery table, and this service account is a project-level resource.",
+      "parentUuid": "83011f25_537472a4",
+      "revId": "45cc62f235d7afbe03e579c5462d4e64135b39e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
