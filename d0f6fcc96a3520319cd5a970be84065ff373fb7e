@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f673b79_daff9120",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-23T22:48:09Z",
+      "side": 1,
+      "message": "Parking this until Fuchsia can migrate off of their custom tree status app.  ETA is a few weeks.",
+      "revId": "d0f6fcc96a3520319cd5a970be84065ff373fb7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
