@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b106ccbd_5939647e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-24T06:46:41Z",
+      "side": 1,
+      "message": "Hi Patrick, I added a cron job to run the DDL. Can you please review this CL?",
+      "revId": "d5f0bbd5214e9eb6a4ecab7092a353b2b142c43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
