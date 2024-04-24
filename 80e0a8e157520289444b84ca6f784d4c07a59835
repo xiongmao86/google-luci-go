@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c00d7f3_39d7fa80",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2024-04-24T00:44:59Z",
+      "side": 1,
+      "message": "Should I migrate this to stdlib.log or luci log?  Specifically to add `git-credential-luci: ` as a log prefix, since seeing these unprefixed messages in stderr is unclear where it\u0027s coming from.",
+      "revId": "80e0a8e157520289444b84ca6f784d4c07a59835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
