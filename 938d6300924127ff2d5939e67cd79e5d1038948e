@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb25862_3fe240f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-04-24T05:50:27Z",
+      "side": 1,
+      "message": "Maybe add in the commit message this is an initial commit to set the folder up and adds a placeholder for the groups page - it doesn\u0027t yet actually show any groups.\n\nOtherwise, LGTM.",
+      "revId": "938d6300924127ff2d5939e67cd79e5d1038948e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
