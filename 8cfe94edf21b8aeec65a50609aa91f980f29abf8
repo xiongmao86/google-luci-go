@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa4787b5_09b00e32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-24T06:54:55Z",
+      "side": 1,
+      "message": "Update description?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "8cfe94edf21b8aeec65a50609aa91f980f29abf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f708b5_9fd2625d",
+        "filename": "analysis/internal/changepoints/bqexporter/update_changepoints_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-24T06:54:55Z",
+      "side": 1,
+      "message": "Delete old SQL:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/bigquery/test_variant_changepoints.sql?q\u003dtest_variant_changepoints\u0026type\u003dcs\n?",
+      "revId": "8cfe94edf21b8aeec65a50609aa91f980f29abf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b934e8_c44a2a10",
+        "filename": "analysis/internal/changepoints/bqexporter/update_changepoints_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-24T06:54:55Z",
+      "side": 1,
+      "message": "the choice of package seems a little odd, is there a better place for this?\nMaybe one package up or a subpackage thereof?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "8cfe94edf21b8aeec65a50609aa91f980f29abf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9c6ba7_3de51343",
+        "filename": "analysis/internal/changepoints/bqexporter/update_changepoints_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-24T06:54:55Z",
+      "side": 1,
+      "message": "What about doing an in-place replacement of the existing test_variant_changepoints table?",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 61
+      },
+      "revId": "8cfe94edf21b8aeec65a50609aa91f980f29abf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
