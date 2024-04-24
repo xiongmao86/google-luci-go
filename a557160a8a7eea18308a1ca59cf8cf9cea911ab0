@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87ff1b3_f78afa05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-24T22:03:07Z",
+      "side": 1,
+      "message": "lgtm but the linter is just obnoxious and this is not really necessary",
+      "revId": "a557160a8a7eea18308a1ca59cf8cf9cea911ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
