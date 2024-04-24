@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3f46db_22ef9a03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2024-04-24T22:07:01Z",
+      "side": 1,
+      "message": "Huh, \"fmt.Fprintln arg list ends with redundant newline\" is fatal in go test",
+      "revId": "69d891d5de97c57a325c4475f14680e9f2d67023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
