@@ -16,6 +16,29 @@
       "message": "Thanks for the input. Can you review it again, to make sure I get the message right?",
       "revId": "177cdc90684fb4f518c3c89d6247da4b3bdb5ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80671113_8d63322a",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-24T00:51:03Z",
+      "side": 1,
+      "message": "tiny nit: lowercase i",
+      "range": {
+        "startLine": 164,
+        "startChar": 47,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "177cdc90684fb4f518c3c89d6247da4b3bdb5ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
