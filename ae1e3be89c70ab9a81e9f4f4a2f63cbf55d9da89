@@ -16,6 +16,29 @@
       "message": "To silence lint warnings.  The extra newline is to isolate the command to run cleanly in potentially noisy contexts.",
       "revId": "ae1e3be89c70ab9a81e9f4f4a2f63cbf55d9da89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac91534_459698f4",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-24T01:34:42Z",
+      "side": 1,
+      "message": "`fmt.Fprintf(os.Stderr, \"%s\", loginRequiredMsg)`\n\n(to silence another lint warning, also this is safer in case the message ends up having \"%s\" in it for some reason, though here it is unlikely...)",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 44
+      },
+      "revId": "ae1e3be89c70ab9a81e9f4f4a2f63cbf55d9da89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
