@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b07f339_8f8a86e9",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-24T06:42:21Z",
+      "side": 1,
+      "message": "Thanks. Noted.",
+      "parentUuid": "da55ff4d_ebbeb304",
+      "revId": "13913b8463c2a8d2e7eb42e92e6460091a89ec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51669387_e39b1577",
