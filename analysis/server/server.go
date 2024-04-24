@@ -145,6 +145,9 @@ func Main(init func(srv *luciserver.Server) error) {
 		cron.RegisterHandler("merge-test-variant-branches", func(ctx context.Context) error {
 			return cpbq.MergeTables(ctx, srv.Options.CloudProject)
 		})
+		cron.RegisterHandler("update-changepoint-table", func(ctx context.Context) error {
+			return cpbq.UpdateChangepointTable(ctx, srv.Options.CloudProject)
+		})
 
 		// Pub/Sub subscription endpoints.
 		srv.Routes.POST("/_ah/push-handlers/buildbucket", nil, app.BuildbucketPubSubHandler)
