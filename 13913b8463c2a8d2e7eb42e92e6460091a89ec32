@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da55ff4d_ebbeb304",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-24T04:27:20Z",
+      "side": 1,
+      "message": "Unless otherwise configured, I think LUCI Server framework enforces 10 minutes.\n\nGAE also has a hard cutoff at 10 minutes for GAE classic, but as you correctly point out, this is not GAE.\n\nI suspect the 10 vs 12 minute difference is probably academic, if we are running that close to the limit we are waiting for the tasks to get stuck during an outage scenario. E.g. You can deteriorate into a situation where the small tasks pass but the big tasks timeout, and get stuck in a retry loop, increasing the system load + slowing everything down + keeping everything stuck.\n\nOptimal would be if we are not exceeding 1 minute per task.",
+      "parentUuid": "5baa6c8c_0d6a6456",
+      "revId": "13913b8463c2a8d2e7eb42e92e6460091a89ec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51669387_e39b1577",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 1
