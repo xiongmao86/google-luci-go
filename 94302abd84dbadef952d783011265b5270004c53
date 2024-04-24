@@ -34,6 +34,24 @@
       "parentUuid": "e686bf44_9948eac9",
       "revId": "94302abd84dbadef952d783011265b5270004c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f41b5b8_8d3fbd5b",
+        "filename": "cipkg/base/generators/url.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-24T05:31:09Z",
+      "side": 1,
+      "message": "Whoops, I misread the existing code. This is fine.",
+      "parentUuid": "bb251664_d33f5a4d",
+      "revId": "94302abd84dbadef952d783011265b5270004c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
