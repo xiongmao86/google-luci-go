@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5baa6c8c_0d6a6456",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-24T04:15:07Z",
+      "side": 1,
+      "message": "Noted.\n\nDoes the 10 minutes only apply for AppEngine cloud task, or does it apply to K8s as well? As in [1] we specify it to be 12 minutes.\n\n[1] https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:data/k8s/projects/luci-resultdb/resultdb.star;l\u003d654",
+      "parentUuid": "803f7e9b_19d4ad0b",
+      "revId": "13913b8463c2a8d2e7eb42e92e6460091a89ec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51669387_e39b1577",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-24T04:01:23Z",
       "side": 1,
       "message": "clar: do already handle the case where the artifact is larger than what BigQuery allows?",
+      "revId": "13913b8463c2a8d2e7eb42e92e6460091a89ec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f86cb9_6814fe95",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-24T04:15:07Z",
+      "side": 1,
+      "message": "Yes, we handle it here [1]. The test for this case is [2]\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/artifactexporter/artifact_exporter.go;l\u003d337\n\n[2] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/artifactexporter/artifact_exporter_test.go;l\u003d126",
+      "parentUuid": "51669387_e39b1577",
       "revId": "13913b8463c2a8d2e7eb42e92e6460091a89ec32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
