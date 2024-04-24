@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e686bf44_9948eac9",
+        "filename": "cipkg/base/generators/url.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-24T05:16:01Z",
+      "side": 1,
+      "message": "What about other Generator types that have Metadata, like CIPDExport and ImportTargets ?",
+      "revId": "94302abd84dbadef952d783011265b5270004c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

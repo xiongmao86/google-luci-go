@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa29b62_0e946085",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-24T05:16:01Z",
+      "side": 1,
+      "message": "Can you rename this `pkgs` so that it\u0027s not shadowing the function parameter?",
+      "revId": "698a5782461ce57f799f85372d648770f619c76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7276e0d6_8b7a5761",
+        "filename": "cipkg/base/workflow/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-24T05:16:01Z",
+      "side": 1,
+      "message": "Similar here, it seems confusing to reuse the variable `pkg` that exists in the outer scope.",
+      "revId": "698a5782461ce57f799f85372d648770f619c76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
