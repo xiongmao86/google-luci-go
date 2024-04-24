@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803f7e9b_19d4ad0b",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-24T04:01:23Z",
+      "side": 1,
+      "message": "Once this is all running, it would be good to verify the latency of the longest instances of this task is not too close to the 10 minute deadline.",
+      "revId": "13913b8463c2a8d2e7eb42e92e6460091a89ec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51669387_e39b1577",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-24T04:01:23Z",
+      "side": 1,
+      "message": "clar: do already handle the case where the artifact is larger than what BigQuery allows?",
+      "revId": "13913b8463c2a8d2e7eb42e92e6460091a89ec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
