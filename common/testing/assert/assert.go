@@ -135,7 +135,7 @@ import (
 // called.
 //
 // `testingTB` is an interface which is a subset of testing.TB, but is
-// unexported to allow this package to be cleanly .-imported.
+// unexported to allow this package to be cleanly dot imported.
 func Assert[T any](t interfaces.TestingTB, actual any, compare results.Comparison[T]) {
 	t.Helper()
 
@@ -154,7 +154,7 @@ func Assert[T any](t interfaces.TestingTB, actual any, compare results.Compariso
 // [go.chromium.org/luci/common/data.LosslessConvertTo].
 //
 // `testingTB` is an interface which is a subset of testing.TB, but is
-// unexported to allow this package to be cleanly .-imported.
+// unexported to allow this package to be cleanly dot imported.
 func Check[T any](t interfaces.TestingTB, actual any, compare results.Comparison[T]) bool {
 	t.Helper()
 
