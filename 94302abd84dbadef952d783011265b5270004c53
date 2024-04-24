@@ -16,6 +16,24 @@
       "message": "What about other Generator types that have Metadata, like CIPDExport and ImportTargets ?",
       "revId": "94302abd84dbadef952d783011265b5270004c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb251664_d33f5a4d",
+        "filename": "cipkg/base/generators/url.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-24T05:23:07Z",
+      "side": 1,
+      "message": "This is an issue only if we creates sub actions. URLs creates sub actions for each url listed. Other Generator types are single one step action without deps.",
+      "parentUuid": "e686bf44_9948eac9",
+      "revId": "94302abd84dbadef952d783011265b5270004c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
