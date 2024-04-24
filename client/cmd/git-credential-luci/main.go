@@ -92,7 +92,7 @@ func main() {
 		t, err := a.GetAccessToken(lifetime)
 		if err != nil {
 			if errors.Is(err, auth.ErrLoginRequired) {
-				fmt.Fprintf(os.Stderr, "%s", loginRequiredMsg)
+				fmt.Fprint(os.Stderr, loginRequiredMsg)
 			} else {
 				fmt.Fprintf(os.Stderr, "cannot get access token: %v\n", err)
 			}
