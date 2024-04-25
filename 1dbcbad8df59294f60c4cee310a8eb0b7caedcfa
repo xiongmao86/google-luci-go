@@ -88,6 +88,24 @@
       "parentUuid": "4db14b4e_d7511021",
       "revId": "1dbcbad8df59294f60c4cee310a8eb0b7caedcfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9bfa1d1_c21ba1f0",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-25T20:18:28Z",
+      "side": 1,
+      "message": "This is not about whitespace. It is about git calls blocking instead of failing. But I agree, it is probably an overkill.",
+      "parentUuid": "fd150962_0e75650c",
+      "revId": "1dbcbad8df59294f60c4cee310a8eb0b7caedcfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
