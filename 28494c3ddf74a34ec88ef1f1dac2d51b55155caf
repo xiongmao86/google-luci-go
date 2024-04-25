@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf860f45_33f83c10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-25T00:35:14Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "28494c3ddf74a34ec88ef1f1dac2d51b55155caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30d7744_fafd0874",
+        "filename": "swarming/server/bq/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-25T00:35:14Z",
+      "side": 1,
+      "message": "I wonder how different would it be from using `datastore.Get(ctx, reqs, stat)`?",
+      "revId": "28494c3ddf74a34ec88ef1f1dac2d51b55155caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
