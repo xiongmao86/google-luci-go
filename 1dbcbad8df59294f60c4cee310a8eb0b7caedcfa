@@ -106,6 +106,24 @@
       "parentUuid": "fd150962_0e75650c",
       "revId": "1dbcbad8df59294f60c4cee310a8eb0b7caedcfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2846854e_4152bb0a",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2024-04-25T21:29:01Z",
+      "side": 1,
+      "message": "True, I don\u0027t think the blocking is a big deal though (it\u0027s the same behavior if you\u0027re using, e.g., Github HTTPS and haven\u0027t logged in with their CLI).  Maybe we can include the respective envvars in configuration instructions.\n\nAre you okay with this as-is?  I changed to zero width space which should probably be unnoticeable",
+      "parentUuid": "d9bfa1d1_c21ba1f0",
+      "revId": "1dbcbad8df59294f60c4cee310a8eb0b7caedcfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
