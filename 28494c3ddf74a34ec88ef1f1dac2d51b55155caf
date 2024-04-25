@@ -33,6 +33,24 @@
       "message": "I wonder how different would it be from using `datastore.Get(ctx, reqs, stat)`?",
       "revId": "28494c3ddf74a34ec88ef1f1dac2d51b55155caf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d7cbf1_5642596b",
+        "filename": "swarming/server/bq/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-25T19:01:18Z",
+      "side": 1,
+      "message": "Good suggestion, it is a bit simpler.",
+      "parentUuid": "b30d7744_fafd0874",
+      "revId": "28494c3ddf74a34ec88ef1f1dac2d51b55155caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
