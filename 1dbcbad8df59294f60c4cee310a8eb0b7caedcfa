@@ -34,6 +34,24 @@
       "parentUuid": "924db584_6b8a7579",
       "revId": "1dbcbad8df59294f60c4cee310a8eb0b7caedcfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28cff7cb_f83edd4a",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2024-04-25T20:08:02Z",
+      "side": 1,
+      "message": "yes I have that config.  the askpass/getpass flow isn\u0027t part of helpers, it\u0027s hard coded in Git.  There are some envvars to control it, but I don\u0027t think we can rely on them being set for users.",
+      "parentUuid": "535ddb55_f8180110",
+      "revId": "1dbcbad8df59294f60c4cee310a8eb0b7caedcfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
