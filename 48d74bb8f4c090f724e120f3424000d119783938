@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5142a3ca_0863923d",
+        "filename": "resultdb/internal/invocations/invocationspb/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-25T23:38:31Z",
+      "side": 1,
+      "message": "Missing command to generate the protos? I think it is\n//go:generate cproto",
+      "revId": "48d74bb8f4c090f724e120f3424000d119783938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6970ead_3460deb2",
+        "filename": "resultdb/internal/invocations/invocationspb/invocations.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-25T23:38:31Z",
+      "side": 1,
+      "message": "clar: How did you generate this if not via go generate?",
+      "revId": "48d74bb8f4c090f724e120f3424000d119783938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
