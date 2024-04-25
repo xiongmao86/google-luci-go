@@ -16,6 +16,24 @@
       "message": "Have you experienced this?  any suggestions?",
       "revId": "1dbcbad8df59294f60c4cee310a8eb0b7caedcfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535ddb55_f8180110",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-25T00:27:46Z",
+      "side": 1,
+      "message": "Have you tried using following in the .gitconfig (this is what happens on bots)\n\n\n```\n[credential]\n  helper \u003d\n  helper \u003d luci\n```\n\n?\n\n`helper \u003d` line clears the list of credential helpers before adding LUCI there. I\u0027m not sure if askpass is one of them.\n\nThere\u0027s also GIT_TERMINAL_PROMPT\u003d0 env var. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/auth/authctx/context.go#388",
+      "parentUuid": "924db584_6b8a7579",
+      "revId": "1dbcbad8df59294f60c4cee310a8eb0b7caedcfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
