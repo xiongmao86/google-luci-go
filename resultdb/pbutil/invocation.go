@@ -15,14 +15,24 @@
 package pbutil
 
 import (
+	"google.golang.org/protobuf/types/known/structpb"
+
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/resultdb/internal/invocations/invocationspb"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-const invocationIDPattern = `[a-z][a-z0-9_\-:.]{0,99}`
+const (
+	invocationIDPattern = `[a-z][a-z0-9_\-:.]{0,99}`
+	invocationExtendedPropertyKeyPattern = `[a-z]([a-z0-9_]{0,61}[a-z0-9])?`
+	maxSizeInvocationExtendedPropertyValue = 20 * 1024 // 20 KB
+  maxSizeInvocationExtendedProperties = 100 * 1024 // 100 KB
+
+)
 
 var invocationIDRe = regexpf("^%s$", invocationIDPattern)
 var invocationNameRe = regexpf("^invocations/(%s)$", invocationIDPattern)
+var invocationExtendedPropertyKeyRe = regexpf("^%s$", invocationExtendedPropertyKeyPattern)
 
 // ValidateInvocationID returns a non-nil error if id is invalid.
 func ValidateInvocationID(id string) error {
@@ -108,4 +118,25 @@ func ValidateSources(sources *pb.Sources) error {
 		clToIndex[cl] = i
 	}
 	return nil
+}
+
+// ValidateInvocationExtendedPropertyKey returns a non-nil error if key is invalid.
+func ValidateInvocationExtendedPropertyKey(key string) error {
+	return validateWithRe(invocationExtendedPropertyKeyRe, key)
+}
+
+// ValidateInvocationExtendedProperties returns a non-nil error if extendedProperties is invalid.
+func ValidateInvocationExtendedProperties(extendedProperties map[string]*structpb.Struct) error {
+	for key, value := range extendedProperties {
+		if err := ValidateInvocationExtendedPropertyKey(key); err != nil {
+			return errors.Annotate(err, "key %v in extendedProperties", key).Err()
+		}
+		if err := validateProperties(value, maxSizeInvocationExtendedPropertyValue); err != nil {
+			return errors.Annotate(err, "value of extendedProperties[%v]", key).Err()
+		}
+	}
+	internalExtendedProperties := &invocationspb.ExtendedProperties{
+		ExtendedProperties: extendedProperties,
+	}
+	return validateProperties(internalExtendedProperties, maxSizeInvocationExtendedProperties)
 }

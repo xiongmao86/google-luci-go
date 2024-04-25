@@ -106,6 +106,11 @@ func validateUpdateInvocationRequest(req *pb.UpdateInvocationRequest, now time.T
 			// However, later we must validate that if the field is true,
 			// it is not being set to false.
 
+		case "extended_properties":
+			if err := pbutil.ValidateInvocationExtendedProperties(req.Invocation.GetExtendedProperties()); err != nil {
+				return errors.Annotate(err, "invocation: extended_properties").Err()
+			}
+
 		default:
 			return errors.Reason("update_mask: unsupported path %q", path).Err()
 		}
