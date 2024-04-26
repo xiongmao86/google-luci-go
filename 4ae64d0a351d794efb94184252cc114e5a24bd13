@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd27b10_09eb8e4a",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-26T23:30:52Z",
+      "side": 1,
+      "message": "Verified the panic occurs in this test, if I remove the patch in clpurger.go:105-107",
+      "range": {
+        "startLine": 272,
+        "startChar": 5,
+        "endLine": 272,
+        "endChar": 74
+      },
+      "revId": "4ae64d0a351d794efb94184252cc114e5a24bd13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
