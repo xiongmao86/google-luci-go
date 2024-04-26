@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d409388a_53a210bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-26T05:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa4787b5_09b00e32",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "8cfe94edf21b8aeec65a50609aa91f980f29abf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88f708b5_9fd2625d",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-04-24T06:54:55Z",
       "side": 1,
       "message": "Delete old SQL:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/bigquery/test_variant_changepoints.sql?q\u003dtest_variant_changepoints\u0026type\u003dcs\n?",
+      "revId": "8cfe94edf21b8aeec65a50609aa91f980f29abf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edaf03d6_a86cdd46",
+        "filename": "analysis/internal/changepoints/bqexporter/update_changepoints_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-26T05:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88f708b5_9fd2625d",
       "revId": "8cfe94edf21b8aeec65a50609aa91f980f29abf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7cdfd74_8443f7f3",
+        "filename": "analysis/internal/changepoints/bqexporter/update_changepoints_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-26T05:02:03Z",
+      "side": 1,
+      "message": "Create new package: `bqupdater` one level up.",
+      "parentUuid": "18b934e8_c44a2a10",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "8cfe94edf21b8aeec65a50609aa91f980f29abf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c3db5f6_447f0cb8",
@@ -78,6 +144,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix analysis/internal/changepoints/bqexporter` to fix this.\n\nPlease fix.",
       "parentUuid": "079787cf_a70ebb68",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "8cfe94edf21b8aeec65a50609aa91f980f29abf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c90e40_4e93c351",
+        "filename": "analysis/internal/changepoints/bqexporter/update_changepoints_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-26T05:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c3db5f6_447f0cb8",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -125,6 +215,30 @@
       "side": 1,
       "message": "Creating a new one and having the old one fall away is probably technically safer but it seems pretty low risk either way, worst case we have an outage for a couple minutes while the old materialized view is manually deleted?",
       "parentUuid": "af9c6ba7_3de51343",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 61
+      },
+      "revId": "8cfe94edf21b8aeec65a50609aa91f980f29abf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eebfdd18_2d3e1cfc",
+        "filename": "analysis/internal/changepoints/bqexporter/update_changepoints_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-26T05:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb17ea6b_c3d1c75a",
       "range": {
         "startLine": 44,
         "startChar": 25,

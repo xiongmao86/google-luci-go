@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3374369b_4a24d1a1",
+        "filename": "analysis/bigquery/test_variant_changepoints.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-04-26T05:02:03Z",
+      "side": 0,
+      "message": "TODO: Manually delete the test_variant_changepoints materialized view from dev/prod before submit/roll out this CL.",
+      "revId": "ba1eb131bcdd968887381cb1a31697c25f125558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
