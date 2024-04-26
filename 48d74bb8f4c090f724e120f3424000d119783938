@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7b6a95_f56bc548",
+        "filename": "resultdb/internal/invocations/invocationspb/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-26T19:17:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5142a3ca_0863923d",
+      "revId": "48d74bb8f4c090f724e120f3424000d119783938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6970ead_3460deb2",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-25T23:38:31Z",
       "side": 1,
       "message": "clar: How did you generate this if not via go generate?",
+      "revId": "48d74bb8f4c090f724e120f3424000d119783938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da70a21f_4df44259",
+        "filename": "resultdb/internal/invocations/invocationspb/invocations.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-26T19:17:14Z",
+      "side": 1,
+      "message": "Somehow I managed to generate it via this the command, not sure if it is correct though:\n```\n# under infra/go/src \nprotoc --proto_path\u003d. \\\n  --proto_path\u003dgo.chromium.org/luci/common/proto/googleapis \\\n  --go_out\u003dpaths\u003dsource_relative:. \\\n  go.chromium.org/luci/resultdb/sink/proto/v1/sink.proto\n```\n\nUpdated to the `go generate` version now :)",
+      "parentUuid": "f6970ead_3460deb2",
       "revId": "48d74bb8f4c090f724e120f3424000d119783938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
