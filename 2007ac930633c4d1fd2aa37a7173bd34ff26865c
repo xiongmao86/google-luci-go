@@ -87,6 +87,30 @@
       },
       "revId": "2007ac930633c4d1fd2aa37a7173bd34ff26865c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc8b0a9_529c3c31",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-26T21:34:57Z",
+      "side": 1,
+      "message": "acked.",
+      "parentUuid": "097567d4_61bb916b",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "2007ac930633c4d1fd2aa37a7173bd34ff26865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
