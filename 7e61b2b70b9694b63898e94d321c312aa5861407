@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "7e61b2b70b9694b63898e94d321c312aa5861407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd42687_4c367e38",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-26T23:42:31Z",
+      "side": 1,
+      "message": "This changes the default value to \"not to inherit\". Does anyone care?",
+      "range": {
+        "startLine": 522,
+        "startChar": 7,
+        "endLine": 523,
+        "endChar": 48
+      },
+      "revId": "7e61b2b70b9694b63898e94d321c312aa5861407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
