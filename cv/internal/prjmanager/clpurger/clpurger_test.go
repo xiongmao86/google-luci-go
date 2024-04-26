@@ -265,6 +265,15 @@ func TestPurgeCL(t *testing.T) {
 				// The PM task should be ASAP.
 				So(pmDispatcher.LatestETAof(lProject), ShouldHappenBefore, ct.Clock.Now().Add(2*time.Second))
 			})
+
+			Convey("Task is missing ConfigGroup", func() {
+				task.ConfigGroups = nil
+				So(schedule(), ShouldBeNil)
+				ct.TQ.Run(ctx, tqtesting.StopAfterTask(prjpb.PurgeProjectCLTaskClass))
+				So(loadCL().EVersion, ShouldEqual, clBefore.EVersion) // no changes.
+				assertPMNotified(task.PurgingCl)
+				So(pmDispatcher.LatestETAof(lProject), ShouldHappenBefore, ct.Clock.Now().Add(2*time.Second))
+			})
 		})
 
 		Convey("Sets Notify and AddToAttentionSet", func() {
