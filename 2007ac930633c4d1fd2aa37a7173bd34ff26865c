@@ -63,6 +63,30 @@
       },
       "revId": "2007ac930633c4d1fd2aa37a7173bd34ff26865c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097567d4_61bb916b",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-26T21:02:11Z",
+      "side": 1,
+      "message": "The thing is what to update could change over time. It really depends on what fields backend.Launch would launch. Eventually, I think we\u0027d want a struct like [clmutator](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/mutator.go). Right now the whole reading and writing tryjob is a mess. I really want to clean it up.\n\n\u003e Also, could this simply use the latest Tryjob entity, instead of copying a subset of the entity fields?\n\nNot really, those fields should be updated by this function. Other field value needs to be the latest.",
+      "parentUuid": "f07acdc6_d7fbe1f4",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "2007ac930633c4d1fd2aa37a7173bd34ff26865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
