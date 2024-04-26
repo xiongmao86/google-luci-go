@@ -13,6 +13,7 @@ luci_gae_vars:
     AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com
     TS_MON_ACCOUNT: app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com
     BQ_EXPORT_DATASET: none
+    BQ_EXPORT_TO_PUBSUB: none
 
 entrypoint: >
   main
@@ -20,3 +21,5 @@ entrypoint: >
   -ts-mon-account ${TS_MON_ACCOUNT}
   -cloud-error-reporting
   -bq-export-dataset ${BQ_EXPORT_DATASET}
+  -bq-export-to-pubsub ${BQ_EXPORT_TO_PUBSUB}
+  -bq-export-to-pubsub-topic-prefix go
