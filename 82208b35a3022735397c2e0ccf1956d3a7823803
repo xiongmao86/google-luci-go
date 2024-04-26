@@ -22,6 +22,30 @@
       },
       "revId": "82208b35a3022735397c2e0ccf1956d3a7823803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814fdb53_35e6a4c7",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-26T02:05:18Z",
+      "side": 1,
+      "message": "This is vague, partly because I want to change it down the track and I\u0027m not super sure it matters for the purposes of this table 😊\n\nInitially it will be the creation time of the root invocation. Down the track we will switch to align with the verdict ingestion.",
+      "parentUuid": "d73c3555_977ffa26",
+      "range": {
+        "startLine": 483,
+        "startChar": 18,
+        "endLine": 483,
+        "endChar": 63
+      },
+      "revId": "82208b35a3022735397c2e0ccf1956d3a7823803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
