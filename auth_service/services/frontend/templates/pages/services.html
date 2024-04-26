@@ -1,0 +1,50 @@
+{{define "title"}}CrIA v2{{end}}
+
+{{define "content"}}
+
+<script type="text/javascript" src="/static/js/services.js"></script>
+
+<template id="service-row-template">
+  <tr>
+    <th scope="row">
+      <a id="service-id"></a>
+    </th>
+    <td id="status"></td>
+    <td id="last-authdb-rev"></td>
+    <td id="auth-api"></td>
+    <td id="lag">N/A</td>
+  </tr>
+</template>
+
+
+<div class="container px-0 py-2">
+
+  <table id="services-table" class="table table-hover">
+    <thead>
+      <tr>
+        <th scope="col">AuthDB revision</th>
+        <th scope="col">Auth API</th>
+      </tr>
+      <tr>
+        <td>
+          756367
+        </td>
+        <td>
+          2.0.0
+        </td>
+      </tr>
+      <tr>
+        <th scope="col">Service</th>
+        <th scope="col">Status</th>
+        <th scope="col">AuthDB revision</th>
+        <th scope="col">Auth API</th>
+        <th scope="col">Lag</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</div>
+
+
+{{end}}
