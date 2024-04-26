@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73c3555_977ffa26",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-26T01:20:33Z",
+      "side": 1,
+      "message": "This is vague, what is the \"process\" you are referring to here?",
+      "range": {
+        "startLine": 483,
+        "startChar": 18,
+        "endLine": 483,
+        "endChar": 63
+      },
+      "revId": "82208b35a3022735397c2e0ccf1956d3a7823803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
