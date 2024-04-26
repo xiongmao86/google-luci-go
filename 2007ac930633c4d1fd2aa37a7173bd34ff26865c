@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2b9b53_378437ba",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-26T20:45:46Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 207,
+        "startChar": 50,
+        "endLine": 207,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f004f0f0_4093c7e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/tryjob/execute/launch.go",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "\t\t// reload the tryjobs as the tryjobs could have been changed while LUCI CV\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2007ac930633c4d1fd2aa37a7173bd34ff26865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07acdc6_d7fbe1f4",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-26T20:45:46Z",
+      "side": 1,
+      "message": "I\u0027m afraid that this can easily miss a field. Would you like to move this into a wrapper function in `type Tryjob struct`?\n\ne.g.,\n```\n// UpdateIfNewer updates the Tryjob instance with a given instance, if\n// the given one has the same ID with a higher EVersion.\n//\nfunction (t *Tryjob) UpdateIfNewer(...) {\n  ...\n}\n```\n\nAlso, could this simply use the latest Tryjob entity, instead of copying a subset of the entity fields?",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "2007ac930633c4d1fd2aa37a7173bd34ff26865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
