@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f3efec_33191595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-27T02:51:56Z",
+      "side": 1,
+      "message": "lgtm w/ a question",
+      "revId": "cd8eec3b3917b180ef51cb343d3ba4d9ad60e033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7dc486_3677d559",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-04-27T02:51:56Z",
+      "side": 1,
+      "message": "Question: what\u0027s the difference between this and pubsub.NewClient(in cloud.google.com/go/pubsub)?",
+      "range": {
+        "startLine": 114,
+        "startChar": 25,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "cd8eec3b3917b180ef51cb343d3ba4d9ad60e033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
