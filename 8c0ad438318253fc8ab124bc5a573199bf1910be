@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04bb3b2_2141753f",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-27T00:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b423ef1c_5ad7ad02",
+      "range": {
+        "startLine": 152,
+        "startChar": 35,
+        "endLine": 152,
+        "endChar": 36
+      },
+      "revId": "8c0ad438318253fc8ab124bc5a573199bf1910be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ac68746_5db617ea",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab0d420_7c1e8a2f",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-27T00:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ac68746_5db617ea",
+      "range": {
+        "startLine": 159,
+        "startChar": 35,
+        "endLine": 159,
+        "endChar": 36
+      },
+      "revId": "8c0ad438318253fc8ab124bc5a573199bf1910be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dcd9993_7f51d2b2",
@@ -77,6 +125,24 @@
       "writtenOn": "2024-04-26T00:24:04Z",
       "side": 1,
       "message": "You\u0027ll need to add an extra extended_properties case in the switch statement in UpdateInvocation to actually do the update.\n\nThat said, I thought we were also planning to support updating individual keys of the map individually. In that case, we would need to do a bit more work here.\n\nSee https://google.aip.dev/161 (\"Map fields\") for syntax. (I think we have some parser code lying around in LUCI Analysis somewhere you can reference.)\n\nFurther context: https://google.aip.dev/134",
+      "revId": "8c0ad438318253fc8ab124bc5a573199bf1910be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25272d40_d3d368fa",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-27T00:52:30Z",
+      "side": 1,
+      "message": "I was thinking to check the individual keys in the result sink side. But now I see we have to put extra code to process the key here.\n\nUpdated. PTAL :)",
+      "parentUuid": "5dcd9993_7f51d2b2",
       "revId": "8c0ad438318253fc8ab124bc5a573199bf1910be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +193,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b244a7_4d77a4b3",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-27T00:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63611de7_3f6a05c2",
+      "range": {
+        "startLine": 132,
+        "startChar": 42,
+        "endLine": 132,
+        "endChar": 60
+      },
+      "revId": "8c0ad438318253fc8ab124bc5a573199bf1910be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5918f78c_f680d338",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-27T00:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aacad7d_dc974c17",
+      "range": {
+        "startLine": 132,
+        "startChar": 37,
+        "endLine": 132,
+        "endChar": 38
+      },
+      "revId": "8c0ad438318253fc8ab124bc5a573199bf1910be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b44147cf_57bdcbf9",
@@ -140,6 +254,30 @@
       "writtenOn": "2024-04-26T00:24:04Z",
       "side": 1,
       "message": "See above... recommend dropping \"valid of extendedProperties\", leaving only:\n```\n[%v]\n```\nor \n```\n[%q]\n```",
+      "range": {
+        "startLine": 135,
+        "startChar": 32,
+        "endLine": 135,
+        "endChar": 63
+      },
+      "revId": "8c0ad438318253fc8ab124bc5a573199bf1910be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1131e82b_d4475a63",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-04-27T00:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b44147cf_57bdcbf9",
       "range": {
         "startLine": 135,
         "startChar": 32,
