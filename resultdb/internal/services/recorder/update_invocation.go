@@ -106,6 +106,12 @@ func validateUpdateInvocationRequest(req *pb.UpdateInvocationRequest, now time.T
 			// However, later we must validate that if the field is true,
 			// it is not being set to false.
 
+		case "extended_properties", "extended_properties.exception_occurances", "extended_properties.test_script_metrics":
+			if err := pbutil.ValidateInvocationExtendedProperties(req.Invocation.GetExtendedProperties()); err != nil {
+				return errors.Annotate(err, "invocation: extended_properties").Err()
+			}
+
+
 		default:
 			return errors.Reason("update_mask: unsupported path %q", path).Err()
 		}
@@ -336,6 +342,28 @@ func (s *recorderServer) UpdateInvocation(ctx context.Context, in *pb.UpdateInvo
 			case "step_instructions":
 				values["StepInstructions"] = spanutil.Compressed(pbutil.MustMarshal(in.Invocation.GetStepInstructions()))
 				ret.StepInstructions = in.Invocation.GetStepInstructions()
+
+			case "extended_properties", "extended_properties.exception_occurances", "extended_properties.test_script_metrics":
+				extendedProperties = in.Invocation.GetExtendedProperties()
+				if path == "extended_properties" {
+					for key, value := range extendedProperties {
+						ret.ExtendedProperties[key] = value
+					}
+				} else {
+					key := strings.Split(path, ".")[1]
+					if value, exist := extendedProperties[key]; exist {
+						ret.ExtendedProperties[key] = value
+					} else {
+						return appstatus.BadRequest(errors.Reason("invocation: extended_properties: key %q does not exist in the request message", key).Err())
+				}
+				// One more validation to ensure the size is within the limit.
+				if err := ValidateInvocationExtendedProperties(ret.ExtendedProperties); err != nil {
+					return appstatus.BadRequest(err)
+				}
+				internalExtendedProperties := &invocationspb.ExtendedProperties{
+					ExtendedProperties: ret.extendedProperties,
+				}
+				values["ExtendedProperties"] = spanutil.Compressed(pbutil.MustMarshal(internalExtendedProperties))
 
 			default:
 				panic("impossible")

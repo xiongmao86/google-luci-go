@@ -15,6 +15,7 @@
 package testutil
 
 import (
+	"go.chromium.org/luci/resultdb/internal/invocations/invocationspb"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 
 	"google.golang.org/protobuf/types/known/structpb"
@@ -57,4 +58,21 @@ func TestSourcesWithChangelistNumbers(changelistNumbers ...int) *pb.Sources {
 		})
 	}
 	return result
+}
+
+func TestInvocationExtendedProperties() map[string]*structpb.Struct {
+	return  map[string]*structpb.Struct{
+		Fields: map[string]*structpb.Value{
+			"extended_key_1": structpb.NewStructValue(&structpb.Struct{
+				Fields: map[string]*structpb.Value{
+					"extended_child_key_1": structpb.NewNumberValue(1),
+				},
+			}),
+			"extended_key_2": structpb.NewStructValue(&structpb.Struct{
+				Fields: map[string]*structpb.Value{
+					"extended_child_key_2": structpb.NewNumberValue(2),
+				},
+			}),
+		},
+	}
 }
