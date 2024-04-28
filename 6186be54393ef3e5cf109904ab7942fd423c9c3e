@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dd9215_633a5d5f",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-28T21:34:05Z",
+      "side": 1,
+      "message": "maybe split this into two cases for clarity in debugging if we see these log messages",
+      "revId": "6186be54393ef3e5cf109904ab7942fd423c9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
