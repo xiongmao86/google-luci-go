@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cf28aa9_bb6fbbc0",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-28T23:41:45Z",
+      "side": 1,
+      "message": "I\u0027m a little confused, because this is added in the CL that follows this one? You might want to land it first...\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5490366/4",
+      "range": {
+        "startLine": 191,
+        "startChar": 34,
+        "endLine": 191,
+        "endChar": 47
+      },
+      "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6502b306_d66fb8b1",
         "filename": "resultdb/internal/services/recorder/update_invocation.go",
         "patchSetId": 13
