@@ -20,8 +20,10 @@ import (
 	"fmt"
 	"time"
 
+	"go.chromium.org/luci/auth/identity"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
 )
@@ -41,7 +43,7 @@ const maxAllowedDeps = 240
 // the lastTriggered time.
 type triagedDeps struct {
 	// lastCQVoteTriggered among *all* deps which are triggered. Can be Zero
-	//time if no dep is triggered.
+	// time if no dep is triggered.
 	lastCQVoteTriggered time.Time
 
 	// submitted are already submitted deps watched by this project, though not
@@ -159,25 +161,26 @@ func (t *triagedDeps) categorize(ctx context.Context, pcl *prjpb.PCL, cgIndex in
 
 	tr := pcl.GetTriggers().GetCqVoteTrigger()
 	dtr := dPCL.GetTriggers().GetCqVoteTrigger()
-	if cg.GetCombineCls() == nil {
-		t.categorizeSingle(ctx, tr, dtr, dep, cg)
-	} else {
-		t.categorizeCombinable(tr, dtr, dep)
+	switch {
+	case tr == nil:
+	case cg.GetCombineCls() == nil:
+		t.categorizeSingle(tr, dtr, dep, cg)
+	default:
+		t.categorizeCombinable(ctx, tr, dtr, dep)
 	}
 }
 
-func (t *triagedDeps) categorizeCombinable(tr, dtr *run.Trigger, dep *changelist.Dep) {
+func (t *triagedDeps) categorizeCombinable(ctx context.Context, tr, dtr *run.Trigger, dep *changelist.Dep) {
 	// During the `combine_cls.stabilization_delay` since the last triggered CL
 	// in a group, a user can change their mind. Since the full group of CLs
 	// isn't known here, categorization decision may or may not be final.
 	switch {
+	case common.IsInstantTriggerDogfooder(ctx, identity.Identity(fmt.Sprintf("%s:%s", identity.User, tr.Email))):
 	case dtr.GetMode() == tr.GetMode():
 		// Happy path.
-		return
 	case dtr == nil:
 		t.ensureInvalidDeps()
 		t.invalidDeps.CombinableUntriggered = append(t.invalidDeps.CombinableUntriggered, dep)
-		return
 	default:
 		// TODO(tandrii): support dry run on dependent and full Run on dep.
 		// For example, on a CL stack:
@@ -190,14 +193,10 @@ func (t *triagedDeps) categorizeCombinable(tr, dtr *run.Trigger, dep *changelist
 		// D+C+B+A are can be dry-run-ed and B+A can be CQ+2ed at the same time
 		t.ensureInvalidDeps()
 		t.invalidDeps.CombinableMismatchedMode = append(t.invalidDeps.CombinableMismatchedMode, dep)
-		return
 	}
 }
 
-func (t *triagedDeps) categorizeSingle(ctx context.Context, tr, dtr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
-	// TODO(yiwzhang) - remove ctx if instant trigger is launched and
-	// ctx is not used.
-
+func (t *triagedDeps) categorizeSingle(tr, dtr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
 	// dependent is guaranteed non-nil.
 	switch mode := run.Mode(tr.GetMode()); {
 	case mode != run.FullRun:

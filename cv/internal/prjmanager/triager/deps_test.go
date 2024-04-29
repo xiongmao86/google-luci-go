@@ -26,6 +26,7 @@ import (
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
@@ -45,11 +46,20 @@ func TestDepsTriage(t *testing.T) {
 
 		// Truncate start time point s.t. easy to see diff in test failures.
 		epoch := testclock.TestRecentTimeUTC.Truncate(10000 * time.Second)
+		voterEmail := "test@example.org"
 		dryRun := func(t time.Time) *run.Triggers {
-			return &run.Triggers{CqVoteTrigger: &run.Trigger{Mode: string(run.DryRun), Time: timestamppb.New(t)}}
+			return &run.Triggers{CqVoteTrigger: &run.Trigger{
+				Mode:  string(run.DryRun),
+				Time:  timestamppb.New(t),
+				Email: voterEmail,
+			}}
 		}
 		fullRun := func(t time.Time) *run.Triggers {
-			return &run.Triggers{CqVoteTrigger: &run.Trigger{Mode: string(run.FullRun), Time: timestamppb.New(t)}}
+			return &run.Triggers{CqVoteTrigger: &run.Trigger{
+				Mode:  string(run.FullRun),
+				Time:  timestamppb.New(t),
+				Email: voterEmail,
+			}}
 		}
 
 		sup := &simplePMState{
@@ -72,7 +82,7 @@ func TestDepsTriage(t *testing.T) {
 			return td
 		}
 
-		Convey("Singluar and Combinable behave the same", func() {
+		Convey("Singular and Combinable behave the same", func() {
 			sameTests := func(name string, cgIdx int32) {
 				Convey(name, func() {
 					Convey("no deps", func() {
@@ -207,7 +217,7 @@ func TestDepsTriage(t *testing.T) {
 			sameTests("combinable", combIdx)
 		})
 
-		Convey("Singular speciality", func() {
+		Convey("Singular specialty", func() {
 			sup.pb.Pcls = []*prjpb.PCL{
 				{
 					Clid: 31, ConfigGroupIndexes: []int32{singIdx},
@@ -326,7 +336,7 @@ func TestDepsTriage(t *testing.T) {
 				})
 			})
 		})
-		Convey("Combinable speciality", func() {
+		Convey("Combinable specialty", func() {
 			// Setup valid deps; sub-tests wll mutate this to become invalid.
 			sup.pb.Pcls = []*prjpb.PCL{
 				{
@@ -385,6 +395,33 @@ func TestDepsTriage(t *testing.T) {
 						},
 					})
 					So(td.OK(), ShouldBeFalse)
+				})
+			})
+		})
+		Convey("Combinable Instant Trigger", func() {
+			// 32 depends on 31
+			sup.pb.Pcls = []*prjpb.PCL{
+				{
+					Clid: 31, ConfigGroupIndexes: []int32{combIdx},
+				},
+				{
+					Clid: 32, ConfigGroupIndexes: []int32{combIdx},
+					Triggers: dryRun(epoch.Add(2 * time.Second)),
+					Deps:     []*changelist.Dep{{Clid: 31, Kind: changelist.DepKind_HARD}},
+				},
+			}
+			Convey("dep is invalid if triggerer does not participate in dogfood", func() {
+				td := do(sup.PCL(32), combIdx)
+				So(td.OK(), ShouldBeFalse)
+			})
+			ct.AddMember(voterEmail, common.InstantTriggerDogfooderGroup)
+			Convey("dep is valid even if dep doesn't have the same trigger", func() {
+				td := do(sup.PCL(32), combIdx)
+				So(td.OK(), ShouldBeTrue)
+				Convey("dep has a full run trigger", func() {
+					sup.pb.Pcls[0].Triggers = fullRun(epoch.Add(1 * time.Second))
+					td := do(sup.PCL(32), combIdx)
+					So(td.OK(), ShouldBeTrue)
 				})
 			})
 		})
