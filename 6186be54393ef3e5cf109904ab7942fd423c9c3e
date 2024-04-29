@@ -44,6 +44,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3491831b_c4a241a9",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-29T01:27:07Z",
+      "side": 1,
+      "message": "+1 on WorkPool\n\nFor the other concern though, doesn\u0027t the max size of 10 on rowC provide the backpressure needed to stop further downloads?  so the max size is 10 channel slots  * 10MB + n goRoutines * 10MB (in the case of lots of large streaming artifacts), so say 200MB max?  Or am I missing something here?",
+      "parentUuid": "9dc7a02e_43e72b6a",
+      "revId": "6186be54393ef3e5cf109904ab7942fd423c9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8dd9215_633a5d5f",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 1
