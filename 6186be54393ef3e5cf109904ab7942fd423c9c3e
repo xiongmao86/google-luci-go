@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5954381_d71aaf11",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-29T00:34:44Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix resultdb/internal/services/artifactexporter` to fix this.\n\nPlease fix.",
+      "parentUuid": "8acb811b_d62c5b3b",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "6186be54393ef3e5cf109904ab7942fd423c9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc7a02e_43e72b6a",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-29T00:34:44Z",
+      "side": 1,
+      "message": "optional:\nThe design here seems fairly prone to OOM as it:\n- Reads all artifact metadata from the invocation in one go\n- Parallel downloads all of the artifacts over an arbitrary number of goroutines.\n\nIf someone stuck X thousand or million artifacts in a single invocation, we would dispatch all download RPCs simultaneously and could have all more much of that data in memory before we pushed it out to BigQuery.\n\nI.E. There is no natural limit to memory usage or backpressure mechanism if one part of the pipeline is slower than another.\n\nI would suggest swapping at least this `parallel.FanOutIn` for parallel.WorkPool with a moderate but limited number of workers (e.g. ten) to at least deal with the second possible cause of OOM. This will also allow backpressure via rowC to work.\n\nFor the first possible cause, it would be good to check what the maximum scale we currently have is, and do some back of envelope math to see if we will scale to 10x that while keeping things in memory. If we can, then there is no need to change it.",
+      "revId": "6186be54393ef3e5cf109904ab7942fd423c9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8dd9215_633a5d5f",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 1
