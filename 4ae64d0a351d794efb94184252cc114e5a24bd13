@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3951738b_5bae5418",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-29T17:14:39Z",
+      "side": 1,
+      "message": "This sentence seems incomplete.",
+      "range": {
+        "startLine": 23,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 57
+      },
+      "revId": "4ae64d0a351d794efb94184252cc114e5a24bd13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbbfaef_dbadbc51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-29T17:14:39Z",
+      "side": 1,
+      "message": "I\u0027m skeptical about this theory. pcl is derived for CL entity, it would mean something wrong with the CL entity which would cause much bigger problem elsewhere. I have another theory. PCL contains empty config group is possible. But would it also be possible pcl itself is nil? (i.e. the CL to purge doesn\u0027t exist in the state at all). One possible use case this may happen is when LUCI CV hits some error while triggering the CL Deps. I remember LUCI CV will purge the votes on the original CL and also the successfully voted CL. Would it be possible that LUCI CV hasn\u0027t learnt those successfully voted CLs are in active state therefore haven\u0027t created PCL for those CLs yet and then start to mess everything up.",
+      "range": {
+        "startLine": 40,
+        "startChar": 52,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "4ae64d0a351d794efb94184252cc114e5a24bd13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600d6227_1775d281",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-04-29T17:14:39Z",
+      "side": 1,
+      "message": "Since none of your patch and my earlier patch fix the actual root cause, I\u0027m wondering if we should just make my earlier patch permanent instead. One thing I don\u0027t quite like about this patch is purge-cl tasks is basically lying about its action without explicitly telling PM that something is wrong with the input and you should reschedule the task but instead relying on PM to figure out. The existing patch makes progress using the (most likely to be correct) alternative data while we investigate the root cause.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "4ae64d0a351d794efb94184252cc114e5a24bd13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dd27b10_09eb8e4a",
         "filename": "cv/internal/prjmanager/clpurger/clpurger_test.go",
         "patchSetId": 1
