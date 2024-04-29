@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe5953f_5614c77b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-29T23:27:27Z",
+      "side": 1,
+      "message": "unclear/typo?",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "ad5437868c46b77bef3524e5ea3d3dc00ec9af8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a615d33b_b5a8a8d5",
+        "filename": "auth/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-29T23:27:27Z",
+      "side": 1,
+      "message": "put a date on this line like \"as of 24Q2\" or something",
+      "revId": "ad5437868c46b77bef3524e5ea3d3dc00ec9af8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
