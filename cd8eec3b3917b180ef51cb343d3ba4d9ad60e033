@@ -39,6 +39,30 @@
       },
       "revId": "cd8eec3b3917b180ef51cb343d3ba4d9ad60e033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a9d402_a7740044",
+        "filename": "swarming/server/bq/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-29T23:13:49Z",
+      "side": 1,
+      "message": "`pubsub.NewPublisherClient` is a low-level gRPC client. `pubsub.NewClient` is a \"thick\" client that has additional client side logic. In particular it knows how to buffer messages and push them via a single RPC call. This is useful when messages are produced by independent goroutines (like HTTP handlers). In that case the buffering logic reduces RPC overhead: a bunch of goroutines all publish one message, but internally they are bundled together and uploaded via a single RPC. We do that for e.g. Builducket pubsub notification.\n\nBut in this CL we buffer messages ourselves already (for BQ exports), and this extra buffering will just add unnecessary hidden complexity and overhead. In particular, there\u0027s no API to wait for a buffered batch to be pushes. Instead we\u0027d need to pretend we are pushing 1000s of individual messages, and then wait for 1000s of individual status codes via blocking Get https://pkg.go.dev/cloud.google.com/go/pubsub#PublishResult But in reality we know it is just one RPC. So all this 1000s of synchronizations on waiting would be pure overhead.",
+      "parentUuid": "ae7dc486_3677d559",
+      "range": {
+        "startLine": 114,
+        "startChar": 25,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "cd8eec3b3917b180ef51cb343d3ba4d9ad60e033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
