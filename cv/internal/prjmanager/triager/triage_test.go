@@ -727,6 +727,77 @@ func TestTriage(t *testing.T) {
 					So(rc.InputCLs[0].ID, ShouldEqual, 33)
 				})
 
+				Convey("Create instantly trigger Run", func() {
+					ct.AddMember(voter.Email, common.InstantTriggerDogfooderGroup)
+					Convey("Only 1 CL", func() {
+						_, pcl := putPCL(33, combIdx, run.FullRun, ct.Clock.Now())
+						pm.pb.Pcls = []*prjpb.PCL{pcl}
+						oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true}
+						res := mustTriage(oldC)
+						So(res.NewValue, ShouldResembleProto, markTriaged(oldC))
+						So(res.CLsToPurge, ShouldBeEmpty)
+						So(res.RunsToCreate, ShouldHaveLength, 1)
+						rc := res.RunsToCreate[0]
+						So(rc.ConfigGroupID.Name(), ShouldResemble, "combinable")
+						So(rc.Mode, ShouldEqual, run.FullRun)
+						So(rc.InputCLs, ShouldHaveLength, 1)
+						So(rc.InputCLs[0].ID, ShouldEqual, pcl.Clid)
+						So(rc.RootCL.ID, ShouldEqual, pcl.Clid)
+						So(rc.CreateTime, ShouldEqual, pcl.GetTriggers().GetCqVoteTrigger().GetTime().AsTime())
+					})
+					Convey("Multiple CLs", func() {
+						// Simulate a CL stack <base> -> 31 -> 32 -> 33, which user wants
+						// to land at the same time by making 31 depend on 33.
+						_, pcl31 := putPCL(31, combIdx, "", time.Time{}, 33)
+						_, pcl32 := putPCL(32, combIdx, "", time.Time{}, 31)
+						_, pcl33 := putPCL(33, combIdx, run.FullRun, ct.Clock.Now(), 32, 31)
+						pm.pb.Pcls = []*prjpb.PCL{pcl31, pcl32, pcl33}
+						oldC := &prjpb.Component{Clids: []int64{31, 32, 33}, TriageRequired: true}
+						res := mustTriage(oldC)
+						So(res.NewValue, ShouldResembleProto, markTriaged(oldC))
+						So(res.CLsToPurge, ShouldBeEmpty)
+						So(res.RunsToCreate, ShouldHaveLength, 1)
+						rc := res.RunsToCreate[0]
+						So(rc.ConfigGroupID.Name(), ShouldResemble, "combinable")
+						So(rc.Mode, ShouldResemble, run.FullRun)
+						So(rc.InputCLs, ShouldHaveLength, 3)
+						So(rc.RootCL.ID, ShouldEqual, pcl33.Clid)
+						So(rc.CreateTime, ShouldEqual, pcl33.GetTriggers().GetCqVoteTrigger().GetTime().AsTime())
+					})
+					Convey("Don't create if root cl already has a Run running", func() {
+						_, pcl31 := putPCL(31, combIdx, "", time.Time{})
+						_, pcl32 := putPCL(32, combIdx, run.FullRun, ct.Clock.Now(), 31)
+						pm.pb.Pcls = []*prjpb.PCL{pcl31, pcl32}
+						prun := &prjpb.PRun{
+							Id:       string(common.MakeRunID(lProject, ct.Clock.Now().Add(-time.Minute), 1, []byte("deadbeef"))),
+							Clids:    []int64{pcl31.Clid, pcl32.Clid},
+							Mode:     string(run.FullRun),
+							RootClid: pcl32.Clid,
+						}
+						oldC := &prjpb.Component{
+							Clids:          []int64{31, 32},
+							Pruns:          []*prjpb.PRun{prun},
+							TriageRequired: true,
+						}
+						res := mustTriage(oldC)
+						So(res.NewValue, ShouldResembleProto, markTriaged(oldC))
+						So(res.CLsToPurge, ShouldBeEmpty)
+						So(res.RunsToCreate, ShouldBeEmpty)
+					})
+					Convey("Don't create if cl dep is not loaded", func() {
+						_, pcl32 := putPCL(32, combIdx, run.FullRun, ct.Clock.Now(), 31)
+						pm.pb.Pcls = []*prjpb.PCL{pcl32}
+						oldC := &prjpb.Component{
+							Clids:          []int64{32},
+							TriageRequired: true,
+						}
+						res := mustTriage(oldC)
+						So(res.NewValue, ShouldResembleProto, markTriaged(oldC))
+						So(res.CLsToPurge, ShouldBeEmpty)
+						So(res.RunsToCreate, ShouldBeEmpty)
+					})
+				})
+
 				Convey("Waits for unresolved dep, even after stabilization delay", func() {
 					pcl32 := &prjpb.PCL{Clid: 32, Eversion: 1, Status: prjpb.PCL_UNKNOWN}
 					_, pcl33 := putPCL(33, combIdx, run.FullRun, ct.Clock.Now(), 32)
