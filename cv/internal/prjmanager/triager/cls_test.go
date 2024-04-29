@@ -27,6 +27,7 @@ import (
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
@@ -87,11 +88,20 @@ func TestCLsTriage(t *testing.T) {
 
 		// Truncate start time point s.t. easy to see diff in test failures.
 		epoch := testclock.TestRecentTimeUTC.Truncate(10000 * time.Second)
+		voterEmail := "test@example.org"
 		dryRun := func(t time.Time) *run.Trigger {
-			return &run.Trigger{Mode: string(run.DryRun), Time: timestamppb.New(t)}
+			return &run.Trigger{
+				Mode:  string(run.DryRun),
+				Time:  timestamppb.New(t),
+				Email: voterEmail,
+			}
 		}
 		fullRun := func(t time.Time) *run.Trigger {
-			return &run.Trigger{Mode: string(run.FullRun), Time: timestamppb.New(t)}
+			return &run.Trigger{
+				Mode:  string(run.FullRun),
+				Time:  timestamppb.New(t),
+				Email: voterEmail,
+			}
 		}
 		newPatchsetTrigger := func(t time.Time) *run.Trigger {
 			return &run.Trigger{Mode: string(run.NewPatchsetRun), Time: timestamppb.New(t)}
@@ -704,6 +714,83 @@ func TestCLsTriage(t *testing.T) {
 					So(cls[clid3].cqReady, ShouldBeFalse)
 					So(cls[clid4].cqReady, ShouldBeFalse)
 				})
+			})
+		})
+
+		Convey("Instant trigger Run in combined mode", func() {
+			// CL 3 depends on 2 and in turn depends on 1. 1 soft depends on 2
+			// that forms a circle.
+			sup.pb.Pcls = []*prjpb.PCL{
+				{
+					Clid:               1,
+					ConfigGroupIndexes: []int32{combIdx},
+					Status:             prjpb.PCL_OK,
+					Triggers:           nil,
+					Submitted:          false,
+					Deps:               []*changelist.Dep{{Clid: 2, Kind: changelist.DepKind_SOFT}},
+				},
+				{
+					Clid:               2,
+					ConfigGroupIndexes: []int32{combIdx},
+					Status:             prjpb.PCL_OK,
+					Triggers:           nil,
+					Submitted:          false,
+					Deps:               []*changelist.Dep{{Clid: 1, Kind: changelist.DepKind_HARD}},
+				},
+				{
+					Clid:               3,
+					ConfigGroupIndexes: []int32{combIdx},
+					Status:             prjpb.PCL_OK,
+					Triggers:           &run.Triggers{CqVoteTrigger: dryRun(epoch)},
+					Submitted:          false,
+					Deps:               []*changelist.Dep{{Clid: 2, Kind: changelist.DepKind_HARD}},
+				},
+			}
+			ct.AddMember(voterEmail, common.InstantTriggerDogfooderGroup)
+			Convey("Can triage instant trigger", func() {
+				cls := do(&prjpb.Component{Clids: []int64{1, 2, 3}})
+				So(cls, ShouldHaveLength, 3)
+				for clid, info := range cls {
+					if clid == 3 {
+						So(info.cqReady, ShouldBeTrue)
+					} else {
+						So(info.cqReady, ShouldBeFalse)
+					}
+					So(info.deps, ShouldNotBeNil)
+					So(info.deps.OK(), ShouldBeTrue)
+				}
+			})
+			Convey("Purge if dep is not valid", func() {
+				// 1 is watched by a different config group which will be considered as
+				// invalid dep
+				sup.pb.Pcls[0].ConfigGroupIndexes = []int32{anotherIdx}
+				sup.pb.Pcls[0].ConfigGroupIndexes = []int32{anotherIdx}
+				cls := do(&prjpb.Component{Clids: []int64{1, 2, 3}})
+				So(cls, ShouldHaveLength, 3)
+				for clid, info := range cls {
+					So(info.cqReady, ShouldBeFalse)
+					if clid == 3 {
+						So(info.purgeReasons, ShouldResembleProto, []*prjpb.PurgeReason{
+							{
+								ClError: &changelist.CLError{
+									Kind: &changelist.CLError_InvalidDeps_{
+										InvalidDeps: &changelist.CLError_InvalidDeps{
+											WrongConfigGroup: []*changelist.Dep{
+												{
+													Clid: 1,
+													Kind: changelist.DepKind_HARD,
+												},
+											},
+										},
+									},
+								},
+								ApplyTo: &prjpb.PurgeReason_Triggers{
+									Triggers: sup.pb.Pcls[2].Triggers,
+								},
+							},
+						})
+					}
+				}
 			})
 		})
 	})
