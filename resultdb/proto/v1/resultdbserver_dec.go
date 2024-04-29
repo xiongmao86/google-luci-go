@@ -227,6 +227,23 @@ func (s *DecoratedResultDB) QueryArtifacts(ctx context.Context, req *QueryArtifa
 	return
 }
 
+func (s *DecoratedResultDB) QueryPartialTestVariants(ctx context.Context, req *QueryPartialTestVariantsRequest) (rsp *QueryPartialTestVariantsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "QueryPartialTestVariants", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.QueryPartialTestVariants(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "QueryPartialTestVariants", rsp, err)
+	}
+	return
+}
+
 func (s *DecoratedResultDB) QueryTestVariants(ctx context.Context, req *QueryTestVariantsRequest) (rsp *QueryTestVariantsResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
