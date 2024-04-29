@@ -16,6 +16,86 @@
       "message": "Demo: https://mwarton-dot-luci-analysis-dev.appspot.com/p/chromium/clusters/testname-v4/a16c0f6c00c2c8a2c83ee0b4dbbc531f?selectedMetrics\u003dhuman-cls-failed-presubmit%2Ccritical-failures-exonerated%2Cfailures%2Cbuilds-failed-due-to-flaky-tests\u0026historyTimeRange\u003d30d\u0026annotated\u003dfalse\u0026tab\u003drecent-failures",
       "revId": "32856211877e6830f67630caf7d94d9181b35b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e05753_9fdc1c1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-29T23:55:02Z",
+      "side": 1,
+      "message": "Thanks for doing this!",
+      "revId": "32856211877e6830f67630caf7d94d9181b35b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c755bf1a_f81612dc",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/failures_tab/failures_table_group/failures_table_rows/failures_table_rows.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-29T23:55:02Z",
+      "side": 1,
+      "message": "The column heading still says \"Variant\". Some label to identify this as the failure reason would make the UI more obvious. \n\nE.g. updating the column heading to say Failure Reason / Variant or deleting it entirely and moving the headings into each row)",
+      "revId": "32856211877e6830f67630caf7d94d9181b35b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0457b518_d531c019",
+        "filename": "analysis/internal/analysis/cluster_failures.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-29T23:55:02Z",
+      "side": 1,
+      "message": "On a bunch of clusters I see most failure reasons truncated and feel like I can\u0027t see the interesting part.\nE.g. https://mwarton-dot-luci-analysis-dev.appspot.com/p/chromeos/clusters/testname-v4/7659776a6768c38dcece14f758ac3997\n\nIIUC, we are not truncating this for ACL reasons - when we hit this RPC we already filter to the test results the user has full access to.\n\nI think it would be better to return the full string and render on the UI as much can fit on one or two lines. If it is too much data then maybe we can drop the LIMIT from 2000 to 1000 or so.",
+      "range": {
+        "startLine": 157,
+        "startChar": 53,
+        "endLine": 157,
+        "endChar": 56
+      },
+      "revId": "32856211877e6830f67630caf7d94d9181b35b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c77a75_ce51401c",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-29T23:55:02Z",
+      "side": 1,
+      "message": "the SQL says 120?",
+      "range": {
+        "startLine": 592,
+        "startChar": 17,
+        "endLine": 592,
+        "endChar": 19
+      },
+      "revId": "32856211877e6830f67630caf7d94d9181b35b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
