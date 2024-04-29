@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "476d1231_ebd53079",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-29T23:51:45Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "abe5953f_5614c77b",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "ad5437868c46b77bef3524e5ea3d3dc00ec9af8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a615d33b_b5a8a8d5",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-04-29T23:27:27Z",
       "side": 1,
       "message": "put a date on this line like \"as of 24Q2\" or something",
+      "revId": "ad5437868c46b77bef3524e5ea3d3dc00ec9af8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3016aaec_e78460aa",
+        "filename": "auth/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-29T23:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a615d33b_b5a8a8d5",
       "revId": "ad5437868c46b77bef3524e5ea3d3dc00ec9af8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
