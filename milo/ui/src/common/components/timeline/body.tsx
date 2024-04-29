@@ -14,7 +14,7 @@
 
 import { Box, styled } from '@mui/material';
 import { ScaleTime, axisLeft, axisTop, select } from 'd3';
-import { ReactNode, forwardRef, useEffect, useRef } from 'react';
+import { CSSProperties, ReactNode, forwardRef, useEffect, useRef } from 'react';
 import { Virtuoso } from 'react-virtuoso';
 
 import {
@@ -29,6 +29,7 @@ const Container = styled(Box)`
 
 interface OptionalChildrenProps {
   readonly children?: ReactNode;
+  readonly style?: CSSProperties;
 }
 
 function BodyItem(props: OptionalChildrenProps) {
@@ -85,6 +86,9 @@ const BodySvg = forwardRef<HTMLDivElement, OptionalChildrenProps>(
     return (
       <svg
         {...props}
+        // We do not need paddings as transforms are used to place the children
+        // in the right place.
+        style={{ ...props.style, paddingTop: 0, paddingBottom: 0 }}
         height={height}
         width={config.bodyWidth}
         ref={svgRef}

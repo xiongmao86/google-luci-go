@@ -14,13 +14,14 @@
 
 import { Box, styled, useTheme } from '@mui/material';
 import { axisLeft, select } from 'd3';
-import { ReactNode, forwardRef, useEffect, useRef } from 'react';
+import { CSSProperties, ReactNode, forwardRef, useEffect, useRef } from 'react';
 import { Virtuoso } from 'react-virtuoso';
 
 import { useTimelineConfig } from './context';
 
 interface OptionalChildrenProps {
   readonly children?: ReactNode;
+  readonly style?: CSSProperties;
 }
 
 function SidePanelItem({ ...props }: OptionalChildrenProps) {
@@ -43,7 +44,14 @@ const SidePanelSvg = forwardRef<HTMLDivElement, OptionalChildrenProps>(
     const height = config.itemHeight * config.itemCount;
 
     return (
-      <svg {...props} height={height} width={config.sidePanelWidth}>
+      <svg
+        {...props}
+        // We do not need paddings as transforms are used to place the children
+        // in the right place.
+        style={{ ...props.style, paddingTop: 0, paddingBottom: 0 }}
+        height={height}
+        width={config.sidePanelWidth}
+      >
         <g
           ref={gridLineElement}
           transform={`translate(0.5, 0.5)`}
