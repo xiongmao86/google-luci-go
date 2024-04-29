@@ -62,6 +62,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "637d143b_f3f4698d",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-29T02:48:40Z",
+      "side": 1,
+      "message": "By other concern, I wanted to refer to\n\n\u003e Reads all artifact metadata from the invocation in one go\n\nYou are correct, the work pool allows back pressure to work in the way you describe, which caps memory involved for the download part of this process.",
+      "parentUuid": "3491831b_c4a241a9",
+      "revId": "6186be54393ef3e5cf109904ab7942fd423c9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8dd9215_633a5d5f",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 1
