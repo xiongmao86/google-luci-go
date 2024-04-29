@@ -80,6 +80,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2aef54d2_f8fb11d1",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-29T03:07:50Z",
+      "side": 1,
+      "message": "ok that makes more sense, thanks",
+      "parentUuid": "637d143b_f3f4698d",
+      "revId": "6186be54393ef3e5cf109904ab7942fd423c9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8dd9215_633a5d5f",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 1
