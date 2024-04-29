@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07518b8_6da33b26",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-29T23:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5954381_d71aaf11",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "6186be54393ef3e5cf109904ab7942fd423c9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dc7a02e_43e72b6a",
@@ -96,6 +120,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a07298_fdb8c1e2",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-29T23:55:53Z",
+      "side": 1,
+      "message": "Thank you. I changed it to use WorkPool.\n\nRegarding concern 1:\n\nThe last time I checked in prod, the max number of artifacts in an invocation was around 50k.\n\nhttps://b.corp.google.com/issues/334684340#comment7\n\nWe only need metadata for artifacts, if we use 500 bytes/artifact (perhaps much less), the max memory consumption for storing artifact metadata in memory is currently around 25MB.\n\nI think we should be able to handle this.",
+      "parentUuid": "2aef54d2_f8fb11d1",
+      "revId": "6186be54393ef3e5cf109904ab7942fd423c9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8dd9215_633a5d5f",
@@ -109,6 +151,24 @@
       "writtenOn": "2024-04-28T21:34:05Z",
       "side": 1,
       "message": "maybe split this into two cases for clarity in debugging if we see these log messages",
+      "revId": "6186be54393ef3e5cf109904ab7942fd423c9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0dfb76d_7b193b80",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-04-29T23:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8dd9215_633a5d5f",
       "revId": "6186be54393ef3e5cf109904ab7942fd423c9c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
