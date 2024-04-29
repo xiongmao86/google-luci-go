@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2266cf1_a3cfafc6",
+        "filename": "resultdb/internal/services/resultdb/query_partial_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-29T03:18:28Z",
+      "side": 1,
+      "message": "I always think that this needs more explanation:\n\n\"using only the test results directly inside an invocation, i.e. excluding the test results from all included invocations.\"",
+      "range": {
+        "startLine": 53,
+        "startChar": 51,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "e1a9190ec3b8d8d1216c55cffea5c39aa10bb473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c72a183_2d4ead61",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-29T03:18:28Z",
+      "side": 1,
+      "message": "retried",
+      "range": {
+        "startLine": 111,
+        "startChar": 48,
+        "endLine": 111,
+        "endChar": 55
+      },
+      "revId": "e1a9190ec3b8d8d1216c55cffea5c39aa10bb473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a85a0ee_917e9b52",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-29T03:18:28Z",
+      "side": 1,
+      "message": "I don\u0027t really like this name, but don\u0027t really have any better suggestions.\n\nThe only ones that come to mind are QueryIncrementalTestVariants or QuerySingleInvocationTestVariants",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 30
+      },
+      "revId": "e1a9190ec3b8d8d1216c55cffea5c39aa10bb473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b98c48_4b8f9542",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-29T03:18:28Z",
+      "side": 1,
+      "message": "discretion",
+      "range": {
+        "startLine": 498,
+        "startChar": 5,
+        "endLine": 498,
+        "endChar": 16
+      },
+      "revId": "e1a9190ec3b8d8d1216c55cffea5c39aa10bb473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
