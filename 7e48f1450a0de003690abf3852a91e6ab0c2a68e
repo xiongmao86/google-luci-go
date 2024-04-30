@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b5a199_51e04099",
+        "filename": "milo/ui/src/build/tools/category_tree/category_tree.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-30T00:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31498d8f_5e3d4262",
+      "revId": "7e48f1450a0de003690abf3852a91e6ab0c2a68e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93752d1d_5662f7c0",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-30T00:14:23Z",
       "side": 1,
       "message": "q: how is 4 before 3 depth first? shouldn\u0027t it after?",
+      "revId": "7e48f1450a0de003690abf3852a91e6ab0c2a68e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca639e10_b5d8a58d",
+        "filename": "milo/ui/src/build/tools/category_tree/category_tree.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-30T00:31:35Z",
+      "side": 1,
+      "message": "the notation is a bit misleading here. only letters are nodes. Number are values.\n4 is not a child node of a, 4 is a value directly attached to a.\nthe value attached to a is yielded before the value attached to a\u0027s children (preorder traversal).\n\nadded some comments to make this clear.",
+      "parentUuid": "93752d1d_5662f7c0",
       "revId": "7e48f1450a0de003690abf3852a91e6ab0c2a68e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
