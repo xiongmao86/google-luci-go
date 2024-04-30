@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c758615f_32f20b61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-04-30T06:31:55Z",
+      "side": 1,
+      "message": "Generated using `cproto -use-grpc-plugin`, as specified in `auth_service/api/rpcpb/gen.go`.",
+      "revId": "b6bc7e87268f806f6e593a39a993a15ab8068145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
