@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a49207d_e5df18e0",
+        "filename": "cv/internal/prjmanager/pmcommon/instant_trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T16:44:29Z",
+      "side": 1,
+      "message": "I\u0027d remove",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "fa5c9e6e546b5fc419863e5390cfade5412a2c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ebbdab5_3c66c5c1",
+        "filename": "cv/internal/prjmanager/pmcommon/instant_trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T16:44:29Z",
+      "side": 1,
+      "message": "what is active trigger?",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "fa5c9e6e546b5fc419863e5390cfade5412a2c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a39017a_97e1d1f8",
+        "filename": "cv/internal/prjmanager/pmcommon/instant_trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T16:44:29Z",
+      "side": 1,
+      "message": "In the chain, there will be only one single vote (and a single voter), right? I\u0027d simply say \"the voter\".",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "126c89be_bf8e9a56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/prjmanager/pmcommon/instant_trigger.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "//   - the voter is a dogfooder of instant trigger feature\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fa5c9e6e546b5fc419863e5390cfade5412a2c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
