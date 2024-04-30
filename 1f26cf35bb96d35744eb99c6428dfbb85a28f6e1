@@ -1,0 +1,168 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "592f79c9_e4db408c",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T17:05:53Z",
+      "side": 1,
+      "message": "CL",
+      "range": {
+        "startLine": 396,
+        "startChar": 43,
+        "endLine": 396,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "38f73304_df1ee1d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/prjmanager/triager/cls.go",
+              "range": {
+                "startLine": 396,
+                "startChar": 0,
+                "endLine": 397,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO: crbug/41486285 - purge the CL if CL has a full run trigger and\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f26cf35bb96d35744eb99c6428dfbb85a28f6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbb0a1e_771c83c9",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T17:05:53Z",
+      "side": 1,
+      "message": "\"the CL is not the root CL\" implies that it\u0027s a instant triggered CL, right?\n\nDid you mean like below?\n```\nPurge the CL if there is an ongoing instant trigger with this CL as a dep.\n```",
+      "range": {
+        "startLine": 396,
+        "startChar": 27,
+        "endLine": 397,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bbf4f4c0_49ed2e4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/prjmanager/triager/cls.go",
+              "range": {
+                "startLine": 396,
+                "startChar": 0,
+                "endLine": 399,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO: crbug/41486285 - purge the CL if there is an ongoing instant trigger\n\t// with this CL as a dep.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f26cf35bb96d35744eb99c6428dfbb85a28f6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0673c767_5361f341",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T17:05:53Z",
+      "side": 1,
+      "message": "The combine CL supports both dry and full runs, right?\nAt least in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5499375/1, it doesn\u0027t check the  mode on `tr`.",
+      "range": {
+        "startLine": 397,
+        "startChar": 35,
+        "endLine": 397,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd5a0d8b_53b11506",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/prjmanager/triager/cls.go",
+              "range": {
+                "startLine": 397,
+                "startChar": 0,
+                "endLine": 398,
+                "endChar": 0
+              },
+              "replacement": "\t// it is already involved in the full run where the CL is not the root CL\n\t// (i.e., the CL is not the CL that triggered the full run).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f26cf35bb96d35744eb99c6428dfbb85a28f6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718a39e3_f982e97c",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T17:05:53Z",
+      "side": 1,
+      "message": "panic(fmt.Errorf(\"impossible; pcl %d has %d config group(s)\", info.pcl.Clid, len(info.pcl.GetConfigGroupIndexes())))",
+      "range": {
+        "startLine": 400,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 85
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d5598fb5_82143d4e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/prjmanager/triager/cls.go",
+              "range": {
+                "startLine": 400,
+                "startChar": 0,
+                "endLine": 401,
+                "endChar": 0
+              },
+              "replacement": "\t\tpanic(fmt.Errorf(\"impossible; pcl %d has %d config group(s)\", info.pcl.Clid, len(info.pcl.GetConfigGroupIndexes())))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f26cf35bb96d35744eb99c6428dfbb85a28f6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
