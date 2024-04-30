@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fef61a7_d5a185d6",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T20:42:10Z",
+      "side": 1,
+      "message": "I bet that you referred to all the Builder metrics, which are computed by a cron. Is it right? Then, I believe the implementation won\u0027t be able to support L358 and L359 either? Or, if there is a blocker for the consecutive failure metric only, then I am curious what the reason is. ;)\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/metrics/builder.go;l\u003d38",
+      "range": {
+        "startLine": 361,
+        "startChar": 5,
+        "endLine": 361,
+        "endChar": 63
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fd928d_f25a2eb7",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T20:42:10Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 362,
+        "startChar": 12,
+        "endLine": 362,
+        "endChar": 36
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0080cde_a3a374c2",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T20:42:10Z",
+      "side": 1,
+      "message": "could this be replaced by a link to the following?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/tsmon/registry/registry.go;l\u003d33-34\n\nAlso I realized that we will likely need to change the following panics.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/tsmon/registry/registry.go;l\u003d61-65\n\nIn the existing flows, metric objects are expected to be declared in the global scope. Thus, the panic would happen if a unit test imports the metric declaration module runs. Let\u0027s export the regex from tsmon lib and then use it in crrev.com/c/5500370.",
+      "range": {
+        "startLine": 373,
+        "startChar": 56,
+        "endLine": 373,
+        "endChar": 79
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
