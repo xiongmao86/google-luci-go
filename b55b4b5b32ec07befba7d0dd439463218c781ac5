@@ -66,6 +66,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0003c93e_46531ade",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-30T20:52:21Z",
+      "side": 1,
+      "message": "C",
+      "range": {
+        "startLine": 362,
+        "startChar": 12,
+        "endLine": 362,
+        "endChar": 36
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249ae70c_9c6b005e",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-30T20:52:21Z",
+      "side": 1,
+      "message": "It would be nice to mention that such metrics are later referenced (by name) in per-project configs from CustomMetricReport.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 22
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0080cde_a3a374c2",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 3
@@ -82,6 +128,75 @@
         "startChar": 56,
         "endLine": 373,
         "endChar": 79
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fcf7d28_60982695",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-30T20:52:21Z",
+      "side": 1,
+      "message": "maybe it would be wise to further namespaces them to buildbucket `/chrome/infra/bb/custom/...`?\n\nDepends on who is responsible to setting up retention policies etc in Monarch, since they depends on a metric name too IIRC.",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 35
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eaeeb95_19c06aea",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-30T20:52:21Z",
+      "side": 1,
+      "message": "it would be nice to leave a comment describing how they are eventually populated\n\nAlso is this metric fields or target fields? If they are metric fields, what is the monarch target for such custom metrics and what fields does it have? This will be important to actually consume these metrics and should probably be documented somewhere here...",
+      "range": {
+        "startLine": 380,
+        "startChar": 5,
+        "endLine": 380,
+        "endChar": 30
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2209cfea_9facaaea",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-30T20:52:21Z",
+      "side": 1,
+      "message": "Does it need to be here?\n\nIn the doc I see configure_metric_reports(...) also specifies it. Though it is suspiciously absent in the *.proto for CustomMetricReport. So either starlark is wrong or the proto is incomplete. I think starlark is incorrect and we do need \"metric_base\" here (it would be super weird if the same metric name is used for BASE_CREATED in out project, but BASE_COMPLETED in another)...",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 3
       },
       "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
